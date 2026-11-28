@@ -68,7 +68,7 @@ struct AlertGuideAnswers: Equatable {
         }
         jumaatSession = p.jumuahSession
         if let s = p.sahurAlarm { sahur = s }
-        ramadan = p.sahurAlarm != nil || !p.alertGuideDone
+        ramadan = p.sahurAlarm != nil || p.imsakAlert || p.berbukaAlert || !p.alertGuideDone
         imsak = p.imsakAlert
         iftar = p.berbukaAlert
     }

@@ -120,6 +120,8 @@ struct AlertGuideView: View {
                 Task { await askForAlerts() }
                 path.removeLast()
             } else {
+                // Answered after all (Back, then Continue): it counts.
+                skipped.remove(questions[index])
                 withAnimation { index += 1 }
             }
         }
