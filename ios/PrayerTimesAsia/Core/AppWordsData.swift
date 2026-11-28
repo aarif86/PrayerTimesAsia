@@ -1624,6 +1624,8 @@ extension AppWords {
         "alerts.threeWordsSub": "We only use these three words, everywhere in the app.",
         "alerts.focusBreak": "Come through Focus",
         "alerts.focusBreakSub": "Let prayer notifications show up even in Focus or Do Not Disturb. Alarms always do. Silent mode still mutes notifications.",
+        "alerts.nowAzan": "{name} azan on",
+        "alerts.chipAzan": "Azan {time}",
     ]
 
     static let msLines: [String: String] = [
@@ -3249,6 +3251,8 @@ extension AppWords {
         "alerts.threeWordsSub": "Kami hanya menggunakan tiga perkataan ini di seluruh aplikasi.",
         "alerts.focusBreak": "Muncul semasa Fokus",
         "alerts.focusBreakSub": "Benarkan notifikasi solat muncul walaupun dalam Fokus atau Jangan Ganggu. Penggera sentiasa berbunyi. Mod senyap masih menyenyapkan notifikasi.",
+        "alerts.nowAzan": "Azan {name} dihidupkan",
+        "alerts.chipAzan": "Azan {time}",
     ]
 
     static let idLines: [String: String] = [
@@ -4874,5 +4878,7 @@ extension AppWords {
         "alerts.threeWordsSub": "Kami hanya memakai tiga kata ini di seluruh aplikasi.",
         "alerts.focusBreak": "Tampil saat Fokus",
         "alerts.focusBreakSub": "Izinkan notifikasi salat tampil meski dalam Fokus atau Jangan Ganggu. Alarm selalu berbunyi. Mode senyap tetap membisukan notifikasi.",
+        "alerts.nowAzan": "Azan {name} diaktifkan",
+        "alerts.chipAzan": "Azan {time}",
     ]
 }

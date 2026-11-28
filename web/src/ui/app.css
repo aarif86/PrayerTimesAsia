@@ -374,7 +374,11 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* Alerts and alarms: the time and Change under each prayer that is on */
 .mode-block { flex-direction: column; align-items: stretch; gap: 8px; padding-right: 10px; }
-.mode-block .mode-row { display: flex; align-items: center; padding: 0; }
+.mode-block .mode-row { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; padding: 0; }
+/* Four choices do not fit beside the name: the choices sit under it, full width. */
+.mode-block .mode-row-name { flex: 1 1 100%; }
+.mode-block .mode-switch { flex: 1 1 100%; display: flex; }
+.mode-block .mode-switch button { flex: 1 1 auto; padding: 7px 4px; white-space: nowrap; }
 .mode-block .mode-row-name { display: block; }
 .mode-chip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--stroke); color: inherit; text-align: left; font-size: 13px; }
 .mode-chip-alarm > svg:first-child { color: var(--gold, #E2B65A); }

@@ -917,7 +917,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12 .prayed-time { font-size: 13px; font-weight: 500; opacity: 1; color: var(--fg2); margin-left: 0; }
 .v12 .prayer-list.slim .prayer-row .bell { width: 48px; height: 48px; }
 .v12 .prayer-row .bell svg { width: 22px; height: 22px; opacity: 0.8 !important; }
-.v12 .prayer-row .bell-off, .v12 .prayer-row .bell-notify { color: var(--fg3); }
+.v12 .prayer-row .bell-off, .v12 .prayer-row .bell-notify, .v12 .prayer-row .bell-azan { color: var(--fg3); }
 .v12 .prayer-row .bell-alarm { color: var(--accent); }
 .v12 .prayer-row .bell-alarm svg { opacity: 1 !important; }
 .v12 .prayer-list.slim .blessed-row { min-height: 54px; padding: 4px 4px 4px 28px; border-bottom: 1px solid var(--hair); opacity: 1 !important; color: var(--fg2); }

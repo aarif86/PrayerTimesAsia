@@ -1623,4 +1623,6 @@
     <string name="alerts_threeWordsSub" formatted="false">Kami hanya menggunakan tiga perkataan ini di seluruh aplikasi.</string>
     <string name="alerts_focusBreak" formatted="false">Muncul semasa Fokus</string>
     <string name="alerts_focusBreakSub" formatted="false">Benarkan notifikasi solat muncul walaupun dalam Fokus atau Jangan Ganggu. Penggera sentiasa berbunyi. Mod senyap masih menyenyapkan notifikasi.</string>
+    <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
+    <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
 </resources>
