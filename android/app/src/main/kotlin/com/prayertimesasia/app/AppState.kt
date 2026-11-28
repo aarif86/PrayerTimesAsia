@@ -21,7 +21,9 @@ import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
+import com.prayertimesasia.core.nextAlertChoice
 import com.prayertimesasia.core.nextAlertMode
+import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.withAlertMode
 import com.prayertimesasia.core.withFridayMode
 import com.prayertimesasia.core.PrayerDay
@@ -450,6 +452,20 @@ class AppState(
         }
     }
 
+    /** Azan, Notification, Alarm or Off for one prayer (Alerts and alarms). Asks for permission when something turns on. */
+    fun setAlertChoice(prayer: Prayer, choice: com.prayertimesasia.core.AlertChoice) {
+        if (prayer == Prayer.FAJR && choice != com.prayertimesasia.core.AlertChoice.OFF && prefs.littleSurprises) fajrSetCount++
+        if (choice == com.prayertimesasia.core.AlertChoice.OFF) {
+            stopRinging()
+            update { it.withAlertChoice(choice, prayer) }
+            return
+        }
+        scope.launch {
+            permissions?.notifications()
+            update { it.withAlertChoice(choice, prayer) }
+        }
+    }
+
     /** Off, Notify or Alarm for one prayer (Alerts and alarms). Asks for permission when something turns on. */
     fun setAlertMode(prayer: Prayer, mode: com.prayertimesasia.core.AlertMode) {
         if (prayer == Prayer.FAJR && mode != com.prayertimesasia.core.AlertMode.OFF && prefs.littleSurprises) fajrSetCount++
@@ -494,7 +510,7 @@ class AppState(
     }
 
     /** The bell on the Prayer screen: Off, then Notify, then Alarm. */
-    fun cycleAlert(prayer: Prayer) = setAlertMode(prayer, prefs.nextAlertMode(prayer))
+    fun cycleAlert(prayer: Prayer) = setAlertChoice(prayer, prefs.nextAlertChoice(prayer, com.prayertimesasia.app.alarms.Azan.isAvailable(context)))
 
     /** Off, Notify or Alarm for Leave for Jumaat. */
     fun setFridayMode(mode: com.prayertimesasia.core.AlertMode) {

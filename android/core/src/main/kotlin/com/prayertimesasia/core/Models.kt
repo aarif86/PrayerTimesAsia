@@ -271,6 +271,8 @@ data class Preferences(
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
     /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings. */
     val azanSound: Boolean = true,
+    /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
+    val quietPrayers: Set<Prayer> = emptySet(),
     /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
     val azanFull: Boolean = false,
     /** Which azan voice plays (app Azan.kt). Falls back to the first voice in the app. */
