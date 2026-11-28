@@ -112,11 +112,13 @@ func applyAlertChoice(_ choice: AlertChoice, _ prayer: Prayer, model: AppModel) 
 private struct PrayerChoiceSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.look) private var look
     let prayer: Prayer
     let pick: (AlertChoice) -> Void
 
     var body: some View {
         let current = model.prefs.alertChoice(prayer)
+        let p = look.palette
         VStack(spacing: 0) {
             VStack(spacing: 2) {
                 Text(prayer.name(model.naming)).font(.headline)
@@ -128,7 +130,7 @@ private struct PrayerChoiceSheet: View {
                     Button { pick(choice) } label: {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: current == choice ? "largecircle.fill.circle" : "circle")
-                                .foregroundStyle(current == choice ? Theme.sunArc : Color.secondary)
+                                .foregroundStyle(current == choice ? p.ac : Color.secondary)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
                                 Text(choice.help).font(.footnote).foregroundStyle(.secondary)
@@ -140,16 +142,20 @@ private struct PrayerChoiceSheet: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(current == choice ? .isSelected : [])
+                    .listRowBackground(Color.clear)
+                    .listRowSeparatorTint(p.sep)
                 }
             }
             .listStyle(.plain)
+            .scrollContentBackground(.hidden)
             Button { dismiss() } label: {
-                Text(W("common.done")).font(.headline).foregroundStyle(.white)
+                Text(W("common.done")).font(.headline).foregroundStyle(p.onBtn)
                     .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(Theme.sunArc, in: RoundedRectangle(cornerRadius: 14))
+                    .background(p.btn, in: RoundedRectangle(cornerRadius: look == .bands ? 0 : 14))
             }
             .padding(.horizontal, 20).padding(.bottom, 16)
         }
+        .background(SkyNow())
     }
 }
 
@@ -214,7 +220,7 @@ func alertChipWords(_ prayer: Prayer, model: AppModel) -> (lead: String, rest: S
     case .alarm:
         let label = prayer == .fajr ? (p.wakeUp?.label(model.naming) ?? "") : (p.alarm(for: prayer)?.label ?? "")
         var rest = label.prefix(1).lowercased() + label.dropFirst()
-        if p.notifies(prayer) && !p.alarmAtStart(prayer) { rest += W("alerts.notifAtTime") }
+        if p.notifies(prayer) && !p.alarmAtStart(prayer) { rest += (rest.isEmpty ? "" : ", ") + W("alerts.notifAtTime") }
         return (W("alerts.alarmWhen", ["when": at]), rest)
     }
 }
@@ -226,20 +232,24 @@ private struct AlertsMainList: View {
     @Binding var path: [AlertsPage]
     /// A prayer just switched to Alarm here: a short line says when it rings, with Change time.
     @State private var justSet: Prayer?
+    @Environment(\.look) private var look
 
     var body: some View {
         Form {
-            CheckCardSection(path: $path)
-            TestAlertSection()
-            EachPrayerSection(path: $path, justSet: $justSet)
-            AwayReminderSection()
-            NextAlarmSection()
-            ExtrasSection()
-            SoundSection()
-            FocusSection()
-            AlarmSoundSection()
-            WakeHadithSection()
+            CheckCardSection(path: $path).lookRows(look)
+            TestAlertSection().lookRows(look)
+            EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
+            AwayReminderSection().lookRows(look)
+            NextAlarmSection().lookRows(look)
+            ExtrasSection().lookRows(look)
+            SoundSection().lookRows(look)
+            FocusSection().lookRows(look)
+            AlarmSoundSection().lookRows(look)
+            WakeHadithSection().lookRows(look)
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
@@ -439,6 +449,7 @@ private struct EachPrayerSection: View {
     @Binding var path: [AlertsPage]
     @Binding var justSet: Prayer?
     @State private var sheetPrayer: Prayer?
+    @Environment(\.look) private var look
 
     var body: some View {
         let friday = Prayer.dhuhr.name(model.naming, isFriday: true)
@@ -467,9 +478,9 @@ private struct EachPrayerSection: View {
                                 Text(model.prefs.alertChoice(prayer).word).font(.subheadline.weight(.semibold))
                                 Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
                             }
-                            .foregroundStyle(Theme.sunArc)
+                            .foregroundStyle(look.palette.actx)
                             .padding(.horizontal, 12).padding(.vertical, 7)
-                            .background(Capsule().fill(Theme.sunArc.opacity(0.14)))
+                            .background(Capsule().fill(look.palette.tint))
                             .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -510,7 +521,7 @@ private struct EachPrayerSection: View {
                 applyAlertChoice(new, prayer, model: model)
                 withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
             }
-            .presentationDetents([.medium])
+            .presentationDetents([.fraction(0.8), .large])
         }
     }
 
