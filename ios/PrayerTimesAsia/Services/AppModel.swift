@@ -195,6 +195,8 @@ final class AppModel {
             p.ishaAlarm = .atStart
             p.alarmSound = .chime
         }
+        // Screenshots of the guided setup: a Subuh alarm before sunrise and a Tahajjud alarm.
+        if args.contains("-wake-subuh") { p.wakeUp = .sunriseMinus30; p.tahajjudAlarm = .fajrMinus30 }
         // Screenshots of Alerts and alarms: Subuh kept quiet so the list shows Azan and Notification side by side.
         if args.contains("-quiet-subuh") { p.quietPrayers = [.fajr] }
         if args.contains("-demo-visitor") {
