@@ -1218,6 +1218,9 @@ final class AppModel {
                SahurDay.rings(on: pd, prefs.sahurDays, timeZone: timeZone, hijriAdjustment: prefs.hijriAdjustment) {
                 out.append(WakeUp(date: sahur.date(in: pd), title: W("phone.notify.wakeSahur", ["a": fajr, "b": formatted(pd.time(.fajr))]), isSahur: true))
             }
+            if let taha = prefs.tahajjudAlarm {
+                out.append(WakeUp(date: taha.date(in: pd), title: W("phone.notify.wakeTahajjud", ["a": fajr, "b": formatted(pd.time(.fajr))]), isSahur: false))
+            }
             if let timing = prefs.wakeUp {
                 let title = timing == .fajrMinus30
                     ? W("phone.notify.wakeTahajjud", ["a": fajr, "b": formatted(pd.time(.fajr))])
@@ -1231,6 +1234,7 @@ final class AppModel {
                 let name = prayer.name(naming, isFriday: isFriday(start))
                 let title = timing == .endMinus30
                     ? W("phone.notify.endsIn30", ["a": name, "b": formatted(end)])
+                    : timing.isBeforeStart ? W("phone.notify.beginsIn", ["a": name, "n": timing.minutesBeforeStart ?? 0, "b": formatted(start)])
                     : prayer == .isha ? W("phone.notify.timeFor", ["a": name, "b": formatted(start)]) : W("phone.notify.timeForOpen", ["a": name, "b": formatted(end)])
                 out.append(WakeUp(date: timing.date(start: start, end: end), title: title, isSahur: false, prayer: prayer))
             }
