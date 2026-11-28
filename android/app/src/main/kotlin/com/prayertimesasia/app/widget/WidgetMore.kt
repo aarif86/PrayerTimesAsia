@@ -339,7 +339,7 @@ internal fun HijriCalendarContent(context: Context) {
     val locale = context.resources.configuration.locales[0] ?: Locale.ENGLISH
     val size = LocalSize.current
     val rows = (grid.lead + grid.cells.size + (if (grid.eidAfter != null) 1 else 0) + 6) / 7
-    val cellH = ((size.height.value - 124f) / rows - 3f).coerceIn(24f, 46f)
+    val cellH = ((size.height.value - 124f) / rows - 3f).coerceIn(20f, 46f)
     val monthName = m.hijriMonths.getOrNull(grid.month - 1) ?: ""
     Column(
         backdrop(m, null).padding(horizontal = 14.dp, vertical = 14.dp),
@@ -386,7 +386,7 @@ internal fun HijriCalendarContent(context: Context) {
                         grid.eidAfter != null && i == slots.size && i < total -> Box(cellMod.cornerRadius(8.dp).background(eid), contentAlignment = Alignment.Center) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(context.word(R.string.widget_eid), style = st(10, FontWeight.Bold, Color.White), maxLines = 1)
-                                Text("1", style = st(8, FontWeight.Normal, Color.White.copy(alpha = 0.8f)), maxLines = 1)
+                                Text("${grid.eidAfter}", style = st(8, FontWeight.Normal, Color.White.copy(alpha = 0.8f)), maxLines = 1)
                             }
                         }
                         else -> Box(cellMod) {}

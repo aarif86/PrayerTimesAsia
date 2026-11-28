@@ -408,7 +408,7 @@ struct WidgetHijriFace: View {
     private func eidCell(_ gregorianDay: Int, eid: Color) -> some View {
         VStack(spacing: 0) {
             Text(W("widget.eid")).font(.system(size: 10, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
-            Text("1").font(.system(size: 8)).opacity(0.8)
+            Text("\(gregorianDay)").font(.system(size: 8)).opacity(0.8)
         }
         .foregroundStyle(Color.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
