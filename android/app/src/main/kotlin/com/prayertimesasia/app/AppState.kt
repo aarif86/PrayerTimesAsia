@@ -22,7 +22,6 @@ import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.nextAlertChoice
-import com.prayertimesasia.core.nextAlertMode
 import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.withAlertMode
 import com.prayertimesasia.core.withFridayMode
