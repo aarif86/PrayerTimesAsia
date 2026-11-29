@@ -27,6 +27,13 @@ export interface JWords {
   estimateH: string; estimateP: string; travelH: string; travelP: string; appH: string; appP: string; appBtn: string
   print: string; copy: string; copied: string; hours: string; minutes: string
   compass: string[]
+  /** Version 2 words. Hero, action line, countdown, map, first screen. */
+  nextH: string; stepsH: string; cdBegins: string; cdEnds: string; cdStarted: string; days: string
+  schoolH: string; schoolJamak: string; schoolHanafi: string; startH: string; startAirport: string; leaveAt: string; leaveHint: string; startTakeoff: string
+  pairT: string; prayT: string; pairIn: string; untilLine: string; winLine: string; fromLine: string; rk: string; rakaatH: string
+  notFar: string; earlierNote: string; noJoinHanafi: string; settleNote: string; planNote: string; noStep: string; flying: string
+  mapH: string; mapNote: string; mapAria: string; pinAirport: string; pinStop: string; mapLoading: string; mapFail: string
+  how1H: string; how1P: string; how2H: string; how2P: string; how3H: string; how3P: string; privacyNote: string; startMine: string
 }
 
 const EN: JWords = {
@@ -58,10 +65,27 @@ const EN: JWords = {
   qibla: 'Qibla at that point is about {a} degrees from true north, {b}.', qiblaNote: 'Use the flight map on the seat screen or ask the cabin crew for the direction.',
   startedEarlier: 'Began before you left', continues: 'Carries on after you land',
   estimateH: 'About these times', estimateP: 'Times are worked out by calculation for each city, with the same method the app uses there. In the air the plane is placed on a straight path between the two cities, and the method of the nearer city is used, so those times are an estimate and may be a few minutes off. They can also differ by a minute or two from your local timetable.',
-  travelH: 'Prayer while travelling', travelP: 'A traveller may have different options for how to pray, and scholars explain the details differently, including how to treat prayer times in the air. This planner only shows the times. Please ask your own ustaz and follow your local religious authority.',
+  travelH: 'Prayer while travelling', travelP: 'Scholars explain the details differently, including how to treat prayer times in the air and when a traveller starts to count. Please ask your own ustaz and follow your local religious authority.',
   appH: 'Take it with you', appP: 'The Prayer Times Asia app is free, with no ads. It has a Journey screen that lists what changes for each prayer when you travel.', appBtn: 'Open the web app',
   print: 'Print or save as PDF', copy: 'Copy a link to this plan', copied: 'Link copied', hours: '{a} h', minutes: '{a} min',
   compass: ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'],
+  nextH: 'Your next step', stepsH: 'Your plan in order', cdBegins: 'begins in {a}', cdEnds: 'ends in {a}', cdStarted: 'Your journey is under way', days: '{a} days',
+  schoolH: 'Your school of thought', schoolJamak: 'Shafi\'i, Maliki or Hanbali (shorten and combine)', schoolHanafi: 'Hanafi (shorten only)',
+  startH: 'You count as a traveller', startAirport: 'From when I leave my town', leaveAt: 'I leave my town at ({a} time)', leaveHint: 'Leave blank to use 3 hours before takeoff.', startTakeoff: 'From takeoff',
+  pairT: 'Pray {a} and {b} together', prayT: 'Pray {a}', pairIn: 'Together in {a} time', untilLine: 'Until {a}', winLine: 'From {a} until {b}', fromLine: 'From {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat when shortened',
+  earlierNote: 'Prayers whose time ends before you count as a traveller are not listed. Pray those as usual.',
+  notFar: 'This trip is shorter than {a} km, so the travel options may not apply. Pray as you usually do.',
+  noJoinHanafi: 'In the Hanafi school a traveller shortens but does not combine, so each prayer is prayed in its own time.',
+  settleNote: 'You stay a traveller for a stay of up to {a} days in one place.',
+  planNote: 'These options follow the usual travel rules and are here for your ustaz to confirm. To delay a prayer to the second time, the intention is made while the first time is still in force. Fajr is never combined.',
+  noStep: 'No prayer time falls on this journey. Your prayer cards are below.', flying: 'Flying',
+  mapH: 'Your route', mapNote: 'Dots show where each prayer time begins. The path is a straight line between your cities, so it is an estimate. The map pictures come from OpenStreetMap, which sees the area shown. The times you type are not sent.',
+  mapAria: 'Map of your route with a dot where each prayer time begins', pinAirport: 'Pray before takeoff', pinStop: 'Stopover', mapLoading: 'Loading the map', mapFail: 'The map could not load. Your plan is still below.',
+  how1H: 'Pick your cities', how1P: 'Where you fly from and to, and any stopovers.',
+  how2H: 'Add the flight times', how2P: 'Use the local times printed on your ticket.',
+  how3H: 'See every prayer on the way', how3P: 'Before takeoff, in the air, at stopovers and after landing.',
+  startMine: 'Enter my flight',
+  privacyNote: 'Runs on your device. Your times and flight details are not sent anywhere. Only the map pictures come from OpenStreetMap.',
 }
 
 const MS: JWords = {
@@ -93,10 +117,27 @@ const MS: JWords = {
   qibla: 'Kiblat pada titik itu kira-kira {a} darjah dari utara sebenar, {b}.', qiblaNote: 'Gunakan peta penerbangan pada skrin tempat duduk atau tanya anak kapal untuk arahnya.',
   startedEarlier: 'Bermula sebelum anda bertolak', continues: 'Berterusan selepas anda mendarat', 
   estimateH: 'Tentang waktu ini', estimateP: 'Waktu dikira untuk setiap bandar, dengan kaedah yang sama seperti aplikasi di sana. Di udara, pesawat diletakkan pada laluan lurus antara dua bandar, dan kaedah bandar yang lebih dekat digunakan, jadi waktu itu hanya anggaran dan mungkin berbeza beberapa minit. Ia juga boleh berbeza seminit dua daripada jadual tempatan anda.',
-  travelH: 'Solat semasa bermusafir', travelP: 'Seorang musafir mungkin ada pilihan cara solat yang berbeza, dan para ulama menjelaskan perinciannya dengan cara yang berbeza, termasuk cara menilai waktu solat di udara. Perancang ini hanya menunjukkan waktu. Sila tanya ustaz anda dan ikut pihak berkuasa agama tempatan anda.',
+  travelH: 'Solat semasa bermusafir', travelP: 'Para ulama menjelaskan perinciannya dengan cara yang berbeza, termasuk cara menilai waktu solat di udara dan bila seorang musafir mula dikira. Sila tanya ustaz anda dan ikut pihak berkuasa agama tempatan anda.',
   appH: 'Bawa bersama anda', appP: 'Aplikasi Prayer Times Asia percuma, tanpa iklan. Ada skrin Perjalanan yang menyenaraikan apa yang berubah bagi setiap solat apabila anda bermusafir.', appBtn: 'Buka aplikasi web',
   print: 'Cetak atau simpan sebagai PDF', copy: 'Salin pautan rancangan ini', copied: 'Pautan disalin', hours: '{a} j', minutes: '{a} min',
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
+  nextH: 'Langkah seterusnya', stepsH: 'Rancangan anda mengikut turutan', cdBegins: 'bermula dalam {a}', cdEnds: 'tamat dalam {a}', cdStarted: 'Perjalanan anda sedang berlangsung', days: '{a} hari',
+  schoolH: 'Mazhab anda', schoolJamak: 'Syafie, Maliki atau Hanbali (qasar dan jamak)', schoolHanafi: 'Hanafi (qasar sahaja)',
+  startH: 'Anda dikira musafir', startAirport: 'Dari saya keluar dari bandar saya', leaveAt: 'Saya keluar dari bandar pada (waktu {a})', leaveHint: 'Biarkan kosong untuk guna 3 jam sebelum berlepas.', startTakeoff: 'Dari berlepas',
+  pairT: 'Solat {a} dan {b} bersama', prayT: 'Solat {a}', pairIn: 'Bersama dalam waktu {a}', untilLine: 'Hingga {a}', winLine: 'Dari {a} hingga {b}', fromLine: 'Dari {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat apabila diqasarkan',
+  earlierNote: 'Solat yang waktunya tamat sebelum anda dikira musafir tidak disenaraikan. Tunaikan solat itu seperti biasa.',
+  notFar: 'Perjalanan ini kurang daripada {a} km, jadi pilihan musafir mungkin tidak terpakai. Solat seperti biasa.',
+  noJoinHanafi: 'Dalam mazhab Hanafi seorang musafir mengqasarkan tetapi tidak menjamakkan, jadi setiap solat dilakukan dalam waktunya sendiri.',
+  settleNote: 'Anda kekal musafir bagi penginapan sehingga {a} hari di satu tempat.',
+  planNote: 'Pilihan ini mengikut peraturan musafir yang lazim dan untuk disahkan oleh ustaz anda. Untuk melewatkan solat ke waktu kedua, niat dibuat semasa waktu pertama masih ada. Subuh tidak pernah dijamakkan.',
+  noStep: 'Tiada waktu solat jatuh dalam perjalanan ini. Kad solat anda ada di bawah.', flying: 'Terbang',
+  mapH: 'Laluan anda', mapNote: 'Titik menunjukkan di mana setiap waktu solat bermula. Laluan ialah garis lurus antara bandar anda, jadi ia hanya anggaran. Gambar peta datang daripada OpenStreetMap, yang melihat kawasan yang dipaparkan. Masa yang anda taip tidak dihantar.',
+  mapAria: 'Peta laluan anda dengan satu titik di mana setiap waktu solat bermula', pinAirport: 'Solat sebelum berlepas', pinStop: 'Transit', mapLoading: 'Memuatkan peta', mapFail: 'Peta tidak dapat dimuatkan. Rancangan anda masih ada di bawah.',
+  how1H: 'Pilih bandar anda', how1P: 'Dari mana dan ke mana anda terbang, dan sebarang transit.',
+  how2H: 'Isi masa penerbangan', how2P: 'Guna waktu tempatan yang tercetak pada tiket anda.',
+  how3H: 'Lihat setiap solat sepanjang jalan', how3P: 'Sebelum berlepas, di udara, semasa transit dan selepas mendarat.',
+  startMine: 'Masukkan penerbangan saya',
+  privacyNote: 'Berjalan pada peranti anda. Masa dan butiran penerbangan anda tidak dihantar ke mana-mana. Hanya gambar peta datang daripada OpenStreetMap.',
 }
 
 const ID: JWords = {
@@ -128,10 +169,27 @@ const ID: JWords = {
   qibla: 'Kiblat di titik itu sekitar {a} derajat dari utara sejati, {b}.', qiblaNote: 'Gunakan peta penerbangan di layar kursi atau tanyakan arahnya kepada awak kabin.',
   startedEarlier: 'Mulai sebelum Anda berangkat', continues: 'Berlanjut setelah Anda mendarat',
   estimateH: 'Tentang waktu ini', estimateP: 'Waktu dihitung untuk setiap kota, dengan metode yang sama seperti aplikasi di sana. Di udara, pesawat diletakkan pada jalur lurus antara dua kota, dan metode kota yang lebih dekat dipakai, jadi waktunya hanya perkiraan dan bisa selisih beberapa menit. Waktunya juga bisa selisih satu dua menit dari jadwal setempat Anda.',
-  travelH: 'Salat saat bepergian', travelP: 'Seorang musafir mungkin memiliki pilihan cara salat yang berbeda, dan para ulama menjelaskan rinciannya secara berbeda, termasuk cara menilai waktu salat di udara. Perencana ini hanya menunjukkan waktu. Silakan tanya ustaz Anda dan ikuti otoritas agama setempat Anda.',
+  travelH: 'Salat saat bepergian', travelP: 'Para ulama menjelaskan rinciannya secara berbeda, termasuk cara menilai waktu salat di udara dan kapan seorang musafir mulai dihitung. Silakan tanya ustaz Anda dan ikuti otoritas agama setempat Anda.',
   appH: 'Bawa bersama Anda', appP: 'Aplikasi Prayer Times Asia gratis, tanpa iklan. Ada layar Perjalanan yang mencantumkan apa yang berubah untuk setiap salat saat Anda bepergian.', appBtn: 'Buka aplikasi web',
   print: 'Cetak atau simpan sebagai PDF', copy: 'Salin tautan rencana ini', copied: 'Tautan disalin', hours: '{a} j', minutes: '{a} mnt',
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
+  nextH: 'Langkah berikutnya', stepsH: 'Rencana Anda berurutan', cdBegins: 'dimulai dalam {a}', cdEnds: 'berakhir dalam {a}', cdStarted: 'Perjalanan Anda sedang berlangsung', days: '{a} hari',
+  schoolH: 'Mazhab Anda', schoolJamak: 'Syafi\'i, Maliki atau Hanbali (qasar dan jamak)', schoolHanafi: 'Hanafi (qasar saja)',
+  startH: 'Anda dihitung musafir', startAirport: 'Dari saya keluar dari kota saya', leaveAt: 'Saya keluar dari kota pada (jam {a})', leaveHint: 'Kosongkan untuk memakai 3 jam sebelum lepas landas.', startTakeoff: 'Dari lepas landas',
+  pairT: 'Salat {a} dan {b} bersama', prayT: 'Salat {a}', pairIn: 'Bersama dalam waktu {a}', untilLine: 'Sampai {a}', winLine: 'Dari {a} sampai {b}', fromLine: 'Dari {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat saat diqasar',
+  earlierNote: 'Salat yang waktunya berakhir sebelum Anda dihitung musafir tidak dicantumkan. Tunaikan salat itu seperti biasa.',
+  notFar: 'Perjalanan ini kurang dari {a} km, jadi pilihan musafir mungkin tidak berlaku. Salat seperti biasa.',
+  noJoinHanafi: 'Dalam mazhab Hanafi seorang musafir mengqasar tetapi tidak menjamak, jadi setiap salat dilakukan pada waktunya sendiri.',
+  settleNote: 'Anda tetap musafir untuk tinggal sampai {a} hari di satu tempat.',
+  planNote: 'Pilihan ini mengikuti aturan musafir yang lazim dan untuk dipastikan oleh ustaz Anda. Untuk mengakhirkan salat ke waktu kedua, niat dibuat saat waktu pertama masih ada. Subuh tidak pernah dijamak.',
+  noStep: 'Tidak ada waktu salat yang jatuh pada perjalanan ini. Kartu salat Anda ada di bawah.', flying: 'Terbang',
+  mapH: 'Rute Anda', mapNote: 'Titik menunjukkan di mana setiap waktu salat dimulai. Jalurnya garis lurus antara kota Anda, jadi hanya perkiraan. Gambar peta berasal dari OpenStreetMap, yang melihat area yang ditampilkan. Jam yang Anda ketik tidak dikirim.',
+  mapAria: 'Peta rute Anda dengan satu titik di mana setiap waktu salat dimulai', pinAirport: 'Salat sebelum lepas landas', pinStop: 'Transit', mapLoading: 'Memuat peta', mapFail: 'Peta tidak dapat dimuat. Rencana Anda masih ada di bawah.',
+  how1H: 'Pilih kota Anda', how1P: 'Dari mana dan ke mana Anda terbang, dan transit jika ada.',
+  how2H: 'Isi jam penerbangan', how2P: 'Pakai jam setempat yang tertera pada tiket Anda.',
+  how3H: 'Lihat setiap salat di perjalanan', how3P: 'Sebelum lepas landas, di udara, saat transit, dan setelah mendarat.',
+  startMine: 'Masukkan penerbangan saya',
+  privacyNote: 'Berjalan di perangkat Anda. Jam dan rincian penerbangan Anda tidak dikirim ke mana pun. Hanya gambar peta yang berasal dari OpenStreetMap.',
 }
 
 export const JOURNEY_WORDS: Record<JLang, JWords> = { en: EN, ms: MS, id: ID }
