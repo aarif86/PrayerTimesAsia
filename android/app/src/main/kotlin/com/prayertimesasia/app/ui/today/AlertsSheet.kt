@@ -421,7 +421,8 @@ private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertC
                         activeContentColor = Palette.primary,
                         inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary,
                         activeBorderColor = Palette.primary.copy(alpha = 0.2f), inactiveBorderColor = Palette.primary.copy(alpha = 0.2f)),
-                    icon = {}) { Text(word, style = Txt.footnoteSemibold, maxLines = 1) }
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp),
+                    icon = {}) { Text(word, style = Txt.footnoteSemibold, maxLines = 1, softWrap = false, textAlign = TextAlign.Center) }
             }
         }
     }
