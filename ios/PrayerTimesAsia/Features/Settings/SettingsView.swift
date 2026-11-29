@@ -778,6 +778,7 @@ private struct PrivacyPage: View {
 
 private struct HelpPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var showGuide = false
 
     var body: some View {
@@ -789,10 +790,12 @@ private struct HelpPage: View {
                 Link(destination: SettingsLinks.faq) {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
                 }
-                Link(destination: SettingsLinks.verify) {
+                Button {
+                    model.usageAction("tapVerify")
+                    openURL(SettingsLinks.verify)
+                } label: {
                     Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
                 }
-                .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapVerify") })
             } footer: {
                 Text(W("phone.settings.quickGuide"))
             }
@@ -829,6 +832,7 @@ private struct PicksPage: View {
 
 struct AboutPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     var body: some View {
         Form {
             Section {
@@ -843,8 +847,10 @@ struct AboutPage: View {
                 Text(W("phone.settings.builtAsia"))
             }
             Section {
-                Link(W("settings.joinTimekeepers"), destination: SettingsLinks.join)
-                    .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapJoin") })
+                Button(W("settings.joinTimekeepers")) {
+                    model.usageAction("tapJoin")
+                    openURL(SettingsLinks.join)
+                }
                 Link(W("settings.instagram"), destination: SettingsLinks.instagram)
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
