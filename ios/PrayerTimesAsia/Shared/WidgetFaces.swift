@@ -159,8 +159,10 @@ struct WidgetDialFace: View {
         ZStack {
             if gold {
                 GoldRing(day: day, now: date, timeZone: snapshot.timeZone, gold: pal.acc)
+                    .shadow(color: pal.acc.opacity(0.55), radius: 7)
             } else {
                 DialRing(day: day, now: date, timeZone: snapshot.timeZone, ink: pal.fg)
+                    .shadow(color: pal.acc.opacity(0.5), radius: 6)
             }
             if let until = target ?? next?.time, let lead {
                 let isNext = title != nil || lead.isNext
@@ -169,11 +171,13 @@ struct WidgetDialFace: View {
                 VStack(spacing: 0) {
                     Text(isNext ? "Next prayer" : "Now \(name)")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
-                    timer.font(.system(size: size * 0.2, weight: .bold, design: .rounded)).monospacedDigit()
+                    timer.font(.system(size: size * 0.22, weight: .heavy, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(gold ? pal.acc : pal.fg)
                         .lineLimit(1).minimumScaleFactor(0.6)
                     Text(isNext ? "until \(name)" : "left")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
                 }
+                .multilineTextAlignment(.center)
                 .frame(width: size * 0.72)
                 .foregroundStyle(pal.fg)
                 .lineLimit(1).minimumScaleFactor(0.7)
@@ -211,6 +215,7 @@ struct WidgetSunHero: View {
                     .lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.horizontal, 10).padding(.vertical, 3)
                     .background(pal.card, in: Capsule())
+                    .shadow(color: pal.acc.opacity(0.35), radius: 5)
             }
         }
     }
@@ -238,10 +243,13 @@ struct WidgetSimpleHero: View {
             if let until = target ?? next?.time {
                 let label = title != nil || lead?.isNext == true ? "in" : "\(snapshot.name(next?.prayer ?? .fajr, at: until)) in"
                 WidgetText.countdown(label, date, until)
-                    .font(.system(size: countSize, weight: .semibold, design: .rounded))
+                    .font(.system(size: countSize, weight: .bold, design: .rounded))
                     .lineLimit(1).minimumScaleFactor(0.7)
+                    .padding(.horizontal, 14).padding(.vertical, 3)
+                    .background(pal.cur, in: Capsule())
             }
         }
+        .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
     }
 }
@@ -280,9 +288,9 @@ struct WidgetHeadlineFace: View {
                 Text("\(snapshot.placeName) \(snapshot.flag)").font(.system(size: 12, weight: .semibold)).opacity(0.9).lineLimit(1)
                 Spacer(minLength: 0)
                 Text(head.title).font(.system(size: medium ? 22 : 26, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
-                Text(time).font(.system(size: medium ? 24 : 28, weight: .light, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(time).font(.system(size: medium ? 26 : 30, weight: .light, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
                 Text(timerInterval: date...max(date, head.target), countsDown: true)
-                    .font(.system(size: 13, weight: .semibold).monospacedDigit()).opacity(0.95)
+                    .font(.system(size: 14, weight: .bold).monospacedDigit()).opacity(0.98)
             }
             .foregroundStyle(.white)
             .padding(14)
@@ -293,11 +301,14 @@ struct WidgetHeadlineFace: View {
                 Text(head.title).font(.system(size: medium ? 28 : 32, weight: .bold, design: .rounded)).foregroundStyle(pal.hero)
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Text(timerInterval: date...max(date, head.target), countsDown: true)
-                    .font(.system(size: medium ? 17 : 19, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: medium ? 18 : 21, weight: .bold, design: .rounded).monospacedDigit())
                     .lineLimit(1).minimumScaleFactor(0.7)
+                    .padding(.horizontal, 14).padding(.vertical, 3)
+                    .background(pal.cur, in: Capsule())
                 Text(time).font(.system(size: 14)).foregroundStyle(pal.fg2)
             }
             .foregroundStyle(pal.fg)
+            .multilineTextAlignment(.center)
             .padding(12)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .sunPath:
@@ -308,6 +319,7 @@ struct WidgetHeadlineFace: View {
                     Spacer(minLength: 0)
                     SunArc(day: day, now: date, ink: pal.fg, line: Color(red: 0.85, green: 0.45, blue: 0.18))
                         .frame(height: medium ? 34 : 42)
+                        .shadow(color: Color(red: 0.95, green: 0.6, blue: 0.25).opacity(0.7), radius: 5)
                 }
             }
             .foregroundStyle(pal.fg)

@@ -80,8 +80,9 @@ struct TimetableView: View {
 
     var body: some View {
         TimetableCard(snapshot: entry.snapshot, date: entry.date, style: entry.style)
+            .widgetScheme(entry.snapshot)
             .containerBackground(for: .widget) {
-                TimetableCard.background(entry.snapshot, at: entry.date, style: entry.style)
+                TimetableCard.background(entry.snapshot, at: entry.date, style: entry.style).widgetScheme(entry.snapshot)
             }
     }
 }
