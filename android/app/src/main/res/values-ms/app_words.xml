@@ -1137,7 +1137,8 @@
     <string name="settings_sendUsNote" formatted="false">Hantar nota kepada kami</string>
     <string name="settings_aboutCredits" formatted="false">Perihal dan penghargaan</string>
     <string name="settings_community" formatted="false">Komuniti</string>
-    <string name="settings_joinTimekeepers" formatted="false">Sertai Timekeepers</string>
+    <string name="settings_joinTimekeepers" formatted="false">Jadi sukarelawan Timekeeper</string>
+    <string name="settings_joinTimekeepersLine" formatted="false">Sukarelawan yang membantu menjaga waktu solat tepat di bandar mereka. Ketik untuk ketahui lebih lanjut dan cara menyertai.</string>
     <string name="settings_instagram" formatted="false">Ikuti kami di Instagram</string>
     <string name="settings_facebook" formatted="false">Ikuti kami di Facebook</string>
     <string name="settings_freeLine" formatted="false">Percuma untuk semua. Tiada versi berbayar.</string>
