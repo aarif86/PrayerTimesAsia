@@ -15,7 +15,7 @@ import { BLESSED_NAME } from '../core/blessed'
 import { EXTRA_TIMES, extraMode } from '../core/extraAlerts'
 import { blessedNote } from '../core/appWords'
 import { earlyMinutes, isAway } from '../core/away'
-import { hasAlarm } from '../core/alertMode'
+import { azanPlays, hasAlarm } from '../core/alertMode'
 import { store } from './store'
 import { tr } from '../core/appWords'
 import { ramadanWord } from '../core/ramadanWords'
@@ -331,7 +331,7 @@ export function scheduleAlerts(): void {
       if (!done) {
         void show(next.title, next.body, next.id, next.silent)
         if (isAlarm(next.id)) playAlarm(store.prefs.alarmSound)
-        else if (next.prayer && store.prefs.azanSound && !next.silent) playAzan(azanUrl(store.prefs.azanVoice, store.prefs.azanFull, next.prayer === 'fajr'))
+        else if (next.prayer && azanPlays(store.prefs, next.prayer) && !next.silent) playAzan(azanUrl(store.prefs.azanVoice, store.prefs.azanFull, next.prayer === 'fajr'))
       }
     }
     scheduleAlerts()

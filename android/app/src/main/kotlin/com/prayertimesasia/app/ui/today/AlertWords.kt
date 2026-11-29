@@ -6,6 +6,7 @@ import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.core.AlarmSound
+import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.AlertMode
 import com.prayertimesasia.core.JumuahLeave
 import com.prayertimesasia.core.NamingStyle
@@ -33,17 +34,39 @@ internal fun appWordsLang(): RamadanContent.Lang = when (LocalConfiguration.curr
 }
 
 @Composable
-internal fun AlertMode.wordTr(): String = when (this) {
-    AlertMode.OFF -> tr(R.string.alerts_modeOff)
-    AlertMode.NOTIFY -> tr(R.string.alerts_modeNotify)
-    AlertMode.ALARM -> tr(R.string.alerts_modeAlarm)
+internal fun AlertMode.wordTr(): String = toChoice().wordTr()
+
+@Composable
+internal fun AlertChoice.wordTr(): String = when (this) {
+    AlertChoice.OFF -> tr(R.string.alerts_modeOff)
+    AlertChoice.NOTIFY -> tr(R.string.alerts_modeNotify)
+    AlertChoice.ALARM -> tr(R.string.alerts_modeAlarm)
+    AlertChoice.AZAN -> tr(R.string.alerts_modeAzan)
 }
 
 @Composable
-internal fun AlertMode.helpTr(): String = when (this) {
-    AlertMode.OFF -> tr(R.string.alerts_helpOff)
-    AlertMode.NOTIFY -> tr(R.string.phone_alerts_helpNotify)
-    AlertMode.ALARM -> tr(R.string.phone_alerts_helpAlarm)
+internal fun AlertChoice.helpTr(): String = when (this) {
+    AlertChoice.OFF -> tr(R.string.alerts_helpOff)
+    AlertChoice.NOTIFY -> tr(R.string.alerts_helpNotify)
+    AlertChoice.ALARM -> tr(R.string.phone_alerts_helpAlarm)
+    AlertChoice.AZAN -> tr(R.string.alerts_helpAzan)
+}
+
+/** Does the phone have an azan to play (recordings or the person's own)? */
+@Composable
+internal fun azanAvailable(): Boolean = com.prayertimesasia.app.alarms.Azan.isAvailable(androidx.compose.ui.platform.LocalContext.current)
+
+/** A plain Off, Notify or Alarm (Friday, extras) as the matching choice. */
+internal fun AlertMode.toChoice(): AlertChoice = when (this) {
+    AlertMode.OFF -> AlertChoice.OFF
+    AlertMode.NOTIFY -> AlertChoice.NOTIFY
+    AlertMode.ALARM -> AlertChoice.ALARM
+}
+
+internal fun AlertChoice.toMode(): AlertMode = when (this) {
+    AlertChoice.OFF -> AlertMode.OFF
+    AlertChoice.ALARM -> AlertMode.ALARM
+    AlertChoice.NOTIFY, AlertChoice.AZAN -> AlertMode.NOTIFY
 }
 
 @Composable

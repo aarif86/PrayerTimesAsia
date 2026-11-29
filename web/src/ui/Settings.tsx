@@ -277,6 +277,7 @@ function LookPage() {
           sub={tr('settings.biggerTextSub')} />
         <ToggleItem label={tr('settings.hour24')} on={p.use24Hour} onChange={(v) => store.update((x) => { x.use24Hour = v })} />
         <ToggleItem label={tr('settings.openingDial')} sub={tr('settings.openingDialSub')} on={p.showOpening} onChange={(v) => store.update((x) => { x.showOpening = v })} />
+        <ToggleItem label={tr('settings.surprises')} sub={tr('settings.surprisesSub')} on={p.littleSurprises} onChange={(v) => store.update((x) => { x.littleSurprises = v })} />
       </Group>
     </>
   )
@@ -423,7 +424,7 @@ function AboutPage() {
         <button class="item" onClick={() => openSheet({ kind: 'credits' })}><span class="label">{tr('settings.sources')}</span><ChevronRight size={16} class="secondary" /></button>
         <a class="item" href={LINKS.newLook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.designLook')}</span><ChevronRight size={16} class="secondary" /></a>
       </Group>
-      <Group title={tr('settings.community')}>
+      <Group title={tr('settings.community')} foot={tr('settings.joinTimekeepersLine')}>
         <a class="item" href={LINKS.join} target="_blank" rel="noopener" onClick={() => store.usageAction('tapJoin')}><span class="label">{tr('settings.joinTimekeepers')}</span><ChevronRight size={16} class="secondary" /></a>
         <a class="item" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.instagram')}</span><ChevronRight size={16} class="secondary" /></a>
         <a class="item" href={LINKS.facebook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.facebook')}</span><ChevronRight size={16} class="secondary" /></a>

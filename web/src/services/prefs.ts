@@ -6,7 +6,7 @@ import type { MasjidLink } from '../core/masjidLink'
 import type { Place } from '../core/place'
 import type { FastMark } from '../core/ramadanContent'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
-import { NAMING_STYLES, OBLIGATORY, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
+import { NAMING_STYLES, OBLIGATORY, PRAYERS, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { cleanAwayMinutes, DEFAULT_AWAY_MINUTES } from '../core/away'
 import {
   ALARM_SOUNDS, DEFAULT_SAHUR_DAYS, PRAYER_ALARM_TIMINGS, SAHUR_DAYS, SAHUR_TIMINGS, WAKE_UP_TIMINGS,
@@ -63,6 +63,8 @@ export interface Preferences {
   awayMinutes: Record<string, number>
   /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings - see services/azan.ts. */
   azanSound: boolean
+  /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
+  quietPrayers: Prayer[]
   /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
   azanFull: boolean
   /** Which azan voice plays (services/azan.ts). Falls back to the first voice in the app. */
@@ -148,8 +150,12 @@ export interface Preferences {
   menuSide: MenuSide
   /** The moving opening screen. Off goes straight to the app; it still shows the first time. */
   showOpening: boolean
+  /** Small quiet touches (a soft glow when the qibla is found, a warm dial at Iftar). Off means none. */
+  littleSurprises: boolean
   /** The quick guide (seven swipe cards) was seen or skipped. Settings opens it again. */
   guideShown: boolean
+  /** The "You are all set" summary was shown once to a new user. */
+  allSetShown: boolean
   /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
   jumuahReminderMinutes: number
   /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */
@@ -196,6 +202,7 @@ export const DEFAULT_PREFS: Preferences = {
   awayReminder: true,
   awayMinutes: { ...DEFAULT_AWAY_MINUTES },
   azanSound: true,
+  quietPrayers: [],
   azanFull: false,
   azanVoice: 'asim',
   musafirThresholdKm: 81,
@@ -250,7 +257,9 @@ export const DEFAULT_PREFS: Preferences = {
   largeText: false,
   menuSide: 'auto',
   showOpening: true,
+  littleSurprises: true,
   guideShown: false,
+  allSetShown: false,
   jumuahReminderMinutes: 0,
   jumuahSession: 'first',
   jumuahLeaveAlarm: false,
@@ -322,6 +331,7 @@ export function decodePreferences(raw: unknown): Preferences {
       if (!Array.isArray(v)) continue
       if (key === 'savedPlaces') (out as unknown as Record<string, unknown>)[key] = v.filter(isPlace)
       else if (key === 'longDaysClosed' || key === 'sourceAwayClosed') (out as unknown as Record<string, unknown>)[key] = v.filter((x) => typeof x === 'string').slice(-30)
+      else if (key === 'quietPrayers') (out as unknown as Record<string, unknown>)[key] = v.filter((x) => typeof x === 'string' && PRAYERS.includes(x as Prayer))
       else if (key === 'sahurDays') (out as unknown as Record<string, unknown>)[key] = SAHUR_DAYS.filter((d) => v.includes(d))
       else (out as unknown as Record<string, unknown>)[key] = v
       continue

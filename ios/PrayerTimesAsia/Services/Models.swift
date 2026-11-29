@@ -114,13 +114,37 @@ enum SahurTiming: String, Codable, CaseIterable, Identifiable, Sendable {
     func date(in day: PrayerDay) -> Date { day.time(.fajr).addingTimeInterval(Double(-minutes) * 60) }
 }
 
+/// The Tahajjud alarm: a second alarm before Subuh, kept apart from the Subuh alarm so someone can have both
+/// (the guided setup, question 3). The older "30 min before Subuh for tahajjud" choice of the Subuh alarm still works.
+enum TahajjudTiming: String, Codable, CaseIterable, Identifiable, Sendable {
+    case fajrMinus30, fajrMinus60
+
+    var id: String { rawValue }
+    var minutes: Int { self == .fajrMinus30 ? 30 : 60 }
+
+    func label(_ naming: NamingStyle) -> String {
+        let fajr = Prayer.fajr.name(naming)
+        return self == .fajrMinus30 ? W("alerts.wakeTahajjud", ["fajr": fajr]) : W("alerts.tahajjud60", ["fajr": fajr])
+    }
+
+    func date(in day: PrayerDay) -> Date { day.time(.fajr).addingTimeInterval(Double(-minutes) * 60) }
+}
+
 /// Alarms for the other four prayers (Subuh has `WakeUpTiming`): for heavy
 /// sleepers, a nap before Asar, or someone who keeps putting a prayer off.
 enum PrayerAlarmTiming: String, Codable, CaseIterable, Identifiable, Sendable {
+    /// A reminder alarm before the prayer begins (the guide's "remind me by alarm"), then at the start and after it.
+    case startMinus60, startMinus30, startMinus15, startMinus5
     case atStart, plus5, plus10, plus15, plus30, endMinus30
 
     var id: String { rawValue }
     static let prayers: [Prayer] = [.dhuhr, .asr, .maghrib, .isha]
+
+    /// The four "before it begins" choices.
+    static let beforeStart: [PrayerAlarmTiming] = [.startMinus60, .startMinus30, .startMinus15, .startMinus5]
+    var isBeforeStart: Bool { PrayerAlarmTiming.beforeStart.contains(self) }
+    /// Minutes before the prayer begins, for the four "before" choices.
+    var minutesBeforeStart: Int? { isBeforeStart ? -minutes : nil }
 
     /// The choices for one prayer. Isyak is open until Subuh, so it has no "before it ends".
     static func choices(for prayer: Prayer) -> [PrayerAlarmTiming] {
@@ -130,6 +154,10 @@ enum PrayerAlarmTiming: String, Codable, CaseIterable, Identifiable, Sendable {
     private var minutes: Int {
         switch self {
         case .atStart, .endMinus30: 0
+        case .startMinus60: -60
+        case .startMinus30: -30
+        case .startMinus15: -15
+        case .startMinus5: -5
         case .plus5: 5
         case .plus10: 10
         case .plus15: 15
@@ -142,6 +170,7 @@ enum PrayerAlarmTiming: String, Codable, CaseIterable, Identifiable, Sendable {
         switch self {
         case .atStart: W("alerts.onTime")
         case .endMinus30: W("alerts.beforeEnds")
+        case .startMinus60, .startMinus30, .startMinus15, .startMinus5: W("common.minBefore", ["n": -minutes])
         default: W("alerts.minAfter", ["n": minutes])
         }
     }
@@ -274,6 +303,9 @@ struct Preferences: Codable, Equatable, Sendable {
     /// Prayer time alerts play the azan (a Subuh azan at Subuh) instead of the
     /// phone's alert sound, when the app has the recordings (see Azan.swift).
     var azanSound = true
+    /// Prayers whose notification stays quiet (a Notification, not the Azan) while the
+    /// azan is on for the others. Empty = the azan plays for every notified prayer, as before.
+    var quietPrayers: Set<Prayer> = []
     /// Full azan instead of the short call (opening takbir only). Fajr always uses the short call.
     var azanFull = false
     /// Which azan voice plays (Azan.swift). Falls back to the first voice in the app.
@@ -313,6 +345,12 @@ struct Preferences: Codable, Equatable, Sendable {
     /// The earlier sahur alarm; nil = off. Rings only on `sahurDays`.
     var sahurAlarm: SahurTiming?
     var sahurDays: Set<SahurDay> = [.ramadan, .monThu]
+    /// The Tahajjud alarm before Subuh; nil = off. Separate from the Subuh alarm.
+    var tahajjudAlarm: TahajjudTiming?
+    /// The guided setup was finished or skipped; the Alerts screen then stops offering it at the top.
+    var alertGuideDone = false
+    /// The Hijri year whose Ramadan card ("Ramadan is here, add reminders?") was answered or closed. 0 = never.
+    var ramadanGuideYear = 0
     /// Alarms for the other prayers; nil = off.
     var dhuhrAlarm: PrayerAlarmTiming?
     var asrAlarm: PrayerAlarmTiming?
@@ -344,7 +382,7 @@ struct Preferences: Codable, Equatable, Sendable {
 
     /// Is any alarm on: Subuh, sahur or one of the other prayers?
     var anyAlarm: Bool {
-        wakeUp != nil || sahurAlarm != nil || PrayerAlarmTiming.prayers.contains { alarm(for: $0) != nil }
+        wakeUp != nil || sahurAlarm != nil || tahajjudAlarm != nil || PrayerAlarmTiming.prayers.contains { alarm(for: $0) != nil }
             || (jumuahLeaveAlarm && jumuahReminderMinutes > 0)
     }
 
@@ -407,10 +445,14 @@ struct Preferences: Codable, Equatable, Sendable {
     var quietTo = 6 * 60
     /// Every alert buzzes only, never a sound.
     var buzzOnly = false
+    /// Prayer notifications may break through Focus and Do Not Disturb (Time Sensitive). On by default; needs the capability in the build.
+    var breakThroughFocus = true
     /// Bigger text everywhere, for older eyes.
     var largeText = false
     /// The moving opening screen. Off goes straight to the app; it still shows the first time.
     var showOpening = true
+    /// Small quiet touches (a line when the qibla is found, a warm word when the Fajr alert is set). Off means none.
+    var littleSurprises = true
     /// The quick guide (swipe cards) was seen or skipped. Settings > Help opens it again.
     var guideShown = false
     /// Fridays: a reminder this many minutes before Jumaat (0 = off).
@@ -475,6 +517,7 @@ struct Preferences: Codable, Equatable, Sendable {
         awayReminder = v(.awayReminder, d.awayReminder)
         awayMinutes = AwayReminder.clean(v(.awayMinutes, d.awayMinutes))
         azanSound = v(.azanSound, d.azanSound)
+        quietPrayers = v(.quietPrayers, d.quietPrayers)
         azanFull = v(.azanFull, d.azanFull)
         azanVoice = v(.azanVoice, d.azanVoice)
         musafirThresholdKm = v(.musafirThresholdKm, d.musafirThresholdKm)
@@ -493,6 +536,9 @@ struct Preferences: Codable, Equatable, Sendable {
         trackerPausedSince = v(.trackerPausedSince, d.trackerPausedSince)
         wakeUp = v(.wakeUp, d.wakeUp)
         sahurAlarm = v(.sahurAlarm, d.sahurAlarm)
+        tahajjudAlarm = v(.tahajjudAlarm, d.tahajjudAlarm)
+        alertGuideDone = v(.alertGuideDone, d.alertGuideDone)
+        ramadanGuideYear = v(.ramadanGuideYear, d.ramadanGuideYear)
         sahurDays = v(.sahurDays, d.sahurDays)
         dhuhrAlarm = v(.dhuhrAlarm, d.dhuhrAlarm)
         asrAlarm = v(.asrAlarm, d.asrAlarm)
@@ -527,8 +573,10 @@ struct Preferences: Codable, Equatable, Sendable {
         if !(0..<1440).contains(quietFrom) { quietFrom = d.quietFrom }
         if !(0..<1440).contains(quietTo) { quietTo = d.quietTo }
         buzzOnly = v(.buzzOnly, d.buzzOnly)
+        breakThroughFocus = v(.breakThroughFocus, d.breakThroughFocus)
         largeText = v(.largeText, d.largeText)
         showOpening = v(.showOpening, d.showOpening)
+        littleSurprises = v(.littleSurprises, d.littleSurprises)
         // Everyone sees the quick guide once, testers who were set up before it came too
         // (new key, so the old "guideSeen" that skipped them is left behind).
         guideShown = v(.guideShown, false)

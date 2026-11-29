@@ -271,6 +271,8 @@ data class Preferences(
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
     /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings. */
     val azanSound: Boolean = true,
+    /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
+    val quietPrayers: Set<Prayer> = emptySet(),
     /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
     val azanFull: Boolean = false,
     /** Which azan voice plays (app Azan.kt). Falls back to the first voice in the app. */
@@ -371,6 +373,8 @@ data class Preferences(
     val largeText: Boolean = false,
     /** The moving opening screen. Off goes straight to the app; it still shows the first time. */
     val showOpening: Boolean = true,
+    /** Small quiet touches (a line when the qibla is found, a warm word when the Fajr alert is set). Off means none. */
+    val littleSurprises: Boolean = true,
     /**
      * The quick guide (swipe cards) was seen or skipped; Settings > Help opens it again.
      * Null until set; anything not true shows it once. A new key (the old one was "guideSeen"),

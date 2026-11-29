@@ -132,6 +132,28 @@ const shots = [
   ['28-journey', { demo: 'travel', style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('button[aria-label^="Musafir"]')],
 ]
 
+// Alerts redesign (slice 3): Azan, Notification, Alarm per prayer in the five looks, light and dark.
+for (const style of ['centre', 'sunPath', 'bands', 'simple', 'gold']) {
+  for (const appearance of ['light', 'dark']) {
+    shots.push([`50-alerts-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-pick[aria-label^="Fajr"]'); await p.waitForTimeout(200)
+      await p.click('.choice-sheet [role=radio]:nth-child(2)'); await p.click('.choice-done'); await p.waitForTimeout(200)
+      await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(200)
+      await p.click('.choice-sheet [role=radio]:nth-child(3)'); await p.click('.choice-done'); await p.waitForTimeout(200)
+      await p.evaluate(() => [...document.querySelectorAll('.sheet h2.group-title')].find((h) => /each prayer|Every prayer|Setiap/i.test(h.textContent ?? ''))?.scrollIntoView())
+    }])
+    shots.push([`52-alerts-sheet-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(500)
+    }])
+    shots.push([`51-alerts-prayer-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-chip, .sheet .mode-row-name'); await p.waitForTimeout(400)
+    }])
+  }
+}
+
 const feed = process.env.FEED_FILE && existsSync(process.env.FEED_FILE) ? readFileSync(process.env.FEED_FILE, 'utf8') : null
 const overpass = readFileSync(join(root, 'scripts/fixtures/overpass-pasir-ris.json'), 'utf8')
 

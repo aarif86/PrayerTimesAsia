@@ -551,6 +551,10 @@ private struct LookPage: View {
                     Text(W("settings.openingDial"))
                     Text(W("settings.openingDialSub"))
                 }
+                Toggle(isOn: $model.prefs.littleSurprises) {
+                    Text(W("settings.surprises"))
+                    Text(W("settings.surprisesSub"))
+                }
             } header: {
                 Text(W("settings.textTime"))
             } footer: {
@@ -849,6 +853,8 @@ struct AboutPage: View {
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
                 Text(W("settings.community"))
+            } footer: {
+                Text(W("settings.joinTimekeepersLine"))
             }
             Section {
                 Link(W("settings.privacyPolicy"), destination: SettingsLinks.privacy)

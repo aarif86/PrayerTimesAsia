@@ -23,7 +23,6 @@ struct NearbyView: View {
     @State private var showAbout = false
     /// Where the bottom panel rests: small (just the search button), half (map and list share the screen, the start), or large.
     @AppStorage("masjidSheetStop") private var stopRaw = SheetStop.half.rawValue
-    @GestureState private var drag: CGFloat = 0
     @State private var suggesting = false
     /// When Near me last found the person, so Suggest a prayer room only offers a recent spot as the room's pin.
     @State private var nearMeAt: Date?
@@ -140,6 +139,18 @@ struct NearbyView: View {
 
     private enum SheetStop: Int, CaseIterable { case small, half, large }
 
+    /// Holds the finger position of the panel drag, apart from the map, and glides back with the same spring when let go.
+    private struct SheetDragHost<Content: View>: View {
+        let committed: CGFloat
+        let minHeight: CGFloat
+        let maxHeight: CGFloat
+        let content: (CGFloat, GestureState<CGFloat>) -> Content
+        @GestureState(resetTransaction: Transaction(animation: .snappy)) private var drag: CGFloat = 0
+        var body: some View {
+            content(min(max(committed - drag, minHeight), maxHeight), $drag)
+        }
+    }
+
     private func sheetHeight(_ stop: SheetStop, total: CGFloat) -> CGFloat {
         switch stop {
         case .small: return min(200, total * 0.3)
@@ -149,7 +160,7 @@ struct NearbyView: View {
     }
 
     /// The bottom panel. Drag the handle area up or down (or tap it) to give the map or the list more room.
-    private func sheet(list: [PrayerSpace], now: Date, height: CGFloat, total: CGFloat) -> some View {
+    private func sheet(list: [PrayerSpace], now: Date, height: CGFloat, total: CGFloat, drag: GestureState<CGFloat>) -> some View {
         VStack(spacing: 0) {
             VStack(spacing: 0) {
                 LookStrip(look: look, p: p)
@@ -161,8 +172,9 @@ struct NearbyView: View {
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .top)
                 .contentShape(Rectangle())
                 .gesture(
-                    DragGesture(minimumDistance: 4)
-                        .updating($drag) { v, state, _ in state = v.translation.height }
+                    // Global space: the handle itself moves while dragging, so a local space made the drag feed back on itself and shake.
+                    DragGesture(minimumDistance: 4, coordinateSpace: .global)
+                        .updating(drag) { v, state, _ in state = v.translation.height }
                         .onEnded { v in
                             let target = sheetHeight(stop, total: total) - v.predictedEndTranslation.height
                             let best = SheetStop.allCases.min { abs(sheetHeight($0, total: total) - target) < abs(sheetHeight($1, total: total) - target) } ?? .half
@@ -228,14 +240,18 @@ struct NearbyView: View {
         return AnyView(GeometryReader { geo in
             let total = geo.size.height
             let committed = sheetHeight(stop, total: total)
-            let live = min(max(committed - drag, sheetHeight(.small, total: total)), sheetHeight(.large, total: total))
             ZStack(alignment: .bottom) {
                 VStack(spacing: 0) {
                     map(list).frame(height: max(total - committed + overlap, 140))
                     Spacer(minLength: 0)
                 }
                 .animation(.snappy, value: stopRaw)
-                sheet(list: list, now: now, height: live, total: total)
+                // The drag lives inside this little holder, so moving the panel never rebuilds the map.
+                SheetDragHost(committed: committed,
+                              minHeight: sheetHeight(.small, total: total),
+                              maxHeight: sheetHeight(.large, total: total)) { live, drag in
+                    sheet(list: list, now: now, height: live, total: total, drag: drag)
+                }
             }
         })
     }

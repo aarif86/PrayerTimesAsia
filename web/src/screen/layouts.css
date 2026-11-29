@@ -11,7 +11,7 @@
 }
 .scr-look-surau.scr-light, .lay-look-surau.scr-light {
   --bg: #fbf6ea; --panel: #fffdf7; --glass: rgba(255, 253, 247, 0.95); --glass-strong: #fffdf7; --fg: #151a45; --fg2: rgba(21, 26, 69, 0.7); --fg3: rgba(21, 26, 69, 0.62);
-  --accent: #a87b1c; --gold: #a87b1c; --fill: rgba(21, 26, 69, 0.06); --stroke: rgba(21, 26, 69, 0.12);
+  --accent: #a87b1c; --gold: #a87b1c; --gold-ink: #8a5a00; --accent-ink: #8a5a00; --fill: rgba(21, 26, 69, 0.06); --stroke: rgba(21, 26, 69, 0.12);
   --t-fajr: #8a620d; --t-sunrise: #8a620d; --t-dhuhr: #8a620d; --t-asr: #8a620d; --t-maghrib: #8a620d; --t-isha: #8a620d;
 }
 /* Calm Gold is flat navy or warm white with one gold accent: the next prayer gets a gold outline. */
@@ -247,7 +247,7 @@
 .lay-look-simple .lay-row.on { background: color-mix(in srgb, var(--tint) 20%, transparent); box-shadow: inset 0 0 0 2px var(--tint); }
 /* Dark Simple look: a lighter tint keeps the current prayer name readable (Maghrib red was 4.16:1). */
 .lay-look-simple .lay-row.on .scr-name { color: color-mix(in srgb, var(--tint) 60%, #fff); }
-.lay-look-simple.scr-light .lay-row.on .scr-name { color: color-mix(in srgb, var(--tint) 78%, #000); }
+.lay-look-simple.scr-light .lay-row.on .scr-name { color: color-mix(in srgb, var(--tint) 62%, #000); }
 .lay-look-simple .lay-times { gap: calc(var(--u) * 0.5); }
 .lay-look-surau .lay-times { gap: calc(var(--u) * 0.3); }
 .lay-look-surau .lay-row.on { background: var(--fill); box-shadow: inset 0 0 0 calc(var(--u) * 0.18) var(--gold); color: var(--fg); }
