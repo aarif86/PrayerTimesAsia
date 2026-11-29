@@ -44,7 +44,7 @@ enum class BlessedTime(val raw: String) {
          */
         fun compute(day: PrayerDay, nextDay: PrayerDay, coordinates: Coordinates, isRamadan: Boolean): List<Pair<BlessedTime, Instant>> {
             val out = mutableListOf<Pair<BlessedTime, Instant>>()
-            if (isRamadan) out += IMSAK to day.time(Prayer.FAJR).minusSeconds(10 * 60)
+            if (isRamadan) out += IMSAK to day.fajrAsCalculated.minusSeconds(10 * 60)
             val noon = Falak.solarNoon(day.year, day.month, day.day, coordinates.longitude)
             Falak.time(4.5, noon, coordinates, afternoon = false)?.let { dhuha ->
                 out += DHUHA to roundUp(maxOf(dhuha, day.time(Prayer.SUNRISE)))

@@ -19,6 +19,7 @@ import { daysToRamadan } from './Ramadan'
 
 import { VERSION } from './version'
 import { APP_LANGUAGE_LABEL, appearanceLabel, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
+import { cleanNudges, NUDGE_MAX, NUDGE_PRAYERS } from '../core/nudge'
 export { VERSION }
 
 
@@ -222,6 +223,28 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
             onChange={(v) => store.update((x) => { x.jakimZoneOverride = v === 'auto' ? null : v })} />
         )}
       </Group>
+
+      {s.nudgeAvailable && (
+        <Group title={tr('nudge.title')} foot={tr('nudge.foot')}>
+          {NUDGE_PRAYERS.map((pr) => {
+            const v = p.prayerNudge?.[pr] ?? 0
+            const set = (n: number) => store.update((x) => { x.prayerNudge = cleanNudges({ ...x.prayerNudge, [pr]: n }) })
+            return (
+              <div class="item">
+                <span class="label">{s.name(pr)}</span>
+                <span class="value">{v === 0 ? tr('nudge.zero') : tr('nudge.min', { n: `${v > 0 ? '+' : '\u2212'}${Math.abs(v)}` })}</span>
+                <span class="stepper">
+                  <button aria-label={tr('nudge.earlier', { name: s.name(pr) })} disabled={v <= -NUDGE_MAX} onClick={() => set(v - 1)}>−</button>
+                  <button aria-label={tr('nudge.later', { name: s.name(pr) })} disabled={v >= NUDGE_MAX} onClick={() => set(v + 1)}>+</button>
+                </span>
+              </div>
+            )
+          })}
+          {Object.keys(cleanNudges(p.prayerNudge)).length > 0 && (
+            <button class="item" onClick={() => store.update((x) => { x.prayerNudge = {} })}><span class="label">{tr('nudge.reset')}</span></button>
+          )}
+        </Group>
+      )}
 
       <Group title={tr('settings.dates')} foot={tr('settings.hijriFoot')}>
         <div class="item">

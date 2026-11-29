@@ -443,6 +443,29 @@ private struct PrayerTimesPage: View {
                 Text(W("settings.calcFootShort"))
             }
 
+            if model.nudgeAvailable {
+                Section {
+                    ForEach(Nudge.prayers) { prayer in
+                        let value = model.prefs.prayerNudge[prayer.rawValue] ?? 0
+                        Stepper(value: Binding(
+                            get: { model.prefs.prayerNudge[prayer.rawValue] ?? 0 },
+                            set: { model.prefs.prayerNudge = Nudge.clean(model.prefs.prayerNudge.merging([prayer.rawValue: $0]) { $1 }) }
+                        ), in: -Nudge.maxMinutes...Nudge.maxMinutes) {
+                            LabeledContent(prayer.name(model.naming),
+                                           value: value == 0 ? W("nudge.zero") : W("nudge.min", ["n": Nudge.label(value)]))
+                        }
+                        .accessibilityLabel(prayer.name(model.naming))
+                    }
+                    if !model.prefs.prayerNudge.isEmpty {
+                        Button(W("nudge.reset")) { model.prefs.prayerNudge = [:] }
+                    }
+                } header: {
+                    Text(W("nudge.title"))
+                } footer: {
+                    Text(W("nudge.foot"))
+                }
+            }
+
             Section {
                 Stepper(value: $model.prefs.hijriAdjustment, in: -2...2) {
                     LabeledContent(W("settings.hijriDate"),
