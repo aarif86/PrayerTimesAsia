@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { planJourney, between, stepsOf, pathPoints, type Leg, type Stop } from '../src/core/journeyPlan'
+import { planJourney, between, stepsOf, pathPoints, travelPlan, type Leg, type Stop } from '../src/core/journeyPlan'
 import { CITIES } from '../src/services/cities'
 import { profileFor, profileMethod } from '../src/core/regions'
 import { zonedTime } from '../src/core/tz'
@@ -67,5 +67,25 @@ describe('journey planner', () => {
     const tok = { latitude: 35.7, longitude: 139.7 }, lax = { latitude: 34, longitude: -118.4 }
     const pts = pathPoints(tok, lax)
     for (let i = 1; i < pts.length; i++) expect(Math.abs(pts[i][1] - pts[i - 1][1])).toBeLessThan(30)
+  })
+
+  it('travel plan: Maghrib and Isha can be joined on an evening flight, Hanafi never joins', () => {
+    const leg: Leg = { from: SIN, to: LON, departMs: zonedTime(2027, 3, 10, 19, 30, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 11, 1, 25, 0, LON.tz) }
+    const tp = travelPlan([leg], { jamak: true, from: 'airport' })
+    expect(tp.far).toBe(true)
+    const pair = tp.items.find((i) => i.prayers[0] === 'maghrib')!
+    expect(pair.prayers).toEqual(['maghrib', 'isha'])
+    expect(pair.rakaat).toEqual([3, 2])
+    expect(pair.late!.fromMs).toBeGreaterThanOrEqual(pair.early.toMs)
+    const h = travelPlan([leg], { jamak: false, from: 'airport' })
+    expect(h.items.every((i) => i.prayers.length === 1 && i.late === null)).toBe(true)
+  })
+  it('travel plan: a short trip is not far enough, no shortening or joining', () => {
+    const KUL = stop('MY', 'Kuala Lumpur')
+    const leg: Leg = { from: SIN, to: KUL, departMs: zonedTime(2027, 3, 10, 19, 30, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 20, 30, 0, KUL.tz) }
+    const tp = travelPlan([leg], { jamak: true, from: 'airport' })
+    expect(tp.far).toBe(true)
+    const near: Leg = { from: SIN, to: stop('SG', 'Singapore City'), departMs: leg.departMs, arriveMs: leg.arriveMs }
+    expect(travelPlan([near], { jamak: true, from: 'airport' }).far).toBe(false)
   })
 })

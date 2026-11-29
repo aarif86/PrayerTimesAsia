@@ -2,7 +2,7 @@
  * Journey Prayer Planner, the page's own script. Runs in the visitor's browser only. Nothing is sent anywhere.
  * Bundled into the page by scripts/build-journey-planner.ts.
  */
-import { planJourney, stepsOf, whereAt, type Leg, type PrayerRun, type Step, type Stop } from '../src/core/journeyPlan'
+import { FAR_KM, planJourney, stepsOf, travelPlan, whereAt, type Leg, type PlanItem, type PrayerRun, type Step, type Stop, type TravelOpts, type TravelPlan } from '../src/core/journeyPlan'
 import { qiblaBearing } from '../src/core/geo'
 import { FALLBACK_PROFILE, profileFor, profileMethod } from '../src/core/regions'
 import { CITIES, searchCities } from '../src/services/cities'
@@ -17,6 +17,7 @@ const MAXLEGS = 4
 
 interface LegState { from: Place | null; to: Place | null; depart: string; arrive: string }
 let legs: LegState[] = [{ from: null, to: null, depart: '', arrive: '' }]
+let opts: TravelOpts = { jamak: true, from: 'airport' }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const fill = (s: string, ...v: string[]) => s.replace(/\{([a-d])\}/g, (_, k: string) => v['abcd'.indexOf(k)] ?? '')
@@ -79,6 +80,12 @@ function render() {
       <button type="button" class="btn o" id="ex">${esc(W.example)}</button>
       <button type="button" class="btn o" id="clr">${esc(W.clear)}</button>
     </div>
+    <fieldset class="opts"><legend>${esc(W.schoolH)}</legend>
+      <label class="rd"><input type="radio" name="sch" value="j"${opts.jamak ? ' checked' : ''}> ${esc(W.schoolJamak)}</label>
+      <label class="rd"><input type="radio" name="sch" value="h"${opts.jamak ? '' : ' checked'}> ${esc(W.schoolHanafi)}</label></fieldset>
+    <fieldset class="opts"><legend>${esc(W.startH)}</legend>
+      <label class="rd"><input type="radio" name="st" value="a"${opts.from === 'airport' ? ' checked' : ''}> ${esc(W.startAirport)}</label>
+      <label class="rd"><input type="radio" name="st" value="t"${opts.from === 'takeoff' ? ' checked' : ''}> ${esc(W.startTakeoff)}</label></fieldset>
     <div id="pre" class="mapbox" hidden><h2>${esc(W.mapH)}</h2><div class="map"></div></div>
     <p id="err" class="err" role="alert" hidden></p>
     <button type="submit" class="btn go">${esc(W.show)}</button>
@@ -138,6 +145,10 @@ function wire() {
   root.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.addEventListener('click', () => { legs.splice(Number(b.dataset.rm), 1); chain(); render() }))
   root.querySelector('#clr')!.addEventListener('click', () => { legs = [{ from: null, to: null, depart: '', arrive: '' }]; history.replaceState(null, '', location.pathname); render() })
   root.querySelector('#ex')!.addEventListener('click', example)
+  root.querySelectorAll<HTMLInputElement>('input[name=sch],input[name=st]').forEach((r) => r.addEventListener('change', () => {
+    if (r.name === 'sch') opts = { ...opts, jamak: r.value === 'j' }; else opts = { ...opts, from: r.value === 'a' ? 'airport' : 'takeoff' }
+    if (root.querySelector('#out .res')) show(false)
+  }))
   root.querySelector('#f')!.addEventListener('submit', (e) => { e.preventDefault(); show(true) })
 }
 
@@ -266,32 +277,48 @@ function updatePreview() {
 }
 
 // ---- action line and countdown ----------------------------------------------------------------------------------------
-function stepText(ls: Leg[], s: Step): string {
-  const name = W.names[s.prayer]
-  if (s.kind === 'airport') return fill(W.stepAirport, name, clock(s.atMs, ls[0].from.tz))
-  if (s.kind === 'layover') return fill(W.stepLayover, name, s.stop!.name)
-  const base = s.relMs < 60000 ? (s.rel === 'afterTakeoff' ? W.stepTakeoff : W.stepLand)
-    : s.rel === 'afterTakeoff' ? W.stepAfter : W.stepBefore
-  return fill(base, name, dur(s.relMs)) + (s.onlyInAir ? W.stepOnlyAir : '')
-}
-function cdText(ms: number): string {
-  if (ms >= 48 * 3_600_000) return fill(W.cdDays, String(Math.floor(ms / 86_400_000)))
-  return fill(W.cdIn, dur(Math.max(ms, 60000)))
+function cdText(ms: number, begins: boolean): string {
+  const d = ms >= 48 * 3_600_000 ? fill(W.days, String(Math.floor(ms / 86_400_000))) : dur(Math.max(ms, 60000))
+  return fill(begins ? W.cdBegins : W.cdEnds, d)
 }
 let tick = 0
 
-function heroHtml(ls: Leg[], steps: Step[], now: number): string {
-  if (!steps.length) return `<p class="act">${esc(W.noStep)}</p>`
-  const nextI = steps.findIndex((s) => s.atMs > now)
-  const cur = steps[nextI >= 0 ? nextI : 0]
-  const cd = nextI >= 0 ? `<span class="cd" id="cd" data-at="${cur.atMs}">${esc(cdText(cur.atMs - now))}</span>` : `<span class="cd">${esc(W.cdStarted)}</span>`
-  const ends = (s: Step) => esc(fill(W.stepEnds, whereClock(ls, s.endMs)))
-  const begins = (s: Step) => s.kind === 'airport' ? '' : `${esc(W.begins)} ${esc(whereClock(ls, s.beginMs))}<br>`
+const names = (it: PlanItem) => it.prayers.map((p) => W.names[p])
+const itemTitle = (it: PlanItem) => it.prayers.length === 2 ? fill(W.pairT, ...names(it)) : fill(W.prayT, names(it)[0])
+const rakaatText = (it: PlanItem) => it.prayers.map((p, i) => fill(W.rk, W.names[p], String(it.rakaat[i]))).join(' · ')
+const winText = (ls: Leg[], w: { fromMs: number; toMs: number }, started: boolean) =>
+  started ? fill(W.untilLine, whereClock(ls, w.toMs)) : fill(W.winLine, whereClock(ls, w.fromMs), whereClock(ls, w.toMs))
+/** The moment the countdown points at: the next window to begin, or the one in force that ends first. */
+function target(it: PlanItem, now: number): { at: number; begins: boolean } | null {
+  for (const w of [it.early, it.late]) {
+    if (!w) continue
+    if (w.fromMs > now) return { at: w.fromMs, begins: true }
+    if (w.toMs > now) return { at: w.toMs, begins: false }
+  }
+  return null
+}
+const nextIndex = (items: PlanItem[], now: number) => items.findIndex((it) => target(it, now))
+
+function optionLines(ls: Leg[], it: PlanItem): string {
+  if (it.prayers.length === 1) return `<p class="sub">${esc(winText(ls, it.early, it.startedBefore))}</p>`
+  return `<div class="opt"><b>${esc(fill(W.pairIn, W.names[it.prayers[0]]))}</b><span>${esc(winText(ls, it.early, it.startedBefore))}</span></div>
+    <div class="opt"><b>${esc(fill(W.pairIn, W.names[it.prayers[1]]))}</b><span>${esc(winText(ls, it.late!, false))}</span></div>`
+}
+
+function heroHtml(ls: Leg[], tp: TravelPlan, now: number): string {
+  const items = tp.items
+  const far = tp.far ? '' : `<p class="note">${esc(fill(W.notFar, String(FAR_KM)))}</p>`
+  if (!items.length) return `<p class="act">${esc(W.noStep)}</p>${far}`
+  const ni = nextIndex(items, now)
+  const cur = items[ni >= 0 ? ni : 0]
+  const tg = ni >= 0 ? target(cur, now) : null
+  const cd = tg ? `<span class="cd" id="cd" data-at="${tg.at}" data-b="${tg.begins ? 1 : 0}">${esc(cdText(tg.at - now, tg.begins))}</span>` : `<span class="cd">${esc(W.cdStarted)}</span>`
+  const rest = items.map((it, i) => ({ it, i }))
   return `<div class="herotop"><span class="lblx">${esc(W.nextH)}</span>${cd}</div>
-    <p class="act" style="--pc:${COLORS[cur.prayer]}">${esc(stepText(ls, cur))}</p>
-    <p class="sub">${begins(cur)}${ends(cur)}</p>
-    ${steps.length > 1 ? `<h3 class="stepsh">${esc(W.stepsH)}</h3>` : ''}
-    ${steps.length > 1 ? `<ol class="steps">${steps.map((s, i) => `<li class="${i === (nextI >= 0 ? nextI : 0) ? 'on' : ''}" style="--pc:${COLORS[s.prayer]}"><span class="dot" aria-hidden="true"></span><span>${esc(stepText(ls, s))}<small>${esc(s.kind === 'airport' ? fill(W.stepEnds, whereClock(ls, s.endMs)) : stamp(s.beginMs, ls[s.leg].from.tz) + (s.kind === 'air' ? ` · ${clock(s.beginMs, ls[s.leg].to.tz)} ${ls[s.leg].to.name}` : ''))}</small></span></li>`).join('')}</ol>` : ''}`
+    <p class="act" style="--pc:${COLORS[cur.prayers[cur.prayers.length - 1]]}">${esc(itemTitle(cur))}</p>
+    ${optionLines(ls, cur)}
+    ${tp.far ? `<p class="rkl">${esc(rakaatText(cur))}</p>` : ''}${far}
+    ${items.length > 1 ? `<h3 class="stepsh">${esc(W.stepsH)}</h3><ol class="steps">${rest.map(({ it, i }) => `<li class="${i === (ni >= 0 ? ni : 0) ? 'on' : ''}" style="--pc:${COLORS[it.prayers[it.prayers.length - 1]]}"><span class="dot" aria-hidden="true"></span><span>${esc(itemTitle(it))}${tp.far ? `<small>${esc(rakaatText(it))}</small>` : ''}<small>${esc(it.prayers.length === 2 ? `${fill(W.pairIn, W.names[it.prayers[0]])} · ${winText(ls, it.early, it.startedBefore)}` : winText(ls, it.early, it.startedBefore))}</small>${it.late ? `<small>${esc(`${fill(W.pairIn, W.names[it.prayers[1]])} · ${winText(ls, it.late, false)}`)}</small>` : ''}</span></li>`).join('')}</ol>` : ''}`
 }
 
 // ---- the results -------------------------------------------------------------------------------------------------------
@@ -357,41 +384,44 @@ function show(scroll: boolean) {
   const plan = planJourney(ls)
   const total = plan.arriveMs - plan.departMs
   const steps = stepsOf(ls, plan)
+  const tp = travelPlan(ls, opts)
   out.innerHTML = `<section class="res">
-    <div class="hero" id="hero" aria-live="off">${heroHtml(ls, steps, Date.now())}</div>
+    <div class="hero" id="hero" aria-live="off">${heroHtml(ls, tp, Date.now())}</div>
     <p class="sum">${esc(fill(W.summary, dur(plan.airMs), dur(total)))}</p>
     <div class="mapbox"><h2>${esc(W.mapH)}</h2><div class="map" id="rmap"></div><p class="note">${esc(W.mapNote)}</p></div>
     <h2>${esc(W.picH)}</h2>${picture(ls, plan.runs, plan.departMs, plan.arriveMs)}
     <h2>${esc(W.prayersH)}</h2>${plan.runs.map((r) => card(ls, r)).join('')}
     <div class="row noprint"><button type="button" class="btn o" id="pr">${esc(W.print)}</button><button type="button" class="btn o" id="cp">${esc(W.copy)}</button></div>
+    <div class="card"><h2>${esc(W.travelH)}</h2><p>${esc(W.planNote)}</p><p>${esc(W.travelP)}</p>${opts.jamak ? '' : `<p>${esc(W.noJoinHanafi)}</p>`}<p>${esc(fill(W.settleNote, opts.jamak ? '3' : '15'))}</p></div>
     <div class="card"><h2>${esc(W.estimateH)}</h2><p>${esc(W.estimateP)}</p></div>
-    <div class="card"><h2>${esc(W.travelH)}</h2><p>${esc(W.travelP)}</p></div>
     <div class="card cta"><h2>${esc(W.appH)}</h2><p>${esc(W.appP)}</p><a class="btn" href="${esc(document.body.dataset.app ?? '/app/')}">${esc(W.appBtn)}</a></div>
   </section>`
   root.querySelector<HTMLElement>('#pre')!.hidden = true
   drawMapInto(out.querySelector<HTMLElement>('#rmap')!, ls, steps)
   clearInterval(tick)
-  let shownNext = steps.findIndex((s) => s.atMs > Date.now())
+  let shownNext = nextIndex(tp.items, Date.now())
   tick = window.setInterval(() => {
     const hero = document.getElementById('hero')
     if (!hero) { clearInterval(tick); return }
     const now = Date.now()
-    const n = steps.findIndex((s) => s.atMs > now)
-    if (n !== shownNext) { shownNext = n; hero.innerHTML = heroHtml(ls, steps, now) }
-    else { const c = hero.querySelector<HTMLElement>('#cd'); if (c) c.textContent = cdText(Number(c.dataset.at) - now) }
+    const n = nextIndex(tp.items, now)
+    const c = hero.querySelector<HTMLElement>('#cd')
+    if (n !== shownNext || (c && Number(c.dataset.at) <= now)) { shownNext = n; hero.innerHTML = heroHtml(ls, tp, now) }
+    else if (c) c.textContent = cdText(Number(c.dataset.at) - now, c.dataset.b === '1')
   }, 30000)
   out.querySelector('#pr')!.addEventListener('click', () => window.print())
   out.querySelector('#cp')!.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement
     try { await navigator.clipboard.writeText(location.href); b.textContent = W.copied } catch { b.textContent = location.href }
   })
-  try { history.replaceState(null, '', '#p=' + encodeURIComponent(JSON.stringify(legs.map((l) => [l.from!.id, l.to!.id, l.depart, l.arrive])))) } catch { /* ignore */ }
+  try { history.replaceState(null, '', '#p=' + encodeURIComponent(JSON.stringify(legs.map((l) => [l.from!.id, l.to!.id, l.depart, l.arrive]))) + `&o=${opts.jamak ? 'j' : 'h'}${opts.from === 'airport' ? 'a' : 't'}`) } catch { /* ignore */ }
   if (scroll) out.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 // ---- start -------------------------------------------------------------------------------------------------------------
 function restore() {
-  const m = /^#p=(.+)$/.exec(location.hash)
+  const m = /^#p=([^&]+)(?:&o=([jh])([at]))?$/.exec(location.hash)
+  if (m?.[2]) opts = { jamak: m[2] === 'j', from: m[3] === 'a' ? 'airport' : 'takeoff' }
   if (!m) return false
   try {
     const rows = JSON.parse(decodeURIComponent(m[1])) as [string, string, string, string][]

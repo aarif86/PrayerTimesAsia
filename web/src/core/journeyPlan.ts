@@ -1,4 +1,5 @@
 import { compute, type Coordinates } from './engine'
+import { distanceKm } from './geo'
 import { isRamadan } from './hijri'
 import type { CalculationMethod } from './methods'
 import type { AsrSchool, Prayer } from './prayer'
@@ -114,7 +115,7 @@ export function stateAt(legs: Leg[], t: number): Prayer {
 const forward = (from: Prayer, to: Prayer) => (ORDER.indexOf(to) - ORDER.indexOf(from) + 6) % 6
 
 /** Walks the whole trip (24 hours either side) and returns each prayer time period in order. */
-function runsOver(legs: Leg[], t0: number, t1: number): { prayer: Prayer; startMs: number; endMs: number }[] {
+export function runsOver(legs: Leg[], t0: number, t1: number): { prayer: Prayer; startMs: number; endMs: number }[] {
   const out: { prayer: Prayer; startMs: number; endMs: number }[] = []
   let cur = stateAt(legs, t0)
   let runStart = t0
@@ -240,4 +241,63 @@ export function pathPoints(a: Coordinates, b: Coordinates, n = 48): [number, num
     pts.push([c.latitude, lon])
   }
   return pts
+}
+
+/**
+ * What a traveller can do, prayer by prayer (rukhsah). Guidance for the ustaz to confirm, not a fatwa.
+ * Shortening (qasar): Dhuhr, Asr and Isha go from 4 to 2 rakaat. Fajr stays 2, Maghrib stays 3.
+ * Combining (jamak, not in the Hanafi school): Dhuhr with Asr and Maghrib with Isha, either together in the first
+ * prayer's time (taqdim) or together in the second prayer's time (ta'khir). Fajr is never combined.
+ * For delaying (ta'khir) the traveller must already count as a traveller before the first time ends.
+ */
+export interface TravelOpts {
+  /** True for schools that allow combining (Shafi'i, Maliki, Hanbali). False for Hanafi. */
+  jamak: boolean
+  /** When the traveller starts to count: about 3 hours before takeoff ('airport') or at takeoff. */
+  from: 'airport' | 'takeoff'
+}
+export interface Win { fromMs: number; toMs: number }
+export interface PlanItem {
+  prayers: Prayer[]
+  /** For a pair, together in the first prayer's time (taqdim). For a single prayer, its time. */
+  early: Win
+  /** For a pair, together in the second prayer's time (ta'khir). */
+  late: Win | null
+  rakaat: number[]
+  /** True when the window already began before the traveller starts to count. */
+  startedBefore: boolean
+}
+export interface TravelPlan { items: PlanItem[]; far: boolean; km: number; startMs: number }
+
+export const AIRPORT_LEAD_MS = 3 * HOUR
+export const FAR_KM = 81
+const FULL: Record<string, number> = { fajr: 2, dhuhr: 4, asr: 4, maghrib: 3, isha: 4 }
+
+export function travelPlan(legs: Leg[], opts: TravelOpts): TravelPlan {
+  const dep = legs[0].departMs, arr = legs[legs.length - 1].arriveMs
+  const startMs = opts.from === 'takeoff' ? dep : dep - AIRPORT_LEAD_MS
+  const km = Math.max(...legs.map((l) => distanceKm(legs[0].from.coords, l.to.coords)))
+  const far = km >= FAR_KM
+  const joins = opts.jamak && far
+  const runs = runsOver(legs, dep - 24 * HOUR, arr + 24 * HOUR).filter((r) => r.prayer !== 'sunrise')
+  const rk = (p: Prayer) => (far && (p === 'dhuhr' || p === 'asr' || p === 'isha') ? 2 : FULL[p])
+  const used = new Set<number>()
+  const items: PlanItem[] = []
+  runs.forEach((r, i) => {
+    if (used.has(i) || r.endMs <= startMs || r.startMs >= arr) return
+    const next = runs[i + 1]
+    const pairWith = r.prayer === 'dhuhr' ? 'asr' : r.prayer === 'maghrib' ? 'isha' : null
+    if (joins && pairWith && next && next.prayer === pairWith) {
+      used.add(i + 1)
+      items.push({
+        prayers: [r.prayer, next.prayer],
+        early: { fromMs: Math.max(r.startMs, startMs), toMs: r.endMs },
+        late: { fromMs: next.startMs, toMs: next.endMs },
+        rakaat: [rk(r.prayer), rk(next.prayer)], startedBefore: r.startMs <= startMs,
+      })
+      return
+    }
+    items.push({ prayers: [r.prayer], early: { fromMs: Math.max(r.startMs, startMs), toMs: r.endMs }, late: null, rakaat: [rk(r.prayer)], startedBefore: r.startMs <= startMs })
+  })
+  return { items, far, km, startMs }
 }

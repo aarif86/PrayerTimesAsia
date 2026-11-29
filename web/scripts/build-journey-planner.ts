@@ -94,6 +94,13 @@ const EXTRA = `
   .cd{font-weight:900;font-size:1.05rem;color:#1b1230;background:linear-gradient(135deg,#f2c063,#f39a4a);border-radius:999px;padding:5px 14px}
   .act{font-size:1.5rem;line-height:1.25;font-weight:900;margin:10px 0 6px;padding-left:14px;border-left:6px solid var(--pc,var(--gold))}
   .hero .sub{color:var(--muted);font-size:.92rem;margin:0 0 4px}
+  fieldset.opts{border:1px solid var(--line);border-radius:var(--radius);padding:8px 16px 10px;margin:12px 0}
+  fieldset.opts legend{font-weight:800;padding:0 8px;color:var(--gold)}
+  label.rd{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--text);font-size:.95rem;margin:6px 0;cursor:pointer}
+  label.rd input{margin-top:4px;accent-color:#f2c063;width:18px;height:18px}
+  .opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--night)}
+  .opt b{color:var(--gold)}.opt span{font-size:.95rem}
+  .rkl{font-size:.9rem;font-weight:700;margin:6px 0}
   .stepsh{font-size:1rem;margin:16px 0 6px}
   .steps{list-style:none;margin:0;padding:0}
   .steps li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);opacity:.78}.steps li.on{opacity:1;font-weight:700}
