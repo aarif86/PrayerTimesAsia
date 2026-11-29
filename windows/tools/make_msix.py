@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Packs the built Windows app as an unsigned .msix for the Microsoft Store.
+
+    python windows/tools/make_msix.py            (run on Windows, after `tauri build`)
+
+The Store signs the package itself, so nothing needs a certificate from us.
+The identity values come from Partner Center. Until they are set (repository
+variables MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_DISPLAY)
+the package carries placeholders and is only good for checking the layout.
+"""
+import glob, os, pathlib, re, shutil, subprocess, sys
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+EXE = ROOT / "src-tauri/target/release/prayer-times-asia-windows.exe"
+OUT = ROOT / "dist"
+STAGE = OUT / "msix-stage"
+
+identity = os.environ.get("MSSTORE_IDENTITY_NAME") or "NasarPteLtd.PrayerTimesAsia"
+publisher = os.environ.get("MSSTORE_PUBLISHER") or "CN=00000000-0000-0000-0000-000000000000"
+publisher_display = os.environ.get("MSSTORE_PUBLISHER_DISPLAY") or "Nasar Pte Ltd"
+version = re.search(r'"version":\s*"(\d+)\.(\d+)\.(\d+)"', (ROOT / "src-tauri/tauri.conf.json").read_text()).groups()
+# The Store keeps the last part of the version for itself, it must be 0.
+version4 = ".".join(version) + ".0"
+
+if not EXE.exists():
+    sys.exit(f"Build the app first (npx tauri build). Not found: {EXE}")
+
+shutil.rmtree(STAGE, ignore_errors=True)
+(STAGE / "Assets").mkdir(parents=True)
+shutil.copy(EXE, STAGE / EXE.name)
+
+# Logos from the app icon, on the app's navy where the shape is not square.
+icon = Image.open(ROOT / "src-tauri/icons/icon.png").convert("RGBA")
+def logo(name, w, h, scale=0.8):
+    side = int(min(w, h) * scale)
+    canvas = Image.new("RGBA", (w, h), (11, 15, 42, 255) if w != h or w > 100 else (0, 0, 0, 0))
+    art = icon.resize((side, side), Image.LANCZOS)
+    canvas.paste(art, ((w - side) // 2, (h - side) // 2), art)
+    canvas.save(STAGE / "Assets" / name)
+logo("StoreLogo.png", 50, 50, 1.0)
+logo("Square44x44Logo.png", 44, 44, 1.0)
+logo("Square150x150Logo.png", 150, 150)
+logo("Wide310x150Logo.png", 310, 150)
+
+manifest = (ROOT / "msix/AppxManifest.xml").read_text(encoding="utf-8")
+for key, value in {"IDENTITY_NAME": identity, "PUBLISHER": publisher, "PUBLISHER_DISPLAY": publisher_display, "VERSION": version4}.items():
+    manifest = manifest.replace("{{" + key + "}}", value)
+(STAGE / "AppxManifest.xml").write_text(manifest, encoding="utf-8")
+
+kits = sorted(glob.glob(r"C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe"))
+if not kits:
+    sys.exit("makeappx.exe (Windows SDK) not found")
+OUT.mkdir(exist_ok=True)
+target = OUT / f"PrayerTimesAsia_{version4}_x64.msix"
+subprocess.run([kits[-1], "pack", "/o", "/d", str(STAGE), "/p", str(target)], check=True)
+print("Made", target)

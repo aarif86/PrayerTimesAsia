@@ -1,6 +1,6 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useState } from 'preact/hooks'
-import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
+import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -14,6 +14,7 @@ import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
 import { canInstall, install, isStandalone, phoneAppOffer } from './pwa'
+import { getDesktopSettings, isDesktopApp, setKeepRunning, setStartOnLogin, type DesktopSettings } from '../services/desktop'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { daysToRamadan } from './Ramadan'
 
@@ -44,7 +45,7 @@ const LINKS = {
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
-type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'move' | 'privacy' | 'help' | 'picks' | 'about'
+type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
 
 /** A main page row: a small coloured icon, the name, and the current choice on the right. */
 function NavItem({ icon, color, label, value, onClick, id }: { icon: preact.ComponentChildren; color: string; label: string; value?: string; onClick: () => void; id?: string }) {
@@ -77,7 +78,7 @@ export function SettingsScreen() {
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.lookFeel'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'),
-    move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'),
+    move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
     <div class={`page settings v12s v12st st-${look}`}>
@@ -96,6 +97,7 @@ export function SettingsScreen() {
       {page === 'help' && <HelpPage />}
       {page === 'picks' && <PicksPage />}
       {page === 'about' && <AboutPage />}
+      {page === 'whatsnew' && <WhatsNewPage />}
     </div>
   )
 }
@@ -144,6 +146,8 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         )}
       </Group>
 
+      {isDesktopApp() && <DesktopGroup go={go} />}
+
       <Group>
         <NavItem icon={<MoonStar size={17} />} color="#3a3480" label={tr('settings.ramadan')}
           value={p.seasonPreview === 'off' ? tr('settings.ramadanStarts') : tr('settings.pretendOn')} onClick={() => go('ramadan')} />
@@ -166,6 +170,32 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       </Group>
       <p class="group-foot" style={{ textAlign: 'center', marginTop: '18px' }}>{tr('settings.versionN', { v: VERSION })}</p>
     </div>
+  )
+}
+
+/** Only in the Windows app: open at start, keep running by the clock, and what's new. */
+function DesktopGroup({ go }: { go: (p: Page) => void }) {
+  const [d, setD] = useState<DesktopSettings | null>(null)
+  useEffect(() => { void getDesktopSettings().then((v) => v && setD(v)) }, [])
+  return (
+    <Group title={tr('desktop.group')}>
+      {d && <ToggleItem label={tr('desktop.startOnLogin')} sub={tr('desktop.startOnLoginSub')} on={d.startOnLogin}
+        onChange={(v) => { setD({ ...d, startOnLogin: v }); void setStartOnLogin(v).then((r) => r !== undefined && setD((x) => x && { ...x, startOnLogin: r })) }} />}
+      {d && <ToggleItem label={tr('desktop.keepRunning')} sub={tr('desktop.keepRunningSub')} on={d.keepRunning}
+        onChange={(v) => { setD({ ...d, keepRunning: v }); void setKeepRunning(v) }} />}
+      <NavItem icon={<Sparkles size={17} />} color="#ffb800" label={tr('desktop.whatsNew')} onClick={() => go('whatsnew')} />
+    </Group>
+  )
+}
+
+function WhatsNewPage() {
+  return (
+    <Group title={tr('desktop.whatsNewIntro')} foot={tr('settings.versionN', { v: VERSION })}>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew1')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew2')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew3')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew4')}</p>
+    </Group>
   )
 }
 

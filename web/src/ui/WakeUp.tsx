@@ -14,6 +14,7 @@ import {
 } from '../core/wakeup'
 import { previewAlarm, stopAlarm } from '../services/alarmSound'
 import { availableVoices, azanAvailable, azanUrl, type AzanVoice, hasFajr, hasFull, playAzan, stopAzan, voiceOrDefault } from '../services/azan'
+import { isDesktopApp } from '../services/desktop'
 import { alertSupport, anyAlarm, downloadWakeICS, nextJumuahLeave, nextWakeUp, permission, requestPermission, testAlert } from '../services/notifications'
 import { REMINDER_CHOICES, type Preferences } from '../services/prefs'
 import { AWAY_CHOICES, AWAY_PRAYERS, isAway } from '../core/away'
@@ -368,10 +369,10 @@ function MainPage({ open }: { open: (v: View) => void }) {
       <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
         <span class="check-card-head">
           {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
-          <b>{issues.length ? issues[0] : tr('alerts.webOpen')}</b>
+          <b>{issues.length ? issues[0] : isDesktopApp() ? tr('desktop.alertsOk') : tr('alerts.webOpen')}</b>
         </span>
-        <span class="sub">{issues.length ? tr('alerts.tapFix') : tr('alerts.usePhoneApp')}</span>
-        <span class="check-card-btn">{tr('alerts.checkPhone')}</span>
+        <span class="sub">{issues.length ? tr('alerts.tapFix') : isDesktopApp() ? tr('desktop.alertsOkSub') : tr('alerts.usePhoneApp')}</span>
+        <span class="check-card-btn">{isDesktopApp() ? tr('desktop.checkPc') : tr('alerts.checkPhone')}</span>
       </button>
 
       <div class="glass card test-card">
@@ -703,7 +704,7 @@ function CheckPage({ back }: { back: () => void }) {
             </Row>
           )}
           {support === 'unsupported' && <Row ok={false} title={tr('alertsHelp.cant')} />}
-          <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />
+          {!isDesktopApp() && <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />}
           <Row ok={false} title={tr('alerts.silent')} sub={tr('alerts.silentSub')} />
           {notifyFriday && (
             <Row ok={false} title={tr('alerts.fridayIsNotify', { friday: prayerName('dhuhr', s.naming, true) })} sub={tr('alerts.makeAlarmSub')}>

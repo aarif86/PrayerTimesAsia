@@ -266,6 +266,8 @@ input, select, textarea { font: inherit; color: inherit; }
   .site-link:hover { border-color: var(--gold); }
   .site-link:hover .site-link-arrow { transform: translateX(-3px); }
 }
+/* Inside the Windows app there is no website around the app. */
+:root[data-desktop] .site-link { display: none !important; }
 /* Prayer tracker sheet */
 .tracker-top { display: flex; flex-direction: column; gap: 10px; }
 .tracker-streak { display: flex; align-items: center; gap: 8px; color: var(--accent); }
