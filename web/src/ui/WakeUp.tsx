@@ -216,7 +216,7 @@ function ChoiceSheet({ name, sub, modes, value, alarmHelp = tr(MODE_HELP.alarm),
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
     box.current?.focus({ preventScroll: true })
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close() } }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); close() } }
     window.addEventListener('keydown', onKey, true)
     return () => { window.removeEventListener('keydown', onKey, true); if (before?.isConnected) before.focus({ preventScroll: true }) }
   }, [])
