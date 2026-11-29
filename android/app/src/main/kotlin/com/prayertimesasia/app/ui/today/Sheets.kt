@@ -85,8 +85,6 @@ val SourceGrade.icon: ImageVector
         SourceGrade.FALAK -> Icons.Filled.WbSunny
     }
 
-/** The plain label for a kind of time, from the app words. */
-@Composable
 /** The plain source line: "Times from JAKIM, 2026 timetable · Grade A". Same words as the web and iPhone apps. */
 @Composable
 fun sourceLineText(r: Resolver, d: PrayerDay): String {
@@ -112,6 +110,8 @@ fun nudgeNotes(r: Resolver, d: PrayerDay): List<String> =
         tr(R.string.nudge_line, "name" to p.name(r.naming), "n" to Nudge.label(m))
     }
 
+/** The plain label for a kind of time, from the app words. */
+@Composable
 fun timeKindTitle(k: TimeKind): String = tr(when (k) {
     TimeKind.PUBLISHED -> R.string.source_kindPublished
     TimeKind.FORMULA -> R.string.source_kindFormula
