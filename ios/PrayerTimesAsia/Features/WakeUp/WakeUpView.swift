@@ -626,13 +626,24 @@ private struct EachPrayerSection: View {
     private func row<Control: View>(name: String, mode: AlertMode, lead: String, rest: String,
                      open: @escaping () -> Void, @ViewBuilder control: () -> Control) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(name).foregroundStyle(.primary)
-                    if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            // Name and control share a line only when the name fits on one line.
+            // Otherwise (long name like "Jumaat, leave for the masjid", Malay or
+            // Indonesian words, big text) the control drops under the name, so the
+            // name is never squeezed into a narrow column.
+            let label = VStack(alignment: .leading, spacing: 2) {
+                Text(name).foregroundStyle(.primary)
+                if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    label.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    control()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                control()
+                VStack(alignment: .leading, spacing: 8) {
+                    label.frame(maxWidth: .infinity, alignment: .leading)
+                    control().frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if mode != .off {
                 Button(action: open) {
