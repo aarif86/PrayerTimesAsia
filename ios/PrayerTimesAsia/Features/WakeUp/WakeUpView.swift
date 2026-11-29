@@ -12,6 +12,7 @@ enum AlertsPage: Hashable {
     case friday
     case check
     case all
+    case words
 }
 
 /// Alerts and alarms: one screen for every sound the app makes. Each prayer is
@@ -20,6 +21,7 @@ enum AlertsPage: Hashable {
 /// Same as web ui/WakeUp.tsx and Android WakeUp.kt.
 /// "Allahumma barik li ummati fi bukuriha" (Abu Dawud, Tirmidhi).
 struct WakeUpView: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var path: [AlertsPage] = []
@@ -39,6 +41,7 @@ struct WakeUpView: View {
         .onAppear {
             if let start = model.alertsStart { path = [start]; model.alertsStart = nil }
         }
+        .tint(look.palette.accent)
         .onDisappear { AlarmPreview.stop() }
     }
 }
@@ -52,6 +55,7 @@ private struct AlertsPageView: View {
         case .friday: AnyView(FridayAlertPage())
         case .check: AnyView(CheckPhonePage())
         case .all: AnyView(AllFivePage())
+        case .words: AnyView(AlertWordsPage())
         }
     }
 }
@@ -99,6 +103,92 @@ extension Notification.Name {
 }
 
 @MainActor
+func applyAlertChoice(_ choice: AlertChoice, _ prayer: Prayer, model: AppModel) {
+    withAnimation { model.prefs.setAlertChoice(choice, prayer) }
+    Task {
+        if choice == .off { await WakeUpAlarm.stopRinging() } else { await askForAlerts() }
+    }
+}
+
+/// The sheet that opens from a prayer row: Azan, Notification, Alarm or Off, then Done.
+private struct PrayerChoiceSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.look) private var look
+    let prayer: Prayer
+    let pick: (AlertChoice) -> Void
+
+    var body: some View {
+        let current = model.prefs.alertChoice(prayer)
+        let p = look.palette
+        VStack(spacing: 0) {
+            VStack(spacing: 2) {
+                Text(prayer.name(model.naming)).font(.headline)
+                Text(model.formatted(model.nextDate { $0.time(prayer) } ?? .now)).font(.subheadline).foregroundStyle(.secondary)
+            }
+            .padding(.top, 22).padding(.bottom, 8)
+            List {
+                ForEach(AlertChoice.choices(for: prayer, azanAvailable: Azan.isAvailable)) { choice in
+                    Button { pick(choice) } label: {
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: current == choice ? "largecircle.fill.circle" : "circle")
+                                .foregroundStyle(current == choice ? p.ac : Color.secondary)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                Text(choice.help).font(.footnote).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(current == choice ? .isSelected : [])
+                    .listRowBackground(Color.clear)
+                    .listRowSeparatorTint(p.sep)
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            Button { dismiss() } label: {
+                Text(W("common.done")).font(.headline).foregroundStyle(p.onBtn)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(p.btn, in: RoundedRectangle(cornerRadius: look == .bands ? 0 : 14))
+            }
+            .padding(.horizontal, 20).padding(.bottom, 16)
+        }
+        .background(SkyNow())
+    }
+}
+
+/// Azan, Notification, Alarm: what each one is, in plain words. Linked from the Alerts list.
+private struct AlertWordsPage: View {
+    @Environment(\.look) private var look
+    var body: some View {
+        Form {
+            Section(W("alerts.threeWordsSub")) {
+                ForEach([AlertChoice.azan, .notification, .alarm]) { c in
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: c.symbol).frame(width: 24).foregroundStyle(Color.accentColor)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(c.word).font(.headline)
+                            Text(c.help).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .padding(.vertical, 2)
+                }
+            }.lookRows(look)
+        }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
+        .navigationTitle(W("alerts.threeWords"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+@MainActor
 func applyFridayMode(_ mode: AlertMode, model: AppModel) {
     withAnimation { model.prefs.setFridayMode(mode) }
     Task {
@@ -130,13 +220,13 @@ func alertChipWords(_ prayer: Prayer, model: AppModel) -> (lead: String, rest: S
     case .notify:
         if prayer == .sunrise { return (W("alerts.chipNotify", ["time": at]), W("alerts.whenEnds", ["name": Prayer.fajr.name(model.naming)])) }
         var parts: [String] = []
-        if Azan.isAvailable && p.azanSound { parts.append(W("alerts.withAzan")) }
+        if Azan.isAvailable && p.azanPlays(prayer) { parts.append(W("alerts.withAzan")) }
         if p.reminderMinutesBefore > 0 { parts.append(W("alerts.earlyN", ["n": p.reminderMinutesBefore])) }
         return (W("alerts.chipNotify", ["time": at]), parts.isEmpty ? W("alerts.whenBegins") : parts.joined(separator: ", "))
     case .alarm:
         let label = prayer == .fajr ? (p.wakeUp?.label(model.naming) ?? "") : (p.alarm(for: prayer)?.label ?? "")
         var rest = label.prefix(1).lowercased() + label.dropFirst()
-        if p.notifies(prayer) && !p.alarmAtStart(prayer) { rest += W("alerts.notifAtTime") }
+        if p.notifies(prayer) && !p.alarmAtStart(prayer) { rest += (rest.isEmpty ? "" : ", ") + W("alerts.notifAtTime") }
         return (W("alerts.alarmWhen", ["when": at]), rest)
     }
 }
@@ -148,29 +238,34 @@ private struct AlertsMainList: View {
     @Binding var path: [AlertsPage]
     /// A prayer just switched to Alarm here: a short line says when it rings, with Change time.
     @State private var justSet: Prayer?
+    @Environment(\.look) private var look
 
     var body: some View {
         Form {
-            CheckCardSection(path: $path)
-            TestAlertSection()
-            EachPrayerSection(path: $path, justSet: $justSet)
-            AwayReminderSection()
-            NextAlarmSection()
-            ExtrasSection()
-            SoundSection()
-            AlarmSoundSection()
-            WakeHadithSection()
+            CheckCardSection(path: $path).lookRows(look)
+            TestAlertSection().lookRows(look)
+            EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
+            AwayReminderSection().lookRows(look)
+            NextAlarmSection().lookRows(look)
+            ExtrasSection().lookRows(look)
+            SoundSection().lookRows(look)
+            FocusSection().lookRows(look)
+            AlarmSoundSection().lookRows(look)
+            WakeHadithSection().lookRows(look)
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
-                    Image(systemName: "alarm.fill").foregroundStyle(Theme.sunArc)
+                    Image(systemName: "alarm.fill").foregroundStyle(Color.accentColor)
                     Text(W("alerts.alarmSet", ["name": prayer.name(model.naming), "time": model.formatted(at)]))
                         .font(.subheadline.weight(.semibold))
                     Spacer(minLength: 4)
                     Button(W("alerts.changeTime")) { justSet = nil; path.append(.prayer(prayer)) }
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(Theme.sunArc)
+                        .foregroundStyle(Color.accentColor)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -186,6 +281,7 @@ private struct AlertsMainList: View {
 }
 
 private struct CheckCardSection: View {
+    @Environment(\.look) private var look
     @Binding var path: [AlertsPage]
     var body: some View {
         Section {
@@ -199,8 +295,8 @@ private struct CheckCardSection: View {
                     Text(W("alerts.checkPhone"))
                         .font(.footnote.weight(.bold))
                         .padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(Capsule().fill(Theme.sunArc))
-                        .foregroundStyle(.black)
+                        .background(Capsule().fill(look.palette.btn))
+                        .foregroundStyle(look.palette.onBtn)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
@@ -212,6 +308,7 @@ private struct CheckCardSection: View {
 
 /// "Check that it works": one tap sends a sample alert about 3 seconds later.
 private struct TestAlertSection: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     @State private var result: Bool?
 
@@ -228,8 +325,8 @@ private struct TestAlertSection: View {
                         .font(.footnote.weight(.bold))
                         .padding(.horizontal, 14).padding(.vertical, 12)
                         .frame(minHeight: 44)
-                        .background(Capsule().fill(Theme.sunArc))
-                        .foregroundStyle(.black)
+                        .background(Capsule().fill(look.palette.btn))
+                        .foregroundStyle(look.palette.onBtn)
                 }
                 .buttonStyle(.plain)
                 if let result {
@@ -245,12 +342,13 @@ private struct TestAlertSection: View {
         let name = model.current(at: now).map { $0.prayer.name(model.naming) } ?? W("tab.prayer")
         let quiet = model.prefs.buzzOnly
         let sound: Azan.Sound = model.prefs.azanSound && Azan.isAvailable ? .azan(voice: model.prefs.azanVoice, full: model.prefs.azanFull, fajr: false) : .standard
-        return await NotificationScheduler.sendTest(title: W("notify.testTitle", ["name": name]), body: W("notify.testBody"), sound: sound, silent: quiet)
+        return await NotificationScheduler.sendTest(title: W("notify.testTitle", ["name": name]), body: W("notify.testBody"), sound: sound, silent: quiet, timeSensitive: model.prefs.breakThroughFocus)
     }
 }
 
 /// Set for all prayers: one level and an optional early reminder, applied to the five prayers.
 private struct AllFivePage: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     @State private var level: AllLevel = .notify
     @State private var early: Int?
@@ -272,7 +370,7 @@ private struct AllFivePage: View {
                                 Text(detail(l)).font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer(minLength: 0)
-                            if level == l { Image(systemName: "checkmark").foregroundStyle(Theme.sunArc) }
+                            if level == l { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
                         }
                         .contentShape(Rectangle())
                     }
@@ -287,7 +385,7 @@ private struct AllFivePage: View {
                         Text(W("all.azanFoot"))
                     }
                 }
-            }
+            }.lookRows(look)
             if level == .notify || level == .azan {
                 Section(W("all.step2")) {
                     Picker(W("early.row"), selection: Binding(get: { early ?? -1 }, set: { early = $0 < 0 ? nil : $0; done = false })) {
@@ -296,14 +394,14 @@ private struct AllFivePage: View {
                         ForEach(Preferences.reminderChoices, id: \.self) { Text(W("common.minBefore", ["n": $0])).tag($0) }
                     }
                     .pickerStyle(.menu)
-                }
+                }.lookRows(look)
             }
             if fajrOwn {
                 Section {
-                    Toggle(W("all.fajrToo", ["name": Prayer.fajr.name(model.naming)]), isOn: Binding(get: { fajrToo }, set: { fajrToo = $0; done = false }))
+                    Toggle(W("all.fajrToo", ["name": Prayer.fajr.name(model.naming)]), isOn: Binding(get: { fajrToo }, set: { fajrToo = $0; done = false })).lookSwitch()
                 } footer: {
                     Text(W("all.fajrTooSub"))
-                }
+                }.lookRows(look)
             }
             Section {
                 Button {
@@ -311,8 +409,11 @@ private struct AllFivePage: View {
                 } label: {
                     Label(done ? W("all.applied") : W("all.apply"), systemImage: done ? "checkmark.circle.fill" : "bell.badge.fill")
                 }
-            }
+            }.lookRows(look)
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .navigationTitle(W("all.row"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -321,7 +422,7 @@ private struct AllFivePage: View {
             fajrToo = model.prefs.wakeUp == nil
             switch model.prefs.alertMode(.dhuhr) {
             case .alarm: level = .alarm
-            case .notify: level = model.prefs.azanSound && Azan.isAvailable ? .azan : .notify
+            case .notify: level = model.prefs.alertChoice(.dhuhr) == .azan ? .azan : .notify
             case .off: level = .off
             }
         }
@@ -359,13 +460,15 @@ private struct EachPrayerSection: View {
     @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     @Binding var justSet: Prayer?
+    @State private var sheetPrayer: Prayer?
+    @Environment(\.look) private var look
 
     var body: some View {
         let friday = Prayer.dhuhr.name(model.naming, isFriday: true)
         Section {
             Button { path.append(.all) } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "bell.badge.fill").foregroundStyle(Theme.sunArc)
+                    Image(systemName: "bell.badge.fill").foregroundStyle(Color.accentColor)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("all.row")).font(.headline).foregroundStyle(.primary)
                         Text(W("all.rowSub")).font(.footnote).foregroundStyle(.secondary)
@@ -380,31 +483,62 @@ private struct EachPrayerSection: View {
                 let mode = model.prefs.alertMode(prayer)
                 let chip = alertChipWords(prayer, model: model)
                 row(name: prayer.name(model.naming), mode: mode, lead: chip.lead, rest: chip.rest,
-                    modes: AlertMode.modes(for: prayer),
                     open: { path.append(.prayer(prayer)) },
-                    pick: { new in
-                        let was = model.prefs.alertMode(prayer)
-                        applyAlertMode(new, prayer, model: model)
-                        withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
+                    control: {
+                        Button { sheetPrayer = prayer } label: {
+                            HStack(spacing: 4) {
+                                Text(model.prefs.alertChoice(prayer).word).font(.subheadline.weight(.semibold))
+                                Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
+                            }
+                            .foregroundStyle(look.palette.actx)
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(Capsule().fill(look.palette.tint))
+                            .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(prayer.name(model.naming))
+                        .accessibilityValue(model.prefs.alertChoice(prayer).word)
+                        .accessibilityHint(W("alerts.pickHint"))
                     })
             }
             let fridayMode = model.prefs.fridayMode
             row(name: W("alerts.fridayLeave", ["friday": friday]), mode: fridayMode,
                 lead: fridayMode == .off ? W("common.off") : (fridayMode == .alarm ? W("alerts.modeAlarm") : W("phone.alerts.notification")),
                 rest: W("alerts.fridayStarts", ["when": JumuahLeave.label(model.prefs.jumuahReminderMinutes).lowercased()]),
-                modes: AlertMode.allCases,
                 open: { path.append(.friday) },
-                pick: { applyFridayMode($0, model: model) })
+                control: {
+                    AlertModePicker(name: friday, modes: AlertMode.allCases, value: fridayMode, pick: { applyFridayMode($0, model: model) })
+                })
             HeadsUpPicker()
+            Button { path.append(.words) } label: {
+                HStack {
+                    Label(W("alerts.threeWords"), systemImage: "questionmark.circle").foregroundStyle(Color.accentColor)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         } header: {
             Text(W("alerts.eachPrayer"))
         } footer: {
             Text(W("phone.alerts.pickOff"))
         }
+        .onAppear {
+            if ProcessInfo.processInfo.arguments.contains("-alerts-sheet") { sheetPrayer = .asr }
+        }
+        .sheet(item: $sheetPrayer) { prayer in
+            PrayerChoiceSheet(prayer: prayer) { new in
+                let was = model.prefs.alertMode(prayer)
+                applyAlertChoice(new, prayer, model: model)
+                withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
+            }
+            .presentationDetents([.fraction(0.8), .large])
+        }
     }
 
-    private func row(name: String, mode: AlertMode, lead: String, rest: String, modes: [AlertMode],
-                     open: @escaping () -> Void, pick: @escaping (AlertMode) -> Void) -> some View {
+    private func row<Control: View>(name: String, mode: AlertMode, lead: String, rest: String,
+                     open: @escaping () -> Void, @ViewBuilder control: () -> Control) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -412,13 +546,13 @@ private struct EachPrayerSection: View {
                     if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                AlertModePicker(name: name, modes: modes, value: mode, pick: pick)
+                control()
             }
             if mode != .off {
                 Button(action: open) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: mode.symbol)
-                            .foregroundStyle(mode == .alarm ? Theme.sunArc : Color.primary)
+                            .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
                             .font(.footnote)
                         (Text(lead).fontWeight(.semibold) + Text(rest.isEmpty ? "" : ", \(rest)"))
                             .font(.footnote)
@@ -426,10 +560,10 @@ private struct EachPrayerSection: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Text(W("alerts.change"))
                             .font(.footnote.weight(.bold))
-                            .foregroundStyle(Theme.sunArc)
+                            .foregroundStyle(Color.accentColor)
                         Image(systemName: "chevron.right")
                             .font(.caption2.weight(.bold))
-                            .foregroundStyle(Theme.sunArc)
+                            .foregroundStyle(Color.accentColor)
                     }
                     .padding(.horizontal, 10).padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.15)))
@@ -467,6 +601,7 @@ private struct HeadsUpPicker: View {
 }
 
 private struct NextAlarmSection: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     /// A prayer alarm is ringing or snoozed right now (checked every few seconds).
     @State private var ringing = false
@@ -493,6 +628,7 @@ private struct NextAlarmSection: View {
                 Button(role: .destructive) { turnOffAll() } label: {
                     Label(W("wake.allOff"), systemImage: "alarm.waves.left.and.right")
                         .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(look.palette.actx)
                 }
             }
         } footer: {
@@ -553,7 +689,7 @@ private struct ExtrasSection: View {
                     Text(W("wake.sahur"))
                     Text(W("wake.sahurSub", ["name": Prayer.fajr.name(model.naming)])).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.sahurAlarm != nil {
                 ForEach(SahurTiming.allCases) { timing in
                     AlarmChoiceRow(title: timing.label(model.naming), detail: model.nextTime(timing.date), selected: model.prefs.sahurAlarm == timing) {
@@ -572,7 +708,7 @@ private struct ExtrasSection: View {
                         set: { on in
                             if on { model.prefs.sahurDays.insert(day) } else { model.prefs.sahurDays.remove(day) }
                             if model.prefs.sahurDays.isEmpty { model.prefs.sahurDays = [.everyDay] }
-                        }))
+                        })).lookSwitch()
                     .disabled(day != .everyDay && model.prefs.sahurDays.contains(.everyDay))
                 }
             } header: {
@@ -600,7 +736,7 @@ private struct ExtrasSection: View {
                         Text(W("settings.nudge"))
                         Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
                     }
-                }
+                }.lookSwitch()
             }
         }
     }
@@ -618,7 +754,7 @@ private struct ExtrasSection: View {
                 if on { Task { await askForAlerts() } }
             })) {
             VStack(alignment: .leading, spacing: 2) { Text(title); Text(detail).font(.footnote).foregroundStyle(.secondary) }
-        }
+        }.lookSwitch()
     }
 
     private func setSahur(_ timing: SahurTiming?) {
@@ -766,6 +902,21 @@ private struct AzanChoiceRows: View {
     }
 }
 
+/// Time Sensitive: let prayer notifications through Focus and Do Not Disturb. Alarms always do.
+private struct FocusSection: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(get: { model.prefs.breakThroughFocus }, set: { model.prefs.breakThroughFocus = $0 })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(W("alerts.focusBreak"))
+                    Text(W("alerts.focusBreakSub")).font(.footnote).foregroundStyle(.secondary)
+                }
+            }.lookSwitch()
+        }
+    }
+}
+
 private struct SoundSection: View {
     @Environment(AppModel.self) private var model
     /// Every half hour of the day, in minutes past midnight.
@@ -779,20 +930,20 @@ private struct SoundSection: View {
                         Text(W("settings.azan"))
                         Text(W("phone.alerts.azanSub")).font(.footnote).foregroundStyle(.secondary)
                     }
-                }
+                }.lookSwitch()
             }
             Toggle(isOn: Binding(get: { model.prefs.buzzOnly }, set: { model.prefs.buzzOnly = $0 })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(W("settings.buzzOnly"))
                     Text(W("alerts.buzzSub")).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             Toggle(isOn: Binding(get: { model.prefs.quietHours }, set: { model.prefs.quietHours = $0 })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(W("settings.quietHours"))
                     Text(W("alerts.quietSub", ["name": Prayer.fajr.name(model.naming)])).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.quietHours {
                 Picker(W("settings.from"), selection: Binding(get: { model.prefs.quietFrom }, set: { model.prefs.quietFrom = $0 })) {
                     ForEach(Self.halfHours, id: \.self) { Text(model.clock($0)).tag($0) }
@@ -828,7 +979,7 @@ private struct AlarmSoundSection: View {
                         Text(sound.label).foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "checkmark").font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.sunArc)
+                            .foregroundStyle(Color.accentColor)
                             .opacity(on ? 1 : 0)
                     }
                     .contentShape(Rectangle())
@@ -906,7 +1057,7 @@ private struct ModeCards: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: mode.symbol)
                         .frame(width: 22)
-                        .foregroundStyle(mode == .alarm ? Theme.sunArc : Color.primary)
+                        .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(mode.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
                         Text(mode == .alarm ? (alarmHelp ?? mode.help) : mode.help)
@@ -915,7 +1066,7 @@ private struct ModeCards: View {
                     }
                     Spacer()
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(Theme.sunArc)
+                        .foregroundStyle(Color.accentColor)
                         .opacity(value == mode ? 1 : 0)
                 }
                 .contentShape(Rectangle())
@@ -929,6 +1080,7 @@ private struct ModeCards: View {
 // MARK: - One prayer's page
 
 private struct PrayerAlertPage: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     let prayer: Prayer
 
@@ -942,7 +1094,7 @@ private struct PrayerAlertPage: View {
                     HStack(spacing: 14) {
                         Image(systemName: mode.symbol)
                             .font(.title)
-                            .foregroundStyle(mode == .alarm ? Theme.sunArc : Color.primary)
+                            .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(model.formatted(at)).font(.title.weight(.semibold)).monospacedDigit()
                             Text(W("phone.alerts.yourAt", ["a": name, "b": mode == .alarm ? W("phone.alerts.alarmRingsWord") : W("phone.alerts.notifComesWord"), "c": dayWord(at)]))
@@ -951,16 +1103,32 @@ private struct PrayerAlertPage: View {
                     }
                     .padding(.vertical, 4)
                     .accessibilityElement(children: .combine)
-                }
+                }.lookRows(look)
             }
             Section {
-                ModeCards(modes: AlertMode.modes(for: prayer), value: mode,
-                          alarmHelp: prayer == .fajr ? W("phone.alerts.helpAlarmFajr", ["name": name]) : nil) {
-                    applyAlertMode($0, prayer, model: model)
+                ForEach(AlertChoice.choices(for: prayer, azanAvailable: Azan.isAvailable)) { choice in
+                    let on = p.alertChoice(prayer) == choice
+                    Button { applyAlertChoice(choice, prayer, model: model) } label: {
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: choice.symbol).frame(width: 22)
+                                .foregroundStyle(choice == .alarm ? Color.accentColor : Color.primary)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                Text(choice == .alarm && prayer == .fajr ? W("phone.alerts.helpAlarmFajr", ["name": name]) : choice.help)
+                                    .font(.footnote).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer()
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor).opacity(on ? 1 : 0)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             } header: {
                 Text(W("alerts.howReach", ["name": name]))
-            }
+            }.lookRows(look)
             if mode == .alarm && prayer == .fajr {
                 Section {
                     ForEach(WakeUpTiming.allCases) { timing in
@@ -972,7 +1140,7 @@ private struct PrayerAlertPage: View {
                     Text(W("alerts.whenAlarm"))
                 } footer: {
                     Text(W("alerts.movesWith", ["name": name]))
-                }
+                }.lookRows(look)
             }
             if mode == .alarm && PrayerAlarmTiming.prayers.contains(prayer) {
                 Section(W("alerts.whenAlarm")) {
@@ -983,7 +1151,7 @@ private struct PrayerAlertPage: View {
                             withAnimation { model.prefs.setAlarm(timing, for: prayer) }
                         }
                     }
-                }
+                }.lookRows(look)
             }
             if mode == .alarm && !p.alarmAtStart(prayer) {
                 Section {
@@ -992,20 +1160,23 @@ private struct PrayerAlertPage: View {
                             Text(W("alerts.notifyToo"))
                             Text(W("alerts.notifyTooSub", ["name": name])).font(.footnote).foregroundStyle(.secondary)
                         }
-                    }
-                }
+                    }.lookSwitch()
+                }.lookRows(look)
             }
             if mode == .notify && prayer != .sunrise {
                 Section {
                     HeadsUpPicker()
                 } footer: {
                     Text(W("alerts.headsUpSame"))
-                }
+                }.lookRows(look)
             }
             if prayer == .fajr && p.wakeUp == .fajrMinus30 {
                 Section { HadithView(id: .nightPrayer, style: .line).hadithRow() }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -1020,6 +1191,7 @@ private struct PrayerAlertPage: View {
 // MARK: - Friday
 
 private struct FridayAlertPage: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -1031,9 +1203,12 @@ private struct FridayAlertPage: View {
                 }
             } header: {
                 Text(W("alerts.howReminder"))
-            }
-            JumuahLeaveSection()
+            }.lookRows(look)
+            JumuahLeaveSection().lookRows(look)
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .navigationTitle(W("jumuah.leaveFor", ["friday": friday]))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -1043,6 +1218,7 @@ private struct FridayAlertPage: View {
 
 /// What this iPhone allows, read from its own settings, with a way to fix each one.
 private struct CheckPhonePage: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var notifications: UNAuthorizationStatus = .notDetermined
@@ -1099,8 +1275,11 @@ private struct CheckPhonePage: View {
                     CheckRow(ok: true, title: notifyCount == 1 ? W("phone.alerts.onePrayerNotify") : W("phone.alerts.nPrayersNotify", ["n": notifyCount]),
                              detail: W("phone.alerts.quietSilent"))
                 }
-            }
+            }.lookRows(look)
         }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .tint(look.palette.accent)
         .navigationTitle(W("alerts.checkTitle"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await refresh() }
@@ -1141,6 +1320,7 @@ private struct CheckPhonePage: View {
 }
 
 private struct CheckRow: View {
+    @Environment(\.look) private var look
     let ok: Bool
     let title: String
     var detail: String? = nil
@@ -1150,7 +1330,7 @@ private struct CheckRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                .foregroundStyle(ok ? Color.green : Color.orange)
+                .foregroundStyle(ok ? look.palette.actx : Color.orange)
                 .font(.title3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -1241,7 +1421,7 @@ private struct AwayReminderSection: View {
                     Text(W("early.awaySwitch"))
                     Text(W("early.awaySwitchSub")).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.home == nil {
                 Text(W("early.noHome")).font(.footnote).foregroundStyle(.secondary)
             } else if !model.prefs.homeConfirmed {
@@ -1265,4 +1445,17 @@ private struct AwayReminderSection: View {
                  : W("early.privacy"))
         }
     }
+}
+
+
+/// Switches in Calm Gold use the light gold fill, not the deep gold used for small words.
+private struct LookSwitch: ViewModifier {
+    @Environment(\.look) private var look
+    func body(content: Content) -> some View {
+        content.tint(look == .gold ? look.palette.ac : look.palette.accent)
+    }
+}
+
+private extension View {
+    func lookSwitch() -> some View { modifier(LookSwitch()) }
 }
