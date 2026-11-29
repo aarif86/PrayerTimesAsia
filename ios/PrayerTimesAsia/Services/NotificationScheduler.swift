@@ -23,6 +23,8 @@ enum NotificationScheduler {
     static func sendTest(title: String, body: String, sound: Azan.Sound, silent: Bool, timeSensitive: Bool = true) async -> Bool {
         let center = UNUserNotificationCenter.current()
         guard await requestPermission() else { return false }
+        // iOS shows nothing while the app is open unless told to: let the sample show its banner.
+        center.delegate = ForegroundAlerts.shared
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
@@ -51,5 +53,15 @@ enum NotificationScheduler {
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             center.add(UNNotificationRequest(identifier: alert.id, content: content, trigger: trigger))
         }
+    }
+}
+
+/// Shows the sample alert ("test") as a banner while the app is open. Real prayer alerts are left as they were:
+/// nothing on screen when the app is already in front.
+final class ForegroundAlerts: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    static let shared = ForegroundAlerts()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        notification.request.identifier == "test" ? [.banner, .list, .sound] : []
     }
 }

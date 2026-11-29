@@ -1655,4 +1655,106 @@
     <string name="alerts_focusBreakSub" formatted="false">Let prayer notifications show up even in Focus or Do Not Disturb. Alarms always do. Silent mode still mutes notifications.</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="guide_cardTitle" formatted="false">Set up your alerts</string>
+    <string name="guide_cardSub" formatted="false">A few questions, each with the usual choice ready. Takes about one minute.</string>
+    <string name="guide_guideMe" formatted="false">Guide me</string>
+    <string name="guide_introTitle" formatted="false">Let us set up your alerts</string>
+    <string name="guide_introBody" formatted="false">A few questions, each with the usual choice ready. You can pick your own times. Takes about one minute.</string>
+    <string name="guide_setMyself" formatted="false">I will set it up myself</string>
+    <string name="guide_notNow" formatted="false">Not now</string>
+    <string name="guide_questionOf" formatted="false">Question {n} of {t}</string>
+    <string name="guide_skip" formatted="false">Skip</string>
+    <string name="guide_continue" formatted="false">Continue</string>
+    <string name="guide_done" formatted="false">Done</string>
+    <string name="guide_why" formatted="false">Why we ask</string>
+    <string name="guide_threeWordsLink" formatted="false">Azan, notification or alarm?</string>
+    <string name="guide_hint" formatted="false">Not sure? Keep the usual choice. You can change everything later in Your plan.</string>
+    <string name="guide_usual" formatted="false">Usual</string>
+    <string name="guide_yes" formatted="false">Yes</string>
+    <string name="guide_q1" formatted="false">Which prayers should play the azan?</string>
+    <string name="guide_q1Why" formatted="false">Some people find the azan too early for {fajr}, or want only a notification at work. Choose for each prayer. You can change it any time, even right when the azan plays.</string>
+    <string name="guide_q1All" formatted="false">Azan at all five prayers</string>
+    <string name="guide_q1Each" formatted="false">Let me choose for each prayer</string>
+    <string name="guide_q1Foot" formatted="false">Azan plays the call to prayer. Notification is a quiet notice on your screen. Off gives nothing.</string>
+    <string name="guide_q2" formatted="false">Wake you for {fajr} with an alarm?</string>
+    <string name="guide_q2Why" formatted="false">An alarm rings until you stop it, even on silent. Some people want it when {fajr} starts, others a little later but before sunrise.</string>
+    <string name="guide_q2Yes" formatted="false">Yes, wake me up</string>
+    <string name="guide_q2No" formatted="false">No, I wake up fine</string>
+    <string name="guide_whenRing" formatted="false">When should it ring?</string>
+    <string name="guide_moreTimes" formatted="false">More times</string>
+    <string name="guide_q3" formatted="false">Wake up for Tahajjud too?</string>
+    <string name="guide_q3Why" formatted="false">Tahajjud is the night prayer, before {fajr}. This is a second alarm, so you can do both.</string>
+    <string name="guide_q3No" formatted="false">No, only {fajr}</string>
+    <string name="guide_ifYesWhen" formatted="false">If yes, when?</string>
+    <string name="guide_q4" formatted="false">Remind you before each prayer?</string>
+    <string name="guide_q4Why" formatted="false">So you can finish what you are doing in time. You choose how we remind you, by a notification or by an alarm that rings.</string>
+    <string name="guide_q4Yes" formatted="false">Yes, remind me</string>
+    <string name="guide_q4No" formatted="false">No reminder</string>
+    <string name="guide_how" formatted="false">How should we remind you?</string>
+    <string name="guide_byNotification" formatted="false">By notification</string>
+    <string name="guide_byNotificationSub" formatted="false">Quiet, on your screen</string>
+    <string name="guide_byAlarm" formatted="false">By alarm</string>
+    <string name="guide_byAlarmSub" formatted="false">Rings until you stop it, even on silent</string>
+    <string name="guide_howLong" formatted="false">How long before?</string>
+    <string name="guide_alarmNote" formatted="false">The alarm is for {a}, {b}, {c} and {d}. {fajr} has its own alarm.</string>
+    <string name="guide_q5" formatted="false">Remind you to leave for {friday}?</string>
+    <string name="guide_q5Why" formatted="false">On Fridays we tell you when it is time to set off for the masjid. You choose a notification or an alarm.</string>
+    <string name="guide_q5Yes" formatted="false">Yes, remind me</string>
+    <string name="guide_q5No" formatted="false">No thanks</string>
+    <string name="guide_beforeKhutbah" formatted="false">How long before the khutbah?</string>
+    <string name="guide_whichSession" formatted="false">Which session?</string>
+    <string name="guide_q6" formatted="false">Keep the fast in Ramadan?</string>
+    <string name="guide_q6Why" formatted="false">Shown only in Ramadan. Sahur is the pre-dawn meal, Imsak the time to stop eating, Iftar the time to break the fast.</string>
+    <string name="guide_q6Yes" formatted="false">Yes, set it up</string>
+    <string name="guide_q6No" formatted="false">Not this year</string>
+    <string name="guide_sahurAlarm" formatted="false">Sahur alarm</string>
+    <string name="guide_alsoRemind" formatted="false">Also remind me</string>
+    <string name="guide_imsak" formatted="false">Imsak</string>
+    <string name="guide_iftar" formatted="false">Iftar</string>
+    <string name="guide_tryTitle" formatted="false">Try it now</string>
+    <string name="guide_tryHead" formatted="false">Hear how it will feel</string>
+    <string name="guide_tryWhy" formatted="false">Try it before you finish. Nothing is saved until you tap Finish.</string>
+    <string name="guide_tryAzan" formatted="false">Play the azan</string>
+    <string name="guide_tryAzanSub" formatted="false">A short sample</string>
+    <string name="guide_tryNotification" formatted="false">Show a sample notification</string>
+    <string name="guide_tryNotificationSub" formatted="false">Arrives in 3 seconds</string>
+    <string name="guide_tryAllowFirst" formatted="false">Allow notifications on this iPhone first, then try again.</string>
+    <string name="guide_finish" formatted="false">Finish</string>
+    <string name="guide_planTitle" formatted="false">Your plan</string>
+    <string name="guide_planReady" formatted="false">Your alerts are ready</string>
+    <string name="guide_planRowSub" formatted="false">What is set, and when</string>
+    <string name="guide_planAzanAll" formatted="false">Azan at all five prayers</string>
+    <string name="guide_planAzanAt" formatted="false">Azan at {list}</string>
+    <string name="guide_planNotifAt" formatted="false">Notification at {list}</string>
+    <string name="guide_planOffAt" formatted="false">Nothing at {list}</string>
+    <string name="guide_planWake" formatted="false">Wake me by alarm</string>
+    <string name="guide_planTahajjud" formatted="false">Tahajjud alarm</string>
+    <string name="guide_planRemindNotif" formatted="false">Remind me by notification</string>
+    <string name="guide_planRemindAlarm" formatted="false">Remind me by alarm</string>
+    <string name="guide_planRemindNotifSub" formatted="false">{n} before all five prayers</string>
+    <string name="guide_planRemindAlarmSub" formatted="false">{n} before {list}</string>
+    <string name="guide_planJumaatNotif" formatted="false">Leave for {friday}, by notification</string>
+    <string name="guide_planJumaatAlarm" formatted="false">Leave for {friday}, by alarm</string>
+    <string name="guide_planJumaatSub" formatted="false">{span} before, {session} session</string>
+    <string name="guide_planJumaatSubPlain" formatted="false">{span} before</string>
+    <string name="guide_planSahur" formatted="false">Sahur alarm</string>
+    <string name="guide_planRamadanLine" formatted="false">Imsak and Iftar notifications</string>
+    <string name="guide_planNothing" formatted="false">Nothing else is set. Only the azan.</string>
+    <string name="guide_planFine" formatted="false">Fine tune each prayer</string>
+    <string name="guide_planFineSub" formatted="false">Different times for each prayer</string>
+    <string name="guide_planAgain" formatted="false">Set up again with the guide</string>
+    <string name="guide_planAgainSub" formatted="false">Your answers are kept</string>
+    <string name="guide_reset" formatted="false">Reset my configuration</string>
+    <string name="guide_resetTitle" formatted="false">Reset my configuration?</string>
+    <string name="guide_resetBody" formatted="false">Your reminders and alarms will be cleared and you will only hear the azan. Your voice, sound and home place stay.</string>
+    <string name="guide_resetAndGuide" formatted="false">Reset and guide me again</string>
+    <string name="guide_resetOnly" formatted="false">Reset, azan only</string>
+    <string name="guide_cancel" formatted="false">Cancel</string>
+    <string name="guide_ramadanCard" formatted="false">Ramadan is here</string>
+    <string name="guide_ramadanCardTitle" formatted="false">Add Ramadan reminders?</string>
+    <string name="guide_ramadanCardSub" formatted="false">Switch on what you want.</string>
+    <string name="guide_ramadanCardGo" formatted="false">Set up Ramadan</string>
+    <string name="alerts_tahajjud60" formatted="false">1 hour before {fajr} for tahajjud</string>
+    <string name="phone_notify_beginsIn" formatted="false">{a} in {n} min · {b}</string>
+    <string name="guide_back" formatted="false">Back</string>
 </resources>
