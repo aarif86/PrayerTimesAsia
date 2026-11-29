@@ -235,7 +235,7 @@ private fun RoundArrow(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 }
 
 @Composable
-private fun StepButton(text: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+internal fun StepButton(text: String, label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Palette.primary.copy(alpha = 0.08f))
         .clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center) {

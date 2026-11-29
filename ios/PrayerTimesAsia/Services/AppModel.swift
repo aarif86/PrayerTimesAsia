@@ -20,6 +20,10 @@ final class AppModel {
     /// The place resolved from the latest GPS fix.
     private(set) var gpsPlace: Place?
     private(set) var isResolvingPlace = false
+    /// The quiet "You are now in ..." line. Lives in memory only, never saved.
+    private(set) var cityNotice: String?
+    @ObservationIgnored private var noticeBase: Place?
+    @ObservationIgnored private var forceNextFix = false
     var selectedTab: Tab = .today
     /// Settings opens as a sheet from the gear on Today.
     /// Journey opens as a sheet (from Settings or the musafir chip).
@@ -73,7 +77,7 @@ final class AppModel {
         // Open on the last place GPS found, so the times show at once instead of
         // "Finding where you are" while the phone gets a fresh fix. The fresh fix
         // then updates the place (and the country's method) in place.
-        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace() }
+        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace(); noticeBase = prefs.useGPS ? gpsPlace : prefs.manualPlace }
     }
 
     // MARK: Last GPS place
@@ -706,7 +710,9 @@ final class AppModel {
     /// Called when GPS moves. Reverse-geocodes when online; falls back to the
     /// phone's time zone for the country when offline, so times still appear.
     func handle(location newLocation: CLLocation) {
-        if let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
+        let forced = forceNextFix
+        forceNextFix = false
+        if !forced, let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
         lastGeocoded = newLocation
         let coords = Coordinates(latitude: newLocation.coordinate.latitude, longitude: newLocation.coordinate.longitude)
 
@@ -746,7 +752,35 @@ final class AppModel {
         refreshOfficialTimetable()
     }
 
+    /// "Check my location again" and pull down to refresh: ask afresh, not from a saved answer.
+    func recheckLocation() {
+        guard !Self.isDemo else { return }
+        if location.isDenied { return }
+        if !location.isAuthorized { location.requestPermission(); return }
+        forceNextFix = true
+        location.requestFresh()
+    }
+
+    func dismissCityNotice() { cityNotice = nil }
+
+    /// One quiet line when the city changes, also inside the same country.
+    private func noticeCityChange(_ place: Place) {
+        guard place.name != "Current location" else { return }
+        let before = noticeBase
+        noticeBase = place
+        guard let before, before.name != "Current location" else { return }
+        if before.name == place.name, Geo.distanceKm(before.coordinates, place.coordinates) < 10 { return }
+        cityNotice = place.name
+    }
+
+    /// Does the local authority publish today's Hijri date? Then there is nothing to correct by hand.
+    func hijriIsPublished(_ date: Date) -> Bool {
+        Season.publishedHijri(civil(date), starts: hijriCalendar.dataset.monthStarts, authority: communityAuthority) != nil
+    }
+
     func choose(manual place: Place) {
+        noticeBase = place
+        cityNotice = nil
         prefs.manualPlace = place
         prefs.useGPS = false
         if !prefs.savedPlaces.contains(where: { $0.isNear(place) }) {
@@ -775,6 +809,7 @@ final class AppModel {
 
     /// Travel mode: notice a new country, remember when we got here, show the welcome card.
     private func arrived(at place: Place) {
+        noticeCityChange(place)
         var p = prefs
         if p.home == nil, place.countryCode != nil, place.name != "Current location" { p.home = place }
         if let code = place.countryCode, code != p.lastCountryCode {

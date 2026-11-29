@@ -1758,4 +1758,16 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="places_checkAgain" formatted="false">Check my location again</string>
+    <string name="places_checking" formatted="false">Checking your location…</string>
+    <string name="places_checkedSame" formatted="false">Still {place}. Nothing to change.</string>
+    <string name="places_nearby" formatted="false">Nearest cities</string>
+    <string name="places_kmAway" formatted="false">{km} km away</string>
+    <string name="places_autoOff" formatted="false">Automatic location is off. Times follow the city you picked.</string>
+    <string name="places_autoOffSwitch" formatted="false">Switch automatic location back on</string>
+    <string name="places_nowIn" formatted="false">You are now in {place}. Times updated.</string>
+    <string name="today_hijriOff" formatted="false">Date looks a day off?</string>
+    <string name="hijriFix_title" formatted="false">Hijri date</string>
+    <string name="hijriFix_note" formatted="false">Move the date by a day if your local moon sighting is different. Please follow your local religious authority.</string>
+    <string name="hijriFix_published" formatted="false">Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.</string>
 </resources>

@@ -12,7 +12,7 @@ import { TabMasjid } from './icons'
 import { Clock, SlidersHorizontal, Sun } from 'lucide-preact'
 import { LivingSky } from './LivingSky'
 import { takeMoveFromLink } from './moveLink'
-import { AlertsHelpSheet, CalendarSheet, CreditsSheet, InstallSheet, JourneySheet, MakersSheet, PlacesSheet, SanadSheet } from './Sheets'
+import { AlertsHelpSheet, CalendarSheet, CreditsSheet, InstallSheet, JourneySheet, HijriFixSheet, MakersSheet, PlacesSheet, SanadSheet } from './Sheets'
 import { SKY, skyAt } from './sky'
 import { TodayScreen } from './Today'
 import { RamadanSheet } from './Ramadan'
@@ -218,6 +218,7 @@ export function App() {
       {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} />}
       {sheet?.kind === 'sanad' && <SanadSheet day={sheet.day} />}
       {sheet?.kind === 'calendar' && <CalendarSheet />}
+      {sheet?.kind === 'hijriFix' && <HijriFixSheet />}
       {sheet?.kind === 'makers' && <MakersSheet placement={sheet.placement} />}
       {sheet?.kind === 'journey' && <JourneySheet />}
       {sheet?.kind === 'tracker' && <TrackerSheet />}

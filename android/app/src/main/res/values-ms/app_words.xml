@@ -1758,4 +1758,16 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="places_checkAgain" formatted="false">Semak lokasi saya semula</string>
+    <string name="places_checking" formatted="false">Menyemak lokasi anda…</string>
+    <string name="places_checkedSame" formatted="false">Masih {place}. Tiada yang perlu diubah.</string>
+    <string name="places_nearby" formatted="false">Bandar terdekat</string>
+    <string name="places_kmAway" formatted="false">{km} km dari sini</string>
+    <string name="places_autoOff" formatted="false">Lokasi automatik dimatikan. Waktu mengikut bandar yang anda pilih.</string>
+    <string name="places_autoOffSwitch" formatted="false">Hidupkan semula lokasi automatik</string>
+    <string name="places_nowIn" formatted="false">Anda kini berada di {place}. Waktu telah dikemas kini.</string>
+    <string name="today_hijriOff" formatted="false">Tarikh nampak tersasar sehari?</string>
+    <string name="hijriFix_title" formatted="false">Tarikh Hijrah</string>
+    <string name="hijriFix_note" formatted="false">Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="hijriFix_published" formatted="false">Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutnya. Tiada yang perlu diubah di sini.</string>
 </resources>

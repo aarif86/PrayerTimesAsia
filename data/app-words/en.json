@@ -1755,5 +1755,17 @@
   "phone.notify.beginsIn": "{a} in {n} min · {b}",
   "guide.back": "Back",
   "alerts.nowAzan": "{name} azan on",
-  "alerts.chipAzan": "Azan {time}"
+  "alerts.chipAzan": "Azan {time}",
+  "places.checkAgain": "Check my location again",
+  "places.checking": "Checking your location…",
+  "places.checkedSame": "Still {place}. Nothing to change.",
+  "places.nearby": "Nearest cities",
+  "places.kmAway": "{km} km away",
+  "places.autoOff": "Automatic location is off. Times follow the city you picked.",
+  "places.autoOffSwitch": "Switch automatic location back on",
+  "places.nowIn": "You are now in {place}. Times updated.",
+  "today.hijriOff": "Date looks a day off?",
+  "hijriFix.title": "Hijri date",
+  "hijriFix.note": "Move the date by a day if your local moon sighting is different. Please follow your local religious authority.",
+  "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here."
 }

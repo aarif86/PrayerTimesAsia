@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.ui.today
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import com.prayertimesasia.app.ui.theme.LocalLook
 
 import com.prayertimesasia.core.HadithId
@@ -124,6 +125,7 @@ class TodayFrame(
  * The prayer times are the product: a small "where we are now" line, the day's
  * times large and colour-coded, AM/PM never wrapping. Five styles share it.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
     val now = state.now
@@ -154,7 +156,13 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
         } else {
             LivingSkyBackground(SkyColors.at(now, day))
         }
-        V12Page(f, setOffset, openPlaces, openCalendar, openSanad)
+        var pulling by remember { mutableStateOf(false) }
+        androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+            isRefreshing = pulling,
+            onRefresh = { pulling = true; state.recheckLocation() },
+        ) { V12Page(f, setOffset, openPlaces, openCalendar, openSanad) }
+        // The little spinner only needs to show that the pull was heard.
+        LaunchedEffect(pulling) { if (pulling) { delay(1200); pulling = false } }
         StyleToast(state)
     }
 }
@@ -217,6 +225,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
         HadithView(f.state, HadithId.COOL_PRAYERS, tag = "Before ${next!!.name(f.state.resolver.naming)}")
     }
     if (!p.arrivalBannerDismissed) ArrivalCard(f.state)
+    WrongPlaceLines(f.state, showHijriLink = f.offset == 0)
     if (f.offset == 0) LongDaysNote(f.state, f.now)
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)

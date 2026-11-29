@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import {
-  BadgeCheck, Building2, Check, Globe, House, Navigation, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
+  BadgeCheck, Building2, Check, Globe, House, Navigation, RefreshCw, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
 } from 'lucide-preact'
 import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
@@ -12,7 +12,7 @@ import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
 import { mosqueMethod, type SourceGrade } from '../core/sources'
 import { isValidTimeZone, noonDaysAfter } from '../core/tz'
-import { searchCities } from '../services/cities'
+import { nearestCities, searchCities } from '../services/cities'
 import { alertSupport } from '../services/notifications'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
@@ -115,6 +115,28 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
               {s.gpsStatus === 'denied' ? <span class="value">{tr('common.off')}</span> : s.prefs.useGPS && <span class="value">{tr('common.on')}</span>}
             </button>
           </div>
+          {s.gpsStatus !== 'denied' && (
+            <div class="group" style={{ marginTop: '10px' }}>
+              <button class="item" onClick={() => store.recheckLocation()} disabled={s.gpsStatus === 'locating'}>
+                <RefreshCw size={18} />
+                <span class="label">{s.gpsStatus === 'locating' ? tr('places.checking') : tr('places.checkAgain')}</span>
+              </button>
+              {s.gpsPlace && nearestCities(s.gpsPlace.coordinates.latitude, s.gpsPlace.coordinates.longitude, 3).map(({ place, km }) => (
+                <button class="item" onClick={() => pick(place)}>
+                  <span style={{ fontSize: '18px' }}>{isInAsia(place) ? flag(placeProfile(place).code) : '🌏'}</span>
+                  <span class="label">{place.name}<span class="sub">{placeSubtitle(place)}</span></span>
+                  <span class="value">{tr('places.kmAway', { km: Math.max(1, Math.round(km)) })}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {!s.prefs.useGPS && (
+            <>
+              <p class="group-foot">{tr('places.autoOff')}</p>
+              <button class="plain-btn" onClick={() => { store.useGPS(); closeSheet() }}>{tr('places.autoOffSwitch')}</button>
+            </>
+          )}
+
           {s.prefs.savedPlaces.length > 0 && (
             <>
               <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('places.saved')}</h3>
@@ -484,5 +506,34 @@ export function HomeQuestion() {
         <button class="plain-btn" onClick={() => openSheet({ kind: 'places', forHome: true })}>{tr('journey.changeHome')}</button>
       </div>
     </div>
+  )
+}
+
+/** Fix a Hijri date that looks a day off. Where the local authority publishes the date, there is nothing to fix. */
+export function HijriFixSheet() {
+  const s = useStore()
+  const p = s.prefs
+  const published = s.hijriIsPublished(s.now())
+  return (
+    <Sheet title={tr('hijriFix.title')}>
+      <p class="group-foot" style={{ marginLeft: 0, fontSize: '17px' }}>{s.hijriLabel(s.now())}</p>
+      {published ? (
+        <p class="group-foot" style={{ marginLeft: 0 }}>{tr('hijriFix.published')}</p>
+      ) : (
+        <>
+          <div class="group">
+            <div class="item">
+              <span class="label">{tr('settings.hijriDate')}</span>
+              <span class="value">{p.hijriAdjustment === 0 ? tr('settings.sameDay') : `${p.hijriAdjustment > 0 ? '+' : ''}${tr('settings.days', { n: p.hijriAdjustment })}`}</span>
+              <span class="stepper">
+                <button aria-label={tr('settings.dayEarlier')} disabled={p.hijriAdjustment <= -2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.max(-2, x.hijriAdjustment - 1) })}>−</button>
+                <button aria-label={tr('settings.dayLater')} disabled={p.hijriAdjustment >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
+              </span>
+            </div>
+          </div>
+          <p class="group-foot">{tr('hijriFix.note')}</p>
+        </>
+      )}
+    </Sheet>
   )
 }

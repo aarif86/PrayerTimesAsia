@@ -2,6 +2,7 @@
 
 package com.prayertimesasia.app.ui.today
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -451,6 +452,39 @@ fun SelangorNote(state: AppState, now: Instant) {
                 .clickable { state.update { p -> p.copy(sourceAwayClosed = (p.sourceAwayClosed - "selangor2027" + "selangor2027").takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
         }
     }
+}
+
+/**
+ * The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the Location
+ * card) and the small "Date looks a day off?" link that opens the Hijri correction.
+ */
+@Composable
+fun WrongPlaceLines(state: AppState, showHijriLink: Boolean) {
+    var showPlaces by remember { mutableStateOf(false) }
+    var showHijri by remember { mutableStateOf(false) }
+    val city = state.cityNotice
+    if (city != null) {
+        androidx.compose.runtime.LaunchedEffect(city) {
+            kotlinx.coroutines.delay(10_000)
+            if (state.cityNotice == city) state.dismissCityNotice()
+        }
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.primary.copy(alpha = 0.07f)).padding(start = 14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(tr(R.string.places_nowIn, "place" to city), style = Txt.footnote, color = Palette.secondary,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).clickable { state.dismissCityNotice(); showPlaces = true }
+                    .padding(vertical = 14.dp))
+            Icon(Icons.Filled.Close, tr(R.string.common_dismiss), Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.dismissCityNotice() }.padding(16.dp), tint = Palette.secondary)
+        }
+    }
+    if (showHijriLink) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { showHijri = true }, contentAlignment = Alignment.Center) {
+            Text(tr(R.string.today_hijriOff), style = Txt.footnote, color = Palette.secondary,
+                textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
+        }
+    }
+    if (showPlaces) AppSheet(onDismiss = { showPlaces = false }) { PlacesSheetContent(state, onDone = { showPlaces = false }) }
+    if (showHijri) AppSheet(onDismiss = { showHijri = false }) { HijriFixSheetContent(state) }
 }
 
 @Composable
