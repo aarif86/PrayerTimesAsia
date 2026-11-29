@@ -29,8 +29,9 @@ struct NowNextView: View {
                 Text(W("widget.setLocation")).font(.caption).padding()
             }
         }
+        .widgetScheme(entry.snapshot)
         .containerBackground(for: .widget) {
-            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil)
+            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil).widgetScheme(entry.snapshot)
         }
     }
 }
@@ -60,9 +61,11 @@ struct CurrentPrayerView: View {
                 Text(W("widget.setLocation")).font(.caption).padding()
             }
         }
+        .widgetScheme(entry.snapshot)
         .containerBackground(for: .widget) {
             WidgetMore.background(entry.snapshot, date: entry.date, style: style,
                                   prayer: entry.snapshot.flatMap { WidgetCurrentFace.prayer($0, entry.date) })
+                .widgetScheme(entry.snapshot)
         }
     }
 }
@@ -92,8 +95,9 @@ struct DayBarView: View {
                 Text(W("widget.setLocation")).font(.caption).padding()
             }
         }
+        .widgetScheme(entry.snapshot)
         .containerBackground(for: .widget) {
-            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil)
+            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil).widgetScheme(entry.snapshot)
         }
     }
 }
@@ -123,8 +127,9 @@ struct HijriCalendarView: View {
                 Text(W("widget.setLocation")).font(.caption).padding()
             }
         }
+        .widgetScheme(entry.snapshot)
         .containerBackground(for: .widget) {
-            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil)
+            WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil).widgetScheme(entry.snapshot)
         }
     }
 }

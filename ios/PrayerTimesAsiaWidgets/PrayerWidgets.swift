@@ -71,8 +71,13 @@ extension WidgetSnapshot {
             for p in Prayer.allCases { times[p.rawValue] = d.time(p) }
             days.append(Day(year: d.year, month: d.month, day: d.day, times: times))
         }
-        return WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
-                              use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        var preview = WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
+                                     use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        // The gallery sample wears the look and Light/Dark the person picked in the app.
+        let saved = load()
+        preview.style = saved?.style
+        preview.appearance = saved?.appearance
+        return preview
     }
 }
 
@@ -101,8 +106,9 @@ struct NextPrayerView: View {
             // The big size is the whole day, the same card as "Today's timetable" in the app's own look.
             let style = WidgetStyleChoice.app.resolved(entry.snapshot)
             AnyView(TimetableCard(snapshot: entry.snapshot, date: entry.date, style: style))
+                .widgetScheme(entry.snapshot)
                 .containerBackground(for: .widget) {
-                    TimetableCard.background(entry.snapshot, at: entry.date, style: style)
+                    TimetableCard.background(entry.snapshot, at: entry.date, style: style).widgetScheme(entry.snapshot)
                 }
         } else {
             smallOrMedium
@@ -115,12 +121,16 @@ struct NextPrayerView: View {
                 let style = WidgetStyleChoice.app.resolved(s)
                 let head = Self.headline(s, next: next, date: entry.date)
                 AnyView(content(s, head: head, style: style))
+                    .widgetScheme(s)
                     .containerBackground(for: .widget) {
-                        if style.look == .bands && family == .systemSmall {
-                            BandsPalette.color(head.prayer)
-                        } else {
-                            TimetableCard.background(s, at: entry.date, style: style)
+                        Group {
+                            if style.look == .bands && family == .systemSmall {
+                                BandsPalette.color(head.prayer)
+                            } else {
+                                TimetableCard.background(s, at: entry.date, style: style)
+                            }
                         }
+                        .widgetScheme(s)
                     }
             } else {
                 Text(W("widget.setLocation"))

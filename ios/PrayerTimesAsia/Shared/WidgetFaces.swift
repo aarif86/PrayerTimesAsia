@@ -174,6 +174,7 @@ struct WidgetDialFace: View {
                     Text(isNext ? "until \(name)" : "left")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
                 }
+                .multilineTextAlignment(.center)
                 .frame(width: size * 0.72)
                 .foregroundStyle(pal.fg)
                 .lineLimit(1).minimumScaleFactor(0.7)
@@ -242,6 +243,7 @@ struct WidgetSimpleHero: View {
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
         }
+        .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
     }
 }
@@ -298,6 +300,7 @@ struct WidgetHeadlineFace: View {
                 Text(time).font(.system(size: 14)).foregroundStyle(pal.fg2)
             }
             .foregroundStyle(pal.fg)
+            .multilineTextAlignment(.center)
             .padding(12)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .sunPath:
