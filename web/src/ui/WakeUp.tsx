@@ -1,5 +1,6 @@
-import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Volume2, Check, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
-import { useEffect, useState } from 'preact/hooks'
+import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Volume2, Check, ChevronLeft, ChevronRight, ChevronsUpDown, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
+import { createPortal } from 'preact/compat'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { alertChoice, alertMode, ALL_LEVELS, applyToAllFive, choicesFor, fridayMode, type AllLevel, nextAlertChoice, notifies, setAlertChoice, setFridayMode, setNotify, type AlertChoice, type AlertMode } from '../core/alertMode'
 import type { PrayerDay } from '../core/engine'
 import { inSingapore } from '../core/friday'
@@ -186,13 +187,16 @@ function chipWords(now: number, prayer: Prayer): [string, string] {
   return [time ? tr('alerts.chipAlarm', { time }) : modeWord('alarm'), rest]
 }
 
-/** One prayer in the list: its name and Off, Notify, Alarm, then a bar with the time and Change when it is on. */
-function ModeBlock({ name, mode, modes, words, open, pick }: { name: string; mode: AlertChoice; modes: AlertChoice[]; words: [string, string]; open: () => void; pick: (m: AlertChoice) => void }) {
+/** One prayer in the list: its name and one button with the choice. The button opens the pick sheet, like the iPhone. Below it, a bar with the time and Change when it is on. */
+function ModeBlock({ name, sub, mode, modes, words, open, pick, alarmHelp }: { name: string; sub?: string; mode: AlertChoice; modes: AlertChoice[]; words: [string, string]; open: () => void; pick: (m: AlertChoice) => void; alarmHelp?: string }) {
+  const [sheet, setSheet] = useState(false)
   return (
     <div class="item mode-block">
       <div class="mode-row">
-        <span class="label mode-row-name">{name}{mode === 'off' && <span class="sub">{modeWord('off')}</span>}</span>
-        <ModeSwitch name={name} modes={modes} value={mode} pick={pick} />
+        <span class="label mode-row-name">{name}</span>
+        <button type="button" class="mode-pick" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-label={`${name}, ${modeWord(mode)}. ${tr('alerts.pickHint')}`}>
+          {modeWord(mode)}<ChevronsUpDown size={13} />
+        </button>
       </div>
       {mode !== 'off' && (
         <button class={`mode-chip mode-chip-${mode}`} onClick={open} aria-label={tr('alerts.changeAria', { name, summary: words.filter(Boolean).join(', ') })}>
@@ -201,7 +205,38 @@ function ModeBlock({ name, mode, modes, words, open, pick }: { name: string; mod
           <span class="mode-chip-go">{tr('alerts.change')}<ChevronRight size={14} /></span>
         </button>
       )}
+      {sheet && <ChoiceSheet name={name} sub={sub} modes={modes} value={mode} alarmHelp={alarmHelp} pick={pick} close={() => setSheet(false)} />}
     </div>
+  )
+}
+
+/** The pop-up that opens from a prayer row: Azan, Notification, Alarm or Off, each with what it means, then Done. Same as the iPhone. */
+function ChoiceSheet({ name, sub, modes, value, alarmHelp = tr(MODE_HELP.alarm), pick, close }: { name: string; sub?: string; modes: AlertChoice[]; value: AlertChoice; alarmHelp?: string; pick: (m: AlertChoice) => void; close: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null
+    box.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); close() } }
+    window.addEventListener('keydown', onKey, true)
+    return () => { window.removeEventListener('keydown', onKey, true); if (before?.isConnected) before.focus({ preventScroll: true }) }
+  }, [])
+  return createPortal(
+    <div class="sheet-backdrop choice-backdrop" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+      <div ref={box} tabIndex={-1} class="sheet choice-sheet" role="dialog" aria-modal="true" aria-label={name}>
+        <div class="grabber" />
+        <div class="choice-sheet-head"><h2>{name}</h2>{sub && <span class="sub">{sub}</span>}</div>
+        <div class="group" role="radiogroup" aria-label={name}>
+          {modes.map((m) => (
+            <button type="button" role="radio" aria-checked={value === m} class={`item choice-radio ${value === m ? 'on' : ''}`} onClick={() => pick(m)}>
+              <span class="choice-dot" aria-hidden="true" />
+              <span class="label"><b>{modeWord(m)}</b><span class="sub">{m === 'alarm' ? alarmHelp : tr(MODE_HELP[m])}</span></span>
+            </button>
+          ))}
+        </div>
+        <button class="choice-done" onClick={close}>{tr('common.done')}</button>
+      </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -213,17 +248,6 @@ function whenText(now: number, at: number): string {
   return new Date(at).toLocaleDateString(appLocale(), { weekday: 'long', timeZone: tz })
 }
 
-
-/** Off, Notify, Alarm in a row. */
-function ModeSwitch({ name, modes, value, pick }: { name: string; modes: AlertChoice[]; value: AlertChoice; pick: (m: AlertChoice) => void }) {
-  return (
-    <div class="segmented mode-switch" role="group" aria-label={name}>
-      {modes.map((m) => (
-        <button type="button" aria-pressed={value === m} class={`mode-${m}`} onClick={(e) => { e.stopPropagation(); pick(m) }}>{modeWord(m)}</button>
-      ))}
-    </div>
-  )
-}
 
 function Choice({ label, detail, on, pick }: { label: string; detail?: string | null; on: boolean; pick: () => void }) {
   return (
@@ -286,6 +310,12 @@ function problems(): string[] {
   else if (support === 'unsupported') out.push(tr('alertsHelp.cant'))
   else if (permission() === 'denied') out.push(tr('alertsHelp.blocked'))
   return out
+}
+
+/** The time under a prayer's name in the pick sheet: when that prayer next starts. */
+function prayerSub(now: number, prayer: Prayer): string | undefined {
+  const t = soonAt(now, (d) => d.times[prayer])
+  return t ? store.formatted(t) : undefined
 }
 
 function MainPage({ open }: { open: (v: View) => void }) {
@@ -360,7 +390,7 @@ function MainPage({ open }: { open: (v: View) => void }) {
             <ChevronRight size={18} />
           </button>
           {PRAYERS.map((prayer) => (
-            <ModeBlock name={s.name(prayer)} mode={alertChoice(p, prayer, azanAvailable())} modes={choicesFor(prayer, azanAvailable())} words={chipWords(now, prayer)}
+            <ModeBlock name={s.name(prayer)} sub={prayerSub(now, prayer)} mode={alertChoice(p, prayer, azanAvailable())} modes={choicesFor(prayer, azanAvailable())} words={chipWords(now, prayer)}
               open={() => open({ kind: 'prayer', prayer })} pick={(m) => pick(prayer, m)} />
           ))}
           <ModeBlock name={tr('alerts.fridayLeave', { friday })} mode={fridayMode(p)} modes={['notify', 'alarm', 'off']}

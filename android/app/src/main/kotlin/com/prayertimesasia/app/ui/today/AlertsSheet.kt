@@ -44,6 +44,9 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.UnfoldMore
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.Icon
@@ -357,7 +360,7 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
         }
         Prayer.all.forEach { prayer ->
             val (lead, rest) = alertChip(state, prayer, azanOn)
-            ModeRow(prayer.name(r.naming), lead, rest, AlertChoice.choices(prayer, azanOn), p.alertChoice(prayer, azanOn),
+            ModeRow(prayer.name(r.naming), nextSoon(state) { it.time(prayer) }?.let { r.formatted(it) }, lead, rest, AlertChoice.choices(prayer, azanOn), p.alertChoice(prayer, azanOn),
                 open = { go(prayer.raw) }) { new ->
                 val was = state.prefs.alertMode(prayer)
                 state.setAlertChoice(prayer, new)
@@ -365,7 +368,7 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
             }
         }
         val friday = p.fridayMode
-        ModeRow(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(r.naming, true)),
+        ModeRow(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(r.naming, true)), null,
             when (friday) { AlertMode.OFF -> offWord; AlertMode.ALARM -> tr(R.string.alerts_modeAlarm); AlertMode.NOTIFY -> tr(R.string.phone_alerts_notification) },
             tr(R.string.alerts_fridayStarts, "when" to jumuahLeaveLabel(p.jumuahReminderMinutes).lowercase()), listOf(AlertChoice.NOTIFY, AlertChoice.ALARM, AlertChoice.OFF), friday.toChoice(),
             open = { go("friday") }) { state.setFridayMode(it.toMode()) }
@@ -395,39 +398,28 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
     }
 }
 
-/** One prayer: its name, then Off, Notify, Alarm. When it is on, a bar under it shows the time and Change. */
+/** One prayer: its name and one button with the choice. The button opens the pick sheet, like the iPhone. When it is on, a bar under it shows the time and Change. */
 @Composable
-private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertChoice>, value: AlertChoice, open: () -> Unit, pick: (AlertChoice) -> Unit) {
+private fun ModeRow(name: String, sub: String?, lead: String, rest: String, modes: List<AlertChoice>, value: AlertChoice, open: () -> Unit, pick: (AlertChoice) -> Unit) {
   val summary = if (rest.isEmpty()) lead else "$lead, $rest"
   val changeAria = tr(R.string.alerts_changeAria, "name" to name, "summary" to summary)
   val change = tr(R.string.alerts_change)
+  var sheet by remember { mutableStateOf(false) }
+  val valueWord = value.wordTr()
+  val pickHint = tr(R.string.alerts_pickHint)
   Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    // Four choices do not fit beside the name: the choices sit under it, full width.
-    Column(Modifier.fillMaxWidth()) {
-        Text(name, style = Txt.body, color = Palette.primary)
-        if (value == AlertChoice.OFF) Text(tr(R.string.alerts_modeOff), style = Txt.footnote, color = Palette.secondary)
-    }
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // Four equal choices. The words (Notification is the longest) get the whole width of their cell.
-        val line = Palette.primary.copy(alpha = 0.2f)
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).border(1.dp, line, RoundedCornerShape(10.dp))) {
-            modes.forEachIndexed { i, mode ->
-                val on = mode == value
-                val word = mode.wordTr()
-                Box(
-                    Modifier.weight(1f).heightIn(min = 44.dp)
-                        .background(if (!on) Color.Transparent else if (mode == AlertChoice.ALARM) Palette.sunArc.copy(alpha = 0.45f) else Palette.primary.copy(alpha = 0.18f))
-                        .clickable { pick(mode) }
-                        .semantics { contentDescription = "$name, $word"; role = Role.RadioButton; selected = on },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(word, style = Txt.footnoteSemibold, color = Palette.primary, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 2.dp))
-                }
-            }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(name, style = Txt.body, color = Palette.primary, modifier = Modifier.weight(1f))
+        Row(
+            Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(50)).background(Palette.primary.copy(alpha = 0.12f))
+                .clickable { sheet = true }
+                .padding(horizontal = 14.dp)
+                .semantics(mergeDescendants = true) { contentDescription = "$name, $valueWord. $pickHint"; role = Role.Button },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(valueWord, style = Txt.footnoteSemibold, color = Palette.sunArc, maxLines = 1)
+            Icon(Icons.Filled.UnfoldMore, null, Modifier.size(16.dp), tint = Palette.sunArc)
         }
     }
     if (value != AlertChoice.OFF) {
@@ -447,7 +439,43 @@ private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertC
             Text("$change ›", style = Txt.footnoteSemibold, color = Palette.sunArc)
         }
     }
+    if (sheet) ChoiceSheet(name, sub, modes, value, pick) { sheet = false }
   }
+}
+
+/** The pop-up that opens from a prayer row: Azan, Notification, Alarm or Off, each with what it means, then Done. Same as the iPhone. */
+@Composable
+private fun ChoiceSheet(name: String, sub: String?, modes: List<AlertChoice>, value: AlertChoice, pick: (AlertChoice) -> Unit, close: () -> Unit) {
+    AppSheet(onDismiss = close) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
+            Text(name, style = Txt.headline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            if (sub != null) Text(sub, style = Txt.subheadline, color = Palette.secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            modes.forEach { mode ->
+                val on = mode == value
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { pick(mode) }.padding(vertical = 12.dp)
+                        .semantics(mergeDescendants = true) { role = Role.RadioButton; selected = on },
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(Modifier.padding(top = 2.dp).size(20.dp).clip(CircleShape).border(2.dp, if (on) Palette.sunArc else Palette.secondary, CircleShape),
+                        contentAlignment = Alignment.Center) {
+                        if (on) Box(Modifier.size(10.dp).clip(CircleShape).background(Palette.sunArc))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(mode.wordTr(), style = Txt.bodySemibold, color = Palette.primary)
+                        Text(mode.helpTr(), style = Txt.footnote, color = Palette.secondary)
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Box(Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(Palette.sunArc).clickable(onClick = close)
+                .semantics { role = Role.Button }, contentAlignment = Alignment.Center) {
+                Text(tr(R.string.common_done), style = Txt.headline, color = Color(0xFF151A45))
+            }
+        }
+    }
 }
 
 @Composable
