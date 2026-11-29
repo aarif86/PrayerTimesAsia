@@ -1758,4 +1758,8 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="tour_tipTitle" formatted="false">New here? Take the quick tour</string>
+    <string name="tour_tipSub" formatted="false">One minute to see where everything is. It is always in Settings, Help.</string>
+    <string name="tour_tipGo" formatted="false">Take the tour</string>
+    <string name="tour_tipClose" formatted="false">Close</string>
 </resources>

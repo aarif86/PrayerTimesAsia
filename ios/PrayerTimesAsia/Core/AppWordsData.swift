@@ -1759,6 +1759,10 @@ extension AppWords {
         "guide.back": "Back",
         "alerts.nowAzan": "{name} azan on",
         "alerts.chipAzan": "Azan {time}",
+        "tour.tipTitle": "New here? Take the quick tour",
+        "tour.tipSub": "One minute to see where everything is. It is always in Settings, Help.",
+        "tour.tipGo": "Take the tour",
+        "tour.tipClose": "Close",
     ]
 
     static let msLines: [String: String] = [
@@ -3519,6 +3523,10 @@ extension AppWords {
         "guide.back": "Kembali",
         "alerts.nowAzan": "Azan {name} dihidupkan",
         "alerts.chipAzan": "Azan {time}",
+        "tour.tipTitle": "Baru di sini? Ikuti lawatan ringkas",
+        "tour.tipSub": "Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.",
+        "tour.tipGo": "Ikuti lawatan",
+        "tour.tipClose": "Tutup",
     ]
 
     static let idLines: [String: String] = [
@@ -5279,5 +5287,9 @@ extension AppWords {
         "guide.back": "Kembali",
         "alerts.nowAzan": "Azan {name} diaktifkan",
         "alerts.chipAzan": "Azan {time}",
+        "tour.tipTitle": "Baru di sini? Ikuti tur singkat",
+        "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
+        "tour.tipGo": "Ikuti tur",
+        "tour.tipClose": "Tutup",
     ]
 }

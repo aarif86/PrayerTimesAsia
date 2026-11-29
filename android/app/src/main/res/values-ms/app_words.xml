@@ -1758,4 +1758,8 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="tour_tipTitle" formatted="false">Baru di sini? Ikuti lawatan ringkas</string>
+    <string name="tour_tipSub" formatted="false">Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.</string>
+    <string name="tour_tipGo" formatted="false">Ikuti lawatan</string>
+    <string name="tour_tipClose" formatted="false">Tutup</string>
 </resources>

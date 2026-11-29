@@ -1755,5 +1755,9 @@
   "phone.notify.beginsIn": "{a} dalam {n} menit · {b}",
   "guide.back": "Kembali",
   "alerts.nowAzan": "Azan {name} diaktifkan",
-  "alerts.chipAzan": "Azan {time}"
+  "alerts.chipAzan": "Azan {time}",
+  "tour.tipTitle": "Baru di sini? Ikuti tur singkat",
+  "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
+  "tour.tipGo": "Ikuti tur",
+  "tour.tipClose": "Tutup"
 }

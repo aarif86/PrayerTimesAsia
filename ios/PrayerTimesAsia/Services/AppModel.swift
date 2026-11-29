@@ -47,6 +47,8 @@ final class AppModel {
     }
     /// "Welcome back" after a reinstall brought the settings back.
     var showWelcomeBack = false
+    /// The Prayer screen tip asks the root view to open the quick guide.
+    var showTourRequest = false
     /// A masjid from a screen's QR code, waiting for the user to say yes.
     var pendingMasjid: MasjidLink?
 
@@ -1046,9 +1048,36 @@ final class AppModel {
 
     /// New installs have alerts on, so ask the phone once, right after the welcome screen, if it may show them.
     /// Alerts are only scheduled once the answer is Allow; if not, "Check my phone" explains how to change it.
+    static func dayKey(_ date: Date = .now) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today.
+    var tourTipDue: Bool {
+        let p = prefs
+        guard p.hasOnboarded, !p.guideShown, activePlace != nil else { return false }
+        let today = Self.dayKey()
+        // A new day counts as one of the 3; the 4th day never shows it.
+        let days = p.tourTipDay == today ? p.tourTipDays : p.tourTipDays + 1
+        return days <= 3 && p.tourTipClosedDay != today
+    }
+
+    /// Called when the tip is on screen: counts today once.
+    func countTourTip() {
+        let today = Self.dayKey()
+        guard prefs.tourTipDay != today else { return }
+        prefs.tourTipDays += 1
+        prefs.tourTipDay = today
+    }
+
+    func closeTourTip() { prefs.tourTipClosedDay = Self.dayKey() }
+
     func askForAlertsAfterWelcome() {
         guard prefs.notificationsEnabled else { return }
         Task {
+            // Let the prayer times show first; the question comes a moment later.
+            try? await Task.sleep(for: .seconds(2))
             let ok = await NotificationScheduler.requestPermission()
             await refreshNotificationStatus()
             if ok { scheduleNotifications() }

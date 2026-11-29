@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -52,6 +53,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -407,6 +409,29 @@ fun LongDaysNote(state: AppState, now: Instant) {
             }
             Icon(Icons.Filled.Close, w.close, Modifier.size(48.dp).clip(CircleShape)
                 .clickable { state.update { p -> p.copy(longDaysClosed = (p.longDaysClosed - key + key).takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
+        }
+    }
+}
+
+/** "New here? Take the quick tour": a small nudge on the first 3 days, never forced. */
+@Composable
+fun TourTip(state: AppState) {
+    if (!state.tourTipDue) return
+    LaunchedEffect(Unit) { state.countTourTip() }
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Lightbulb, null, Modifier.size(26.dp), tint = Palette.accent)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(tr(R.string.tour_tipTitle), style = Txt.headline, color = Palette.primary)
+                Text(tr(R.string.tour_tipSub), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+                Box(Modifier.padding(top = 6.dp).heightIn(min = 48.dp).clip(CircleShape).background(Palette.accent)
+                    .clickable { state.showTourRequest = true }.padding(horizontal = 18.dp),
+                    contentAlignment = Alignment.Center) {
+                    Text(tr(R.string.tour_tipGo), style = Txt.subheadlineSemibold, color = Color.Black.copy(alpha = 0.85f))
+                }
+            }
+            Icon(Icons.Filled.Close, tr(R.string.tour_tipClose), Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.closeTourTip() }.padding(16.dp), tint = Palette.primary)
         }
     }
 }

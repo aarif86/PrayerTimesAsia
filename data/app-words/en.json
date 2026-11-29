@@ -1755,5 +1755,9 @@
   "phone.notify.beginsIn": "{a} in {n} min · {b}",
   "guide.back": "Back",
   "alerts.nowAzan": "{name} azan on",
-  "alerts.chipAzan": "Azan {time}"
+  "alerts.chipAzan": "Azan {time}",
+  "tour.tipTitle": "New here? Take the quick tour",
+  "tour.tipSub": "One minute to see where everything is. It is always in Settings, Help.",
+  "tour.tipGo": "Take the tour",
+  "tour.tipClose": "Close"
 }
