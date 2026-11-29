@@ -251,6 +251,7 @@ private struct AlertsMainList: View {
     @Environment(\.look) private var look
 
     var body: some View {
+        ScrollViewReader { proxy in
         Form {
             Group {
                 GuideEntrySection(path: $path).lookRows(look)
@@ -272,6 +273,12 @@ private struct AlertsMainList: View {
         .scrollContentBackground(.hidden)
         .background(SkyNow())
         .tint(look.palette.accent)
+        .onAppear {
+            // Screenshot helper: jump to the Friday leave row.
+            if ProcessInfo.processInfo.arguments.contains("-alerts-friday-row") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("fridayRow", anchor: .center) }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
@@ -292,6 +299,7 @@ private struct AlertsMainList: View {
                     withAnimation { justSet = nil }
                 }
             }
+        }
         }
     }
 }
@@ -595,6 +603,7 @@ private struct EachPrayerSection: View {
                 control: {
                     AlertModePicker(name: friday, modes: AlertMode.allCases, value: fridayMode, pick: { applyFridayMode($0, model: model) })
                 })
+            .id("fridayRow")
             HeadsUpPicker()
             Button { path.append(.words) } label: {
                 HStack {
