@@ -1677,18 +1677,11 @@ extension TodayView {
                     if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
                     if dayOffset == 0 { TodayNotes(now: now) }
                     if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
-                    // A Mac window has the room for the month, with the Hijri day under
-                    // each date. Click a day to see its times on the right.
-                    HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days } })
-                        .padding(14)
-                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
-                            .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
                 }
                 .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
-            .frame(width: 350)
+            .frame(width: 390)
 
             VStack(alignment: .leading, spacing: 8) {
                 v12DayNav(shown)
@@ -1699,6 +1692,13 @@ extension TodayView {
                                 next: dayOffset == 0 ? next : nil,
                                 showMore: $showMore,
                                 onSwipe: { step in withAnimation(.snappy) { dayOffset += step } })
+                        // A Mac window has the room for the month, with the Hijri day under
+                        // each date. Click a day to see its times above.
+                        HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days } })
+                            .padding(14)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
                         if dayOffset == 0 { ReviewLine(now: now) }
                         if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
                     }
