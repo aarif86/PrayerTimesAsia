@@ -17,7 +17,7 @@ const MAXLEGS = 4
 
 interface LegState { from: Place | null; to: Place | null; depart: string; arrive: string }
 let legs: LegState[] = [{ from: null, to: null, depart: '', arrive: '' }]
-let opts: TravelOpts = { jamak: true, from: 'takeoff' }
+let opts: TravelOpts = { jamak: true, from: 'leave' }
 let leaveText = ''
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -85,8 +85,8 @@ function render() {
       <label class="rd"><input type="radio" name="sch" value="j"${opts.jamak ? ' checked' : ''}> ${esc(W.schoolJamak)}</label>
       <label class="rd"><input type="radio" name="sch" value="h"${opts.jamak ? '' : ' checked'}> ${esc(W.schoolHanafi)}</label></fieldset>
     <fieldset class="opts"><legend>${esc(W.startH)}</legend>
-      <label class="rd"><input type="radio" name="st" value="t"${opts.from === 'takeoff' ? ' checked' : ''}> ${esc(W.startTakeoff)}</label>
       <label class="rd"><input type="radio" name="st" value="l"${opts.from === 'leave' ? ' checked' : ''}> ${esc(W.startAirport)}</label>
+      <label class="rd"><input type="radio" name="st" value="t"${opts.from === 'takeoff' ? ' checked' : ''}> ${esc(W.startTakeoff)}</label>
       <div class="tf leave"${opts.from === 'leave' ? '' : ' hidden'}><label for="lv">${esc(fill(W.leaveAt, legs[0].from?.name ?? '...'))}</label><input id="lv" type="datetime-local" value="${esc(leaveText)}" /><small>${esc(W.leaveHint)}</small></div></fieldset>
     <div id="pre" class="mapbox" hidden><h2>${esc(W.mapH)}</h2><div class="map"></div></div>
     <p id="err" class="err" role="alert" hidden></p>
