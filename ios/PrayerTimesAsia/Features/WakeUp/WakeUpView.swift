@@ -398,7 +398,7 @@ private struct AllFivePage: View {
             }
             if fajrOwn {
                 Section {
-                    Toggle(W("all.fajrToo", ["name": Prayer.fajr.name(model.naming)]), isOn: Binding(get: { fajrToo }, set: { fajrToo = $0; done = false }))
+                    Toggle(W("all.fajrToo", ["name": Prayer.fajr.name(model.naming)]), isOn: Binding(get: { fajrToo }, set: { fajrToo = $0; done = false })).lookSwitch()
                 } footer: {
                     Text(W("all.fajrTooSub"))
                 }.lookRows(look)
@@ -601,6 +601,7 @@ private struct HeadsUpPicker: View {
 }
 
 private struct NextAlarmSection: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     /// A prayer alarm is ringing or snoozed right now (checked every few seconds).
     @State private var ringing = false
@@ -627,6 +628,7 @@ private struct NextAlarmSection: View {
                 Button(role: .destructive) { turnOffAll() } label: {
                     Label(W("wake.allOff"), systemImage: "alarm.waves.left.and.right")
                         .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(look.palette.actx)
                 }
             }
         } footer: {
@@ -687,7 +689,7 @@ private struct ExtrasSection: View {
                     Text(W("wake.sahur"))
                     Text(W("wake.sahurSub", ["name": Prayer.fajr.name(model.naming)])).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.sahurAlarm != nil {
                 ForEach(SahurTiming.allCases) { timing in
                     AlarmChoiceRow(title: timing.label(model.naming), detail: model.nextTime(timing.date), selected: model.prefs.sahurAlarm == timing) {
@@ -706,7 +708,7 @@ private struct ExtrasSection: View {
                         set: { on in
                             if on { model.prefs.sahurDays.insert(day) } else { model.prefs.sahurDays.remove(day) }
                             if model.prefs.sahurDays.isEmpty { model.prefs.sahurDays = [.everyDay] }
-                        }))
+                        })).lookSwitch()
                     .disabled(day != .everyDay && model.prefs.sahurDays.contains(.everyDay))
                 }
             } header: {
@@ -734,7 +736,7 @@ private struct ExtrasSection: View {
                         Text(W("settings.nudge"))
                         Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
                     }
-                }
+                }.lookSwitch()
             }
         }
     }
@@ -752,7 +754,7 @@ private struct ExtrasSection: View {
                 if on { Task { await askForAlerts() } }
             })) {
             VStack(alignment: .leading, spacing: 2) { Text(title); Text(detail).font(.footnote).foregroundStyle(.secondary) }
-        }
+        }.lookSwitch()
     }
 
     private func setSahur(_ timing: SahurTiming?) {
@@ -910,7 +912,7 @@ private struct FocusSection: View {
                     Text(W("alerts.focusBreak"))
                     Text(W("alerts.focusBreakSub")).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
         }
     }
 }
@@ -928,20 +930,20 @@ private struct SoundSection: View {
                         Text(W("settings.azan"))
                         Text(W("phone.alerts.azanSub")).font(.footnote).foregroundStyle(.secondary)
                     }
-                }
+                }.lookSwitch()
             }
             Toggle(isOn: Binding(get: { model.prefs.buzzOnly }, set: { model.prefs.buzzOnly = $0 })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(W("settings.buzzOnly"))
                     Text(W("alerts.buzzSub")).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             Toggle(isOn: Binding(get: { model.prefs.quietHours }, set: { model.prefs.quietHours = $0 })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(W("settings.quietHours"))
                     Text(W("alerts.quietSub", ["name": Prayer.fajr.name(model.naming)])).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.quietHours {
                 Picker(W("settings.from"), selection: Binding(get: { model.prefs.quietFrom }, set: { model.prefs.quietFrom = $0 })) {
                     ForEach(Self.halfHours, id: \.self) { Text(model.clock($0)).tag($0) }
@@ -1158,7 +1160,7 @@ private struct PrayerAlertPage: View {
                             Text(W("alerts.notifyToo"))
                             Text(W("alerts.notifyTooSub", ["name": name])).font(.footnote).foregroundStyle(.secondary)
                         }
-                    }
+                    }.lookSwitch()
                 }.lookRows(look)
             }
             if mode == .notify && prayer != .sunrise {
@@ -1318,6 +1320,7 @@ private struct CheckPhonePage: View {
 }
 
 private struct CheckRow: View {
+    @Environment(\.look) private var look
     let ok: Bool
     let title: String
     var detail: String? = nil
@@ -1327,7 +1330,7 @@ private struct CheckRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                .foregroundStyle(ok ? Color.green : Color.orange)
+                .foregroundStyle(ok ? look.palette.actx : Color.orange)
                 .font(.title3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -1418,7 +1421,7 @@ private struct AwayReminderSection: View {
                     Text(W("early.awaySwitch"))
                     Text(W("early.awaySwitchSub")).font(.footnote).foregroundStyle(.secondary)
                 }
-            }
+            }.lookSwitch()
             if model.prefs.home == nil {
                 Text(W("early.noHome")).font(.footnote).foregroundStyle(.secondary)
             } else if !model.prefs.homeConfirmed {
@@ -1442,4 +1445,17 @@ private struct AwayReminderSection: View {
                  : W("early.privacy"))
         }
     }
+}
+
+
+/// Switches in Calm Gold use the light gold fill, not the deep gold used for small words.
+private struct LookSwitch: ViewModifier {
+    @Environment(\.look) private var look
+    func body(content: Content) -> some View {
+        content.tint(look == .gold ? look.palette.ac : look.palette.accent)
+    }
+}
+
+private extension View {
+    func lookSwitch() -> some View { modifier(LookSwitch()) }
 }
