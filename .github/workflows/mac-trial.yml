@@ -91,6 +91,7 @@ jobs:
           shot 9-bands -demo -tab today -bands
           shot 10-sidedial -demo -tab today -sidedial
           shot 11-alerts -demo -tab wakeup
+          shot 12-sidebar-right -demo -tab today -macSidebarRight YES
           pkill -x PrayerTimesAsia || true
           ls -la macshots
           # What the app said about its menu bar item.
