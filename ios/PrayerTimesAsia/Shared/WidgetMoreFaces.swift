@@ -107,6 +107,7 @@ struct WidgetNowNextFace: View {
             h.detail.font(.system(size: 11, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                 .foregroundStyle(bands ? Color.white.opacity(0.9) : pal.fg2)
         }
+        .multilineTextAlignment(simple ? .center : .leading)
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: simple ? .center : .leading)
         .background(bands ? BandsPalette.color(h.prayer) : Color.clear)
@@ -163,6 +164,7 @@ struct WidgetCurrentFace: View {
                 WidgetMore.timer(lead.isNext ? "today.in" : "widget.timeLeft", date, lead.isNext ? lead.time : end)
                     .font(.system(size: 11, weight: .medium)).foregroundStyle(soft).lineLimit(1).minimumScaleFactor(0.7)
             }
+            .multilineTextAlignment(simple ? .center : .leading)
             .padding(14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: simple ? .center : .leading)
             .accessibilityElement(children: .combine)

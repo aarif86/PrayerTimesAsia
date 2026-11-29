@@ -78,3 +78,11 @@ struct WidgetBackdrop: View {
         }
     }
 }
+
+extension View {
+    /// Makes a widget match the app's Light/Dark choice when the app is set to one.
+    @ViewBuilder
+    func widgetScheme(_ snapshot: WidgetSnapshot?) -> some View {
+        if let scheme = snapshot?.forcedScheme { environment(\.colorScheme, scheme) } else { self }
+    }
+}
