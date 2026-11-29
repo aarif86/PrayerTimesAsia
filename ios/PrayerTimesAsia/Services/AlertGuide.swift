@@ -163,8 +163,9 @@ extension Preferences {
         for prayer in PrayerAlarmTiming.prayers { setAlarm(nil, for: prayer) }
         jumuahReminderMinutes = 0
         jumuahLeaveAlarm = false
-        imsakAlert = false
-        berbukaAlert = false
+        // Back to the defaults: Imsak and Iftar on, Qiyam off (they only show in Ramadan).
+        imsakAlert = true
+        berbukaAlert = true
         qiyamAlert = false
     }
 }

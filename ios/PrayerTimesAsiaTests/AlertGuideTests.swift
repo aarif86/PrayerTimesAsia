@@ -178,6 +178,8 @@ final class AlertGuideTests: XCTestCase {
         XCTAssertEqual(p.quietPrayers, [])
         XCTAssertTrue(p.allFiveNotify)
         XCTAssertFalse(p.qiyamAlert)
+        XCTAssertTrue(p.imsakAlert)
+        XCTAssertTrue(p.berbukaAlert)
         XCTAssertEqual(p.jumuahReminderMinutes, 0)
         // What the person chose about sound and quiet stays.
         XCTAssertEqual(p.azanVoice, "khalaf")
