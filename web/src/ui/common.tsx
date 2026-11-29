@@ -20,13 +20,14 @@ export function TimeText({ ms, size = 28, weight = 600, class: cls, style }: { m
   )
 }
 
-/** "9h 22m", "22m", "45s". */
+/** "9h 22m", "22m", "45s". Malay "9j 22min", Indonesian "9j 22mnt". */
 export function short(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
-  if (s < 60) return `${s}s`
+  const uh = tr('common.unitHour'), um = tr('common.unitMin'), us = tr('common.unitSec')
+  if (s < 60) return `${s}${us}`
   const minutes = Math.floor((s + 59) / 60)
   const h = Math.floor(minutes / 60), m = minutes % 60
-  return h > 0 ? `${h}h ${m}m` : `${m}m`
+  return h > 0 ? `${h}${uh} ${m}${um}` : `${m}${um}`
 }
 
 /** short() for screen readers: "3 hours 8 minutes", read once when focused rather than every second. */

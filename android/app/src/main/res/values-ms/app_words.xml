@@ -41,6 +41,9 @@
     <string name="common_showMore" formatted="false">Lihat lagi</string>
     <string name="common_showLess" formatted="false">Lihat sedikit</string>
     <string name="common_km" formatted="false">{n} km</string>
+    <string name="common_unitHour" formatted="false">j</string>
+    <string name="common_unitMin" formatted="false">min</string>
+    <string name="common_unitSec" formatted="false">s</string>
     <string name="common_minBefore" formatted="false">{n} minit sebelum</string>
     <string name="common_automatic" formatted="false">Automatik</string>
     <string name="common_and" formatted="false">dan</string>
@@ -1643,6 +1646,7 @@
     <string name="allset_place" formatted="false">Tempat</string>
     <string name="allset_next" formatted="false">Solat seterusnya</string>
     <string name="allset_inTime" formatted="false">dalam {time}</string>
+    <string name="allset_tour" formatted="false">Lihat panduan ringkas</string>
     <string name="allset_go" formatted="false">Tunjukkan waktu solat saya</string>
     <string name="allset_change" formatted="false">Anda boleh ubah semua ini di Tetapan.</string>
     <string name="qibla_whyCompass" formatted="false">Kami guna kompas hanya untuk memutar dail ke arah kiblat. Tiada apa dihantar ke mana-mana.</string>

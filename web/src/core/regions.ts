@@ -50,13 +50,19 @@ export const FALLBACK_PROFILE: CountryProfile = {
   code: '', name: 'Worldwide', methodID: 'mwl', asr: 'standard', naming: 'arabic', source: 'standard', highLatitude: 'angle',
 }
 
+/** The long authority names for the places most users are in, in Malay and Indonesian. Others stay as in data/countries.json. */
+const AUTHORITY_WORDS: Partial<Record<Lang3, Record<string, string>>> = {
+  ms: { SG: 'MUIS, Majlis Ugama Islam Singapura', MY: 'JAKIM e-Solat, untuk zon negeri anda', BN: 'Kementerian Hal Ehwal Ugama Brunei', ID: 'Kemenag, Kementerian Agama' },
+  id: { SG: 'MUIS, Majelis Ugama Islam Singapura', MY: 'JAKIM e-Solat, untuk zona negara bagian Anda', BN: 'Kementerian Urusan Agama Brunei', ID: 'Kemenag, Kementerian Agama' },
+}
+
 /**
  * Where this place's times come from, in plain words: the authority, or the
  * standard method and why. `pinned` when the person chose a method in Settings.
  */
 export function sourceSummary(p: CountryProfile, method: CalculationMethod, pinned: boolean, short = false, lang: Lang3 = appLang()): string {
   const w = (key: AppWordKey, args: AppWordArgs = {}) => appWord(lang, key, args)
-  const authority = p.authority ?? w('source.summary.localAuthority')
+  const authority = AUTHORITY_WORDS[lang]?.[p.code] ?? p.authority ?? w('source.summary.localAuthority')
   if (short) {
     if (pinned) return w('source.summary.pinnedShort', { method: method.name })
     if (p.source === 'table') return w('source.summary.tableShort', { authority })
