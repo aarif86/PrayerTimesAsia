@@ -1758,4 +1758,24 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Buka Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Keluar</string>
+    <string name="desktop_group" formatted="false">Di PC ini</string>
+    <string name="desktop_startOnLogin" formatted="false">Buka saat PC ini menyala</string>
+    <string name="desktop_startOnLoginSub" formatted="false">Aplikasi terbuka diam diam di dekat jam, sehingga pemberitahuan Anda siap.</string>
+    <string name="desktop_keepRunning" formatted="false">Tetap berjalan saat saya menutup jendela</string>
+    <string name="desktop_keepRunningSub" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_whatsNew" formatted="false">Apa yang baru</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia untuk Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">Salat berikutnya dan sisa waktu tampil saat Anda mengarahkan kursor ke ikon di dekat jam.</string>
+    <string name="desktop_whatsNew2" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu setelah Anda menutup jendela.</string>
+    <string name="desktop_whatsNew3" formatted="false">Anda bisa memilih agar aplikasi terbuka saat PC Anda menyala.</string>
+    <string name="desktop_whatsNew4" formatted="false">Lima tampilan yang sama, terang dan gelap, dengan bilah menu di kiri atau kanan.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Masih berjalan di dekat jam</string>
+    <string name="desktop_stillRunningBody" formatted="false">Pemberitahuan salat Anda terus datang. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_alertsOk" formatted="false">Pemberitahuan datang tepat waktu, bahkan saat jendela ditutup</string>
+    <string name="desktop_alertsOkSub" formatted="false">Aplikasi ini terus berjalan di dekat jam. Kirim pemberitahuan uji coba untuk melihatnya.</string>
+    <string name="desktop_checkPc" formatted="false">Periksa PC ini</string>
 </resources>
