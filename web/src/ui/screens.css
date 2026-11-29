@@ -1422,3 +1422,19 @@ html[data-large-text] .pname { font-size: 20px; }
   .egg-iftar { animation: none; }
 }
 .egg-jumuah { text-align: center; margin: 6px 24px 0; font-size: 14px; opacity: .8; color: var(--gold-text); }
+
+/* Alerts list: one button per prayer opens the pick sheet (same as the iPhone) */
+.mode-pick { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--fill); }
+.mode-block .mode-row { flex-wrap: nowrap; }
+.mode-block .mode-row .mode-row-name { flex: 1 1 auto; }
+.choice-backdrop { z-index: 70; }
+.choice-sheet { padding-bottom: calc(var(--safe-bottom) + 16px); }
+.choice-sheet-head { text-align: center; padding: 10px 0 8px; display: flex; flex-direction: column; gap: 2px; }
+.choice-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.choice-radio { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; min-height: 56px; }
+.choice-radio .label { display: flex; flex-direction: column; gap: 2px; }
+.choice-radio .label b { font-weight: 600; }
+.choice-dot { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--fg3); box-sizing: border-box; }
+.choice-radio.on .choice-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
+.choice-done { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; background: var(--accent); color: var(--on-accent); }
+.m-bands .mode-pick, .m-bands .choice-done { border-radius: 0; }
