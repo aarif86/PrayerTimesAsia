@@ -31,7 +31,7 @@ export interface JWords {
   nextH: string; stepsH: string; cdBegins: string; cdEnds: string; cdStarted: string; days: string
   schoolH: string; schoolJamak: string; schoolHanafi: string; startH: string; startAirport: string; startTakeoff: string
   pairT: string; prayT: string; pairIn: string; untilLine: string; winLine: string; fromLine: string; rk: string; rakaatH: string
-  notFar: string; noJoinHanafi: string; settleNote: string; planNote: string; noStep: string; flying: string
+  notFar: string; earlierNote: string; noJoinHanafi: string; settleNote: string; planNote: string; noStep: string; flying: string
   mapH: string; mapNote: string; mapAria: string; pinAirport: string; pinStop: string; mapLoading: string; mapFail: string
   how1H: string; how1P: string; how2H: string; how2P: string; how3H: string; how3P: string; privacyNote: string; startMine: string
 }
@@ -73,6 +73,7 @@ const EN: JWords = {
   schoolH: 'Your school of thought', schoolJamak: 'Shafi\'i, Maliki or Hanbali (shorten and combine)', schoolHanafi: 'Hanafi (shorten only)',
   startH: 'You count as a traveller', startAirport: 'From the airport, about 3 hours before takeoff', startTakeoff: 'From takeoff',
   pairT: 'Pray {a} and {b} together', prayT: 'Pray {a}', pairIn: 'Together in {a} time', untilLine: 'Until {a}', winLine: 'From {a} until {b}', fromLine: 'From {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat when shortened',
+  earlierNote: 'Prayers whose time ends before you count as a traveller are not listed. Pray those as usual.',
   notFar: 'This trip is shorter than {a} km, so the travel options may not apply. Pray as you usually do.',
   noJoinHanafi: 'In the Hanafi school a traveller shortens but does not combine, so each prayer is prayed in its own time.',
   settleNote: 'You stay a traveller for a stay of up to {a} days in one place.',
@@ -124,6 +125,8 @@ const MS: JWords = {
   schoolH: 'Mazhab anda', schoolJamak: 'Syafie, Maliki atau Hanbali (qasar dan jamak)', schoolHanafi: 'Hanafi (qasar sahaja)',
   startH: 'Anda dikira musafir', startAirport: 'Dari lapangan terbang, kira-kira 3 jam sebelum berlepas', startTakeoff: 'Dari berlepas',
   pairT: 'Solat {a} dan {b} bersama', prayT: 'Solat {a}', pairIn: 'Bersama dalam waktu {a}', untilLine: 'Hingga {a}', winLine: 'Dari {a} hingga {b}', fromLine: 'Dari {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat apabila diqasarkan',
+  earlierNote: 'Solat yang waktunya tamat sebelum anda dikira musafir tidak disenaraikan. Tunaikan solat itu seperti biasa.',
+  earlierNote: 'Salat yang waktunya berakhir sebelum Anda dihitung musafir tidak dicantumkan. Tunaikan salat itu seperti biasa.',
   notFar: 'Perjalanan ini kurang daripada {a} km, jadi pilihan musafir mungkin tidak terpakai. Solat seperti biasa.',
   noJoinHanafi: 'Dalam mazhab Hanafi seorang musafir mengqasarkan tetapi tidak menjamakkan, jadi setiap solat dilakukan dalam waktunya sendiri.',
   settleNote: 'Anda kekal musafir bagi penginapan sehingga {a} hari di satu tempat.',

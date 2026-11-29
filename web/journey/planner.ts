@@ -317,7 +317,7 @@ function heroHtml(ls: Leg[], tp: TravelPlan, now: number): string {
   return `<div class="herotop"><span class="lblx">${esc(W.nextH)}</span>${cd}</div>
     <p class="act" style="--pc:${COLORS[cur.prayers[cur.prayers.length - 1]]}">${esc(itemTitle(cur))}</p>
     ${optionLines(ls, cur)}
-    ${tp.far ? `<p class="rkl">${esc(rakaatText(cur))}</p>` : ''}${far}
+    ${items[0].startedBefore ? `<p class="note">${esc(W.earlierNote)}</p>` : ''}${tp.far ? `<p class="rkl">${esc(rakaatText(cur))}</p>` : ''}${far}
     ${items.length > 1 ? `<h3 class="stepsh">${esc(W.stepsH)}</h3><ol class="steps">${rest.map(({ it, i }) => `<li class="${i === (ni >= 0 ? ni : 0) ? 'on' : ''}" style="--pc:${COLORS[it.prayers[it.prayers.length - 1]]}"><span class="dot" aria-hidden="true"></span><span>${esc(itemTitle(it))}${tp.far ? `<small>${esc(rakaatText(it))}</small>` : ''}<small>${esc(it.prayers.length === 2 ? `${fill(W.pairIn, W.names[it.prayers[0]])} · ${winText(ls, it.early, it.startedBefore)}` : winText(ls, it.early, it.startedBefore))}</small>${it.late ? `<small>${esc(`${fill(W.pairIn, W.names[it.prayers[1]])} · ${winText(ls, it.late, false)}`)}</small>` : ''}</span></li>`).join('')}</ol>` : ''}`
 }
 
