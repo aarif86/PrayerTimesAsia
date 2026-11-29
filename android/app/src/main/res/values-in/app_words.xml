@@ -1653,6 +1653,108 @@
     <string name="alerts_threeWordsSub" formatted="false">Kami hanya memakai tiga kata ini di seluruh aplikasi.</string>
     <string name="alerts_focusBreak" formatted="false">Tampil saat Fokus</string>
     <string name="alerts_focusBreakSub" formatted="false">Izinkan notifikasi salat tampil meski dalam Fokus atau Jangan Ganggu. Alarm selalu berbunyi. Mode senyap tetap membisukan notifikasi.</string>
+    <string name="guide_cardTitle" formatted="false">Atur pengingat Anda</string>
+    <string name="guide_cardSub" formatted="false">Beberapa pertanyaan, masing-masing dengan pilihan umum yang sudah siap. Sekitar satu menit.</string>
+    <string name="guide_guideMe" formatted="false">Pandu saya</string>
+    <string name="guide_introTitle" formatted="false">Mari atur pengingat Anda</string>
+    <string name="guide_introBody" formatted="false">Beberapa pertanyaan, masing-masing dengan pilihan umum yang sudah siap. Anda bisa memilih waktu sendiri. Sekitar satu menit.</string>
+    <string name="guide_setMyself" formatted="false">Saya atur sendiri</string>
+    <string name="guide_notNow" formatted="false">Nanti saja</string>
+    <string name="guide_questionOf" formatted="false">Pertanyaan {n} dari {t}</string>
+    <string name="guide_skip" formatted="false">Lewati</string>
+    <string name="guide_continue" formatted="false">Lanjut</string>
+    <string name="guide_done" formatted="false">Selesai</string>
+    <string name="guide_why" formatted="false">Mengapa kami bertanya</string>
+    <string name="guide_threeWordsLink" formatted="false">Azan, notifikasi atau alarm?</string>
+    <string name="guide_hint" formatted="false">Tidak yakin? Biarkan pilihan umum. Anda bisa mengubah semuanya nanti di Rencana Anda.</string>
+    <string name="guide_usual" formatted="false">Umum</string>
+    <string name="guide_yes" formatted="false">Ya</string>
+    <string name="guide_q1" formatted="false">Salat mana yang akan memutar azan?</string>
+    <string name="guide_q1Why" formatted="false">Sebagian orang merasa azan terlalu pagi untuk {fajr}, atau hanya ingin notifikasi di tempat kerja. Pilih untuk setiap salat. Anda bisa mengubahnya kapan saja, bahkan saat azan berbunyi.</string>
+    <string name="guide_q1All" formatted="false">Azan pada kelima salat</string>
+    <string name="guide_q1Each" formatted="false">Biar saya pilih untuk setiap salat</string>
+    <string name="guide_q1Foot" formatted="false">Azan memutar panggilan salat. Notifikasi adalah pemberitahuan senyap di layar Anda. Mati tidak memberi apa-apa.</string>
+    <string name="guide_q2" formatted="false">Bangunkan Anda untuk {fajr} dengan alarm?</string>
+    <string name="guide_q2Why" formatted="false">Alarm berbunyi sampai Anda menghentikannya, bahkan saat senyap. Ada yang ingin saat {fajr} masuk, ada yang sedikit lebih lambat tetapi sebelum matahari terbit.</string>
+    <string name="guide_q2Yes" formatted="false">Ya, bangunkan saya</string>
+    <string name="guide_q2No" formatted="false">Tidak, saya bangun sendiri</string>
+    <string name="guide_whenRing" formatted="false">Kapan alarm berbunyi?</string>
+    <string name="guide_moreTimes" formatted="false">Waktu lainnya</string>
+    <string name="guide_q3" formatted="false">Bangun untuk Tahajud juga?</string>
+    <string name="guide_q3Why" formatted="false">Tahajud adalah salat malam, sebelum {fajr}. Ini alarm kedua, jadi Anda bisa memakai keduanya.</string>
+    <string name="guide_q3No" formatted="false">Tidak, hanya {fajr}</string>
+    <string name="guide_ifYesWhen" formatted="false">Jika ya, kapan?</string>
+    <string name="guide_q4" formatted="false">Ingatkan Anda sebelum setiap salat?</string>
+    <string name="guide_q4Why" formatted="false">Agar Anda sempat menyelesaikan apa yang sedang dikerjakan. Anda memilih caranya, lewat notifikasi atau alarm yang berbunyi.</string>
+    <string name="guide_q4Yes" formatted="false">Ya, ingatkan saya</string>
+    <string name="guide_q4No" formatted="false">Tanpa pengingat</string>
+    <string name="guide_how" formatted="false">Bagaimana kami mengingatkan Anda?</string>
+    <string name="guide_byNotification" formatted="false">Lewat notifikasi</string>
+    <string name="guide_byNotificationSub" formatted="false">Senyap, di layar Anda</string>
+    <string name="guide_byAlarm" formatted="false">Lewat alarm</string>
+    <string name="guide_byAlarmSub" formatted="false">Berbunyi sampai Anda menghentikannya, bahkan saat senyap</string>
+    <string name="guide_howLong" formatted="false">Berapa lama sebelumnya?</string>
+    <string name="guide_alarmNote" formatted="false">Alarm ini untuk {a}, {b}, {c} dan {d}. {fajr} punya alarmnya sendiri.</string>
+    <string name="guide_q5" formatted="false">Ingatkan Anda untuk berangkat ke {friday}?</string>
+    <string name="guide_q5Why" formatted="false">Pada hari Jumat kami memberi tahu kapan waktunya berangkat ke masjid. Anda memilih notifikasi atau alarm.</string>
+    <string name="guide_q5Yes" formatted="false">Ya, ingatkan saya</string>
+    <string name="guide_q5No" formatted="false">Tidak, terima kasih</string>
+    <string name="guide_beforeKhutbah" formatted="false">Berapa lama sebelum khutbah?</string>
+    <string name="guide_whichSession" formatted="false">Sesi yang mana?</string>
+    <string name="guide_q6" formatted="false">Berpuasa pada Ramadan?</string>
+    <string name="guide_q6Why" formatted="false">Hanya ditampilkan pada Ramadan. Sahur adalah makan sebelum fajar, Imsak waktu berhenti makan, berbuka waktu untuk membatalkan puasa.</string>
+    <string name="guide_q6Yes" formatted="false">Ya, atur</string>
+    <string name="guide_q6No" formatted="false">Tidak tahun ini</string>
+    <string name="guide_sahurAlarm" formatted="false">Alarm sahur</string>
+    <string name="guide_alsoRemind" formatted="false">Ingatkan saya juga</string>
+    <string name="guide_imsak" formatted="false">Imsak</string>
+    <string name="guide_iftar" formatted="false">Berbuka</string>
+    <string name="guide_tryTitle" formatted="false">Coba sekarang</string>
+    <string name="guide_tryHead" formatted="false">Dengar bagaimana rasanya</string>
+    <string name="guide_tryWhy" formatted="false">Coba sebelum selesai. Tidak ada yang disimpan sampai Anda mengetuk Selesai.</string>
+    <string name="guide_tryAzan" formatted="false">Putar azan</string>
+    <string name="guide_tryAzanSub" formatted="false">Contoh singkat</string>
+    <string name="guide_tryNotification" formatted="false">Tampilkan contoh notifikasi</string>
+    <string name="guide_tryNotificationSub" formatted="false">Tiba dalam 3 detik</string>
+    <string name="guide_tryAllowFirst" formatted="false">Izinkan notifikasi di iPhone ini dahulu, lalu coba lagi.</string>
+    <string name="guide_finish" formatted="false">Selesai</string>
+    <string name="guide_planTitle" formatted="false">Rencana Anda</string>
+    <string name="guide_planReady" formatted="false">Pengingat Anda sudah siap</string>
+    <string name="guide_planRowSub" formatted="false">Apa yang diatur, dan kapan</string>
+    <string name="guide_planAzanAll" formatted="false">Azan pada kelima salat</string>
+    <string name="guide_planAzanAt" formatted="false">Azan pada {list}</string>
+    <string name="guide_planNotifAt" formatted="false">Notifikasi pada {list}</string>
+    <string name="guide_planOffAt" formatted="false">Tidak ada apa pun pada {list}</string>
+    <string name="guide_planWake" formatted="false">Bangunkan saya dengan alarm</string>
+    <string name="guide_planTahajjud" formatted="false">Alarm Tahajud</string>
+    <string name="guide_planRemindNotif" formatted="false">Ingatkan saya lewat notifikasi</string>
+    <string name="guide_planRemindAlarm" formatted="false">Ingatkan saya lewat alarm</string>
+    <string name="guide_planRemindNotifSub" formatted="false">{n} sebelum kelima salat</string>
+    <string name="guide_planRemindAlarmSub" formatted="false">{n} sebelum {list}</string>
+    <string name="guide_planJumaatNotif" formatted="false">Berangkat ke {friday}, lewat notifikasi</string>
+    <string name="guide_planJumaatAlarm" formatted="false">Berangkat ke {friday}, lewat alarm</string>
+    <string name="guide_planJumaatSub" formatted="false">{span} sebelum, sesi {session}</string>
+    <string name="guide_planJumaatSubPlain" formatted="false">{span} sebelum</string>
+    <string name="guide_planSahur" formatted="false">Alarm sahur</string>
+    <string name="guide_planRamadanLine" formatted="false">Notifikasi Imsak dan berbuka</string>
+    <string name="guide_planNothing" formatted="false">Tidak ada yang lain diatur. Hanya azan.</string>
+    <string name="guide_planFine" formatted="false">Atur tiap salat</string>
+    <string name="guide_planFineSub" formatted="false">Waktu berbeda untuk tiap salat</string>
+    <string name="guide_planAgain" formatted="false">Atur ulang dengan panduan</string>
+    <string name="guide_planAgainSub" formatted="false">Jawaban Anda disimpan</string>
+    <string name="guide_reset" formatted="false">Setel ulang konfigurasi saya</string>
+    <string name="guide_resetTitle" formatted="false">Setel ulang konfigurasi saya?</string>
+    <string name="guide_resetBody" formatted="false">Pengingat dan alarm Anda akan dihapus dan Anda hanya mendengar azan. Suara, bunyi dan tempat rumah Anda tetap.</string>
+    <string name="guide_resetAndGuide" formatted="false">Setel ulang dan pandu saya lagi</string>
+    <string name="guide_resetOnly" formatted="false">Setel ulang, hanya azan</string>
+    <string name="guide_cancel" formatted="false">Batal</string>
+    <string name="guide_ramadanCard" formatted="false">Ramadan telah tiba</string>
+    <string name="guide_ramadanCardTitle" formatted="false">Tambah pengingat Ramadan?</string>
+    <string name="guide_ramadanCardSub" formatted="false">Aktifkan apa yang Anda mau.</string>
+    <string name="guide_ramadanCardGo" formatted="false">Atur Ramadan</string>
+    <string name="alerts_tahajjud60" formatted="false">1 jam sebelum {fajr} untuk tahajud</string>
+    <string name="phone_notify_beginsIn" formatted="false">{a} dalam {n} menit · {b}</string>
+    <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
 </resources>
