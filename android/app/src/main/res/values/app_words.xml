@@ -1137,7 +1137,8 @@
     <string name="settings_sendUsNote" formatted="false">Send us a note</string>
     <string name="settings_aboutCredits" formatted="false">About and credits</string>
     <string name="settings_community" formatted="false">Community</string>
-    <string name="settings_joinTimekeepers" formatted="false">Join the Timekeepers</string>
+    <string name="settings_joinTimekeepers" formatted="false">Become a volunteer Timekeeper</string>
+    <string name="settings_joinTimekeepersLine" formatted="false">Volunteers who help keep the prayer times right in their own city. Tap to learn more and see how to join.</string>
     <string name="settings_instagram" formatted="false">Follow us on Instagram</string>
     <string name="settings_facebook" formatted="false">Follow us on Facebook</string>
     <string name="settings_freeLine" formatted="false">Free for everyone. No paid version.</string>

@@ -849,6 +849,8 @@ struct AboutPage: View {
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
                 Text(W("settings.community"))
+            } footer: {
+                Text(W("settings.joinTimekeepersLine"))
             }
             Section {
                 Link(W("settings.privacyPolicy"), destination: SettingsLinks.privacy)
