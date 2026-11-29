@@ -1758,4 +1758,26 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="alerts_nfTitle" formatted="false">Alerts not firing?</string>
+    <string name="alerts_nfCardSub" formatted="false">Send a real test, find out why and get the exact fix. On silent or in a Focus, only alarms ring.</string>
+    <string name="alerts_nfStep1" formatted="false">Send a real test</string>
+    <string name="alerts_nfStep1Sub" formatted="false">We send a test in a few seconds. Lock your phone first, the way it is when a prayer comes.</string>
+    <string name="alerts_nfDidSee" formatted="false">Did you see the banner?</string>
+    <string name="alerts_nfDidHear" formatted="false">Did you hear the sound?</string>
+    <string name="alerts_nfYes" formatted="false">Yes</string>
+    <string name="alerts_nfNo" formatted="false">No</string>
+    <string name="alerts_nfAllGood" formatted="false">All good. Your alerts will arrive like this.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Nothing showed. Notifications or a Focus may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSound" formatted="false">No sound. The side switch may be on silent, and notifications stay quiet then. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Make {name} an alarm</string>
+    <string name="alerts_nfRunway" formatted="false">Alerts are planned until {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Open the app before then and they are planned again.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Open the app now so your alerts keep coming.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Keep your prayer alerts going</string>
+    <string name="alerts_nfTopupBody" formatted="false">Open Prayer Times Asia once so your alerts are planned again.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Send a real test, find out why and get the exact fix. On silent or Do Not Disturb, only alarms ring.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Nothing showed. Notifications, Do Not Disturb or battery saving may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app\'s alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfChannelOff" formatted="false">An alert type is turned off</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">In your phone\'s settings for this app, prayer alerts or alarms are switched off. Turn them back on.</string>
 </resources>

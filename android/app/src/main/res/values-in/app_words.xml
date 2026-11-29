@@ -1758,4 +1758,26 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="alerts_nfTitle" formatted="false">Pemberitahuan tidak muncul?</string>
+    <string name="alerts_nfCardSub" formatted="false">Kirim uji sungguhan, cari tahu sebabnya dan dapatkan solusinya. Saat senyap atau dalam Fokus, hanya alarm yang berbunyi.</string>
+    <string name="alerts_nfStep1" formatted="false">Kirim uji sungguhan</string>
+    <string name="alerts_nfStep1Sub" formatted="false">Kami kirim uji dalam beberapa detik. Kunci ponsel Anda dulu, seperti saat waktu salat tiba.</string>
+    <string name="alerts_nfDidSee" formatted="false">Apakah Anda melihat notifikasinya?</string>
+    <string name="alerts_nfDidHear" formatted="false">Apakah Anda mendengar suaranya?</string>
+    <string name="alerts_nfYes" formatted="false">Ya</string>
+    <string name="alerts_nfNo" formatted="false">Tidak</string>
+    <string name="alerts_nfAllGood" formatted="false">Semuanya baik. Pemberitahuan Anda akan tiba seperti ini.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Tidak ada yang muncul. Notifikasi atau Fokus mungkin menahannya. Perbaiki baris di bawah, lalu kirim uji lagi.</string>
+    <string name="alerts_nfNoSound" formatted="false">Tidak ada suara. Tombol samping mungkin dalam mode senyap, dan notifikasi tidak bersuara saat itu. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Jadikan {name} alarm</string>
+    <string name="alerts_nfRunway" formatted="false">Pemberitahuan direncanakan sampai {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Buka aplikasi sebelum itu dan semuanya direncanakan lagi.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Buka aplikasi sekarang agar pemberitahuan Anda terus datang.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Pertahankan pemberitahuan salat Anda</string>
+    <string name="alerts_nfTopupBody" formatted="false">Buka Prayer Times Asia sekali agar pemberitahuan Anda direncanakan lagi.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Kirim uji sungguhan, cari tahu sebabnya dan dapatkan solusinya. Saat senyap atau Jangan Ganggu, hanya alarm yang berbunyi.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Tidak ada yang muncul. Notifikasi, Jangan Ganggu atau penghemat baterai mungkin menahannya. Perbaiki baris di bawah, lalu kirim uji lagi.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">Tidak ada suara. Ponsel Anda mungkin dalam mode senyap atau Jangan Ganggu, atau suara dimatikan untuk pemberitahuan aplikasi ini. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.</string>
+    <string name="alerts_nfChannelOff" formatted="false">Satu jenis pemberitahuan dimatikan</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali.</string>
 </resources>
