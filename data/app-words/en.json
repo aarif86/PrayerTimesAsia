@@ -1650,5 +1650,7 @@
   "alerts.threeWords": "Azan, notification, alarm",
   "alerts.threeWordsSub": "We only use these three words, everywhere in the app.",
   "alerts.focusBreak": "Come through Focus",
-  "alerts.focusBreakSub": "Let prayer notifications show up even in Focus or Do Not Disturb. Alarms always do. Silent mode still mutes notifications."
+  "alerts.focusBreakSub": "Let prayer notifications show up even in Focus or Do Not Disturb. Alarms always do. Silent mode still mutes notifications.",
+  "alerts.nowAzan": "{name} azan on",
+  "alerts.chipAzan": "Azan {time}"
 }

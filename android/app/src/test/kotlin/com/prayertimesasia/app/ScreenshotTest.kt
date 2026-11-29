@@ -27,6 +27,7 @@ import com.prayertimesasia.app.ui.theme.LivingSkyBackground
 import com.prayertimesasia.app.widget.TimetableCardPreview
 import com.prayertimesasia.app.widget.WidgetModel
 import com.prayertimesasia.core.Appearance
+import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.MasjidLink
@@ -205,6 +206,25 @@ class ScreenshotTest {
         s.update { it.copy(asrAlarm = com.prayertimesasia.core.PrayerAlarmTiming.PLUS_10) }
         s.openAlerts("asr")
     }
+
+    // Alerts redesign (slice 3): Azan, Notification, Alarm per prayer in the five looks, light and dark.
+    // Fajr is kept quiet (Notification), Asr is an Alarm, the rest keep the Azan.
+    private fun alertsLook(style: TodayStyle, appearance: Appearance, tag: String) =
+        shoot("50-alerts-$tag-${appearance.name.lowercase()}", d(style, appearance, nineAm)) { s ->
+            s.update { it.withAlertChoice(com.prayertimesasia.core.AlertChoice.NOTIFY, com.prayertimesasia.core.Prayer.FAJR)
+                .withAlertChoice(com.prayertimesasia.core.AlertChoice.ALARM, com.prayertimesasia.core.Prayer.ASR) }
+            s.showWakeUp = true
+        }
+    @Test fun alerts_centre_light() = alertsLook(TodayStyle.CENTRE, Appearance.LIGHT, "centre")
+    @Test fun alerts_centre_dark() = alertsLook(TodayStyle.CENTRE, Appearance.DARK, "centre")
+    @Test fun alerts_sunpath_light() = alertsLook(TodayStyle.SUN_PATH, Appearance.LIGHT, "sunpath")
+    @Test fun alerts_sunpath_dark() = alertsLook(TodayStyle.SUN_PATH, Appearance.DARK, "sunpath")
+    @Test fun alerts_bands_light() = alertsLook(TodayStyle.BANDS, Appearance.LIGHT, "bands")
+    @Test fun alerts_bands_dark() = alertsLook(TodayStyle.BANDS, Appearance.DARK, "bands")
+    @Test fun alerts_simple_light() = alertsLook(TodayStyle.SIMPLE, Appearance.LIGHT, "simple")
+    @Test fun alerts_simple_dark() = alertsLook(TodayStyle.SIMPLE, Appearance.DARK, "simple")
+    @Test fun alerts_gold_light() = alertsLook(TodayStyle.GOLD, Appearance.LIGHT, "gold")
+    @Test fun alerts_gold_dark() = alertsLook(TodayStyle.GOLD, Appearance.DARK, "gold")
     @Test fun alerts_friday_page() = shoot("10e-alerts-friday-page", d(TodayStyle.CENTRE)) { s ->
         s.update { it.copy(jumuahReminderMinutes = 90, jumuahLeaveAlarm = true) }
         s.openAlerts("friday")

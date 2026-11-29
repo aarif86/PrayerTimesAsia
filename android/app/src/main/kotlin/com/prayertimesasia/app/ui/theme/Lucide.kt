@@ -35,6 +35,9 @@ object Lucide {
     fun bellOff(w: Float = 2f) = icon("bell-off", w, "M10.268 21a2 2 0 0 0 3.464 0",
         "M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742", "m2 2 20 20",
         "M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05")
+    fun volume2(w: Float = 2f) = icon("volume-2", w,
+        "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+        "M16 9a5 5 0 0 1 0 6", "M19.364 18.364a9 9 0 0 0 0-12.728")
     fun navigation(w: Float = 2f) = icon("navigation", w, "M3 11 22 2 13 21 11 13 3 11z")
     /** The GPS arrow, filled (the place chip). */
     val navigationFilled: ImageVector by lazy {

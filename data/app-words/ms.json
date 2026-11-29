@@ -1650,5 +1650,7 @@
   "alerts.threeWords": "Azan, notifikasi, penggera",
   "alerts.threeWordsSub": "Kami hanya menggunakan tiga perkataan ini di seluruh aplikasi.",
   "alerts.focusBreak": "Muncul semasa Fokus",
-  "alerts.focusBreakSub": "Benarkan notifikasi solat muncul walaupun dalam Fokus atau Jangan Ganggu. Penggera sentiasa berbunyi. Mod senyap masih menyenyapkan notifikasi."
+  "alerts.focusBreakSub": "Benarkan notifikasi solat muncul walaupun dalam Fokus atau Jangan Ganggu. Penggera sentiasa berbunyi. Mod senyap masih menyenyapkan notifikasi.",
+  "alerts.nowAzan": "Azan {name} dihidupkan",
+  "alerts.chipAzan": "Azan {time}"
 }

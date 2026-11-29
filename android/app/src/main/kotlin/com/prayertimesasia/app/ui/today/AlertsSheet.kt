@@ -19,6 +19,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Check
@@ -87,7 +89,9 @@ import com.prayertimesasia.app.ui.settings.Section
 import com.prayertimesasia.app.ui.settings.SwitchRow
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
+import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.AlertMode
+import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.Prayer
@@ -218,10 +222,11 @@ private fun AllFivePage(state: AppState) {
     val azanOn = Azan.isAvailable(context)
     val levels = AllLevel.entries.filter { it != AllLevel.AZAN || azanOn }
     var level by remember {
-        mutableStateOf(when (p.alertMode(Prayer.DHUHR)) {
-            AlertMode.ALARM -> AllLevel.ALARM
-            AlertMode.NOTIFY -> if (p.azanSound && azanOn) AllLevel.AZAN else AllLevel.NOTIFY
-            AlertMode.OFF -> AllLevel.OFF
+        mutableStateOf(when (p.alertChoice(Prayer.DHUHR, azanOn)) {
+            AlertChoice.ALARM -> AllLevel.ALARM
+            AlertChoice.AZAN -> AllLevel.AZAN
+            AlertChoice.NOTIFY -> AllLevel.NOTIFY
+            AlertChoice.OFF -> AllLevel.OFF
         })
     }
     var early by remember { mutableStateOf<Int?>(null) }
@@ -303,16 +308,18 @@ private fun alertChip(state: AppState, prayer: Prayer, azanOn: Boolean): Pair<St
     val p = state.prefs
     val r = state.resolver
     val at = alertNext(state, prayer)?.let { r.formatted(it) }
+    val choice = p.alertChoice(prayer, azanOn)
     return when (p.alertMode(prayer)) {
         AlertMode.OFF -> tr(R.string.alerts_modeOff) to ""
         AlertMode.NOTIFY -> {
-            val lead = if (at != null) tr(R.string.alerts_chipNotify, "time" to at) else tr(R.string.phone_alerts_notification)
+            val lead = if (at != null) tr(if (choice == AlertChoice.AZAN) R.string.alerts_chipAzan else R.string.alerts_chipNotify, "time" to at)
+                else tr(if (choice == AlertChoice.AZAN) R.string.alerts_modeAzan else R.string.phone_alerts_notification)
             if (prayer == Prayer.SUNRISE) lead to tr(R.string.alerts_whenEnds, "name" to Prayer.FAJR.name(r.naming)).replaceFirstChar { it.lowercase() }
             else {
                 val withAzan = tr(R.string.alerts_withAzan)
                 val early = tr(R.string.alerts_earlyN, "n" to p.reminderMinutesBefore)
                 val parts = buildList {
-                    if (azanOn && p.azanSound) add(withAzan)
+                    if (choice == AlertChoice.AZAN) add(withAzan)
                     if (p.reminderMinutesBefore > 0) add(early)
                 }
                 lead to (if (parts.isEmpty()) tr(R.string.alerts_whenBegins) else parts.joinToString(", "))
@@ -350,18 +357,18 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
         }
         Prayer.all.forEach { prayer ->
             val (lead, rest) = alertChip(state, prayer, azanOn)
-            ModeRow(prayer.name(r.naming), lead, rest, AlertMode.modes(prayer), p.alertMode(prayer),
+            ModeRow(prayer.name(r.naming), lead, rest, AlertChoice.choices(prayer, azanOn), p.alertChoice(prayer, azanOn),
                 open = { go(prayer.raw) }) { new ->
                 val was = state.prefs.alertMode(prayer)
-                state.setAlertMode(prayer, new)
-                alarmSet(if (new == AlertMode.ALARM && was != AlertMode.ALARM) prayer else null)
+                state.setAlertChoice(prayer, new)
+                alarmSet(if (new == AlertChoice.ALARM && was != AlertMode.ALARM) prayer else null)
             }
         }
         val friday = p.fridayMode
         ModeRow(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(r.naming, true)),
             when (friday) { AlertMode.OFF -> offWord; AlertMode.ALARM -> tr(R.string.alerts_modeAlarm); AlertMode.NOTIFY -> tr(R.string.phone_alerts_notification) },
-            tr(R.string.alerts_fridayStarts, "when" to jumuahLeaveLabel(p.jumuahReminderMinutes).lowercase()), AlertMode.entries, friday,
-            open = { go("friday") }) { state.setFridayMode(it) }
+            tr(R.string.alerts_fridayStarts, "when" to jumuahLeaveLabel(p.jumuahReminderMinutes).lowercase()), listOf(AlertChoice.NOTIFY, AlertChoice.ALARM, AlertChoice.OFF), friday.toChoice(),
+            open = { go("friday") }) { state.setFridayMode(it.toMode()) }
         PickerRow(tr(R.string.alerts_headsUp), if (p.reminderMinutesBefore > 0) tr(R.string.phone_alerts_minShort, "n" to p.reminderMinutesBefore) else offWord,
             listOf(offWord to 0) + minBefore, p.reminderMinutesBefore) { m ->
             if (m > 0) state.enableReminder(m) else state.update { it.copy(reminderMinutesBefore = 0) }
@@ -390,36 +397,40 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
 
 /** One prayer: its name, then Off, Notify, Alarm. When it is on, a bar under it shows the time and Change. */
 @Composable
-private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertMode>, value: AlertMode, open: () -> Unit, pick: (AlertMode) -> Unit) {
+private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertChoice>, value: AlertChoice, open: () -> Unit, pick: (AlertChoice) -> Unit) {
   val summary = if (rest.isEmpty()) lead else "$lead, $rest"
   val changeAria = tr(R.string.alerts_changeAria, "name" to name, "summary" to summary)
   val change = tr(R.string.alerts_change)
   Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Four choices do not fit beside the name: the choices sit under it, full width.
+    Column(Modifier.fillMaxWidth()) {
+        Text(name, style = Txt.body, color = Palette.primary)
+        if (value == AlertChoice.OFF) Text(tr(R.string.alerts_modeOff), style = Txt.footnote, color = Palette.secondary)
+    }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 44.dp),
+        Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(Modifier.weight(1f)) {
-            Text(name, style = Txt.body, color = Palette.primary)
-            if (value == AlertMode.OFF) Text(tr(R.string.alerts_modeOff), style = Txt.footnote, color = Palette.secondary)
-        }
-        SingleChoiceSegmentedButtonRow(Modifier.width(if (modes.size == 3) 210.dp else 140.dp)) {
+        // Four equal choices. The words (Notification is the longest) get the whole width of their cell.
+        val line = Palette.primary.copy(alpha = 0.2f)
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).border(1.dp, line, RoundedCornerShape(10.dp))) {
             modes.forEachIndexed { i, mode ->
                 val on = mode == value
                 val word = mode.wordTr()
-                SegmentedButton(on, { pick(mode) }, SegmentedButtonDefaults.itemShape(i, modes.size),
-                    modifier = Modifier.semantics { contentDescription = "$name, $word" },
-                    colors = SegmentedButtonDefaults.colors(
-                        activeContainerColor = if (mode == AlertMode.ALARM) Palette.sunArc.copy(alpha = 0.45f) else Palette.primary.copy(alpha = 0.18f),
-                        activeContentColor = Palette.primary,
-                        inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary,
-                        activeBorderColor = Palette.primary.copy(alpha = 0.2f), inactiveBorderColor = Palette.primary.copy(alpha = 0.2f)),
-                    icon = {}) { Text(word, style = Txt.footnoteSemibold, maxLines = 1) }
+                Box(
+                    Modifier.weight(1f).heightIn(min = 44.dp)
+                        .background(if (!on) Color.Transparent else if (mode == AlertChoice.ALARM) Palette.sunArc.copy(alpha = 0.45f) else Palette.primary.copy(alpha = 0.18f))
+                        .clickable { pick(mode) }
+                        .semantics { contentDescription = "$name, $word"; role = Role.RadioButton; selected = on },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(word, style = Txt.footnoteSemibold, color = Palette.primary, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 2.dp))
+                }
             }
         }
     }
-    if (value != AlertMode.OFF) {
+    if (value != AlertChoice.OFF) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp))
                 .background(Palette.primary.copy(alpha = 0.08f)).clickable(onClick = open)
@@ -428,7 +439,7 @@ private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertM
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(value.icon(), null, Modifier.size(16.dp), tint = if (value == AlertMode.ALARM) Palette.sunArc else Palette.primary)
+            Icon(value.icon(), null, Modifier.size(16.dp), tint = if (value == AlertChoice.ALARM) Palette.sunArc else Palette.primary)
             Text(buildAnnotatedString {
                 withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(lead) }
                 if (rest.isNotEmpty()) append(", $rest")
@@ -660,14 +671,15 @@ private fun WakeHadith() {
 
 // MARK: - The big cards on a page
 
-private fun AlertMode.icon(): ImageVector = when (this) {
-    AlertMode.OFF -> Icons.Outlined.NotificationsOff
-    AlertMode.NOTIFY -> Icons.Filled.Notifications
-    AlertMode.ALARM -> Icons.Filled.Alarm
+private fun AlertChoice.icon(): ImageVector = when (this) {
+    AlertChoice.OFF -> Icons.Outlined.NotificationsOff
+    AlertChoice.NOTIFY -> Icons.Filled.Notifications
+    AlertChoice.ALARM -> Icons.Filled.Alarm
+    AlertChoice.AZAN -> Icons.AutoMirrored.Filled.VolumeUp
 }
 
 @Composable
-private fun ModeCards(modes: List<AlertMode>, value: AlertMode, alarmHelp: String? = null, pick: (AlertMode) -> Unit) {
+private fun ModeCards(modes: List<AlertChoice>, value: AlertChoice, alarmHelp: String? = null, pick: (AlertChoice) -> Unit) {
     modes.forEach { mode ->
         val on = mode == value
         Row(
@@ -676,10 +688,10 @@ private fun ModeCards(modes: List<AlertMode>, value: AlertMode, alarmHelp: Strin
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(mode.icon(), null, Modifier.size(22.dp), tint = if (mode == AlertMode.ALARM) Palette.sunArc else Palette.primary)
+            Icon(mode.icon(), null, Modifier.size(22.dp), tint = if (mode == AlertChoice.ALARM) Palette.sunArc else Palette.primary)
             Column(Modifier.weight(1f)) {
                 Text(mode.wordTr(), style = Txt.bodySemibold, color = Palette.primary)
-                Text(if (mode == AlertMode.ALARM) alarmHelp ?: mode.helpTr() else mode.helpTr(), style = Txt.footnote, color = Palette.secondary)
+                Text(if (mode == AlertChoice.ALARM) alarmHelp ?: mode.helpTr() else mode.helpTr(), style = Txt.footnote, color = Palette.secondary)
             }
             Icon(Icons.Filled.CheckCircle, null, Modifier.size(22.dp), tint = if (on) Palette.sunArc else Color.Transparent)
         }
@@ -694,6 +706,7 @@ private fun PrayerAlertPage(state: AppState, prayer: Prayer) {
     val p = state.prefs
     val name = prayer.name(r.naming)
     val mode = p.alertMode(prayer)
+    val choice = p.alertChoice(prayer, Azan.isAvailable(LocalContext.current))
     val next = alertNext(state, prayer)
     if (mode != AlertMode.OFF && next != null) {
         Row(
@@ -703,7 +716,7 @@ private fun PrayerAlertPage(state: AppState, prayer: Prayer) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Icon(mode.icon(), null, Modifier.size(30.dp), tint = if (mode == AlertMode.ALARM) Palette.sunArc else Palette.primary)
+            Icon(choice.icon(), null, Modifier.size(30.dp), tint = if (mode == AlertMode.ALARM) Palette.sunArc else Palette.primary)
             Column {
                 Text(r.formatted(next), style = Txt.title2, color = Palette.primary)
                 Text(tr(if (mode == AlertMode.ALARM) R.string.alerts_bigAlarm else R.string.alerts_bigNotify, "name" to name, "when" to whenWords(state, next)),
@@ -713,9 +726,9 @@ private fun PrayerAlertPage(state: AppState, prayer: Prayer) {
     }
     val fajrHelp = tr(R.string.phone_alerts_helpAlarmFajr, "name" to name)
     Section(tr(R.string.alerts_howReach, "name" to name)) {
-        ModeCards(AlertMode.modes(prayer), mode,
+        ModeCards(AlertChoice.choices(prayer, Azan.isAvailable(LocalContext.current)), choice,
             alarmHelp = if (prayer == Prayer.FAJR) fajrHelp else null) {
-            state.setAlertMode(prayer, it)
+            state.setAlertChoice(prayer, it)
         }
     }
     if (mode == AlertMode.ALARM && prayer == Prayer.FAJR) {
@@ -761,7 +774,7 @@ private fun PrayerAlertPage(state: AppState, prayer: Prayer) {
 @Composable
 private fun FridayAlertPage(state: AppState) {
     Section(tr(R.string.alerts_howReminder)) {
-        ModeCards(AlertMode.entries, state.prefs.fridayMode) { state.setFridayMode(it) }
+        ModeCards(listOf(AlertChoice.NOTIFY, AlertChoice.ALARM, AlertChoice.OFF), state.prefs.fridayMode.toChoice()) { state.setFridayMode(it.toMode()) }
     }
     JumuahLeaveSection(state)
 }

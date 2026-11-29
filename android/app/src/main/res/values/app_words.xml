@@ -1653,4 +1653,6 @@
     <string name="alerts_threeWordsSub" formatted="false">We only use these three words, everywhere in the app.</string>
     <string name="alerts_focusBreak" formatted="false">Come through Focus</string>
     <string name="alerts_focusBreakSub" formatted="false">Let prayer notifications show up even in Focus or Do Not Disturb. Alarms always do. Silent mode still mutes notifications.</string>
+    <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
+    <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.alarms
 
+import com.prayertimesasia.core.azanPlays
 import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.hasAlarm
@@ -112,7 +113,7 @@ object AlarmScheduler {
                         continue
                     }
                     val sound = when {
-                        !p.azanSound -> Sound.STANDARD
+                        !p.azanPlays(prayer) -> Sound.STANDARD
                         prayer == Prayer.FAJR -> Sound.AZAN_SUBUH
                         else -> Sound.AZAN
                     }
