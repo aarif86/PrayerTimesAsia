@@ -39,7 +39,6 @@ internal object NotifyWordsData {
             "phone.notify.timeFor" to "Time for {a} · {b}",
             "phone.notify.timeForOpen" to "Time for {a} · open until {b}",
             "phone.notify.breakFast" to "Time to break your fast. Ramadan day {n} · {name}",
-            "phone.notify.beginsIn" to "{a} in {n} min · {b}",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.nudgeTitle" to "Waktu {name} tamat dalam {n} minit",
@@ -76,7 +75,6 @@ internal object NotifyWordsData {
             "phone.notify.timeFor" to "Masa untuk {a} · {b}",
             "phone.notify.timeForOpen" to "Masa untuk {a} · dibuka hingga {b}",
             "phone.notify.breakFast" to "Masa untuk berbuka puasa. Hari Ramadan {n} · {name}",
-            "phone.notify.beginsIn" to "{a} dalam {n} minit · {b}",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.nudgeTitle" to "Waktu {name} berakhir dalam {n} menit",
@@ -113,7 +111,6 @@ internal object NotifyWordsData {
             "phone.notify.timeFor" to "Waktunya {a} · {b}",
             "phone.notify.timeForOpen" to "Waktunya {a} · buka hingga {b}",
             "phone.notify.breakFast" to "Waktunya berbuka puasa. Hari Ramadan {n} · {name}",
-            "phone.notify.beginsIn" to "{a} dalam {n} menit · {b}",
         ),
     )
 }

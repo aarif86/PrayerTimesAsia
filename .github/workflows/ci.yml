@@ -141,26 +141,6 @@ jobs:
               shot -demo -$look $flag -tab wakeup -wake -quiet-subuh -alerts-sheet; xcrun simctl io "$UDID" screenshot screenshots/A-alerts-sheet-$look-$mode.png
             done
           done
-          # Guided alerts setup: question 1, the Subuh alarm, reminders and Your plan in every look.
-          for look in centre sunpath bands simple gold; do
-            for mode in dark light; do
-              flag=""; [ "$mode" = light ] && flag="-light"
-              shot -demo -$look $flag -tab wakeup -quiet-subuh -alerts-guide 100; xcrun simctl io "$UDID" screenshot screenshots/G1-azan-$look-$mode.png
-              shot -demo -$look $flag -tab wakeup -wake-subuh -alerts-guide 101; xcrun simctl io "$UDID" screenshot screenshots/G2-subuh-$look-$mode.png
-              shot -demo -$look $flag -tab wakeup -alerts-guide 103; xcrun simctl io "$UDID" screenshot screenshots/G4-remind-$look-$mode.png
-              shot -demo -$look $flag -tab wakeup -wake-subuh -quiet-subuh -alerts-plan; xcrun simctl io "$UDID" screenshot screenshots/G7-plan-$look-$mode.png
-            done
-          done
-          # The rest of the guide, in Centre Dial: welcome, Jumaat, Ramadan, Try it now, the Alerts top, big text.
-          for mode in dark light; do
-            flag=""; [ "$mode" = light ] && flag="-light"
-            shot -demo -centre $flag -tab wakeup -alerts-guide 0; xcrun simctl io "$UDID" screenshot screenshots/G0-welcome-centre-$mode.png
-            shot -demo -centre $flag -tab wakeup -alerts-guide 104; xcrun simctl io "$UDID" screenshot screenshots/G5-jumaat-centre-$mode.png
-            shot -demo -centre $flag -tab wakeup -season ramadan -alerts-guide 105; xcrun simctl io "$UDID" screenshot screenshots/G6-ramadan-centre-$mode.png
-            shot -demo -centre $flag -tab wakeup -alerts-guide 105; xcrun simctl io "$UDID" screenshot screenshots/G8-try-centre-$mode.png
-            shot -demo -centre $flag -tab wakeup -season ramadan; xcrun simctl io "$UDID" screenshot screenshots/G9-alerts-top-ramadan-centre-$mode.png
-          done
-          shot -demo -simple -largetext -tab wakeup -wake-subuh -alerts-guide 101; xcrun simctl io "$UDID" screenshot screenshots/G2-subuh-simple-bigtext.png
           shot -demo -tab settings -settings-end; xcrun simctl io "$UDID" screenshot screenshots/5b-settings-makers.png
           # Every look, Dark and Light, on every tab: compared side by side with the web app.
           # The full set is about 150 pictures and takes most of the run, so it is made on main

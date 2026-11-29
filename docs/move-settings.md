@@ -64,15 +64,12 @@ install; a missing key means the default. `"v": 1` is always there.
 | `hijriAdjustment` | -2 to 2 |
 | `notifyPrayers` | list of `fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha` |
 | `reminderMinutesBefore` | minutes before each prayer for "Reminder before prayer" (0 = off) |
-| `azanSound` | false when the azan is off for the whole app (missing = on) |
-| `quietPrayers` | list of prayers kept to a quiet Notification while the azan plays for the others (iPhone only so far; the other apps skip it) |
-| `tahajjudAlarm` | `fajrMinus30`, `fajrMinus60`: the Tahajjud alarm before Subuh (iPhone only so far) |
 | `musafirThresholdKm` | km |
 | `prayedLog` | `{"yyyy-MM-dd": [prayers]}` |
 | `excusedDays` | list of `yyyy-MM-dd` |
 | `trackerPausedSince` | `yyyy-MM-dd` the tracker was paused (haid, nifas, illness); every day from then until the pause ends counts as excused |
 | `wakeUp` | `atFajr`, `fajrPlus15`, `sunriseMinus30`, `sunriseMinus15` (phones only; the web keeps it if present) |
-| `dhuhrAlarm`, `asrAlarm`, `maghribAlarm`, `ishaAlarm` | `startMinus60`, `startMinus30`, `startMinus15`, `startMinus5` (a reminder alarm before the prayer begins, iPhone only so far), `atStart`, `plus5`, `plus10`, `plus15`, `plus30`, `endMinus30` (not for Isyak) |
+| `dhuhrAlarm`, `asrAlarm`, `maghribAlarm`, `ishaAlarm` | `atStart`, `plus5`, `plus10`, `plus15`, `plus30`, `endMinus30` (not for Isyak) |
 | `fastLog` | `{"yyyy-MM-dd": mark}`, mark is `fasted`, `period`, `sick`, `travel`, `other`, `qadha` (a replaced fast) or `syawal` |
 | `tarawihLog`, `quranLog` | lists of `yyyy-MM-dd`: the days Tarawih was prayed, and the days the day's juz was read |
 | `alarmSound` | `classic`, `chime`, `bells`, `beeps`, `phone` (a ringtone picked on Android; the ringtone itself stays on that phone, elsewhere it plays `classic`) |

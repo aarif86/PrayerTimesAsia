@@ -13,9 +13,6 @@ enum AlertsPage: Hashable {
     case check
     case all
     case words
-    /// The guided setup. 0 starts at the welcome, -1 at question 1, 1...6 is that question on its own (from Your plan).
-    case guide(Int)
-    case plan
 }
 
 /// Alerts and alarms: one screen for every sound the app makes. Each prayer is
@@ -38,15 +35,11 @@ struct WakeUpView: View {
                     ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
                 }
                 .navigationDestination(for: AlertsPage.self) { page in
-                    AlertsPageView(page: page, path: $path)
+                    AlertsPageView(page: page)
                 }
         }
         .onAppear {
             if let start = model.alertsStart { path = [start]; model.alertsStart = nil }
-            // Screenshots: -alerts-guide N opens the guide (0 welcome, 100 + k at step k), -alerts-plan opens Your plan.
-            let args = ProcessInfo.processInfo.arguments
-            if let i = args.firstIndex(of: "-alerts-guide"), i + 1 < args.count, let n = Int(args[i + 1]) { path = [.guide(n)] }
-            if args.contains("-alerts-plan") { path = [.plan] }
         }
         .tint(look.palette.accent)
         .onDisappear { AlarmPreview.stop() }
@@ -56,7 +49,6 @@ struct WakeUpView: View {
 /// One page, kept apart so the main list stays a small view.
 private struct AlertsPageView: View {
     let page: AlertsPage
-    @Binding var path: [AlertsPage]
     var body: some View {
         switch page {
         case .prayer(let prayer): AnyView(PrayerAlertPage(prayer: prayer))
@@ -64,8 +56,6 @@ private struct AlertsPageView: View {
         case .check: AnyView(CheckPhonePage())
         case .all: AnyView(AllFivePage())
         case .words: AnyView(AlertWordsPage())
-        case .guide(let start): AnyView(AlertGuideView(start: start, path: $path))
-        case .plan: AnyView(AlertPlanView(path: $path))
         }
     }
 }
@@ -252,22 +242,16 @@ private struct AlertsMainList: View {
 
     var body: some View {
         Form {
-            Group {
-                GuideEntrySection(path: $path).lookRows(look)
-                CheckCardSection(path: $path).lookRows(look)
-                TestAlertSection().lookRows(look)
-                EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
-                AwayReminderSection().lookRows(look)
-            }
-            Group {
-                NextAlarmSection().lookRows(look)
-                ExtrasSection().lookRows(look)
-                SoundSection().lookRows(look)
-                FocusSection().lookRows(look)
-                AlarmSoundSection().lookRows(look)
-                WakeHadithSection().lookRows(look)
-                ResetAlertsSection(path: $path).lookRows(look)
-            }
+            CheckCardSection(path: $path).lookRows(look)
+            TestAlertSection().lookRows(look)
+            EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
+            AwayReminderSection().lookRows(look)
+            NextAlarmSection().lookRows(look)
+            ExtrasSection().lookRows(look)
+            SoundSection().lookRows(look)
+            FocusSection().lookRows(look)
+            AlarmSoundSection().lookRows(look)
+            WakeHadithSection().lookRows(look)
         }
         .scrollContentBackground(.hidden)
         .background(SkyNow())
@@ -293,82 +277,6 @@ private struct AlertsMainList: View {
                 }
             }
         }
-    }
-}
-
-/// At the top of Alerts: the guide (until it was used or put aside), the Ramadan card in the season, and Your plan.
-private struct GuideEntrySection: View {
-    @Environment(\.look) private var look
-    @Environment(AppModel.self) private var model
-    @Binding var path: [AlertsPage]
-
-    var body: some View {
-        let p = look.palette
-        let ramadanCard = model.ramadanGuideOpen && model.prefs.ramadanGuideYear != model.ramadanGuideHijriYear
-        Section {
-            if ramadanCard {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(W("guide.ramadanCard").uppercased()).font(.caption2.weight(.bold)).tracking(0.4).foregroundStyle(p.actx)
-                    Text(W("guide.ramadanCardTitle")).font(.headline).foregroundStyle(p.tx)
-                    Text(W("guide.ramadanCardSub")).font(.footnote).foregroundStyle(p.tx2)
-                    HStack(spacing: 10) {
-                        Button { path.append(.guide(AlertGuideAnswers.Question.ramadan.rawValue)) } label: {
-                            Text(W("guide.ramadanCardGo")).font(.footnote.weight(.bold))
-                                .padding(.horizontal, 14).padding(.vertical, 10).frame(minHeight: 44)
-                                .background(Capsule().fill(p.btn)).foregroundStyle(p.onBtn)
-                        }
-                        .buttonStyle(.plain)
-                        Button { model.prefs.ramadanGuideYear = model.ramadanGuideHijriYear } label: {
-                            Text(W("guide.notNow")).font(.footnote.weight(.semibold)).foregroundStyle(p.tx2)
-                                .padding(.horizontal, 8).frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if !model.prefs.alertGuideDone {
-                Button { path.append(.guide(0)) } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Label(W("guide.cardTitle"), systemImage: "wand.and.stars").font(.subheadline.weight(.semibold)).foregroundStyle(p.tx)
-                        Text(W("guide.cardSub")).font(.footnote).foregroundStyle(p.tx2)
-                        Text(W("guide.guideMe")).font(.footnote.weight(.bold))
-                            .padding(.horizontal, 14).padding(.vertical, 8).frame(minHeight: 44)
-                            .background(Capsule().fill(p.btn)).foregroundStyle(p.onBtn)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-            Button { path.append(.plan) } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "checklist").foregroundStyle(Color.accentColor)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(W("guide.planTitle")).font(.headline).foregroundStyle(.primary)
-                        Text(W("guide.planRowSub")).font(.footnote).foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-    }
-}
-
-/// Far down Alerts: Reset my configuration.
-private struct ResetAlertsSection: View {
-    @Binding var path: [AlertsPage]
-    @State private var ask = false
-    var body: some View {
-        Section {
-            Button(role: .destructive) { ask = true } label: {
-                Text(W("guide.reset")).frame(maxWidth: .infinity, minHeight: 36)
-            }
-        }
-        .resetAlertsDialog(isPresented: $ask, path: $path)
     }
 }
 
@@ -429,7 +337,13 @@ private struct TestAlertSection: View {
         }
     }
 
-    private func send() async -> Bool { await sendSampleAlert(model: model) }
+    private func send() async -> Bool {
+        let now = Date.now
+        let name = model.current(at: now).map { $0.prayer.name(model.naming) } ?? W("tab.prayer")
+        let quiet = model.prefs.buzzOnly
+        let sound: Azan.Sound = model.prefs.azanSound && Azan.isAvailable ? .azan(voice: model.prefs.azanVoice, full: model.prefs.azanFull, fajr: false) : .standard
+        return await NotificationScheduler.sendTest(title: W("notify.testTitle", ["name": name]), body: W("notify.testBody"), sound: sound, silent: quiet, timeSensitive: model.prefs.breakThroughFocus)
+    }
 }
 
 /// Set for all prayers: one level and an optional early reminder, applied to the five prayers.
