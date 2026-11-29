@@ -1752,5 +1752,7 @@
   "guide.ramadanCardGo": "Atur Ramadan",
   "alerts.tahajjud60": "1 jam sebelum {fajr} untuk tahajud",
   "phone.notify.beginsIn": "{a} dalam {n} menit · {b}",
-  "guide.back": "Kembali"
+  "guide.back": "Kembali",
+  "alerts.nowAzan": "Azan {name} diaktifkan",
+  "alerts.chipAzan": "Azan {time}"
 }

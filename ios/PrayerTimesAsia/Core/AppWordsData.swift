@@ -1756,6 +1756,8 @@ extension AppWords {
         "alerts.tahajjud60": "1 hour before {fajr} for tahajjud",
         "phone.notify.beginsIn": "{a} in {n} min · {b}",
         "guide.back": "Back",
+        "alerts.nowAzan": "{name} azan on",
+        "alerts.chipAzan": "Azan {time}",
     ]
 
     static let msLines: [String: String] = [
@@ -3513,6 +3515,8 @@ extension AppWords {
         "alerts.tahajjud60": "1 jam sebelum {fajr} untuk tahajud",
         "phone.notify.beginsIn": "{a} dalam {n} minit · {b}",
         "guide.back": "Kembali",
+        "alerts.nowAzan": "Azan {name} dihidupkan",
+        "alerts.chipAzan": "Azan {time}",
     ]
 
     static let idLines: [String: String] = [
@@ -5270,5 +5274,7 @@ extension AppWords {
         "alerts.tahajjud60": "1 jam sebelum {fajr} untuk tahajud",
         "phone.notify.beginsIn": "{a} dalam {n} menit · {b}",
         "guide.back": "Kembali",
+        "alerts.nowAzan": "Azan {name} diaktifkan",
+        "alerts.chipAzan": "Azan {time}",
     ]
 }

@@ -1752,5 +1752,7 @@
   "guide.ramadanCardGo": "Set up Ramadan",
   "alerts.tahajjud60": "1 hour before {fajr} for tahajjud",
   "phone.notify.beginsIn": "{a} in {n} min · {b}",
-  "guide.back": "Back"
+  "guide.back": "Back",
+  "alerts.nowAzan": "{name} azan on",
+  "alerts.chipAzan": "Azan {time}"
 }

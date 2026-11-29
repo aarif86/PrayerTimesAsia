@@ -1755,4 +1755,6 @@
     <string name="alerts_tahajjud60" formatted="false">1 jam sebelum {fajr} untuk tahajud</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} dalam {n} menit · {b}</string>
     <string name="guide_back" formatted="false">Kembali</string>
+    <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
+    <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
 </resources>
