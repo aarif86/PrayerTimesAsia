@@ -41,6 +41,7 @@ const LINKS = {
   facebook: 'https://www.facebook.com/prayertimesasia',
   verify: 'https://prayertimes.asia/verify.html?from=web-app',
   newLook: 'https://prayertimes.asia/new-look.html',
+  whatsNew: 'https://prayertimes.asia/whatsnew.html',
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
@@ -422,6 +423,7 @@ function AboutPage() {
       <Group foot={tr('settings.motto')}>
         <a class="item" href="../"><span class="label">{tr('settings.aboutApp')}</span><ChevronRight size={16} class="secondary" /></a>
         <button class="item" onClick={() => openSheet({ kind: 'credits' })}><span class="label">{tr('settings.sources')}</span><ChevronRight size={16} class="secondary" /></button>
+        <a class="item" href={LINKS.whatsNew} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.whatsNew')}</span><ChevronRight size={16} class="secondary" /></a>
         <a class="item" href={LINKS.newLook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.designLook')}</span><ChevronRight size={16} class="secondary" /></a>
       </Group>
       <Group title={tr('settings.community')} foot={tr('settings.joinTimekeepersLine')}>
