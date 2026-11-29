@@ -179,3 +179,65 @@ export function planJourney(legs: Leg[]): Plan {
   const airMs = legs.reduce((a, l) => a + (l.arriveMs - l.departMs), 0)
   return { departMs: dep, arriveMs: arr, airMs, runs }
 }
+
+/**
+ * One thing to do or know on the journey, in time order. Built from the plan so the page can say
+ * "Pray Maghrib at the airport before takeoff" or "Isha begins 2 h 10 min after takeoff".
+ * Facts only. Nothing about shortening or joining prayers.
+ *  airport  the prayer time is already in force at takeoff, so it can be prayed on the ground first
+ *  air      the prayer time begins in the air
+ *  layover  the prayer time begins during a stopover
+ */
+export interface Step {
+  kind: 'airport' | 'air' | 'layover'
+  prayer: Prayer
+  /** The moment the step is about: takeoff for airport, the start of the prayer time otherwise. */
+  atMs: number
+  beginMs: number
+  endMs: number
+  leg: number
+  stop?: Stop
+  /** Where the prayer time begins (for the map). */
+  pos: Coordinates
+  /** For air steps, time from takeoff or to landing of that flight, whichever is shorter. */
+  relMs: number
+  rel: 'afterTakeoff' | 'beforeLanding'
+  onlyInAir: boolean
+  endsAfterLanding: boolean
+}
+
+export function stepsOf(legs: Leg[], plan: Plan): Step[] {
+  const out: Step[] = []
+  for (const r of plan.runs) {
+    if (r.prayer === 'sunrise') continue
+    const common = { prayer: r.prayer, beginMs: r.startMs, endMs: r.endMs, onlyInAir: r.onlyInAir, endsAfterLanding: r.endsAfterLanding }
+    if (r.startedBeforeTakeoff) {
+      out.push({ ...common, kind: 'airport', atMs: plan.departMs, leg: 0, stop: legs[0].from, pos: legs[0].from.coords, relMs: 0, rel: 'afterTakeoff' })
+      continue
+    }
+    const w = whereAt(legs, r.startMs)
+    if (w.kind === 'air') {
+      const l = legs[w.leg]
+      const after = r.startMs - l.departMs, before = l.arriveMs - r.startMs
+      out.push({ ...common, kind: 'air', atMs: r.startMs, leg: w.leg, pos: w.pos, relMs: Math.min(after, before), rel: after <= before ? 'afterTakeoff' : 'beforeLanding' })
+    } else if (w.layover) {
+      out.push({ ...common, kind: 'layover', atMs: r.startMs, leg: w.leg, stop: w.stop, pos: w.stop.coords, relMs: 0, rel: 'afterTakeoff' })
+    }
+  }
+  return out.sort((a, b) => a.atMs - b.atMs)
+}
+
+/** The great circle path with longitudes made continuous (no jump over the date line), for drawing. */
+export function pathPoints(a: Coordinates, b: Coordinates, n = 48): [number, number][] {
+  const pts: [number, number][] = []
+  let prevLon = a.longitude
+  for (let i = 0; i <= n; i++) {
+    const c = between(a, b, i / n)
+    let lon = c.longitude
+    while (lon - prevLon > 180) lon -= 360
+    while (lon - prevLon < -180) lon += 360
+    prevLon = lon
+    pts.push([c.latitude, lon])
+  }
+  return pts
+}

@@ -2,13 +2,14 @@
  * Journey Prayer Planner, the page's own script. Runs in the visitor's browser only. Nothing is sent anywhere.
  * Bundled into the page by scripts/build-journey-planner.ts.
  */
-import { planJourney, whereAt, type Leg, type PrayerRun, type Stop } from '../src/core/journeyPlan'
+import { planJourney, stepsOf, whereAt, type Leg, type PrayerRun, type Step, type Stop } from '../src/core/journeyPlan'
 import { qiblaBearing } from '../src/core/geo'
 import { FALLBACK_PROFILE, profileFor, profileMethod } from '../src/core/regions'
 import { CITIES, searchCities } from '../src/services/cities'
 import { zoned, zonedTime } from '../src/core/tz'
 import type { Place } from '../src/core/place'
 import type { JWords } from './words'
+import type { MapData, MapPin } from './map'
 
 const W: JWords = JSON.parse(document.getElementById('jw')!.textContent!)
 const root = document.getElementById('planner')!
@@ -78,10 +79,12 @@ function render() {
       <button type="button" class="btn o" id="ex">${esc(W.example)}</button>
       <button type="button" class="btn o" id="clr">${esc(W.clear)}</button>
     </div>
+    <div id="pre" class="mapbox" hidden><h2>${esc(W.mapH)}</h2><div class="map"></div></div>
     <p id="err" class="err" role="alert" hidden></p>
     <button type="submit" class="btn go">${esc(W.show)}</button>
   </form><div id="out" aria-live="polite"></div>`
   wire()
+  updatePreview()
 }
 
 function wire() {
@@ -94,7 +97,7 @@ function wire() {
     const pick = (p: Place) => {
       if (which === 'from') legs[i].from = p
       else { legs[i].to = p; if (legs[i + 1]) legs[i + 1].from = p }
-      input.value = label(p); close(); keepTimes(); render2(i)
+      input.value = label(p); close(); keepTimes(); render2(i); updatePreview()
     }
     const paint = () => {
       list.innerHTML = hits.length ? hits.map((p, n) => `<li role="option" id="${list.id}-${n}" data-n="${n}" aria-selected="${n === cur}">${esc(label(p))}</li>`).join('')
@@ -162,7 +165,7 @@ function example() {
   const p = (n: number) => String(n).padStart(2, '0')
   const day = (y: number, m: number, dd: number) => `${y}-${p(m)}-${p(dd)}`
   const next = zoned(d.getTime() + 86_400_000, sin.timeZoneID)
-  legs = [{ from: sin, to: lon, depart: `${day(z.year, z.month, z.day)}T23:55`, arrive: `${day(next.year, next.month, next.day)}T05:50` }]
+  legs = [{ from: sin, to: lon, depart: `${day(z.year, z.month, z.day)}T19:30`, arrive: `${day(next.year, next.month, next.day)}T01:25` }]
   render(); show(true)
 }
 
@@ -188,6 +191,107 @@ function readLegs(): { legs: Leg[] } | { error: string } {
   }
   if (out[out.length - 1].arriveMs - out[0].departMs > 10 * 86_400_000) return { error: W.errStop }
   return { legs: out }
+}
+
+
+// ---- the map (a separate file, fetched only when a route is shown) ----------------------------------------------------
+type MapApi = { draw: (el: HTMLElement, d: MapData) => void }
+let mapLoad: Promise<MapApi> | null = null
+function loadMap(): Promise<MapApi> {
+  const have = (window as unknown as { JourneyMap?: MapApi }).JourneyMap
+  if (have) return Promise.resolve(have)
+  if (mapLoad) return mapLoad
+  const base = document.body.dataset.map ?? 'journey-map'
+  mapLoad = new Promise<MapApi>((ok, no) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${base}.css`; document.head.appendChild(css)
+    const js = document.createElement('script'); js.src = `${base}.js`
+    js.onload = () => { const m = (window as unknown as { JourneyMap?: MapApi }).JourneyMap; m ? ok(m) : no(new Error('map')) }
+    js.onerror = () => no(new Error('map'))
+    document.head.appendChild(js)
+  })
+  mapLoad.catch(() => { mapLoad = null })
+  return mapLoad
+}
+const isDark = () => {
+  const m = /rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(getComputedStyle(document.body).backgroundColor)
+  return m ? (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) < 128 : true
+}
+const latlon = (s: Stop): [number, number] => [s.coords.latitude, s.coords.longitude]
+
+function mapData(ls: Leg[], steps: Step[]): MapData {
+  const pins: MapPin[] = []
+  const seen = new Set<string>()
+  const city = (s: Stop, sub?: string) => {
+    if (seen.has(s.name)) return
+    seen.add(s.name)
+    pins.push({ lat: s.coords.latitude, lon: s.coords.longitude, title: s.name, sub, kind: 'city' })
+  }
+  const air = steps.filter((x) => x.kind === 'airport')
+  if (air.length) {
+    seen.add(ls[0].from.name)
+    pins.push({ lat: ls[0].from.coords.latitude, lon: ls[0].from.coords.longitude, title: ls[0].from.name, sub: `${air.map((x) => W.names[x.prayer]).join(', ')} · ${W.pinAirport}`, color: COLORS[air[0].prayer], kind: 'airport' })
+  } else city(ls[0].from)
+  ls.forEach((l, i) => city(l.to, i < ls.length - 1 ? W.pinStop : undefined))
+  for (const s of steps) {
+    if (s.kind === 'airport') continue
+    const sub = s.kind === 'layover' ? W.pinStop
+      : s.relMs < 60000 ? '' : fill(s.rel === 'afterTakeoff' ? W.afterTakeoff : W.beforeLanding, dur(s.relMs))
+    pins.push({ lat: s.pos.latitude, lon: s.pos.longitude, title: W.names[s.prayer], sub, color: COLORS[s.prayer], kind: 'prayer' })
+  }
+  return { legs: ls.map((l) => ({ from: latlon(l.from), to: latlon(l.to) })), pins, dark: isDark(), aria: W.mapAria }
+}
+
+async function drawMapInto(el: HTMLElement, ls: Leg[], steps: Step[]) {
+  el.innerHTML = `<p class="note mapmsg">${esc(W.mapLoading)}</p>`
+  try {
+    const api = await loadMap()
+    el.innerHTML = ''
+    api.draw(el, mapData(ls, steps))
+  } catch { el.innerHTML = `<p class="note mapmsg">${esc(W.mapFail)}</p>` }
+}
+
+/** Shows the route as soon as every flight has both cities, before any times are typed. */
+let previewTimer = 0
+function updatePreview() {
+  const box = root.querySelector<HTMLElement>('#pre')
+  if (!box) return
+  const ok = legs.every((l) => l.from && l.to)
+  if (!ok || root.querySelector('#out .res')) { box.hidden = true; return }
+  box.hidden = false
+  clearTimeout(previewTimer)
+  previewTimer = window.setTimeout(() => {
+    const ls: Leg[] = legs.map((l) => ({ from: stopOf(l.from!), to: stopOf(l.to!), departMs: 0, arriveMs: 1 }))
+    drawMapInto(box.querySelector<HTMLElement>('.map')!, ls, [])
+  }, 150)
+}
+
+// ---- action line and countdown ----------------------------------------------------------------------------------------
+function stepText(ls: Leg[], s: Step): string {
+  const name = W.names[s.prayer]
+  if (s.kind === 'airport') return fill(W.stepAirport, name, clock(s.atMs, ls[0].from.tz))
+  if (s.kind === 'layover') return fill(W.stepLayover, name, s.stop!.name)
+  const base = s.relMs < 60000 ? (s.rel === 'afterTakeoff' ? W.stepTakeoff : W.stepLand)
+    : s.rel === 'afterTakeoff' ? W.stepAfter : W.stepBefore
+  return fill(base, name, dur(s.relMs)) + (s.onlyInAir ? W.stepOnlyAir : '')
+}
+function cdText(ms: number): string {
+  if (ms >= 48 * 3_600_000) return fill(W.cdDays, String(Math.floor(ms / 86_400_000)))
+  return fill(W.cdIn, dur(Math.max(ms, 60000)))
+}
+let tick = 0
+
+function heroHtml(ls: Leg[], steps: Step[], now: number): string {
+  if (!steps.length) return `<p class="act">${esc(W.noStep)}</p>`
+  const nextI = steps.findIndex((s) => s.atMs > now)
+  const cur = steps[nextI >= 0 ? nextI : 0]
+  const cd = nextI >= 0 ? `<span class="cd" id="cd" data-at="${cur.atMs}">${esc(cdText(cur.atMs - now))}</span>` : `<span class="cd">${esc(W.cdStarted)}</span>`
+  const ends = (s: Step) => esc(fill(W.stepEnds, whereClock(ls, s.endMs)))
+  const begins = (s: Step) => s.kind === 'airport' ? '' : `${esc(W.begins)} ${esc(whereClock(ls, s.beginMs))}<br>`
+  return `<div class="herotop"><span class="lblx">${esc(W.nextH)}</span>${cd}</div>
+    <p class="act" style="--pc:${COLORS[cur.prayer]}">${esc(stepText(ls, cur))}</p>
+    <p class="sub">${begins(cur)}${ends(cur)}</p>
+    ${steps.length > 1 ? `<h3 class="stepsh">${esc(W.stepsH)}</h3>` : ''}
+    ${steps.length > 1 ? `<ol class="steps">${steps.map((s, i) => `<li class="${i === (nextI >= 0 ? nextI : 0) ? 'on' : ''}" style="--pc:${COLORS[s.prayer]}"><span class="dot" aria-hidden="true"></span><span>${esc(stepText(ls, s))}<small>${esc(s.kind === 'airport' ? fill(W.stepEnds, whereClock(ls, s.endMs)) : stamp(s.beginMs, ls[s.leg].from.tz) + (s.kind === 'air' ? ` · ${clock(s.beginMs, ls[s.leg].to.tz)} ${ls[s.leg].to.name}` : ''))}</small></span></li>`).join('')}</ol>` : ''}`
 }
 
 // ---- the results -------------------------------------------------------------------------------------------------------
@@ -252,8 +356,11 @@ function show(scroll: boolean) {
   const ls = read.legs
   const plan = planJourney(ls)
   const total = plan.arriveMs - plan.departMs
+  const steps = stepsOf(ls, plan)
   out.innerHTML = `<section class="res">
+    <div class="hero" id="hero" aria-live="off">${heroHtml(ls, steps, Date.now())}</div>
     <p class="sum">${esc(fill(W.summary, dur(plan.airMs), dur(total)))}</p>
+    <div class="mapbox"><h2>${esc(W.mapH)}</h2><div class="map" id="rmap"></div><p class="note">${esc(W.mapNote)}</p></div>
     <h2>${esc(W.picH)}</h2>${picture(ls, plan.runs, plan.departMs, plan.arriveMs)}
     <h2>${esc(W.prayersH)}</h2>${plan.runs.map((r) => card(ls, r)).join('')}
     <div class="row noprint"><button type="button" class="btn o" id="pr">${esc(W.print)}</button><button type="button" class="btn o" id="cp">${esc(W.copy)}</button></div>
@@ -261,6 +368,18 @@ function show(scroll: boolean) {
     <div class="card"><h2>${esc(W.travelH)}</h2><p>${esc(W.travelP)}</p></div>
     <div class="card cta"><h2>${esc(W.appH)}</h2><p>${esc(W.appP)}</p><a class="btn" href="${esc(document.body.dataset.app ?? '/app/')}">${esc(W.appBtn)}</a></div>
   </section>`
+  root.querySelector<HTMLElement>('#pre')!.hidden = true
+  drawMapInto(out.querySelector<HTMLElement>('#rmap')!, ls, steps)
+  clearInterval(tick)
+  let shownNext = steps.findIndex((s) => s.atMs > Date.now())
+  tick = window.setInterval(() => {
+    const hero = document.getElementById('hero')
+    if (!hero) { clearInterval(tick); return }
+    const now = Date.now()
+    const n = steps.findIndex((s) => s.atMs > now)
+    if (n !== shownNext) { shownNext = n; hero.innerHTML = heroHtml(ls, steps, now) }
+    else { const c = hero.querySelector<HTMLElement>('#cd'); if (c) c.textContent = cdText(Number(c.dataset.at) - now) }
+  }, 30000)
   out.querySelector('#pr')!.addEventListener('click', () => window.print())
   out.querySelector('#cp')!.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement
@@ -284,6 +403,7 @@ function restore() {
     return true
   } catch { return false }
 }
+document.querySelectorAll<HTMLElement>('[data-ex]').forEach((b) => b.addEventListener('click', example))
 const restored = restore()
 render()
 if (restored) show(false)

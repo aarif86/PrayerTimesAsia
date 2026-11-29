@@ -27,6 +27,12 @@ export interface JWords {
   estimateH: string; estimateP: string; travelH: string; travelP: string; appH: string; appP: string; appBtn: string
   print: string; copy: string; copied: string; hours: string; minutes: string
   compass: string[]
+  /** Version 2 words. Hero, action line, countdown, map, first screen. */
+  nextH: string; stepsH: string; cdIn: string; cdDays: string; cdStarted: string
+  stepAirport: string; stepAfter: string; stepBefore: string; stepTakeoff: string; stepLand: string; stepOnlyAir: string
+  stepLayover: string; stepEnds: string; noStep: string; flying: string
+  mapH: string; mapNote: string; mapAria: string; pinAirport: string; pinStop: string; mapLoading: string; mapFail: string
+  how1H: string; how1P: string; how2H: string; how2P: string; how3H: string; how3P: string; privacyNote: string; startMine: string
 }
 
 const EN: JWords = {
@@ -62,6 +68,18 @@ const EN: JWords = {
   appH: 'Take it with you', appP: 'The Prayer Times Asia app is free, with no ads. It has a Journey screen that lists what changes for each prayer when you travel.', appBtn: 'Open the web app',
   print: 'Print or save as PDF', copy: 'Copy a link to this plan', copied: 'Link copied', hours: '{a} h', minutes: '{a} min',
   compass: ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'],
+  nextH: 'Your next step', stepsH: 'Your plan in order', cdIn: 'in {a}', cdDays: 'in {a} days', cdStarted: 'Your journey is under way',
+  stepAirport: 'Pray {a} at the airport before takeoff at {b}', stepAfter: '{a} begins {b} after takeoff', stepBefore: '{a} begins {b} before landing',
+  stepTakeoff: '{a} begins as you take off', stepLand: '{a} begins as you land', stepOnlyAir: ' and ends in the air',
+  stepLayover: '{a} begins during your stopover in {b}', stepEnds: 'Its time ends {a}',
+  noStep: 'No prayer time begins or runs out on this journey. Your prayer cards are below.', flying: 'Flying',
+  mapH: 'Your route', mapNote: 'Dots show where each prayer time begins. The path is a straight line between your cities, so it is an estimate. The map pictures come from OpenStreetMap. Your cities and times stay on your device.',
+  mapAria: 'Map of your route with a dot where each prayer time begins', pinAirport: 'Pray before takeoff', pinStop: 'Stopover', mapLoading: 'Loading the map', mapFail: 'The map could not load. Your plan is still below.',
+  how1H: 'Pick your cities', how1P: 'Where you fly from and to, and any stopovers.',
+  how2H: 'Add the flight times', how2P: 'Use the local times printed on your ticket.',
+  how3H: 'See every prayer on the way', how3P: 'Before takeoff, in the air, at stopovers and after landing.',
+  startMine: 'Enter my flight',
+  privacyNote: 'Runs on your device. Nothing you type is sent anywhere.',
 }
 
 const MS: JWords = {
@@ -97,6 +115,18 @@ const MS: JWords = {
   appH: 'Bawa bersama anda', appP: 'Aplikasi Prayer Times Asia percuma, tanpa iklan. Ada skrin Perjalanan yang menyenaraikan apa yang berubah bagi setiap solat apabila anda bermusafir.', appBtn: 'Buka aplikasi web',
   print: 'Cetak atau simpan sebagai PDF', copy: 'Salin pautan rancangan ini', copied: 'Pautan disalin', hours: '{a} j', minutes: '{a} min',
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
+  nextH: 'Langkah seterusnya', stepsH: 'Rancangan anda mengikut turutan', cdIn: 'dalam {a}', cdDays: 'dalam {a} hari', cdStarted: 'Perjalanan anda sedang berlangsung',
+  stepAirport: 'Solat {a} di lapangan terbang sebelum berlepas pada {b}', stepAfter: '{a} bermula {b} selepas berlepas', stepBefore: '{a} bermula {b} sebelum mendarat',
+  stepTakeoff: '{a} bermula ketika anda berlepas', stepLand: '{a} bermula ketika anda mendarat', stepOnlyAir: ' dan tamat di udara',
+  stepLayover: '{a} bermula semasa transit anda di {b}', stepEnds: 'Waktunya tamat {a}',
+  noStep: 'Tiada waktu solat yang bermula atau tamat sepanjang perjalanan ini. Kad solat anda ada di bawah.', flying: 'Terbang',
+  mapH: 'Laluan anda', mapNote: 'Titik menunjukkan di mana setiap waktu solat bermula. Laluan ialah garis lurus antara bandar anda, jadi ia hanya anggaran. Gambar peta datang daripada OpenStreetMap. Bandar dan masa anda kekal pada peranti anda.',
+  mapAria: 'Peta laluan anda dengan satu titik di mana setiap waktu solat bermula', pinAirport: 'Solat sebelum berlepas', pinStop: 'Transit', mapLoading: 'Memuatkan peta', mapFail: 'Peta tidak dapat dimuatkan. Rancangan anda masih ada di bawah.',
+  how1H: 'Pilih bandar anda', how1P: 'Dari mana dan ke mana anda terbang, dan sebarang transit.',
+  how2H: 'Isi masa penerbangan', how2P: 'Guna waktu tempatan yang tercetak pada tiket anda.',
+  how3H: 'Lihat setiap solat sepanjang jalan', how3P: 'Sebelum berlepas, di udara, semasa transit dan selepas mendarat.',
+  startMine: 'Masukkan penerbangan saya',
+  privacyNote: 'Berjalan pada peranti anda. Apa yang anda taip tidak dihantar ke mana-mana.',
 }
 
 const ID: JWords = {
@@ -132,6 +162,18 @@ const ID: JWords = {
   appH: 'Bawa bersama Anda', appP: 'Aplikasi Prayer Times Asia gratis, tanpa iklan. Ada layar Perjalanan yang mencantumkan apa yang berubah untuk setiap salat saat Anda bepergian.', appBtn: 'Buka aplikasi web',
   print: 'Cetak atau simpan sebagai PDF', copy: 'Salin tautan rencana ini', copied: 'Tautan disalin', hours: '{a} j', minutes: '{a} mnt',
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
+  nextH: 'Langkah berikutnya', stepsH: 'Rencana Anda berurutan', cdIn: 'dalam {a}', cdDays: 'dalam {a} hari', cdStarted: 'Perjalanan Anda sedang berlangsung',
+  stepAirport: 'Salat {a} di bandara sebelum lepas landas pukul {b}', stepAfter: '{a} dimulai {b} setelah lepas landas', stepBefore: '{a} dimulai {b} sebelum mendarat',
+  stepTakeoff: '{a} dimulai saat Anda lepas landas', stepLand: '{a} dimulai saat Anda mendarat', stepOnlyAir: ' dan berakhir di udara',
+  stepLayover: '{a} dimulai saat Anda transit di {b}', stepEnds: 'Waktunya berakhir {a}',
+  noStep: 'Tidak ada waktu salat yang dimulai atau berakhir selama perjalanan ini. Kartu salat Anda ada di bawah.', flying: 'Terbang',
+  mapH: 'Rute Anda', mapNote: 'Titik menunjukkan di mana setiap waktu salat dimulai. Jalurnya garis lurus antara kota Anda, jadi hanya perkiraan. Gambar peta berasal dari OpenStreetMap. Kota dan jam Anda tetap di perangkat Anda.',
+  mapAria: 'Peta rute Anda dengan satu titik di mana setiap waktu salat dimulai', pinAirport: 'Salat sebelum lepas landas', pinStop: 'Transit', mapLoading: 'Memuat peta', mapFail: 'Peta tidak dapat dimuat. Rencana Anda masih ada di bawah.',
+  how1H: 'Pilih kota Anda', how1P: 'Dari mana dan ke mana Anda terbang, dan transit jika ada.',
+  how2H: 'Isi jam penerbangan', how2P: 'Pakai jam setempat yang tertera pada tiket Anda.',
+  how3H: 'Lihat setiap salat di perjalanan', how3P: 'Sebelum lepas landas, di udara, saat transit, dan setelah mendarat.',
+  startMine: 'Masukkan penerbangan saya',
+  privacyNote: 'Berjalan di perangkat Anda. Apa yang Anda ketik tidak dikirim ke mana pun.',
 }
 
 export const JOURNEY_WORDS: Record<JLang, JWords> = { en: EN, ms: MS, id: ID }

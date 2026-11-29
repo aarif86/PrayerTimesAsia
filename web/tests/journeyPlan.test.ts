@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { planJourney, between, type Leg, type Stop } from '../src/core/journeyPlan'
+import { planJourney, between, stepsOf, pathPoints, type Leg, type Stop } from '../src/core/journeyPlan'
 import { CITIES } from '../src/services/cities'
 import { profileFor, profileMethod } from '../src/core/regions'
 import { zonedTime } from '../src/core/tz'
@@ -42,5 +42,30 @@ describe('journey planner', () => {
     const b: Leg = { from: DOH, to: LON, departMs: zonedTime(2027, 3, 10, 18, 0, 0, DOH.tz), arriveMs: zonedTime(2027, 3, 10, 22, 0, 0, LON.tz) }
     const plan = planJourney([a, b])
     expect(plan.runs.some((r) => r.parts.some((p) => p.kind === 'layover'))).toBe(true)
+  })
+
+  it('steps: Maghrib before an evening takeoff is an airport step, later times begin in the air', () => {
+    const leg: Leg = { from: SIN, to: LON, departMs: zonedTime(2027, 3, 10, 19, 10, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 11, 6, 0, 0, LON.tz) }
+    const plan = planJourney([leg])
+    const steps = stepsOf([leg], plan)
+    expect(steps.length).toBeGreaterThan(0)
+    expect(steps.some((s) => s.prayer === 'sunrise')).toBe(false)
+    for (let i = 1; i < steps.length; i++) expect(steps[i].atMs).toBeGreaterThanOrEqual(steps[i - 1].atMs)
+    for (const s of steps) {
+      if (s.kind === 'airport') { expect(s.atMs).toBe(leg.departMs); expect(s.beginMs).toBeLessThan(leg.departMs) }
+      if (s.kind === 'air') { expect(s.relMs).toBeGreaterThanOrEqual(0); expect(s.atMs).toBeGreaterThanOrEqual(leg.departMs); expect(s.atMs).toBeLessThan(leg.arriveMs) }
+    }
+    expect(steps.filter((s) => s.kind === 'airport').length).toBeLessThanOrEqual(2)
+  })
+  it('steps: a stopover prayer is a layover step', () => {
+    const a: Leg = { from: SIN, to: DOH, departMs: zonedTime(2027, 3, 10, 8, 0, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 11, 30, 0, DOH.tz) }
+    const b: Leg = { from: DOH, to: LON, departMs: zonedTime(2027, 3, 10, 21, 0, 0, DOH.tz), arriveMs: zonedTime(2027, 3, 11, 1, 30, 0, LON.tz) }
+    const steps = stepsOf([a, b], planJourney([a, b]))
+    expect(steps.some((s) => s.kind === 'layover' && s.stop?.name === 'Doha')).toBe(true)
+  })
+  it('path points stay continuous across the date line', () => {
+    const tok = { latitude: 35.7, longitude: 139.7 }, lax = { latitude: 34, longitude: -118.4 }
+    const pts = pathPoints(tok, lax)
+    for (let i = 1; i < pts.length; i++) expect(Math.abs(pts[i][1] - pts[i - 1][1])).toBeLessThan(30)
   })
 })

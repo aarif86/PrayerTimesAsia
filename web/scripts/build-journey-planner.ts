@@ -33,6 +33,15 @@ const first = Array.isArray(out) ? out[0] : out
 const code = first.output.find((o) => o.type === 'chunk')!.code!
 const bundle = `journey-planner.js`
 
+// The map is its own file (Leaflet and its style), fetched by the page only when a route is shown.
+const mapOut = (await build({
+  configFile: false, logLevel: 'silent', root: resolve(here, '..'),
+  build: { write: false, minify: true, target: 'es2020', assetsInlineLimit: 1_000_000, lib: { entry: resolve(here, '../journey/map.ts'), formats: ['iife'], name: 'JourneyMapBundle', fileName: 'map' } },
+})) as { output: { type: string; code?: string; fileName: string; source?: string | Uint8Array }[] } | { output: { type: string; code?: string; fileName: string; source?: string | Uint8Array }[] }[]
+const mapFirst = Array.isArray(mapOut) ? mapOut[0] : mapOut
+const mapCode = mapFirst.output.find((o) => o.type === 'chunk')!.code!
+const mapCss = String(mapFirst.output.find((o) => o.type === 'asset' && o.fileName.endsWith('.css'))!.source)
+
 const EXTRA = `
   .planner{margin:18px 0 8px}
   fieldset.leg{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px 18px 18px;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
@@ -70,8 +79,54 @@ const EXTRA = `
   .badge{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:2px;border:1px solid var(--line)}
   .badge.air{background:linear-gradient(135deg,#f2c063,#f39a4a);color:#1b1230;border:0}.badge.part{border-color:var(--gold);color:var(--gold)}
   .cta .btn{margin-top:6px}
-  @media print{.planner form,.cta,.row{display:none!important}.pic{border:1px solid #999!important;background:#fff!important}.seg.p b{color:#000}.pc{border-left-color:#000!important}.badge,.sum{color:#000!important}}
+  .hero2{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;margin:6px 0 18px}
+  @media(max-width:760px){.hero2{grid-template-columns:1fr}.hero2 .art{order:-1;max-width:420px}}
+  .hero2 h1{margin:6px 0 10px}.hero2 .lead{margin:0 0 14px}
+  .hero2 .art svg{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
+  .how{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.how{grid-template-columns:1fr}}
+  .how li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 52px;position:relative}
+  .how li::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f2c063,#f39a4a);color:#1b1230;font-weight:900;display:grid;place-items:center}
+  .how b{display:block}.how span{color:var(--muted);font-size:.9rem}
+  .hero{border:1px solid var(--gold);border-radius:var(--radius);background:var(--card);padding:18px 20px;margin:22px 0 4px;box-shadow:0 10px 30px #0003}
+  .herotop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .lblx{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cd{font-weight:900;font-size:1.05rem;color:#1b1230;background:linear-gradient(135deg,#f2c063,#f39a4a);border-radius:999px;padding:5px 14px}
+  .act{font-size:1.5rem;line-height:1.25;font-weight:900;margin:10px 0 6px;padding-left:14px;border-left:6px solid var(--pc,var(--gold))}
+  .hero .sub{color:var(--muted);font-size:.92rem;margin:0 0 4px}
+  .stepsh{font-size:1rem;margin:16px 0 6px}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);opacity:.78}.steps li.on{opacity:1;font-weight:700}
+  .steps .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--pc);margin-top:5px}
+  .steps small{display:block;color:var(--muted);font-weight:400}
+  .mapbox{margin:14px 0}.mapbox h2{margin:0 0 8px}
+  .map{height:360px;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;background:var(--night);position:relative;z-index:0}
+  @media(max-width:620px){.map{height:300px}}
+  .mapmsg{padding:14px}
+  .jm-night{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92)}
+  .jm-pin{overflow:visible}
+  .jm-dot{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--c,#fff);border:2px solid #1b1230;box-shadow:0 0 0 2px #fffc}
+  .jm-city .jm-dot{width:12px;height:12px;left:1px;top:1px;background:#fff;box-shadow:0 0 0 2px #1b1230}
+  .jm-airport .jm-dot{border-radius:3px}
+  .jm-lbl{position:absolute;left:20px;top:-6px;white-space:nowrap;background:#1b1230ee;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;line-height:1.25;box-shadow:0 2px 8px #0006}
+  .jm-lbl b{display:block;font-size:12.5px}.jm-lbl small{display:block;font-size:11px;color:#f2c063}
+  .jm-city .jm-lbl{background:#fffe;color:#1b1230}.jm-city .jm-lbl small{color:#5a4a1a}
+  .leaflet-container{font:inherit;background:var(--night)}
+  @media print{.planner form,.cta,.row,.mapbox,.hero2 .art,.how{display:none!important}.hero{border:1px solid #000!important;box-shadow:none!important;background:#fff!important}.cd{background:none!important;color:#000!important;border:1px solid #000}.pic{border:1px solid #999!important;background:#fff!important}.seg.p b{color:#000}.pc{border-left-color:#000!important}.badge,.sum{color:#000!important}}
 `
+
+/** A picture of what the tool does: a flight path with a dot where each prayer time begins. Decorative only. */
+function heroArt(w: (typeof JOURNEY_WORDS)['en']): string {
+  const dots: [number, number, string, string][] = [[118, 142, '#e0707a', w.names.maghrib], [200, 98, '#6a58b8', w.names.isha], [286, 62, '#5b7bd5', w.names.fajr]]
+  return `<svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs><radialGradient id="hg" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#2a2f6b"/><stop offset="1" stop-color="#0b0f2a"/></radialGradient></defs>
+<rect width="360" height="230" fill="url(#hg)"/>
+<g fill="none" stroke="#ffffff14" stroke-width="1"><path d="M0 60H360M0 115H360M0 170H360M70 0V230M150 0V230M230 0V230M310 0V230"/></g>
+<path d="M36 182 Q 170 10 326 48" fill="none" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+<circle cx="36" cy="182" r="7" fill="#fff"/><circle cx="326" cy="48" r="7" fill="#fff"/>
+${dots.map(([x, y, c, n]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#0b0f2a" stroke-width="3"/><text x="${x + 14}" y="${y + 24}" fill="#fff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">${esc(n)}</text>`).join('')}
+</svg>`
+}
 
 function page(l: JLang): string {
   const w = JOURNEY_WORDS[l]
@@ -103,16 +158,22 @@ ${alts}
 ${THEME}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-app="${BASE}app/">
+<body data-app="${BASE}app/" data-map="${up}journey-map">
 <header class="top"><div class="wrap"><a class="brand" href="${BASE}${HOME[l]}"><img src="${up}img/icon-96.webp" alt="" width="34" height="34" /><span class="bt">Prayer Times Asia</span></a>
 <div class="tr"><nav class="langs" aria-label="Language">${LANGS.map((x) => `<a href="${BASE}${JOURNEY_DIR[x]}/" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ''}>${NATIVE[x]}</a>`).join('')}</nav>
 <button class="mode" type="button" hidden aria-label="${esc(w.theme)}"></button><a class="btn sm" href="${BASE}app/">${esc(w.open)}</a></div></div></header>
 <main class="wrap">
 <div class="print-only printbrand"><img src="${up}img/icon-96.webp" alt="" width="28" height="28" /> Prayer Times Asia · prayertimes.asia</div>
 <nav aria-label="Breadcrumb" class="date noprint"><a href="${BASE}${HOME[l]}">${esc(w.home)}</a> / ${esc(w.crumb)}</nav>
-<span class="eyebrow">${esc(w.eyebrow)}</span>
+<section class="hero2">
+<div><span class="eyebrow">${esc(w.eyebrow)}</span>
 <h1>${esc(w.h1)}</h1>
 <p class="lead">${esc(w.lead)}</p>
+<div class="row noprint"><button type="button" class="btn go" data-ex>${esc(w.example)}</button><a class="btn o" href="#planner">${esc(w.startMine)}</a></div>
+<p class="date">${esc(w.privacyNote)}</p></div>
+<div class="art" aria-hidden="true">${heroArt(w)}</div>
+</section>
+<ol class="how noprint"><li data-n="1"><b>${esc(w.how1H)}</b><span>${esc(w.how1P)}</span></li><li data-n="2"><b>${esc(w.how2H)}</b><span>${esc(w.how2P)}</span></li><li data-n="3"><b>${esc(w.how3H)}</b><span>${esc(w.how3P)}</span></li></ol>
 <p class="date">${esc(w.steps)} ${esc(w.footFollow)}</p>
 <div class="planner" id="planner"><noscript><p class="card">${esc(w.noscript)}</p></noscript></div>
 </main>
@@ -128,5 +189,7 @@ ${TOGGLE}
 
 const put = (p: string, body: string) => { const f = join(siteDir, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, body) }
 put(bundle, code)
+put('journey-map.js', mapCode)
+put('journey-map.css', mapCss)
 for (const l of LANGS) put(`${JOURNEY_DIR[l]}/index.html`, page(l))
-console.log(`Journey planner built: ${LANGS.length} pages, script ${(code.length / 1024).toFixed(0)} KB`)
+console.log(`Journey planner built: ${LANGS.length} pages, script ${(code.length / 1024).toFixed(0)} KB, map ${(mapCode.length / 1024).toFixed(0)} KB`)
