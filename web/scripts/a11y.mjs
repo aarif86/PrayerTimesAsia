@@ -98,6 +98,8 @@ let failures = 0
 for (const [name, params, action] of pages) {
   if (only && !only.test(name)) continue
   const { path = '', hash = '', ...rest } = params
+  // The mosque screen follows the real clock unless told otherwise, and its words change with the time of day, so fix the clock.
+  if (path === 'screen/' && !rest.now) rest.now = rest.mode === 'light' ? DAY : NIGHT
   const q = new URLSearchParams({ demo: '1', preview: 'off', ...rest })
   const page = await newPage()
   await page.goto(`${origin}${path}?${q}${hash ? `#${hash}` : ''}`, { waitUntil: 'load' })

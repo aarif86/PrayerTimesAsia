@@ -102,12 +102,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scr-clock small, .scr-t small { font-size: 0.42em; font-weight: 700; margin-left: 0.2em; opacity: 0.9; letter-spacing: 0.02em; }
 
 .scr-hero { display: grid; align-content: center; justify-items: center; text-align: center; gap: calc(var(--u) * 1.2); min-height: 0; }
-.scr-kicker { margin: 0; font-size: calc(var(--u) * 3.6); font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.scr-kicker { margin: 0; font-size: calc(var(--u) * 3.6); font-weight: 800; color: var(--accent-ink, var(--accent)); text-transform: uppercase; letter-spacing: 0.1em; }
 .scr-big { margin: 0; font-size: calc(var(--u) * 22); font-weight: 800; letter-spacing: -0.01em; line-height: 0.95; }
 .scr-line { margin: 0; font-size: calc(var(--u) * 3.8); color: var(--fg2); }
 .scr-line .scr-t { color: var(--fg); font-weight: 700; }
-.scr-azan .scr-line { color: var(--gold); font-weight: 700; }
-.scr-final .scr-big { color: var(--gold); }
+.scr-azan .scr-line { color: var(--gold-ink, var(--gold)); font-weight: 700; }
+.scr-final .scr-big { color: var(--gold-ink, var(--gold)); }
 @media (prefers-reduced-motion: no-preference) {
   .scr-final .scr-big { animation: scr-pulse 1s ease-in-out infinite; }
 }
@@ -124,7 +124,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scr-cell.on { background: rgba(255, 255, 255, 0.14); background: color-mix(in srgb, var(--tint) 16%, var(--glass)); border-color: color-mix(in srgb, var(--tint) 45%, transparent); }
 .scr-cell.passed { opacity: 0.72; }
 .scr-name { font-family: var(--font), var(--arabic); font-size: calc(var(--u) * 3.6); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.scr-name em { font-style: normal; color: var(--gold); }
+.scr-name em { font-style: normal; color: var(--gold-ink, var(--gold)); }
 .scr-tag { font-size: min(calc(var(--u) * 2.3), var(--tcap)); font-weight: 800; color: var(--tint); text-transform: uppercase; letter-spacing: 0.06em; min-height: 1.1em; white-space: nowrap; }
 .scr-cell .scr-t { font-size: min(calc(var(--u) * 7.4), var(--tcap)); font-weight: 600; }
 .scr-iq { font-size: calc(var(--u) * 2.7); color: var(--fg2); white-space: nowrap; }
@@ -180,10 +180,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   --fill: rgba(0, 0, 0, 0.07); --stroke: rgba(0, 0, 0, 0.08); --line: rgba(0, 0, 0, 0.08);
   --glass: rgba(255, 255, 255, 0.46); --glass-strong: rgba(255, 255, 255, 0.78);
   --accent: rgb(232, 140, 87); --gold: rgb(184, 128, 10); --bg: #dfe9f3;
+  /* Darker gold and orange for small words (4.5:1 or better on every light background); the bright ones stay for lines and fills. */
+  --gold-ink: #8a5a00; --accent-ink: #9a4a16;
   /* Deeper prayer colours, so the next prayer's name and time read on light backgrounds. */
   --t-fajr: rgb(45, 78, 160); --t-sunrise: rgb(125, 86, 0); --t-dhuhr: rgb(150, 80, 0); --t-asr: rgb(158, 72, 10); --t-maghrib: rgb(176, 48, 40); --t-isha: rgb(86, 70, 170);
   color-scheme: light;
 }
+.scr-look-simple.scr-light .scr-cell.on .scr-name { color: color-mix(in srgb, var(--tint) 62%, #000); }
 .scr-light .scr-cell.on { background: rgba(255, 255, 255, 0.7); background: color-mix(in srgb, var(--tint) 16%, rgba(255, 255, 255, 0.6)); }
 
 /* Portrait: times in two columns under the countdown. */
@@ -295,7 +298,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scr-in { font-weight: 700; color: var(--fg); font-variant-numeric: normal; }
 .scr-now { color: var(--fg); font-family: var(--font-display); font-weight: 700; }
 .scr-now small { font-size: 0.6em; margin-left: 0.15em; opacity: 0.7; }
-.scr-azan .scr-line { color: var(--gold); }
+.scr-azan .scr-line { color: var(--gold-ink, var(--gold)); }
 /* The highlighted card is the next prayer: a tinted outline and a stronger time. */
 .scr-cell.on .scr-name { color: var(--tint); font-weight: 800; }
 .scr:not(.scr-light) .scr-cell.on .scr-name { color: color-mix(in srgb, var(--tint) 60%, #fff); }
