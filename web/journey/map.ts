@@ -17,7 +17,7 @@ function draw(el: Host, d: MapData) {
   el._jm?.remove()
   const map = L.map(el, { zoomControl: false, scrollWheelZoom: false, worldCopyJump: false, attributionControl: true })
   el._jm = map
-  el.setAttribute('role', 'img'); el.setAttribute('aria-label', d.aria)
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', d.aria)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 12, className: d.dark ? 'jm-night' : '',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',

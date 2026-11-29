@@ -79,13 +79,13 @@ const EN: JWords = {
   settleNote: 'You stay a traveller for a stay of up to {a} days in one place.',
   planNote: 'These options follow the usual travel rules and are here for your ustaz to confirm. To delay a prayer to the second time, the intention is made while the first time is still in force. Fajr is never combined.',
   noStep: 'No prayer time falls on this journey. Your prayer cards are below.', flying: 'Flying',
-  mapH: 'Your route', mapNote: 'Dots show where each prayer time begins. The path is a straight line between your cities, so it is an estimate. The map pictures come from OpenStreetMap. Your cities and times stay on your device.',
+  mapH: 'Your route', mapNote: 'Dots show where each prayer time begins. The path is a straight line between your cities, so it is an estimate. The map pictures come from OpenStreetMap, which sees the area shown. The times you type are not sent.',
   mapAria: 'Map of your route with a dot where each prayer time begins', pinAirport: 'Pray before takeoff', pinStop: 'Stopover', mapLoading: 'Loading the map', mapFail: 'The map could not load. Your plan is still below.',
   how1H: 'Pick your cities', how1P: 'Where you fly from and to, and any stopovers.',
   how2H: 'Add the flight times', how2P: 'Use the local times printed on your ticket.',
   how3H: 'See every prayer on the way', how3P: 'Before takeoff, in the air, at stopovers and after landing.',
   startMine: 'Enter my flight',
-  privacyNote: 'Runs on your device. Nothing you type is sent anywhere.',
+  privacyNote: 'Runs on your device. Your times and flight details are not sent anywhere. Only the map pictures come from OpenStreetMap.',
 }
 
 const MS: JWords = {
@@ -131,13 +131,13 @@ const MS: JWords = {
   settleNote: 'Anda kekal musafir bagi penginapan sehingga {a} hari di satu tempat.',
   planNote: 'Pilihan ini mengikut peraturan musafir yang lazim dan untuk disahkan oleh ustaz anda. Untuk melewatkan solat ke waktu kedua, niat dibuat semasa waktu pertama masih ada. Subuh tidak pernah dijamakkan.',
   noStep: 'Tiada waktu solat jatuh dalam perjalanan ini. Kad solat anda ada di bawah.', flying: 'Terbang',
-  mapH: 'Laluan anda', mapNote: 'Titik menunjukkan di mana setiap waktu solat bermula. Laluan ialah garis lurus antara bandar anda, jadi ia hanya anggaran. Gambar peta datang daripada OpenStreetMap. Bandar dan masa anda kekal pada peranti anda.',
+  mapH: 'Laluan anda', mapNote: 'Titik menunjukkan di mana setiap waktu solat bermula. Laluan ialah garis lurus antara bandar anda, jadi ia hanya anggaran. Gambar peta datang daripada OpenStreetMap, yang melihat kawasan yang dipaparkan. Masa yang anda taip tidak dihantar.',
   mapAria: 'Peta laluan anda dengan satu titik di mana setiap waktu solat bermula', pinAirport: 'Solat sebelum berlepas', pinStop: 'Transit', mapLoading: 'Memuatkan peta', mapFail: 'Peta tidak dapat dimuatkan. Rancangan anda masih ada di bawah.',
   how1H: 'Pilih bandar anda', how1P: 'Dari mana dan ke mana anda terbang, dan sebarang transit.',
   how2H: 'Isi masa penerbangan', how2P: 'Guna waktu tempatan yang tercetak pada tiket anda.',
   how3H: 'Lihat setiap solat sepanjang jalan', how3P: 'Sebelum berlepas, di udara, semasa transit dan selepas mendarat.',
   startMine: 'Masukkan penerbangan saya',
-  privacyNote: 'Berjalan pada peranti anda. Apa yang anda taip tidak dihantar ke mana-mana.',
+  privacyNote: 'Berjalan pada peranti anda. Masa dan butiran penerbangan anda tidak dihantar ke mana-mana. Hanya gambar peta datang daripada OpenStreetMap.',
 }
 
 const ID: JWords = {
@@ -183,13 +183,13 @@ const ID: JWords = {
   settleNote: 'Anda tetap musafir untuk tinggal sampai {a} hari di satu tempat.',
   planNote: 'Pilihan ini mengikuti aturan musafir yang lazim dan untuk dipastikan oleh ustaz Anda. Untuk mengakhirkan salat ke waktu kedua, niat dibuat saat waktu pertama masih ada. Subuh tidak pernah dijamak.',
   noStep: 'Tidak ada waktu salat yang jatuh pada perjalanan ini. Kartu salat Anda ada di bawah.', flying: 'Terbang',
-  mapH: 'Rute Anda', mapNote: 'Titik menunjukkan di mana setiap waktu salat dimulai. Jalurnya garis lurus antara kota Anda, jadi hanya perkiraan. Gambar peta berasal dari OpenStreetMap. Kota dan jam Anda tetap di perangkat Anda.',
+  mapH: 'Rute Anda', mapNote: 'Titik menunjukkan di mana setiap waktu salat dimulai. Jalurnya garis lurus antara kota Anda, jadi hanya perkiraan. Gambar peta berasal dari OpenStreetMap, yang melihat area yang ditampilkan. Jam yang Anda ketik tidak dikirim.',
   mapAria: 'Peta rute Anda dengan satu titik di mana setiap waktu salat dimulai', pinAirport: 'Salat sebelum lepas landas', pinStop: 'Transit', mapLoading: 'Memuat peta', mapFail: 'Peta tidak dapat dimuat. Rencana Anda masih ada di bawah.',
   how1H: 'Pilih kota Anda', how1P: 'Dari mana dan ke mana Anda terbang, dan transit jika ada.',
   how2H: 'Isi jam penerbangan', how2P: 'Pakai jam setempat yang tertera pada tiket Anda.',
   how3H: 'Lihat setiap salat di perjalanan', how3P: 'Sebelum lepas landas, di udara, saat transit, dan setelah mendarat.',
   startMine: 'Masukkan penerbangan saya',
-  privacyNote: 'Berjalan di perangkat Anda. Apa yang Anda ketik tidak dikirim ke mana pun.',
+  privacyNote: 'Berjalan di perangkat Anda. Jam dan rincian penerbangan Anda tidak dikirim ke mana pun. Hanya gambar peta yang berasal dari OpenStreetMap.',
 }
 
 export const JOURNEY_WORDS: Record<JLang, JWords> = { en: EN, ms: MS, id: ID }

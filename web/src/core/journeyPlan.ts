@@ -268,7 +268,7 @@ export interface PlanItem {
   /** True when the window already began before the traveller starts to count. */
   startedBefore: boolean
 }
-export interface TravelPlan { items: PlanItem[]; far: boolean; km: number; startMs: number }
+export interface TravelPlan { items: PlanItem[]; far: boolean; km: number; farKm: number; startMs: number }
 
 export const AIRPORT_LEAD_MS = 3 * HOUR
 export const FAR_KM = 81
@@ -281,7 +281,8 @@ export function travelPlan(legs: Leg[], opts: TravelOpts): TravelPlan {
   const dep = legs[0].departMs, arr = legs[legs.length - 1].arriveMs
   const startMs = opts.from === 'takeoff' ? dep : Math.min(opts.leaveMs ?? dep - AIRPORT_LEAD_MS, dep)
   const km = Math.max(...legs.map((l) => distanceKm(legs[0].from.coords, l.to.coords)))
-  const far = km >= (opts.jamak ? FAR_KM : FAR_KM_HANAFI)
+  const farKm = opts.jamak ? FAR_KM : FAR_KM_HANAFI
+  const far = km >= farKm
   /** A trip that ends back home stops being a journey at landing. Otherwise the traveller stays one after landing. */
   const homeBound = distanceKm(legs[0].from.coords, legs[legs.length - 1].to.coords) < HOME_KM
   const endMs = homeBound ? arr : Infinity
@@ -306,5 +307,5 @@ export function travelPlan(legs: Leg[], opts: TravelOpts): TravelPlan {
     }
     items.push({ prayers: [r.prayer], early: { fromMs: Math.max(r.startMs, startMs), toMs: Math.min(r.endMs, endMs) }, late: null, rakaat: [rk(r.prayer)], startedBefore: r.startMs <= startMs })
   })
-  return { items, far, km, startMs }
+  return { items, far, km, farKm, startMs }
 }

@@ -80,7 +80,7 @@ describe('journey planner', () => {
     const h = travelPlan([leg], { jamak: false, from: 'leave' })
     expect(h.items.every((i) => i.prayers.length === 1 && i.late === null)).toBe(true)
   })
-  it('travel plan: a short trip is not far enough, no shortening or joining', () => {
+  it('travel plan: Singapore to Kuala Lumpur is far enough and a same city trip is not', () => {
     const KUL = stop('MY', 'Kuala Lumpur')
     const leg: Leg = { from: SIN, to: KUL, departMs: zonedTime(2027, 3, 10, 19, 30, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 20, 30, 0, KUL.tz) }
     const tp = travelPlan([leg], { jamak: true, from: 'leave' })

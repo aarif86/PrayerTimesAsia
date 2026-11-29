@@ -2,7 +2,7 @@
  * Journey Prayer Planner, the page's own script. Runs in the visitor's browser only. Nothing is sent anywhere.
  * Bundled into the page by scripts/build-journey-planner.ts.
  */
-import { FAR_KM, planJourney, stepsOf, travelPlan, whereAt, type Leg, type PlanItem, type PrayerRun, type Step, type Stop, type TravelOpts, type TravelPlan } from '../src/core/journeyPlan'
+import { planJourney, stepsOf, travelPlan, whereAt, type Leg, type PlanItem, type PrayerRun, type Step, type Stop, type TravelOpts, type TravelPlan } from '../src/core/journeyPlan'
 import { qiblaBearing } from '../src/core/geo'
 import { FALLBACK_PROFILE, profileFor, profileMethod } from '../src/core/regions'
 import { CITIES, searchCities } from '../src/services/cities'
@@ -19,6 +19,7 @@ interface LegState { from: Place | null; to: Place | null; depart: string; arriv
 let legs: LegState[] = [{ from: null, to: null, depart: '', arrive: '' }]
 let opts: TravelOpts = { jamak: true, from: 'leave' }
 let leaveText = ''
+let lvTimer = 0
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const fill = (s: string, ...v: string[]) => s.replace(/\{([a-d])\}/g, (_, k: string) => v['abcd'.indexOf(k)] ?? '')
@@ -145,14 +146,14 @@ function wire() {
     root.querySelectorAll<HTMLInputElement>('.leg:last-of-type .cf:not(.fixed) input')[0]?.focus()
   })
   root.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.addEventListener('click', () => { legs.splice(Number(b.dataset.rm), 1); chain(); render() }))
-  root.querySelector('#clr')!.addEventListener('click', () => { legs = [{ from: null, to: null, depart: '', arrive: '' }]; history.replaceState(null, '', location.pathname); render() })
+  root.querySelector('#clr')!.addEventListener('click', () => { legs = [{ from: null, to: null, depart: '', arrive: '' }]; leaveText = ''; history.replaceState(null, '', location.pathname); render() })
   root.querySelector('#ex')!.addEventListener('click', example)
   root.querySelectorAll<HTMLInputElement>('input[name=sch],input[name=st]').forEach((r) => r.addEventListener('change', () => {
     if (r.name === 'sch') opts = { ...opts, jamak: r.value === 'j' }; else opts = { ...opts, from: r.value === 'l' ? 'leave' : 'takeoff' }
     root.querySelector<HTMLElement>('.leave')!.hidden = opts.from !== 'leave'
     if (root.querySelector('#out .res')) show(false)
   }))
-  root.querySelector<HTMLInputElement>('#lv')?.addEventListener('input', (e) => { leaveText = (e.target as HTMLInputElement).value; if (root.querySelector('#out .res')) show(false) })
+  root.querySelector<HTMLInputElement>('#lv')?.addEventListener('input', (e) => { leaveText = (e.target as HTMLInputElement).value; clearTimeout(lvTimer); lvTimer = window.setTimeout(() => { if (root.querySelector('#out .res')) show(false) }, 400) })
   root.querySelector('#f')!.addEventListener('submit', (e) => { e.preventDefault(); show(true) })
 }
 
@@ -180,6 +181,7 @@ function example() {
   const p = (n: number) => String(n).padStart(2, '0')
   const day = (y: number, m: number, dd: number) => `${y}-${p(m)}-${p(dd)}`
   const next = zoned(d.getTime() + 86_400_000, sin.timeZoneID)
+  leaveText = ''
   legs = [{ from: sin, to: lon, depart: `${day(z.year, z.month, z.day)}T19:30`, arrive: `${day(next.year, next.month, next.day)}T01:25` }]
   render(); show(true)
 }
@@ -311,7 +313,7 @@ function optionLines(ls: Leg[], it: PlanItem): string {
 
 function heroHtml(ls: Leg[], tp: TravelPlan, now: number): string {
   const items = tp.items
-  const far = tp.far ? '' : `<p class="note">${esc(fill(W.notFar, String(FAR_KM)))}</p>`
+  const far = tp.far ? '' : `<p class="note">${esc(fill(W.notFar, String(tp.farKm)))}</p>`
   if (!items.length) return `<p class="act">${esc(W.noStep)}</p>${far}`
   const ni = nextIndex(items, now)
   const cur = items[ni >= 0 ? ni : 0]
