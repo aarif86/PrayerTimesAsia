@@ -253,8 +253,9 @@ export function pathPoints(a: Coordinates, b: Coordinates, n = 48): [number, num
 export interface TravelOpts {
   /** True for schools that allow combining (Shafi'i, Maliki, Hanbali). False for Hanafi. */
   jamak: boolean
-  /** When the traveller starts to count: about 3 hours before takeoff ('airport') or at takeoff. */
-  from: 'airport' | 'takeoff'
+  /** When the traveller starts to count: at takeoff, or from the time they leave their town (leaveMs, default 3 hours before takeoff). */
+  from: 'leave' | 'takeoff'
+  leaveMs?: number
 }
 export interface Win { fromMs: number; toMs: number }
 export interface PlanItem {
@@ -271,13 +272,19 @@ export interface TravelPlan { items: PlanItem[]; far: boolean; km: number; start
 
 export const AIRPORT_LEAD_MS = 3 * HOUR
 export const FAR_KM = 81
+/** Hanafi distance is about 78 km. */
+export const FAR_KM_HANAFI = 78
+const HOME_KM = 20
 const FULL: Record<string, number> = { fajr: 2, dhuhr: 4, asr: 4, maghrib: 3, isha: 4 }
 
 export function travelPlan(legs: Leg[], opts: TravelOpts): TravelPlan {
   const dep = legs[0].departMs, arr = legs[legs.length - 1].arriveMs
-  const startMs = opts.from === 'takeoff' ? dep : dep - AIRPORT_LEAD_MS
+  const startMs = opts.from === 'takeoff' ? dep : Math.min(opts.leaveMs ?? dep - AIRPORT_LEAD_MS, dep)
   const km = Math.max(...legs.map((l) => distanceKm(legs[0].from.coords, l.to.coords)))
-  const far = km >= FAR_KM
+  const far = km >= (opts.jamak ? FAR_KM : FAR_KM_HANAFI)
+  /** A trip that ends back home stops being a journey at landing. Otherwise the traveller stays one after landing. */
+  const homeBound = distanceKm(legs[0].from.coords, legs[legs.length - 1].to.coords) < HOME_KM
+  const endMs = homeBound ? arr : Infinity
   const joins = opts.jamak && far
   const runs = runsOver(legs, dep - 24 * HOUR, arr + 24 * HOUR).filter((r) => r.prayer !== 'sunrise')
   const rk = (p: Prayer) => (far && (p === 'dhuhr' || p === 'asr' || p === 'isha') ? 2 : FULL[p])
@@ -291,13 +298,13 @@ export function travelPlan(legs: Leg[], opts: TravelOpts): TravelPlan {
       used.add(i + 1)
       items.push({
         prayers: [r.prayer, next.prayer],
-        early: { fromMs: Math.max(r.startMs, startMs), toMs: r.endMs },
-        late: { fromMs: next.startMs, toMs: next.endMs },
+        early: { fromMs: Math.max(r.startMs, startMs), toMs: Math.min(r.endMs, endMs) },
+        late: next.startMs < endMs ? { fromMs: next.startMs, toMs: Math.min(next.endMs, endMs) } : null,
         rakaat: [rk(r.prayer), rk(next.prayer)], startedBefore: r.startMs <= startMs,
       })
       return
     }
-    items.push({ prayers: [r.prayer], early: { fromMs: Math.max(r.startMs, startMs), toMs: r.endMs }, late: null, rakaat: [rk(r.prayer)], startedBefore: r.startMs <= startMs })
+    items.push({ prayers: [r.prayer], early: { fromMs: Math.max(r.startMs, startMs), toMs: Math.min(r.endMs, endMs) }, late: null, rakaat: [rk(r.prayer)], startedBefore: r.startMs <= startMs })
   })
   return { items, far, km, startMs }
 }

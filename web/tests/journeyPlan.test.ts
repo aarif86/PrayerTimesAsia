@@ -71,21 +71,45 @@ describe('journey planner', () => {
 
   it('travel plan: Maghrib and Isha can be joined on an evening flight, Hanafi never joins', () => {
     const leg: Leg = { from: SIN, to: LON, departMs: zonedTime(2027, 3, 10, 19, 30, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 11, 1, 25, 0, LON.tz) }
-    const tp = travelPlan([leg], { jamak: true, from: 'airport' })
+    const tp = travelPlan([leg], { jamak: true, from: 'leave' })
     expect(tp.far).toBe(true)
     const pair = tp.items.find((i) => i.prayers[0] === 'maghrib')!
     expect(pair.prayers).toEqual(['maghrib', 'isha'])
     expect(pair.rakaat).toEqual([3, 2])
     expect(pair.late!.fromMs).toBeGreaterThanOrEqual(pair.early.toMs)
-    const h = travelPlan([leg], { jamak: false, from: 'airport' })
+    const h = travelPlan([leg], { jamak: false, from: 'leave' })
     expect(h.items.every((i) => i.prayers.length === 1 && i.late === null)).toBe(true)
   })
   it('travel plan: a short trip is not far enough, no shortening or joining', () => {
     const KUL = stop('MY', 'Kuala Lumpur')
     const leg: Leg = { from: SIN, to: KUL, departMs: zonedTime(2027, 3, 10, 19, 30, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 20, 30, 0, KUL.tz) }
-    const tp = travelPlan([leg], { jamak: true, from: 'airport' })
+    const tp = travelPlan([leg], { jamak: true, from: 'leave' })
     expect(tp.far).toBe(true)
     const near: Leg = { from: SIN, to: stop('SG', 'Singapore City'), departMs: leg.departMs, arriveMs: leg.arriveMs }
-    expect(travelPlan([near], { jamak: true, from: 'airport' }).far).toBe(false)
+    expect(travelPlan([near], { jamak: true, from: 'leave' }).far).toBe(false)
+  })
+
+  it('travel plan: Dhuhr with Asr, windows meet, and an earlier leave time opens the window sooner', () => {
+    const leg: Leg = { from: SIN, to: LON, departMs: zonedTime(2027, 3, 10, 14, 0, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 20, 0, 0, LON.tz) }
+    const a = travelPlan([leg], { jamak: true, from: 'takeoff' }).items.find((i) => i.prayers[0] === 'dhuhr')!
+    expect(a.prayers).toEqual(['dhuhr', 'asr'])
+    expect(a.rakaat).toEqual([2, 2])
+    expect(a.early.toMs).toBe(a.late!.fromMs)
+    expect(a.early.fromMs).toBe(leg.departMs)
+    const b = travelPlan([leg], { jamak: true, from: 'leave', leaveMs: leg.departMs - 1_800_000 }).items.find((i) => i.prayers[0] === 'dhuhr')!
+    expect(b.early.fromMs).toBe(leg.departMs - 1_800_000)
+  })
+  it('travel plan: a prayer that ended before you count as a traveller is not listed', () => {
+    const leg: Leg = { from: SIN, to: LON, departMs: zonedTime(2027, 3, 10, 21, 0, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 11, 5, 0, 0, LON.tz) }
+    const tp = travelPlan([leg], { jamak: true, from: 'takeoff' })
+    expect(tp.items.some((i) => i.prayers.includes('asr'))).toBe(false)
+    expect(tp.items.every((i) => i.early.toMs > leg.departMs)).toBe(true)
+  })
+  it('travel plan: a trip that ends back home gives no traveller windows after landing', () => {
+    const KUL = stop('MY', 'Kuala Lumpur')
+    const out: Leg = { from: SIN, to: KUL, departMs: zonedTime(2027, 3, 10, 8, 0, 0, SIN.tz), arriveMs: zonedTime(2027, 3, 10, 9, 0, 0, KUL.tz) }
+    const back: Leg = { from: KUL, to: SIN, departMs: zonedTime(2027, 3, 10, 17, 0, 0, KUL.tz), arriveMs: zonedTime(2027, 3, 10, 18, 0, 0, SIN.tz) }
+    const tp = travelPlan([out, back], { jamak: true, from: 'takeoff' })
+    for (const i of tp.items) { expect(i.early.toMs).toBeLessThanOrEqual(back.arriveMs); if (i.late) expect(i.late.toMs).toBeLessThanOrEqual(back.arriveMs) }
   })
 })

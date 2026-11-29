@@ -29,7 +29,7 @@ export interface JWords {
   compass: string[]
   /** Version 2 words. Hero, action line, countdown, map, first screen. */
   nextH: string; stepsH: string; cdBegins: string; cdEnds: string; cdStarted: string; days: string
-  schoolH: string; schoolJamak: string; schoolHanafi: string; startH: string; startAirport: string; startTakeoff: string
+  schoolH: string; schoolJamak: string; schoolHanafi: string; startH: string; startAirport: string; leaveAt: string; leaveHint: string; startTakeoff: string
   pairT: string; prayT: string; pairIn: string; untilLine: string; winLine: string; fromLine: string; rk: string; rakaatH: string
   notFar: string; earlierNote: string; noJoinHanafi: string; settleNote: string; planNote: string; noStep: string; flying: string
   mapH: string; mapNote: string; mapAria: string; pinAirport: string; pinStop: string; mapLoading: string; mapFail: string
@@ -71,7 +71,7 @@ const EN: JWords = {
   compass: ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'],
   nextH: 'Your next step', stepsH: 'Your plan in order', cdBegins: 'begins in {a}', cdEnds: 'ends in {a}', cdStarted: 'Your journey is under way', days: '{a} days',
   schoolH: 'Your school of thought', schoolJamak: 'Shafi\'i, Maliki or Hanbali (shorten and combine)', schoolHanafi: 'Hanafi (shorten only)',
-  startH: 'You count as a traveller', startAirport: 'From the airport, about 3 hours before takeoff', startTakeoff: 'From takeoff',
+  startH: 'You count as a traveller', startAirport: 'From when I leave my town', leaveAt: 'I leave my town at ({a} time)', leaveHint: 'Leave blank to use 3 hours before takeoff.', startTakeoff: 'From takeoff',
   pairT: 'Pray {a} and {b} together', prayT: 'Pray {a}', pairIn: 'Together in {a} time', untilLine: 'Until {a}', winLine: 'From {a} until {b}', fromLine: 'From {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat when shortened',
   earlierNote: 'Prayers whose time ends before you count as a traveller are not listed. Pray those as usual.',
   notFar: 'This trip is shorter than {a} km, so the travel options may not apply. Pray as you usually do.',
@@ -123,7 +123,7 @@ const MS: JWords = {
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
   nextH: 'Langkah seterusnya', stepsH: 'Rancangan anda mengikut turutan', cdBegins: 'bermula dalam {a}', cdEnds: 'tamat dalam {a}', cdStarted: 'Perjalanan anda sedang berlangsung', days: '{a} hari',
   schoolH: 'Mazhab anda', schoolJamak: 'Syafie, Maliki atau Hanbali (qasar dan jamak)', schoolHanafi: 'Hanafi (qasar sahaja)',
-  startH: 'Anda dikira musafir', startAirport: 'Dari lapangan terbang, kira-kira 3 jam sebelum berlepas', startTakeoff: 'Dari berlepas',
+  startH: 'Anda dikira musafir', startAirport: 'Dari saya keluar dari bandar saya', leaveAt: 'Saya keluar dari bandar pada (waktu {a})', leaveHint: 'Biarkan kosong untuk guna 3 jam sebelum berlepas.', startTakeoff: 'Dari berlepas',
   pairT: 'Solat {a} dan {b} bersama', prayT: 'Solat {a}', pairIn: 'Bersama dalam waktu {a}', untilLine: 'Hingga {a}', winLine: 'Dari {a} hingga {b}', fromLine: 'Dari {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat apabila diqasarkan',
   earlierNote: 'Solat yang waktunya tamat sebelum anda dikira musafir tidak disenaraikan. Tunaikan solat itu seperti biasa.',
   notFar: 'Perjalanan ini kurang daripada {a} km, jadi pilihan musafir mungkin tidak terpakai. Solat seperti biasa.',
@@ -175,7 +175,7 @@ const ID: JWords = {
   compass: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'],
   nextH: 'Langkah berikutnya', stepsH: 'Rencana Anda berurutan', cdBegins: 'dimulai dalam {a}', cdEnds: 'berakhir dalam {a}', cdStarted: 'Perjalanan Anda sedang berlangsung', days: '{a} hari',
   schoolH: 'Mazhab Anda', schoolJamak: 'Syafi\'i, Maliki atau Hanbali (qasar dan jamak)', schoolHanafi: 'Hanafi (qasar saja)',
-  startH: 'Anda dihitung musafir', startAirport: 'Dari bandara, sekitar 3 jam sebelum lepas landas', startTakeoff: 'Dari lepas landas',
+  startH: 'Anda dihitung musafir', startAirport: 'Dari saya keluar dari kota saya', leaveAt: 'Saya keluar dari kota pada (jam {a})', leaveHint: 'Kosongkan untuk memakai 3 jam sebelum lepas landas.', startTakeoff: 'Dari lepas landas',
   pairT: 'Salat {a} dan {b} bersama', prayT: 'Salat {a}', pairIn: 'Bersama dalam waktu {a}', untilLine: 'Sampai {a}', winLine: 'Dari {a} sampai {b}', fromLine: 'Dari {a}', rk: '{a} {b} rakaat', rakaatH: 'Rakaat saat diqasar',
   earlierNote: 'Salat yang waktunya berakhir sebelum Anda dihitung musafir tidak dicantumkan. Tunaikan salat itu seperti biasa.',
   notFar: 'Perjalanan ini kurang dari {a} km, jadi pilihan musafir mungkin tidak berlaku. Salat seperti biasa.',
