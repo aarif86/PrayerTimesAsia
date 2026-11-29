@@ -10,7 +10,7 @@ enum WidgetBridge {
         guard let snapshot = snapshot(model) else { return }
         snapshot.save()
         WidgetCenter.shared.reloadAllTimelines()
-        LiveCountdown.refresh(model)
+        LiveCountdown.refresh(model, snapshot: snapshot)
     }
 
     /// What the widgets show, built from the app's resolver.
@@ -47,45 +47,54 @@ enum WidgetBridge {
     }
 }
 
-/// The Live Activity has no push server behind it, so the app moves it on to
-/// the next prayer whenever it runs; between runs the countdown keeps ticking
-/// on its own and goes stale (dimmed) once its prayer time passes.
+/// The Lock Screen prayer card (a Live Activity). It has no push server behind it, so the
+/// app starts and refreshes it whenever it runs, but only inside the card's hours: from an
+/// hour before a prayer until that prayer ends (LiveCardWindow). Outside them the card is
+/// taken down. The system flips it from "Next" to "Now" by itself when the prayer begins
+/// (the activity goes stale at that moment).
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
 
-    static func refresh(_ model: AppModel) {
+    static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {
         let running = Activity<PrayerActivityAttributes>.activities
         guard model.prefs.liveActivityEnabled, isAvailable, let place = model.activePlace,
-              let next = model.next(after: .now) else {
+              let full = snapshot ?? WidgetBridge.snapshot(model),
+              let window = LiveCardWindow.current(full, at: .now) else {
             end(running)
             return
         }
-        var state = PrayerActivityAttributes.ContentState(
-            prayerName: next.prayer.name(model.naming, isFriday: model.isFriday(next.time)),
-            symbol: next.prayer.symbol,
-            time: next.time,
-            timeText: model.formatted(next.time))
-        // Ramadan: Berbuka through the fasting day, Imsak at night, as on the Ramadan card.
-        if let fast = model.fastingMoment(.now) {
-            let words = RamadanWords.In(model.appLang)
-            state = .init(prayerName: fast.kind == .imsak ? words(.imsak) : words(.berbuka),
-                          symbol: fast.kind == .imsak ? Prayer.fajr.symbol : Prayer.maghrib.symbol,
-                          time: fast.time,
-                          timeText: model.formatted(fast.time))
+        // Today and tomorrow are enough for the card; Ramadan counting stays on the widgets.
+        var slim = full
+        slim.days = Array(full.days.prefix(2))
+        slim.fasts = nil
+        guard let data = try? JSONEncoder().encode(slim) else { return }
+        let before = Date.now < window.startsAt
+        let state = PrayerActivityAttributes.ContentState(
+            prayerName: full.name(window.prayer, at: window.startsAt),
+            symbol: window.prayer.symbol,
+            time: window.startsAt,
+            timeText: model.formatted(window.startsAt),
+            endsAt: window.endsAt,
+            snapshot: data,
+            updated: .now)
+        let content = { (s: PrayerActivityAttributes.ContentState) in
+            ActivityContent(state: s, staleDate: before ? window.startsAt : window.endsAt)
         }
-        let content = ActivityContent(state: state, staleDate: state.time.addingTimeInterval(15 * 60))
 
         if let current = running.first, current.attributes.placeName == place.name {
-            if current.content.state != state {
-                Task { await current.update(content) }
+            var same = current.content.state
+            same.updated = state.updated
+            if force || same != state {
+                let update = content(state)
+                Task { await current.update(update) }
             }
             end(Array(running.dropFirst()))
             return
         }
         end(running)
         _ = try? Activity.request(attributes: PrayerActivityAttributes(placeName: place.name),
-                                  content: content, pushType: nil)
+                                  content: content(state), pushType: nil)
     }
 
     static func end(_ activities: [Activity<PrayerActivityAttributes>]) {
