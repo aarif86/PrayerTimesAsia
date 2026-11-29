@@ -592,6 +592,7 @@
     <string name="settings_sources" formatted="false">Sources and credits</string>
     <string name="settings_helpVerify" formatted="false">Help verify times where you are</string>
     <string name="settings_designLook" formatted="false">Design a new look</string>
+    <string name="settings_whatsNew" formatted="false">What\'s new</string>
     <string name="settings_version" formatted="false">Version</string>
     <string name="settings_versionN" formatted="false">Version {v}</string>
     <string name="settings_aboutVersion" formatted="false">About Prayer Times Asia, version {v}</string>

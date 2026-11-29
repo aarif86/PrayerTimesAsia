@@ -592,6 +592,7 @@
     <string name="settings_sources" formatted="false">Sumber dan kredit</string>
     <string name="settings_helpVerify" formatted="false">Bantu verifikasi waktu di tempat Anda</string>
     <string name="settings_designLook" formatted="false">Rancang tampilan baru</string>
+    <string name="settings_whatsNew" formatted="false">Apa yang baru</string>
     <string name="settings_version" formatted="false">Versi</string>
     <string name="settings_versionN" formatted="false">Versi {v}</string>
     <string name="settings_aboutVersion" formatted="false">Tentang Prayer Times Asia, versi {v}</string>

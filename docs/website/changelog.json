@@ -1,7 +1,73 @@
 {
   "app": "Prayer Times Asia",
-  "note": "Public changelog for the website. Newest first. type: new | improved | fixed. Builds are TestFlight build numbers of version 1.0.0.",
+  "note": "Public changelog for the website. Newest first. type: new | improved | fixed. Only released things belong in releases. platforms is optional (iphone, android, web), none means all. Not yet released lines wait in next, and the page never shows them. Builds are TestFlight build numbers of version 1.0.0.",
   "releases": [
+    {
+      "version": "1.2.0",
+      "build": null,
+      "date": "2026-11-28",
+      "platforms": [
+        "iphone",
+        "android"
+      ],
+      "title": "Widgets, your language and the azan",
+      "summary": "Widgets match your look, the app speaks your language, and you can hear the azan at prayer time.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Widgets follow the look you pick, in light and dark."
+        },
+        {
+          "type": "new",
+          "text": "Hear the azan at prayer time. Choose a short call or the full azan, or use your own."
+        },
+        {
+          "type": "new",
+          "text": "Alerts and the app speak English, Malay or Indonesian."
+        },
+        {
+          "type": "improved",
+          "text": "Bigger text no longer cuts off words, and the app fits tablets and foldable phones."
+        },
+        {
+          "type": "improved",
+          "text": "The Prayer dial looks cleaner around midnight and noon."
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "build": null,
+      "date": "2026-11-27",
+      "platforms": [
+        "iphone",
+        "android"
+      ],
+      "title": "Five looks on every screen",
+      "summary": "One new look for the whole app, with five styles to choose from.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Five looks to choose from, Centre Dial, Sun Path, Colour Bands, Big and Simple and Calm Gold, on every screen."
+        },
+        {
+          "type": "new",
+          "text": "Three azan voices that are cleared for use, with credits in the app."
+        },
+        {
+          "type": "improved",
+          "text": "The Android app now looks the same as the iPhone and web apps."
+        },
+        {
+          "type": "improved",
+          "text": "The Falak sky slider starts at the time right now, with a Now button."
+        },
+        {
+          "type": "fixed",
+          "text": "Changing the prayer names no longer changes the language of the app."
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "build": 40,
@@ -608,5 +674,10 @@
         }
       ]
     }
-  ]
+  ],
+  "next": {
+    "note": "Drafted daily from merged pull requests. Moved into releases with a version and date at release prep. Not shown on the website.",
+    "covered_through": "2026-11-29",
+    "changes": []
+  }
 }
