@@ -19,6 +19,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -410,19 +411,22 @@ private fun ModeRow(name: String, lead: String, rest: String, modes: List<AlertC
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        // Four equal choices. The words (Notification is the longest) get the whole width of their cell.
+        val line = Palette.primary.copy(alpha = 0.2f)
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).border(1.dp, line, RoundedCornerShape(10.dp))) {
             modes.forEachIndexed { i, mode ->
                 val on = mode == value
                 val word = mode.wordTr()
-                SegmentedButton(on, { pick(mode) }, SegmentedButtonDefaults.itemShape(i, modes.size),
-                    modifier = Modifier.semantics { contentDescription = "$name, $word" },
-                    colors = SegmentedButtonDefaults.colors(
-                        activeContainerColor = if (mode == AlertChoice.ALARM) Palette.sunArc.copy(alpha = 0.45f) else Palette.primary.copy(alpha = 0.18f),
-                        activeContentColor = Palette.primary,
-                        inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary,
-                        activeBorderColor = Palette.primary.copy(alpha = 0.2f), inactiveBorderColor = Palette.primary.copy(alpha = 0.2f)),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp),
-                    icon = {}) { Text(word, style = Txt.footnoteSemibold, maxLines = 1, softWrap = false, textAlign = TextAlign.Center) }
+                Box(
+                    Modifier.weight(1f).heightIn(min = 44.dp)
+                        .background(if (!on) Color.Transparent else if (mode == AlertChoice.ALARM) Palette.sunArc.copy(alpha = 0.45f) else Palette.primary.copy(alpha = 0.18f))
+                        .clickable { pick(mode) }
+                        .semantics { contentDescription = "$name, $word"; role = Role.RadioButton; selected = on },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(word, style = Txt.footnoteSemibold, color = Palette.primary, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 2.dp))
+                }
             }
         }
     }
