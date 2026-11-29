@@ -251,6 +251,7 @@ private struct AlertsMainList: View {
     @Environment(\.look) private var look
 
     var body: some View {
+        ScrollViewReader { proxy in
         Form {
             Group {
                 GuideEntrySection(path: $path).lookRows(look)
@@ -272,6 +273,12 @@ private struct AlertsMainList: View {
         .scrollContentBackground(.hidden)
         .background(SkyNow())
         .tint(look.palette.accent)
+        .onAppear {
+            // Screenshot helper: jump to the Friday leave row.
+            if ProcessInfo.processInfo.arguments.contains("-alerts-friday-row") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("fridayRow", anchor: .center) }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
@@ -292,6 +299,7 @@ private struct AlertsMainList: View {
                     withAnimation { justSet = nil }
                 }
             }
+        }
         }
     }
 }
@@ -595,6 +603,7 @@ private struct EachPrayerSection: View {
                 control: {
                     AlertModePicker(name: friday, modes: AlertMode.allCases, value: fridayMode, pick: { applyFridayMode($0, model: model) })
                 })
+            .id("fridayRow")
             HeadsUpPicker()
             Button { path.append(.words) } label: {
                 HStack {
@@ -626,13 +635,24 @@ private struct EachPrayerSection: View {
     private func row<Control: View>(name: String, mode: AlertMode, lead: String, rest: String,
                      open: @escaping () -> Void, @ViewBuilder control: () -> Control) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(name).foregroundStyle(.primary)
-                    if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            // Name and control share a line only when the name fits on one line.
+            // Otherwise (long name like "Jumaat, leave for the masjid", Malay or
+            // Indonesian words, big text) the control drops under the name, so the
+            // name is never squeezed into a narrow column.
+            let label = VStack(alignment: .leading, spacing: 2) {
+                Text(name).foregroundStyle(.primary)
+                if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    label.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    control()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                control()
+                VStack(alignment: .leading, spacing: 8) {
+                    label.frame(maxWidth: .infinity, alignment: .leading)
+                    control().frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if mode != .off {
                 Button(action: open) {
