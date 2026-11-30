@@ -26,7 +26,7 @@
   "Works offline": "Marche hors ligne",
   "Switches country for you": "Change de pays pour vous",
   "Exact location stays on your phone": "Votre position exacte reste sur votre téléphone",
-  "Free, no ads": "Gratuit, sans publicité",
+  "Free, no ads": "Gratuit, sans pub",
   "It started with a family trip to Vietnam.": "Tout a commencé par un voyage en famille au Vietnam.",
   "The whole family had the same problem": "Toute la famille avait le même problème",
   "Back home, they decided to build one": "De retour, ils ont décidé d'en créer une",
@@ -452,7 +452,6 @@
   "A Tarawih counter, the last ten nights, and zakat al-Fitr links to your official body.": "Un compteur de tarawih, les dix dernières nuits et des liens de zakat al-fitr vers votre autorité officielle.",
   "Five looks, each in dark or light.": "Cinq styles, chacun en mode sombre ou clair.",
   "The free masjid screen in the Big and Simple look, dark": "Écran gratuit pour mosquée, style Big and Simple, sombre",
-  "Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.": "Gratuit pour l'amour d'Allah, sans publicité et sans abonnement. Conçu pour Allah à Singapour, pour chaque musulman, partout.",
   "Why it is free": "Pourquoi c'est gratuit",
   "Made for our own family. Free for yours.": "Fait d'abord pour notre famille. Gratuit pour la vôtre.",
   "No subscription": "Pas d'abonnement",
@@ -473,7 +472,6 @@
   "Prayer Times Asia is now on your PC.": "Prayer Times Asia est maintenant sur votre PC.",
   "Next prayer by the clock": "Prochaine prière près de l'horloge",
   "Azan with the window closed": "Azan même fenêtre fermée",
-  "Free, no ads": "Gratuit, sans pub",
   "See the next prayer and the time left on the icon by your clock. Your alerts and azan still arrive on time, even when the window is closed. It is the same free app as on iPhone and Android.": "Voyez la prochaine prière et le temps restant sur l'icône près de votre horloge. Vos alertes et l'azan arrivent à l'heure, même fenêtre fermée. C'est la même appli gratuite que sur iPhone et Android.",
   "Works on Windows 10 and Windows 11.": "Fonctionne sur Windows 10 et Windows 11.",
   "Is there a Windows app?": "Y a-t-il une appli Windows ?",
@@ -481,5 +479,7 @@
   "Windows": "Windows",
   "Mac": "Mac",
   "Open in your browser": "Ouvrir dans votre navigateur",
-  "Web app, iPhone, Android and Windows. Free on all four.": "Appli web, iPhone, Android et Windows. Gratuit sur les quatre."
+  "Free. No ads, no subscriptions. Built fisabilillah in Singapore by": "Gratuit. Sans publicité, sans abonnement. Créée fi sabilillah à Singapour par",
+  "(Nasar Pte Ltd) for every Muslim.": "(Nasar Pte Ltd) pour chaque musulman.",
+  "Web app, iPhone, Android and Windows.": "Appli web, iPhone, Android et Windows."
 }
