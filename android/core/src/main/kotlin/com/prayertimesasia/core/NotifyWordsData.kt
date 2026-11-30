@@ -5,6 +5,7 @@ package com.prayertimesasia.core
 internal object NotifyWordsData {
     val data: Map<RamadanContent.Lang, Map<String, String>> = mapOf(
         RamadanContent.Lang.EN to mapOf(
+            "notify.endBody" to "{name} is open until {next} at {time}.",
             "notify.nudgeTitle" to "{name} time ends in {n} min",
             "notify.nudgeBody" to "{name} is open until {time}. Tick it in the app once you have prayed.",
             "notify.endsIn" to "{name} ends in {n} min",
@@ -40,9 +41,9 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Time for {a} · open until {b}",
             "phone.notify.breakFast" to "Time to break your fast. Ramadan day {n} · {name}",
             "phone.notify.beginsIn" to "{a} in {n} min · {b}",
-            "notify.endBody" to "{name} is open until {next} at {time}.",
         ),
         RamadanContent.Lang.MS to mapOf(
+            "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
             "notify.nudgeTitle" to "Waktu {name} tamat dalam {n} minit",
             "notify.nudgeBody" to "Waktu {name} berterusan hingga {time}. Tandakannya dalam aplikasi selepas anda bersolat.",
             "notify.endsIn" to "Waktu {name} tamat dalam {n} minit",
@@ -78,9 +79,9 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Masa untuk {a} · dibuka hingga {b}",
             "phone.notify.breakFast" to "Masa untuk berbuka puasa. Hari Ramadan {n} · {name}",
             "phone.notify.beginsIn" to "{a} dalam {n} minit · {b}",
-            "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
         ),
         RamadanContent.Lang.ID to mapOf(
+            "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
             "notify.nudgeTitle" to "Waktu {name} berakhir dalam {n} menit",
             "notify.nudgeBody" to "Waktu {name} berlangsung sampai {time}. Centang di aplikasi setelah Anda salat.",
             "notify.endsIn" to "Waktu {name} berakhir dalam {n} menit",
@@ -116,7 +117,6 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Waktunya {a} · buka hingga {b}",
             "phone.notify.breakFast" to "Waktunya berbuka puasa. Hari Ramadan {n} · {name}",
             "phone.notify.beginsIn" to "{a} dalam {n} menit · {b}",
-            "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
         ),
     )
 }

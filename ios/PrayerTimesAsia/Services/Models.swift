@@ -459,6 +459,11 @@ struct Preferences: Codable, Equatable, Sendable {
     var littleSurprises = true
     /// The quick guide (swipe cards) was seen or skipped. Settings > Help opens it again.
     var guideShown = false
+    /// The little "Take the quick tour" tip on the Prayer screen: shown on up to 3 separate days, then never again
+    /// (taking the tour stops it at once). Day is the last day it was counted, as yyyy-MM-dd; closed is the day it was closed.
+    var tourTipDays = 0
+    var tourTipDay = ""
+    var tourTipClosedDay = ""
     /// Fridays: a reminder this many minutes before Jumaat (0 = off).
     var jumuahReminderMinutes = 0
     static let jumuahReminderChoices = JumuahLeave.choices
@@ -586,6 +591,9 @@ struct Preferences: Codable, Equatable, Sendable {
         // Everyone sees the quick guide once, testers who were set up before it came too
         // (new key, so the old "guideSeen" that skipped them is left behind).
         guideShown = v(.guideShown, false)
+        tourTipDays = v(.tourTipDays, d.tourTipDays)
+        tourTipDay = v(.tourTipDay, d.tourTipDay)
+        tourTipClosedDay = v(.tourTipClosedDay, d.tourTipClosedDay)
         jumuahReminderMinutes = v(.jumuahReminderMinutes, d.jumuahReminderMinutes)
         jumuahReminderMinutes = JumuahLeave.snap(jumuahReminderMinutes)
         jumuahSession = v(.jumuahSession, d.jumuahSession)

@@ -24,7 +24,7 @@ Prayer times & qibla in Asia
 ### Promotional text (limit 170)
 
 ```text
-Know when to pray and which way to face, wherever you land. Official MUIS, JAKIM and Kemenag times, works offline, no outside ads.
+Know when to pray and which way to face, wherever you land. Official MUIS, JAKIM and Kemenag times, works offline, no ads.
 ```
 
 ### Keywords (limit 100)
@@ -83,7 +83,7 @@ MADE FOR YOU
 
 PRIVATE AND FREE
 • No sign up and no account
-• No outside ads and no tracking
+• No ads and no tracking
 • Your exact location never leaves your phone
 • Free, with nothing to buy, and open source
 
@@ -109,7 +109,7 @@ Prayer Times Asia
 ### Short description (limit 80)
 
 ```text
-Prayer times & qibla. Official MUIS, JAKIM & Kemenag times, no outside ads
+Prayer times & qibla. Official MUIS, JAKIM & Kemenag times, no ads
 ```
 
 ### Full description (limit 4000)
@@ -161,7 +161,7 @@ MADE FOR YOU
 
 PRIVATE AND FREE
 • No sign up and no account
-• No outside ads and no tracking
+• No ads and no tracking
 • Your exact location never leaves your phone
 • Free, with nothing to buy, and open source
 
@@ -194,7 +194,7 @@ Imsak, berbuka & qibla in Asia
 ### App Store promotional text, Ramadan (limit 170)
 
 ```text
-Ramadan made easy. Imsak and Berbuka countdown, sahur alarm, Tarawih counter and your fasting record. Official MUIS and JAKIM times, no outside ads.
+Ramadan made easy. Imsak and Berbuka countdown, sahur alarm, Tarawih counter and your fasting record. Official MUIS and JAKIM times, no ads.
 ```
 
 ### App Store keywords, Ramadan (limit 100)
@@ -206,5 +206,5 @@ ramadan,sahur,suhoor,iftar,fasting,puasa,tarawih,waktu solat,azan,kiblat,muis,ja
 ### Google Play short description, Ramadan (limit 80)
 
 ```text
-Prayer times, imsak & berbuka. Official MUIS & JAKIM times, no outside ads
+Prayer times, imsak & berbuka. Official MUIS & JAKIM times, no ads
 ```

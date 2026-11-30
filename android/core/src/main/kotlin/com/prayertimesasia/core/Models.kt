@@ -385,6 +385,10 @@ data class Preferences(
      * so testers set up before the guide came see it once too.
      */
     val guideShown: Boolean? = null,
+    /** The "Take the quick tour" tip on the Prayer screen: counted on up to 3 separate days, then never again. Days are yyyy-MM-dd. */
+    val tourTipDays: Int = 0,
+    val tourTipDay: String = "",
+    val tourTipClosedDay: String = "",
     /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
     val jumuahReminderMinutes: Int = 0,
     /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */

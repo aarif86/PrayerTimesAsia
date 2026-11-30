@@ -56,7 +56,7 @@ import com.prayertimesasia.app.R
  * The app is free and built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with Nasar Digital (Nasar Pte Ltd).
  * The cards are our own services and, from time to time, a hand picked halal
  * sponsor for the user's country ([CommunityCard], data/community-cards.json).
- * No outside ads, nothing tracked: each card just opens the website.
+ * No ads, nothing tracked: each card just opens the website.
  */
 
 /** The name of the card space. One place to change it (Makers.tsx and Makers.swift have the same). */
@@ -112,11 +112,15 @@ fun MakersCard(card: CommunityCard, placement: String, compact: Boolean = false,
 /** "About" behind the (i) on the Masjid tab: who built the app, and their services. */
 @Composable
 fun MakersSheetContent(placement: String, state: AppState? = null) {
+    val uri = LocalUriHandler.current
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(Dims.gutter), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         state?.let { HadithView(it, HadithId.FIXED_TIMES, tag = "Al Quran") }
         Text(tr(R.string.makers_title), style = display(26.sp, FontWeight.Bold), color = Palette.primary)
         Text(tr(R.string.makers_body),
             style = Txt.body, color = Palette.secondary)
+        Text(tr(R.string.makers_readWhy), style = Txt.subheadlineSemibold, color = Palette.accentText,
+            modifier = Modifier.clickable { runCatching { uri.openUri("https://prayertimes.asia/why.html") } }
+                .padding(vertical = 12.dp))
         CommunityCard.ours(state?.offerCountry ?: "").forEach { MakersCard(it, placement, state = state) }
         Spacer(Modifier.width(1.dp))
     }

@@ -56,11 +56,6 @@ struct RootView: View {
     @State private var opening: Bool?
     @State private var showGuide = false
 
-    /// The quick guide is still to come, and nothing else is on screen in its way.
-    private var guideDue: Bool {
-        model.prefs.hasOnboarded && !model.prefs.guideShown && opening != true && !model.showWelcomeBack && !showGuide
-    }
-
     var body: some View {
         ZStack {
             content
@@ -103,16 +98,10 @@ struct RootView: View {
             .sheet(isPresented: $model.showJourney) { JourneyView() }
             .sheet(isPresented: $model.showWakeUp) { WakeUpView() }
             .sheet(item: $model.pendingMasjid) { MasjidLinkSheet(link: $0) }
-            // New users see the quick guide once, right after choosing their place.
-            // It waits a moment first: the place list (or "Bring in settings") sheet and
-            // the location question are still closing then, and iOS quietly drops a
-            // screen that tries to open over them, so the guide never showed.
+            // The quick guide no longer opens by itself: a small tip on the Prayer screen offers it
+            // (it sets showTourRequest), and Settings, Help opens it too.
             .fullScreenCover(isPresented: $showGuide, onDismiss: { model.prefs.guideShown = true }) { GuideView() }
-            .task(id: guideDue) {
-                guard guideDue else { return }
-                try? await Task.sleep(for: .seconds(1))
-                if guideDue { showGuide = true }
-            }
+            .onChange(of: model.showTourRequest) { _, on in if on { showGuide = true; model.showTourRequest = false } }
             .alert(W("phone.today.welcomeBack"), isPresented: $model.showWelcomeBack) {
                 Button(W("common.ok")) {}
             } message: {
