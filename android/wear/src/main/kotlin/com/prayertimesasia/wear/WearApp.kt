@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.VerticalPager
@@ -100,21 +101,21 @@ fun WearApp(context: Context) {
     val look = lookOf(s.style)
     val pagerState = rememberPagerState { 2 }
     VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-        if (page == 0) RingPage(s, lead, look) else ListPage(s, lead, look, nowSec)
+        if (page == 0) RingPage(s, lead, look, nowSec) else ListPage(s, lead, look, nowSec)
     }
 }
 
 @Composable
 private fun Text(
     text: String, color: Color, fontSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier = Modifier,
-    weight: FontWeight = FontWeight.Normal, textAlign: TextAlign? = null,
+    weight: FontWeight = FontWeight.Normal, textAlign: TextAlign? = null, maxLines: Int = 2,
 ) = androidx.compose.foundation.text.BasicText(
-    text = text, modifier = modifier, maxLines = 2, overflow = TextOverflow.Ellipsis,
+    text = text, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
     style = androidx.compose.ui.text.TextStyle(color = color, fontSize = fontSize, fontWeight = weight, textAlign = textAlign ?: TextAlign.Unspecified),
 )
 
 @Composable
-private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look) {
+private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
     val bg = if (look.bands) Brush.verticalGradient(listOf(bandColour(lead.prayer), bandColour(lead.prayer)))
     else Brush.verticalGradient(listOf(look.top, look.bottom))
     val spoken = "${lead.kicker}, ${lead.count}, ${lead.label}"
@@ -123,12 +124,16 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look) {
         contentAlignment = Alignment.Center,
     ) {
         when (s.style) {
-            "sunpath" -> LeftColumn(look) {
+            "sunpath" -> Column(
+                Modifier.fillMaxWidth().padding(start = 30.dp, end = 30.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(9.dp).clip(CircleShape).background(prayerDot(lead.prayer)))
-                    Text(lead.name, look.fg, 30.sp, Modifier.padding(start = 6.dp), FontWeight.Bold)
+                    Text(lead.name, look.fg, 30.sp, Modifier.padding(start = 6.dp), FontWeight.Bold, maxLines = 1)
                 }
-                Text(lead.count + " " + lead.label, look.accent, 14.sp, weight = FontWeight.SemiBold)
+                Text(lead.count + " " + lead.label, look.accent, 14.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                SunPath(Lead.today(s, nowSec), nowSec, look, Modifier.fillMaxWidth().height(70.dp))
             }
             "bands" -> LeftColumn(look) {
                 Text(lead.name, Color.White, 30.sp, weight = FontWeight.Bold)
@@ -136,9 +141,9 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look) {
                 Text(lead.label, Color.White.copy(alpha = .9f), 13.sp, weight = FontWeight.Medium)
             }
             "simple" -> LeftColumn(look) {
-                Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 14.sp, weight = FontWeight.SemiBold)
-                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 36.sp, weight = FontWeight.Bold)
-                Text(if (lead.inWindow) lead.label else lead.count, look.fg, 28.sp, weight = FontWeight.Bold)
+                Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 40.sp, weight = FontWeight.Black, maxLines = 1)
+                Text(if (lead.inWindow) lead.label else lead.count, look.fg, 34.sp, weight = FontWeight.ExtraBold, maxLines = 1)
             }
             else -> {
                 val gold = s.style == "gold"
@@ -210,5 +215,39 @@ private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
             }
             Text(s.place, look.fg2, 11.sp, Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
         }
+    }
+}
+
+/** The sun's arc over the day with a dot at each time, a horizon line and the sun at now, as on the phone and Apple Watch. */
+@Composable
+private fun SunPath(rows: List<WatchSnapshot.Entry>, nowSec: Long, look: Look, modifier: Modifier) {
+    val sunrise = rows.firstOrNull { it.p == "sunrise" }?.t
+    val sunset = rows.firstOrNull { it.p == "maghrib" }?.t
+    if (rows.size < 2 || sunrise == null || sunset == null) return
+    val first = rows.first().t
+    val last = rows.last().t
+    val pad = (last - first) * 0.08
+    val t0 = first - pad
+    val t1 = last + pad
+    val line = Color(0xFFD9803A)
+    Canvas(modifier) {
+        fun x(t: Double) = ((t - t0) / (t1 - t0)).toFloat() * size.width
+        // 1 at midday, 0 on the horizon, below 0 at night.
+        fun h(t: Double) = Math.sin(Math.PI * (t - sunrise) / (sunset - sunrise))
+        val horizon = size.height * 0.62f
+        val amp = size.height * 0.55f
+        fun y(t: Double) = horizon - (h(t).coerceAtLeast(-0.55) * amp).toFloat()
+        drawLine(look.fg2.copy(alpha = .4f), Offset(0f, horizon), Offset(size.width, horizon), 1.dp.toPx())
+        val path = androidx.compose.ui.graphics.Path()
+        val steps = 60
+        for (i in 0..steps) {
+            val t = t0 + (t1 - t0) * i / steps
+            if (i == 0) path.moveTo(x(t), y(t)) else path.lineTo(x(t), y(t))
+        }
+        drawPath(path, line, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+        rows.forEach { drawCircle(prayerDot(it.p), 3.5.dp.toPx(), Offset(x(it.t.toDouble()), y(it.t.toDouble()))) }
+        val n = nowSec.toDouble().coerceIn(t0, t1)
+        drawCircle(Color(0xFFFFE9A8).copy(alpha = .55f), 11.dp.toPx(), Offset(x(n), y(n)))
+        drawCircle(Color(0xFFFFD66B), 6.dp.toPx(), Offset(x(n), y(n)))
     }
 }
