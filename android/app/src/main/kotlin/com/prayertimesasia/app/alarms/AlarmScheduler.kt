@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.alarms
 
+import com.prayertimesasia.core.EndReminder
 import com.prayertimesasia.core.azanPlays
 import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.RamadanContent

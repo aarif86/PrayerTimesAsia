@@ -401,8 +401,9 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
     Section(tr(R.string.alerts_endReminder), tr(R.string.alerts_endReminderSub)) {
         EndReminder.PRAYERS.forEach { prayer ->
             val mins = p.endMinutes[prayer.raw] ?: 0
-            val label = { m: Int -> if (prayer == Prayer.ISHA) tr(R.string.alerts_endBeforeSubuh, "name" to Prayer.FAJR.name(r.naming)) else tr(R.string.early_min, "n" to m) }
-            val choices = EndReminder.choicesFor(prayer).map { label(it) to it }
+            val choices = EndReminder.choicesFor(prayer).map {
+                (if (prayer == Prayer.ISHA) tr(R.string.alerts_endBeforeSubuh, "name" to Prayer.FAJR.name(r.naming)) else tr(R.string.early_min, "n" to it)) to it
+            }
             PickerRow(prayer.name(r.naming), choices.firstOrNull { it.second == mins }?.first ?: offWord,
                 listOf(offWord to 0) + choices, mins) { m -> state.setEndMinutes(prayer, m) }
         }
