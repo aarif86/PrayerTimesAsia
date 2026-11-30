@@ -68,7 +68,9 @@ enum LiveCountdown {
         var slim = full
         slim.days = Array(full.days.prefix(2))
         slim.fasts = nil
-        guard let data = try? JSONEncoder().encode(slim) else { return }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys   // same bytes each time, so an unchanged card is not re-sent
+        guard let data = try? encoder.encode(slim) else { return }
         let before = Date.now < window.startsAt
         let state = PrayerActivityAttributes.ContentState(
             prayerName: full.name(window.prayer, at: window.startsAt),

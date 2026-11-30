@@ -11,15 +11,15 @@ struct PrayerActivityAttributes: ActivityAttributes {
         /// When the card's prayer begins.
         var time: Date
         var timeText: String
-        /// When that prayer ends.
-        var endsAt: Date
+        /// When that prayer ends. (The last three are optional so a card started by an older build still decodes.)
+        var endsAt: Date?
         /// Today and tomorrow, with the look, words and place, as a WidgetSnapshot (about 1 KB;
         /// a Live Activity may carry 4 KB). The card draws itself from this with the widget faces.
-        var snapshot: Data
-        var updated: Date
+        var snapshot: Data?
+        var updated: Date?
 
         /// What the countdown counts to: the prayer's start, then its end.
-        var target: Date { Date.now >= time ? endsAt : time }
+        var target: Date { Date.now >= time ? (endsAt ?? time) : time }
     }
 
     var placeName: String

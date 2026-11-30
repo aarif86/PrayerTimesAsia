@@ -28,7 +28,8 @@ struct PrayerLockCard: View {
     let isStale: Bool
 
     var body: some View {
-        if let s = try? JSONDecoder().decode(WidgetSnapshot.self, from: state.snapshot),
+        if let data = state.snapshot, let s = try? JSONDecoder().decode(WidgetSnapshot.self, from: data),
+           Date.now < (state.endsAt ?? .distantFuture),
            let day = s.day(containing: .now) ?? s.days.first?.prayerDay {
             // Once the prayer begins the card says "Now" (the system marks it stale at that moment).
             let now = Date.now
@@ -40,7 +41,8 @@ struct PrayerLockCard: View {
                 .background { WidgetBackdrop(snapshot: s, date: date, style: style).environment(\.colorScheme, scheme) }
                 .widgetURL(URL(string: "prayertimesasia://today"))
         } else {
-            Text(state.prayerName).font(.headline).padding(16)
+            // Past the card's hours (or an older card): no stale prayer, just a nudge.
+            Text(W("card.viewTimes")).font(.headline).padding(16).widgetURL(URL(string: "prayertimesasia://today"))
         }
     }
 
@@ -105,7 +107,7 @@ struct PrayerLockCard: View {
 
     private func updated(_ s: WidgetSnapshot, pal: WidgetPal) -> some View {
         HStack(spacing: 6) {
-            Text(W("card.updated", ["time": s.format(state.updated)])).font(.system(size: 11)).foregroundStyle(pal.fg2)
+            Text(W("card.updated", ["time": s.format(state.updated ?? s.updated)])).font(.system(size: 11)).foregroundStyle(pal.fg2)
             Button(intent: RefreshPrayerCardIntent()) {
                 Image(systemName: "arrow.clockwise").font(.system(size: 12, weight: .semibold))
                     .frame(width: 26, height: 26).background(pal.fg.opacity(0.12), in: Circle())
