@@ -9,6 +9,7 @@ enum WidgetBridge {
     static func publish(_ model: AppModel) {
         guard let snapshot = snapshot(model) else { return }
         snapshot.save()
+        WatchSync.shared.send(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
         LiveCountdown.refresh(model, snapshot: snapshot)
     }
