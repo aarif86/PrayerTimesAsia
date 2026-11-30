@@ -480,15 +480,20 @@
   "Mac": "Mac",
   "Open in your browser": "Tarayıcınızda açın",
   "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "Önce kendi ailemiz için yaptık, sizin aileniz için ücretsiz. Reklam yok, abonelik yok. Singapur'da fisebilillah olarak Ustaz Aarif Raziff ve Ustazah Nasibah Hamzah tarafından yapıldı.",
-  "Web app, phones and Windows.": "Web uygulaması, telefonlar ve Windows.",
+  "Web app, phones, Windows and TV.": "Web uygulaması, telefonlar, Windows ve TV.",
   "Phones": "Telefonlar",
   "Free on iPhone and Android.": "iPhone ve Android'de ücretsiz.",
   "Free on the Microsoft Store.": "Microsoft Store'da ücretsiz.",
   "Open it in any browser. Nothing to install.": "Herhangi bir tarayıcıda açın. Kurulum gerekmez.",
+  "Free for mosques and homes.": "Camiler ve evler için ücretsiz.",
   "Previous device": "Önceki cihaz",
   "Next device": "Sonraki cihaz",
   "Apple Watch": "Apple Watch",
   "Coming soon. Alerts even when the window is closed.": "Yakında. Pencere kapalıyken bile uyarılar.",
   "Coming soon. The next prayer on your wrist.": "Yakında. Sıradaki namaz bileğinizde.",
-  "Pause slides": "Slaytları duraklat"
+  "Pause slides": "Slaytları duraklat",
+  "For mosques and homes": "Camiler ve evler için",
+  "TV screen": "TV ekranı",
+  "TV": "TV",
+  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "TV'de cami ekranı, namaz vakitlerini ve sonraki namaza kalan süreyi gösteriyor"
 }
