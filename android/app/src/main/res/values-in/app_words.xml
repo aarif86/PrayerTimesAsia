@@ -1836,4 +1836,30 @@
     <string name="tour_tipSub" formatted="false">Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.</string>
     <string name="tour_tipGo" formatted="false">Ikuti tur</string>
     <string name="tour_tipClose" formatted="false">Tutup</string>
+    <string name="rug_yours" formatted="false">Sajadah Anda</string>
+    <string name="rug_woven" formatted="false">{n} persen ditenun</string>
+    <string name="rug_progressLabel" formatted="false">Kemajuan sajadah</string>
+    <string name="rug_help" formatted="false">Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.</string>
+    <string name="rug_collection" formatted="false">Koleksi Anda</string>
+    <string name="rug_firstOne" formatted="false">Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.</string>
+    <string name="rug_locked" formatted="false">Akan datang</string>
+    <string name="rug_finishedCount" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_close" formatted="false">Tutup</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} dari 5 hari ini</string>
+    <string name="tracker_allFiveToday" formatted="false">Kelimanya hari ini. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Diqadha</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Hapus tanda qadha</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Jeda untuk haid atau nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">Ini hari istirahat. Tidak ada salat yang harus diganti, dan rentetan serta sajadah Anda menunggu. Akhiri jeda saat Anda sudah suci.</string>
+    <string name="phone_tracker_illness" formatted="false">Kurang sehat? Teruslah salat sesuai kemampuan. Sakit tidak menjeda pelacak karena salat Anda tetap wajib.</string>
+    <string name="phone_tracker_restToday" formatted="false">Hari istirahat hari ini</string>
+    <string name="phone_tracker_restUndo" formatted="false">Hari istirahat hari ini (ketuk untuk batal)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Hari istirahat</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Diqadha</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Ketuk salat untuk tepat waktu. Tekan dan tahan untuk salat yang diqadha.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} dari 5 salat, {m} diqadha</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">hari istirahat</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
+    <string name="phone_tracker_viewRug" formatted="false">Lihat sajadah</string>
 </resources>

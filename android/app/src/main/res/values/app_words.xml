@@ -1836,4 +1836,30 @@
     <string name="tour_tipSub" formatted="false">One minute to see where everything is. It is always in Settings, Help.</string>
     <string name="tour_tipGo" formatted="false">Take the tour</string>
     <string name="tour_tipClose" formatted="false">Close</string>
+    <string name="rug_yours" formatted="false">Your rug</string>
+    <string name="rug_woven" formatted="false">{n} percent woven</string>
+    <string name="rug_progressLabel" formatted="false">Rug progress</string>
+    <string name="rug_help" formatted="false">Each prayer weaves a thread, on time or made up. A day of rest weaves a soft gold thread. A missed prayer never unweaves it.</string>
+    <string name="rug_collection" formatted="false">Your collection</string>
+    <string name="rug_firstOne" formatted="false">Finish your first rug and it is kept here, private on this device.</string>
+    <string name="rug_locked" formatted="false">Coming</string>
+    <string name="rug_finishedCount" formatted="false">{n} rugs finished</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} rug finished</string>
+    <string name="rug_close" formatted="false">Close</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} of 5 today</string>
+    <string name="tracker_allFiveToday" formatted="false">All five today. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Made up (qada)</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Remove made up tick</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Pause for haid or nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">These are rest days. Nothing is owed, and your streak and rug wait for you. End the pause when you are clean again.</string>
+    <string name="phone_tracker_illness" formatted="false">Unwell? Keep praying as you are able. Illness does not pause the tracker, because your prayers are still due.</string>
+    <string name="phone_tracker_restToday" formatted="false">Rest day today</string>
+    <string name="phone_tracker_restUndo" formatted="false">Rest day today (tap to undo)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Rest day</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Made up</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Tap a prayer for on time. Press and hold it for a made up prayer.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} of 5 prayers, {m} made up</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">rest day</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} on time</string>
+    <string name="phone_tracker_viewRug" formatted="false">View rug</string>
 </resources>
