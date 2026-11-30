@@ -135,6 +135,8 @@
     @media (max-width: 560px) { .hero-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; justify-items: start; } .hero-badges img, .hero-badges .web-badge { height: 46px; } .hero-badges .web-badge { padding: 0 12px 0 10px; } .hero-badges .web-badge b { font-size: 1.15rem; } .hero-badges .web-badge small { font-size: 0.6rem; } }
     .hero-badges .web-badge small { font-size: 0.54rem; }
     .hero-badges .web-badge b { font-size: 1.05rem; }
+    /* Five badges on a phone: two by two, and the TV one centred on its own row. */
+    @media (max-width: 560px) { .hero-badges .tv-badge { grid-column: 1 / -1; justify-self: center; } }
     .btn-ghost { background: var(--card); color: var(--text); border-color: var(--card-line); }
     .btn-ghost:hover { background: rgba(255,255,255,0.09); }
     .btn small { display: block; font-weight: 600; font-size: 0.72rem; opacity: 0.75; line-height: 1.1; }
@@ -229,6 +231,15 @@
     .hd-browser .url { flex: 1; height: 26px; border-radius: 13px; background: #eef1f5; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 13px; color: #1f2330; }
     .hd-browser .url b { font-weight: 700; } .hd-browser .url span { color: #6b7080; }
     .hd-browser .shot { width: 100%; height: auto; aspect-ratio: 1366 / 700; object-fit: cover; object-position: 50% 0; }
+    /* TV: a flat screen on a stand, showing the real masjid screen. */
+    .hd-tv { width: 660px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px #0009); }
+    .hd-tv .frame { width: 100%; padding: 7px; border-radius: 10px; background: #0a0a0d; box-shadow: 0 0 0 1.5px #4b4e5c, 0 0 0 3px #1c1d24; }
+    .hd-tv .scr { position: relative; aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; background: #070b1f; }
+    .hd-tv .scr img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hd-tv .scr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #ffffff14 0%, #ffffff00 38%); pointer-events: none; }
+    .hd-tv .neck { width: 54px; height: 44px; background: linear-gradient(90deg, #26272e, #4a4c57 50%, #26272e); }
+    .hd-tv .foot { width: 250px; height: 10px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#55575f, #2a2b31); }
+    .hd-tv .tag { margin-top: 14px; padding: 5px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--card-line); color: var(--muted); font-size: 0.82rem; font-weight: 600; letter-spacing: .01em; }
     /* Mac: a MacBook with the notch, the menu bar and a silver base. */
     .hd-mac { width: 680px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px #0009); }
     .hd-mac .lid { position: relative; width: 88%; padding: 12px 12px 14px; border-radius: 18px 18px 6px 6px; background: #0b0b0e; box-shadow: 0 0 0 2px #9da0aa; }
@@ -783,8 +794,9 @@
           <a href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" /></a>
           <a href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener"><img src="img/get-it-on-google-play.png" alt="Get it on Google Play" /></a>
           <a href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener"><img src="img/get-from-microsoft.svg" alt="Get it from Microsoft Store" /></a>
+          <a class="web-badge tv-badge" href="tv/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>For mosques and homes</small><b>TV screen</b></span></a>
         </div>
-        <p class="note" style="margin-top:14px;font-weight:600">Web app, phones and Windows.</p>
+        <p class="note" style="margin-top:14px;font-weight:600">Web app, phones, Windows and TV.</p>
         <p class="trust"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Times from your local religious authority, in 143 countries. <a href="#story">Read the story</a></span></p>
       </div>
       <div class="hero-devices">
@@ -803,6 +815,7 @@
             <div class="addr"><span aria-hidden="true">&#8249;&#8195;&#8250;&#8195;&#8635;</span><span class="url">&#128274; <b>prayertimes.asia</b><span>/app</span></span></div><!--/notr-->
             <img class="shot" src="img/windows-app.webp" srcset="img/windows-app-800.webp 800w, img/windows-app.webp 1366w" sizes="(max-width: 900px) 340px, 640px" alt="" width="1366" height="768" loading="lazy" />
           </div></div></div>
+          <div class="hd-slide"><div class="fit wide"><div class="hd-tv"><div class="frame"><div class="scr"><img src="img/masjid-screen-calm-gold-dark.webp" alt="The masjid screen on a TV, showing the prayer times and the time left to the next prayer" width="960" height="540" loading="lazy" /></div></div><div class="neck"></div><div class="foot"></div></div></div></div>
           <div class="hd-slide"><div class="fit wide"><div class="hd-mac"><div class="lid"><div class="scr">
             <!--notr--><div class="menu"><svg viewBox="0 0 14 17" fill="#fff" aria-hidden="true"><path d="M11.6 9c0-2 1.7-3 1.8-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7C3 4.4 1.7 5.2 1 6.5c-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.7zM9.6 3c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/></svg>Prayer Times Asia<span>File</span><span>View</span><span>Window</span></div><!--/notr-->
             <div class="appw"><img src="img/mac-app.webp" alt="" width="1012" height="670" loading="lazy" /></div>
@@ -811,8 +824,8 @@
         </div>
         <button class="hd-arr prev" type="button" aria-label="Previous device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="hd-arr next" type="button" aria-label="Next device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="hd-row"><div class="hd-tabs"><button type="button" aria-current="true">Phones<i></i></button><button type="button">Windows<i></i></button><button type="button">Web app<i></i></button><button type="button">Mac<i></i></button><button type="button">Apple Watch<i></i></button></div><button class="hd-pause" type="button" aria-pressed="false" aria-label="Pause slides"><svg class="pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg></button></div>
-        <p class="hd-cap" aria-live="off"><span class="on">Free on iPhone and Android.</span><span>Free on the Microsoft Store.</span><span>Open it in any browser. Nothing to install.</span><span>Coming soon. Alerts even when the window is closed.</span><span>Coming soon. The next prayer on your wrist.</span></p>
+        <div class="hd-row"><div class="hd-tabs"><button type="button" aria-current="true">Phones<i></i></button><button type="button">Windows<i></i></button><button type="button">Web app<i></i></button><button type="button">TV<i></i></button><button type="button">Mac<i></i></button><button type="button">Apple Watch<i></i></button></div><button class="hd-pause" type="button" aria-pressed="false" aria-label="Pause slides"><svg class="pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg></button></div>
+        <p class="hd-cap" aria-live="off"><span class="on">Free on iPhone and Android.</span><span>Free on the Microsoft Store.</span><span>Open it in any browser. Nothing to install.</span><span>Free for mosques and homes.</span><span>Coming soon. Alerts even when the window is closed.</span><span>Coming soon. The next prayer on your wrist.</span></p>
       </div>
     </div>
   </section>
