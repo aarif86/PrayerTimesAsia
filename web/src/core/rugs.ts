@@ -104,3 +104,13 @@ export function ramadanGrant(s: Pick<RamadanRugState, 'ended' | 'counted' | 'req
 
 /** Ramadan rugs, in the order they were dropped in. */
 export function ramadanRugs(all: RugInfo[]): RugInfo[] { return all.filter((r) => r.ramadan) }
+
+/**
+ * Is the Ramadan pick locked. It locks from the 21st night (the evening of the 20th) and stays locked
+ * to the end, including the last day, when the night is no longer given. Locked after Ramadan, open in Syaaban.
+ */
+export function ramadanPickLocked(phase: 'none' | 'syaaban' | 'ramadan' | 'raya' | 'syawal', ramadanDay: number | null): boolean {
+  if (phase === 'syaaban' || phase === 'none') return false
+  if (phase === 'ramadan') return (ramadanDay ?? RAMADAN_PICK_LOCK_NIGHT) >= RAMADAN_PICK_LOCK_NIGHT - 1
+  return true
+}

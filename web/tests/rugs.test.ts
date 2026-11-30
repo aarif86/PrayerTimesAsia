@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countRamadanDays, ramadanDayCounts, ramadanGrant, RAMADAN_REQUIRED_DAYS, buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
+import { ramadanPickLocked, countRamadanDays, ramadanDayCounts, ramadanGrant, RAMADAN_REQUIRED_DAYS, buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
 import { decodePreferences } from '../src/services/prefs'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -81,5 +81,17 @@ describe('Prayer rugs', () => {
     expect(p.ramadanPicks['1448']).toBe('ramadan/a')
     expect(p.ramadanEarned['1448']).toBe('ramadan/a')
     expect(decodePreferences({}).ramadanPicks).toEqual({})
+  })
+  it('locks the Ramadan pick from the 21st night to the very last day, and not before', () => {
+    expect(ramadanPickLocked('syaaban', null)).toBe(false)
+    expect(ramadanPickLocked('ramadan', 1)).toBe(false)
+    expect(ramadanPickLocked('ramadan', 19)).toBe(false)
+    expect(ramadanPickLocked('ramadan', 20)).toBe(true)
+    expect(ramadanPickLocked('ramadan', 29)).toBe(true)
+    // On day 30 there is no night left to count, which must not reopen the pick.
+    expect(ramadanPickLocked('ramadan', 30)).toBe(true)
+    expect(ramadanPickLocked('ramadan', null)).toBe(true)
+    expect(ramadanPickLocked('raya', null)).toBe(true)
+    expect(ramadanPickLocked('syawal', null)).toBe(true)
   })
 })
