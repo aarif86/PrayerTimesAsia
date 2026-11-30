@@ -23,7 +23,7 @@ class LeadTest {
     private fun at(h: Int, m: Int, s: Int = 0, day: Int = 0) = day * 86400L + h * 3600L + m * 60L + s
 
     @Test fun insidePrayerShowsTimeLeftToPrayIt() {
-        val l = Lead.of(snap, at(16, 9))!!
+        val l = Lead.of(snap, at(18, 53))!!
         assertEquals("Asar", l.name)
         assertTrue(l.inWindow)
         assertEquals("Asar", l.kicker)
