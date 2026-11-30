@@ -9,6 +9,8 @@ import AlarmKit
 /// The pages inside Alerts and alarms.
 enum AlertsPage: Hashable {
     case prayer(Prayer)
+    /// The Azan, Notification, Alarm, Off choice for one prayer (a page, not a sheet over the sheet).
+    case choose(Prayer)
     case friday
     case check
     case all
@@ -28,17 +30,19 @@ struct WakeUpView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var path: [AlertsPage] = []
+    /// A prayer just switched to Alarm: the list says when it rings.
+    @State private var justSet: Prayer?
 
     var body: some View {
         NavigationStack(path: $path) {
-            AlertsMainList(path: $path)
+            AlertsMainList(path: $path, justSet: $justSet)
                 .navigationTitle(W("settings.alertsAlarms"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
                 }
                 .navigationDestination(for: AlertsPage.self) { page in
-                    AlertsPageView(page: page, path: $path)
+                    AlertsPageView(page: page, path: $path, justSet: $justSet)
                 }
         }
         .onAppear {
@@ -57,9 +61,11 @@ struct WakeUpView: View {
 private struct AlertsPageView: View {
     let page: AlertsPage
     @Binding var path: [AlertsPage]
+    @Binding var justSet: Prayer?
     var body: some View {
         switch page {
         case .prayer(let prayer): AnyView(PrayerAlertPage(prayer: prayer))
+        case .choose(let prayer): AnyView(PrayerChoiceSheet(prayer: prayer, justSet: $justSet))
         case .friday: AnyView(FridayAlertPage())
         case .check: AnyView(CheckPhonePage())
         case .all: AnyView(AllFivePage())
@@ -120,13 +126,20 @@ func applyAlertChoice(_ choice: AlertChoice, _ prayer: Prayer, model: AppModel) 
     }
 }
 
-/// The sheet that opens from a prayer row: Azan, Notification, Alarm or Off, then Done.
+/// The page that opens from a prayer row: Azan, Notification, Alarm or Off, then Done.
+/// A page inside Alerts and alarms, not a sheet over the sheet.
 private struct PrayerChoiceSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     let prayer: Prayer
-    let pick: (AlertChoice) -> Void
+    @Binding var justSet: Prayer?
+
+    private func pick(_ new: AlertChoice) {
+        let was = model.prefs.alertMode(prayer)
+        applyAlertChoice(new, prayer, model: model)
+        withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
+    }
 
     var body: some View {
         let current = model.prefs.alertChoice(prayer)
@@ -168,6 +181,7 @@ private struct PrayerChoiceSheet: View {
             .padding(.horizontal, 20).padding(.bottom, 16)
         }
         .background(SkyNow())
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -247,7 +261,7 @@ private struct AlertsMainList: View {
     @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     /// A prayer just switched to Alarm here: a short line says when it rings, with Change time.
-    @State private var justSet: Prayer?
+    @Binding var justSet: Prayer?
     @Environment(\.look) private var look
 
     var body: some View {
@@ -554,7 +568,7 @@ private struct EachPrayerSection: View {
     @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     @Binding var justSet: Prayer?
-    @State private var sheetPrayer: Prayer?
+    @State private var demoOpened = false
     @Environment(\.look) private var look
 
     var body: some View {
@@ -579,7 +593,7 @@ private struct EachPrayerSection: View {
                 row(name: prayer.name(model.naming), mode: mode, lead: chip.lead, rest: chip.rest,
                     open: { path.append(.prayer(prayer)) },
                     control: {
-                        Button { sheetPrayer = prayer } label: {
+                        Button { path.append(.choose(prayer)) } label: {
                             HStack(spacing: 4) {
                                 Text(model.prefs.alertChoice(prayer).word).font(.subheadline.weight(.semibold))
                                 Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
@@ -620,15 +634,8 @@ private struct EachPrayerSection: View {
             Text(W("phone.alerts.pickOff"))
         }
         .onAppear {
-            if ProcessInfo.processInfo.arguments.contains("-alerts-sheet") { sheetPrayer = .asr }
-        }
-        .sheet(item: $sheetPrayer) { prayer in
-            PrayerChoiceSheet(prayer: prayer) { new in
-                let was = model.prefs.alertMode(prayer)
-                applyAlertChoice(new, prayer, model: model)
-                withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
-            }
-            .presentationDetents([.fraction(0.8), .large])
+            // Screenshots: -alerts-sheet opens Asar's choice page, once.
+            if !demoOpened && ProcessInfo.processInfo.arguments.contains("-alerts-sheet") { demoOpened = true; path.append(.choose(.asr)) }
         }
     }
 
