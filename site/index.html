@@ -229,30 +229,58 @@
     .hd-browser .url { flex: 1; height: 26px; border-radius: 13px; background: #eef1f5; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 13px; color: #1f2330; }
     .hd-browser .url b { font-weight: 700; } .hd-browser .url span { color: #6b7080; }
     .hd-browser .shot { width: 100%; height: auto; aspect-ratio: 1366 / 700; object-fit: cover; object-position: 50% 0; }
+    /* Mac: a MacBook with the notch, the menu bar and a silver base. */
+    .hd-mac { width: 680px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px #0009); }
+    .hd-mac .lid { position: relative; width: 88%; padding: 12px 12px 14px; border-radius: 18px 18px 6px 6px; background: #0b0b0e; box-shadow: 0 0 0 2px #9da0aa; }
+    .hd-mac .lid::before { content: ""; position: absolute; top: 12px; left: 50%; width: 84px; height: 14px; margin-left: -42px; background: #0b0b0e; border-radius: 0 0 8px 8px; z-index: 3; }
+    .hd-mac .scr { position: relative; aspect-ratio: 16 / 10.4; border-radius: 6px; overflow: hidden; background: linear-gradient(160deg, #3b2a6e, #7b3b8a 45%, #e0784f 85%); }
+    .hd-mac .menu { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: rgba(20, 20, 30, .45); display: flex; align-items: center; gap: 10px; padding: 0 10px; color: #fff; font-size: 8.5px; font-weight: 600; line-height: 1; text-align: start; }
+    .hd-mac .menu svg { width: 8px; height: 10px; }
+    .hd-mac .menu span { opacity: .8; font-weight: 500; }
+    .hd-mac .appw { position: absolute; left: 9%; right: 9%; top: 12%; bottom: 6%; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 30px #0009; }
+    .hd-mac .appw img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+    .hd-mac .base { position: relative; width: 100%; height: 16px; border-radius: 2px 2px 14px 14px; background: linear-gradient(#e4e5ea, #a9abb3 60%, #7f818a); }
+    .hd-mac .base::before { content: ""; position: absolute; top: 0; left: 50%; width: 110px; margin-left: -55px; height: 6px; border-radius: 0 0 8px 8px; background: #c4c6cd; }
+    /* Apple Watch on its strap. */
+    .hd-watch { width: 230px; position: relative; filter: drop-shadow(0 40px 40px #000a); }
+    .hd-watch .case { position: relative; padding: 12px; border-radius: 62px; background: #050507; box-shadow: 0 0 0 3px #4b4e5c, 0 0 0 4.5px #b9bcc8; }
+    .hd-watch .case::before { content: ""; position: absolute; right: -10px; top: 70px; width: 8px; height: 42px; border-radius: 4px; background: linear-gradient(90deg, #9a9daa, #5d606c); }
+    .hd-watch .w { border-radius: 50px; overflow: hidden; aspect-ratio: 416 / 496; background: #000; }
+    .hd-watch .w img { width: 100%; height: 100%; object-fit: cover; }
+    .hd-watch .band { height: 80px; margin: 0 32px; background: linear-gradient(#2a2a33, #1a1a20); }
+    .hd-watch .band.t { border-radius: 20px 20px 0 0; margin-bottom: -14px; }
+    .hd-watch .band.b { border-radius: 0 0 20px 20px; margin-top: -14px; }
     .hd-arr { position: absolute; top: 320px; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
       background: var(--card); border: 1px solid var(--card-line); color: var(--text); transition: background .2s; }
     .hd-arr:hover { background: rgba(255,255,255,0.12); }
     .hd-arr svg { width: 20px; height: 20px; }
     .hd-arr.prev { left: 0; } .hd-arr.next { right: 0; }
-    [dir="rtl"] .hd-arr svg { transform: none; }
     .hd-tabs { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 20px; }
     .hd-tabs button { position: relative; background: none; border: 0; padding: 6px 0 10px; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--muted); }
     .hd-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--card-line); }
     .hd-tabs button i { position: absolute; left: 0; bottom: 0; width: 0; height: 2px; border-radius: 2px; background: var(--gold); z-index: 1; }
-    .hd-tabs button[aria-selected="true"] { color: var(--text); }
-    .hd-tabs button[aria-selected="true"] i { width: 100%; }
-    .hd-tabs.playing button[aria-selected="true"] i { width: 0; animation: hdFill 3s linear forwards; }
+    .hd-tabs button[aria-current="true"] { color: var(--text); }
+    .hd-tabs button[aria-current="true"] i { width: 100%; }
+    .hd-tabs.playing button[aria-current="true"] i { width: 0; animation: hdFill 3s linear forwards; }
     @keyframes hdFill { to { width: 100%; } }
+    html:not(.js) .hd-arr, html:not(.js) .hd-row { display: none; }
+    .hd-row { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 20px; }
+    .hd-row .hd-tabs { margin-top: 0; }
+    .hd-pause { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--card); border: 1px solid var(--card-line); color: var(--muted); }
+    .hd-pause:hover { color: var(--text); }
+    .hd-pause svg { width: 12px; height: 12px; }
+    .hd-pause .play, .hd-pause[aria-pressed="true"] .pause { display: none; }
+    .hd-pause[aria-pressed="true"] .play { display: block; }
     .hd-cap { color: var(--muted); margin: 12px 0 0; min-height: 1.6em; }
     .hd-cap span:not(.on) { display: none; }
     @media (max-width: 900px) {
-      .hd-stage { height: 470px; }
+      .hd-stage { height: 440px; }
       .hd-slide .fit { transform: scale(.66); }
       .hd-slide .fit.wide { transform: scale(.52); }
       .hd-arr { display: none; }
-      .hd-tabs { gap: 20px; }
+      .hd-tabs { gap: 6px 18px; }
     }
-    @media (max-width: 380px) { .hd-slide .fit { transform: scale(.58); } .hd-slide .fit.wide { transform: scale(.46); } .hd-stage { height: 420px; } }
+    @media (max-width: 380px) { .hd-slide .fit { transform: scale(.58); } .hd-slide .fit.wide { transform: scale(.46); } .hd-stage { height: 390px; } }
 
     .phone {
       border-radius: 38px; padding: 8px; background: #05071a;
@@ -758,11 +786,16 @@
             <div class="addr"><span aria-hidden="true">&#8249;&#8195;&#8250;&#8195;&#8635;</span><span class="url">&#128274; <b>prayertimes.asia</b><span>/app</span></span></div><!--/notr-->
             <img class="shot" src="img/windows-app.webp" srcset="img/windows-app-800.webp 800w, img/windows-app.webp 1366w" sizes="(max-width: 900px) 340px, 640px" alt="" width="1366" height="768" loading="lazy" />
           </div></div></div>
+          <div class="hd-slide"><div class="fit wide"><div class="hd-mac"><div class="lid"><div class="scr">
+            <!--notr--><div class="menu"><svg viewBox="0 0 14 17" fill="#fff" aria-hidden="true"><path d="M11.6 9c0-2 1.7-3 1.8-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7C3 4.4 1.7 5.2 1 6.5c-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.7zM9.6 3c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/></svg>Prayer Times Asia<span>File</span><span>View</span><span>Window</span></div><!--/notr-->
+            <div class="appw"><img src="img/mac-app.webp" alt="" width="1012" height="670" loading="lazy" /></div>
+          </div></div><div class="base"></div></div></div></div>
+          <div class="hd-slide"><div class="fit"><div class="hd-watch"><div class="band t"></div><div class="case"><div class="w"><img src="img/watch-app.webp" alt="" width="416" height="496" loading="lazy" /></div></div><div class="band b"></div></div></div></div>
         </div>
         <button class="hd-arr prev" type="button" aria-label="Previous device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="hd-arr next" type="button" aria-label="Next device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="hd-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Phones<i></i></button><button type="button" role="tab" aria-selected="false">Windows<i></i></button><button type="button" role="tab" aria-selected="false">Web app<i></i></button></div>
-        <p class="hd-cap" aria-live="polite"><span class="on">Free on iPhone and Android.</span><span>Free on the Microsoft Store.</span><span>Open it in any browser. Nothing to install.</span></p>
+        <div class="hd-row"><div class="hd-tabs"><button type="button" aria-current="true">Phones<i></i></button><button type="button">Windows<i></i></button><button type="button">Web app<i></i></button><button type="button">Mac<i></i></button><button type="button">Apple Watch<i></i></button></div><button class="hd-pause" type="button" aria-pressed="false" aria-label="Pause slides"><svg class="pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg></button></div>
+        <p class="hd-cap" aria-live="off"><span class="on">Free on iPhone and Android.</span><span>Free on the Microsoft Store.</span><span>Open it in any browser. Nothing to install.</span><span>Coming soon. Alerts even when the window is closed.</span><span>Coming soon. The next prayer on your wrist.</span></p>
       </div>
     </div>
   </section>
@@ -1479,7 +1512,8 @@
     if (hd) {
       var slides = hd.querySelectorAll('.hd-slide'), tabs = hd.querySelectorAll('.hd-tabs button'),
         caps = hd.querySelectorAll('.hd-cap span'), tabRow = hd.querySelector('.hd-tabs');
-      var cur = 0, timer = null, seen = true, hover = false;
+      var cur = 0, timer = null, seen = true, hover = false, held = false, paused = false;
+      var pauseBtn = hd.querySelector('.hd-pause'), cap = hd.querySelector('.hd-cap');
       function go(n) {
         var next = (n + slides.length) % slides.length;
         slides.forEach(function (el, i) {
@@ -1489,30 +1523,36 @@
           el.classList.toggle('on', i === next);
         });
         cur = next;
-        tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+        tabs.forEach(function (t, i) { if (i === cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
         caps.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
         play();
       }
       function play() {
         clearTimeout(timer);
         tabRow.classList.remove('playing');
-        if (still || !seen || hover || document.hidden) return;
+        if (still || paused || !seen || hover || held || document.hidden) return;
         void tabRow.offsetWidth;
         tabRow.classList.add('playing');
         timer = setTimeout(function () { go(cur + 1); }, 3000);
       }
-      tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
-      hd.querySelector('.hd-arr.prev').addEventListener('click', function () { go(cur - 1); });
-      hd.querySelector('.hd-arr.next').addEventListener('click', function () { go(cur + 1); });
+      function byHand(n) { cap.setAttribute('aria-live', 'polite'); go(n); }
+      tabs.forEach(function (t, i) { t.addEventListener('click', function () { byHand(i); }); });
+      hd.querySelector('.hd-arr.prev').addEventListener('click', function () { byHand(cur - 1); });
+      hd.querySelector('.hd-arr.next').addEventListener('click', function () { byHand(cur + 1); });
+      pauseBtn.addEventListener('click', function () { paused = !paused; pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false'); cap.setAttribute('aria-live', paused ? 'polite' : 'off'); play(); });
+      if (still) pauseBtn.hidden = true;
       var stage = hd.querySelector('.hd-stage');
-      stage.addEventListener('mouseenter', function () { hover = true; play(); });
-      stage.addEventListener('mouseleave', function () { hover = false; play(); });
+      // Only a real mouse pauses on hover (a tap on a phone must not stop it), and only keyboard focus holds it.
+      hd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; play(); } });
+      hd.addEventListener('pointerleave', function () { if (hover) { hover = false; play(); } });
+      hd.addEventListener('focusin', function (e) { var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (x) {} if (kb) { held = true; play(); } });
+      hd.addEventListener('focusout', function (e) { if (!hd.contains(e.relatedTarget)) { held = false; play(); } });
       var x0 = null;
       stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
       stage.addEventListener('touchend', function (e) {
         if (x0 === null) return;
         var dx = e.changedTouches[0].clientX - x0; x0 = null;
-        if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 40) byHand(cur + (dx < 0 ? 1 : -1));
       }, { passive: true });
       document.addEventListener('visibilitychange', play);
       if ('IntersectionObserver' in window) {
