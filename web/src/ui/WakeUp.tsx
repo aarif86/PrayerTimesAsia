@@ -326,7 +326,6 @@ function MainPage({ open }: { open: (v: View) => void }) {
   const app = phoneAppOffer()
   const friday = prayerName('dhuhr', s.naming, true)
   const issues = problems()
-  const [testMsg, setTestMsg] = useState<'sent' | 'blocked' | null>(null)
   const setSahur = (t: SahurTiming | null) => { store.update((x) => { x.sahurAlarm = t }); if (t) void ask(); else stopAlarm() }
   const [justSet, setJustSet] = useState<Prayer | null>(null)
   useEffect(() => {
@@ -368,18 +367,11 @@ function MainPage({ open }: { open: (v: View) => void }) {
       <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
         <span class="check-card-head">
           {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
-          <b>{issues.length ? issues[0] : tr('alerts.webOpen')}</b>
+          <b>{issues.length ? issues[0] : tr('alerts.nfTitle')}</b>
         </span>
-        <span class="sub">{issues.length ? tr('alerts.tapFix') : tr('alerts.usePhoneApp')}</span>
+        <span class="sub">{issues.length ? tr('alerts.tapFix') : tr('alerts.nfCardSub')}</span>
         <span class="check-card-btn">{tr('alerts.checkPhone')}</span>
       </button>
-
-      <div class="glass card test-card">
-        <b>{tr('test.title')}</b>
-        <span class="sub">{tr('test.sub')}</span>
-        <button class="check-card-btn test-card-btn" onClick={() => void testAlert().then(setTestMsg)}>{tr('settings.testAlert')}</button>
-        {testMsg && <span class="sub test-card-msg" role="status">{testMsg === 'sent' ? tr('test.sent') : tr('test.blocked')}</span>}
-      </div>
 
       <section>
         <h2 class="group-title">{tr('alerts.eachPrayer')}</h2>
@@ -688,6 +680,7 @@ function CheckPage({ back }: { back: () => void }) {
   return (
     <Sheet title={tr('alerts.checkTitle')} full>
       <BackBar back={back} />
+      <TestStep />
       <section>
         <div class="group">
           {support === 'supported' && perm === 'granted' && <Row ok title={tr('alerts.allowed')} />}
@@ -722,6 +715,39 @@ function CheckPage({ back }: { back: () => void }) {
         </section>
       )}
     </Sheet>
+  )
+}
+
+/** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+function TestStep() {
+  const [sent, setSent] = useState<'sent' | 'blocked' | null>(null)
+  const [saw, setSaw] = useState<boolean | null>(null)
+  const [heard, setHeard] = useState<boolean | null>(null)
+  const ask = (q: string, answer: boolean | null, set: (v: boolean) => void) => (
+    <div class="test-ask">
+      <b>{q}</b>
+      <div class="test-ask-row">
+        <button class={`pill-btn quiet ${answer === true ? 'on' : ''}`} aria-pressed={answer === true} onClick={() => set(true)}>{tr('alerts.nfYes')}</button>
+        <button class={`pill-btn quiet ${answer === false ? 'on' : ''}`} aria-pressed={answer === false} onClick={() => set(false)}>{tr('alerts.nfNo')}</button>
+      </div>
+    </div>
+  )
+  return (
+    <div class="glass card test-card">
+      <b>{tr('alerts.nfStep1')}</b>
+      <span class="sub">{tr('alerts.nfStep1Sub')}</span>
+      <button class="check-card-btn test-card-btn" onClick={() => { setSaw(null); setHeard(null); void testAlert().then(setSent) }}>{tr('settings.testAlert')}</button>
+      {sent === 'blocked' && <span class="sub test-card-msg" role="status">{tr('test.blocked')}</span>}
+      {sent === 'sent' && (
+        <>
+          {ask(tr('alerts.nfDidSee'), saw, setSaw)}
+          {saw === false && <span class="sub" role="status">{tr('alerts.nfNoBannerAndroid')}</span>}
+          {saw === true && ask(tr('alerts.nfDidHear'), heard, setHeard)}
+          {heard === true && <span class="sub" role="status">{tr('alerts.nfAllGood')}</span>}
+          {heard === false && <span class="sub" role="status">{tr('alerts.nfNoSoundAndroid')}</span>}
+        </>
+      )}
+    </div>
   )
 }
 

@@ -55,11 +55,7 @@ struct SourceBadge: View {
     }
 
     private var shortSource: String {
-        switch day.grade {
-        case .official: "\(model.timeKind(day).title) · \(model.officialSource?.authority ?? model.method.shortName)"
-        case .masjid, .community: day.mosqueName ?? model.timeKind(day).title
-        default: "\(model.timeKind(day).title) · \(model.method.shortName)"
-        }
+        model.sourceLine(day)
     }
 
     private var fullLabel: some View {
@@ -107,6 +103,7 @@ struct SanadSheet: View {
                             Text(detail).font(.footnote).foregroundStyle(.secondary)
                             Text(W("source.gradeName", ["grade": day.grade.rawValue, "name": day.grade.title]))
                                 .font(.footnote).foregroundStyle(.secondary)
+                            Text(W("settings.followAuthority")).font(.footnote).foregroundStyle(.secondary)
                             if model.selangorNotice(day.time(.dhuhr)) {
                                 Text(W("source.selangor2027")).font(.footnote.weight(.semibold))
                             }

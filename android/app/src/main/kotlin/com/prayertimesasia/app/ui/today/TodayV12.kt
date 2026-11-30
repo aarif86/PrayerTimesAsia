@@ -785,28 +785,21 @@ private fun ColumnScope.AllFiveLine(state: AppState, col: PageColors) {
     }
 }
 
-/** "Official · MUIS · Grade A": tap for the source. */
+/** "Times from JAKIM, 2026 timetable · Grade A", plus any prayer moved to match a masjid. Tap for the source. */
 @Composable
 private fun SourceLine(f: TodayFrame, col: PageColors, modifier: Modifier = Modifier, size: TextUnit = 15.sp, color: Color = col.fg3, onClick: () -> Unit) {
     val r = f.state.resolver
     val d = f.shown
-    val authority = when (d.grade) {
-        SourceGrade.OFFICIAL -> r.officialSource?.authority ?: r.method.shortName
-        SourceGrade.MASJID, SourceGrade.COMMUNITY -> d.mosqueName
-        else -> r.method.shortName
-    }
     val kindTitle = timeKindTitle(r.timeKind(d))
-    val text = androidx.compose.ui.text.buildAnnotatedString {
-        pushStyle(androidx.compose.ui.text.SpanStyle(color = col.accent, fontWeight = FontWeight.Bold))
-        append(kindTitle)
-        pop()
-        if (authority != null) append(" · $authority")
-        append(" · ${tr(R.string.source_grade)} ${d.grade.code}")
-    }
+    val line = sourceLineText(r, d)
+    val notes = nudgeNotes(r, d)
     Box(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick)
-        .semantics { contentDescription = "Source: grade ${d.grade.code}, $kindTitle, ${d.officialSource ?: r.method.shortName}" }
+        .semantics { contentDescription = "Source: grade ${d.grade.code}, $kindTitle, ${d.officialSource ?: r.method.shortName}. ${notes.joinToString(". ")}" }
         .padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-        Text(text, fontFamily = Body, fontSize = size, color = color, textAlign = TextAlign.Center, maxLines = 2)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(line, fontFamily = Body, fontSize = size, color = color, textAlign = TextAlign.Center, maxLines = 2)
+            notes.forEach { Text(it, fontFamily = Body, fontSize = size, fontWeight = FontWeight.SemiBold, color = col.accent, textAlign = TextAlign.Center, maxLines = 2) }
+        }
     }
 }
 

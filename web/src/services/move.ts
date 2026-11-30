@@ -44,6 +44,7 @@ export interface MovedSettings {
   namingOverride?: string
   use24Hour?: boolean
   hijriAdjustment?: number
+  prayerNudge?: Partial<Record<Prayer, number>>
   /** Written only when alerts are Off. A code without it leaves this device's choice as it is. */
   notificationsEnabled?: boolean
   notifyPrayers?: Prayer[]
@@ -93,7 +94,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/
 
 /** The plain settings, with the travel-mode memory and one-off prompts left behind. */
 const SIMPLE_KEYS = [
-  'useGPS', 'methodOverrideID', 'asrOverride', 'namingOverride', 'use24Hour', 'hijriAdjustment', 'reminderMinutesBefore',
+  'useGPS', 'methodOverrideID', 'asrOverride', 'namingOverride', 'use24Hour', 'hijriAdjustment', 'prayerNudge', 'reminderMinutesBefore',
   'musafirEnabled', 'musafirThresholdKm', 'jakimZoneOverride', 'communityAuthority', 'appearance', 'todayStyle',
   'showOffers', 'showLocalNames', 'trackerEnabled', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
   'dhuhrAlarm', 'asrAlarm', 'maghribAlarm', 'ishaAlarm', 'alarmSound',

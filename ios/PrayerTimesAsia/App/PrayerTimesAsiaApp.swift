@@ -2,9 +2,16 @@ import SwiftUI
 
 @main
 struct PrayerTimesAsiaApp: App {
-    @State private var model = AppModel()
+    @State private var model: AppModel
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("macSidebarRight") private var sidebarRight = false
+
+    init() {
+        let model = AppModel()
+        _model = State(initialValue: model)
+        // The card's refresh button runs in the app.
+        LiveCardHooks.refresh = { [model] in LiveCountdown.refresh(model, force: true) }
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -26,7 +33,7 @@ struct PrayerTimesAsiaApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { model.appBecameActive(); model.tickSky() }
-                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false) }
+                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model) }
                 }
                 .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
                 .onChange(of: model.location.location) { _, location in
