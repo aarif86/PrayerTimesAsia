@@ -15,6 +15,7 @@ import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
+import { dayThreads } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
@@ -674,7 +675,11 @@ class AppStore {
       if (!Object.keys(at).length) delete prefs.prayedAt[key]
       if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
       const keys = Object.keys(prefs.prayedLog).sort()
-      if (keys.length > 400) { delete prefs.prayedLog[keys[0]]; delete prefs.prayedAt[keys[0]] }
+      if (keys.length > 400) {
+        // A rest day stays counted through excusedDays, so only the ticks of an ordinary day move to the archive.
+        if (!prefs.excusedDays.includes(keys[0])) prefs.rugArchived += dayThreads((prefs.prayedLog[keys[0]] ?? []).filter((x) => OBLIGATORY.includes(x)).length, false)
+        delete prefs.prayedLog[keys[0]]; delete prefs.prayedAt[keys[0]]
+      }
     })
   }
 
@@ -715,6 +720,22 @@ class AppStore {
   }
 
   get trackerPaused(): boolean { return !!this.prefs.trackerPausedSince }
+
+  /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+  rugThreads(now = this.now()): number {
+    const today = this.dayKey(now)
+    const days = new Set<string>([...Object.keys(this.prefs.prayedLog), ...this.prefs.excusedDays])
+    const since = this.prefs.trackerPausedSince
+    if (since && since <= today) for (const k of daysFrom(since, today)) days.add(k)
+    let total = this.prefs.rugArchived
+    for (const k of days) { const d = this.trackerDay(k); total += dayThreads(d.prayed, d.excused) }
+    return total
+  }
+
+  /** The country rugs follow: home if it is set, otherwise where the app is now. */
+  get rugCountry(): string | null {
+    return this.prefs.home?.countryCode ?? this.activePlace?.countryCode ?? null
+  }
 
   /** Pause for haid, nifas or illness: today and every day until it's ended count as excused, so the streak waits. */
   /** In Ramadan the paused days read as "Period" in the fast record too. */
@@ -996,13 +1017,17 @@ function demoPreferences(demo: Demo): Preferences {
   }
   // ?tracker=month (a month of history) or ?tracker=paused (the same, paused two days ago).
   const tracker = q.get('tracker')
-  if (tracker === 'month' || tracker === 'paused') {
+  if (tracker === 'month' || tracker === 'paused' || tracker === 'long') {
     const pattern = [5, 5, 4, 5, 5, 3, 5, 5, 5, 2, 5, 5, 4, 5, 5, 5, 5, 4, 5, 5, 5, 3, 5, 5, 5, 5]
     for (let back = 1; back <= 30; back++) {
       const key = dayKey(now - back * 86_400_000, 'Asia/Singapore')
       if (back >= 12 && back <= 17) { p.excusedDays.push(key); continue }
       const n = pattern[back % pattern.length]
       p.prayedLog[key] = OBLIGATORY.slice(0, n)
+    }
+    if (tracker === 'long') {
+      // ?tracker=long adds two months of full days before that, so the collection has finished rugs in it.
+      for (let back = 31; back <= 100; back++) p.prayedLog[dayKey(now - back * 86_400_000, 'Asia/Singapore')] = [...OBLIGATORY]
     }
     p.prayedLog[dayKey(now, 'Asia/Singapore')] = OBLIGATORY.slice(0, 1)
     if (tracker === 'paused') p.trackerPausedSince = dayKey(now - 2 * 86_400_000, 'Asia/Singapore')

@@ -1833,5 +1833,17 @@
   "tour.tipTitle": "Baru di sini? Ikuti lawatan ringkas",
   "tour.tipSub": "Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.",
   "tour.tipGo": "Ikuti lawatan",
-  "tour.tipClose": "Tutup"
+  "tour.tipClose": "Tutup",
+  "rug.yours": "Permaidani anda",
+  "rug.woven": "{n} peratus ditenun",
+  "rug.progressLabel": "Kemajuan permaidani",
+  "rug.help": "Setiap solat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Solat yang tertinggal tidak merungkai tenunan.",
+  "rug.collection": "Koleksi anda",
+  "rug.firstOne": "Siapkan permaidani pertama anda dan ia disimpan di sini, peribadi dalam peranti ini.",
+  "rug.locked": "Akan datang",
+  "rug.finishedCount": "{n} permaidani siap",
+  "rug.finishedCount_one": "{n} permaidani siap",
+  "rug.close": "Tutup",
+  "tracker.todayOfFive": "{n} daripada 5 hari ini",
+  "tracker.allFiveToday": "Kelima-limanya hari ini. Alhamdulillah."
 }

@@ -1836,4 +1836,16 @@
     <string name="tour_tipSub" formatted="false">Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.</string>
     <string name="tour_tipGo" formatted="false">Ikuti tur</string>
     <string name="tour_tipClose" formatted="false">Tutup</string>
+    <string name="rug_yours" formatted="false">Sajadah Anda</string>
+    <string name="rug_woven" formatted="false">{n} persen ditenun</string>
+    <string name="rug_progressLabel" formatted="false">Kemajuan sajadah</string>
+    <string name="rug_help" formatted="false">Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.</string>
+    <string name="rug_collection" formatted="false">Koleksi Anda</string>
+    <string name="rug_firstOne" formatted="false">Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.</string>
+    <string name="rug_locked" formatted="false">Akan datang</string>
+    <string name="rug_finishedCount" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_close" formatted="false">Tutup</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} dari 5 hari ini</string>
+    <string name="tracker_allFiveToday" formatted="false">Kelimanya hari ini. Alhamdulillah.</string>
 </resources>

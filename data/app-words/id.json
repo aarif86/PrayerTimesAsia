@@ -1833,5 +1833,17 @@
   "tour.tipTitle": "Baru di sini? Ikuti tur singkat",
   "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
   "tour.tipGo": "Ikuti tur",
-  "tour.tipClose": "Tutup"
+  "tour.tipClose": "Tutup",
+  "rug.yours": "Sajadah Anda",
+  "rug.woven": "{n} persen ditenun",
+  "rug.progressLabel": "Kemajuan sajadah",
+  "rug.help": "Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.",
+  "rug.collection": "Koleksi Anda",
+  "rug.firstOne": "Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.",
+  "rug.locked": "Akan datang",
+  "rug.finishedCount": "{n} sajadah selesai",
+  "rug.finishedCount_one": "{n} sajadah selesai",
+  "rug.close": "Tutup",
+  "tracker.todayOfFive": "{n} dari 5 hari ini",
+  "tracker.allFiveToday": "Kelimanya hari ini. Alhamdulillah."
 }

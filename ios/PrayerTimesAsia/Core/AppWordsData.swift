@@ -1837,6 +1837,18 @@ extension AppWords {
         "tour.tipSub": "One minute to see where everything is. It is always in Settings, Help.",
         "tour.tipGo": "Take the tour",
         "tour.tipClose": "Close",
+        "rug.yours": "Your rug",
+        "rug.woven": "{n} percent woven",
+        "rug.progressLabel": "Rug progress",
+        "rug.help": "Each prayer weaves a thread, on time or made up. A day of rest weaves a soft gold thread. A missed prayer never unweaves it.",
+        "rug.collection": "Your collection",
+        "rug.firstOne": "Finish your first rug and it is kept here, private on this device.",
+        "rug.locked": "Coming",
+        "rug.finishedCount": "{n} rugs finished",
+        "rug.finishedCount_one": "{n} rug finished",
+        "rug.close": "Close",
+        "tracker.todayOfFive": "{n} of 5 today",
+        "tracker.allFiveToday": "All five today. Alhamdulillah.",
     ]
 
     static let msLines: [String: String] = [
@@ -3675,6 +3687,18 @@ extension AppWords {
         "tour.tipSub": "Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.",
         "tour.tipGo": "Ikuti lawatan",
         "tour.tipClose": "Tutup",
+        "rug.yours": "Permaidani anda",
+        "rug.woven": "{n} peratus ditenun",
+        "rug.progressLabel": "Kemajuan permaidani",
+        "rug.help": "Setiap solat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Solat yang tertinggal tidak merungkai tenunan.",
+        "rug.collection": "Koleksi anda",
+        "rug.firstOne": "Siapkan permaidani pertama anda dan ia disimpan di sini, peribadi dalam peranti ini.",
+        "rug.locked": "Akan datang",
+        "rug.finishedCount": "{n} permaidani siap",
+        "rug.finishedCount_one": "{n} permaidani siap",
+        "rug.close": "Tutup",
+        "tracker.todayOfFive": "{n} daripada 5 hari ini",
+        "tracker.allFiveToday": "Kelima-limanya hari ini. Alhamdulillah.",
     ]
 
     static let idLines: [String: String] = [
@@ -5513,5 +5537,17 @@ extension AppWords {
         "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
         "tour.tipGo": "Ikuti tur",
         "tour.tipClose": "Tutup",
+        "rug.yours": "Sajadah Anda",
+        "rug.woven": "{n} persen ditenun",
+        "rug.progressLabel": "Kemajuan sajadah",
+        "rug.help": "Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.",
+        "rug.collection": "Koleksi Anda",
+        "rug.firstOne": "Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.",
+        "rug.locked": "Akan datang",
+        "rug.finishedCount": "{n} sajadah selesai",
+        "rug.finishedCount_one": "{n} sajadah selesai",
+        "rug.close": "Tutup",
+        "tracker.todayOfFive": "{n} dari 5 hari ini",
+        "tracker.allFiveToday": "Kelimanya hari ini. Alhamdulillah.",
     ]
 }

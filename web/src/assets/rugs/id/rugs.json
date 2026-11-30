@@ -1,0 +1,8 @@
+{
+  "country": "ID",
+  "rugs": [
+    { "file": "batik", "name": "Batik Heritage", "note": "Batik" },
+    { "file": "islamic", "name": "Islamic Archipelago", "note": "Mosque and archipelago" },
+    { "file": "tropical", "name": "Tropical Archipelago", "note": "Tropical garden" }
+  ]
+}
