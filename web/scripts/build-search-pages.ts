@@ -746,7 +746,7 @@ write('about.html', shell({
   ld: [orgLd, siteLd('en'), { '@context': 'https://schema.org', '@type': 'AboutPage', url: `${ORIGIN}/about.html`, name: 'About Prayer Times Asia', about: { '@id': `${ORIGIN}/#org` } }],
   body: `
 <h1>About Prayer Times Asia and how we work out the times</h1>
-<p class="lead">Prayer Times Asia is a free prayer times and qibla app for Muslims in Asia and everywhere else. It has no outside ads, no account and no tracking. It was built by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah with Nasar Digital after a family trip where none of their prayer apps worked.</p>
+<p class="lead">Prayer Times Asia is a free prayer times and qibla app for Muslims in Asia and everywhere else. It has no ads, no account and no tracking. It was built by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah with Nasar Digital after a family trip where none of their prayer apps worked.</p>
 
 <h2>Our rule, your local authority first</h2>
 <p>Where a country's religious authority publishes a timetable, the app shows that timetable. Where an authority publishes its method but not a timetable the app can read, the app works out the times the same way the authority does. Only where there is no national authority does the app use the method most masjids there use, and it tells you so. The full list for every country is on <a href="${BASE}sources.html">Where our times come from</a>.</p>

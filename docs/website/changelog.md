@@ -250,7 +250,7 @@ Prayer times in 143 countries, following each country's religious authority.
 
 *1.0.0 (build 12) · 29 October 2026*
 
-Free forever, no outside ads, your data stays yours, open for anyone to see.
+Free forever, no ads, your data stays yours, open for anyone to see.
 
 **New**
 

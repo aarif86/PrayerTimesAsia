@@ -110,7 +110,7 @@ Prayer Times Asia
 ### Short description (limit 80)
 
 ```text
-Jadwal sholat & kiblat. Waktu resmi Kemenag, MUIS & JAKIM, tanpa iklan luar
+Jadwal sholat & kiblat. Waktu resmi Kemenag, MUIS & JAKIM, tanpa iklan
 ```
 
 ### Full description (limit 4000)
@@ -204,5 +204,5 @@ salat,shalat,adzan,kemenag,imsak,sahur,buka puasa,ramadhan,tarawih,lebaran,masji
 ### Google Play short description, Ramadan (limit 80)
 
 ```text
-Jadwal sholat & imsakiyah Ramadhan. Waktu resmi Kemenag, tanpa iklan luar
+Jadwal sholat & imsakiyah Ramadhan. Waktu resmi Kemenag, tanpa iklan
 ```

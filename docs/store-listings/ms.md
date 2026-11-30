@@ -25,7 +25,7 @@ Waktu solat & kiblat di Asia
 ### Promotional text (limit 170)
 
 ```text
-Waktu solat dan arah kiblat di mana sahaja anda berada. Waktu rasmi MUIS, JAKIM dan Kemenag, boleh digunakan tanpa internet, tiada iklan luar.
+Waktu solat dan arah kiblat di mana sahaja anda berada. Waktu rasmi MUIS, JAKIM dan Kemenag, boleh digunakan tanpa internet, tiada iklan.
 ```
 
 ### Keywords (limit 100)
@@ -84,7 +84,7 @@ DIREKA UNTUK ANDA
 
 PERIBADI DAN PERCUMA
 • Tidak perlu mendaftar atau membuka akaun
-• Tiada iklan luar dan tiada penjejakan
+• Tiada iklan dan tiada penjejakan
 • Lokasi tepat anda tidak pernah keluar dari telefon
 • Percuma, tiada apa yang perlu dibeli, dan bersumber terbuka
 
@@ -110,7 +110,7 @@ Prayer Times Asia
 ### Short description (limit 80)
 
 ```text
-Waktu solat & kiblat. Waktu rasmi MUIS, JAKIM & Kemenag, tiada iklan luar
+Waktu solat & kiblat. Waktu rasmi MUIS, JAKIM & Kemenag, tiada iklan
 ```
 
 ### Full description (limit 4000)
@@ -162,7 +162,7 @@ DIREKA UNTUK ANDA
 
 PERIBADI DAN PERCUMA
 • Tidak perlu mendaftar atau membuka akaun
-• Tiada iklan luar dan tiada penjejakan
+• Tiada iklan dan tiada penjejakan
 • Lokasi tepat anda tidak pernah keluar dari telefon
 • Percuma, tiada apa yang perlu dibeli, dan bersumber terbuka
 
@@ -192,7 +192,7 @@ Imsak, berbuka & waktu solat
 ### App Store promotional text, Ramadan (limit 170)
 
 ```text
-Ramadan lebih mudah. Kiraan detik imsak dan berbuka, penggera sahur, kiraan Tarawih dan rekod puasa. Waktu rasmi MUIS dan JAKIM, tiada iklan luar.
+Ramadan lebih mudah. Kiraan detik imsak dan berbuka, penggera sahur, kiraan Tarawih dan rekod puasa. Waktu rasmi MUIS dan JAKIM, tiada iklan.
 ```
 
 ### App Store keywords, Ramadan (limit 100)
@@ -204,5 +204,5 @@ azan,jakim,muis,sahur,puasa,jadual,ramadan,tarawih,imsakiah,subuh,maghrib,surau,
 ### Google Play short description, Ramadan (limit 80)
 
 ```text
-Waktu solat, imsak & berbuka. Waktu rasmi MUIS & JAKIM, tiada iklan luar
+Waktu solat, imsak & berbuka. Waktu rasmi MUIS & JAKIM, tiada iklan
 ```
