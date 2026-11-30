@@ -14,6 +14,10 @@
 		<string>Prayer Times Asia</string>
 		<key>com.prayertimesasia.app.widgets</key>
 		<string>Prayer Times Asia Widgets</string>
+		<key>com.prayertimesasia.app.watchkitapp</key>
+		<string>Prayer Times Asia Watch</string>
+		<key>com.prayertimesasia.app.watchkitapp.widgets</key>
+		<string>Prayer Times Asia Watch Widgets</string>
 	</dict>
 	<key>uploadSymbols</key>
 	<true/>

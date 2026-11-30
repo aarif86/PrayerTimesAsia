@@ -1,3 +1,5 @@
+// The Lock Screen card is a Live Activity, which a Mac does not have.
+#if !targetEnvironment(macCatalyst)
 import ActivityKit
 import AppIntents
 import SwiftUI
@@ -132,3 +134,4 @@ struct PrayerLockCard: View {
         }
     }
 }
+#endif

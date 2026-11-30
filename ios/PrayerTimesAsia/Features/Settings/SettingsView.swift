@@ -5,6 +5,7 @@ import UserNotifications
 /// that each show the current choice, and every detail one tap deeper.
 /// Same groups on Android and the web app.
 struct SettingsView: View {
+    @AppStorage("macSidebarRight") private var sidebarRight = false
     @Environment(AppModel.self) private var model
     @State private var showReview = false
     @State private var showNote = false
@@ -63,6 +64,11 @@ struct SettingsView: View {
                     NavigationLink { LookPage() } label: {
                         SettingsRow(W("settings.lookFeel"), icon: "paintpalette.fill", slot: 3, color: .purple, value: model.prefs.todayStyle.label)
                     }
+                    #if targetEnvironment(macCatalyst)
+                    Toggle(isOn: $sidebarRight) {
+                        SettingsRow("Side bar on the right", icon: "sidebar.right", color: .gray)
+                    }
+                    #endif
                     NavigationLink { LanguagePage() } label: {
                         SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appLang))
                     }
@@ -342,9 +348,12 @@ private struct SettingsPageStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
+            // On a wide Mac window the list keeps a comfortable reading width.
+            .macReadingWidth()
             .background(SkyNow())
             .navigationTitle(title)
-            .navigationBarTitleDisplayMode(inline ? .inline : .large)
+            // On a Mac the side bar already says Settings, so the title stays small over the centred list.
+            .navigationBarTitleDisplayMode(inline || Device.isMac ? .inline : .large)
     }
 }
 

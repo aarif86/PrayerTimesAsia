@@ -1,4 +1,6 @@
+#if !targetEnvironment(macCatalyst)
 import ActivityKit
+#endif
 import Foundation
 import WidgetKit
 
@@ -9,6 +11,9 @@ enum WidgetBridge {
     static func publish(_ model: AppModel) {
         guard let snapshot = snapshot(model) else { return }
         snapshot.save()
+        #if targetEnvironment(macCatalyst)
+        MacMenuBar.update(snapshot)
+        #endif
         WatchSync.shared.send(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
         LiveCountdown.refresh(model, snapshot: snapshot)
@@ -48,6 +53,7 @@ enum WidgetBridge {
     }
 }
 
+#if !targetEnvironment(macCatalyst)
 /// The Lock Screen prayer card (a Live Activity). It has no push server behind it, so the
 /// app starts and refreshes it whenever it runs, but only inside the card's hours: from an
 /// hour before a prayer until that prayer ends (LiveCardWindow). Outside them the card is
@@ -106,3 +112,11 @@ enum LiveCountdown {
         }
     }
 }
+#else
+/// A Mac has no Live Activity, so there is nothing to start or refresh.
+@MainActor
+enum LiveCountdown {
+    static var isAvailable: Bool { false }
+    static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {}
+}
+#endif
