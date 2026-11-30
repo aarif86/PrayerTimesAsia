@@ -65,6 +65,10 @@ targets:
     dependencies:
       - target: PrayerTimesAsiaWidgets
         embed: true
+      # Apple Watch app rides inside the iPhone app (TestFlight and App Store). iPhone only, not Mac Catalyst.
+      - target: PrayerTimesAsiaWatch
+        embed: true
+        platformFilter: iOS
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app
@@ -159,6 +163,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp
+        PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch"
         MARKETING_VERSION: "1.2.1"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "4"
@@ -198,6 +203,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp.widgets
+        PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch Widgets"
         MARKETING_VERSION: "1.2.1"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "4"
