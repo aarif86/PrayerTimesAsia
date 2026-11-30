@@ -14,19 +14,14 @@ struct TrackerView: View {
         NavigationStack {
             List {
                 Section { HadithView(id: .river).hadithRow() }
+                Section { ring }
                 Section {
-                    HStack(spacing: 8) {
-                        Image(systemName: model.trackerPaused ? "pause.fill" : "checkmark.circle").foregroundStyle(Theme.accent)
-                        Text("\(model.streak)").font(.largeTitle.bold()).monospacedDigit()
-                        Text(W("tracker.streakLabel")).foregroundStyle(.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
                     if model.trackerPaused {
                         Button { model.endTrackerPause() } label: { Label(W("tracker.endPause"), systemImage: "play.fill") }
                     } else {
-                        Button { model.pauseTracker() } label: { Label(W("tracker.pause"), systemImage: "pause.fill") }
+                        Button { model.pauseTracker() } label: { Label(W("phone.tracker.pauseHaid"), systemImage: "pause.fill") }
                         Button { model.toggleExcused(.now) } label: {
-                            Label(model.isExcused(.now) ? W("phone.tracker.excusedUndo") : W("phone.tracker.excuseToday"), systemImage: "drop.fill")
+                            Label(model.isExcused(.now) ? W("phone.tracker.restUndo") : W("phone.tracker.restToday"), systemImage: "moon.zzz.fill")
                         }
                         .tint(Self.pink)
                     }
@@ -34,23 +29,59 @@ struct TrackerView: View {
                     if let since = model.prefs.trackerPausedSince {
                         Text(W("tracker.pausedSince", ["date": Self.label(since)]))
                     } else {
-                        Text(W("tracker.pauseHelp"))
+                        Text(W("phone.tracker.pauseHaidHelp") + "\n\n" + W("phone.tracker.illness"))
                     }
                 }
                 if model.trackerPaused {
                     Section { HadithView(id: .illness, style: .line).hadithRow() }
                 }
 
+                RugSections()
+
                 Section {
                     month
                 } footer: {
-                    Text(W("phone.tracker.howTo"))
+                    Text(W("phone.tracker.holdHelp") + "\n\n" + W("phone.tracker.howTo"))
                 }
             }
             .navigationTitle(W("settings.trackerOn"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
         }
+    }
+
+    // MARK: Ring
+
+    private var todayPrayed: Int { model.trackerDay(model.dayKey(.now)).prayed }
+
+    /// Today as five arcs, one for each prayer, with the streak as the big number.
+    private var ring: some View {
+        let n = todayPrayed
+        let five = Prayer.obligatory.count
+        return VStack(spacing: 8) {
+            ZStack {
+                ForEach(0..<five, id: \.self) { i in
+                    RingArc(index: i)
+                        .stroke(i < n ? Theme.accent : Color.primary.opacity(0.14), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                }
+                VStack(spacing: 2) {
+                    if model.trackerPaused {
+                        Image(systemName: "pause.fill").font(.title3).foregroundStyle(Theme.accent)
+                    } else if n >= five {
+                        Image(systemName: "checkmark").font(.title3.bold()).foregroundStyle(Theme.accent)
+                    }
+                    Text("\(model.streak)").font(.system(size: 52, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(W("tracker.streakLabel")).font(.subheadline).foregroundStyle(.secondary)
+                    Text(W("tracker.todayOfFive", ["n": n])).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 190, height: 190)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(model.streak) \(W("tracker.streakLabel")). \(W("tracker.todayOfFive", ["n": n]))")
+            if n >= five { Text(W("tracker.allFiveToday")).font(.caption).foregroundStyle(Theme.accent) }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
     }
 
     // MARK: Month
@@ -98,7 +129,8 @@ struct TrackerView: View {
             HStack(spacing: 14) {
                 Label(W("tracker.allFive"), systemImage: "circle.fill").foregroundStyle(.green)
                 Label(W("tracker.some"), systemImage: "circle.lefthalf.filled").foregroundStyle(.green)
-                Label(W("tracker.excused"), systemImage: "drop.fill").foregroundStyle(Self.pink)
+                Label(W("phone.tracker.legendMadeUp"), systemImage: "circle.dashed").foregroundStyle(.green)
+                Label(W("phone.tracker.legendRest"), systemImage: "moon.zzz.fill").foregroundStyle(Self.pink)
             }
             .font(.caption)
             Group {
@@ -118,6 +150,7 @@ struct TrackerView: View {
         let n = Int(key.suffix(2)) ?? 0
         let future = key > today
         let full = d.prayed >= Prayer.obligatory.count
+        let made = model.madeUpCount(key)
         return ZStack {
             if future {
                 Text("\(n)").foregroundStyle(.tertiary)
@@ -126,19 +159,22 @@ struct TrackerView: View {
                 Text("\(n)").fontWeight(.semibold).foregroundStyle(.white)
             } else if d.excused {
                 Circle().fill(Self.pink.opacity(0.28))
-                Image(systemName: "drop.fill").font(.caption).foregroundStyle(Self.pink)
+                Image(systemName: "moon.zzz.fill").font(.caption).foregroundStyle(Self.pink)
             } else {
                 Circle().stroke(Color.primary.opacity(0.14), lineWidth: 3)
                 Circle().trim(from: 0, to: CGFloat(d.prayed) / CGFloat(Prayer.obligatory.count))
                     .stroke(.green, style: StrokeStyle(lineWidth: 3, lineCap: .round)).rotationEffect(.degrees(-90))
                 Text("\(n)")
             }
+            if !future && !d.excused && made > 0 {
+                Circle().strokeBorder(full ? Color.white.opacity(0.85) : Color.green, style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])).padding(4)
+            }
             if key == today { Circle().stroke(.orange, lineWidth: 2).padding(-3) }
         }
         .font(.footnote.monospacedDigit())
         .frame(width: 38, height: 38)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(n): \(future ? W("tracker.notYet") : d.excused ? W("tracker.excusedDay") : W("tracker.ofFive", ["n": d.prayed]))")
+        .accessibilityLabel("\(n): \(future ? W("tracker.notYet") : d.excused ? W("phone.tracker.restDayLabel") : made > 0 ? W("phone.tracker.ofFiveToday", ["n": d.prayed, "m": made]) : W("tracker.ofFive", ["n": d.prayed]))")
     }
 
     private static func label(_ key: String) -> String {
@@ -146,5 +182,18 @@ struct TrackerView: View {
         guard p.count == 3 else { return key }
         let months = { () -> [String] in let f = DateFormatter(); f.locale = AppWords.formatLocale; return f.shortMonthSymbols }()
         return "\(p[2]) \(months[p[1] - 1])"
+    }
+}
+
+/// One of the five arcs of today's ring.
+private struct RingArc: Shape {
+    let index: Int
+    func path(in rect: CGRect) -> Path {
+        let r = min(rect.width, rect.height) / 2 - 6
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        var p = Path()
+        p.addArc(center: c, radius: r, startAngle: .degrees(-90 + Double(index) * 72 + 7),
+                 endAngle: .degrees(-90 + Double(index + 1) * 72 - 7), clockwise: false)
+        return p
     }
 }

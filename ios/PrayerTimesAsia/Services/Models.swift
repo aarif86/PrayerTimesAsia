@@ -343,6 +343,14 @@ struct Preferences: Codable, Equatable, Sendable {
     /// "yyyy-MM-dd" the tracker was paused (haid, nifas, illness); every day from
     /// then until the pause ends counts as excused. nil = not paused.
     var trackerPausedSince: String?
+    /// Days and prayers that were made up (qada) rather than prayed on time. Always a subset of `prayedLog`.
+    var madeUpLog: [String: Set<Prayer>] = [:]
+    /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
+    var rugArchived = 0
+    /// Ramadan rug picked to earn, by Hijri year ("1448" gives a rug id).
+    var ramadanPicks: [String: String] = [:]
+    /// Ramadan rugs earned, by Hijri year.
+    var ramadanEarned: [String: String] = [:]
 
     /// Subuh wake-up alarm; nil = off.
     var wakeUp: WakeUpTiming?
@@ -545,6 +553,10 @@ struct Preferences: Codable, Equatable, Sendable {
         prayedLog = v(.prayedLog, d.prayedLog)
         excusedDays = v(.excusedDays, d.excusedDays)
         trackerPausedSince = v(.trackerPausedSince, d.trackerPausedSince)
+        madeUpLog = v(.madeUpLog, d.madeUpLog)
+        rugArchived = v(.rugArchived, d.rugArchived)
+        ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
+        ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
         wakeUp = v(.wakeUp, d.wakeUp)
         sahurAlarm = v(.sahurAlarm, d.sahurAlarm)
         tahajjudAlarm = v(.tahajjudAlarm, d.tahajjudAlarm)

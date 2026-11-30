@@ -1848,6 +1848,20 @@
     <string name="rug_close" formatted="false">Close</string>
     <string name="tracker_todayOfFive" formatted="false">{n} of 5 today</string>
     <string name="tracker_allFiveToday" formatted="false">All five today. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Made up (qada)</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Remove made up tick</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Pause for haid or nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">These are rest days. Nothing is owed, and your streak and rug wait for you. End the pause when you are clean again.</string>
+    <string name="phone_tracker_illness" formatted="false">Unwell? Keep praying as you are able. Illness does not pause the tracker, because your prayers are still due.</string>
+    <string name="phone_tracker_restToday" formatted="false">Rest day today</string>
+    <string name="phone_tracker_restUndo" formatted="false">Rest day today (tap to undo)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Rest day</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Made up</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Tap a prayer for on time. Press and hold it for a made up prayer.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} of 5 prayers, {m} made up</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">rest day</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} on time</string>
+    <string name="phone_tracker_viewRug" formatted="false">View rug</string>
     <string name="rug_ramadanTitle" formatted="false">Ramadan edition</string>
     <string name="rug_ramadanPick" formatted="false">Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.</string>
     <string name="rug_ramadanLocked" formatted="false">Your choice is set for the last ten nights.</string>
