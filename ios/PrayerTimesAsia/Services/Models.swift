@@ -314,6 +314,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var azanFull = false
     /// Which azan voice plays (Azan.swift). Defaults to Al-Aqsa.
     var azanVoice = "aqsa"
+    /// Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done.
+    var azanAqsaDefault = true
 
     var musafirThresholdKm: Double = 81
     /// Pinned JAKIM zone; nil = nearest to where you are.
@@ -539,6 +541,8 @@ struct Preferences: Codable, Equatable, Sendable {
         quietPrayers = v(.quietPrayers, d.quietPrayers)
         azanFull = v(.azanFull, d.azanFull)
         azanVoice = v(.azanVoice, d.azanVoice)
+        // One time: still on Asim and never moved yet goes to Al-Aqsa. A pick made later sticks.
+        if let moved = try? c.decodeIfPresent(Bool.self, forKey: .azanAqsaDefault), moved {} else if azanVoice == "asim" { azanVoice = "aqsa" }
         musafirThresholdKm = v(.musafirThresholdKm, d.musafirThresholdKm)
         jakimZoneOverride = v(.jakimZoneOverride, d.jakimZoneOverride)
         lastCountryCode = v(.lastCountryCode, d.lastCountryCode)
