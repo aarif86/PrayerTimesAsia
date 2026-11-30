@@ -40,16 +40,21 @@ shutil.rmtree(STAGE, ignore_errors=True)
 (STAGE / "Assets").mkdir(parents=True)
 shutil.copy(EXE, STAGE / EXE.name)
 
-# Logos from the app icon, on the app's navy where the shape is not square.
+# Logos from the app icon. The icon is a rounded square with see-through corners, so the
+# small logos keep that shape (Windows 11 style) and the tiles sit on the app's navy.
 icon = Image.open(ROOT / "src-tauri/icons/icon.png").convert("RGBA")
-def logo(name, w, h, scale=0.8):
+def logo(name, w, h, scale=0.8, plate=True):
     side = int(min(w, h) * scale)
-    canvas = Image.new("RGBA", (w, h), (11, 15, 42, 255) if w != h or w > 100 else (0, 0, 0, 0))
+    canvas = Image.new("RGBA", (w, h), (11, 15, 42, 255) if plate else (0, 0, 0, 0))
     art = icon.resize((side, side), Image.LANCZOS)
     canvas.paste(art, ((w - side) // 2, (h - side) // 2), art)
     canvas.save(STAGE / "Assets" / name)
-logo("StoreLogo.png", 50, 50, 1.0)
-logo("Square44x44Logo.png", 44, 44, 1.0)
+logo("StoreLogo.png", 50, 50, 1.0, plate=False)
+logo("Square44x44Logo.png", 44, 44, 1.0, plate=False)
+# "unplated" copies so the taskbar and Start list show the rounded shape with no square behind it
+for s in (16, 24, 32, 48, 256):
+    for form in ("unplated", "lightunplated"):
+        logo(f"Square44x44Logo.targetsize-{s}_altform-{form}.png", s, s, 1.0, plate=False)
 logo("Square150x150Logo.png", 150, 150)
 logo("Wide310x150Logo.png", 310, 150)
 
