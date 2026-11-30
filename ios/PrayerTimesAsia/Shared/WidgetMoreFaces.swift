@@ -22,12 +22,6 @@ enum WidgetMore {
         return Text(parts.0) + Text(WidgetText.short(date, until)).monospacedDigit() + Text(parts.1)
     }
 
-    /// An obligatory prayer whose time has closed. Syuruk never counts, and neither does the
-    /// prayer that is open now.
-    static func isDone(_ prayer: Prayer, time: Date, _ s: WidgetSnapshot, _ date: Date) -> Bool {
-        guard prayer != .sunrise, let end = end(after: time, s) else { return false }
-        return end <= date
-    }
 
     /// Where a Small widget sits: Colour Bands paints the whole widget in the prayer's colour,
     /// the other looks use the Prayer screen's backdrop.
