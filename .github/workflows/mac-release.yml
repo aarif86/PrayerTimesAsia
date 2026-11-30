@@ -8,6 +8,10 @@ name: Mac app to App Store Connect
 #   APPLE_TEAM_ID, APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_KEY_BASE64
 
 on:
+  # Build mode only: touching this file on the Mac branch runs a signing check.
+  push:
+    branches: [claude/project-thread-qz7zkf]
+    paths: [.github/workflows/mac-release.yml]
   workflow_dispatch:
     inputs:
       mode:
