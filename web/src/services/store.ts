@@ -15,7 +15,7 @@ import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
-import { countRamadanDays, dayThreads, RAMADAN_PICK_LOCK_NIGHT, RAMADAN_REQUIRED_DAYS, ramadanGrant, type RamadanRugState } from '../core/rugs'
+import { countRamadanDays, dayThreads, RAMADAN_REQUIRED_DAYS, ramadanGrant, ramadanPickLocked, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
@@ -182,6 +182,8 @@ class AppStore {
 
   /** Counts separate days the app was opened, on this device only (for the one gentle note card). */
   countOpenDay(): void {
+    // Also the moment to hand over a Ramadan rug earned while the tracker was closed.
+    if (this.prefs.hasOnboarded) this.settleRamadanRug()
     if (this.demo || !this.prefs.hasOnboarded) return
     const d = new Date(), key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
     if (this.prefs.lastOpenDay === key) return
@@ -744,7 +746,8 @@ class AppStore {
     const today = this.dayKey(now)
     const year = String(s.hijri.year)
     const lastDay = days[days.length - 1]
-    const lockedNight = s.phase !== 'syaaban' && s.phase !== 'ramadan' ? true : (s.nightTonight ?? 0) >= RAMADAN_PICK_LOCK_NIGHT
+    // The pick locks from the 21st night (the evening of the 20th) and stays locked, including the last day.
+    const lockedNight = ramadanPickLocked(s.phase, s.ramadanDay)
     return {
       year,
       counted: countRamadanDays(days, today, (k) => this.trackerDay(k)),
@@ -759,6 +762,8 @@ class AppStore {
   }
 
   pickRamadanRug(rugId: string, now = this.now()): void {
+    // The tester's "Try Ramadan" shifts the Hijri date but not the real days, so it never saves a pick.
+    if (this.isSeasonPreview) return
     const r = this.ramadanRug(now)
     if (!r || !r.canPick || r.earned) return
     this.update((p) => { p.ramadanPicks[r.year] = rugId })
@@ -766,6 +771,7 @@ class AppStore {
 
   /** On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time. */
   settleRamadanRug(now = this.now()): void {
+    if (this.isSeasonPreview) return
     const r = this.ramadanRug(now)
     const grant = r ? ramadanGrant(r) : null
     if (r && grant) this.update((p) => { p.ramadanEarned[r.year] = grant })

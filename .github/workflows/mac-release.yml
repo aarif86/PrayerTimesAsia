@@ -1,0 +1,165 @@
+name: Mac app to App Store Connect
+
+# By hand only, after the owner says go. Builds the Mac app (Mac Catalyst) signed
+# for the Mac App Store, and in "upload" mode sends it to App Store Connect.
+# Signing: tools/mac_signing.py asks Apple (through the App Store Connect key, which
+# must be an Admin key) for a fresh Mac certificate and profiles for this one build,
+# and removes them again at the end. Uses these secrets, same as the iPhone release:
+#   APPLE_TEAM_ID, APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_KEY_BASE64, CI_KEYCHAIN_PASSWORD
+
+on:
+  # Build mode only: touching this file on the Mac branch runs a signing check.
+  push:
+    branches: [claude/project-thread-qz7zkf]
+    paths: [.github/workflows/mac-release.yml]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: build (sign and check only) or upload (send to App Store Connect)
+        default: build
+
+concurrency:
+  group: mac-release
+  cancel-in-progress: false
+
+jobs:
+  mac:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: ios
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Put the App Store Connect key in place
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo -n "$APPLE_API_KEY_BASE64" | base64 -D -o ~/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY_ID}.p8
+
+      - name: Make this build's Mac certificates and profiles
+        env:
+          OUT: ${{ runner.temp }}/macsign
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
+          python3 ../tools/mac_signing.py make
+
+      - name: Install the certificates and profiles
+        env:
+          OUT: ${{ runner.temp }}/macsign
+          KEYCHAIN_PASSWORD: ${{ secrets.CI_KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/mac-signing.keychain-db"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$OUT/app.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security import "$OUT/installer.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | sed 's/"//g')
+          security find-identity -v "$KEYCHAIN_PATH"
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp "$OUT/app.provisionprofile" ~/Library/MobileDevice/Provisioning\ Profiles/mac-app.provisionprofile
+          cp "$OUT/widgets.provisionprofile" ~/Library/MobileDevice/Provisioning\ Profiles/mac-widgets.provisionprofile
+
+      - name: Install XcodeGen and make the project
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec project-mac.yml
+
+      - name: Archive for the Mac App Store
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project PrayerTimesAsia.xcodeproj \
+            -scheme PrayerTimesAsia \
+            -configuration Release \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' \
+            -archivePath build/PrayerTimesAsiaMac.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            DEVELOPMENT_TEAM="$TEAM_ID" 2>&1 | tee build-mac.log | tail -n 60
+
+      - name: Export the Mac installer
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -o pipefail
+          cat > exportOptions-mac.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>installerSigningCertificate</key><string>3rd Party Mac Developer Installer</string>
+            <key>destination</key><string>export</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.prayertimesasia.app</key><string>$MAC_APP_PROFILE</string>
+              <key>com.prayertimesasia.app.widgets</key><string>$MAC_WIDGETS_PROFILE</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath build/PrayerTimesAsiaMac.xcarchive \
+            -exportPath build/mac-export \
+            -exportOptionsPlist exportOptions-mac.plist 2>&1 | tee -a build-mac.log | tail -n 60
+          ls -la build/mac-export
+
+      - name: Make sure the app has a macOS version in App Store Connect
+        if: github.event.inputs.mode == 'upload'
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: MODE=ensure python3 ../tools/asc_mac.py
+
+      - name: Send to App Store Connect
+        if: github.event.inputs.mode == 'upload'
+        env:
+          KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          PKG=$(find build/mac-export -name '*.pkg' | head -n1)
+          xcrun altool --upload-app --type macos --file "$PKG" \
+            --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
+
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-release-log
+          path: ios/build-mac.log
+          if-no-files-found: warn
+
+      - name: Remove this build's certificates and profiles from the developer account
+        if: always()
+        env:
+          OUT: ${{ runner.temp }}/macsign
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          python3 ../tools/mac_signing.py cleanup || true
+          security delete-keychain "$RUNNER_TEMP/mac-signing.keychain-db" || true

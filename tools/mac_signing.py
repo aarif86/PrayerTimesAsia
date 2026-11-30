@@ -1,0 +1,131 @@
+"""Makes the Mac App Store signing pieces for one build, then (cleanup) removes them (CI only).
+
+Uses the App Store Connect API key (needs Admin access). Writes into $OUT:
+  app.p12, installer.p12 (password in P12_PASSWORD, written to $GITHUB_ENV)
+  app.provisionprofile, widgets.provisionprofile
+Modes: `python3 tools/mac_signing.py make` and `python3 tools/mac_signing.py cleanup`.
+The ids of what was made are kept in $OUT/made.json so cleanup removes only those.
+Nothing here touches the iPhone certificate or profiles.
+"""
+import base64
+import json
+import os
+import secrets
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import jwt  # PyJWT
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.serialization import pkcs12
+from cryptography.x509.oid import NameOID
+
+OUT = os.environ.get('OUT', 'build/macsign')
+os.makedirs(OUT, exist_ok=True)
+APP_ID = 'com.prayertimesasia.app'
+WIDGET_ID = 'com.prayertimesasia.app.widgets'
+
+
+def token():
+    key = base64.b64decode(os.environ['APPLE_API_KEY_BASE64']).decode()
+    return jwt.encode(
+        {'iss': os.environ['APPLE_API_ISSUER_ID'], 'iat': int(time.time()), 'exp': int(time.time()) + 900,
+         'aud': 'appstoreconnect-v1'},
+        key, algorithm='ES256', headers={'kid': os.environ['APPLE_API_KEY_ID'], 'typ': 'JWT'})
+
+
+def call(method, path, body=None):
+    req = urllib.request.Request('https://api.appstoreconnect.apple.com' + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': f'Bearer {token()}', 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        print(f'{method} {path} -> {e.code}: {e.read().decode()[:800]}')
+        raise
+
+
+def make_cert(kind, password):
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    csr = x509.CertificateSigningRequestBuilder().subject_name(
+        x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Prayer Times Asia Mac')])).sign(key, hashes.SHA256())
+    csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
+    r = call('POST', '/v1/certificates', {'data': {'type': 'certificates', 'attributes': {
+        'certificateType': kind, 'csrContent': csr_pem}}})
+    cert_id = r['data']['id']
+    der = base64.b64decode(r['data']['attributes']['certificateContent'])
+    cert = x509.load_der_x509_certificate(der)
+    p12 = pkcs12.serialize_key_and_certificates(
+        b'pta-mac', key, cert, None, serialization.BestAvailableEncryption(password.encode()))
+    return cert_id, p12
+
+
+def bundle_id(identifier):
+    r = call('GET', f'/v1/bundleIds?filter[identifier]={identifier}&limit=20')
+    for d in r['data']:
+        if d['attributes']['identifier'] == identifier:
+            return d['id']
+    raise SystemExit(f'No bundle id {identifier} in the developer account')
+
+
+def make_profile(name, ident, cert_id):
+    r = call('POST', '/v1/profiles', {'data': {'type': 'profiles', 'attributes': {
+        'name': name, 'profileType': 'MAC_CATALYST_APP_STORE'}, 'relationships': {
+        'bundleId': {'data': {'type': 'bundleIds', 'id': bundle_id(ident)}},
+        'certificates': {'data': [{'type': 'certificates', 'id': cert_id}]}}}})
+    return r['data']['id'], base64.b64decode(r['data']['attributes']['profileContent'])
+
+
+def make():
+    password = secrets.token_hex(12)
+    stamp = time.strftime('%m%d%H%M')
+    made = {'certs': [], 'profiles': []}
+    json.dump(made, open(f'{OUT}/made.json', 'w'))
+
+    def save():
+        json.dump(made, open(f'{OUT}/made.json', 'w'))
+
+    app_cert, p12 = make_cert('DISTRIBUTION', password)
+    made['certs'].append(app_cert); save()
+    open(f'{OUT}/app.p12', 'wb').write(p12)
+    inst_cert, p12 = make_cert('MAC_INSTALLER_DISTRIBUTION', password)
+    made['certs'].append(inst_cert); save()
+    open(f'{OUT}/installer.p12', 'wb').write(p12)
+    names = {}
+    for ident, label, fname in [(APP_ID, 'PTA Mac App', 'app'), (WIDGET_ID, 'PTA Mac Widgets', 'widgets')]:
+        name = f'{label} {stamp}'
+        pid, content = make_profile(name, ident, app_cert)
+        made['profiles'].append(pid); save()
+        open(f'{OUT}/{fname}.provisionprofile', 'wb').write(content)
+        names[fname] = name
+    with open(os.environ['GITHUB_ENV'], 'a') as env:
+        env.write(f'P12_PASSWORD={password}\nMAC_APP_PROFILE={names["app"]}\nMAC_WIDGETS_PROFILE={names["widgets"]}\n')
+    print('Made 2 certificates and 2 profiles:', names)
+
+
+def cleanup():
+    path = f'{OUT}/made.json'
+    if not os.path.exists(path):
+        print('Nothing was made, nothing to remove.')
+        return
+    made = json.load(open(path))
+    for pid in made['profiles']:
+        try:
+            call('DELETE', f'/v1/profiles/{pid}')
+        except Exception:
+            pass
+    for cid in made['certs']:
+        try:
+            call('DELETE', f'/v1/certificates/{cid}')
+        except Exception:
+            pass
+    print('Removed what this run made.')
+
+
+if __name__ == '__main__':
+    make() if sys.argv[1] == 'make' else cleanup()
