@@ -36,7 +36,7 @@ picture, and keeps the installer and the Store package as downloads on the run.
 
 ## Microsoft Store
 
-The Store signs the package itself, so no certificate is needed. Set these repository variables
-once the app name is reserved in Partner Center (Product management, Product identity):
-`MSSTORE_IDENTITY_NAME`, `MSSTORE_PUBLISHER`, `MSSTORE_PUBLISHER_DISPLAY`. Listing text is in
+The Store signs the package itself, so no certificate is needed. The name "Prayer Times Asia" is
+reserved under Nasar Pte Ltd (Store ID 9PJP1C2L5CWB, 30 November 2026) and its identity values are
+built into `tools/make_msix.py`. Listing text is in
 `docs/store-listings/windows-en.md`. Steps and the real PC checklist are in `docs/windows-app.md`.

@@ -41,8 +41,8 @@ Tell Claude which step failed and what you saw.
 
 ## Microsoft Store steps (after the PC checklist passes)
 
-1. Partner Center under Nasar Pte Ltd (company account, free since May 2026). The director has to complete identity verification with the company details. Claude can walk through it step by step.
-2. Reserve the name "Prayer Times Asia". Partner Center then shows the Product identity (three values). Add them as the repository variables listed in `windows/README.md`.
+1. Done 30 November 2026: the Partner Center company account for Nasar Pte Ltd is open (signed in with the owner's Microsoft account, business details from the D-U-N-S number, work email hello@nasardigital.com). Still to do: add the director as a second owner.
+2. Done 30 November 2026: the name "Prayer Times Asia" is reserved (Store ID 9PJP1C2L5CWB, in draft, it must be submitted within three months or the name is lost). Its identity values are built into the package script.
 3. Run the `Windows app` workflow, download `PrayerTimesAsia_1.0.0.0_x64.msix` from the run.
 4. Upload it in a new submission, fill the listing from `docs/store-listings/windows-en.md`, add the ten pictures, answer the age rating questions, set the price to Free.
 5. Press submit only after the owner says release. First reviews usually take one to three days.

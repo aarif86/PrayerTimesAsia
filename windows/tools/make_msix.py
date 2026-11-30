@@ -4,9 +4,9 @@
     python windows/tools/make_msix.py            (run on Windows, after `tauri build`)
 
 The Store signs the package itself, so nothing needs a certificate from us.
-The identity values come from Partner Center. Until they are set (repository
-variables MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_DISPLAY)
-the package carries placeholders and is only good for checking the layout.
+The identity values come from Partner Center (Product identity). They are built in
+below, and the repository variables MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER and
+MSSTORE_PUBLISHER_DISPLAY can override them.
 """
 import glob, os, pathlib, re, shutil, subprocess, sys
 from PIL import Image
@@ -16,8 +16,10 @@ EXE = ROOT / "src-tauri/target/release/prayer-times-asia-windows.exe"
 OUT = ROOT / "dist"
 STAGE = OUT / "msix-stage"
 
+# The identity Partner Center gave us when the name "Prayer Times Asia" was reserved on 30 November 2026
+# (Store ID 9PJP1C2L5CWB). These are public values that go in every package, not secrets.
 identity = os.environ.get("MSSTORE_IDENTITY_NAME") or "NasarPteLtd.PrayerTimesAsia"
-publisher = os.environ.get("MSSTORE_PUBLISHER") or "CN=00000000-0000-0000-0000-000000000000"
+publisher = os.environ.get("MSSTORE_PUBLISHER") or "CN=FF3CDCFC-C40C-4752-9623-32F15578DE54"
 publisher_display = os.environ.get("MSSTORE_PUBLISHER_DISPLAY") or "Nasar Pte Ltd"
 version = re.search(r'"version":\s*"(\d+)\.(\d+)\.(\d+)"', (ROOT / "src-tauri/tauri.conf.json").read_text()).groups()
 # The Store keeps the last part of the version for itself, it must be 0.
