@@ -1825,5 +1825,9 @@
   "today.hijriOff": "Tarikh nampak tersasar sehari?",
   "hijriFix.title": "Tarikh Hijrah",
   "hijriFix.note": "Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.",
-  "hijriFix.published": "Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini."
+  "hijriFix.published": "Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini.",
+  "tour.tipTitle": "Baru di sini? Ikuti lawatan ringkas",
+  "tour.tipSub": "Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.",
+  "tour.tipGo": "Ikuti lawatan",
+  "tour.tipClose": "Tutup"
 }

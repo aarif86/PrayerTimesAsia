@@ -94,6 +94,8 @@ class AppState(
         get() = tab
         set(value) { tab = value; usageScreen(value) }
     var showJourney by mutableStateOf(false)
+    /** The Prayer screen tip asks the root view to open the quick guide. */
+    var showTourRequest by mutableStateOf(false)
     var showTracker by mutableStateOf(false)
     var showRamadan by mutableStateOf(false)
     /** Alerts and alarms (the alarm clock on the Prayer screen, Settings, or holding a bell). */
@@ -155,6 +157,24 @@ class AppState(
         // Picked a city by hand: no location question is waiting, so ask about alerts right away. GPS users are asked when the app comes back from that question.
         if (!old.hasOnboarded && new.hasOnboarded && !new.useGPS) askNotificationsOnce()
     }
+
+    /** The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today. */
+    val tourTipDue: Boolean get() {
+        val p = prefs
+        if (!p.hasOnboarded || p.guideShown == true) return false
+        val today = LocalDate.now().toString()
+        val days = if (p.tourTipDay == today) p.tourTipDays else p.tourTipDays + 1
+        return days <= 3 && p.tourTipClosedDay != today
+    }
+
+    /** Called when the tip is on screen: counts today once. */
+    fun countTourTip() {
+        val today = LocalDate.now().toString()
+        if (prefs.tourTipDay == today) return
+        update { it.copy(tourTipDays = it.tourTipDays + 1, tourTipDay = today) }
+    }
+
+    fun closeTourTip() = update { it.copy(tourTipClosedDay = LocalDate.now().toString()) }
 
     private fun preferencesChanged(old: Preferences) {
         if (!sideEffects) return

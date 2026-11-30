@@ -1829,6 +1829,10 @@ extension AppWords {
         "hijriFix.title": "Hijri date",
         "hijriFix.note": "Move the date by a day if your local moon sighting is different. Please follow your local religious authority.",
         "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.",
+        "tour.tipTitle": "New here? Take the quick tour",
+        "tour.tipSub": "One minute to see where everything is. It is always in Settings, Help.",
+        "tour.tipGo": "Take the tour",
+        "tour.tipClose": "Close",
     ]
 
     static let msLines: [String: String] = [
@@ -3659,6 +3663,10 @@ extension AppWords {
         "hijriFix.title": "Tarikh Hijrah",
         "hijriFix.note": "Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.",
         "hijriFix.published": "Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini.",
+        "tour.tipTitle": "Baru di sini? Ikuti lawatan ringkas",
+        "tour.tipSub": "Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.",
+        "tour.tipGo": "Ikuti lawatan",
+        "tour.tipClose": "Tutup",
     ]
 
     static let idLines: [String: String] = [
@@ -5489,5 +5497,9 @@ extension AppWords {
         "hijriFix.title": "Tanggal Hijriah",
         "hijriFix.note": "Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.",
         "hijriFix.published": "Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.",
+        "tour.tipTitle": "Baru di sini? Ikuti tur singkat",
+        "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
+        "tour.tipGo": "Ikuti tur",
+        "tour.tipClose": "Tutup",
     ]
 }

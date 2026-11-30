@@ -1825,5 +1825,9 @@
   "today.hijriOff": "Tanggal terlihat meleset sehari?",
   "hijriFix.title": "Tanggal Hijriah",
   "hijriFix.note": "Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.",
-  "hijriFix.published": "Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini."
+  "hijriFix.published": "Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.",
+  "tour.tipTitle": "Baru di sini? Ikuti tur singkat",
+  "tour.tipSub": "Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.",
+  "tour.tipGo": "Ikuti tur",
+  "tour.tipClose": "Tutup"
 }

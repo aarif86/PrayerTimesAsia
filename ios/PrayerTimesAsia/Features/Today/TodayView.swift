@@ -1437,6 +1437,7 @@ private struct TodayNotes: View {
     let now: Date
 
     var body: some View {
+        TourTip()
         LongDaysNote(now: now)
         SourceAwayNote()
         SelangorNote(now: now)
@@ -1451,6 +1452,38 @@ private struct TodayNotes: View {
     private func quiet(_ text: String) -> some View {
         Text(text).font(.footnote).foregroundStyle(Theme.accentText)
             .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
+}
+
+/// "New here? Take the quick tour": a small one-time nudge on the first 3 days, never forced.
+private struct TourTip: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.tourTipDue {
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "lightbulb.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(W("tour.tipTitle")).font(.headline)
+                        Text(W("tour.tipSub")).font(.subheadline).opacity(0.85).fixedSize(horizontal: false, vertical: true)
+                        Button { model.showTourRequest = true } label: {
+                            Text(W("tour.tipGo")).font(.footnote.weight(.bold))
+                                .padding(.horizontal, 14).frame(minHeight: 44)
+                                .background(Capsule().fill(Theme.accent)).foregroundStyle(.black.opacity(0.85))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeTourTip() } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(W("tour.tipClose"))
+                }
+            }
+            .onAppear { model.countTourTip() }
+        }
     }
 }
 

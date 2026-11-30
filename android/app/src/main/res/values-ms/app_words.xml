@@ -1828,4 +1828,8 @@
     <string name="hijriFix_title" formatted="false">Tarikh Hijrah</string>
     <string name="hijriFix_note" formatted="false">Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.</string>
     <string name="hijriFix_published" formatted="false">Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini.</string>
+    <string name="tour_tipTitle" formatted="false">Baru di sini? Ikuti lawatan ringkas</string>
+    <string name="tour_tipSub" formatted="false">Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.</string>
+    <string name="tour_tipGo" formatted="false">Ikuti lawatan</string>
+    <string name="tour_tipClose" formatted="false">Tutup</string>
 </resources>

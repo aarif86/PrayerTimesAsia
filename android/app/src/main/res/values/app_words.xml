@@ -1828,4 +1828,8 @@
     <string name="hijriFix_title" formatted="false">Hijri date</string>
     <string name="hijriFix_note" formatted="false">Move the date by a day if your local moon sighting is different. Please follow your local religious authority.</string>
     <string name="hijriFix_published" formatted="false">Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.</string>
+    <string name="tour_tipTitle" formatted="false">New here? Take the quick tour</string>
+    <string name="tour_tipSub" formatted="false">One minute to see where everything is. It is always in Settings, Help.</string>
+    <string name="tour_tipGo" formatted="false">Take the tour</string>
+    <string name="tour_tipClose" formatted="false">Close</string>
 </resources>

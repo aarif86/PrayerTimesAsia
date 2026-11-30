@@ -1825,5 +1825,9 @@
   "today.hijriOff": "Date looks a day off?",
   "hijriFix.title": "Hijri date",
   "hijriFix.note": "Move the date by a day if your local moon sighting is different. Please follow your local religious authority.",
-  "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here."
+  "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.",
+  "tour.tipTitle": "New here? Take the quick tour",
+  "tour.tipSub": "One minute to see where everything is. It is always in Settings, Help.",
+  "tour.tipGo": "Take the tour",
+  "tour.tipClose": "Close"
 }
