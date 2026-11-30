@@ -2,6 +2,43 @@
 
 What's new in Prayer Times Asia, newest first.
 
+## Widgets, your language and the azan
+
+*1.2.0 · 28 November 2026*
+
+Widgets match your look, the app speaks your language, and you can hear the azan at prayer time.
+
+**New**
+
+- Widgets follow the look you pick, in light and dark.
+- Hear the azan at prayer time. Choose a short call or the full azan, or use your own.
+- Alerts and the app speak English, Malay or Indonesian.
+
+**Improved**
+
+- Bigger text no longer cuts off words, and the app fits tablets and foldable phones.
+- The Prayer dial looks cleaner around midnight and noon.
+
+## Five looks on every screen
+
+*1.1.0 · 27 November 2026*
+
+One new look for the whole app, with five styles to choose from.
+
+**New**
+
+- Five looks to choose from, Centre Dial, Sun Path, Colour Bands, Big and Simple and Calm Gold, on every screen.
+- Three azan voices that are cleared for use, with credits in the app.
+
+**Improved**
+
+- The Android app now looks the same as the iPhone and web apps.
+- The Falak sky slider starts at the time right now, with a Now button.
+
+**Fixed**
+
+- Changing the prayer names no longer changes the language of the app.
+
 ## Leave for Jumaat
 
 *1.0.0 (build 40) · 20 November 2026*

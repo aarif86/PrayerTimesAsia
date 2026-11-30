@@ -141,6 +141,14 @@ jobs:
               shot -demo -$look $flag -tab wakeup -wake -quiet-subuh -alerts-sheet; xcrun simctl io "$UDID" screenshot screenshots/A-alerts-sheet-$look-$mode.png
             done
           done
+          # Friday "leave for the masjid" row: name must keep room beside or above the picker (Malay, Indonesian, big text).
+          for look in centre bands simple; do
+            for w in ms id; do
+              shot -demo -$look -words-$w -tab wakeup -wake -alerts-friday-row; sleep 3; xcrun simctl io "$UDID" screenshot screenshots/F-friday-row-$look-$w.png
+            done
+            shot -demo -$look -largetext -tab wakeup -wake -alerts-friday-row; sleep 3; xcrun simctl io "$UDID" screenshot screenshots/F-friday-row-$look-bigtext.png
+            shot -demo -$look -light -tab wakeup -wake -alerts-friday-row; sleep 3; xcrun simctl io "$UDID" screenshot screenshots/F-friday-row-$look-light.png
+          done
           # Guided alerts setup: question 1, the Subuh alarm, reminders and Your plan in every look.
           for look in centre sunpath bands simple gold; do
             for mode in dark light; do

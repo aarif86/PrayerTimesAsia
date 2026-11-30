@@ -323,6 +323,7 @@ enum SettingsLinks {
     static let facebook = URL(string: "https://www.facebook.com/prayertimesasia")!
     static let verify = URL(string: "https://prayertimes.asia/verify.html?from=iphone-app")!
     static let newLook = URL(string: "https://prayertimes.asia/new-look.html")!
+    static let whatsNew = URL(string: "https://prayertimes.asia/whatsnew.html")!
     static let picksRules = URL(string: "https://prayertimes.asia/barakah-picks.html")!
 
     /// TestFlight and debug builds only. The store app never shows tester switches.
@@ -838,6 +839,7 @@ struct AboutPage: View {
             }
             Section {
                 NavigationLink(W("settings.sources")) { CreditsView() }
+                Link(W("settings.whatsNew"), destination: SettingsLinks.whatsNew)
                 Link(W("settings.designLook"), destination: SettingsLinks.newLook)
             } footer: {
                 Text(W("phone.settings.builtAsia"))

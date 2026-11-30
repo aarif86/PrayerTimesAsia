@@ -185,6 +185,7 @@ private object SettingsLinks {
     const val FACEBOOK = "https://www.facebook.com/prayertimesasia"
     const val VERIFY = "https://prayertimes.asia/verify.html?from=android-app"
     const val NEW_LOOK = "https://prayertimes.asia/new-look.html"
+    const val WHATS_NEW = "https://prayertimes.asia/whatsnew.html"
     const val PICKS_RULES = "https://prayertimes.asia/barakah-picks.html"
 }
 
@@ -638,6 +639,7 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     val uri = LocalUriHandler.current
     Section(null, tr(R.string.settings_motto)) {
         LinkRow(tr(R.string.settings_sources), null, onClick = openCredits)
+        LinkRow(tr(R.string.settings_whatsNew), null) { runCatching { uri.openUri(SettingsLinks.WHATS_NEW) } }
         LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
     }
     Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
