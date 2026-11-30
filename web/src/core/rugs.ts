@@ -8,21 +8,22 @@
 export const THREADS_PER_RUG = 150
 export const THREADS_PER_DAY = 5
 
-export interface RugInfo { id: string; country: string; file: string; name: string; note: string }
+export interface RugInfo { id: string; country: string; file: string; name: string; note: string; /** Ramadan editions are never part of the everyday order. */ ramadan?: boolean }
 
 /** Countries with rugs ready, then the order the rest follow. Countries not listed come after, A to Z. */
 export const COUNTRY_ORDER = ['SG', 'MY', 'ID', 'BN']
 
-interface RugList { country: string; rugs: { file: string; name: string; note?: string }[] }
+interface RugList { country: string; ramadan?: boolean; rugs: { file: string; name: string; note?: string }[] }
 
 /** Turn the dropped-in rug lists into one flat list. `urls` maps "cc/file" to the picture's address. */
 export function buildRugs(lists: RugList[]): RugInfo[] {
-  return lists.flatMap((l) => l.rugs.map((r) => ({ id: `${l.country.toLowerCase()}/${r.file}`, country: l.country.toUpperCase(), file: r.file, name: r.name, note: r.note ?? '' })))
+  return lists.flatMap((l) => l.rugs.map((r) => ({ id: `${l.country.toLowerCase()}/${r.file}`, country: l.country.toUpperCase(), file: r.file, name: r.name, note: r.note ?? '', ...(l.ramadan ? { ramadan: true } : {}) })))
 }
 
 /** The order rugs are woven in: the user's country first, then the rest by COUNTRY_ORDER. Stable, never reshuffled. */
 export function rugOrder(all: RugInfo[], country: string | null | undefined): RugInfo[] {
   const cc = (country ?? '').toUpperCase()
+  all = all.filter((r) => !r.ramadan)
   const rank = (c: string) => (c === cc ? -1 : COUNTRY_ORDER.includes(c) ? COUNTRY_ORDER.indexOf(c) : 100)
   const countries = [...new Set(all.map((r) => r.country))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
   return countries.flatMap((c) => all.filter((r) => r.country === c))

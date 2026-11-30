@@ -1,0 +1,8 @@
+{
+  "country": "RAMADAN",
+  "ramadan": true,
+  "rugs": [
+    { "file": "rawdah-green", "name": "Rawdah Green", "note": "Ramadan edition" },
+    { "file": "rawdah-red", "name": "Rawdah Red", "note": "Ramadan edition" }
+  ]
+}

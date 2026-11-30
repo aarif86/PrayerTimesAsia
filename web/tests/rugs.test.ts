@@ -30,6 +30,11 @@ describe('Prayer rugs', () => {
     expect(rugOrder(all, 'PK').map((r) => r.country)).toEqual(['MY', 'MY', 'ID', 'ID'])
     expect(rugOrder(all, null)[0].country).toBe('MY')
   })
+  it('keeps Ramadan editions out of the everyday order', () => {
+    const withRamadan = buildRugs([{ country: 'RAMADAN', ramadan: true, rugs: [{ file: 'rawdah', name: 'Rawdah' }] }, { country: 'MY', rugs: [{ file: 'modern', name: 'Modern' }] }])
+    expect(rugOrder(withRamadan, 'MY').map((r) => r.id)).toEqual(['my/modern'])
+    expect(rugOrder(withRamadan, null).some((r) => r.ramadan)).toBe(false)
+  })
   it('starts over after the last rug so the collection never runs dry', () => {
     const o = rugOrder(all, 'MY')
     expect(rugAt(o, 4)).toBe(o[0])
