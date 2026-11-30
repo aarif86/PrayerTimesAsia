@@ -20,6 +20,20 @@ data class WatchSnapshot(
     val unitH: String = "h",
     val unitM: String = "m",
     val entries: List<Entry> = emptyList(),
+    val lat: Double = 0.0,
+    val lon: Double = 0.0,
+    /** Degrees clockwise from true north to the Ka'bah, and its words. */
+    val qibla: Double = -1.0,
+    val qiblaPoint: String = "",
+    val qiblaKm: String = "",
+    val wordQibla: String = "Qibla",
+    /** Have a {deg} hole. */
+    val wordTurnLeft: String = "Turn left {deg}°",
+    val wordTurnRight: String = "Turn right {deg}°",
+    val wordFacing: String = "You're facing the qibla",
+    val wordAlerts: String = "Alerts and alarms",
+    /** Prayer raw name to its choice word: Azan, Notification, Alarm or Off. */
+    val alerts: Map<String, String> = emptyMap(),
 ) {
     @Serializable
     data class Entry(val p: String, val name: String, val t: Long, val time: String)

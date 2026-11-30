@@ -99,14 +99,19 @@ fun WearApp(context: Context) {
         return
     }
     val look = lookOf(s.style)
-    val pagerState = rememberPagerState { 2 }
+    val pagerState = rememberPagerState { if (s.qibla >= 0) 4 else 2 }
     VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-        if (page == 0) RingPage(s, lead, look, nowSec) else ListPage(s, lead, look, nowSec)
+        when (page) {
+            0 -> RingPage(s, lead, look, nowSec)
+            1 -> ListPage(s, lead, look, nowSec)
+            2 -> QiblaPage(s, look)
+            else -> AlertsPage(s, look)
+        }
     }
 }
 
 @Composable
-private fun Text(
+internal fun Text(
     text: String, color: Color, fontSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier = Modifier,
     weight: FontWeight = FontWeight.Normal, textAlign: TextAlign? = null, maxLines: Int = 2,
 ) = androidx.compose.foundation.text.BasicText(

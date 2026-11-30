@@ -1,0 +1,259 @@
+package com.prayertimesasia.wear
+
+import android.content.Context
+import android.hardware.GeomagneticField
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.android.gms.wearable.Wearable
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+/** Degrees to turn: negative is left, positive is right, between -180 and 180. */
+fun turnDelta(bearing: Double, heading: Double): Double {
+    var d = (bearing - heading) % 360
+    if (d > 180) d -= 360
+    if (d < -180) d += 360
+    return d
+}
+
+/** The compass heading from the rotation-vector sensor, true north, smoothed on the circle. Null when the watch has no compass. */
+@Composable
+fun rememberHeading(lat: Double, lon: Double): Double? {
+    val context = LocalContext.current
+    var heading by remember { mutableStateOf<Double?>(null) }
+    DisposableEffect(lat, lon) {
+        val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        val sensor = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+        if (sensor == null) return@DisposableEffect onDispose { }
+        val declination = GeomagneticField(lat.toFloat(), lon.toFloat(), 0f, System.currentTimeMillis()).declination.toDouble()
+        val matrix = FloatArray(9)
+        val orientation = FloatArray(3)
+        var smooth: Double? = null
+        val l = object : SensorEventListener {
+            override fun onSensorChanged(e: SensorEvent) {
+                SensorManager.getRotationMatrixFromVector(matrix, e.values)
+                SensorManager.getOrientation(matrix, orientation)
+                val raw = Math.toDegrees(orientation[0].toDouble()) + declination
+                val s = smooth?.let { it + turnDelta(raw, it) * 0.25 } ?: raw
+                smooth = s
+                heading = (s % 360 + 360) % 360
+            }
+            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+        }
+        sm.registerListener(l, sensor, SensorManager.SENSOR_DELAY_UI)
+        onDispose { sm.unregisterListener(l) }
+    }
+    return heading
+}
+
+private fun c(hex: Long) = Color(0xFF000000 or hex)
+
+/** Qibla, drawn in each look's own dial as on the phone: bezel, sun curve, colour ring, big arrow, gold ring. */
+@Composable
+fun QiblaPage(s: WatchSnapshot, look: Look) {
+    val heading = rememberHeading(s.lat, s.lon)
+    val delta = heading?.let { turnDelta(s.qibla, it) }
+    val aligned = delta != null && abs(delta) < 3
+    val view = LocalView.current
+    LaunchedEffect(aligned) { if (aligned) view.performHapticFeedback(HapticFeedbackConstants.CONFIRM) }
+    val line = when {
+        delta == null -> "${s.qibla.roundToInt()}° ${s.qiblaPoint}"
+        aligned -> s.wordFacing
+        delta > 0 -> s.wordTurnRight.replace("{deg}", abs(delta).roundToInt().toString())
+        else -> s.wordTurnLeft.replace("{deg}", abs(delta).roundToInt().toString())
+    }
+    val sub = if (s.style == "simple") s.qiblaKm else "${s.qibla.roundToInt()}° ${s.qiblaPoint} · ${s.qiblaKm}"
+    val green = c(0x2E9E6B)
+    // Where the Ka'bah sits relative to the top of the watch, degrees clockwise.
+    val rel = (s.qibla - (heading ?: 0.0)).toFloat()
+    val bigHeading = (heading ?: 0.0).toFloat()
+    Box(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom)))
+            .semantics(mergeDescendants = true) { contentDescription = "${s.wordQibla}, $line" },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize().padding(if (s.style == "sunpath" || s.style == "simple") 0.dp else 26.dp)) {
+            when (s.style) {
+                "sunpath" -> sunCurve(look, rel)
+                "bands" -> bandsDial(bigHeading, rel, aligned, green)
+                "simple" -> simpleDial(look, bigHeading, rel, aligned, green)
+                "gold" -> goldDial(look, bigHeading, rel, aligned)
+                else -> bezelDial(look, bigHeading, rel, aligned, green)
+            }
+        }
+        Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(line, if (s.style == "simple") look.accent else look.fg, if (s.style == "simple") 22.sp else 15.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(sub, look.fg2, 10.sp, textAlign = TextAlign.Center)
+        }
+        if (s.style == "sunpath" || s.style == "simple") {
+            Text(s.wordQibla, look.fg, 15.sp, Modifier.align(Alignment.TopCenter).padding(top = 22.dp), FontWeight.Bold)
+        }
+    }
+}
+
+private fun DrawScope.kaabah(at: Offset, scale: Float = 1f) {
+    val w = 18.dp.toPx() * scale
+    drawRoundRect(c(0x141414), Offset(at.x - w / 2, at.y - w / 2), Size(w, w), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx()))
+    drawRect(c(0xD4B25A), Offset(at.x - w / 2, at.y - w / 6), Size(w, w / 6))
+}
+
+private fun DrawScope.onRing(radius: Float, angleDeg: Float): Offset {
+    val a = Math.toRadians((angleDeg - 90).toDouble())
+    return Offset((center.x + radius * cos(a)).toFloat(), (center.y + radius * sin(a)).toFloat())
+}
+
+/** Centre Dial: the navy bezel turns with the watch, the Ka'bah rides the ring. */
+private fun DrawScope.bezelDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
+    val r = size.minDimension / 2
+    drawCircle(if (aligned) green else c(0x2A3A80), r, style = Stroke(r * 0.18f))
+    drawCircle(Color.White, r * 0.82f * 0.9f)
+    rotate(-heading) {
+        // N marker on the bezel
+        drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.9f, 0f))
+    }
+    drawLine(c(0xE8903A), center, onRing(r * 0.62f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(c(0xE8903A), 6.dp.toPx(), center)
+    kaabah(onRing(r * 0.9f, rel), 0.9f)
+}
+
+private fun DrawScope.bandsDial(heading: Float, rel: Float, aligned: Boolean, green: Color) {
+    val r = size.minDimension / 2
+    val sweep = Brush.sweepGradient(listOf(c(0xDB4F5A), c(0x226E5C), c(0x82994A), c(0xDB7824), c(0xDB4F5A)))
+    drawCircle(sweep, r * 0.9f, style = Stroke(r * 0.2f))
+    drawCircle(if (aligned) c(0xE3F4EA) else Color.White, r * 0.78f)
+    rotate(-heading) { drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.62f, 0f)) }
+    drawLine(c(0xDB7824), center, onRing(r * 0.55f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(c(0xDB7824), 5.dp.toPx(), center)
+    kaabah(onRing(r * 0.9f, rel), 0.85f)
+}
+
+private fun DrawScope.simpleDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
+    val r = size.minDimension * 0.30f
+    val cy = Offset(center.x, center.y - size.minDimension * 0.02f)
+    drawCircle(if (aligned) green.copy(alpha = .18f) else c(0xE4E2F4), r, cy)
+    drawCircle(c(0xB8B5DB), r, cy, style = Stroke(2.dp.toPx()))
+    val tip = Offset(cy.x + r * 0.8f * sin(Math.toRadians(rel.toDouble())).toFloat(), cy.y - r * 0.8f * cos(Math.toRadians(rel.toDouble())).toFloat())
+    drawLine(if (aligned) green else look.accent, cy, tip, 12.dp.toPx(), StrokeCap.Round)
+    drawCircle(Color.White, 4.dp.toPx(), cy)
+    val k = Offset(cy.x + (r + 18.dp.toPx()) * sin(Math.toRadians(rel.toDouble())).toFloat(), cy.y - (r + 18.dp.toPx()) * cos(Math.toRadians(rel.toDouble())).toFloat())
+    kaabah(k, 1.1f)
+}
+
+private fun DrawScope.goldDial(look: Look, heading: Float, rel: Float, aligned: Boolean) {
+    val r = size.minDimension / 2
+    val gold = if (aligned) c(0x2E9E6B) else look.accent
+    drawCircle(gold, r, style = Stroke(2.dp.toPx()))
+    rotate(-heading) {
+        for (i in 0 until 72) {
+            val a = i * 5f
+            val len = if (i % 6 == 0) 8.dp.toPx() else 4.dp.toPx()
+            drawLine(gold.copy(alpha = .6f), onRing(r - 4.dp.toPx(), a), onRing(r - 4.dp.toPx() - len, a), 1.dp.toPx())
+        }
+        drawCircle(Color.White, 3.dp.toPx(), onRing(r * 0.7f, 0f))
+    }
+    drawLine(gold, center, onRing(r * 0.6f, rel), 3.dp.toPx(), StrokeCap.Round)
+    drawCircle(gold, 5.dp.toPx(), center)
+    val k = onRing(r - 2.dp.toPx(), rel)
+    drawRoundRect(gold, Offset(k.x - 10.dp.toPx(), k.y - 10.dp.toPx()), Size(20.dp.toPx(), 20.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(5.dp.toPx()))
+    drawRoundRect(look.top, Offset(k.x - 4.dp.toPx(), k.y - 4.dp.toPx()), Size(8.dp.toPx(), 8.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+}
+
+/** Sun Path: you are the sun on the curve; the Ka'bah stands where the qibla is. */
+private fun DrawScope.sunCurve(look: Look, rel: Float) {
+    val w = size.width
+    val h = size.height
+    val path = Path()
+    val steps = 40
+    for (i in 0..steps) {
+        val x = w * i / steps
+        val y = h * 0.52f - (sin(i / steps.toFloat() * 2 * Math.PI.toFloat() * 1.2f) * h * 0.10f)
+        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    }
+    drawPath(path, c(0xD9803A), style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+    // Where you face is the middle; the Ka'bah slides along as you turn.
+    val x = (w / 2 + (rel / 180f) * (w * 0.42f)).coerceIn(w * 0.08f, w * 0.92f)
+    drawLine(look.fg, Offset(x, h * 0.34f), Offset(x, h * 0.50f), 2.dp.toPx())
+    kaabah(Offset(x, h * 0.30f), 1.1f)
+    drawCircle(c(0xFFE9A8).copy(alpha = .6f), 12.dp.toPx(), Offset(w / 2, h * 0.52f))
+    drawCircle(c(0xFFD66B), 6.dp.toPx(), Offset(w / 2, h * 0.52f))
+}
+
+/** Alerts and alarms, as the phone's list: each prayer and its choice. Tap a row and the phone changes it. */
+@Composable
+fun AlertsPage(s: WatchSnapshot, look: Look) {
+    val context = LocalContext.current
+    val rows = listOf("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha").mapNotNull { p ->
+        val name = s.entries.firstOrNull { it.p == p }?.name ?: return@mapNotNull null
+        Triple(p, name, s.alerts[p] ?: "")
+    }
+    Box(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(Modifier.padding(horizontal = 36.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(s.wordAlerts, look.fg, 13.sp, Modifier.fillMaxWidth().padding(bottom = 4.dp), FontWeight.Bold, TextAlign.Center)
+            rows.forEach { (p, name, word) ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                        .clickable {
+                            Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
+                                nodes.forEach { Wearable.getMessageClient(context).sendMessage(it.id, "/cycle-alert", p.toByteArray()) }
+                            }
+                        }
+                        .padding(horizontal = 6.dp, vertical = 3.dp)
+                        .semantics(mergeDescendants = true) { contentDescription = "$name, $word" },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(name, look.fg, 14.sp)
+                    Box(Modifier.clip(RoundedCornerShape(9.dp)).background(look.rowHighlight).padding(horizontal = 8.dp, vertical = 2.dp)) {
+                        Text(word, look.accent, 11.sp, weight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+    }
+}
