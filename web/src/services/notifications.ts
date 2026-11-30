@@ -7,6 +7,7 @@ import { fridayMosqueAt, inSingapore } from '../core/friday'
 import { leaveWords, SECOND_SESSION_FROM } from '../core/jumuahLeave'
 import { ALARM_KEY, ALARM_PRAYERS, prayerAlarmTime, sahurRings, sahurTime, wakeUpTime, type AlarmPrayer } from '../core/wakeup'
 import { inQuietHours, nudgeAt, windowsOf } from '../core/window'
+import { endReminder } from '../core/endReminder'
 import { azanUrl, playAzan } from './azan'
 import { playAlarm } from './alarmSound'
 import { hadithAlertLine, type HadithId } from '../core/hadith'
@@ -30,6 +31,9 @@ import { ramadanWord } from '../core/ramadanWords'
  */
 
 export type AlertSupport = 'supported' | 'needs-install' | 'unsupported'
+
+/** The time a prayer's window runs until, for "Asar is open until Maghrib at 5:17 pm". */
+const END_NEXT: Record<string, Prayer> = { fajr: 'sunrise', dhuhr: 'asr', asr: 'maghrib', maghrib: 'isha', isha: 'fajr' }
 
 export function alertSupport(): AlertSupport {
   if (typeof window === 'undefined') return 'unsupported'
@@ -122,7 +126,9 @@ export function upcomingAlerts(now: number): Alert[] {
   const away = isAway(prefs.home, prefs.homeConfirmed, place)
   const anyEarly = atHome > 0 || (away && prefs.awayReminder && Object.values(prefs.awayMinutes).some((m) => m > 0))
   const wake = wakeUps(now, 2).map((w) => ({ id: w.id, title: w.title, body: w.body, at: w.at }))
-  const nudges = prefs.trackerEnabled && prefs.windowNudge && !store.trackerPaused
+  const trackerOn = prefs.trackerEnabled && !store.trackerPaused
+  const nudges = trackerOn && prefs.windowNudge
+  const endOn = Object.values(prefs.endMinutes).some((m) => m > 0)
   const jumuah = prefs.jumuahReminderMinutes
   const tz = place.timeZoneID
   const here = isInAsia(place) ? `${place.name} ${flag(placeProfile(place).code)}` : place.name
@@ -131,15 +137,30 @@ export function upcomingAlerts(now: number): Alert[] {
     const day = store.day(noonDaysAfter(now, offset, tz))
     const nextDay = store.day(noonDaysAfter(now, offset + 1, tz))
     if (!day) continue
-    if (nudges && nextDay) {
+    if ((nudges || endOn) && nextDay) {
       for (const w of windowsOf(day, nextDay)) {
-        if (!prefs.notifyPrayers.includes(w.prayer)) continue
+        const dayId = `${day.year}-${day.month}-${day.day}`
+        const mins = prefs.endMinutes[w.prayer] ?? 0
+        const name = store.name(w.prayer, w.start)
+        if (mins > 0) {
+          // "Before time ends": the person's own choice. It stands in for the tracker nudge, so there is one alert, not two.
+          const r = endReminder(w, mins)
+          if (!r) continue
+          out.push({
+            id: `${dayId}-${w.prayer}-nudge`,
+            title: tr('notify.nudgeTitle', { name, n: r.left }),
+            body: tr('notify.endBody', { name, next: store.name(END_NEXT[w.prayer], w.end), time: store.formatted(w.end) }),
+            at: r.at, silent: isSilent(r.at, w.prayer, tz),
+            ...(trackerOn ? { unlessPrayed: { prayer: w.prayer, at: w.start } } : {}),
+          })
+          continue
+        }
+        if (!nudges || !prefs.notifyPrayers.includes(w.prayer)) continue
         if (w.prayer === 'isha') continue // open until Subuh: a nudge then would only disturb sleep
         const at = nudgeAt(w)
-        const name = store.name(w.prayer, w.start)
         const left = Math.round((w.end - at) / 60_000)
         out.push({
-          id: `${day.year}-${day.month}-${day.day}-${w.prayer}-nudge`,
+          id: `${dayId}-${w.prayer}-nudge`,
           title: tr('notify.nudgeTitle', { name, n: left }),
           body: tr('notify.nudgeBody', { name, time: store.formatted(w.end) }),
           at, silent: isSilent(at, w.prayer, tz), unlessPrayed: { prayer: w.prayer, at: w.start },

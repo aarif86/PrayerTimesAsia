@@ -1759,4 +1759,8 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="alerts_endReminder" formatted="false">Before time ends</string>
+    <string name="alerts_endReminderSub" formatted="false">One quiet notification before this prayer\'s time ends. No azan, no alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 min before {name}</string>
+    <string name="notify_endBody" formatted="false">{name} is open until {next} at {time}.</string>
 </resources>

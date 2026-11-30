@@ -96,6 +96,7 @@ import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.AlertMode
 import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.AwayReminder
+import com.prayertimesasia.core.EndReminder
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.PrayerAlarmTiming
@@ -394,6 +395,16 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
                     listOf(offWord to 0) + awayChoices, mins) { m -> state.setAwayMinutes(prayer, m) }
             }
             Text(tr(R.string.early_howEarlyFoot), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        }
+    }
+    // "Before time ends": one quiet reminder per prayer, Off until chosen.
+    Section(tr(R.string.alerts_endReminder), tr(R.string.alerts_endReminderSub)) {
+        EndReminder.PRAYERS.forEach { prayer ->
+            val mins = p.endMinutes[prayer.raw] ?: 0
+            val label = { m: Int -> if (prayer == Prayer.ISHA) tr(R.string.alerts_endBeforeSubuh, "name" to Prayer.FAJR.name(r.naming)) else tr(R.string.early_min, "n" to m) }
+            val choices = EndReminder.choicesFor(prayer).map { label(it) to it }
+            PickerRow(prayer.name(r.naming), choices.firstOrNull { it.second == mins }?.first ?: offWord,
+                listOf(offWord to 0) + choices, mins) { m -> state.setEndMinutes(prayer, m) }
         }
     }
 }

@@ -381,6 +381,13 @@ class AppState(
     fun setAwayMinutes(prayer: com.prayertimesasia.core.Prayer, minutes: Int) =
         update { it.copy(awayMinutes = it.awayMinutes + (prayer.raw to minutes)) }
 
+    fun setEndMinutes(prayer: com.prayertimesasia.core.Prayer, minutes: Int) {
+        scope.launch {
+            if (minutes > 0 && permissions?.notifications() == false) return@launch
+            update { it.copy(endMinutes = it.endMinutes + (prayer.raw to minutes)) }
+        }
+    }
+
     /** The Subuh alarm: asks for notification permission first (the alarm rings as one). */
     fun setWakeUp(timing: com.prayertimesasia.core.WakeUpTiming) {
         scope.launch {

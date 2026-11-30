@@ -1756,5 +1756,9 @@
   "phone.notify.beginsIn": "{a} in {n} min · {b}",
   "guide.back": "Back",
   "alerts.nowAzan": "{name} azan on",
-  "alerts.chipAzan": "Azan {time}"
+  "alerts.chipAzan": "Azan {time}",
+  "alerts.endReminder": "Before time ends",
+  "alerts.endReminderSub": "One quiet notification before this prayer's time ends. No azan, no alarm.",
+  "alerts.endBeforeSubuh": "30 min before {name}",
+  "notify.endBody": "{name} is open until {next} at {time}."
 }

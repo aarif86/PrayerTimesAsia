@@ -1756,5 +1756,9 @@
   "phone.notify.beginsIn": "{a} dalam {n} menit · {b}",
   "guide.back": "Kembali",
   "alerts.nowAzan": "Azan {name} diaktifkan",
-  "alerts.chipAzan": "Azan {time}"
+  "alerts.chipAzan": "Azan {time}",
+  "alerts.endReminder": "Sebelum waktu habis",
+  "alerts.endReminderSub": "Satu pemberitahuan senyap sebelum waktu salat ini habis. Tanpa azan, tanpa alarm.",
+  "alerts.endBeforeSubuh": "30 menit sebelum {name}",
+  "notify.endBody": "Waktu {name} berlangsung sampai {next} pukul {time}."
 }

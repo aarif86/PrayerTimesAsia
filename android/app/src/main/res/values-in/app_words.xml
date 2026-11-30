@@ -1759,4 +1759,8 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="alerts_endReminder" formatted="false">Sebelum waktu habis</string>
+    <string name="alerts_endReminderSub" formatted="false">Satu pemberitahuan senyap sebelum waktu salat ini habis. Tanpa azan, tanpa alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 menit sebelum {name}</string>
+    <string name="notify_endBody" formatted="false">Waktu {name} berlangsung sampai {next} pukul {time}.</string>
 </resources>

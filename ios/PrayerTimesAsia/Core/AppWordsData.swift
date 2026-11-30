@@ -1760,6 +1760,10 @@ extension AppWords {
         "guide.back": "Back",
         "alerts.nowAzan": "{name} azan on",
         "alerts.chipAzan": "Azan {time}",
+        "alerts.endReminder": "Before time ends",
+        "alerts.endReminderSub": "One quiet notification before this prayer's time ends. No azan, no alarm.",
+        "alerts.endBeforeSubuh": "30 min before {name}",
+        "notify.endBody": "{name} is open until {next} at {time}.",
     ]
 
     static let msLines: [String: String] = [
@@ -3521,6 +3525,10 @@ extension AppWords {
         "guide.back": "Kembali",
         "alerts.nowAzan": "Azan {name} dihidupkan",
         "alerts.chipAzan": "Azan {time}",
+        "alerts.endReminder": "Sebelum waktu tamat",
+        "alerts.endReminderSub": "Satu makluman senyap sebelum waktu solat ini tamat. Tiada azan, tiada penggera.",
+        "alerts.endBeforeSubuh": "30 minit sebelum {name}",
+        "notify.endBody": "Waktu {name} berterusan hingga {next} pada {time}.",
     ]
 
     static let idLines: [String: String] = [
@@ -5282,5 +5290,9 @@ extension AppWords {
         "guide.back": "Kembali",
         "alerts.nowAzan": "Azan {name} diaktifkan",
         "alerts.chipAzan": "Azan {time}",
+        "alerts.endReminder": "Sebelum waktu habis",
+        "alerts.endReminderSub": "Satu pemberitahuan senyap sebelum waktu salat ini habis. Tanpa azan, tanpa alarm.",
+        "alerts.endBeforeSubuh": "30 menit sebelum {name}",
+        "notify.endBody": "Waktu {name} berlangsung sampai {next} pukul {time}.",
     ]
 }

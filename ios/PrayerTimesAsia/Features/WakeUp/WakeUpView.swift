@@ -273,6 +273,7 @@ private struct AlertsMainList: View {
                 TestAlertSection().lookRows(look)
                 EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
                 AwayReminderSection().lookRows(look)
+                EndReminderSection().lookRows(look)
             }
             Group {
                 NextAlarmSection().lookRows(look)
@@ -1560,6 +1561,33 @@ private struct AwayReminderSection: View {
     }
 }
 
+
+/// "Before time ends": one quiet reminder per prayer, Off until chosen.
+private struct EndReminderSection: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Section {
+            ForEach(EndReminder.prayers) { prayer in
+                Picker(prayer.name(model.naming), selection: Binding(
+                    get: { model.prefs.endMinutes[prayer.rawValue] ?? 0 },
+                    set: { m in
+                        model.prefs.endMinutes[prayer.rawValue] = m
+                        if m > 0 { Task { await askForAlerts() } }
+                    })) {
+                    Text(W("common.off")).tag(0)
+                    ForEach(EndReminder.choices(for: prayer), id: \.self) { m in
+                        Text(prayer == .isha ? W("alerts.endBeforeSubuh", ["name": Prayer.fajr.name(model.naming)]) : W("early.min", ["n": m])).tag(m)
+                    }
+                }
+                .pickerStyle(.menu)
+            }
+        } header: {
+            Text(W("alerts.endReminder"))
+        } footer: {
+            Text(W("alerts.endReminderSub"))
+        }
+    }
+}
 
 /// Switches in Calm Gold use the light gold fill, not the deep gold used for small words.
 private struct LookSwitch: ViewModifier {

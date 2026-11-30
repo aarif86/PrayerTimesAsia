@@ -1063,27 +1063,43 @@ final class AppModel {
         let anyEarly = atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 })
         let onTime = prefs.notificationsEnabled
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
+        let endOn = prefs.endMinutes.values.contains { $0 > 0 }
         let jumuah = prefs.jumuahReminderMinutes
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
-        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + (nudges ? 4 : 0) + (jumuah > 0 ? 1 : 0)
+        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
         let days = max(2, min(12, 60 / max(perDay, 1)))
         for offset in -1..<days {
             guard let pd = day(containing: noon(.now, plus: offset)) else { continue }
-            if nudges, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
-                for w in PrayerWindow.windows(of: pd, next: next) where prefs.notifyPrayers.contains(w.prayer) {
+            if nudges || endOn, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
+                for w in PrayerWindow.windows(of: pd, next: next) {
+                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
+                    let id = "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge"
                     // Already ticked or excused: no nudge (ticking reschedules).
+                    let ticked = prefs.trackerEnabled && !trackerPaused && (isPrayed(w.prayer, on: w.start) || isExcused(w.start))
+                    let chosen = prefs.endMinutes[w.prayer.rawValue] ?? 0
+                    if chosen > 0 {
+                        // "Before time ends": the person's own choice. It stands in for the tracker nudge, so there is one alert, not two.
+                        guard let left = EndReminder.left(w, minutes: chosen), !ticked else { continue }
+                        let at = w.end.addingTimeInterval(Double(-left) * 60)
+                        alerts.append(.init(
+                            id: id,
+                            title: W("notify.nudgeTitle", ["name": name, "n": left]),
+                            body: W("notify.endBody", ["name": name, "next": EndReminder.next(w.prayer).name(naming, isFriday: false), "time": formatted(w.end)]),
+                            fireDate: at, silent: isSilent(at, prayer: w.prayer)))
+                        continue
+                    }
+                    guard nudges, prefs.notifyPrayers.contains(w.prayer) else { continue }
                     if isPrayed(w.prayer, on: w.start) || isExcused(w.start) { continue }
                     // Open until Subuh: a nudge then would only disturb sleep.
                     if w.prayer == .isha { continue }
                     let at = w.nudgeAt
-                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
                     let left = Int((w.end.timeIntervalSince(at) / 60).rounded())
                     alerts.append(.init(
-                        id: "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge",
+                        id: id,
                         title: W("notify.nudgeTitle", ["name": name, "n": left]),
                         body: W("notify.nudgeBody", ["name": name, "time": formatted(w.end)]),
                         fireDate: at, silent: isSilent(at, prayer: w.prayer)))
