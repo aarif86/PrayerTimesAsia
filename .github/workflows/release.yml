@@ -112,7 +112,7 @@ jobs:
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pyjwt cryptography
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
           python3 - <<'PY'
           import os, time, json, base64, urllib.request, urllib.parse, jwt
           key = base64.b64decode(os.environ["APPLE_API_KEY_BASE64"]).decode()
