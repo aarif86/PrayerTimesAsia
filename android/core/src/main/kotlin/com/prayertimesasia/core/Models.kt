@@ -281,6 +281,8 @@ data class Preferences(
     val azanFull: Boolean = false,
     /** Which azan voice plays (app Azan.kt). Defaults to Al-Aqsa. */
     val azanVoice: String = "aqsa",
+    /** Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done. */
+    val azanAqsaDefault: Boolean = true,
 
     val musafirThresholdKm: Double = 81.0,
     /** Pinned JAKIM zone; null = nearest to where you are. */
@@ -452,12 +454,17 @@ data class Preferences(
 
     companion object {
         fun decode(text: String?): Preferences =
-            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
+            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it).moveAsimToAqsa(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
 
         /** Saved settings without the alerts choice come from before it defaulted to on: keep them Off. */
         private fun Preferences.keepOldAlertChoice(text: String): Preferences =
             if (runCatching { (CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).containsKey("notificationsEnabled") }.getOrDefault(true)) this
             else copy(notificationsEnabled = false)
+
+        /** One time: saved settings from before the move that are still on Asim go to Al-Aqsa. A pick made later sticks. */
+        private fun Preferences.moveAsimToAqsa(text: String): Preferences =
+            if (azanVoice == "asim" && runCatching { !(CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).containsKey("azanAqsaDefault") }.getOrDefault(false)) copy(azanVoice = "aqsa")
+            else this
 
         /** Times of day must be real ones and the Jumaat reminder one of the choices. */
         private fun Preferences.sane(): Preferences = copy(

@@ -74,6 +74,8 @@ export interface Preferences {
   azanFull: boolean
   /** Which azan voice plays (services/azan.ts). Defaults to Al-Aqsa. */
   azanVoice: string
+  /** Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done. */
+  azanAqsaDefault: boolean
   musafirThresholdKm: number
   jakimZoneOverride: string | null
   lastCountryCode: string | null
@@ -218,6 +220,7 @@ export const DEFAULT_PREFS: Preferences = {
   quietPrayers: [],
   azanFull: false,
   azanVoice: 'aqsa',
+  azanAqsaDefault: true,
   musafirThresholdKm: 81,
   jakimZoneOverride: null,
   lastCountryCode: null,
@@ -323,6 +326,8 @@ export function decodePreferences(raw: unknown): Preferences {
   const r = { ...(raw as Record<string, unknown>) }
   // Saved settings without this choice come from before the default changed: keep them Off.
   if (!('notificationsEnabled' in r)) r.notificationsEnabled = false
+  // One time: anyone still on Asim moves to Al-Aqsa, the new default. A pick made later sticks.
+  if (!('azanAqsaDefault' in r) && r.azanVoice === 'asim') r.azanVoice = 'aqsa'
   // Side Dial and Day Dial are retired: anyone on them moves to Centre Dial.
   if (r.todayStyle === 'list' || r.todayStyle === 'dial') r.todayStyle = 'centre'
   for (const key of Object.keys(DEFAULT_PREFS) as (keyof Preferences)[]) {
