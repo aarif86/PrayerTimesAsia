@@ -55,6 +55,8 @@ export interface Preferences {
   appLanguageOverride: AppLanguage | null
   use24Hour: boolean
   hijriAdjustment: number
+  /** "Match my masjid": minutes per prayer, only used where times are calculated on the device. */
+  prayerNudge: Partial<Record<Prayer, number>>
   notificationsEnabled: boolean
   notifyPrayers: Prayer[]
   /** Minutes before each chosen prayer for "Reminder before prayer"; 0 = off. Separate from the alert at the time itself. */
@@ -198,6 +200,7 @@ export const DEFAULT_PREFS: Preferences = {
   appLanguageOverride: null,
   use24Hour: false,
   hijriAdjustment: 0,
+  prayerNudge: {},
   // New installs are told when each prayer begins. Alerts only go out once the browser or phone allows them.
   notificationsEnabled: true,
   notifyPrayers: [...OBLIGATORY],

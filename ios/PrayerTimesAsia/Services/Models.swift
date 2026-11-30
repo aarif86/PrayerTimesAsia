@@ -288,6 +288,8 @@ struct Preferences: Codable, Equatable, Sendable {
     /// A new install follows the phone's own clock setting; after that it is the user's choice.
     var use24Hour = Preferences.phoneUses24Hour
     var hijriAdjustment = 0
+    /// "Match my masjid": minutes by prayer name, only used where times are calculated on the phone (Nudge.swift).
+    var prayerNudge: [String: Int] = [:]
 
     // New installs are told when each prayer begins; alerts only go out once the phone allows them.
     var notificationsEnabled = true
@@ -512,6 +514,7 @@ struct Preferences: Codable, Equatable, Sendable {
         appLanguageOverride = v(.appLanguageOverride, d.appLanguageOverride)
         use24Hour = v(.use24Hour, d.use24Hour)
         hijriAdjustment = v(.hijriAdjustment, d.hijriAdjustment)
+        prayerNudge = Nudge.clean(v(.prayerNudge, d.prayerNudge))
         // Saved settings without this choice come from before it defaulted to on: keep them Off.
         notificationsEnabled = v(.notificationsEnabled, false)
         notifyPrayers = v(.notifyPrayers, d.notifyPrayers)

@@ -1,4 +1,5 @@
 import type { Coordinates, PrayerDay } from './engine'
+import { fajrAsCalculated } from './nudge'
 import { solarNoon, timeWhenAltitude } from './falak'
 
 /** The extra times behind "Show more" on the Prayer screen. */
@@ -31,7 +32,7 @@ const roundUp = (ms: number) => Math.ceil(ms / 60_000) * 60_000
  */
 export function computeBlessed(day: PrayerDay, nextDay: PrayerDay, c: Coordinates, ramadan: boolean): [BlessedTime, number][] {
   const out: [BlessedTime, number][] = []
-  if (ramadan) out.push(['imsak', day.times.fajr - 10 * 60_000])
+  if (ramadan) out.push(['imsak', fajrAsCalculated(day) - 10 * 60_000])
   const noon = solarNoon(day.year, day.month, day.day, c.longitude)
   const dhuha = timeWhenAltitude(4.5, noon, c, false)
   if (dhuha != null) out.push(['dhuha', roundUp(Math.max(dhuha, day.times.sunrise))])

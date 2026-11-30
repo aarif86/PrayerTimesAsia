@@ -444,6 +444,29 @@ private struct PrayerTimesPage: View {
                 Text(W("settings.calcFootShort"))
             }
 
+            if model.nudgeAvailable {
+                Section {
+                    ForEach(Nudge.prayers) { prayer in
+                        let value = model.prefs.prayerNudge[prayer.rawValue] ?? 0
+                        Stepper(value: Binding(
+                            get: { model.prefs.prayerNudge[prayer.rawValue] ?? 0 },
+                            set: { model.prefs.prayerNudge = Nudge.clean(model.prefs.prayerNudge.merging([prayer.rawValue: $0]) { $1 }) }
+                        ), in: -Nudge.maxMinutes...Nudge.maxMinutes) {
+                            LabeledContent(prayer.name(model.naming),
+                                           value: value == 0 ? W("nudge.zero") : W("nudge.min", ["n": Nudge.label(value)]))
+                        }
+                        .accessibilityLabel(prayer.name(model.naming))
+                    }
+                    if !model.prefs.prayerNudge.isEmpty {
+                        Button(W("nudge.reset")) { model.prefs.prayerNudge = [:] }
+                    }
+                } header: {
+                    Text(W("nudge.title"))
+                } footer: {
+                    Text(W("nudge.foot"))
+                }
+            }
+
             Section {
                 Stepper(value: $model.prefs.hijriAdjustment, in: -2...2) {
                     LabeledContent(W("settings.hijriDate"),
@@ -779,6 +802,7 @@ private struct PrivacyPage: View {
 
 private struct HelpPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var showGuide = false
 
     var body: some View {
@@ -790,10 +814,12 @@ private struct HelpPage: View {
                 Link(destination: SettingsLinks.faq) {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
                 }
-                Link(destination: SettingsLinks.verify) {
+                Button {
+                    model.usageAction("tapVerify")
+                    openURL(SettingsLinks.verify)
+                } label: {
                     Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
                 }
-                .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapVerify") })
             } footer: {
                 Text(W("phone.settings.quickGuide"))
             }
@@ -830,6 +856,7 @@ private struct PicksPage: View {
 
 struct AboutPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     var body: some View {
         Form {
             Section {
@@ -845,8 +872,10 @@ struct AboutPage: View {
                 Text(W("phone.settings.builtAsia"))
             }
             Section {
-                Link(W("settings.joinTimekeepers"), destination: SettingsLinks.join)
-                    .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapJoin") })
+                Button(W("settings.joinTimekeepers")) {
+                    model.usageAction("tapJoin")
+                    openURL(SettingsLinks.join)
+                }
                 Link(W("settings.instagram"), destination: SettingsLinks.instagram)
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {

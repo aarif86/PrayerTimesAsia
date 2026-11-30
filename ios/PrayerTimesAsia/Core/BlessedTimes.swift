@@ -41,7 +41,7 @@ enum BlessedTime: String, CaseIterable, Identifiable, Sendable {
     static func compute(day: PrayerDay, nextDay: PrayerDay, coordinates: Coordinates,
                         isRamadan: Bool) -> [(BlessedTime, Date)] {
         var out: [(BlessedTime, Date)] = []
-        if isRamadan { out.append((.imsak, day.time(.fajr).addingTimeInterval(-10 * 60))) }
+        if isRamadan { out.append((.imsak, day.fajrAsCalculated.addingTimeInterval(-10 * 60))) }
         let noon = Falak.solarNoon(year: day.year, month: day.month, day: day.day, longitude: coordinates.longitude)
         if let dhuha = Falak.time(whenAltitude: 4.5, from: noon, coordinates: coordinates, afternoon: false) {
             out.append((.dhuha, roundUp(max(dhuha, day.time(.sunrise)))))

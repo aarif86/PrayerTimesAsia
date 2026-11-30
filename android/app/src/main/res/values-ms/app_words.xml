@@ -1261,6 +1261,17 @@
     <string name="source_kindExplainFormula" formatted="false">Dikira pada peranti anda dengan kaedah yang diterbitkan oleh pihak berkuasa itu sendiri. Ia mungkin berbeza seminit dua daripada jadual cetakannya.</string>
     <string name="source_kindExplainCalculated" formatted="false">Dikira pada peranti anda dengan kaedah antarabangsa yang digunakan secara meluas, kerana tiada jadual rasmi di sini untuk digunakan oleh aplikasi. Masjid setempat anda mungkin berbeza beberapa minit.</string>
     <string name="source_kindExplainMasjid" formatted="false">Daripada jadual masjid anda sendiri.</string>
+    <string name="source_line_published" formatted="false">Waktu daripada {authority}, jadual {year}</string>
+    <string name="source_line_worked" formatted="false">Dikira dengan kaedah {authority}</string>
+    <string name="source_line_masjid" formatted="false">Waktu daripada {authority}</string>
+    <string name="nudge_title" formatted="false">Padankan dengan masjid saya</string>
+    <string name="nudge_foot" formatted="false">Hanya jika masjid setempat anda berbeza daripada waktu yang dikira ini. Penggera dan kiraan detik mengikutinya. Imsak dan terbit matahari tidak berubah. Sentiasa ikut pihak berkuasa agama setempat.</string>
+    <string name="nudge_min" formatted="false">{n} minit</string>
+    <string name="nudge_zero" formatted="false">Seperti dikira</string>
+    <string name="nudge_earlier" formatted="false">{name} awal seminit</string>
+    <string name="nudge_later" formatted="false">{name} lewat seminit</string>
+    <string name="nudge_line" formatted="false">{name} {n} minit, ditetapkan oleh anda</string>
+    <string name="nudge_reset" formatted="false">Pulihkan semua seperti dikira</string>
     <string name="source_selangor2027" formatted="false">Selangor bertukar kepada sembilan jadual daerah pada 1 Januari 2027. JAKIM belum menerbitkan kod zon baharu, jadi buat masa ini waktu ini mengikut zon lama dan mungkin berbeza beberapa minit daripada masjid anda. Kami akan mengemas kini aplikasi apabila JAKIM menerbitkannya. Sentiasa ikut masjid dan pihak berkuasa agama setempat anda.</string>
     <string name="travel_sourceTitle" formatted="false">Anda berada di luar {country}</string>
     <string name="travel_sourceBody" formatted="false">Anda memilih {method} dalam Tetapan, jadi waktu anda masih mengikut {country}. Di sini waktu dikira dengan formulanya, bukan dibaca daripada jadual yang diterbitkan. Ikut tempat anda berada, atau kekalkan jika itu yang anda maksudkan.</string>
@@ -1759,6 +1770,28 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="alerts_nfTitle" formatted="false">Makluman tidak berbunyi?</string>
+    <string name="alerts_nfCardSub" formatted="false">Hantar ujian sebenar, ketahui puncanya dan dapatkan penyelesaiannya. Ketika senyap atau dalam Fokus, hanya penggera yang berbunyi.</string>
+    <string name="alerts_nfStep1" formatted="false">Hantar ujian sebenar</string>
+    <string name="alerts_nfStep1Sub" formatted="false">Kami hantar ujian dalam beberapa saat. Kunci telefon anda dahulu, seperti ketika waktu solat tiba.</string>
+    <string name="alerts_nfDidSee" formatted="false">Adakah anda nampak notifikasi itu?</string>
+    <string name="alerts_nfDidHear" formatted="false">Adakah anda mendengar bunyinya?</string>
+    <string name="alerts_nfYes" formatted="false">Ya</string>
+    <string name="alerts_nfNo" formatted="false">Tidak</string>
+    <string name="alerts_nfAllGood" formatted="false">Semuanya baik. Makluman anda akan sampai seperti ini.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Tiada yang muncul. Notifikasi atau Fokus mungkin menahannya. Betulkan baris di bawah, kemudian hantar ujian sekali lagi.</string>
+    <string name="alerts_nfNoSound" formatted="false">Tiada bunyi. Suis tepi mungkin pada senyap, dan notifikasi senyap ketika itu. Pilih Penggera untuk solat yang anda mesti dengar, kerana penggera berbunyi walaupun senyap.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Jadikan {name} penggera</string>
+    <string name="alerts_nfRunway" formatted="false">Makluman dirancang sehingga {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Buka aplikasi sebelum itu dan ia dirancang semula.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Buka aplikasi sekarang supaya makluman anda terus sampai.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Teruskan makluman solat anda</string>
+    <string name="alerts_nfTopupBody" formatted="false">Buka Prayer Times Asia sekali supaya makluman anda dirancang semula.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Hantar ujian sebenar, ketahui puncanya dan dapatkan penyelesaiannya. Ketika senyap atau Jangan Ganggu, hanya penggera yang berbunyi.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Tiada yang muncul. Notifikasi, Jangan Ganggu atau penjimatan bateri mungkin menahannya. Betulkan baris di bawah, kemudian hantar ujian sekali lagi.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">Tiada bunyi. Telefon anda mungkin pada senyap atau Jangan Ganggu, atau bunyi dimatikan untuk makluman aplikasi ini. Pilih Penggera untuk solat yang anda mesti dengar, kerana penggera berbunyi walaupun senyap.</string>
+    <string name="alerts_nfChannelOff" formatted="false">Satu jenis makluman dimatikan</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">Dalam tetapan telefon untuk aplikasi ini, makluman solat atau penggera dimatikan. Hidupkannya semula.</string>
     <string name="alerts_endReminder" formatted="false">Sebelum waktu tamat</string>
     <string name="alerts_endReminderSub" formatted="false">Satu makluman senyap sebelum waktu solat ini tamat. Tiada azan, tiada penggera.</string>
     <string name="alerts_endBeforeSubuh" formatted="false">30 minit sebelum {name}</string>

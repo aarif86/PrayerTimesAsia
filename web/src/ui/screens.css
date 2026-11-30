@@ -927,7 +927,8 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12 .more-link { display: flex; justify-content: center; align-items: center; gap: 4px; width: 100%; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); }
 .v12 .syuruk-hadith { padding: 0 12px 8px; }
 .v12 .source-line { align-self: center; font-size: 15px; color: var(--fg3); text-align: center; min-height: 44px; margin-top: -8px; }
-.v12 .source-line b { color: var(--accent); font-weight: 700; }
+.v12 .source-line { color: var(--fg2); }
+.v12 .source-line .nudge-note { display: block; font-size: 13px; color: var(--accent); font-weight: 600; }
 /* Tab bar: the current tab in the accent colour */
 .tabbar button { color: var(--fg2); }
 .tabbar button[aria-current="page"] { background: none; color: var(--accent); font-weight: 700; }

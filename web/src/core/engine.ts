@@ -27,6 +27,8 @@ export interface PrayerDay {
   alternateSource?: string
   /** The official feed carries five prayers; Syuruk then comes from the calculation. */
   sunriseCalculated?: boolean
+  /** Minutes the person moved a prayer to match their masjid (core/nudge.ts). Only on calculated times. */
+  nudged?: Partial<Record<Prayer, number>>
 }
 
 export const ordered = (day: PrayerDay) => PRAYERS.map((p) => ({ prayer: p, time: day.times[p] }))

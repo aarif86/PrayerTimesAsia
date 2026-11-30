@@ -270,7 +270,6 @@ private struct AlertsMainList: View {
             Group {
                 GuideEntrySection(path: $path).lookRows(look)
                 CheckCardSection(path: $path).lookRows(look)
-                TestAlertSection().lookRows(look)
                 EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
                 AwayReminderSection().lookRows(look)
                 EndReminderSection().lookRows(look)
@@ -402,10 +401,10 @@ private struct CheckCardSection: View {
         Section {
             Button { path.append(.check) } label: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(W("phone.alerts.silentFocus"), systemImage: "bell.badge")
+                    Label(W("alerts.nfTitle"), systemImage: "bell.badge")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text(W("phone.alerts.silentSub"))
+                    Text(W("alerts.nfCardSub"))
                         .font(.footnote).foregroundStyle(.secondary)
                     Text(W("alerts.checkPhone"))
                         .font(.footnote.weight(.bold))
@@ -419,40 +418,6 @@ private struct CheckCardSection: View {
             .buttonStyle(.plain)
         }
     }
-}
-
-/// "Check that it works": one tap sends a sample alert about 3 seconds later.
-private struct TestAlertSection: View {
-    @Environment(\.look) private var look
-    @Environment(AppModel.self) private var model
-    @State private var result: Bool?
-
-    var body: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(W("test.title")).font(.subheadline.weight(.semibold))
-                Text(W("phone.alerts.sampleSoon"))
-                    .font(.footnote).foregroundStyle(.secondary)
-                Button {
-                    Task { result = await send() }
-                } label: {
-                    Text(W("settings.testAlert"))
-                        .font(.footnote.weight(.bold))
-                        .padding(.horizontal, 14).padding(.vertical, 12)
-                        .frame(minHeight: 44)
-                        .background(Capsule().fill(look.palette.btn))
-                        .foregroundStyle(look.palette.onBtn)
-                }
-                .buttonStyle(.plain)
-                if let result {
-                    Text(result ? W("phone.alerts.testComing") : W("phone.alerts.notAllowedIphone"))
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-            }
-        }
-    }
-
-    private func send() async -> Bool { await sendSampleAlert(model: model) }
 }
 
 /// Set for all prayers: one level and an optional early reminder, applied to the five prayers.
@@ -1346,6 +1311,12 @@ private struct CheckPhonePage: View {
         let notifyCount = Prayer.obligatory.filter { model.prefs.alertMode($0) == .notify }.count
         Form {
             Section {
+                TestStep()
+            }.lookRows(look)
+            if NotificationScheduler.plannedUntil != nil {
+                Section { RunwayRow() }.lookRows(look)
+            }
+            Section {
                 switch notifications {
                 case .authorized, .provisional, .ephemeral:
                     CheckRow(ok: true, title: W("alerts.allowed"))
@@ -1599,4 +1570,92 @@ private struct LookSwitch: ViewModifier {
 
 private extension View {
     func lookSwitch() -> some View { modifier(LookSwitch()) }
+}
+
+// MARK: - The real test and the runway
+
+/// Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix.
+private struct TestStep: View {
+    @Environment(\.look) private var look
+    @Environment(AppModel.self) private var model
+    /// nil before the test, true once it is on its way, false when the phone does not allow alerts.
+    @State private var sent: Bool?
+    @State private var saw: Bool?
+    @State private var heard: Bool?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(W("alerts.nfStep1")).font(.subheadline.weight(.semibold))
+            Text(W("alerts.nfStep1Sub")).font(.footnote).foregroundStyle(.secondary)
+            Button {
+                saw = nil; heard = nil
+                Task { sent = await sendSampleAlert(model: model) }
+            } label: {
+                Text(W("settings.testAlert"))
+                    .font(.footnote.weight(.bold))
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .frame(minHeight: 44)
+                    .background(Capsule().fill(look.palette.btn))
+                    .foregroundStyle(look.palette.onBtn)
+            }
+            .buttonStyle(.plain)
+            if sent == false {
+                CheckRow(ok: false, title: W("phone.alerts.notAllowedIphone"))
+            }
+            if sent == true {
+                question(W("alerts.nfDidSee"), answer: $saw)
+                if saw == false {
+                    CheckRow(ok: false, title: W("alerts.nfNoBanner"))
+                }
+                if saw == true {
+                    question(W("alerts.nfDidHear"), answer: $heard)
+                }
+                if heard == true {
+                    CheckRow(ok: true, title: W("alerts.nfAllGood"))
+                }
+                if heard == false {
+                    CheckRow(ok: false, title: W("alerts.nfNoSound"),
+                             button: W("alerts.nfMakeAlarm", ["name": Prayer.fajr.name(model.naming)])) {
+                        applyAlertMode(.alarm, .fajr, model: model)
+                    }
+                }
+            }
+        }
+    }
+
+    private func question(_ text: String, answer: Binding<Bool?>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(text).font(.body.weight(.semibold))
+            HStack(spacing: 8) {
+                choice(W("alerts.nfYes"), on: answer.wrappedValue == true) { answer.wrappedValue = true }
+                choice(W("alerts.nfNo"), on: answer.wrappedValue == false) { answer.wrappedValue = false }
+            }
+        }
+        .padding(.top, 6)
+    }
+
+    private func choice(_ title: String, on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.footnote.weight(.bold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Capsule().fill(on ? look.palette.btn : Color.secondary.opacity(0.15)))
+                .foregroundStyle(on ? look.palette.onBtn : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// How far ahead the phone has alerts waiting. iPhone holds 64 and has no background refresh, so
+/// this is the honest answer to "will they stop?".
+private struct RunwayRow: View {
+    var body: some View {
+        if let until = NotificationScheduler.plannedUntil {
+            let low = until.timeIntervalSinceNow < 2 * 86_400
+            let date = until.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+            CheckRow(ok: !low, title: W("alerts.nfRunway", ["date": date]),
+                     detail: low ? W("alerts.nfRunwayLow") : W("alerts.nfRunwayOk"))
+        }
+    }
 }
