@@ -16,13 +16,17 @@ settings:
 
 targets:
   PrayerTimesAsia:
+    # The Mac App Store needs a category in the Info.plist.
+    info:
+      path: Generated/Info.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.reference
     settings:
       base:
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MacEntitlements/App.entitlements
         # Names of the Mac profiles that tools/mac_signing.py makes for one release build.
         # Empty everywhere else (the trial build is unsigned).
         "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "${MAC_APP_PROFILE}"
-        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
     dependencies:
       - target: MacMenuBar
         embed: true
