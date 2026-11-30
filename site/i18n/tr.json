@@ -480,5 +480,7 @@
   "Is there a Windows app?": "Windows uygulaması var mı?",
   "Yes. It is free on the Microsoft Store. It shows the next prayer and the time left by your clock, and keeps your alerts and azan on time even when the window is closed. On a Mac, you can use the web app for now.": "Evet. Microsoft Store'da ücretsiz. Saatinizin yanında sıradaki namazı ve kalan süreyi gösterir, pencere kapalı olsa bile uyarıları ve ezanı vaktinde tutar. Mac'te şimdilik web uygulamasını kullanabilirsiniz.",
   "Windows": "Windows",
-  "Mac": "Mac"
+  "Mac": "Mac",
+  "Open in your browser": "Tarayıcınızda açın",
+  "Web app, iPhone, Android and Windows. Free on all four.": "Web uygulaması, iPhone, Android ve Windows. Dördünde de ücretsiz."
 }

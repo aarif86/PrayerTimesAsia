@@ -480,5 +480,7 @@
   "Is there a Windows app?": "Y a-t-il une appli Windows ?",
   "Yes. It is free on the Microsoft Store. It shows the next prayer and the time left by your clock, and keeps your alerts and azan on time even when the window is closed. On a Mac, you can use the web app for now.": "Oui. Elle est gratuite sur le Microsoft Store. Elle affiche la prochaine prière et le temps restant près de votre horloge, et garde vos alertes et l'azan à l'heure, même fenêtre fermée. Sur Mac, vous pouvez utiliser l'appli web pour l'instant.",
   "Windows": "Windows",
-  "Mac": "Mac"
+  "Mac": "Mac",
+  "Open in your browser": "Ouvrir dans votre navigateur",
+  "Web app, iPhone, Android and Windows. Free on all four.": "Appli web, iPhone, Android et Windows. Gratuit sur les quatre."
 }

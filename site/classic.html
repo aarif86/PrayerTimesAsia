@@ -243,6 +243,14 @@
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
+<style>    .web-badge { display: inline-flex; align-items: center; gap: 10px; height: 52px; box-sizing: border-box; padding: 0 16px 0 12px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; text-decoration: none; }
+    .web-badge svg { width: 28px; height: 28px; flex: none; }
+    .web-badge small { display: block; font-size: 0.64rem; font-weight: 500; line-height: 1.1; }
+    .web-badge b { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+    .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero-badges img { height: 52px; width: auto; display: block; }
+    .hero-badges .play { height: 76px; margin: -12px -12px -12px -12px; }
+</style>
 </head>
 <body>
 
@@ -489,7 +497,7 @@
         <div class="card">
           <h3>Any phone or computer</h3>
           <p>Open the web app in your browser and allow location. On a phone, use Share, then Add to Home Screen, to keep it like an app.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="app/">Open the web app</a></div>
+          <div class="btns"><a class="web-badge" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><small>Open in your browser</small><b>Web app</b></span></a></div>
         </div>
         <div class="card">
           <h3>iPhone</h3>

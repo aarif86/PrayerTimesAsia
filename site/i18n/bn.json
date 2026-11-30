@@ -480,5 +480,7 @@
   "Is there a Windows app?": "উইন্ডোজের অ্যাপ আছে কি?",
   "Yes. It is free on the Microsoft Store. It shows the next prayer and the time left by your clock, and keeps your alerts and azan on time even when the window is closed. On a Mac, you can use the web app for now.": "হ্যাঁ। এটি Microsoft Store-এ বিনামূল্যে। এটি ঘড়ির পাশে পরবর্তী নামাজ ও বাকি সময় দেখায় এবং উইন্ডো বন্ধ থাকলেও অ্যালার্ট ও আজান ঠিক সময়ে রাখে। ম্যাকে আপাতত ওয়েব অ্যাপ ব্যবহার করতে পারেন।",
   "Windows": "Windows",
-  "Mac": "Mac"
+  "Mac": "Mac",
+  "Open in your browser": "আপনার ব্রাউজারে খুলুন",
+  "Web app, iPhone, Android and Windows. Free on all four.": "ওয়েব অ্যাপ, আইফোন, অ্যান্ড্রয়েড ও উইন্ডোজ। চারটিতেই বিনামূল্যে।"
 }
