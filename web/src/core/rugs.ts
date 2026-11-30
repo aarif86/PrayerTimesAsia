@@ -53,3 +53,54 @@ export function rugProgress(totalThreads: number): RugProgress {
 export function rugAt(order: RugInfo[], index: number): RugInfo | null {
   return order.length ? order[index % order.length] : null
 }
+
+// MARK: Ramadan editions
+//
+// Ramadan rugs are not woven thread by thread. A user picks one to work toward, and it is
+// unlocked only on the last day of Ramadan, like an achievement. A day counts when all five
+// prayers are ticked (on time or made up) or it is a rest day (haid, nifas). Nothing here
+// ever shames a miss: a user who falls short simply sees no new rug.
+
+/** Days of Ramadan that must count to earn the rug (of 29 or 30). One easy number to change. */
+export const RAMADAN_REQUIRED_DAYS = 20
+
+/** From this Ramadan night on, the pick is locked in, so nobody swaps rugs at the finish line. */
+export const RAMADAN_PICK_LOCK_NIGHT = 21
+
+export interface RamadanRugState {
+  /** Hijri year as text, the key for picks and earned rugs ("1448"). */
+  year: string
+  /** Days of this Ramadan that count so far. */
+  counted: number
+  /** Days needed. */
+  required: number
+  /** Day keys of this Ramadan. */
+  days: string[]
+  /** The last day of Ramadan, when the rug unlocks. */
+  lastDay: string
+  /** Today is the last day or later, so it can be settled. */
+  ended: boolean
+  /** The pick may still be changed. */
+  canPick: boolean
+  /** Rug id picked for this year, or null. */
+  pick: string | null
+  /** Rug id earned this year, or null. */
+  earned: string | null
+}
+
+/** Does a day count toward the Ramadan rug. Rest days always count. */
+export function ramadanDayCounts(prayed: number, excused: boolean): boolean {
+  return excused || prayed >= THREADS_PER_DAY
+}
+
+export function countRamadanDays(days: string[], today: string, dayInfo: (key: string) => { prayed: number; excused: boolean }): number {
+  return days.filter((k) => k <= today && (() => { const d = dayInfo(k); return ramadanDayCounts(d.prayed, d.excused) })()).length
+}
+
+/** Rug to grant when Ramadan ends: the pick, if it was made and enough days counted. Never grants twice. */
+export function ramadanGrant(s: Pick<RamadanRugState, 'ended' | 'counted' | 'required' | 'pick' | 'earned'>): string | null {
+  return s.ended && !s.earned && s.pick && s.counted >= s.required ? s.pick : null
+}
+
+/** Ramadan rugs, in the order they were dropped in. */
+export function ramadanRugs(all: RugInfo[]): RugInfo[] { return all.filter((r) => r.ramadan) }

@@ -21,6 +21,11 @@
       "file": "sacred-sanctuary",
       "name": "The Sacred Sanctuary",
       "note": "Makkah, Ramadan special"
+    },
+    {
+      "file": "city-of-light",
+      "name": "Madinah City of Light",
+      "note": "Madinah, Ramadan edition"
     }
   ]
 }

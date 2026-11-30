@@ -95,6 +95,10 @@ export interface Preferences {
   prayedAt: Record<string, Partial<Record<Prayer, number>>>
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
+  /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
+  ramadanPicks: Record<string, string>
+  /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
+  ramadanEarned: Record<string, string>
   /** Show that time after the tick. Off keeps just the tick. */
   trackerShowTime: boolean
   /** The Subuh alarm; null = off. On the web it rings only while the app is open (or through the calendar file). */
@@ -229,6 +233,8 @@ export const DEFAULT_PREFS: Preferences = {
   trackerPausedSince: null,
   prayedAt: {},
   rugArchived: 0,
+  ramadanPicks: {},
+  ramadanEarned: {},
   trackerShowTime: true,
   wakeUp: null,
   sahurAlarm: null,

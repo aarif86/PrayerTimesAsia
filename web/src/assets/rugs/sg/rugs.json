@@ -1,8 +1,8 @@
 {
   "country": "SG",
   "rugs": [
-    { "file": "marina-bay", "name": "Marina Bay", "note": "Marina Bay" },
     { "file": "heritage", "name": "Heritage", "note": "Masjid Sultan" },
+    { "file": "marina-bay", "name": "Marina Bay", "note": "Marina Bay" },
     { "file": "garden-city", "name": "Garden City", "note": "Garden City" }
   ]
 }

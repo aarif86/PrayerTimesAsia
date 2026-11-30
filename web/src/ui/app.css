@@ -450,3 +450,8 @@ input, select, textarea { font: inherit; color: inherit; }
 .rug-view .rug-close { position: absolute; top: calc(var(--safe-top) + 14px); right: 14px; }
 .rug-view .rug { box-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
 @media (prefers-reduced-motion: reduce) { .rug-woven, .rug-weft, .rug-bar i, .tracker-ring .seg { transition: none; } }
+.rug-ramadan h3 { margin: 0 0 6px; font-size: 17px; }
+.rug-ramadan p { margin: 6px 0; }
+.rug-choice { border-radius: 10px; padding: 4px; border: 2px solid transparent; }
+.rug-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.rug-choice:disabled { opacity: .5; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
+import { countRamadanDays, ramadanDayCounts, ramadanGrant, RAMADAN_REQUIRED_DAYS, buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
 import { decodePreferences } from '../src/services/prefs'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -57,5 +57,29 @@ describe('Prayer rugs', () => {
         expect(b.subarray(8, 12).toString()).toBe('WEBP')
       }
     }
+  })
+  it('counts a Ramadan day when all five are prayed or it is a rest day', () => {
+    expect(ramadanDayCounts(5, false)).toBe(true)
+    expect(ramadanDayCounts(4, false)).toBe(false)
+    expect(ramadanDayCounts(0, true)).toBe(true)
+    const days = ['2027-02-09', '2027-02-10', '2027-02-11', '2027-02-12']
+    const info = (k: string) => ({ '2027-02-09': { prayed: 5, excused: false }, '2027-02-10': { prayed: 2, excused: false }, '2027-02-11': { prayed: 0, excused: true }, '2027-02-12': { prayed: 5, excused: false } }[k]!)
+    expect(countRamadanDays(days, '2027-02-11', info)).toBe(2)
+    expect(countRamadanDays(days, '2027-02-12', info)).toBe(3)
+  })
+  it('unlocks the picked rug only at the end, only once, and only with enough days', () => {
+    const base = { ended: true, counted: RAMADAN_REQUIRED_DAYS, required: RAMADAN_REQUIRED_DAYS, pick: 'ramadan/x', earned: null }
+    expect(RAMADAN_REQUIRED_DAYS).toBe(20)
+    expect(ramadanGrant(base)).toBe('ramadan/x')
+    expect(ramadanGrant({ ...base, ended: false })).toBeNull()
+    expect(ramadanGrant({ ...base, counted: 19 })).toBeNull()
+    expect(ramadanGrant({ ...base, pick: null })).toBeNull()
+    expect(ramadanGrant({ ...base, earned: 'ramadan/x' })).toBeNull()
+  })
+  it('keeps picks and earned rugs when saved settings are read', () => {
+    const p = decodePreferences({ ramadanPicks: { '1448': 'ramadan/a' }, ramadanEarned: { '1448': 'ramadan/a' } })
+    expect(p.ramadanPicks['1448']).toBe('ramadan/a')
+    expect(p.ramadanEarned['1448']).toBe('ramadan/a')
+    expect(decodePreferences({}).ramadanPicks).toEqual({})
   })
 })

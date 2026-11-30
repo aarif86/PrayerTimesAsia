@@ -1848,4 +1848,11 @@
     <string name="rug_close" formatted="false">Tutup</string>
     <string name="tracker_todayOfFive" formatted="false">{n} daripada 5 hari ini</string>
     <string name="tracker_allFiveToday" formatted="false">Kelima-limanya hari ini. Alhamdulillah.</string>
+    <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
+    <string name="rug_ramadanPick" formatted="false">Pilih permaidani yang anda mahu peroleh pada Ramadan ini. Anda boleh menukarnya sehingga sepuluh malam terakhir.</string>
+    <string name="rug_ramadanLocked" formatted="false">Pilihan anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
+    <string name="rug_ramadanRule" formatted="false">Solat kelima-lima pada sekurang-kurangnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dikira. Permaidani anda dibuka pada hari terakhir Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} daripada {n} hari</string>
+    <string name="rug_ramadanEarned" formatted="false">Ditambah ke koleksi anda.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
 </resources>

@@ -1849,6 +1849,13 @@ extension AppWords {
         "rug.close": "Close",
         "tracker.todayOfFive": "{n} of 5 today",
         "tracker.allFiveToday": "All five today. Alhamdulillah.",
+        "rug.ramadanTitle": "Ramadan edition",
+        "rug.ramadanPick": "Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.",
+        "rug.ramadanLocked": "Your choice is set for the last ten nights.",
+        "rug.ramadanRule": "Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.",
+        "rug.ramadanProgress": "{done} of {n} days",
+        "rug.ramadanEarned": "Added to your collection.",
+        "rug.ramadanYear": "Ramadan {year}",
     ]
 
     static let msLines: [String: String] = [
@@ -3699,6 +3706,13 @@ extension AppWords {
         "rug.close": "Tutup",
         "tracker.todayOfFive": "{n} daripada 5 hari ini",
         "tracker.allFiveToday": "Kelima-limanya hari ini. Alhamdulillah.",
+        "rug.ramadanTitle": "Edisi Ramadan",
+        "rug.ramadanPick": "Pilih permaidani yang anda mahu peroleh pada Ramadan ini. Anda boleh menukarnya sehingga sepuluh malam terakhir.",
+        "rug.ramadanLocked": "Pilihan anda sudah ditetapkan untuk sepuluh malam terakhir.",
+        "rug.ramadanRule": "Solat kelima-lima pada sekurang-kurangnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dikira. Permaidani anda dibuka pada hari terakhir Ramadan.",
+        "rug.ramadanProgress": "{done} daripada {n} hari",
+        "rug.ramadanEarned": "Ditambah ke koleksi anda.",
+        "rug.ramadanYear": "Ramadan {year}",
     ]
 
     static let idLines: [String: String] = [
@@ -5549,5 +5563,12 @@ extension AppWords {
         "rug.close": "Tutup",
         "tracker.todayOfFive": "{n} dari 5 hari ini",
         "tracker.allFiveToday": "Kelimanya hari ini. Alhamdulillah.",
+        "rug.ramadanTitle": "Edisi Ramadan",
+        "rug.ramadanPick": "Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.",
+        "rug.ramadanLocked": "Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.",
+        "rug.ramadanRule": "Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.",
+        "rug.ramadanProgress": "{done} dari {n} hari",
+        "rug.ramadanEarned": "Ditambahkan ke koleksi Anda.",
+        "rug.ramadanYear": "Ramadan {year}",
     ]
 }

@@ -8,14 +8,14 @@ import { formatHijriDate, gregorianFromHijri, type HijriDate } from '../core/hij
 import { MISSED, type FastMark } from '../core/ramadanContent'
 import { endPauseLinked, fastMarkFor, pauseLinked, setFastLinked, toggleExcusedLinked } from '../core/womensDays'
 import { BUNDLED_CALENDAR, withBundled } from '../core/bundledCalendar'
-import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, publishedHijri, seasonFor, type CivilDay, type Season } from '../core/season'
+import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, publishedHijri, ramadanDays, seasonFor, type CivilDay, type Season } from '../core/season'
 import { masjidProfile, MY_MASJID_RADIUS_KM, parseMasjidLink, type MasjidLink } from '../core/masjidLink'
 import { methodWithId, type CalculationMethod } from '../core/methods'
 import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
-import { dayThreads } from '../core/rugs'
+import { countRamadanDays, dayThreads, RAMADAN_PICK_LOCK_NIGHT, RAMADAN_REQUIRED_DAYS, ramadanGrant, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
@@ -730,6 +730,45 @@ class AppStore {
     let total = this.prefs.rugArchived
     for (const k of days) { const d = this.trackerDay(k); total += dayThreads(d.prayed, d.excused) }
     return total
+  }
+
+  /**
+   * This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+   * Null outside the stretch from mid Syaaban to the first days of Syawal.
+   */
+  ramadanRug(now = this.now()): RamadanRugState | null {
+    const s = this.season(now)
+    if (s.phase === 'none' || (s.phase === 'syawal' && (s.syawalDay ?? 99) > 7)) return null
+    const days = ramadanDays(this.civil(now), (g) => this.hijriOfCivil(g)).map(civilKey)
+    if (!days.length) return null
+    const today = this.dayKey(now)
+    const year = String(s.hijri.year)
+    const lastDay = days[days.length - 1]
+    const lockedNight = s.phase !== 'syaaban' && s.phase !== 'ramadan' ? true : (s.nightTonight ?? 0) >= RAMADAN_PICK_LOCK_NIGHT
+    return {
+      year,
+      counted: countRamadanDays(days, today, (k) => this.trackerDay(k)),
+      required: RAMADAN_REQUIRED_DAYS,
+      days,
+      lastDay,
+      ended: today >= lastDay,
+      canPick: !lockedNight,
+      pick: this.prefs.ramadanPicks[year] ?? null,
+      earned: this.prefs.ramadanEarned[year] ?? null,
+    }
+  }
+
+  pickRamadanRug(rugId: string, now = this.now()): void {
+    const r = this.ramadanRug(now)
+    if (!r || !r.canPick || r.earned) return
+    this.update((p) => { p.ramadanPicks[r.year] = rugId })
+  }
+
+  /** On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time. */
+  settleRamadanRug(now = this.now()): void {
+    const r = this.ramadanRug(now)
+    const grant = r ? ramadanGrant(r) : null
+    if (r && grant) this.update((p) => { p.ramadanEarned[r.year] = grant })
   }
 
   /** The country rugs follow: home if it is set, otherwise where the app is now. */

@@ -1845,5 +1845,12 @@
   "rug.finishedCount_one": "{n} rug finished",
   "rug.close": "Close",
   "tracker.todayOfFive": "{n} of 5 today",
-  "tracker.allFiveToday": "All five today. Alhamdulillah."
+  "tracker.allFiveToday": "All five today. Alhamdulillah.",
+  "rug.ramadanTitle": "Ramadan edition",
+  "rug.ramadanPick": "Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.",
+  "rug.ramadanLocked": "Your choice is set for the last ten nights.",
+  "rug.ramadanRule": "Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.",
+  "rug.ramadanProgress": "{done} of {n} days",
+  "rug.ramadanEarned": "Added to your collection.",
+  "rug.ramadanYear": "Ramadan {year}"
 }

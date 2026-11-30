@@ -78,7 +78,8 @@ export function TrackerSheet() {
         )}
       </div>
 
-      <RugCollection threads={s.rugThreads(now)} country={s.rugCountry} />
+      <RugCollection threads={s.rugThreads(now)} country={s.rugCountry} ramadan={s.ramadanRug(now)} earned={s.prefs.ramadanEarned}
+        onPick={(id) => s.pickRamadanRug(id)} onSettle={() => s.settleRamadanRug()} />
 
       <button class="glass card log-open" onClick={() => openSheet({ kind: 'log-catchup' })}>
         <CircleCheck size={20} class="accent" /><span>{tr('log.catchTitle')}</span><ChevronRight size={18} />

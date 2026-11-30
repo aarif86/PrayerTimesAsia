@@ -1848,4 +1848,11 @@
     <string name="rug_close" formatted="false">Tutup</string>
     <string name="tracker_todayOfFive" formatted="false">{n} dari 5 hari ini</string>
     <string name="tracker_allFiveToday" formatted="false">Kelimanya hari ini. Alhamdulillah.</string>
+    <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
+    <string name="rug_ramadanPick" formatted="false">Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.</string>
+    <string name="rug_ramadanLocked" formatted="false">Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
+    <string name="rug_ramadanRule" formatted="false">Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} dari {n} hari</string>
+    <string name="rug_ramadanEarned" formatted="false">Ditambahkan ke koleksi Anda.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
 </resources>

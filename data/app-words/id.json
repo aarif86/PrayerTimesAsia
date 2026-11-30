@@ -1845,5 +1845,12 @@
   "rug.finishedCount_one": "{n} sajadah selesai",
   "rug.close": "Tutup",
   "tracker.todayOfFive": "{n} dari 5 hari ini",
-  "tracker.allFiveToday": "Kelimanya hari ini. Alhamdulillah."
+  "tracker.allFiveToday": "Kelimanya hari ini. Alhamdulillah.",
+  "rug.ramadanTitle": "Edisi Ramadan",
+  "rug.ramadanPick": "Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.",
+  "rug.ramadanLocked": "Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.",
+  "rug.ramadanRule": "Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.",
+  "rug.ramadanProgress": "{done} dari {n} hari",
+  "rug.ramadanEarned": "Ditambahkan ke koleksi Anda.",
+  "rug.ramadanYear": "Ramadan {year}"
 }
