@@ -1859,5 +1859,12 @@
   "phone.tracker.ofFiveToday": "{n} dari 5 salat, {m} diqadha",
   "phone.tracker.restDayLabel": "hari istirahat",
   "phone.tracker.thisMonthOnTime": "{n} tepat waktu",
-  "phone.tracker.viewRug": "Lihat sajadah"
+  "phone.tracker.viewRug": "Lihat sajadah",
+  "rug.ramadanTitle": "Edisi Ramadan",
+  "rug.ramadanPick": "Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.",
+  "rug.ramadanLocked": "Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.",
+  "rug.ramadanRule": "Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.",
+  "rug.ramadanProgress": "{done} dari {n} hari",
+  "rug.ramadanEarned": "Ditambahkan ke koleksi Anda.",
+  "rug.ramadanYear": "Ramadan {year}"
 }

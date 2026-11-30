@@ -1862,4 +1862,11 @@
     <string name="phone_tracker_restDayLabel" formatted="false">rest day</string>
     <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} on time</string>
     <string name="phone_tracker_viewRug" formatted="false">View rug</string>
+    <string name="rug_ramadanTitle" formatted="false">Ramadan edition</string>
+    <string name="rug_ramadanPick" formatted="false">Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.</string>
+    <string name="rug_ramadanLocked" formatted="false">Your choice is set for the last ten nights.</string>
+    <string name="rug_ramadanRule" formatted="false">Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} of {n} days</string>
+    <string name="rug_ramadanEarned" formatted="false">Added to your collection.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
 </resources>

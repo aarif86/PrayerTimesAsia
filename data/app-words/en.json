@@ -1859,5 +1859,12 @@
   "phone.tracker.ofFiveToday": "{n} of 5 prayers, {m} made up",
   "phone.tracker.restDayLabel": "rest day",
   "phone.tracker.thisMonthOnTime": "{n} on time",
-  "phone.tracker.viewRug": "View rug"
+  "phone.tracker.viewRug": "View rug",
+  "rug.ramadanTitle": "Ramadan edition",
+  "rug.ramadanPick": "Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.",
+  "rug.ramadanLocked": "Your choice is set for the last ten nights.",
+  "rug.ramadanRule": "Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.",
+  "rug.ramadanProgress": "{done} of {n} days",
+  "rug.ramadanEarned": "Added to your collection.",
+  "rug.ramadanYear": "Ramadan {year}"
 }
