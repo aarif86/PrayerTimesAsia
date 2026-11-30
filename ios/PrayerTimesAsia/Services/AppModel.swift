@@ -1166,7 +1166,8 @@ final class AppModel {
                                                 body: place.name, fireDate: $0.0, sound: .alarm(sound))
                 }
             }
-            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus)
+            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus,
+                                             topUp: (W("alerts.nfTopupTitle"), W("alerts.nfTopupBody")))
         }
         WidgetBridge.publish(self)
     }
