@@ -125,25 +125,26 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
     ) {
         when (s.style) {
             "sunpath" -> Column(
-                Modifier.fillMaxWidth().padding(start = 30.dp, end = 30.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 30.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(9.dp).clip(CircleShape).background(prayerDot(lead.prayer)))
                     Text(lead.name, look.fg, 30.sp, Modifier.padding(start = 6.dp), FontWeight.Bold, maxLines = 1)
                 }
-                Text(lead.count + " " + lead.label, look.accent, 14.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                Text(lead.count + " " + lead.label, look.accent, 14.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
                 SunPath(Lead.today(s, nowSec), nowSec, look, Modifier.fillMaxWidth().height(70.dp))
             }
             "bands" -> LeftColumn(look) {
-                Text(lead.name, Color.White, 30.sp, weight = FontWeight.Bold)
-                Text(lead.count, Color.White, 36.sp, weight = FontWeight.Bold)
-                Text(lead.label, Color.White.copy(alpha = .9f), 13.sp, weight = FontWeight.Medium)
+                Text(lead.name, Color.White, 30.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(lead.count, Color.White, 36.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(lead.label, Color.White.copy(alpha = .9f), 13.sp, weight = FontWeight.Medium, textAlign = TextAlign.Center)
             }
             "simple" -> LeftColumn(look) {
-                Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, maxLines = 1)
-                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 40.sp, weight = FontWeight.Black, maxLines = 1)
-                Text(if (lead.inWindow) lead.label else lead.count, look.fg, 34.sp, weight = FontWeight.ExtraBold, maxLines = 1)
+                Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
+                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 40.sp, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1)
+                Text(if (lead.inWindow) lead.label else lead.count, look.fg, 34.sp, weight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 1)
             }
             else -> {
                 val gold = s.style == "gold"
@@ -186,7 +187,11 @@ private fun prayerDot(prayer: String): Color = when (prayer) {
 
 @Composable
 private fun LeftColumn(look: Look, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(start = 38.dp, end = 24.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) { content() }
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 30.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) { content() }
 }
 
 @Composable
