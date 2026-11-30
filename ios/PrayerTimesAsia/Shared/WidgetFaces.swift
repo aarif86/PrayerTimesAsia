@@ -2,6 +2,15 @@ import SwiftUI
 
 /// Words every widget face shares.
 enum WidgetText {
+    /// "19m" or "1h 5m", the same words as the Prayer screen list, rounded up to the minute. The
+    /// widget gets a new picture every minute, so there are no ticking seconds.
+    static func short(_ from: Date, _ until: Date) -> String {
+        let s = max(0, Int(until.timeIntervalSince(from).rounded(.up)))
+        let minutes = max(1, (s + 59) / 60)
+        let h = minutes / 60, m = minutes % 60
+        return h > 0 ? "\(h)\(W("phone.unit.h")) \(m)\(W("phone.unit.m"))" : "\(m)\(W("phone.unit.m"))"
+    }
+
     /// "25 Nov · 15 Jumada al-Akhirah 1448".
     static func dateLine(_ s: WidgetSnapshot, date: Date, day: PrayerDay) -> String {
         let f = DateFormatter()
@@ -33,7 +42,7 @@ enum WidgetText {
 
     /// Ticks by itself between timeline entries.
     static func countdown(_ label: String, _ date: Date, _ until: Date) -> Text {
-        Text("\(label) ") + Text(timerInterval: date...max(date, until), countsDown: true).monospacedDigit()
+        Text("\(label) ") + Text(WidgetText.short(date, until)).monospacedDigit()
     }
 }
 
@@ -167,14 +176,14 @@ struct WidgetDialFace: View {
             if let until = target ?? next?.time, let lead {
                 let isNext = title != nil || lead.isNext
                 let name = title ?? snapshot.name(lead.prayer, at: lead.time)
-                let timer = Text(timerInterval: date...max(date, until), countsDown: true)
+                let timer = Text(WidgetText.short(date, until))
                 VStack(spacing: 0) {
                     Text(isNext ? "Next prayer" : "Now \(name)")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
                     timer.font(.system(size: size * 0.22, weight: .heavy, design: .rounded)).monospacedDigit()
                         .foregroundStyle(gold ? pal.acc : pal.fg)
                         .lineLimit(1).minimumScaleFactor(0.6)
-                    Text(isNext ? "until \(name)" : "left")
+                    Text(isNext ? "until \(name)" : W("today.leftLabel"))
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
                 }
                 .multilineTextAlignment(.center)
@@ -289,7 +298,7 @@ struct WidgetHeadlineFace: View {
                 Spacer(minLength: 0)
                 Text(head.title).font(.system(size: medium ? 22 : 26, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
                 Text(time).font(.system(size: medium ? 26 : 30, weight: .light, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
-                Text(timerInterval: date...max(date, head.target), countsDown: true)
+                Text(WidgetText.short(date, head.target))
                     .font(.system(size: 14, weight: .bold).monospacedDigit()).opacity(0.98)
             }
             .foregroundStyle(.white)
@@ -300,7 +309,7 @@ struct WidgetHeadlineFace: View {
                 Text(W("widget.nextPrayer")).font(.system(size: 12, weight: .medium)).foregroundStyle(pal.fg2)
                 Text(head.title).font(.system(size: medium ? 28 : 32, weight: .bold, design: .rounded)).foregroundStyle(pal.hero)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(timerInterval: date...max(date, head.target), countsDown: true)
+                Text(WidgetText.short(date, head.target))
                     .font(.system(size: medium ? 18 : 21, weight: .bold, design: .rounded).monospacedDigit())
                     .lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.horizontal, 14).padding(.vertical, 3)
