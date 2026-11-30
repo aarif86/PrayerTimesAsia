@@ -481,7 +481,7 @@ fun SelangorNote(state: AppState, now: Instant) {
 
 /**
  * The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the Location
- * card) and the small "Date looks a day off?" link that opens the Hijri correction.
+ * card). The "Date looks a day off?" fix lives in the Calendar sheet.
  */
 @Composable
 fun WrongPlaceLines(state: AppState) {
@@ -502,17 +502,6 @@ fun WrongPlaceLines(state: AppState) {
         }
     }
     if (showPlaces) AppSheet(onDismiss = { showPlaces = false }) { PlacesSheetContent(state, onDone = { showPlaces = false }) }
-}
-
-/** The small "Date looks a day off?" link. Sits with the quiet lines under the times. */
-@Composable
-fun HijriOffLink(state: AppState) {
-    var showHijri by remember { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { showHijri = true }, contentAlignment = Alignment.Center) {
-        Text(tr(R.string.today_hijriOff), style = Txt.footnote, color = Palette.secondary,
-            textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
-    }
-    if (showHijri) AppSheet(onDismiss = { showHijri = false }) { HijriFixSheetContent(state) }
 }
 
 @Composable

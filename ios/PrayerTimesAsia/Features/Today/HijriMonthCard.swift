@@ -112,17 +112,25 @@ struct HijriMonthCard: View {
             Text(note(w, authority: authority, starts: starts, first: cells.first?.g))
                 .font(.footnote).foregroundStyle(.secondary)
 
-            // A published calendar (MUIS) already gives the local dates, so there is nothing to move.
-            if !published(authority: authority, starts: starts, first: cells.first?.g) {
-            HStack {
-                Text(w.adjust).font(.subheadline)
-                Spacer()
-                Text(adj == 0 ? w.adjustNone : "\(adj > 0 ? "+" : "")\(adj) \(w.dayOff)").font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
-                Stepper(w.adjust, value: Binding(get: { model.prefs.hijriAdjustment },
-                                                  set: { model.prefs.hijriAdjustment = max(-2, min(2, $0)) }), in: -2...2)
-                    .labelsHidden()
+            // "Date looks a day off?" A published calendar (MUIS) already gives the local dates, so there is nothing to move.
+            VStack(alignment: .leading, spacing: 8) {
+                Text(W("today.hijriOff")).font(.subheadline.weight(.semibold))
+                if published(authority: authority, starts: starts, first: cells.first?.g) {
+                    Text(W("hijriFix.published")).font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    HStack {
+                        Text(W("hijriFix.note")).font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        Stepper(w.adjust, value: Binding(get: { model.prefs.hijriAdjustment },
+                                                          set: { model.prefs.hijriAdjustment = max(-2, min(2, $0)) }), in: -2...2)
+                            .labelsHidden()
+                    }
+                    Text(adj == 0 ? w.adjustNone : "\(adj > 0 ? "+" : "")\(adj) \(w.dayOff)")
+                        .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                }
             }
-            }
+            .accessibilityElement(children: .contain)
         }
         .padding(.vertical, 6)
         // Inside a List row: only the buttons themselves take taps, not the whole card.

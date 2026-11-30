@@ -93,7 +93,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines(showHijriLink: dayOffset == 0)
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             PrayerList(day: shown, now: now,
                        current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
@@ -261,7 +261,7 @@ struct TodayView: View {
             topBar(now)
             if model.showAlertsPrompt { alertsPrompt }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines(showHijriLink: dayOffset == 0)
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             dateHeader(shown)
             dial(now: now, shown: shown, current: current, next: next)
@@ -485,7 +485,7 @@ struct TodayView: View {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-                WrongPlaceLines(showHijriLink: dayOffset == 0)
+                WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
             .padding(.horizontal, Theme.gutter)
@@ -594,7 +594,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines(showHijriLink: dayOffset == 0)
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             sunDayNavigator(shown)
@@ -641,7 +641,7 @@ struct TodayView: View {
                 if model.showAlertsPrompt { alertsPrompt }
                 prayerHadith(next)
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-                WrongPlaceLines(showHijriLink: dayOffset == 0)
+                WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 sunDayNavigator(shown)
@@ -1577,12 +1577,10 @@ private struct SelangorNote: View {
 }
 
 /// The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the
-/// Location card) and the small "Date looks a day off?" link that opens the Hijri correction.
+/// Location card). The "Date looks a day off?" fix now lives in the Calendar sheet.
 private struct WrongPlaceLines: View {
     @Environment(AppModel.self) private var model
-    var showHijriLink: Bool
     @State private var showPlaces = false
-    @State private var showHijri = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -1608,15 +1606,8 @@ private struct WrongPlaceLines: View {
                     withAnimation(.easeOut(duration: 0.6)) { if model.cityNotice == city { model.dismissCityNotice() } }
                 }
             }
-            if showHijriLink {
-                Button { showHijri = true } label: {
-                    Text(W("today.hijriOff")).font(.footnote).underline().foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-            }
         }
         .sheet(isPresented: $showPlaces) { PlacesView() }
-        .sheet(isPresented: $showHijri) { HijriFixView() }
     }
 }
 
@@ -1850,7 +1841,7 @@ extension TodayView {
             if model.showAlertsPrompt { alertsPrompt }
             if lookStyle != .simple { prayerHadith(next) }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines(showHijriLink: dayOffset == 0)
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             v12DayNav(shown)
@@ -2150,7 +2141,7 @@ extension TodayView {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-                WrongPlaceLines(showHijriLink: dayOffset == 0)
+                WrongPlaceLines()
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }
             }

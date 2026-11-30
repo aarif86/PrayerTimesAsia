@@ -414,12 +414,6 @@ function CityNotice() {
   )
 }
 
-/** Small link under the Hijri date. */
-function HijriOffLink({ c }: { c: Ctx }) {
-  if (c.offset !== 0) return null
-  return <button class="hijri-off" onClick={() => openSheet({ kind: 'hijriFix' })}>{tr('today.hijriOff')}</button>
-}
-
 function ArrivalCard() {
   if (store.prefs.arrivalBannerDismissed) return null
   const profile = store.profile
@@ -728,7 +722,6 @@ function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
       </button>
       <button class="chev" aria-label={tr('today.nextDay')} onClick={() => c.setOffset(c.offset + 1)}><ChevronRight size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
     </div>
-    <HijriOffLink c={c} />
     </>
   )
 }
@@ -855,8 +848,7 @@ function BandsPage({ c }: { c: Ctx }) {
         </button>
         <button aria-label={tr('today.nextDay')} onClick={() => c.setOffset(offset + 1)}><ChevronRight size={20} strokeWidth={2.6} /></button>
       </div>
-      <HijriOffLink c={c} />
-      <div class="bands" {...swipe}>
+        <div class="bands" {...swipe}>
         {PRAYERS.map((p) => <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
           next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />)}
         {blessed.map(([b, t]) => <BlessedBand b={b} t={t} now={now} />)}

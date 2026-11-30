@@ -469,30 +469,3 @@ private fun PlaceRow(place: Place, selected: Boolean, onRemove: (() -> Unit)?, o
 
 /** For the Hijri line: "14 Jamadilawal 1448". */
 fun LocalDate.isToday(other: LocalDate) = this == other
-
-
-/** "Date looks a day off?" Moves the Hijri date by up to two days. Where the local religious authority publishes it there is nothing to move. */
-@Composable
-fun HijriFixSheetContent(state: AppState) {
-    val adj = state.prefs.hijriAdjustment
-    Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 32.dp)) {
-        Text(tr(R.string.hijriFix_title), style = Txt.headline, color = Palette.primary)
-        Spacer(Modifier.height(10.dp))
-        Text(state.resolver.hijri(state.now), style = Txt.bodySemibold, color = Palette.primary)
-        Spacer(Modifier.height(12.dp))
-        if (state.hijriIsPublished()) {
-            Text(tr(R.string.hijriFix_published), style = Txt.footnote, color = Palette.secondary)
-        } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr(R.string.settings_hijriDate), style = Txt.subheadline, color = Palette.primary, modifier = Modifier.weight(1f))
-                Text(if (adj == 0) tr(R.string.settings_sameDay) else "${if (adj > 0) "+" else ""}$adj", style = Txt.footnote, color = Palette.secondary)
-                Spacer(Modifier.width(10.dp))
-                StepButton("−", tr(R.string.settings_dayEarlier), adj > -2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment - 1).coerceAtLeast(-2)) } }
-                Spacer(Modifier.width(6.dp))
-                StepButton("+", tr(R.string.settings_dayLater), adj < 2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment + 1).coerceAtMost(2)) } }
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(tr(R.string.hijriFix_note), style = Txt.footnote, color = Palette.secondary)
-        }
-    }
-}

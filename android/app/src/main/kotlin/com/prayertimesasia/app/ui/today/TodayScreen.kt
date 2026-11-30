@@ -248,7 +248,6 @@ private fun QuietLine(text: String) {
 @Composable
 internal fun Makers(f: TodayFrame) {
     if (f.offset == 0) ReviewLine(f.state, f.now, f.current?.second, f.next?.second)
-    if (f.offset == 0) HijriOffLink(f.state)
     if (!f.state.prefs.showOffers || !f.state.prefs.showMore) return
     val r = f.state.resolver
     // Never in the half hour before Berbuka in Ramadan.

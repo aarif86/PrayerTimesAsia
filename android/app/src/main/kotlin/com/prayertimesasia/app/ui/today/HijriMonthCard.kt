@@ -44,6 +44,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prayertimesasia.app.AppState
+import com.prayertimesasia.app.R
+import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.core.CalendarSanad
@@ -168,10 +170,15 @@ fun HijriMonthCard(state: AppState, onShowDay: ((Int) -> Unit)?) {
         val published = authority != null && Season.publishedHijri(first, state.directories.calendar.monthStarts, authority) != null
         Text(if (published && short != null) w.notePublished(short) else w.note(short), style = Txt.footnote, color = Palette.secondary,
             modifier = Modifier.padding(vertical = 8.dp))
-        // A published calendar (MUIS) already gives the local dates, so there is nothing to move.
-        if (!published) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(w.adjust, style = Txt.subheadline, color = Palette.primary, modifier = Modifier.weight(1f))
-            Text(if (adj == 0) w.adjustNone else "${if (adj > 0) "+" else ""}$adj ${w.dayOff}", style = Txt.footnote, color = Palette.secondary)
+        // "Date looks a day off?" A published calendar (MUIS) already gives the local dates, so there is nothing to move.
+        Text(tr(R.string.today_hijriOff), style = Txt.subheadlineSemibold, color = Palette.primary)
+        if (published) {
+            Text(tr(R.string.hijriFix_published), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(top = 4.dp))
+        } else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(tr(R.string.hijriFix_note), style = Txt.footnote, color = Palette.secondary)
+                Text(if (adj == 0) w.adjustNone else "${if (adj > 0) "+" else ""}$adj ${w.dayOff}", style = Txt.footnote, color = Palette.secondary)
+            }
             Spacer(Modifier.width(10.dp))
             StepButton("−", w.earlier, adj > -2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment - 1).coerceAtLeast(-2)) } }
             Spacer(Modifier.width(6.dp))

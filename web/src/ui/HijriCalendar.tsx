@@ -125,15 +125,17 @@ export function HijriMonthCard() {
       )}
       <a class="hcal-print caption accent" href={`print/#sheet=year&m=${shown.y}-01`}><Printer size={14} />{words.print} {shown.y}</a>
       <p class="caption secondary hcal-note">{published ? words.notePublished(shortAuthority(authority!)) : words.note(authority ? shortAuthority(authority) : null)}</p>
-      {/* A published calendar (MUIS) already gives the local dates, so there is nothing to move. */}
-      {!published && <div class="hcal-adjust">
-        <span class="caption">{words.adjust}</span>
-        <span class="caption secondary mono">{adj === 0 ? words.adjustNone : `${adj > 0 ? '+' : ''}${adj} ${words.dayOff}`}</span>
-        <span class="stepper">
-          <button aria-label={words.earlier} disabled={adj <= -2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.max(-2, x.hijriAdjustment - 1) })}>−</button>
-          <button aria-label={words.later} disabled={adj >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
-        </span>
-      </div>}
+      {/* "Date looks a day off?" A published calendar (MUIS) already gives the local dates, so there is nothing to move. */}
+      <div class="hcal-adjust" style={{ flexWrap: 'wrap' }}>
+        <span class="caption" style={{ fontWeight: 600, flexBasis: '100%' }}>{tr('today.hijriOff')}</span>
+        {published ? <span class="caption secondary">{tr('hijriFix.published')}</span> : <>
+          <span class="caption secondary" style={{ flex: 1 }}>{tr('hijriFix.note')} <span class="mono">{adj === 0 ? words.adjustNone : `${adj > 0 ? '+' : ''}${adj} ${words.dayOff}`}</span></span>
+          <span class="stepper">
+            <button aria-label={words.earlier} disabled={adj <= -2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.max(-2, x.hijriAdjustment - 1) })}>−</button>
+            <button aria-label={words.later} disabled={adj >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
+          </span>
+        </>}
+      </div>
     </div>
   )
 }
