@@ -124,7 +124,7 @@ struct RootView: View {
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
             .onAppear { model.applyDemoTab() }
             #if targetEnvironment(macCatalyst)
-            .onAppear { MacWindow.fit(); MacMenuBar.refresh(model) }
+            .onAppear { if model.selectedTab == .qibla { model.selectedTab = .today }; MacWindow.fit(); MacMenuBar.refresh(model) }
             .onChange(of: model.activePlace?.name) { MacMenuBar.refresh(model) }
             #endif
             .sheet(isPresented: $model.showJourney) { JourneyView() }

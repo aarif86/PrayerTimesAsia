@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// What to call the thing the app runs on in sentences: "your phone" on iPhone,
 /// "your Mac" when the same app runs as a Mac app.
@@ -40,4 +40,16 @@ enum Device {
         ("\\btelefon anda\\b", "Mac anda"), ("\\bponsel Anda\\b", "Mac Anda"),
     ]
     #endif
+}
+
+extension View {
+    /// On a Mac window the page keeps a comfortable reading width. On a phone this does nothing.
+    @ViewBuilder
+    func macReadingWidth(_ width: CGFloat = 760) -> some View {
+        #if targetEnvironment(macCatalyst)
+        self.frame(maxWidth: width).frame(maxWidth: .infinity)
+        #else
+        self
+        #endif
+    }
 }

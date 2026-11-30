@@ -1646,7 +1646,23 @@ extension TodayView {
     /// A phone shows one page that fits the screen or scrolls. A wide Mac window shows
     /// the dial and the notes on the left and the day's times on the right, like a Mac
     /// app would, and keeps the one column looks to a comfortable width.
-    func pageForDevice(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> AnyView {
+    @ViewBuilder
+    func pageForDevice(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        #if targetEnvironment(macCatalyst)
+        macPage(now: now, day: day, shown: shown, current: current, next: next)
+        #else
+        ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .scrollIndicators(.hidden)
+        }
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func macPage(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> AnyView {
         let phone = AnyView(ViewThatFits(in: .vertical) {
             v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
             ScrollView {
@@ -1654,7 +1670,6 @@ extension TodayView {
             }
             .scrollIndicators(.hidden)
         })
-        guard Device.isMac else { return phone }
         let twoPart = lookStyle != .bands && lookStyle != .simple
         let column: CGFloat = lookStyle == .bands ? 820 : (lookStyle == .simple ? 560 : 640)
         return AnyView(GeometryReader { geo in
@@ -1665,7 +1680,9 @@ extension TodayView {
             }
         })
     }
+    #endif
 
+    #if targetEnvironment(macCatalyst)
     private func macTwoPart(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
         HStack(alignment: .top, spacing: 20) {
             ScrollView {
@@ -1714,6 +1731,7 @@ extension TodayView {
         .padding(.top, 8)
         .padding(.bottom, 12)
     }
+    #endif
 
     func v12Page(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?, fill: Bool) -> AnyView {
         if lookStyle == .bands {
