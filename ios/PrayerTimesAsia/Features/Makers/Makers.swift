@@ -3,7 +3,7 @@ import SwiftUI
 /// The app is free and built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with Nasar Digital (Nasar Pte Ltd).
 /// The cards are our own services and, from time to time, a hand picked halal
 /// sponsor for the user's country (CommunityCard, data/community-cards.json).
-/// No outside ads, nothing tracked: each card just opens the website.
+/// No ads, nothing tracked: each card just opens the website.
 /// The name of the card space. One place to change it (Makers.tsx and Makers.kt have the same).
 let picksName = "Barakah Picks"
 
@@ -87,6 +87,7 @@ struct MakersSheet: View {
     let placement: String
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
@@ -96,6 +97,14 @@ struct MakersSheet: View {
                     Text(W("makers.title")).font(Theme.display(26, .bold))
                     Text(W("makers.body"))
                         .foregroundStyle(.secondary)
+                    Button {
+                        if let url = URL(string: "https://prayertimes.asia/why.html") { openURL(url) }
+                    } label: {
+                        Label(W("makers.readWhy"), systemImage: "arrow.up.right")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.accentText)
+                    }
+                    .accessibilityHint(W("phone.makers.opensSafari", ["name": "prayertimes.asia"]))
                     ForEach(CommunityCard.ours(for: model.offerCountry)) { card in
                         MakersCard(card: card, placement: placement)
                     }

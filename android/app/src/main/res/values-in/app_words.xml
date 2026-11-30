@@ -136,7 +136,8 @@
     <string name="hadith_hide" formatted="false">Sembunyikan hadis ini</string>
     <string name="hadith_hidden" formatted="false">Hadis disembunyikan di sini. Tampilkan lagi di Pengaturan, Hadis.</string>
     <string name="makers_title" formatted="false">Dibuat fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia dibuat untuk keluarga kami sendiri dan gratis untuk keluarga Anda, karena Allah. Tanpa iklan, tanpa langganan, tanpa percobaan gratis dan tanpa kartu, dan apa yang gratis hari ini tidak akan dipindahkan ke balik tembok bayar. Nasar Digital, di bawah perusahaan kami Nasar Pte Ltd di Singapura, menanggung biaya pembuatan aplikasi, biaya App Store dan Google Play, hosting, dan semua biaya lain. Aplikasi ini dibuat dan dikelola oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah.</string>
+    <string name="makers_body" formatted="false">Semuanya bermula dari perjalanan keluarga ke Vietnam. Aplikasi jadwal sholat yang kami coba membingungkan dan penuh iklan, dan semua orang meminta kami mencarikan waktunya. Jadi kami membuat aplikasi yang kami impikan, untuk keluarga kami sendiri lebih dulu.\n\nKami memakainya setiap hari, untuk mengingat sholat dan mencatatnya.\n\nSebagai Muslim, dan sebagai seorang ustaz dan seorang ustazah, kami yakin pengingat untuk sholat bukan sesuatu yang pantas dijual. Jadi tidak ada harga, selamanya. Tanpa iklan, tanpa langganan, tanpa uji coba gratis, dan tanpa kartu. Apa yang gratis hari ini tidak akan diambil kembali dan ditaruh di balik pembayaran.\n\nSatu kartu kecil tentang karya kami atau usaha halal pilihan kami mungkin muncul di layar Sholat di bawah Lihat lainnya, dan Anda bisa mematikannya di Pengaturan.\n\nKami tidak mengharapkan imbalan dari manusia. Kami berharap kepada Allah, Pencipta kami, dan memohon rahmat serta penerimaan-Nya. Itulah satu-satunya bayaran yang kami harapkan.\n\nNasar Digital, di bawah perusahaan kami Nasar Pte Ltd di Singapura, menanggung biaya pembuatan aplikasi, biaya App Store dan Google Play, hosting, dan setiap biaya lain. Semoga siapa pun yang memakainya, membagikannya, atau membantunya ikut mendapat berkah.\n\nJika ini bermanfaat bagi Anda, sampaikan kepada orang yang Anda sayangi.\n\nUstaz Aarif Raziff dan Ustazah Nasibah Hamzah</string>
+    <string name="makers_readWhy" formatted="false">Baca alasannya di situs kami</string>
     <string name="makers_opens" formatted="false">{name}, membuka {site}</string>
     <string name="makers_sponsored" formatted="false">Bersponsor</string>
     <string name="qibla_choosePlace" formatted="false">Pilih tempat untuk mencari kiblat.</string>
@@ -571,7 +572,7 @@
     <string name="settings_accuracyFoot" formatted="false">Setiap hari menampilkan tingkat sumbernya. A resmi, B dikonfirmasi masjid, C diperiksa komunitas, D dihitung. F (falak) menandai pembacaan dari tongkat bayangan Anda sendiri, yang hanya memeriksa waktu. Di Singapura, Malaysia dan Indonesia, aplikasi mengunduh jadwal resmi MUIS, JAKIM atau Kemenag untuk tahun itu (hanya tahun, kode zona atau nama kabupaten yang dikirim) dan menyimpannya di peramban ini untuk dipakai tanpa internet. Jika situs otoritas sedang tidak dapat diakses, feed kalender aplikasi sendiri (dibuat tiap minggu dari tabel yang sama) yang dipakai. Di tempat lain, dan sebelum unduhan itu, waktu dihitung di peramban Anda dengan metode negara itu sendiri, mesin yang sama dengan aplikasi iPhone, diperiksa terhadap setiap hari jadwal MUIS, JAKIM dan Kemenag 2026. Untuk Singapura, tidak pernah lebih awal dari waktu resmi (paling lambat 2 menit). Untuk Malaysia dan Indonesia, selisihnya sekitar 2 menit.</string>
     <string name="settings_privacy" formatted="false">Privasi</string>
     <string name="settings_privacyFull" formatted="false">Rincian privasi lengkap</string>
-    <string name="settings_privacy1" formatted="false">Tanpa iklan luar, tanpa akun, tanpa pelacakan di aplikasi atau situs lain.</string>
+    <string name="settings_privacy1" formatted="false">Tanpa iklan, tanpa akun, tanpa pelacakan di aplikasi atau situs lain.</string>
     <string name="settings_privacy2" formatted="false">Lokasi tepat Anda tetap di peramban ini. Nama tempat diambil dari daftar bawaan, bukan server.</string>
     <string name="settings_usage" formatted="false">Bagikan hitungan pemakaian anonim</string>
     <string name="settings_usageSub" formatted="false">Memberi tahu kami berapa banyak orang yang memakai aplikasi dan di kota serta negara mana, agar kami tahu di mana perlu menambah jadwal resmi. Angka acak dipakai sebagai pengganti Anda. Tanpa nama, tanpa lokasi tepat, tanpa alamat IP yang disimpan.</string>
@@ -691,7 +692,7 @@
     <string name="app_websiteHome" formatted="false">Beranda situs</string>
     <string name="phone_welcomePrivacy" formatted="false">Gratis karena Allah. Tanpa iklan, tanpa langganan, tanpa kartu. Lokasi Anda tetap di ponsel Anda.</string>
     <string name="phone_privacyLocation" formatted="false">Lokasi tepat Anda tidak pernah keluar dari ponsel Anda.</string>
-    <string name="phone_privacyAds" formatted="false">Tanpa iklan luar, tanpa akun, tanpa pelacakan di aplikasi lain.</string>
+    <string name="phone_privacyAds" formatted="false">Tanpa iklan, tanpa akun, tanpa pelacakan di aplikasi lain.</string>
     <string name="phone_masjidSearchApple" formatted="false">Pencarian masjid terdekat lewat Apple Maps dan OpenStreetMap (hanya area yang dikirim).</string>
     <string name="phone_masjidListAndroid" formatted="false">Daftar tempat dari OpenStreetMap (© kontributor OpenStreetMap), disimpan di ponsel Anda dan diperbarui tiap minggu. Hanya area yang dikirim.</string>
     <string name="phone_searchCity" formatted="false">Cari kota mana pun, seperti Hanoi, Istanbul, London atau Toronto. Waktu dihitung di ponsel Anda, jadi tetap berfungsi tanpa internet.</string>
@@ -819,6 +820,10 @@
     <string name="alerts_eachPrayer" formatted="false">Setiap salat</string>
     <string name="alerts_openPage" formatted="false">{name}, {summary}. Membuka halamannya</string>
     <string name="alerts_fridayLeave" formatted="false">{friday}, berangkat ke masjid</string>
+    <string name="alerts_endReminder" formatted="false">Sebelum waktu habis</string>
+    <string name="alerts_endReminderSub" formatted="false">Satu pemberitahuan senyap sebelum waktu salat ini habis. Tanpa azan, tanpa alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 menit sebelum {name}</string>
+    <string name="notify_endBody" formatted="false">Waktu {name} berlangsung sampai {next} pukul {time}.</string>
     <string name="alerts_headsUp" formatted="false">Pengingat awal</string>
     <string name="alerts_headsUpSub" formatted="false">Pemberitahuan tambahan beberapa menit sebelum setiap salat yang diatur ke Beri tahu</string>
     <string name="alerts_headsUpSame" formatted="false">Sama untuk setiap salat yang diatur ke Beri tahu</string>
@@ -1452,7 +1457,7 @@
     <string name="phone_settings_hideHadith" formatted="false">Ketuk ✕ pada hadis mana pun untuk menyembunyikan yang itu saja.</string>
     <string name="phone_settings_sendMine" formatted="false">Kirim pengaturan saya</string>
     <string name="phone_settings_moveBody" formatted="false">Kode QR atau tautan membawa tempat, pilihan, dan pelacak Anda. Tanpa akun dan tidak ada yang diunggah. Berfungsi dengan iPhone, Android, dan web. Memulihkan iPhone baru dari cadangan iCloud juga membawanya.</string>
-    <string name="phone_settings_noAds" formatted="false">Tanpa iklan luar dan tanpa akun</string>
+    <string name="phone_settings_noAds" formatted="false">Tanpa iklan dan tanpa akun</string>
     <string name="phone_settings_shareCounts" formatted="false">Bagikan hitungan anonim</string>
     <string name="phone_settings_countsFoot" formatted="false">Memberi tahu kami kota mana yang memakai aplikasi, agar kami tahu di mana menambah jadwal resmi. Angka acak mewakili Anda. Tidak pernah nama, lokasi tepat, atau alamat IP Anda.</string>
     <string name="phone_settings_openIphone" formatted="false">Buka Pengaturan iPhone</string>
@@ -1827,4 +1832,8 @@
     <string name="hijriFix_title" formatted="false">Tanggal Hijriah</string>
     <string name="hijriFix_note" formatted="false">Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.</string>
     <string name="hijriFix_published" formatted="false">Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.</string>
+    <string name="tour_tipTitle" formatted="false">Baru di sini? Ikuti tur singkat</string>
+    <string name="tour_tipSub" formatted="false">Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.</string>
+    <string name="tour_tipGo" formatted="false">Ikuti tur</string>
+    <string name="tour_tipClose" formatted="false">Tutup</string>
 </resources>

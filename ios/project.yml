@@ -120,6 +120,88 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Widgets"
 
+  # Apple Watch (Slice 1). Not embedded in the iPhone app yet: the Watch needs its own App IDs
+  # and profiles first, so the iPhone release is untouched. watch.yml builds these two.
+  PrayerTimesAsiaWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: PrayerTimesAsiaWatch
+      - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/TodayStyle.swift
+      - path: PrayerTimesAsia/Shared/DayStep.swift
+      - path: PrayerTimesAsia/Core/Prayer.swift
+      - path: PrayerTimesAsia/Core/CalculationMethod.swift
+      - path: PrayerTimesAsia/Core/PrayerEngine.swift
+      - path: PrayerTimesAsia/Core/Hijri.swift
+      - path: PrayerTimesAsia/Core/Sources.swift
+      - path: PrayerTimesAsia/Core/AppWords.swift
+      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: PrayerTimesAsia/Core/RamadanContent.swift
+      - path: PrayerTimesAsia/Core/Geo.swift
+    info:
+      path: Generated/PrayerTimesAsiaWatch.Info.plist
+      properties:
+        CFBundleDisplayName: "Prayer Times Asia"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.prayertimesasia.app
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    entitlements:
+      path: Generated/PrayerTimesAsiaWatch.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.prayertimesasia.app
+    dependencies:
+      - target: PrayerTimesAsiaWatchWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp
+        MARKETING_VERSION: "1.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "4"
+
+  PrayerTimesAsiaWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: PrayerTimesAsiaWatchWidgets
+      - path: PrayerTimesAsiaWatch/Shared
+      - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/TodayStyle.swift
+      - path: PrayerTimesAsia/Shared/DayStep.swift
+      - path: PrayerTimesAsia/Core/Prayer.swift
+      - path: PrayerTimesAsia/Core/CalculationMethod.swift
+      - path: PrayerTimesAsia/Core/PrayerEngine.swift
+      - path: PrayerTimesAsia/Core/Hijri.swift
+      - path: PrayerTimesAsia/Core/Sources.swift
+      - path: PrayerTimesAsia/Core/AppWords.swift
+      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: PrayerTimesAsia/Core/RamadanContent.swift
+      - path: PrayerTimesAsia/Core/Geo.swift
+    info:
+      path: Generated/PrayerTimesAsiaWatchWidgets.Info.plist
+      properties:
+        CFBundleDisplayName: "Prayer Times Asia"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/PrayerTimesAsiaWatchWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.prayertimesasia.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp.widgets
+        MARKETING_VERSION: "1.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "4"
+
   PrayerTimesAsiaTests:
     type: bundle.unit-test
     platform: iOS

@@ -271,6 +271,8 @@ data class Preferences(
     /** Early reminder when the phone is away from the confirmed home (AwayReminder.kt). On by default, 1 hour, Fajr off. */
     val awayReminder: Boolean = true,
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
+    /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (EndReminder.kt). */
+    val endMinutes: Map<String, Int> = EndReminder.DEFAULT_MINUTES,
     /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings. */
     val azanSound: Boolean = true,
     /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
@@ -383,6 +385,10 @@ data class Preferences(
      * so testers set up before the guide came see it once too.
      */
     val guideShown: Boolean? = null,
+    /** The "Take the quick tour" tip on the Prayer screen: counted on up to 3 separate days, then never again. Days are yyyy-MM-dd. */
+    val tourTipDays: Int = 0,
+    val tourTipDay: String = "",
+    val tourTipClosedDay: String = "",
     /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
     val jumuahReminderMinutes: Int = 0,
     /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */
@@ -455,6 +461,7 @@ data class Preferences(
             ishaAlarm = ishaAlarm.takeIf { it != PrayerAlarmTiming.END_MINUS_30 },
             tarawihRakaat = tarawihRakaat?.takeIf { it in Tarawih.CHOICES },
             awayMinutes = AwayReminder.clean(awayMinutes),
+            endMinutes = EndReminder.clean(endMinutes),
         )
     }
 }

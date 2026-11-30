@@ -14,6 +14,7 @@ enum WidgetBridge {
         #if targetEnvironment(macCatalyst)
         MacMenuBar.update(snapshot)
         #endif
+        WatchSync.shared.send(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
         LiveCountdown.refresh(model, snapshot: snapshot)
     }
