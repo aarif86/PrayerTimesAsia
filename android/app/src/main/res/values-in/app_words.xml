@@ -739,6 +739,9 @@
     <string name="widget_lockScreen" formatted="false">Layar Kunci</string>
     <string name="widget_liveCountdown" formatted="false">Hitung mundur langsung</string>
     <string name="widget_liveCountdownSub" formatted="false">Menampilkan hitung mundur ke salat berikutnya di Layar Kunci dan Dynamic Island. Tambahkan widget dari Layar Utama Anda. Sentuh dan tahan, lalu ketuk Edit.</string>
+    <string name="card_viewTimes" formatted="false">Lihat waktu</string>
+    <string name="card_updated" formatted="false">Diperbarui {time}</string>
+    <string name="card_refresh" formatted="false">Muat ulang</string>
     <string name="widget_addIphone" formatted="false">Sentuh dan tahan Layar Utama Anda, ketuk Edit, lalu Tambah Widget dan cari Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Sentuh dan tahan layar utama Anda, ketuk Widget dan cari Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Buka Prayer Times Asia untuk mengatur lokasi Anda.</string>

@@ -739,6 +739,9 @@
     <string name="widget_lockScreen" formatted="false">Lock Screen</string>
     <string name="widget_liveCountdown" formatted="false">Live countdown</string>
     <string name="widget_liveCountdownSub" formatted="false">Shows a countdown to the next prayer on the Lock Screen and in the Dynamic Island. Add widgets from your Home Screen. Touch and hold, then tap Edit.</string>
+    <string name="card_viewTimes" formatted="false">View times</string>
+    <string name="card_updated" formatted="false">Updated {time}</string>
+    <string name="card_refresh" formatted="false">Refresh</string>
     <string name="widget_addIphone" formatted="false">Touch and hold your Home Screen, tap Edit, then Add Widget and search for Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Touch and hold your home screen, tap Widgets and find Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Open Prayer Times Asia to set your location.</string>
