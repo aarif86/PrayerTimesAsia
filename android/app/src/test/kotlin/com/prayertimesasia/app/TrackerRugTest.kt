@@ -60,7 +60,7 @@ class TrackerRugTest {
         copy(prayedLog = log, madeUpLog = made, excusedDays = setOf(end.minusDays(7).toString()))
     }
 
-    private fun shoot(name: String, demo: DemoConfig, scrolls: Int = 0, edit: (Preferences) -> Preferences = { it }) {
+    private fun shoot(name: String, demo: DemoConfig, scrolls: Int = 0, short: Boolean = false, edit: (Preferences) -> Preferences = { it }) {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val now = demo.now!!
         val prefs = edit(demo.preferences(now).let { history(now, 100, Prayer.obligatory.take(2).toSet())(it) })
@@ -76,7 +76,7 @@ class TrackerRugTest {
         }
         compose.waitForIdle()
         repeat(scrolls) {
-            compose.onRoot().performTouchInput { swipeUp(startY = height * 0.9f, endY = height * 0.1f) }
+            compose.onRoot().performTouchInput { if (short) swipeUp(startY = height * 0.8f, endY = height * 0.2f) else swipeUp(startY = height * 0.9f, endY = height * 0.1f) }
             compose.waitForIdle()
         }
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/$name.png")
@@ -94,7 +94,7 @@ class TrackerRugTest {
     @Test fun tracker_month_dark() = shoot("22-tracker-month-dark", d(Appearance.DARK, morning), scrolls = 2)
     @Test fun tracker_paused() = shoot("23-tracker-rest-days", d(Appearance.DARK, morning)) { it.copy(trackerPausedSince = LocalDate.of(2026, 10, 24).toString()) }
     @Test fun tracker_ramadan_pick() = shoot("24-tracker-ramadan-pick", d(Appearance.DARK, ramadan), scrolls = 0)
-    @Test fun tracker_ramadan_card() = shoot("24b-tracker-ramadan-card", d(Appearance.LIGHT, ramadan), scrolls = 1) { p ->
+    @Test fun tracker_ramadan_card() = shoot("24b-tracker-ramadan-card", d(Appearance.LIGHT, ramadan), scrolls = 2, short = true) { p ->
         p.copy(ramadanPicks = mapOf("1448" to "ramadan/city-of-light"))
     }
 }

@@ -134,7 +134,7 @@ fun TrackerSheetContent(state: AppState) {
             )
             if (since != null) HadithView(state, HadithId.ILLNESS, line = true)
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (since != null) {
                     Pill(tr(R.string.tracker_endPause), Icons.Filled.PlayArrow, Palette.accent, Color(0xFF1B1410)) { state.endTrackerPause(state.now) }
                 } else {
@@ -217,7 +217,7 @@ private fun DayCell(state: AppState, key: String, todayKey: String) {
         Modifier.size(42.dp).then(ring).clip(CircleShape).background(
             when {
                 future -> Color.Transparent
-                excused -> Palette.gold.copy(alpha = 0.3f)
+                excused -> Palette.gold.copy(alpha = 0.55f)
                 full -> success
                 else -> Color.Transparent
             },
