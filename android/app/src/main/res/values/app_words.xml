@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Use my location</string>
     <string name="welcome_chooseCity" formatted="false">Choose a city instead</string>
     <string name="welcome_bringIn" formatted="false">Bring in settings from another phone</string>
-    <string name="welcome_privacy" formatted="false">No outside ads. No account. Your location stays on your device.</string>
+    <string name="welcome_privacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your device.</string>
     <string name="app_sections" formatted="false">Sections</string>
     <string name="app_backToSite" formatted="false">Back to prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Prayer</string>
@@ -136,7 +136,7 @@
     <string name="hadith_hide" formatted="false">Hide this hadith</string>
     <string name="hadith_hidden" formatted="false">Hadith hidden here. Bring them all back in Settings, Hadith.</string>
     <string name="makers_title" formatted="false">Built fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia is free, with no outside ads and nothing tracked. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with the team at Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">Prayer Times Asia was made for our own family and is free for yours, for the sake of Allah. No ads, no subscription, no free trial, no card, and what is free today will never be placed behind a paywall. Nasar Digital, under our company Nasar Pte Ltd in Singapore, pays for building the app, the App Store and Google Play fees, the hosting and every other cost. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.</string>
     <string name="makers_opens" formatted="false">{name}, opens {site}</string>
     <string name="makers_sponsored" formatted="false">Sponsored</string>
     <string name="qibla_choosePlace" formatted="false">Choose a place to find the qibla.</string>
@@ -689,7 +689,7 @@
     <string name="app_toLeft" formatted="false">Move to the left</string>
     <string name="app_toRight" formatted="false">Move to the right</string>
     <string name="app_websiteHome" formatted="false">Website home</string>
-    <string name="phone_welcomePrivacy" formatted="false">No outside ads. No account. Your location stays on your phone.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your phone.</string>
     <string name="phone_privacyLocation" formatted="false">Your exact location never leaves your phone.</string>
     <string name="phone_privacyAds" formatted="false">No outside ads, no accounts, no tracking across other apps.</string>
     <string name="phone_masjidSearchApple" formatted="false">Nearby masjid search goes through Apple Maps and OpenStreetMap (only the area is sent).</string>
