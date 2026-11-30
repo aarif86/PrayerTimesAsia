@@ -19,15 +19,9 @@ enum WidgetMore {
     /// A live timer with its words around it: "1:34:12 left", "in 1:34:12".
     static func timer(_ key: String, _ date: Date, _ until: Date) -> Text {
         let parts = Wsplit(key)
-        return Text(parts.0) + Text(timerInterval: date...max(date, until), countsDown: true).monospacedDigit() + Text(parts.1)
+        return Text(parts.0) + Text(WidgetText.short(date, until)).monospacedDigit() + Text(parts.1)
     }
 
-    /// An obligatory prayer whose time has closed. Syuruk never counts, and neither does the
-    /// prayer that is open now.
-    static func isDone(_ prayer: Prayer, time: Date, _ s: WidgetSnapshot, _ date: Date) -> Bool {
-        guard prayer != .sunrise, let end = end(after: time, s) else { return false }
-        return end <= date
-    }
 
     /// Where a Small widget sits: Colour Bands paints the whole widget in the prayer's colour,
     /// the other looks use the Prayer screen's backdrop.
@@ -258,7 +252,7 @@ extension WidgetMore {
     /// "Maghrib in 1:34:12" built from a line with {name} and {time} holes.
     static func timer(_ key: String, _ date: Date, _ until: Date, name: String) -> Text {
         let line = W(key, ["name": name, "time": "\u{1}"]).components(separatedBy: "\u{1}")
-        return Text(line.first ?? "") + Text(timerInterval: date...max(date, until), countsDown: true).monospacedDigit()
+        return Text(line.first ?? "") + Text(WidgetText.short(date, until)).monospacedDigit()
             + Text(line.count > 1 ? line[1] : "")
     }
 }
