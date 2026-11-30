@@ -1870,6 +1870,16 @@ extension AppWords {
         "rug.ramadanProgress": "{done} of {n} days",
         "rug.ramadanEarned": "Added to your collection.",
         "rug.ramadanYear": "Ramadan {year}",
+        "tracker.pauseHaid": "Pause for haid or nifas",
+        "tracker.pauseHaidHelp": "Rest days, nothing is owed. Every day until you end the pause weaves gold threads and keeps your streak. If you are ill, keep ticking your prayers as you are able.",
+        "tracker.restToday": "Rest day today",
+        "tracker.restUndo": "Rest day today (tap to undo)",
+        "tracker.pausedRest": "Resting since {date}. Nothing is owed on these days, and your streak waits for you.",
+        "tracker.rest": "Rest day",
+        "tracker.madeUp": "Made up",
+        "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
+        "tracker.markMadeUp": "Mark as made up",
+        "tracker.madeUpCount": "{n} made up this month",
     ]
 
     static let msLines: [String: String] = [
@@ -3741,6 +3751,16 @@ extension AppWords {
         "rug.ramadanProgress": "{done} daripada {n} hari",
         "rug.ramadanEarned": "Ditambah ke koleksi anda.",
         "rug.ramadanYear": "Ramadan {year}",
+        "tracker.pauseHaid": "Jeda untuk haid atau nifas",
+        "tracker.pauseHaidHelp": "Hari rehat, tiada solat perlu diganti. Setiap hari sehingga anda menamatkan jeda menenun benang emas dan mengekalkan rentetan anda. Jika anda sakit, teruskan menanda solat mengikut kemampuan.",
+        "tracker.restToday": "Hari rehat hari ini",
+        "tracker.restUndo": "Hari rehat hari ini (ketik untuk batal)",
+        "tracker.pausedRest": "Berehat sejak {date}. Tiada solat perlu diganti pada hari ini, dan rentetan anda menunggu.",
+        "tracker.rest": "Hari rehat",
+        "tracker.madeUp": "Qada",
+        "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
+        "tracker.markMadeUp": "Tandakan sebagai qada",
+        "tracker.madeUpCount": "{n} qada bulan ini",
     ]
 
     static let idLines: [String: String] = [
@@ -5612,5 +5632,15 @@ extension AppWords {
         "rug.ramadanProgress": "{done} dari {n} hari",
         "rug.ramadanEarned": "Ditambahkan ke koleksi Anda.",
         "rug.ramadanYear": "Ramadan {year}",
+        "tracker.pauseHaid": "Jeda untuk haid atau nifas",
+        "tracker.pauseHaidHelp": "Hari istirahat, tidak ada salat yang perlu diganti. Setiap hari sampai Anda mengakhiri jeda menenun benang emas dan menjaga rangkaian beruntun Anda. Jika Anda sakit, tetaplah mencentang salat sesuai kemampuan.",
+        "tracker.restToday": "Hari istirahat hari ini",
+        "tracker.restUndo": "Hari istirahat hari ini (ketuk untuk batal)",
+        "tracker.pausedRest": "Istirahat sejak {date}. Tidak ada salat yang perlu diganti pada hari ini, dan rangkaian beruntun Anda menunggu.",
+        "tracker.rest": "Hari istirahat",
+        "tracker.madeUp": "Qada",
+        "tracker.madeUpHint": "Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.",
+        "tracker.markMadeUp": "Tandai sebagai qada",
+        "tracker.madeUpCount": "{n} qada bulan ini",
     ]
 }

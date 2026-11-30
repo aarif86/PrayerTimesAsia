@@ -1869,4 +1869,14 @@
     <string name="rug_ramadanProgress" formatted="false">{done} of {n} days</string>
     <string name="rug_ramadanEarned" formatted="false">Added to your collection.</string>
     <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
+    <string name="tracker_pauseHaid" formatted="false">Pause for haid or nifas</string>
+    <string name="tracker_pauseHaidHelp" formatted="false">Rest days, nothing is owed. Every day until you end the pause weaves gold threads and keeps your streak. If you are ill, keep ticking your prayers as you are able.</string>
+    <string name="tracker_restToday" formatted="false">Rest day today</string>
+    <string name="tracker_restUndo" formatted="false">Rest day today (tap to undo)</string>
+    <string name="tracker_pausedRest" formatted="false">Resting since {date}. Nothing is owed on these days, and your streak waits for you.</string>
+    <string name="tracker_rest" formatted="false">Rest day</string>
+    <string name="tracker_madeUp" formatted="false">Made up</string>
+    <string name="tracker_madeUpHint" formatted="false">Tap a prayer to tick it. Press and hold to mark it as made up.</string>
+    <string name="tracker_markMadeUp" formatted="false">Mark as made up</string>
+    <string name="tracker_madeUpCount" formatted="false">{n} made up this month</string>
 </resources>

@@ -175,6 +175,8 @@ fun PrayerTimesRoot(state: AppState) {
 
 @Composable
 private fun RootContent(state: AppState) {
+    // On the last day of Ramadan a picked rug is added to the collection even if the tracker is not opened.
+    LaunchedEffect(Unit) { if (state.fixedNow == null) state.settleRamadanRug() }
     LaunchedEffect(state.fixedNow) {
         if (state.fixedNow != null) return@LaunchedEffect
         while (true) {

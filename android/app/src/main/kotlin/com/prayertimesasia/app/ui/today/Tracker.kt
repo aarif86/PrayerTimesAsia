@@ -22,10 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Whatshot
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +37,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -47,8 +52,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.ui.components.Dims
+import com.prayertimesasia.app.ui.components.GlassCard
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
+import com.prayertimesasia.app.ui.theme.cappedSp
 import com.prayertimesasia.core.Prayer
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -56,9 +63,34 @@ import java.util.Locale
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.R
 
-private val Pink = Color(0xFFE06C8A)
+/**
+ * Five arcs, one for each prayer. A ticked prayer is filled, a made up prayer is drawn dashed, and the rest stay a quiet track.
+ * Used big for today and small for each day of the month.
+ */
+@Composable
+private fun SegmentRing(ticked: Set<Prayer>, madeUp: Set<Prayer>, color: Color, stroke: androidx.compose.ui.unit.Dp, gapDeg: Float, modifier: Modifier = Modifier) {
+    val track = Palette.primary.copy(alpha = 0.16f)
+    Canvas(modifier) {
+        val w = stroke.toPx()
+        val inset = w / 2f
+        val topLeft = Offset(inset, inset)
+        val arcSize = Size(size.width - w, size.height - w)
+        val step = 360f / Prayer.obligatory.size
+        Prayer.obligatory.forEachIndexed { i, prayer ->
+            val start = -90f + i * step + gapDeg / 2f
+            val sweep = step - gapDeg
+            val on = prayer in ticked
+            val dashed = on && prayer in madeUp
+            drawArc(
+                if (on) color else track, start, sweep, false, topLeft, arcSize,
+                style = Stroke(w, cap = if (dashed) StrokeCap.Butt else StrokeCap.Round,
+                    pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(w * 0.9f, w * 0.7f)) else null),
+            )
+        }
+    }
+}
 
-/** The prayer tracker: the streak, a pause for haid, nifas or illness, and a month at a glance. Kept only on this phone. */
+/** The prayer tracker: ring and streak, a pause for haid or nifas, the month, and the prayer rugs. Kept only on this phone. */
 @Composable
 fun TrackerSheetContent(state: AppState) {
     val r = state.resolver
@@ -67,44 +99,64 @@ fun TrackerSheetContent(state: AppState) {
     var monthsBack by remember { mutableIntStateOf(0) }
     val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
     val since = state.prefs.trackerPausedSince
-    val five = Prayer.obligatory.size
+    val streak = r.streak(state.now)
+    val todayTicked = state.prefs.prayedLog[todayKey].orEmpty().filter { it in Prayer.obligatory }.toSet()
+    val todayMade = state.prefs.madeUpLog[todayKey].orEmpty()
+    val allFive = todayTicked.size >= Prayer.obligatory.size
+    val ofFive = tr(R.string.tracker_todayOfFive, "n" to todayTicked.size)
+    val dayStreak = tr(R.string.tracker_streakLabel)
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(tr(R.string.settings_trackerOn), style = Txt.headline, color = Palette.primary)
         HadithView(state, HadithId.RIVER)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(if (since != null) Icons.Filled.Pause else Icons.Filled.Whatshot, null, Modifier.size(24.dp), tint = Palette.accent)
-            Text("${r.streak(state.now)}", style = Txt.largeTitle, color = Palette.primary)
-            Text("day streak", style = Txt.body, color = Palette.secondary)
-        }
-        Text(
-            if (since != null) "Paused since ${LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH))}. These days count as excused, so your streak waits for you."
-            else "For haid, nifas or illness: pause the tracker and every day until you end it counts as excused.",
-            style = Txt.subheadline, color = Palette.secondary,
-        )
-        if (since != null) HadithView(state, HadithId.ILLNESS, line = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (since != null) {
-                Pill("End pause", Icons.Filled.PlayArrow, Palette.accent, Color(0xFF1B1410)) { state.endTrackerPause(state.now) }
-            } else {
-                Pill("Pause tracker", Icons.Filled.Pause, Palette.accent, Color(0xFF1B1410)) { state.pauseTracker(state.now) }
-                val excused = r.isExcused(state.now)
-                Pill(if (excused) "Excused today" else "Just today", Icons.Filled.Opacity,
-                    if (excused) Pink.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.toggleExcused(state.now) }
+
+        GlassCard {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(150.dp).semantics(mergeDescendants = true) { contentDescription = "$streak $dayStreak. $ofFive" }, contentAlignment = Alignment.Center) {
+                    SegmentRing(todayTicked, todayMade, Palette.accent, 9.dp, 14f, Modifier.fillMaxSize())
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (since != null) Icon(Icons.Filled.Pause, null, Modifier.size(22.dp), tint = Palette.accent)
+                        else if (allFive) Icon(Icons.Filled.Check, null, Modifier.size(22.dp), tint = Palette.accent)
+                        Text("$streak", style = Txt.largeTitle.copy(fontSize = cappedSp(44f), fontWeight = FontWeight.ExtraBold, lineHeight = cappedSp(46f)), color = Palette.accent)
+                        Text(dayStreak, style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center)
+                        Text(ofFive, style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center)
+                    }
+                }
+            }
+            if (allFive) Text(tr(R.string.tracker_allFiveToday), style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+            Spacer(Modifier.height(10.dp))
+            Text(
+                if (since != null) tr(R.string.tracker_pausedRest, "date" to LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)))
+                else tr(R.string.tracker_pauseHaidHelp),
+                style = Txt.subheadline, color = Palette.secondary,
+            )
+            if (since != null) HadithView(state, HadithId.ILLNESS, line = true)
+            Spacer(Modifier.height(10.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (since != null) {
+                    Pill(tr(R.string.tracker_endPause), Icons.Filled.PlayArrow, Palette.accent, Color(0xFF1B1410)) { state.endTrackerPause(state.now) }
+                } else {
+                    Pill(tr(R.string.tracker_pauseHaid), Icons.Filled.Pause, Palette.accent, Color(0xFF1B1410)) { state.pauseTracker(state.now) }
+                    val rest = r.isExcused(state.now)
+                    Pill(tr(if (rest) R.string.tracker_restUndo else R.string.tracker_restToday), null,
+                        if (rest) Palette.gold.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.toggleExcused(state.now) }
+                }
             }
         }
 
+        RugSection(state)
+
         // The month
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(34.dp).clip(CircleShape).background(Palette.primary.copy(alpha = 0.1f)).clickable(onClickLabel = "Previous month") { monthsBack++ },
-                contentAlignment = Alignment.Center) { Icon(Icons.Filled.ChevronLeft, "Previous month", tint = Palette.primary) }
+            Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = tr(R.string.tracker_prevMonth)) { monthsBack++ },
+                contentAlignment = Alignment.Center) { Icon(Icons.Filled.ChevronLeft, tr(R.string.tracker_prevMonth), tint = Palette.primary) }
             Text(first.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)), style = Txt.headline, color = Palette.primary,
                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
-            Box(Modifier.size(34.dp).clip(CircleShape).background(Palette.primary.copy(alpha = if (monthsBack > 0) 0.1f else 0.04f))
-                .clickable(enabled = monthsBack > 0, onClickLabel = "Next month") { monthsBack-- },
+            Box(Modifier.size(48.dp).clip(CircleShape).clickable(enabled = monthsBack > 0, onClickLabel = tr(R.string.tracker_nextMonth)) { monthsBack-- },
                 contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.ChevronRight, "Next month", tint = Palette.primary.copy(alpha = if (monthsBack > 0) 1f else 0.35f))
+                Icon(Icons.Filled.ChevronRight, tr(R.string.tracker_nextMonth), tint = Palette.primary.copy(alpha = if (monthsBack > 0) 1f else 0.35f))
             }
         }
         val lead = first.dayOfWeek.value - 1 // Monday first
@@ -126,21 +178,22 @@ fun TrackerSheetContent(state: AppState) {
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
-            Legend(Palette.success, "All five")
-            Legend(Palette.success.copy(alpha = 0.5f), "Some")
-            Legend(Pink, "Excused")
+            Legend(Palette.success, tr(R.string.tracker_allFive))
+            Legend(Palette.success.copy(alpha = 0.5f), tr(R.string.tracker_some))
+            Legend(Palette.gold, tr(R.string.tracker_rest))
         }
-        val past = keys.filterNotNull().filter { it <= todayKey }.map { r.trackerDay(it, todayKey) }
-        val excusedDays = past.count { it.second }
-        val prayed = past.filter { !it.second }.sumOf { it.first }
-        val counted = (past.size - excusedDays) * five
+        val past = keys.filterNotNull().filter { it <= todayKey }
+        val rows = past.map { it to r.trackerDay(it, todayKey) }
+        val prayed = rows.filter { !it.second.second }.sumOf { it.second.first }
+        val counted = rows.count { !it.second.second } * Prayer.obligatory.size
+        val madeCount = past.sumOf { state.prefs.madeUpLog[it].orEmpty().size }
         Text(
-            (if (counted > 0) "$prayed of $counted prayers ticked" else "Nothing to count yet") +
-                if (excusedDays > 0) " · $excusedDays excused day${if (excusedDays == 1) "" else "s"}" else "",
+            (if (counted > 0) tr(R.string.tracker_tickedOf, "n" to prayed, "total" to counted) else tr(R.string.tracker_nothing)) +
+                if (madeCount > 0) " · " + tr(R.string.tracker_madeUpCount, "n" to madeCount) else "",
             style = Txt.subheadline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
-        Text("Tap a prayer on the Prayer screen once its time has come to tick it off. Your tracker is kept only on this phone - never uploaded, and it moves to a new phone only through Move my settings.",
-            style = Txt.footnote, color = Palette.secondary)
+        Text(tr(R.string.tracker_madeUpHint), style = Txt.footnote, color = Palette.secondary)
+        Text(tr(R.string.phone_tracker_howTo), style = Txt.footnote, color = Palette.secondary)
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -151,41 +204,41 @@ private fun DayCell(state: AppState, key: String, todayKey: String) {
     val n = key.takeLast(2).toInt()
     val future = key > todayKey
     val full = prayed >= Prayer.obligatory.size
+    val ticked = state.prefs.prayedLog[key].orEmpty().filter { it in Prayer.obligatory }.toSet()
+    val made = state.prefs.madeUpLog[key].orEmpty()
     val success = Palette.success
-    val track = Palette.primary.copy(alpha = 0.14f)
     val ring = if (key == todayKey) Modifier.border(2.dp, Palette.accent, CircleShape).padding(3.dp) else Modifier
+    val description = "$n: " + when {
+        future -> tr(R.string.tracker_notYet)
+        excused -> tr(R.string.tracker_rest)
+        else -> tr(R.string.tracker_ofFive, "n" to prayed) + if (made.isNotEmpty()) ", " + tr(R.string.tracker_madeUpCount, "n" to made.size) else ""
+    }
     Box(
         Modifier.size(42.dp).then(ring).clip(CircleShape).background(
             when {
                 future -> Color.Transparent
+                excused -> Palette.gold.copy(alpha = 0.55f)
                 full -> success
-                excused -> Pink.copy(alpha = 0.28f)
                 else -> Color.Transparent
             },
-        ).clearAndSetSemantics { contentDescription = "$n: ${if (future) "not yet" else if (excused) "excused" else "$prayed of 5 prayers"}" },
+        ).clearAndSetSemantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        if (!future && !full && !excused) {
-            Canvas(Modifier.fillMaxSize().padding(2.dp)) {
-                drawArc(track, 0f, 360f, false, style = Stroke(3.dp.toPx()))
-                drawArc(success, -90f, 360f * prayed / Prayer.obligatory.size, false, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-            }
+        if (!future && !excused) {
+            SegmentRing(ticked, made, if (full) Color.White else success, 3.dp, 16f, Modifier.fillMaxSize().padding(2.dp))
         }
-        when {
-            excused && !full && !future -> Icon(Icons.Filled.Opacity, null, Modifier.size(14.dp), tint = Pink)
-            else -> Text("$n", style = Txt.footnote.copy(fontWeight = if (full) FontWeight.SemiBold else FontWeight.Normal),
-                color = when { future -> Palette.primary.copy(alpha = 0.35f); full -> Color.White; else -> Palette.primary })
-        }
+        Text("$n", style = Txt.footnote.copy(fontWeight = if (full && !excused) FontWeight.SemiBold else FontWeight.Normal),
+            color = when { future -> Palette.primary.copy(alpha = 0.35f); full && !excused -> Color.White; else -> Palette.primary })
     }
 }
 
 @Composable
-private fun Pill(label: String, icon: ImageVector, background: Color, content: Color, onClick: () -> Unit) {
+private fun Pill(label: String, icon: ImageVector?, background: Color, content: Color, onClick: () -> Unit) {
     Row(
-        Modifier.clip(CircleShape).background(background).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 9.dp),
+        Modifier.clip(CircleShape).background(background).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(icon, null, Modifier.size(16.dp), tint = content)
+        if (icon != null) Icon(icon, null, Modifier.size(16.dp), tint = content)
         Text(label, style = Txt.subheadlineSemibold, color = content)
     }
 }

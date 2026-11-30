@@ -307,6 +307,14 @@ data class Preferences(
     val excusedDays: Set<String> = emptySet(),
     /** "yyyy-MM-dd" the tracker was paused (haid, nifas, illness); every day from then until the pause ends counts as excused. */
     val trackerPausedSince: String? = null,
+    /** Prayers on a day that were made up (qada), a subset of [prayedLog]. They count like any tick and are drawn dashed. */
+    val madeUpLog: Map<String, Set<Prayer>> = emptyMap(),
+    /** Rug threads from days older than the kept history, so the collection never shrinks. See [Rugs]. */
+    val rugArchived: Int = 0,
+    /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
+    val ramadanPicks: Map<String, String> = emptyMap(),
+    /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
+    val ramadanEarned: Map<String, String> = emptyMap(),
 
     /** Subuh wake-up alarm; null = off. */
     val wakeUp: WakeUpTiming? = null,

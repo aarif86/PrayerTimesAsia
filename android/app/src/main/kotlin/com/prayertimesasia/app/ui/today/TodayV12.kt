@@ -81,6 +81,7 @@ import com.prayertimesasia.app.alarms.AlarmScheduler
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.app.ui.components.HadithView
 import com.prayertimesasia.app.ui.components.tr
+import com.prayertimesasia.app.ui.components.tickClick
 import com.prayertimesasia.app.ui.components.trCount
 import androidx.lifecycle.compose.currentStateAsState
 import com.prayertimesasia.app.ui.theme.AppIcons
@@ -628,6 +629,7 @@ private fun PrayerRowV12(
     val passed = time <= now && !isCurrent
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
+    val markMadeUp = tr(R.string.tracker_markMadeUp)
     val mode = p.alertChoice(prayer, azanAvailable())
     val simple = look.simple
     val noBar = simple || look.gold
@@ -654,9 +656,8 @@ private fun PrayerRowV12(
                 drawLine(hair, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx())
                 if (!noBar) drawRoundRect(tint, Offset(0f, 12.dp.toPx()), Size(4.dp.toPx(), size.height - 24.dp.toPx()), CornerRadius(2.dp.toPx()))
             }
-            .then(if (trackable || onTap != null) Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                if (trackable) state.togglePrayed(prayer, time) else onTap?.invoke()
-            } else Modifier)
+            .then(if (trackable) Modifier.tickClick(markMadeUp, { state.toggleMadeUp(prayer, time) }) { state.togglePrayed(prayer, time) }
+                else if (onTap != null) Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onTap.invoke() } else Modifier)
             .semantics(mergeDescendants = false) { contentDescription = spoken }
             .padding(start = if (noBar) 18.dp else 28.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -936,14 +937,15 @@ private fun BandV12(
     val mode = p.alertChoice(prayer, azanAvailable())
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
+    val markMadeUp = tr(R.string.tracker_markMadeUp)
     val parts = r.timeParts(time)
     val name = r.prayerName(prayer, time)
     Row(
         Modifier.fillMaxWidth().heightIn(min = height).background(bandColor(prayer))
             .combinedClickable(
                 onClickLabel = if (trackable) (if (prayed) "Mark as not prayed" else "Mark as prayed") else if (hideBell) "Open Alerts and alarms" else "Change to ${p.nextAlertChoice(prayer, azanAvailable()).word}",
-                onLongClickLabel = "Open $name in Alerts and alarms",
-                onLongClick = { state.openAlerts(prayer.raw) },
+                onLongClickLabel = if (trackable) markMadeUp else "Open $name in Alerts and alarms",
+                onLongClick = { if (trackable) state.toggleMadeUp(prayer, time) else state.openAlerts(prayer.raw) },
                 onClick = { if (trackable) state.togglePrayed(prayer, time) else if (hideBell) state.openAlerts() else state.cycleAlert(prayer) },
             )
             .semantics(mergeDescendants = true) {

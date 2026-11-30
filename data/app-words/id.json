@@ -1866,5 +1866,15 @@
   "rug.ramadanRule": "Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.",
   "rug.ramadanProgress": "{done} dari {n} hari",
   "rug.ramadanEarned": "Ditambahkan ke koleksi Anda.",
-  "rug.ramadanYear": "Ramadan {year}"
+  "rug.ramadanYear": "Ramadan {year}",
+  "tracker.pauseHaid": "Jeda untuk haid atau nifas",
+  "tracker.pauseHaidHelp": "Hari istirahat, tidak ada salat yang perlu diganti. Setiap hari sampai Anda mengakhiri jeda menenun benang emas dan menjaga rangkaian beruntun Anda. Jika Anda sakit, tetaplah mencentang salat sesuai kemampuan.",
+  "tracker.restToday": "Hari istirahat hari ini",
+  "tracker.restUndo": "Hari istirahat hari ini (ketuk untuk batal)",
+  "tracker.pausedRest": "Istirahat sejak {date}. Tidak ada salat yang perlu diganti pada hari ini, dan rangkaian beruntun Anda menunggu.",
+  "tracker.rest": "Hari istirahat",
+  "tracker.madeUp": "Qada",
+  "tracker.madeUpHint": "Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.",
+  "tracker.markMadeUp": "Tandai sebagai qada",
+  "tracker.madeUpCount": "{n} qada bulan ini"
 }
