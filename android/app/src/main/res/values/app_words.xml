@@ -136,7 +136,8 @@
     <string name="hadith_hide" formatted="false">Hide this hadith</string>
     <string name="hadith_hidden" formatted="false">Hadith hidden here. Bring them all back in Settings, Hadith.</string>
     <string name="makers_title" formatted="false">Built fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia was made for our own family and is free for yours, for the sake of Allah. No ads, no subscription, no free trial, no card, and what is free today will never be placed behind a paywall. Nasar Digital, under our company Nasar Pte Ltd in Singapore, pays for building the app, the App Store and Google Play fees, the hosting and every other cost. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.</string>
+    <string name="makers_body" formatted="false">It began on a family trip to Vietnam. The prayer apps we tried were confusing and full of ads, and everyone turned to us to find the times. So we built the app we wished we had, for our own family first.\n\nWe use it every day, to remember our prayers and keep track of them.\n\nAs Muslims, and as an ustaz and an ustazah, we believe a reminder to pray is not something to be sold. So there is no price, ever. No ads, no subscription, no free trial, no card. What is free today will never be taken away and placed behind a paywall.\n\nOne small card about our own work or a halal business we chose may show on the Prayer screen under Show more, and you can turn it off in Settings.\n\nWe do not look to people for our reward. We look to Allah, our Creator, and ask for His mercy and acceptance. That is the only payment we hope for.\n\nNasar Digital, under our company Nasar Pte Ltd in Singapore, pays for building the app, the App Store and Google Play fees, the hosting and every other cost. May everyone who uses it, shares it or helps with it share in the barakah.\n\nIf it helps you, pass it on to someone you love.\n\nUstaz Aarif Raziff and Ustazah Nasibah Hamzah</string>
+    <string name="makers_readWhy" formatted="false">Read why on our website</string>
     <string name="makers_opens" formatted="false">{name}, opens {site}</string>
     <string name="makers_sponsored" formatted="false">Sponsored</string>
     <string name="qibla_choosePlace" formatted="false">Choose a place to find the qibla.</string>
@@ -571,7 +572,7 @@
     <string name="settings_accuracyFoot" formatted="false">Every day shows its source grade. A is official, B is confirmed by a masjid, C is checked by the community, D is calculated. F (falak) marks a reading from your own shadow stick, which only checks the times. In Singapore, Malaysia and Indonesia the app downloads the official MUIS, JAKIM or Kemenag timetable for the year (only the year, zone code or regency name is sent) and keeps it in this browser for offline use. If an authority is down, the app\'s own calendar feeds (built weekly from the same tables) stand in. Everywhere else, and before that download, times are calculated in your browser with the country\'s own method, the same engine as the iPhone app, checked against every day of the 2026 MUIS, JAKIM and Kemenag timetables. For Singapore it is never earlier than the official time (at most 2 minutes later). For Malaysia and Indonesia it is within about 2 minutes.</string>
     <string name="settings_privacy" formatted="false">Privacy</string>
     <string name="settings_privacyFull" formatted="false">Full privacy details</string>
-    <string name="settings_privacy1" formatted="false">No outside ads, no accounts, no tracking across other apps or sites.</string>
+    <string name="settings_privacy1" formatted="false">No ads, no accounts, no tracking across other apps or sites.</string>
     <string name="settings_privacy2" formatted="false">Your exact location stays in this browser. The place name comes from a built in list, not a server.</string>
     <string name="settings_usage" formatted="false">Share anonymous usage counts</string>
     <string name="settings_usageSub" formatted="false">Tells us how many people use the app and in which city and country, so we know where to add official timetables. A random number stands in for you. No name, no exact location, no IP address kept.</string>
@@ -691,7 +692,7 @@
     <string name="app_websiteHome" formatted="false">Website home</string>
     <string name="phone_welcomePrivacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your phone.</string>
     <string name="phone_privacyLocation" formatted="false">Your exact location never leaves your phone.</string>
-    <string name="phone_privacyAds" formatted="false">No outside ads, no accounts, no tracking across other apps.</string>
+    <string name="phone_privacyAds" formatted="false">No ads, no accounts, no tracking across other apps.</string>
     <string name="phone_masjidSearchApple" formatted="false">Nearby masjid search goes through Apple Maps and OpenStreetMap (only the area is sent).</string>
     <string name="phone_masjidListAndroid" formatted="false">Places from OpenStreetMap (© OpenStreetMap contributors), kept on your phone and updated weekly. Only the area is sent.</string>
     <string name="phone_searchCity" formatted="false">Search any city, like Hanoi, Istanbul, London or Toronto. Times are calculated on your phone, so they keep working offline.</string>
@@ -1438,7 +1439,7 @@
     <string name="phone_settings_hideHadith" formatted="false">Tap ✕ on any hadith to hide just that one.</string>
     <string name="phone_settings_sendMine" formatted="false">Send my settings</string>
     <string name="phone_settings_moveBody" formatted="false">A QR code or link carries your places, choices and tracker. No account and nothing uploaded. Works with iPhone, Android and the web. Restoring a new iPhone from an iCloud backup brings them too.</string>
-    <string name="phone_settings_noAds" formatted="false">No outside ads and no accounts</string>
+    <string name="phone_settings_noAds" formatted="false">No ads and no accounts</string>
     <string name="phone_settings_shareCounts" formatted="false">Share anonymous counts</string>
     <string name="phone_settings_countsFoot" formatted="false">Tells us which cities use the app, so we know where to add official timetables. A random number stands in for you. Never your name, exact location or IP address.</string>
     <string name="phone_settings_openIphone" formatted="false">Open iPhone Settings</string>
