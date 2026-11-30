@@ -7,6 +7,9 @@ The Store signs the package itself, so nothing needs a certificate from us.
 The identity values come from Partner Center (Product identity). They are built in
 below, and the repository variables MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER and
 MSSTORE_PUBLISHER_DISPLAY can override them.
+
+MSSTORE_BUILD (set by the "Release to Microsoft Store" workflow to the run number) makes
+the version major.minor.BUILD.0, so every release is higher than the one before.
 """
 import glob, os, pathlib, re, shutil, subprocess, sys
 from PIL import Image
@@ -22,6 +25,11 @@ identity = os.environ.get("MSSTORE_IDENTITY_NAME") or "NasarPteLtd.PrayerTimesAs
 publisher = os.environ.get("MSSTORE_PUBLISHER") or "CN=FF3CDCFC-C40C-4752-9623-32F15578DE54"
 publisher_display = os.environ.get("MSSTORE_PUBLISHER_DISPLAY") or "Nasar Pte Ltd"
 version = re.search(r'"version":\s*"(\d+)\.(\d+)\.(\d+)"', (ROOT / "src-tauri/tauri.conf.json").read_text()).groups()
+build = os.environ.get("MSSTORE_BUILD", "").strip()
+if build:
+    if not build.isdigit() or int(build) > 65535:
+        sys.exit(f"MSSTORE_BUILD must be a whole number up to 65535, got: {build}")
+    version = (version[0], version[1], build)
 # The Store keeps the last part of the version for itself, it must be 0.
 version4 = ".".join(version) + ".0"
 
