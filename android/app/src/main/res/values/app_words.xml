@@ -1261,6 +1261,17 @@
     <string name="source_kindExplainFormula" formatted="false">Worked out on your device with the authority\'s own published method. It can differ from their printed timetable by a minute or two.</string>
     <string name="source_kindExplainCalculated" formatted="false">Worked out on your device with a widely used international method, because there is no official timetable here for the app to use. Your local masjid may differ by a few minutes.</string>
     <string name="source_kindExplainMasjid" formatted="false">From your masjid\'s own timetable.</string>
+    <string name="source_line_published" formatted="false">Times from {authority}, {year} timetable</string>
+    <string name="source_line_worked" formatted="false">Worked out with the {authority} method</string>
+    <string name="source_line_masjid" formatted="false">Times from {authority}</string>
+    <string name="nudge_title" formatted="false">Match my masjid</string>
+    <string name="nudge_foot" formatted="false">Only if your local masjid differs from these calculated times. Alerts and the countdown follow. Imsak and sunrise stay as they are. Always follow your local religious authority.</string>
+    <string name="nudge_min" formatted="false">{n} min</string>
+    <string name="nudge_zero" formatted="false">As calculated</string>
+    <string name="nudge_earlier" formatted="false">{name} one minute earlier</string>
+    <string name="nudge_later" formatted="false">{name} one minute later</string>
+    <string name="nudge_line" formatted="false">{name} {n} min, set by you</string>
+    <string name="nudge_reset" formatted="false">Put all back as calculated</string>
     <string name="source_selangor2027" formatted="false">Selangor changes to nine district timetables on 1 January 2027. JAKIM has not published the new zone codes yet, so for now these times follow the old zone and can differ from your masjid by a few minutes. We will update the app when JAKIM publishes them. Always follow your masjid and your local religious authority.</string>
     <string name="travel_sourceTitle" formatted="false">You are away from {country}</string>
     <string name="travel_sourceBody" formatted="false">You chose {method} in Settings, so your times still follow {country}. Here they are worked out with its formula, not read from a published timetable. Follow where you are instead, or keep it if that is what you meant.</string>

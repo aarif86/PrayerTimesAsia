@@ -1261,6 +1261,17 @@
     <string name="source_kindExplainFormula" formatted="false">Dikira pada peranti anda dengan kaedah yang diterbitkan oleh pihak berkuasa itu sendiri. Ia mungkin berbeza seminit dua daripada jadual cetakannya.</string>
     <string name="source_kindExplainCalculated" formatted="false">Dikira pada peranti anda dengan kaedah antarabangsa yang digunakan secara meluas, kerana tiada jadual rasmi di sini untuk digunakan oleh aplikasi. Masjid setempat anda mungkin berbeza beberapa minit.</string>
     <string name="source_kindExplainMasjid" formatted="false">Daripada jadual masjid anda sendiri.</string>
+    <string name="source_line_published" formatted="false">Waktu daripada {authority}, jadual {year}</string>
+    <string name="source_line_worked" formatted="false">Dikira dengan kaedah {authority}</string>
+    <string name="source_line_masjid" formatted="false">Waktu daripada {authority}</string>
+    <string name="nudge_title" formatted="false">Padankan dengan masjid saya</string>
+    <string name="nudge_foot" formatted="false">Hanya jika masjid setempat anda berbeza daripada waktu yang dikira ini. Penggera dan kiraan detik mengikutinya. Imsak dan terbit matahari tidak berubah. Sentiasa ikut pihak berkuasa agama setempat.</string>
+    <string name="nudge_min" formatted="false">{n} minit</string>
+    <string name="nudge_zero" formatted="false">Seperti dikira</string>
+    <string name="nudge_earlier" formatted="false">{name} awal seminit</string>
+    <string name="nudge_later" formatted="false">{name} lewat seminit</string>
+    <string name="nudge_line" formatted="false">{name} {n} minit, ditetapkan oleh anda</string>
+    <string name="nudge_reset" formatted="false">Pulihkan semua seperti dikira</string>
     <string name="source_selangor2027" formatted="false">Selangor bertukar kepada sembilan jadual daerah pada 1 Januari 2027. JAKIM belum menerbitkan kod zon baharu, jadi buat masa ini waktu ini mengikut zon lama dan mungkin berbeza beberapa minit daripada masjid anda. Kami akan mengemas kini aplikasi apabila JAKIM menerbitkannya. Sentiasa ikut masjid dan pihak berkuasa agama setempat anda.</string>
     <string name="travel_sourceTitle" formatted="false">Anda berada di luar {country}</string>
     <string name="travel_sourceBody" formatted="false">Anda memilih {method} dalam Tetapan, jadi waktu anda masih mengikut {country}. Di sini waktu dikira dengan formulanya, bukan dibaca daripada jadual yang diterbitkan. Ikut tempat anda berada, atau kekalkan jika itu yang anda maksudkan.</string>

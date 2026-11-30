@@ -62,9 +62,11 @@ import com.prayertimesasia.app.ui.theme.tint
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalendarAnnouncement
 import com.prayertimesasia.core.CalendarSanad
+import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.PrayerDay
+import com.prayertimesasia.core.Resolver
 import com.prayertimesasia.core.TimeKind
 import com.prayertimesasia.core.SourceGrade
 import kotlinx.coroutines.delay
@@ -81,6 +83,31 @@ val SourceGrade.icon: ImageVector
         SourceGrade.COMMUNITY -> Icons.Filled.People
         SourceGrade.CALCULATED -> Icons.Filled.Functions
         SourceGrade.FALAK -> Icons.Filled.WbSunny
+    }
+
+/** The plain source line: "Times from JAKIM, 2026 timetable · Grade A". Same words as the web and iPhone apps. */
+@Composable
+fun sourceLineText(r: Resolver, d: PrayerDay): String {
+    val authority = when (d.grade) {
+        SourceGrade.OFFICIAL -> r.officialSource?.authority ?: r.method.shortName
+        SourceGrade.MASJID, SourceGrade.COMMUNITY -> d.mosqueName ?: r.method.shortName
+        else -> r.method.shortName
+    }
+    val base = when (r.timeKind(d)) {
+        TimeKind.PUBLISHED -> tr(R.string.source_line_published, "authority" to authority, "year" to d.year)
+        TimeKind.MASJID -> tr(R.string.source_line_masjid, "authority" to authority)
+        TimeKind.CALCULATED -> tr(R.string.source_line_worked, "authority" to r.method.name)
+        else -> tr(R.string.source_line_worked, "authority" to authority)
+    }
+    return "$base · ${tr(R.string.source_grade)} ${d.grade.code}"
+}
+
+/** "Maghrib +2 min, set by you" for each prayer the person moved. */
+@Composable
+fun nudgeNotes(r: Resolver, d: PrayerDay): List<String> =
+    Nudge.prayers.mapNotNull { p ->
+        val m = d.nudged[p] ?: return@mapNotNull null
+        tr(R.string.nudge_line, "name" to p.name(r.naming), "n" to Nudge.label(m))
     }
 
 /** The plain label for a kind of time, from the app words. */
@@ -173,6 +200,7 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
                     Text(timeKindExplanation(r.timeKind(day)), style = Txt.footnote, color = Palette.secondary)
                     Text(detail, style = Txt.footnote, color = Palette.secondary)
                     Text("Grade ${day.grade.code} · ${day.grade.title}", style = Txt.footnote, color = Palette.secondary)
+                    Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
                     if (r.selangorNotice(day.time(Prayer.DHUHR))) {
                         Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)
                     }
