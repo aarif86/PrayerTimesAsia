@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -239,7 +241,45 @@ private fun DrawScope.sunCurve(look: Look, rel: Float) {
     drawCircle(c(0xFFD66B), 6.dp.toPx(), Offset(w / 2, h * 0.52f))
 }
 
-/** Alerts and alarms, as the phone's list: each prayer and its choice. Tap a row and the phone changes it. */
+/** A small drawn icon for each choice: speaker (Azan), bell (Notification), alarm clock (Alarm), crossed bell (Off). */
+private fun DrawScope.choiceIcon(key: String, color: Color) {
+    val w = size.width
+    val st = Stroke(w * 0.08f, cap = StrokeCap.Round)
+    val cx = w / 2
+    when (key) {
+        "azan" -> {
+            val body = Path().apply {
+                moveTo(w * .22f, w * .40f); lineTo(w * .38f, w * .40f); lineTo(w * .54f, w * .26f)
+                lineTo(w * .54f, w * .74f); lineTo(w * .38f, w * .60f); lineTo(w * .22f, w * .60f); close()
+            }
+            drawPath(body, color)
+            drawArc(color, -45f, 90f, false, Offset(w * .46f, w * .34f), Size(w * .24f, w * .32f), style = st)
+            drawArc(color, -55f, 110f, false, Offset(w * .40f, w * .22f), Size(w * .40f, w * .56f), style = st)
+        }
+        "alarm" -> {
+            drawCircle(color, w * .26f, Offset(cx, w * .54f), style = st)
+            drawLine(color, Offset(cx, w * .54f), Offset(cx, w * .40f), w * .07f, StrokeCap.Round)
+            drawLine(color, Offset(cx, w * .54f), Offset(cx + w * .12f, w * .60f), w * .07f, StrokeCap.Round)
+            drawLine(color, Offset(w * .20f, w * .24f), Offset(w * .32f, w * .16f), w * .07f, StrokeCap.Round)
+            drawLine(color, Offset(w * .80f, w * .24f), Offset(w * .68f, w * .16f), w * .07f, StrokeCap.Round)
+        }
+        else -> {
+            val bell = Path().apply {
+                moveTo(w * .26f, w * .66f); lineTo(w * .74f, w * .66f); lineTo(w * .66f, w * .56f)
+                lineTo(w * .66f, w * .44f); cubicTo(w * .66f, w * .26f, w * .34f, w * .26f, w * .34f, w * .44f)
+                lineTo(w * .34f, w * .56f); close()
+            }
+            drawPath(bell, color, style = if (key == "off") st else androidx.compose.ui.graphics.drawscope.Fill)
+            drawCircle(color, w * .06f, Offset(cx, w * .76f))
+            if (key == "off") drawLine(color, Offset(w * .20f, w * .20f), Offset(w * .80f, w * .80f), w * .08f, StrokeCap.Round)
+        }
+    }
+}
+
+/**
+ * Alerts and alarms: scrolling cards with an icon, the prayer and its choice, the middle one larger.
+ * Tap a card and the phone changes it as its own bell does.
+ */
 @Composable
 fun AlertsPage(s: WatchSnapshot, look: Look) {
     val context = LocalContext.current
@@ -247,29 +287,56 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
         val name = s.entries.firstOrNull { it.p == p }?.name ?: return@mapNotNull null
         Triple(p, name, s.alerts[p] ?: "")
     }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    // The card nearest the middle of the screen is the big one.
+    val middle by remember {
+        androidx.compose.runtime.derivedStateOf {
+            val info = listState.layoutInfo
+            val mid = (info.viewportStartOffset + info.viewportEndOffset) / 2
+            info.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2 - mid) }?.index ?: 0
+        }
+    }
     Box(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))),
         contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.padding(horizontal = 36.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(s.wordAlerts, look.fg, 13.sp, Modifier.fillMaxWidth().padding(bottom = 4.dp), FontWeight.Bold, TextAlign.Center)
-            rows.forEach { (p, name, word) ->
+        androidx.compose.foundation.lazy.LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 62.dp, bottom = 62.dp, start = 30.dp, end = 30.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            item {
+                Text(s.wordAlerts, look.fg2, 12.sp, Modifier.padding(bottom = 2.dp), FontWeight.Medium, TextAlign.Center)
+            }
+            itemsIndexed(rows) { i, (p, name, word) ->
+                val big = i + 1 == middle
+                val key = s.alertKeys[p] ?: "off"
+                val on = key != "off"
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                    Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (big) look.rowHighlight else look.rowHighlight.copy(alpha = look.rowHighlight.alpha * 0.55f))
                         .clickable {
                             Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
                                 nodes.forEach { Wearable.getMessageClient(context).sendMessage(it.id, "/cycle-alert", p.toByteArray()) }
                             }
                         }
-                        .padding(horizontal = 6.dp, vertical = 3.dp)
+                        .padding(horizontal = 10.dp, vertical = if (big) 9.dp else 6.dp)
                         .semantics(mergeDescendants = true) { contentDescription = "$name, $word" },
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(name, look.fg, 14.sp)
-                    Box(Modifier.clip(RoundedCornerShape(9.dp)).background(look.rowHighlight).padding(horizontal = 8.dp, vertical = 2.dp)) {
-                        Text(word, look.accent, 11.sp, weight = FontWeight.SemiBold)
+                    Box(
+                        Modifier.size(if (big) 32.dp else 26.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(if (on) look.accent else look.rowHighlight),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Canvas(Modifier.size(if (big) 20.dp else 16.dp)) { choiceIcon(key, if (on) look.top else look.fg2) }
                     }
+                    Text(name, if (big) look.fg else look.fg2, if (big) 18.sp else 14.sp, Modifier.weight(1f), if (big) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+                    Text(word, if (big) look.accent else look.fg2, if (big) 12.sp else 10.sp, weight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         }

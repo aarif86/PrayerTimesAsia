@@ -59,8 +59,19 @@ object WatchSender {
                 },
             )
         }
+        val alertKeys = Prayer.all.associate { p ->
+            p.raw to JsonPrimitive(
+                when (r.prefs.alertChoice(p, words.azanAvailable)) {
+                    AlertChoice.AZAN -> "azan"
+                    AlertChoice.NOTIFY -> "notify"
+                    AlertChoice.ALARM -> "alarm"
+                    AlertChoice.OFF -> "off"
+                },
+            )
+        }
         return JsonObject(
             mapOf(
+                "alertKeys" to JsonObject(alertKeys),
                 "lat" to JsonPrimitive(c.latitude),
                 "lon" to JsonPrimitive(c.longitude),
                 "qibla" to JsonPrimitive(bearing),
