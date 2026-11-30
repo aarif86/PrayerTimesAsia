@@ -1446,4 +1446,3 @@ html[data-large-text] .pname { font-size: 20px; }
 .city-notice .x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg2); }
 @keyframes city-notice-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .city-notice { animation: none; } }
-.hijri-off { align-self: center; min-height: 44px; padding: 0 12px; font-size: 13px; color: var(--fg2); text-decoration: underline; text-underline-offset: 3px; }

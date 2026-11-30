@@ -510,32 +510,3 @@ export function HomeQuestion() {
     </div>
   )
 }
-
-/** Fix a Hijri date that looks a day off. Where the local authority publishes the date, there is nothing to fix. */
-export function HijriFixSheet() {
-  const s = useStore()
-  const p = s.prefs
-  const published = s.hijriIsPublished(s.now())
-  return (
-    <Sheet title={tr('hijriFix.title')}>
-      <p class="group-foot" style={{ marginLeft: 0, fontSize: '17px' }}>{s.hijriLabel(s.now())}</p>
-      {published ? (
-        <p class="group-foot" style={{ marginLeft: 0 }}>{tr('hijriFix.published')}</p>
-      ) : (
-        <>
-          <div class="group">
-            <div class="item">
-              <span class="label">{tr('settings.hijriDate')}</span>
-              <span class="value">{p.hijriAdjustment === 0 ? tr('settings.sameDay') : `${p.hijriAdjustment > 0 ? '+' : ''}${tr('settings.days', { n: p.hijriAdjustment })}`}</span>
-              <span class="stepper">
-                <button aria-label={tr('settings.dayEarlier')} disabled={p.hijriAdjustment <= -2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.max(-2, x.hijriAdjustment - 1) })}>−</button>
-                <button aria-label={tr('settings.dayLater')} disabled={p.hijriAdjustment >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
-              </span>
-            </div>
-          </div>
-          <p class="group-foot">{tr('hijriFix.note')}</p>
-        </>
-      )}
-    </Sheet>
-  )
-}
