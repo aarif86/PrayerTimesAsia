@@ -124,6 +124,17 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: linear-gradient(135deg, var(--gold), var(--ember)); color: #1b1230; }
+    .web-badge { display: inline-flex; align-items: center; gap: 10px; height: 52px; box-sizing: border-box; padding: 0 16px 0 12px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; text-decoration: none; }
+    .web-badge svg { width: 28px; height: 28px; flex: none; }
+    .web-badge small { display: block; font-size: 0.64rem; font-weight: 500; line-height: 1.1; }
+    .web-badge b { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+    .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hero-badges img { height: 40px; width: auto; display: block; }
+    .hero-badges .web-badge { height: 40px; padding: 0 12px 0 9px; gap: 8px; border-radius: 7px; }
+    .hero-badges .web-badge svg { width: 23px; height: 23px; }
+    @media (max-width: 560px) { .hero-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; justify-items: start; } .hero-badges img, .hero-badges .web-badge { height: 46px; } .hero-badges .web-badge { padding: 0 12px 0 10px; } .hero-badges .web-badge b { font-size: 1.15rem; } .hero-badges .web-badge small { font-size: 0.6rem; } }
+    .hero-badges .web-badge small { font-size: 0.54rem; }
+    .hero-badges .web-badge b { font-size: 1.05rem; }
     .btn-ghost { background: var(--card); color: var(--text); border-color: var(--card-line); }
     .btn-ghost:hover { background: rgba(255,255,255,0.09); }
     .btn small { display: block; font-weight: 600; font-size: 0.72rem; opacity: 0.75; line-height: 1.1; }
@@ -650,16 +661,13 @@
         <span class="eyebrow">Asia first. Now worldwide.</span>
         <h1>The right prayer time, <span>wherever you land.</span></h1>
         <p class="lead">Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.</p>
-        <div class="btns">
-          <a class="btn btn-primary" href="app/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-            <span class="two">Try it now<small>In your browser, nothing to install</small></span>
-          </a>
-          <a class="btn btn-ghost" href="#try">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-            <span class="two">iPhone and Android<small>Free on both stores</small></span>
-          </a>
+        <div class="hero-badges">
+          <a class="web-badge" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><small>Open in your browser</small><b>Web app</b></span></a>
+          <a href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener"><img src="img/get-it-on-google-play.png" alt="Get it on Google Play" /></a>
+          <a href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener"><img src="img/get-from-microsoft.svg" alt="Get it from Microsoft Store" /></a>
         </div>
+        <p class="note" style="margin-top:14px;font-weight:600">Web app, iPhone, Android and Windows. Free on all four.</p>
         <p class="trust"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Times from your local religious authority, in 143 countries.</p>
         <p class="note"><a href="#story">Read the story</a> · With <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a> (Nasar Pte Ltd)</p>
       </div>
@@ -1051,10 +1059,16 @@
           <p>The next prayer on your wrist, with a gentle tap when it's time and the qibla inside the watch app.</p>
         </div>
         <div class="card">
+          <span class="tag live">On Microsoft Store</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Windows</h3>
+          <p>The next prayer beside the clock on Windows, with alerts, so a busy workday never makes you miss Dhuhr or Asr. <a href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener">Get it from Microsoft Store</a>.</p>
+        </div>
+        <div class="card">
           <span class="tag plan">Planned</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>Mac and Windows</h3>
-          <p>The next prayer in the menu bar on a Mac and beside the clock on Windows, with alerts, so a busy workday never makes you miss Dhuhr or Asr.</p>
+          <h3>Mac</h3>
+          <p>The next prayer in the menu bar on a Mac, with alerts, so a busy workday never makes you miss Dhuhr or Asr.</p>
         </div>
         <div class="card">
           <span class="tag plan">Planned</span>
@@ -1145,18 +1159,36 @@
         <div class="card">
           <h3>Any phone or computer</h3>
           <p>Open the web app in your browser and allow location. On a phone, use Share, then Add to Home Screen, to keep it like an app.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="app/">Open the web app</a></div>
+          <div class="btns"><a class="web-badge" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><small>Open in your browser</small><b>Web app</b></span></a></div>
         </div>
         <div class="card">
           <h3>iPhone</h3>
           <p>The iPhone app is on the App Store now. It's free, with nothing to sign up for.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener">Download on the App Store</a></div>
+          <div class="btns"><a class="store-badge" href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" style="height:52px;width:auto;display:block" /></a></div>
         </div>
         <div class="card">
           <h3>Android</h3>
           <p>The Android app is on Google Play now. It's free, with nothing to sign up for.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener">Get it on Google Play</a></div>
+          <div class="btns"><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener"><img src="img/get-it-on-google-play.png" alt="Get it on Google Play" style="height:52px;width:auto;display:block" /></a></div>
         </div>
+        <div class="card">
+          <h3>Windows</h3>
+          <p>The Windows app is on the Microsoft Store now. It's free, with nothing to sign up for.</p>
+          <div class="btns"><a class="ms-badge" href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener"><img src="img/get-from-microsoft.svg" alt="Get it from Microsoft Store" height="52" style="height:52px;width:auto;display:block" /></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="windows" class="why-free">
+    <div class="wrap">
+      <div class="band center">
+        <span class="eyebrow">New on Windows</span>
+        <h2>Prayer Times Asia is now on your PC.</h2>
+        <div class="chips"><span class="chip">Next prayer by the clock</span><span class="chip">Azan with the window closed</span><span class="chip">Free, no ads</span></div>
+        <p class="lead">See the next prayer and the time left on the icon by your clock. Your alerts and azan still arrive on time, even when the window is closed. It is the same free app as on iPhone and Android.</p>
+        <div class="btns" style="justify-content:center"><a class="ms-badge" href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener"><img src="img/get-from-microsoft.svg" alt="Get it from Microsoft Store" height="52" style="height:52px;width:auto;display:block" /></a></div>
+        <p class="muted note">Works on Windows 10 and Windows 11.</p>
       </div>
     </div>
   </section>
@@ -1228,6 +1260,10 @@
         <details>
           <summary>I don't live in Asia. Will it work for me?</summary>
           <p>Yes. It was built in Asia, but it now works in 143 countries. In London it uses the Moonsighting Committee times, in North America ISNA, in Makkah Umm al&#8209;Qura and in Istanbul Diyanet. The app always tells you whose times it is using, and you can change it in Settings.</p>
+        </details>
+        <details>
+          <summary>Is there a Windows app?</summary>
+          <p>Yes. It is free on the Microsoft Store. It shows the next prayer and the time left by your clock, and keeps your alerts and azan on time even when the window is closed. On a Mac, you can use the web app for now.</p>
         </details>
         <details>
           <summary>Does it need the internet?</summary>
