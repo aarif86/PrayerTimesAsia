@@ -312,8 +312,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var quietPrayers: Set<Prayer> = []
     /// Full azan instead of the short call (opening takbir only). Fajr always uses the short call.
     var azanFull = false
-    /// Which azan voice plays (Azan.swift). Falls back to the first voice in the app.
-    var azanVoice = "asim"
+    /// Which azan voice plays (Azan.swift). Defaults to Al-Aqsa.
+    var azanVoice = "aqsa"
 
     var musafirThresholdKm: Double = 81
     /// Pinned JAKIM zone; nil = nearest to where you are.

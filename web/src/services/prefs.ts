@@ -72,7 +72,7 @@ export interface Preferences {
   quietPrayers: Prayer[]
   /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
   azanFull: boolean
-  /** Which azan voice plays (services/azan.ts). Falls back to the first voice in the app. */
+  /** Which azan voice plays (services/azan.ts). Defaults to Al-Aqsa. */
   azanVoice: string
   musafirThresholdKm: number
   jakimZoneOverride: string | null
@@ -217,7 +217,7 @@ export const DEFAULT_PREFS: Preferences = {
   azanSound: true,
   quietPrayers: [],
   azanFull: false,
-  azanVoice: 'asim',
+  azanVoice: 'aqsa',
   musafirThresholdKm: 81,
   jakimZoneOverride: null,
   lastCountryCode: null,
