@@ -1139,8 +1139,12 @@ private struct PrayerList: View {
             withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
         }
         .sensoryFeedback(.success, trigger: prayed) { _, new in new }
+        .madeUpMenu(prayer, time, enabled: trackable, model: model)
         .accessibilityAction(named: prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark")) {
             if trackable { model.togglePrayed(prayer, on: time) }
+        }
+        .accessibilityAction(named: W("phone.tracker.madeUp")) {
+            if trackable { model.toggleMadeUp(prayer, on: time) }
         }
         .background {
             if isCurrent {
@@ -1202,6 +1206,10 @@ private struct PrayerMark: View {
                 Button { withAnimation(.snappy) { model.togglePrayed(prayer, on: time) } } label: {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
+                }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
                 }
             }
         } label: {
@@ -1317,6 +1325,10 @@ private struct PrayerBand: View {
                 Button { withAnimation(.snappy) { model.togglePrayed(prayer, on: time) } } label: {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
+                }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
                 }
             }
         } label: {
@@ -2402,9 +2414,13 @@ private struct V12List: View {
             withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
         }
         .sensoryFeedback(.success, trigger: prayed) { _, new in new }
+        .madeUpMenu(prayer, time, enabled: trackable, model: model)
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark")) {
             if trackable { model.togglePrayed(prayer, on: time) }
+        }
+        .accessibilityAction(named: W("phone.tracker.madeUp")) {
+            if trackable { model.toggleMadeUp(prayer, on: time) }
         }
         .accessibilityValue(isCurrent ? "now" : "")
     }
@@ -2580,6 +2596,10 @@ private struct V12Band: View {
                 Button { withAnimation(.snappy) { model.togglePrayed(prayer, on: time) } } label: {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
+                }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
                 }
             }
         } label: {
