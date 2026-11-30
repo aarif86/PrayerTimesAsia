@@ -63,6 +63,7 @@ class RugsTest {
         val last = Resolver(prefs).ramadanRug(Instant.parse("${mid.lastDay}T03:00:00Z"))!!
         assertEquals(true, last.ended)
         assertEquals(false, last.canPick)
+        assertEquals(false, last.canPick) // the very last day is locked too
         assertNull(Rugs.grant(last)) // 10 days is under the 20 needed
     }
 

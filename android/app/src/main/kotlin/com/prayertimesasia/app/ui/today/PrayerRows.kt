@@ -317,6 +317,10 @@ fun ColumnScope.PrayerBand(
                     text = { Text(if (prayed) "Mark as not prayed" else "Mark as prayed") },
                     onClick = { menu = false; state.togglePrayed(prayer, time) },
                 )
+                DropdownMenuItem(
+                    text = { Text(tr(R.string.tracker_markMadeUp)) },
+                    onClick = { menu = false; state.toggleMadeUp(prayer, time) },
+                )
             }
         }
     }

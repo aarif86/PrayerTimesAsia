@@ -181,9 +181,9 @@ class AppState(
         if (!sideEffects) return
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
-        val a = prefs.copy(prayedLog = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        val b = old.copy(prayedLog = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
         if (a == b) return
         refreshOfficialTimetable()

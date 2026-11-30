@@ -289,7 +289,7 @@ class Resolver(
         val days = monthDays(year, 9).map { it.toString() }
         if (days.isEmpty()) return null
         val today = dayKey(now)
-        val lockedNight = if (s.phase != Season.Phase.SYAABAN && s.phase != Season.Phase.RAMADAN) true else (s.nightTonight ?: 0) >= Rugs.RAMADAN_PICK_LOCK_NIGHT
+        val lockedNight = if (s.phase != Season.Phase.SYAABAN && s.phase != Season.Phase.RAMADAN) true else (s.nightTonight ?: if (s.phase == Season.Phase.RAMADAN) Int.MAX_VALUE else 0) >= Rugs.RAMADAN_PICK_LOCK_NIGHT
         val counted = days.count { k -> k <= today && trackerDay(k, today).let { (n, ex) -> Rugs.ramadanDayCounts(n, ex) } }
         val key = year.toString()
         return Rugs.RamadanState(key, counted, Rugs.RAMADAN_REQUIRED_DAYS, days.last(), today >= days.last(), !lockedNight,
