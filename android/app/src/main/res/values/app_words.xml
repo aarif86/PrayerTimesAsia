@@ -820,6 +820,10 @@
     <string name="alerts_eachPrayer" formatted="false">Each prayer</string>
     <string name="alerts_openPage" formatted="false">{name}, {summary}. Opens its page</string>
     <string name="alerts_fridayLeave" formatted="false">{friday}, leave for the masjid</string>
+    <string name="alerts_endReminder" formatted="false">Before time ends</string>
+    <string name="alerts_endReminderSub" formatted="false">One quiet notification before this prayer\'s time ends. No azan, no alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 min before {name}</string>
+    <string name="notify_endBody" formatted="false">{name} is open until {next} at {time}.</string>
     <string name="alerts_headsUp" formatted="false">Early reminder</string>
     <string name="alerts_headsUpSub" formatted="false">An extra notification this many minutes before each prayer set to Notify</string>
     <string name="alerts_headsUpSame" formatted="false">The same for every prayer set to Notify</string>

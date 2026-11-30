@@ -820,6 +820,10 @@
     <string name="alerts_eachPrayer" formatted="false">Setiap solat</string>
     <string name="alerts_openPage" formatted="false">{name}, {summary}. Membuka halamannya</string>
     <string name="alerts_fridayLeave" formatted="false">{friday}, bertolak ke masjid</string>
+    <string name="alerts_endReminder" formatted="false">Sebelum waktu tamat</string>
+    <string name="alerts_endReminderSub" formatted="false">Satu makluman senyap sebelum waktu solat ini tamat. Tiada azan, tiada penggera.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 minit sebelum {name}</string>
+    <string name="notify_endBody" formatted="false">Waktu {name} berterusan hingga {next} pada {time}.</string>
     <string name="alerts_headsUp" formatted="false">Peringatan awal</string>
     <string name="alerts_headsUpSub" formatted="false">Makluman tambahan beberapa minit sebelum setiap solat yang ditetapkan kepada Makluman</string>
     <string name="alerts_headsUpSame" formatted="false">Sama bagi setiap solat yang ditetapkan kepada Makluman</string>

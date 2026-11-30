@@ -300,6 +300,8 @@ struct Preferences: Codable, Equatable, Sendable {
     /// Early reminder when the phone is away from the confirmed home (Core/AwayReminder.swift). On by default, 1 hour, Fajr off.
     var awayReminder = true
     var awayMinutes: [String: Int] = AwayReminder.defaultMinutes
+    /// "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (Core/EndReminder.swift).
+    var endMinutes: [String: Int] = EndReminder.off
     static let defaultReminderMinutes = 15
     static let reminderChoices = [5, 10, 15, 20, 30, 45, 60]
     /// Prayer time alerts play the azan (a Subuh azan at Subuh) instead of the
@@ -524,6 +526,7 @@ struct Preferences: Codable, Equatable, Sendable {
         reminderMinutesBefore = v(.reminderMinutesBefore, d.reminderMinutesBefore)
         awayReminder = v(.awayReminder, d.awayReminder)
         awayMinutes = AwayReminder.clean(v(.awayMinutes, d.awayMinutes))
+        endMinutes = EndReminder.clean(v(.endMinutes, d.endMinutes))
         azanSound = v(.azanSound, d.azanSound)
         quietPrayers = v(.quietPrayers, d.quietPrayers)
         azanFull = v(.azanFull, d.azanFull)

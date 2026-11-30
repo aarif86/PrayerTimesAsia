@@ -8,6 +8,7 @@ import type { FastMark } from '../core/ramadanContent'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { NAMING_STYLES, OBLIGATORY, PRAYERS, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { cleanAwayMinutes, DEFAULT_AWAY_MINUTES } from '../core/away'
+import { cleanEndMinutes, DEFAULT_END_MINUTES } from '../core/endReminder'
 import {
   ALARM_SOUNDS, DEFAULT_SAHUR_DAYS, PRAYER_ALARM_TIMINGS, SAHUR_DAYS, SAHUR_TIMINGS, WAKE_UP_TIMINGS,
   type AlarmSound, type PrayerAlarmTiming, type SahurDay, type SahurTiming, type WakeUpTiming,
@@ -63,6 +64,8 @@ export interface Preferences {
   /** Early reminder when the phone is away from the confirmed home (core/away.ts). On by default, 1 hour, Fajr off. */
   awayReminder: boolean
   awayMinutes: Record<string, number>
+  /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (core/endReminder.ts). */
+  endMinutes: Record<string, number>
   /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings - see services/azan.ts. */
   azanSound: boolean
   /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
@@ -204,6 +207,7 @@ export const DEFAULT_PREFS: Preferences = {
   reminderMinutesBefore: 0,
   awayReminder: true,
   awayMinutes: { ...DEFAULT_AWAY_MINUTES },
+  endMinutes: { ...DEFAULT_END_MINUTES },
   azanSound: true,
   quietPrayers: [],
   azanFull: false,
@@ -351,6 +355,7 @@ export function decodePreferences(raw: unknown): Preferences {
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).
   unifyAlerts(out)
   out.awayMinutes = cleanAwayMinutes(out.awayMinutes)
+  out.endMinutes = cleanEndMinutes(out.endMinutes)
   // Dhuha and night time alerts: keep only the three known times with Notify or Alarm.
   const extra: ExtraAlerts = {}
   for (const b of ['dhuha', 'midnight', 'lastThird'] as const) { const m = out.extraAlerts?.[b]; if (m === 'notify' || m === 'alarm') extra[b] = m }

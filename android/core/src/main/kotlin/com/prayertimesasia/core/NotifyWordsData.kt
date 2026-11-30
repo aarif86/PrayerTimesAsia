@@ -5,6 +5,7 @@ package com.prayertimesasia.core
 internal object NotifyWordsData {
     val data: Map<RamadanContent.Lang, Map<String, String>> = mapOf(
         RamadanContent.Lang.EN to mapOf(
+            "notify.endBody" to "{name} is open until {next} at {time}.",
             "notify.nudgeTitle" to "{name} time ends in {n} min",
             "notify.nudgeBody" to "{name} is open until {time}. Tick it in the app once you have prayed.",
             "notify.endsIn" to "{name} ends in {n} min",
@@ -42,6 +43,7 @@ internal object NotifyWordsData {
             "phone.notify.beginsIn" to "{a} in {n} min · {b}",
         ),
         RamadanContent.Lang.MS to mapOf(
+            "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
             "notify.nudgeTitle" to "Waktu {name} tamat dalam {n} minit",
             "notify.nudgeBody" to "Waktu {name} berterusan hingga {time}. Tandakannya dalam aplikasi selepas anda bersolat.",
             "notify.endsIn" to "Waktu {name} tamat dalam {n} minit",
@@ -79,6 +81,7 @@ internal object NotifyWordsData {
             "phone.notify.beginsIn" to "{a} dalam {n} minit · {b}",
         ),
         RamadanContent.Lang.ID to mapOf(
+            "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
             "notify.nudgeTitle" to "Waktu {name} berakhir dalam {n} menit",
             "notify.nudgeBody" to "Waktu {name} berlangsung sampai {time}. Centang di aplikasi setelah Anda salat.",
             "notify.endsIn" to "Waktu {name} berakhir dalam {n} menit",

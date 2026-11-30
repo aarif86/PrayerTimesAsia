@@ -18,6 +18,7 @@ import { isDesktopApp } from '../services/desktop'
 import { alertSupport, anyAlarm, downloadWakeICS, nextJumuahLeave, nextWakeUp, permission, requestPermission, testAlert } from '../services/notifications'
 import { REMINDER_CHOICES, type Preferences } from '../services/prefs'
 import { AWAY_CHOICES, AWAY_PRAYERS, isAway } from '../core/away'
+import { endChoicesFor } from '../core/endReminder'
 import { HomeQuestion } from './Sheets'
 import { store, useNow, useStore } from '../services/store'
 import { openSheet, Sheet, ToggleItem } from './common'
@@ -602,6 +603,20 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
                 onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.reminderMinutesBefore = v }) }}>
                 <option value="0">{tr('common.off')}</option>
                 {REMINDER_CHOICES.map((m) => <option value={String(m)}>{tr('common.minBefore', { n: m })}</option>)}
+              </select>
+            </label>
+          </div>
+        </section>
+      )}
+      {prayer !== 'sunrise' && mode !== 'off' && (
+        <section>
+          <div class="group">
+            <label class="item">
+              <span class="label">{tr('alerts.endReminder')}<span class="sub">{tr('alerts.endReminderSub')}</span></span>
+              <select class="inline-select" value={String(p.endMinutes[prayer] ?? 0)} aria-label={tr('alerts.endReminder')}
+                onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.endMinutes = { ...x.endMinutes, [prayer]: v } }); if (v > 0) void ask() }}>
+                <option value="0">{tr('common.off')}</option>
+                {endChoicesFor(prayer).map((m) => <option value={String(m)}>{prayer === 'isha' ? tr('alerts.endBeforeSubuh', { name: s.name('fajr') }) : tr('common.minBefore', { n: m })}</option>)}
               </select>
             </label>
           </div>
