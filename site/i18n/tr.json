@@ -26,7 +26,7 @@
   "Works offline": "İnternetsiz çalışır",
   "Switches country for you": "Ülke değişince kendisi ayarlanır",
   "Exact location stays on your phone": "Tam konumunuz telefonunuzda kalır",
-  "Free, no ads": "Ücretsiz, reklam yok",
+  "Free, no ads": "Ücretsiz, reklamsız",
   "It started with a family trip to Vietnam.": "Her şey bir aile Vietnam yolculuğuyla başladı.",
   "The whole family had the same problem": "Bütün aile aynı sorunu yaşadı",
   "Back home, they decided to build one": "Dönünce birlikte bir tane yapmaya karar verdiler",
@@ -452,7 +452,6 @@
   "A Tarawih counter, the last ten nights, and zakat al-Fitr links to your official body.": "Teravih sayacı, son on gece ve resmî kurumunuzun fitre bağlantıları.",
   "Five looks, each in dark or light.": "Beş görünüm, her biri koyu veya açık.",
   "The free masjid screen in the Big and Simple look, dark": "Ücretsiz cami ekranı, Big and Simple görünümü, koyu",
-  "Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.": "Allah rızası için ücretsiz, reklamsız ve abonelik olmadan. Singapur'da Allah rızası için yapıldı, her yerdeki her Müslüman için.",
   "Why it is free": "Neden ücretsiz",
   "Made for our own family. Free for yours.": "Önce kendi ailemiz için yaptık. Sizin aileniz için ücretsiz.",
   "No subscription": "Abonelik yok",
@@ -473,7 +472,6 @@
   "Prayer Times Asia is now on your PC.": "Prayer Times Asia artık bilgisayarınızda.",
   "Next prayer by the clock": "Saatin yanında sıradaki namaz",
   "Azan with the window closed": "Pencere kapalıyken de ezan",
-  "Free, no ads": "Ücretsiz, reklamsız",
   "See the next prayer and the time left on the icon by your clock. Your alerts and azan still arrive on time, even when the window is closed. It is the same free app as on iPhone and Android.": "Saatinizin yanındaki simgede sıradaki namazı ve kalan süreyi görün. Pencere kapalı olsa bile uyarılar ve ezan vaktinde gelir. iPhone ve Android'dekiyle aynı ücretsiz uygulamadır.",
   "Works on Windows 10 and Windows 11.": "Windows 10 ve Windows 11'de çalışır.",
   "Is there a Windows app?": "Windows uygulaması var mı?",
@@ -481,5 +479,6 @@
   "Windows": "Windows",
   "Mac": "Mac",
   "Open in your browser": "Tarayıcınızda açın",
-  "Web app, iPhone, Android and Windows. Free on all four.": "Web uygulaması, iPhone, Android ve Windows. Dördünde de ücretsiz."
+  "Web app, iPhone, Android and Windows.": "Web uygulaması, iPhone, Android ve Windows.",
+  "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "Önce kendi ailemiz için yaptık, sizin aileniz için ücretsiz. Reklam yok, abonelik yok. Singapur'da fisebilillah olarak Ustaz Aarif Raziff ve Ustazah Nasibah Hamzah tarafından yapıldı."
 }

@@ -452,7 +452,6 @@
   "A Tarawih counter, the last ten nights, and zakat al-Fitr links to your official body.": "عدّاد للتراويح، والليالي العشر الأخيرة، وروابط زكاة الفطر إلى جهتك الرسمية.",
   "Five looks, each in dark or light.": "خمسة أشكال، كل منها بوضع داكن أو فاتح.",
   "The free masjid screen in the Big and Simple look, dark": "شاشة المسجد المجانية بشكل Big and Simple، داكن",
-  "Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.": "مجاني لوجه الله، بلا إعلانات وبلا اشتراكات. صُنع ابتغاءَ وجه الله في سنغافورة، لكل مسلم في أي مكان.",
   "Why it is free": "لماذا هو مجاني",
   "Made for our own family. Free for yours.": "صُنع لعائلتنا أولًا. مجاني لعائلتك.",
   "No subscription": "بلا اشتراك",
@@ -473,7 +472,6 @@
   "Prayer Times Asia is now on your PC.": "Prayer Times Asia الآن على حاسوبك.",
   "Next prayer by the clock": "الصلاة القادمة بجانب الساعة",
   "Azan with the window closed": "الأذان والنافذة مغلقة",
-  "Free, no ads": "مجاني، بلا إعلانات",
   "See the next prayer and the time left on the icon by your clock. Your alerts and azan still arrive on time, even when the window is closed. It is the same free app as on iPhone and Android.": "شاهد الصلاة القادمة والوقت المتبقي على الأيقونة بجانب ساعتك. تصلك التنبيهات والأذان في وقتها حتى لو كانت النافذة مغلقة. إنه التطبيق المجاني نفسه الموجود على آيفون وأندرويد.",
   "Works on Windows 10 and Windows 11.": "يعمل على ويندوز 10 وويندوز 11.",
   "Is there a Windows app?": "هل يوجد تطبيق لويندوز؟",
@@ -481,5 +479,6 @@
   "Windows": "Windows",
   "Mac": "Mac",
   "Open in your browser": "افتحه في متصفحك",
-  "Web app, iPhone, Android and Windows. Free on all four.": "تطبيق الويب وآيفون وأندرويد وويندوز. مجاني على الأربعة."
+  "Web app, iPhone, Android and Windows.": "تطبيق الويب وآيفون وأندرويد وويندوز.",
+  "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "صُنع لعائلتنا أولًا، ومجاني لعائلتك. بلا إعلانات ولا اشتراكات. صُنع في سبيل الله في سنغافورة على يد الأستاذ عارف رازف والأستاذة نسيبة حمزة."
 }
