@@ -11,15 +11,27 @@ settings:
   base:
     SUPPORTS_MACCATALYST: YES
 
+# The Mac App Store needs the App Sandbox. These Mac-only entitlement files replace
+# the iPhone ones on the Mac build only (Time Sensitive Notifications is iPhone only).
+
 targets:
   PrayerTimesAsia:
+    settings:
+      base:
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MacEntitlements/App.entitlements
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
     dependencies:
       - target: MacMenuBar
         embed: true
-        codeSign: false
+        codeSign: true
         platformFilter: macCatalyst
         copy:
           destination: plugins
+
+  PrayerTimesAsiaWidgets:
+    settings:
+      base:
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MacEntitlements/Widgets.entitlements
 
   # The menu bar item (next prayer at the top of the screen). Built for the
   # Mac alone and packed inside the app, which loads it when it starts.
