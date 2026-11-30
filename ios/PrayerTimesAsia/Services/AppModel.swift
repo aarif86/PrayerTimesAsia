@@ -517,13 +517,41 @@ final class AppModel {
         prefs.prayedLog[dayKey(date)]?.contains(prayer) ?? false
     }
 
+    /// Tap: ticked as prayed on time, or tap again to take the tick off (a made up tick goes too).
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
         var set = prefs.prayedLog[key] ?? []
-        if set.contains(prayer) { set.remove(prayer) } else { set.insert(prayer) }
+        var madeUp = prefs.madeUpLog[key] ?? []
+        if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }
+        store(set, madeUp, key)
+    }
+
+    /// Press and hold: ticked as made up (qada). Done again, it takes the tick off.
+    func toggleMadeUp(_ prayer: Prayer, on date: Date) {
+        let key = dayKey(date)
+        var set = prefs.prayedLog[key] ?? []
+        var madeUp = prefs.madeUpLog[key] ?? []
+        if madeUp.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer); madeUp.insert(prayer) }
+        store(set, madeUp, key)
+    }
+
+    func isMadeUp(_ prayer: Prayer, on date: Date) -> Bool {
+        prefs.madeUpLog[dayKey(date)]?.contains(prayer) ?? false
+    }
+
+    private func store(_ set: Set<Prayer>, _ madeUp: Set<Prayer>, _ key: String) {
         prefs.prayedLog[key] = set.isEmpty ? nil : set
-        // Keep about a year of history.
-        if prefs.prayedLog.count > 400, let oldest = prefs.prayedLog.keys.min() { prefs.prayedLog[oldest] = nil }
+        let kept = madeUp.intersection(set)
+        prefs.madeUpLog[key] = kept.isEmpty ? nil : kept
+        // Keep about a year of history. The threads of the day that drops off stay woven in the rug.
+        if prefs.prayedLog.count > 400, let oldest = prefs.prayedLog.keys.min() {
+            if !prefs.excusedDays.contains(oldest) {
+                let n = (prefs.prayedLog[oldest] ?? []).intersection(Prayer.obligatory).count
+                prefs.rugArchived += Rugs.dayThreads(prayed: n, excused: false)
+            }
+            prefs.prayedLog[oldest] = nil
+            prefs.madeUpLog[oldest] = nil
+        }
     }
 
     func isExcused(_ date: Date) -> Bool { isExcused(key: dayKey(date)) }
@@ -541,6 +569,67 @@ final class AppModel {
     }
 
     var trackerPaused: Bool { prefs.trackerPausedSince != nil }
+
+    /// How many of this day's prayers were made up.
+    func madeUpCount(_ key: String) -> Int {
+        (prefs.madeUpLog[key] ?? []).intersection(Prayer.obligatory).count
+    }
+
+    // MARK: Prayer rugs (Core/Rugs.swift, same rules as the web)
+
+    /// The country rugs follow: home if it is set, otherwise where the app is now.
+    var rugCountry: String? { prefs.home?.countryCode ?? activePlace?.countryCode }
+
+    /// Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day.
+    var rugThreads: Int {
+        let today = dayKey(.now)
+        var days = Set(prefs.prayedLog.keys).union(prefs.excusedDays)
+        if let since = prefs.trackerPausedSince, since <= today { days.formUnion(Self.days(from: since, to: today)) }
+        var total = prefs.rugArchived
+        for k in days { let d = trackerDay(k); total += Rugs.dayThreads(prayed: d.prayed, excused: d.excused) }
+        return total
+    }
+
+    /// This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+    /// Nil outside the stretch from mid Syaaban to the first days of Syawal.
+    var ramadanRug: Rugs.RamadanState? {
+        let s = season(at: .now)
+        if s.phase == .none || (s.phase == .syawal && (s.syawalDay ?? 99) > 7) { return nil }
+        // Walk to 1 Ramadan from anywhere in Syaaban to Syawal, then to its last day.
+        var g = civil(.now)
+        var h = hijri(of: g)
+        var steps = 0
+        while !(h.month == 9 && h.day == 1) && steps < 80 {
+            g = g.adding(h.month >= 10 || (h.month == 9 && h.day > 1) ? -1 : 1)
+            h = hijri(of: g)
+            steps += 1
+        }
+        var days: [String] = []
+        while hijri(of: g).month == 9 && days.count < 30 { days.append(g.key); g = g.adding(1) }
+        guard let lastDay = days.last else { return nil }
+        let today = dayKey(.now)
+        let year = String(s.hijri.year)
+        let locked = (s.phase != .syaaban && s.phase != .ramadan) ? true : (s.nightTonight ?? 0) >= Rugs.ramadanPickLockNight
+        var counted = 0
+        for k in days where k <= today {
+            let d = trackerDay(k)
+            if Rugs.ramadanDayCounts(prayed: d.prayed, excused: d.excused) { counted += 1 }
+        }
+        return Rugs.RamadanState(year: year, counted: counted, required: Rugs.ramadanRequiredDays, lastDay: lastDay,
+                                 ended: today >= lastDay, canPick: !locked,
+                                 pick: prefs.ramadanPicks[year], earned: prefs.ramadanEarned[year])
+    }
+
+    func pickRamadanRug(_ rugID: String) {
+        guard let r = ramadanRug, r.canPick, r.earned == nil else { return }
+        prefs.ramadanPicks[r.year] = rugID
+    }
+
+    /// On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time.
+    func settleRamadanRug() {
+        guard let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
+        prefs.ramadanEarned[r.year] = grant
+    }
 
     /// Pause for haid, nifas or illness: today and every day until it's ended
     /// count as excused, so the streak waits.
@@ -613,6 +702,10 @@ final class AppModel {
         a.prayedLog = [:]; b.prayedLog = [:]
         a.excusedDays = []; b.excusedDays = []
         a.trackerPausedSince = nil; b.trackerPausedSince = nil
+        a.madeUpLog = [:]; b.madeUpLog = [:]
+        a.rugArchived = 0; b.rugArchived = 0
+        a.ramadanPicks = [:]; b.ramadanPicks = [:]
+        a.ramadanEarned = [:]; b.ramadanEarned = [:]
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
         a.tarawihLog = []; b.tarawihLog = []

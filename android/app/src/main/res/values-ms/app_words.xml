@@ -1836,4 +1836,37 @@
     <string name="tour_tipSub" formatted="false">Seminit untuk lihat di mana semuanya. Sentiasa ada di Tetapan, Bantuan.</string>
     <string name="tour_tipGo" formatted="false">Ikuti lawatan</string>
     <string name="tour_tipClose" formatted="false">Tutup</string>
+    <string name="rug_yours" formatted="false">Permaidani anda</string>
+    <string name="rug_woven" formatted="false">{n} peratus ditenun</string>
+    <string name="rug_progressLabel" formatted="false">Kemajuan permaidani</string>
+    <string name="rug_help" formatted="false">Setiap solat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Solat yang tertinggal tidak merungkai tenunan.</string>
+    <string name="rug_collection" formatted="false">Koleksi anda</string>
+    <string name="rug_firstOne" formatted="false">Siapkan permaidani pertama anda dan ia disimpan di sini, peribadi dalam peranti ini.</string>
+    <string name="rug_locked" formatted="false">Akan datang</string>
+    <string name="rug_finishedCount" formatted="false">{n} permaidani siap</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} permaidani siap</string>
+    <string name="rug_close" formatted="false">Tutup</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} daripada 5 hari ini</string>
+    <string name="tracker_allFiveToday" formatted="false">Kelima-limanya hari ini. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Diqada</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Buang tanda qada</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Jeda untuk haid atau nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">Ini hari rehat. Tiada solat yang perlu diganti, dan rentetan serta hamparan anda menunggu. Tamatkan jeda apabila anda sudah suci.</string>
+    <string name="phone_tracker_illness" formatted="false">Kurang sihat? Teruskan solat setakat mampu. Sakit tidak menjeda penjejak kerana solat anda masih wajib.</string>
+    <string name="phone_tracker_restToday" formatted="false">Hari rehat hari ini</string>
+    <string name="phone_tracker_restUndo" formatted="false">Hari rehat hari ini (ketik untuk batal)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Hari rehat</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Diqada</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Ketik solat untuk tepat waktu. Tekan dan tahan untuk solat yang diqada.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} daripada 5 solat, {m} diqada</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">hari rehat</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
+    <string name="phone_tracker_viewRug" formatted="false">Lihat hamparan</string>
+    <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
+    <string name="rug_ramadanPick" formatted="false">Pilih permaidani yang anda mahu peroleh pada Ramadan ini. Anda boleh menukarnya sehingga sepuluh malam terakhir.</string>
+    <string name="rug_ramadanLocked" formatted="false">Pilihan anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
+    <string name="rug_ramadanRule" formatted="false">Solat kelima-lima pada sekurang-kurangnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dikira. Permaidani anda dibuka pada hari terakhir Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} daripada {n} hari</string>
+    <string name="rug_ramadanEarned" formatted="false">Ditambah ke koleksi anda.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
 </resources>

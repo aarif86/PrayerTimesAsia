@@ -156,6 +156,7 @@ struct SimpleTimes: View {
         }
         .buttonStyle(.plain)
         .disabled(!trackable)
+        .madeUpMenu(prayer, time, enabled: trackable, model: model)
         .accessibilityLabel("\(prayer.name(model.naming)) \(model.formatted(time))\(prayed ? ", prayed" : "")")
     }
 }
