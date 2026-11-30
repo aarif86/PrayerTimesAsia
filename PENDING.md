@@ -18,6 +18,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 ### Other devices
 
 - [ ] **Microsoft Store account for Nasar Pte Ltd** - free for companies. Needed for the Windows app. Claude can walk you through it step by step.
+- [ ] **Someone with a Windows PC** - to run the 16 step check in [docs/windows-app.md](docs/windows-app.md) on the Windows app draft. About 15 minutes.
 - [ ] **Someone with a recent Mac** - to try the Mac app once the trial build works. Your own Mac is too old to run it.
 - [ ] **A quick real-device check** - when the watch and TV apps exist, a friend or a TestFlight tester checks that the alarm really rings, the wrist tap and the compass.
 

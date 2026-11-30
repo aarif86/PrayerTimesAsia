@@ -331,8 +331,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var sourceAwayClosed: [String] = []
     var trip: [TripStop] = []
 
-    /// Keep a Live Activity countdown to the next prayer on the Lock Screen.
-    var liveActivityEnabled = false
+    /// The Lock Screen prayer card (a Live Activity), from an hour before each prayer until it ends. On by default.
+    var liveActivityEnabled = true
 
     // Prayer tracker (opt-in)
     var trackerEnabled = false

@@ -93,11 +93,30 @@ function announce(text: string) {
   if (el) el.textContent = text
 }
 
+/** Pull down on the Prayer screen to look for your location again. */
+function usePullToRecheck() {
+  useEffect(() => {
+    const el = document.querySelector('.screen') as HTMLElement | null
+    if (!el) return
+    let y0: number | null = null
+    const down = (e: TouchEvent) => { y0 = el.scrollTop <= 0 ? e.touches[0].clientY : null }
+    const move = (e: TouchEvent) => {
+      if (y0 != null && e.touches[0].clientY - y0 > 90) { y0 = null; store.recheckLocation() }
+    }
+    const up = () => { y0 = null }
+    el.addEventListener('touchstart', down, { passive: true })
+    el.addEventListener('touchmove', move, { passive: true })
+    el.addEventListener('touchend', up, { passive: true })
+    return () => { el.removeEventListener('touchstart', down); el.removeEventListener('touchmove', move); el.removeEventListener('touchend', up) }
+  }, [])
+}
+
 export function TodayScreen() {
   const s = useStore()
   const now = useNow()
   const [offset, setOffset] = useState(0)
   useDayRequests(setOffset)
+  usePullToRecheck()
   const [showMore, setShowMoreState] = useState(() => s.demo ? s.demo.more : readString('today.showMore') === '1')
   const [toast, showToast] = useToast()
   useEffect(() => {
@@ -376,6 +395,29 @@ function LongDaysNote({ now }: { now: number }) {
       </div>
     </div>
   )
+}
+
+/** One quiet line when the city changes. Fades after about 10 seconds. Tapping it opens the Location card. */
+function CityNotice() {
+  const n = store.cityNotice
+  useEffect(() => {
+    if (!n) return
+    const t = setTimeout(() => store.dismissCityNotice(), 10_000)
+    return () => clearTimeout(t)
+  }, [n?.at])
+  if (!n) return null
+  return (
+    <div class="city-notice" role="status">
+      <button class="text" onClick={() => { store.dismissCityNotice(); openSheet({ kind: 'places' }) }}>{tr('places.nowIn', { place: n.name })}</button>
+      <button class="x" aria-label={tr('common.dismiss')} onClick={() => store.dismissCityNotice()}><X size={16} strokeWidth={3} /></button>
+    </div>
+  )
+}
+
+/** Small link under the Hijri date. */
+function HijriOffLink({ c }: { c: Ctx }) {
+  if (c.offset !== 0) return null
+  return <button class="hijri-off" onClick={() => openSheet({ kind: 'hijriFix' })}>{tr('today.hijriOff')}</button>
 }
 
 function ArrivalCard() {
@@ -658,6 +700,7 @@ function SimplePage({ c }: { c: Ctx }) {
       )}
       <TopPrompt />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -676,6 +719,7 @@ function SimplePage({ c }: { c: Ctx }) {
 function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
   const date = c.shown.times.dhuhr
   return (
+    <>
     <div class="day-nav">
       <button class="chev" aria-label={tr('today.prevDay')} onClick={() => c.setOffset(c.offset - 1)}><ChevronLeft size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
       <button class="day-nav-main" onClick={() => dateTap(c)} aria-label={c.offset === 0 ? tr('today.datesSources') : tr('today.backToToday')}>
@@ -684,6 +728,8 @@ function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
       </button>
       <button class="chev" aria-label={tr('today.nextDay')} onClick={() => c.setOffset(c.offset + 1)}><ChevronRight size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
     </div>
+    <HijriOffLink c={c} />
+    </>
   )
 }
 
@@ -712,6 +758,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -757,6 +804,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -794,6 +842,7 @@ function BandsPage({ c }: { c: Ctx }) {
         )}
         <TopPrompt />
         <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -806,6 +855,7 @@ function BandsPage({ c }: { c: Ctx }) {
         </button>
         <button aria-label={tr('today.nextDay')} onClick={() => c.setOffset(offset + 1)}><ChevronRight size={20} strokeWidth={2.6} /></button>
       </div>
+      <HijriOffLink c={c} />
       <div class="bands" {...swipe}>
         {PRAYERS.map((p) => <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
           next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />)}

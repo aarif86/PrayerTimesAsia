@@ -38,6 +38,12 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         manager.startUpdatingLocation()
     }
 
+    /// A brand new fix on request ("Check my location again", pull down to refresh).
+    func requestFresh() {
+        guard isAuthorized else { return }
+        manager.requestLocation()
+    }
+
     func beginHeading() {
         headingClients += 1
         if headingClients == 1, headingAvailable { manager.startUpdatingHeading() }

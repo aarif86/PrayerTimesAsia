@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.ui.today
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.WbSunny
@@ -400,6 +402,34 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                     }
                     HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
                 }
+                if (state.location.hasPermission) {
+                    item {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { state.recheckLocation() }.padding(vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Icon(Icons.Filled.Refresh, null, tint = Palette.accent)
+                            Text(tr(R.string.places_checkAgain), style = Txt.body, color = Palette.primary)
+                        }
+                        HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
+                    }
+                    state.gpsPlace?.let { here ->
+                        item { SectionHeader(tr(R.string.places_nearby)) }
+                        items(com.prayertimesasia.core.Cities.all
+                            .map { it to com.prayertimesasia.core.Geo.distanceKm(here.coordinates, com.prayertimesasia.core.Coordinates(it.lat, it.lng)) }
+                            .sortedBy { it.second }.take(3), key = { it.first.name + it.first.country }) { (city, km) ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.weight(1f)) { PlaceRow(city.place(), selected = false, onRemove = null) { pick(city.place()) } }
+                                Text(tr(R.string.places_kmAway, "km" to maxOf(1, Math.round(km).toInt())), style = Txt.caption, color = Palette.secondary)
+                            }
+                        }
+                    }
+                }
+                if (!state.prefs.useGPS) {
+                    item {
+                        Text(tr(R.string.places_autoOff), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(top = 12.dp))
+                        Text(tr(R.string.places_autoOffSwitch), style = Txt.subheadlineSemibold, color = Palette.accentText,
+                            modifier = Modifier.heightIn(min = 48.dp).clickable { state.useGPS(); onDone() }.padding(vertical = 14.dp))
+                    }
+                }
                 if (state.prefs.savedPlaces.isNotEmpty()) {
                     item { SectionHeader("Saved places") }
                     items(state.prefs.savedPlaces, key = { it.id }) { place ->
@@ -440,3 +470,29 @@ private fun PlaceRow(place: Place, selected: Boolean, onRemove: (() -> Unit)?, o
 /** For the Hijri line: "14 Jamadilawal 1448". */
 fun LocalDate.isToday(other: LocalDate) = this == other
 
+
+/** "Date looks a day off?" Moves the Hijri date by up to two days. Where the local religious authority publishes it there is nothing to move. */
+@Composable
+fun HijriFixSheetContent(state: AppState) {
+    val adj = state.prefs.hijriAdjustment
+    Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 32.dp)) {
+        Text(tr(R.string.hijriFix_title), style = Txt.headline, color = Palette.primary)
+        Spacer(Modifier.height(10.dp))
+        Text(state.resolver.hijri(state.now), style = Txt.bodySemibold, color = Palette.primary)
+        Spacer(Modifier.height(12.dp))
+        if (state.hijriIsPublished()) {
+            Text(tr(R.string.hijriFix_published), style = Txt.footnote, color = Palette.secondary)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr(R.string.settings_hijriDate), style = Txt.subheadline, color = Palette.primary, modifier = Modifier.weight(1f))
+                Text(if (adj == 0) tr(R.string.settings_sameDay) else "${if (adj > 0) "+" else ""}$adj", style = Txt.footnote, color = Palette.secondary)
+                Spacer(Modifier.width(10.dp))
+                StepButton("−", tr(R.string.settings_dayEarlier), adj > -2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment - 1).coerceAtLeast(-2)) } }
+                Spacer(Modifier.width(6.dp))
+                StepButton("+", tr(R.string.settings_dayLater), adj < 2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment + 1).coerceAtMost(2)) } }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(tr(R.string.hijriFix_note), style = Txt.footnote, color = Palette.secondary)
+        }
+    }
+}

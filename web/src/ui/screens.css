@@ -1439,3 +1439,11 @@ html[data-large-text] .pname { font-size: 20px; }
 .choice-radio.on .choice-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
 .choice-done { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; background: var(--accent); color: var(--on-accent); }
 .m-bands .mode-pick, .m-bands .choice-done { border-radius: 0; }
+
+/* Wrong city and Hijri fix (quiet line and link) */
+.city-notice { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--stroke); font-size: 14px; color: var(--fg2); animation: city-notice-fade 10s ease forwards; }
+.city-notice .text { flex: 1; min-height: 44px; text-align: left; color: inherit; font: inherit; }
+.city-notice .x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg2); }
+@keyframes city-notice-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .city-notice { animation: none; } }
+.hijri-off { align-self: center; min-height: 44px; padding: 0 12px; font-size: 13px; color: var(--fg2); text-decoration: underline; text-underline-offset: 3px; }
