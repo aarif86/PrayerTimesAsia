@@ -4,7 +4,12 @@ import android.content.Context
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.prayertimesasia.app.PrayerApp
+import com.prayertimesasia.app.R
+import com.prayertimesasia.app.ui.components.AppWords
+import com.prayertimesasia.core.AlertChoice
+import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Prayer
+import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.Resolver
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -41,8 +46,43 @@ object WatchSender {
             }
         }
         if (entries.isEmpty()) return null
+        val c = place.coordinates
+        val bearing = Geo.qiblaBearing(c)
+        val alerts = Prayer.all.associate { p ->
+            val choice = r.prefs.alertChoice(p, words.azanAvailable)
+            p.raw to JsonPrimitive(
+                when (choice) {
+                    AlertChoice.AZAN -> words.azan
+                    AlertChoice.NOTIFY -> words.notification
+                    AlertChoice.ALARM -> words.alarm
+                    AlertChoice.OFF -> words.off
+                },
+            )
+        }
+        val alertKeys = Prayer.all.associate { p ->
+            p.raw to JsonPrimitive(
+                when (r.prefs.alertChoice(p, words.azanAvailable)) {
+                    AlertChoice.AZAN -> "azan"
+                    AlertChoice.NOTIFY -> "notify"
+                    AlertChoice.ALARM -> "alarm"
+                    AlertChoice.OFF -> "off"
+                },
+            )
+        }
         return JsonObject(
             mapOf(
+                "alertKeys" to JsonObject(alertKeys),
+                "lat" to JsonPrimitive(c.latitude),
+                "lon" to JsonPrimitive(c.longitude),
+                "qibla" to JsonPrimitive(bearing),
+                "qiblaPoint" to JsonPrimitive(Geo.compassPoint(bearing)),
+                "qiblaKm" to JsonPrimitive(words.km(Geo.distanceKm(c, Geo.kaaba).toInt())),
+                "wordQibla" to JsonPrimitive(words.qibla),
+                "wordTurnLeft" to JsonPrimitive(words.turnLeft),
+                "wordTurnRight" to JsonPrimitive(words.turnRight),
+                "wordFacing" to JsonPrimitive(words.facing),
+                "wordAlerts" to JsonPrimitive(words.alertsTitle),
+                "alerts" to JsonObject(alerts),
                 "v" to JsonPrimitive(1),
                 "place" to JsonPrimitive(place.name),
                 "style" to JsonPrimitive(r.prefs.todayStyle.look.name.lowercase()),
@@ -56,18 +96,37 @@ object WatchSender {
         ).toString()
     }
 
-    class Words(val next: String, val left: String, val until: String, val h: String, val m: String)
+    class Words(
+        val next: String, val left: String, val until: String, val h: String, val m: String,
+        val qibla: String = "Qibla", val turnLeft: String = "Turn left {deg}°", val turnRight: String = "Turn right {deg}°",
+        val facing: String = "You're facing the qibla", val alertsTitle: String = "Alerts and alarms",
+        val azan: String = "Azan", val notification: String = "Notification", val alarm: String = "Alarm", val off: String = "Off",
+        val azanAvailable: Boolean = true,
+        /** "7,282 km" for a whole number of kilometres. */
+        val km: (Int) -> String = { "$it km" },
+    )
 
     /** Sends the snapshot when it changed. Safe to call often, and with no watch paired. */
     fun send(context: Context) {
         val app = context.applicationContext as? PrayerApp ?: return
         val r = app.state.widgetResolver()
         val words = Words(
-            next = context.getString(com.prayertimesasia.app.R.string.today_nextPrayer),
-            left = context.getString(com.prayertimesasia.app.R.string.today_leftLabel),
-            until = context.getString(com.prayertimesasia.app.R.string.today_untilName),
-            h = context.getString(com.prayertimesasia.app.R.string.phone_unit_h),
-            m = context.getString(com.prayertimesasia.app.R.string.phone_unit_m),
+            next = context.getString(R.string.today_nextPrayer),
+            left = context.getString(R.string.today_leftLabel),
+            until = context.getString(R.string.today_untilName),
+            h = context.getString(R.string.phone_unit_h),
+            m = context.getString(R.string.phone_unit_m),
+            qibla = context.getString(R.string.qibla_title),
+            turnLeft = context.getString(R.string.qibla_turnLeft),
+            turnRight = context.getString(R.string.qibla_turnRight),
+            facing = context.getString(R.string.qibla_youAreFacing),
+            alertsTitle = context.getString(R.string.alerts_title),
+            azan = context.getString(R.string.alerts_modeAzan),
+            notification = context.getString(R.string.alerts_modeNotify),
+            alarm = context.getString(R.string.alerts_modeAlarm),
+            off = context.getString(R.string.alerts_modeOff),
+            azanAvailable = com.prayertimesasia.app.alarms.Azan.isAvailable(context),
+            km = { n -> AppWords.fill(context.getString(R.string.common_km), arrayOf("n" to java.text.NumberFormat.getIntegerInstance(java.util.Locale.US).format(n))) },
         )
         val json = snapshotJson(r, Instant.now(), words) ?: return
         // The snapshot starts "now"; compare only what the watch would show differently.

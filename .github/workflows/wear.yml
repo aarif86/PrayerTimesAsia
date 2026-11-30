@@ -5,7 +5,7 @@ name: Wear OS build
 
 on:
   pull_request:
-    paths: ['android/wear/**', 'android/app/src/main/kotlin/com/prayertimesasia/app/widget/WatchSender.kt', 'android/settings.gradle.kts', 'android/gradle/libs.versions.toml', '.github/workflows/wear.yml']
+    paths: ['android/wear/**', 'android/app/src/main/kotlin/com/prayertimesasia/app/widget/Watch*.kt', 'android/settings.gradle.kts', 'android/gradle/libs.versions.toml', '.github/workflows/wear.yml']
   workflow_dispatch:
 
 concurrency:
