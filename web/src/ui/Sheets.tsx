@@ -204,6 +204,7 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{timeKindExplanation(kind)}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{detail}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
+            <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('settings.followAuthority')}</div>
             {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>
         </div>

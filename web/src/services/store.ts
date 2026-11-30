@@ -16,6 +16,7 @@ import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/mu
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
+import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
 import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
@@ -311,6 +312,15 @@ class AppStore {
     return place ? officialSourceFor(place, this.method, this.prefs.jakimZoneOverride) : null
   }
 
+  /** Whether "Match my masjid" applies here: only where the times are worked out on the device. */
+  get nudgeAvailable(): boolean {
+    const place = this.activePlace
+    if (!place || this.officialSource) return false
+    const mosque = mosqueNear(this.mosques, place.coordinates)
+    if (this.isMethodAutomatic && mosque && mosqueMethod(mosque)) return false
+    return nudgeAllowed(timeKind(this.method.id === 'ummalqura' ? 'A' : 'D', false, this.method))
+  }
+
   /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
   timeKindOf(day: PrayerDay): TimeKind {
     return timeKind(day.grade, day.grade === 'A' && day.officialSource != null, this.method)
@@ -384,6 +394,8 @@ class AppStore {
     } else {
       result = { ...computed, grade: this.method.id === 'ummalqura' ? 'A' : 'D' }
     }
+    // "Match my masjid": only on times worked out on this device, never on a published timetable.
+    if (nudgeAllowed(this.timeKindOf(result))) result = applyNudges(result, this.prefs.prayerNudge)
     // Jamaah: your own masjid first, else a published masjid profile here.
     const mine = this.myMasjidHere
     const jamaahFrom = mine ? masjidProfile(mine) : mosque
@@ -514,7 +526,7 @@ class AppStore {
   }
 
   /** Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
-  imsak(day: PrayerDay): number { return day.times.fajr - 10 * 60_000 }
+  imsak(day: PrayerDay): number { return fajrAsCalculated(day) - 10 * 60_000 }
 
   /**
    * In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it.

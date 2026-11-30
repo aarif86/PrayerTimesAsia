@@ -134,6 +134,8 @@ class Resolver(
         } else {
             result = computed.copy(grade = if (method.id == "ummalqura") SourceGrade.OFFICIAL else SourceGrade.CALCULATED)
         }
+        // "Match my masjid": only on times worked out on this phone, never on a published timetable.
+        if (Nudge.allowed(timeKind(result))) result = Nudge.apply(result, prefs.prayerNudge)
         // Jamaah: your own masjid first, else a published masjid profile here.
         val jamaahFrom = myMasjidHere?.profile ?: mosque
         if (jamaahFrom != null) {
@@ -313,6 +315,15 @@ class Resolver(
 
     // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
 
+    /** Whether "Match my masjid" applies here: only where the times are worked out on the phone. */
+    val nudgeAvailable: Boolean
+        get() {
+            val place = activePlace ?: return false
+            if (officialSource != null) return false
+            if (isMethodAutomatic && mosques.profile(place.coordinates)?.method != null) return false
+            return Nudge.allowed(TimeKind.of(if (method.id == "ummalqura") SourceGrade.OFFICIAL else SourceGrade.CALCULATED, false, method))
+        }
+
     /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
     fun timeKind(day: PrayerDay): TimeKind =
         TimeKind.of(day.grade, day.grade == SourceGrade.OFFICIAL && day.officialSource != null, method)
@@ -368,7 +379,7 @@ class Resolver(
     fun dayOf(g: LocalDate): PrayerDay? = day(g.atTime(12, 0).atZone(zone).toInstant())
 
     /** Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
-    fun imsak(day: PrayerDay): Instant = day.time(Prayer.FAJR).minusSeconds(600)
+    fun imsak(day: PrayerDay): Instant = day.fajrAsCalculated.minusSeconds(600)
 
     enum class FastingKind { IMSAK, BERBUKA }
 

@@ -35,12 +35,39 @@ enum NotificationScheduler {
         return true
     }
 
-    static func reschedule(enabled: Bool, alerts: [Alert], timeSensitive: Bool = true) {
+    private static let plannedUntilKey = "alerts.plannedUntil"
+
+    /// The last alert waiting on this phone, or nil when none are. Shown in "Alerts not firing?".
+    static var plannedUntil: Date? {
+        let t = UserDefaults.standard.double(forKey: plannedUntilKey)
+        return t > Date.now.timeIntervalSince1970 ? Date(timeIntervalSince1970: t) : nil
+    }
+
+    /// `topUp`: words for one quiet reminder sent a day before the alerts run out, so a phone whose
+    /// app has not been opened still asks for it. Opening the app plans again and moves it later.
+    static func reschedule(enabled: Bool, alerts: [Alert], timeSensitive: Bool = true, topUp: (title: String, body: String)? = nil) {
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
-        guard enabled else { return }
+        guard enabled else { UserDefaults.standard.removeObject(forKey: plannedUntilKey); return }
         let now = Date.now
-        for alert in alerts.filter({ $0.fireDate > now }).sorted(by: { $0.fireDate < $1.fireDate }).prefix(60) {
+        let planned = alerts.filter { $0.fireDate > now }.sorted { $0.fireDate < $1.fireDate }.prefix(60)
+        if let last = planned.last {
+            UserDefaults.standard.set(last.fireDate.timeIntervalSince1970, forKey: plannedUntilKey)
+            if let topUp {
+                let at = max(now.addingTimeInterval(3600), last.fireDate.addingTimeInterval(-20 * 3600))
+                if at < last.fireDate {
+                    let content = UNMutableNotificationContent()
+                    content.title = topUp.title
+                    content.body = topUp.body
+                    content.interruptionLevel = .active
+                    let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: at)
+                    center.add(UNNotificationRequest(identifier: "topup", content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+                }
+            }
+        } else {
+            UserDefaults.standard.removeObject(forKey: plannedUntilKey)
+        }
+        for alert in planned {
             let content = UNMutableNotificationContent()
             content.title = alert.title
             content.body = alert.body

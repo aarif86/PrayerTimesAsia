@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { ChevronLeft, Info, X } from 'lucide-preact'
 import type { Coordinates, PrayerDay } from '../core/engine'
 import type { Prayer } from '../core/prayer'
+import { NUDGE_PRAYERS } from '../core/nudge'
 import { sourceAuthority } from '../core/official'
 import type { SourceGrade } from '../core/sources'
 import { store } from '../services/store'
@@ -173,18 +174,38 @@ export function SourceBadge({ day, compact }: { day: PrayerDay; compact?: boolea
   )
 }
 
-/** The quiet source line under the Centre Dial list: "Official · MUIS · Grade A". Tap for the full story. */
+/**
+ * The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A".
+ * Where the person has matched their masjid it adds which prayers they moved.
+ */
+export function sourceLineText(day: PrayerDay): string {
+  const kind = store.timeKindOf(day)
+  const authority = day.grade === 'A' && store.officialSource && day.officialSource
+    ? sourceAuthority(store.officialSource)
+    : day.grade === 'B' || day.grade === 'C' ? day.mosqueName ?? store.method.shortName : store.method.shortName
+  const base = kind === 'published' ? tr('source.line.published', { authority, year: day.year })
+    : kind === 'masjid' ? tr('source.line.masjid', { authority })
+    : tr('source.line.worked', { authority: kind === 'calculated' ? store.method.name : authority })
+  return `${base} · ${tr('source.grade')} ${day.grade}`
+}
+
+/** "Maghrib +2 min, set by you" for each moved prayer, or an empty list. */
+export function nudgeNotes(day: PrayerDay): string[] {
+  return NUDGE_PRAYERS.filter((p) => day.nudged?.[p]).map((p) => tr('nudge.line', {
+    name: store.name(p), n: `${day.nudged![p]! > 0 ? '+' : '\u2212'}${Math.abs(day.nudged![p]!)}`,
+  }))
+}
+
 export function SourceLine({ day }: { day: PrayerDay }) {
   const grade = day.grade
-  const authority = grade === 'A'
-    ? (store.officialSource && day.officialSource ? sourceAuthority(store.officialSource) : store.method.shortName)
-    : grade === 'B' || grade === 'C' ? day.mosqueName : store.method.shortName
   const sourceName = day.officialSource ?? methodName(store.method)
   const kind = timeKindTitle(store.timeKindOf(day))
+  const notes = nudgeNotes(day)
   return (
     <button class="source-line" onClick={() => openSheet({ kind: 'sanad', day })}
       aria-label={tr('common.sourceBadge', { grade, name: kind, detail: sourceName })}>
-      <b>{kind}</b>{authority ? ` · ${authority}` : ''} · {tr('source.grade')} {grade}
+      <span>{sourceLineText(day)}</span>
+      {notes.length > 0 && <span class="nudge-note">{notes.join(', ')}</span>}
     </button>
   )
 }
