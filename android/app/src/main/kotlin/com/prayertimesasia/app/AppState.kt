@@ -74,6 +74,10 @@ class AppState(
      */
     var gpsPlace by mutableStateOf<Place?>(if (sideEffects) store?.lastGpsPlace() else null)
         private set
+    /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+    var cityNotice by mutableStateOf<String?>(null)
+        private set
+    private var noticeBase: Place? = if (initialPrefs.useGPS) gpsPlace else initialPrefs.manualPlace
     /** A fresh fix has arrived since the app started (until then the place is the last saved one). */
     var hasFreshFix by mutableStateOf(false)
         private set
@@ -206,6 +210,8 @@ class AppState(
     }
 
     fun choose(place: Place) {
+        noticeBase = place
+        cityNotice = null
         update { p ->
             p.copy(
                 manualPlace = place, useGPS = false,
@@ -223,6 +229,31 @@ class AppState(
             if (granted) location.refresh { onLocation(it) }
         }
         gpsPlace?.let { arrived(it) }
+    }
+
+    /** "Check my location again" and pull down to refresh: ask afresh, not from a saved answer. */
+    fun recheckLocation() {
+        if (!sideEffects || !location.hasPermission) return
+        location.refresh { onLocation(it) }
+    }
+
+    fun dismissCityNotice() { cityNotice = null }
+
+    /** One quiet line when the city changes, also inside the same country. */
+    private fun noticeCityChange(place: Place) {
+        if (place.name == "Current location") return
+        val before = noticeBase
+        noticeBase = place
+        if (before == null || before.name == "Current location") return
+        if (before.name == place.name && before.isNear(place)) return
+        cityNotice = place.name
+    }
+
+    /** Does the local authority publish today's Hijri date? Then there is nothing to correct by hand. */
+    fun hijriIsPublished(): Boolean {
+        val authority = resolver.communityAuthority ?: return false
+        return com.prayertimesasia.core.Season.publishedHijri(
+            java.time.LocalDate.now(resolver.zone), directories.calendar.monthStarts, authority) != null
     }
 
     fun refreshLocation() {
@@ -262,6 +293,7 @@ class AppState(
 
     /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
     private fun arrived(place: Place) {
+        noticeCityChange(place)
         update { prev ->
             var p = prev
             if (p.home == null && place.countryCode != null && place.name != "Current location") p = p.copy(home = place)

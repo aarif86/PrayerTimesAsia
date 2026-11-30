@@ -1773,6 +1773,26 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} in {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Open Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Quit</string>
+    <string name="desktop_group" formatted="false">On this PC</string>
+    <string name="desktop_startOnLogin" formatted="false">Open when this PC starts</string>
+    <string name="desktop_startOnLoginSub" formatted="false">It opens quietly by the clock, so your alerts are ready.</string>
+    <string name="desktop_keepRunning" formatted="false">Keep running when I close the window</string>
+    <string name="desktop_keepRunningSub" formatted="false">Alerts and azan still come on time. To quit, use the icon by the clock.</string>
+    <string name="desktop_whatsNew" formatted="false">What\'s new</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia for Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">The next prayer and the time left show when you hover over the icon by the clock.</string>
+    <string name="desktop_whatsNew2" formatted="false">Alerts and azan keep coming on time after you close the window.</string>
+    <string name="desktop_whatsNew3" formatted="false">You can choose to open it when your PC starts.</string>
+    <string name="desktop_whatsNew4" formatted="false">The same five looks, light and dark, and the menu bar on the left or right.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Still running by the clock</string>
+    <string name="desktop_stillRunningBody" formatted="false">Your prayer alerts keep coming. To quit, use the icon by the clock.</string>
+    <string name="desktop_alertsOk" formatted="false">Alerts arrive on time, even with the window closed</string>
+    <string name="desktop_alertsOkSub" formatted="false">This app keeps running by the clock. Send a test alert to see one.</string>
+    <string name="desktop_checkPc" formatted="false">Check this PC</string>
     <string name="alerts_nfTitle" formatted="false">Alerts not firing?</string>
     <string name="alerts_nfCardSub" formatted="false">Send a real test, find out why and get the exact fix. On silent or in a Focus, only alarms ring.</string>
     <string name="alerts_nfStep1" formatted="false">Send a real test</string>
@@ -1795,4 +1815,16 @@
     <string name="alerts_nfNoSoundAndroid" formatted="false">No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app\'s alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
     <string name="alerts_nfChannelOff" formatted="false">An alert type is turned off</string>
     <string name="alerts_nfChannelOffSub" formatted="false">In your phone\'s settings for this app, prayer alerts or alarms are switched off. Turn them back on.</string>
+    <string name="places_checkAgain" formatted="false">Check my location again</string>
+    <string name="places_checking" formatted="false">Checking your location…</string>
+    <string name="places_checkedSame" formatted="false">Still {place}. Nothing to change.</string>
+    <string name="places_nearby" formatted="false">Nearest cities</string>
+    <string name="places_kmAway" formatted="false">{km} km away</string>
+    <string name="places_autoOff" formatted="false">Automatic location is off. Times follow the city you picked.</string>
+    <string name="places_autoOffSwitch" formatted="false">Switch automatic location back on</string>
+    <string name="places_nowIn" formatted="false">You are now in {place}. Times updated.</string>
+    <string name="today_hijriOff" formatted="false">Date looks a day off?</string>
+    <string name="hijriFix_title" formatted="false">Hijri date</string>
+    <string name="hijriFix_note" formatted="false">Move the date by a day if your local moon sighting is different. Please follow your local religious authority.</string>
+    <string name="hijriFix_published" formatted="false">Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.</string>
 </resources>

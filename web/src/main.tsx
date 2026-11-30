@@ -6,9 +6,11 @@ import './ui/app.css'
 import './ui/screens.css'
 import { App } from './ui/App'
 import { registerServiceWorker } from './ui/pwa'
+import { startDesktop } from './services/desktop'
 
 render(<App />, document.getElementById('app')!)
 registerServiceWorker()
+startDesktop()
 
 // Opening screen (index.html): let its movement finish (about a second), or keep a still dial up
 // for a short moment so it is seen, not flashed, then fade it out.

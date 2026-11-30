@@ -1773,6 +1773,26 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Buka Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Keluar</string>
+    <string name="desktop_group" formatted="false">Pada PC ini</string>
+    <string name="desktop_startOnLogin" formatted="false">Buka apabila PC ini dihidupkan</string>
+    <string name="desktop_startOnLoginSub" formatted="false">Ia dibuka senyap di sebelah jam, supaya makluman anda sedia.</string>
+    <string name="desktop_keepRunning" formatted="false">Terus berjalan apabila saya tutup tetingkap</string>
+    <string name="desktop_keepRunningSub" formatted="false">Makluman dan azan tetap tiba tepat pada masanya. Untuk keluar, guna ikon di sebelah jam.</string>
+    <string name="desktop_whatsNew" formatted="false">Apa yang baharu</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia untuk Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">Solat seterusnya dan baki masa dipaparkan apabila anda letakkan tetikus pada ikon di sebelah jam.</string>
+    <string name="desktop_whatsNew2" formatted="false">Makluman dan azan terus tiba tepat pada masanya selepas anda tutup tetingkap.</string>
+    <string name="desktop_whatsNew3" formatted="false">Anda boleh pilih supaya ia dibuka apabila PC anda dihidupkan.</string>
+    <string name="desktop_whatsNew4" formatted="false">Lima gaya yang sama, cerah dan gelap, dengan bar menu di kiri atau kanan.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Masih berjalan di sebelah jam</string>
+    <string name="desktop_stillRunningBody" formatted="false">Makluman solat anda terus tiba. Untuk keluar, guna ikon di sebelah jam.</string>
+    <string name="desktop_alertsOk" formatted="false">Makluman tiba tepat pada masanya, walaupun tetingkap ditutup</string>
+    <string name="desktop_alertsOkSub" formatted="false">Aplikasi ini terus berjalan di sebelah jam. Hantar makluman ujian untuk melihatnya.</string>
+    <string name="desktop_checkPc" formatted="false">Semak PC ini</string>
     <string name="alerts_nfTitle" formatted="false">Makluman tidak berbunyi?</string>
     <string name="alerts_nfCardSub" formatted="false">Hantar ujian sebenar, ketahui puncanya dan dapatkan penyelesaiannya. Ketika senyap atau dalam Fokus, hanya penggera yang berbunyi.</string>
     <string name="alerts_nfStep1" formatted="false">Hantar ujian sebenar</string>
@@ -1795,4 +1815,16 @@
     <string name="alerts_nfNoSoundAndroid" formatted="false">Tiada bunyi. Telefon anda mungkin pada senyap atau Jangan Ganggu, atau bunyi dimatikan untuk makluman aplikasi ini. Pilih Penggera untuk solat yang anda mesti dengar, kerana penggera berbunyi walaupun senyap.</string>
     <string name="alerts_nfChannelOff" formatted="false">Satu jenis makluman dimatikan</string>
     <string name="alerts_nfChannelOffSub" formatted="false">Dalam tetapan telefon untuk aplikasi ini, makluman solat atau penggera dimatikan. Hidupkannya semula.</string>
+    <string name="places_checkAgain" formatted="false">Semak lokasi saya semula</string>
+    <string name="places_checking" formatted="false">Menyemak lokasi anda…</string>
+    <string name="places_checkedSame" formatted="false">Masih {place}. Tiada yang perlu diubah.</string>
+    <string name="places_nearby" formatted="false">Bandar terdekat</string>
+    <string name="places_kmAway" formatted="false">{km} km dari sini</string>
+    <string name="places_autoOff" formatted="false">Lokasi automatik dimatikan. Waktu mengikut bandar yang anda pilih.</string>
+    <string name="places_autoOffSwitch" formatted="false">Hidupkan semula lokasi automatik</string>
+    <string name="places_nowIn" formatted="false">Anda kini berada di {place}. Waktu telah dikemas kini.</string>
+    <string name="today_hijriOff" formatted="false">Tarikh nampak tersasar sehari?</string>
+    <string name="hijriFix_title" formatted="false">Tarikh Hijrah</string>
+    <string name="hijriFix_note" formatted="false">Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="hijriFix_published" formatted="false">Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini.</string>
 </resources>
