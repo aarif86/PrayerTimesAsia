@@ -171,14 +171,32 @@ private fun DrawScope.bandsDial(heading: Float, rel: Float, aligned: Boolean, gr
 }
 
 private fun DrawScope.simpleDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
-    val r = size.minDimension * 0.30f
-    val cy = Offset(center.x, center.y - size.minDimension * 0.02f)
+    val r = size.minDimension * 0.27f
+    val cy = Offset(center.x, center.y - size.minDimension * 0.04f)
     drawCircle(if (aligned) green.copy(alpha = .18f) else c(0xE4E2F4), r, cy)
     drawCircle(c(0xB8B5DB), r, cy, style = Stroke(2.dp.toPx()))
-    val tip = Offset(cy.x + r * 0.8f * sin(Math.toRadians(rel.toDouble())).toFloat(), cy.y - r * 0.8f * cos(Math.toRadians(rel.toDouble())).toFloat())
-    drawLine(if (aligned) green else look.accent, cy, tip, 12.dp.toPx(), StrokeCap.Round)
-    drawCircle(Color.White, 4.dp.toPx(), cy)
-    val k = Offset(cy.x + (r + 18.dp.toPx()) * sin(Math.toRadians(rel.toDouble())).toFloat(), cy.y - (r + 18.dp.toPx()) * cos(Math.toRadians(rel.toDouble())).toFloat())
+    // N sits on the circle where north is, so the dial still tells you which way is which.
+    val nRad = Math.toRadians((-heading).toDouble())
+    drawCircle(c(0x4B3CBF), 3.dp.toPx(), Offset(cy.x + r * 0.86f * sin(nRad).toFloat(), cy.y - r * 0.86f * cos(nRad).toFloat()))
+    // A clean arrow: a shaft and a triangular head, pointing at the qibla.
+    val col = if (aligned) green else look.accent
+    rotate(rel, cy) {
+        val tipY = cy.y - r * 0.78f
+        val headBase = cy.y - r * 0.18f
+        val arrow = Path().apply {
+            moveTo(cy.x, tipY)
+            lineTo(cy.x + r * 0.34f, headBase)
+            lineTo(cy.x + r * 0.13f, headBase)
+            lineTo(cy.x + r * 0.13f, cy.y + r * 0.5f)
+            lineTo(cy.x - r * 0.13f, cy.y + r * 0.5f)
+            lineTo(cy.x - r * 0.13f, headBase)
+            lineTo(cy.x - r * 0.34f, headBase)
+            close()
+        }
+        drawPath(arrow, col)
+    }
+    val rad = Math.toRadians(rel.toDouble())
+    val k = Offset(cy.x + (r + 4.dp.toPx()) * sin(rad).toFloat(), cy.y - (r + 4.dp.toPx()) * cos(rad).toFloat())
     kaabah(k, 1.1f)
 }
 
