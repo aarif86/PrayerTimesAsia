@@ -4,12 +4,15 @@ import SwiftUI
 struct PrayerTimesAsiaApp: App {
     @State private var model: AppModel
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("macSidebarRight") private var sidebarRight = false
 
     init() {
         let model = AppModel()
         _model = State(initialValue: model)
+        #if !targetEnvironment(macCatalyst)
         // The card's refresh button runs in the app.
         LiveCardHooks.refresh = { [model] in LiveCountdown.refresh(model, force: true) }
+        #endif
     }
 
     var body: some Scene {
@@ -45,6 +48,25 @@ struct PrayerTimesAsiaApp: App {
                 }
                 .onOpenURL { model.open(url: $0) }
         }
+        #if targetEnvironment(macCatalyst)
+        // The Go menu at the top of the screen, with the usual Mac shortcuts.
+        .commands {
+            CommandMenu("Go") {
+                Button("Prayer") { model.selectedTab = .today }.keyboardShortcut("1")
+                Button("Falak") { model.selectedTab = .falak }.keyboardShortcut("2")
+                Button("Masjid") { model.selectedTab = .nearby }.keyboardShortcut("3")
+                Divider()
+                Button("Alerts and alarms") { model.selectedTab = .today; model.showWakeUp = true }
+                    .keyboardShortcut("a", modifiers: [.command, .shift])
+            }
+            CommandGroup(after: .sidebar) {
+                Toggle("Side bar on the right", isOn: $sidebarRight)
+            }
+            CommandGroup(replacing: .appSettings) {
+                Button("Settings…") { model.selectedTab = .settings }.keyboardShortcut(",")
+            }
+        }
+        #endif
     }
 }
 
@@ -77,24 +99,38 @@ struct RootView: View {
         if model.prefs.hasOnboarded {
             TabView(selection: $model.selectedTab) {
                 TodayView()
+                    .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.prayer")) } icon: { Image("Tab-prayer") } }
                     .tag(AppModel.Tab.today)
+                // A Mac has no compass, so the Qibla tab is left out there.
+                #if !targetEnvironment(macCatalyst)
                 QiblaView()
+                    .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.qibla")) } icon: { Image("Tab-qibla") } }
                     .tag(AppModel.Tab.qibla)
+                #endif
                 FalakView(isTab: true)
+                    .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.falak")) } icon: { Image("Tab-falak") } }
                     .tag(AppModel.Tab.falak)
                 NearbyView()
+                    .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.masjid")) } icon: { Image("Tab-masjid") } }
                     .tag(AppModel.Tab.nearby)
                 SettingsView(isTab: true)
+                    .modifier(MacKeepReading())
                     .tabItem { Label(W("tab.settings"), systemImage: "slider.horizontal.3") }
                     .tag(AppModel.Tab.settings)
             }
+            .modifier(MacSidebar())
             // The web app's tab bar: outline icons, the look's accent on the open tab.
-            .tint(model.prefs.todayStyle.palette.accent)
+            // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
+            .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
             .onAppear { model.applyDemoTab() }
+            #if targetEnvironment(macCatalyst)
+            .onAppear { if model.selectedTab == .qibla { model.selectedTab = .today }; MacWindow.fit(); MacMenuBar.refresh(model) }
+            .onChange(of: model.activePlace?.name) { MacMenuBar.refresh(model) }
+            #endif
             .sheet(isPresented: $model.showJourney) { JourneyView() }
             .sheet(isPresented: $model.showWakeUp) { WakeUpView() }
             .sheet(item: $model.pendingMasjid) { MasjidLinkSheet(link: $0) }
@@ -124,5 +160,35 @@ private struct LargeTextModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         if on { content.dynamicTypeSize(max(phone, .xxxLarge)) } else { content }
+    }
+}
+
+/// On a Mac the tabs sit in a side bar, the way Mail and Notes do, instead of
+/// the pill at the top. It starts on the left; "Side bar on the right" (View
+/// menu or Settings) moves it. The side bar follows the reading direction, so
+/// the right-hand choice flips the direction for the tab bar and every tab
+/// flips it back, which keeps all screens reading as normal.
+/// Phones and iPads are unchanged.
+private struct MacSidebar: ViewModifier {
+    @AppStorage("macSidebarRight") private var right = false
+    func body(content: Content) -> some View {
+        if Device.isMac, #available(iOS 18.0, *) {
+            content
+                .tabViewStyle(.sidebarAdaptable)
+                .environment(\.layoutDirection, right ? .rightToLeft : .leftToRight)
+        } else {
+            content
+        }
+    }
+}
+
+/// Put on each tab's screen so only the side bar, not the screen, is mirrored.
+private struct MacKeepReading: ViewModifier {
+    func body(content: Content) -> some View {
+        if Device.isMac {
+            content.environment(\.layoutDirection, .leftToRight)
+        } else {
+            content
+        }
     }
 }
