@@ -279,8 +279,8 @@ data class Preferences(
     val quietPrayers: Set<Prayer> = emptySet(),
     /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
     val azanFull: Boolean = false,
-    /** Which azan voice plays (app Azan.kt). Falls back to the first voice in the app. */
-    val azanVoice: String = "asim",
+    /** Which azan voice plays (app Azan.kt). Defaults to Al-Aqsa. */
+    val azanVoice: String = "aqsa",
 
     val musafirThresholdKm: Double = 81.0,
     /** Pinned JAKIM zone; null = nearest to where you are. */
