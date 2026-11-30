@@ -38,8 +38,13 @@ data class PrayerDay(
      */
     val alternate: Map<Prayer, Instant> = emptyMap(),
     val alternateSource: String? = null,
+    /** Minutes the person moved a prayer to match their masjid (Nudge.kt). Only on calculated times. */
+    val nudged: Map<Prayer, Int> = emptyMap(),
 ) {
     fun time(prayer: Prayer): Instant = times.getValue(prayer)
+
+    /** Subuh before any nudge, so Imsak stays where it was. */
+    val fajrAsCalculated: Instant get() = time(Prayer.FAJR).minusSeconds((nudged[Prayer.FAJR] ?: 0) * 60L)
 
     /** Times in chronological order (same order as [Prayer.all]). */
     val ordered: List<Pair<Prayer, Instant>> get() = Prayer.all.map { it to time(it) }

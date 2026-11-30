@@ -2635,21 +2635,16 @@ private struct V12SourceLine: View {
     let look: TodayStyle
     @State private var showSanad = false
 
-    private var authority: String? {
-        switch day.grade {
-        case .official: model.officialSource?.authority ?? model.method.shortName
-        case .masjid, .community: day.mosqueName
-        default: model.method.shortName
-        }
-    }
-
     var body: some View {
         let p = look.palette
         let size: CGFloat = look == .bands ? 13 : 15
         Button { showSanad = true } label: {
-            (Text(model.timeKind(day).title).bold().foregroundColor(look == .bands ? p.tx2 : p.accent)
-                + Text(authority.map { " · \($0)" } ?? "")
-                + Text(" · \(W("source.grade")) \(day.grade.rawValue)"))
+            VStack(spacing: 2) {
+                Text(model.sourceLine(day))
+                ForEach(model.nudgeNotes(day), id: \.self) { note in
+                    Text(note).fontWeight(.semibold).foregroundColor(look == .bands ? p.tx2 : p.accent)
+                }
+            }
                 .font(V12Type.font(size, .regular, display: false, min(typeSize, .accessibility2)))
                 .foregroundStyle(look == .bands ? p.tx2 : p.tx3)
                 .multilineTextAlignment(look == .bands ? .leading : .center)
