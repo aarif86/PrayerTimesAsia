@@ -418,3 +418,40 @@ input, select, textarea { font: inherit; color: inherit; }
 .allset-rows { text-align: left; margin-top: 12px; }
 .allset-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); }
 .allset-rows span { opacity: 0.75; }
+/* Tracker ring and prayer rugs */
+.tracker-ring { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+.tracker-ring svg { width: 100%; height: 100%; }
+.tracker-ring .seg { fill: none; stroke: color-mix(in srgb, currentColor 16%, transparent); stroke-width: 9; stroke-linecap: round; transition: stroke .5s; }
+.tracker-ring .seg.on { stroke: var(--accent); }
+.tracker-ring .mid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; align-content: center; }
+.tracker-ring .mid .num { font-size: 44px; font-weight: 800; line-height: 1; color: var(--accent); }
+.tracker-ring .mid span, .tracker-ring .mid b { display: block; }
+.tracker-ring .mid span { font-size: 12px; line-height: 1.25; }
+.tracker-ring .mid svg { margin: 0 auto 2px; }
+.tracker-ring .mid svg { width: 22px; height: 22px; color: var(--accent); }
+.tracker-ring-note { text-align: center; }
+.rug { position: relative; width: 100%; aspect-ratio: 660 / 1004; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); flex: none; }
+.rug img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rug-base { filter: grayscale(1) brightness(.55); }
+.rug.locked .rug-base { filter: grayscale(1) brightness(.4) blur(.4px); }
+.rug-woven { transition: clip-path .9s ease; }
+.rug-weft { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 6px rgba(255, 255, 255, .8); transition: bottom .9s ease; }
+.rug-now { display: flex; gap: 14px; align-items: center; }
+.rug-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.rug-name { font-size: 17px; font-weight: 600; }
+.rug-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; margin: 2px 0; }
+.rug-bar i { display: block; height: 100%; background: var(--accent); transition: width .9s ease; }
+.rug-shelf-card h3 { margin: 0 0 8px; font-size: 17px; }
+.rug-shelf-card p { margin: 6px 0 0; }
+.rug-shelf { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; }
+.rug-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; flex: none; text-align: center; color: inherit; }
+.rug-item .caption { font-size: 11px; line-height: 1.2; }
+.rug-view { position: fixed; inset: 0; z-index: 60; background: rgba(8, 10, 24, .92); display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; color: #fff; padding: 24px; }
+.rug-view .rug-close { position: absolute; top: calc(var(--safe-top) + 14px); right: 14px; }
+.rug-view .rug { box-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
+@media (prefers-reduced-motion: reduce) { .rug-woven, .rug-weft, .rug-bar i, .tracker-ring .seg { transition: none; } }
+.rug-ramadan h3 { margin: 0 0 6px; font-size: 17px; }
+.rug-ramadan p { margin: 6px 0; }
+.rug-choice { border-radius: 10px; padding: 4px; border: 2px solid transparent; }
+.rug-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.rug-choice:disabled { opacity: .5; }
