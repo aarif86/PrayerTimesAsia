@@ -46,19 +46,7 @@ struct TodayView: View {
             LookBackdrop(sky: sky)
             // Fill the screen when it all fits; otherwise (small phones, Show more
             // open, bigger text) scroll. Every look follows the web app's layout.
-            ViewThatFits(in: .vertical) {
-                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
-                    .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
-                        // Pull down to look for your location again.
-                        guard v.translation.height > 110, abs(v.translation.width) < v.translation.height / 2 else { return }
-                        model.recheckLocation()
-                    })
-                ScrollView {
-                    v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
-                }
-                .refreshable { model.recheckLocation() }
-                .scrollIndicators(.hidden)
-            }
+            pageForDevice(now: now, day: day, shown: shown, current: current, next: next)
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .top) {
@@ -1737,6 +1725,103 @@ extension TodayView {
         V12Type.font(size, weight, display: display, typeSize)
     }
 
+    /// A phone shows one page that fits the screen or scrolls. A wide Mac window shows
+    /// the dial and the notes on the left and the day's times on the right, like a Mac
+    /// app would, and keeps the one column looks to a comfortable width.
+    @ViewBuilder
+    func pageForDevice(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        #if targetEnvironment(macCatalyst)
+        macPage(now: now, day: day, shown: shown, current: current, next: next)
+        #else
+        ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+                .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
+                    // Pull down to look for your location again.
+                    guard v.translation.height > 110, abs(v.translation.width) < v.translation.height / 2 else { return }
+                    model.recheckLocation()
+                })
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        }
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func macPage(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> AnyView {
+        let phone = AnyView(ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        })
+        let twoPart = lookStyle != .bands && lookStyle != .simple
+        let column: CGFloat = lookStyle == .bands ? 820 : (lookStyle == .simple ? 560 : 640)
+        return AnyView(GeometryReader { geo in
+            if twoPart && geo.size.width >= 620 {
+                AnyView(macTwoPart(now: now, day: day, shown: shown, current: current, next: next))
+            } else {
+                AnyView(phone.frame(maxWidth: column).frame(maxWidth: .infinity))
+            }
+        })
+    }
+    #endif
+
+    #if targetEnvironment(macCatalyst)
+    private func macTwoPart(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        HStack(alignment: .top, spacing: 20) {
+            ScrollView {
+                VStack(spacing: 10) {
+                    v12TopBar(now)
+                    AnyView(v12Hero(now: now, day: day, current: current, next: next))
+                    if model.showAlertsPrompt { alertsPrompt }
+                    prayerHadith(next)
+                    if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                    if dayOffset == 0 { TodayNotes(now: now) }
+                    if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
+                }
+                .padding(.bottom, 16)
+            }
+            .scrollIndicators(.hidden)
+            .frame(width: 390)
+
+            VStack(alignment: .leading, spacing: 8) {
+                v12DayNav(shown)
+                ScrollView {
+                    VStack(spacing: 10) {
+                        V12List(look: lookStyle, day: shown, now: now,
+                                current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                                next: dayOffset == 0 ? next : nil,
+                                showMore: $showMore,
+                                onSwipe: { step in withAnimation(.snappy) { dayOffset += step } })
+                        // A Mac window has the room for the month, with the Hijri day under
+                        // each date. Click a day to see its times above.
+                        HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days } })
+                            .padding(14)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
+                        if dayOffset == 0 { ReviewLine(now: now) }
+                        if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                V12SourceLine(day: shown, look: lookStyle).frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: 640)
+        }
+        .foregroundStyle(pal.tx)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.gutter)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+    }
+    #endif
+
     func v12Page(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?, fill: Bool) -> AnyView {
         if lookStyle == .bands {
             return AnyView(v12Bands(now: now, shown: shown, current: current, next: next, fill: fill))
@@ -2587,6 +2672,20 @@ private struct V12List: View {
             if trackable { model.togglePrayed(prayer, on: time) }
         }
         .accessibilityValue(isCurrent ? "now" : "")
+        #if targetEnvironment(macCatalyst)
+        // Mouse manners: the row lights up under the pointer, and a right click offers
+        // what a click or the bell would do.
+        .modifier(MacHover(corner: 12))
+        .contextMenu {
+            if trackable {
+                Button(prayed ? "Mark as not prayed" : "Mark as prayed", systemImage: prayed ? "circle" : "checkmark.circle") {
+                    withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
+                }
+                Divider()
+            }
+            AlertMenuItems(prayer: prayer)
+        }
+        #endif
     }
 
     private func bell(_ prayer: Prayer, _ mode: AlertMode) -> some View {

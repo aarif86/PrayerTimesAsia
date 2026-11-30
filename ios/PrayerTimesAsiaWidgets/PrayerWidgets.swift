@@ -11,8 +11,10 @@ struct PrayerTimesAsiaWidgets: WidgetBundle {
         TimetableWidget()
         HijriCalendarWidget()
         LockScreenWidget()
+        #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
-        #if canImport(AlarmKit)
+        #endif
+        #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             WakeUpAlarmActivity()
         }
