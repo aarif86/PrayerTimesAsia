@@ -42,4 +42,26 @@ final class RugsTests: XCTestCase {
         XCTAssertTrue(Rugs.ramadanDayCounts(prayed: 0, excused: true))
         XCTAssertFalse(Rugs.ramadanDayCounts(prayed: 4, excused: false))
     }
+
+    func testPickLockInRamadan() {
+        XCTAssertFalse(Rugs.pickLocked(phase: .syaaban, night: nil))
+        XCTAssertFalse(Rugs.pickLocked(phase: .ramadan, night: 20))
+        XCTAssertTrue(Rugs.pickLocked(phase: .ramadan, night: 21))
+        // The 30th day of a 30 day Ramadan has no night number: still locked.
+        XCTAssertTrue(Rugs.pickLocked(phase: .ramadan, night: nil))
+        XCTAssertTrue(Rugs.pickLocked(phase: .raya, night: nil))
+        XCTAssertTrue(Rugs.pickLocked(phase: .none, night: nil))
+    }
+
+    func testOldSavedPreferencesKeepTheirValuesAndGetEmptyRugFields() throws {
+        let json = #"{"trackerEnabled": true, "excusedDays": ["2026-11-01"], "trackerPausedSince": "2026-11-20"}"#
+        let p = try JSONDecoder().decode(Preferences.self, from: Data(json.utf8))
+        XCTAssertTrue(p.trackerEnabled)
+        XCTAssertEqual(p.excusedDays, ["2026-11-01"])
+        XCTAssertEqual(p.trackerPausedSince, "2026-11-20")
+        XCTAssertTrue(p.madeUpLog.isEmpty)
+        XCTAssertEqual(p.rugArchived, 0)
+        XCTAssertTrue(p.ramadanPicks.isEmpty)
+        XCTAssertTrue(p.ramadanEarned.isEmpty)
+    }
 }
