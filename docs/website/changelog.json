@@ -1,7 +1,73 @@
 {
   "app": "Prayer Times Asia",
-  "note": "Public changelog for the website. Newest first. type: new | improved | fixed. Builds are TestFlight build numbers of version 1.0.0.",
+  "note": "Public changelog for the website. Newest first. type: new | improved | fixed. Only released things belong in releases. platforms is optional (iphone, android, web), none means all. Not yet released lines wait in next, and the page never shows them. Builds are TestFlight build numbers of version 1.0.0.",
   "releases": [
+    {
+      "version": "1.2.0",
+      "build": null,
+      "date": "2026-11-28",
+      "platforms": [
+        "iphone",
+        "android"
+      ],
+      "title": "Widgets, your language and the azan",
+      "summary": "Widgets match your look, the app speaks your language, and you can hear the azan at prayer time.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Widgets follow the look you pick, in light and dark."
+        },
+        {
+          "type": "new",
+          "text": "Hear the azan at prayer time. Choose a short call or the full azan, or use your own."
+        },
+        {
+          "type": "new",
+          "text": "Alerts and the app speak English, Malay or Indonesian."
+        },
+        {
+          "type": "improved",
+          "text": "Bigger text no longer cuts off words, and the app fits tablets and foldable phones."
+        },
+        {
+          "type": "improved",
+          "text": "The Prayer dial looks cleaner around midnight and noon."
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "build": null,
+      "date": "2026-11-27",
+      "platforms": [
+        "iphone",
+        "android"
+      ],
+      "title": "Five looks on every screen",
+      "summary": "One new look for the whole app, with five styles to choose from.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Five looks to choose from, Centre Dial, Sun Path, Colour Bands, Big and Simple and Calm Gold, on every screen."
+        },
+        {
+          "type": "new",
+          "text": "Three azan voices that are cleared for use, with credits in the app."
+        },
+        {
+          "type": "improved",
+          "text": "The Android app now looks the same as the iPhone and web apps."
+        },
+        {
+          "type": "improved",
+          "text": "The Falak sky slider starts at the time right now, with a Now button."
+        },
+        {
+          "type": "fixed",
+          "text": "Changing the prayer names no longer changes the language of the app."
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "build": 40,
@@ -608,5 +674,67 @@
         }
       ]
     }
-  ]
+  ],
+  "next": {
+    "note": "Drafted daily from merged pull requests. Moved into releases with a version and date at release prep. Not shown on the website.",
+    "covered_through": "2026-11-30",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Choose Azan, Notification or Alarm for each prayer, with a simple guided setup on iPhone."
+      },
+      {
+        "type": "new",
+        "text": "Plan your prayers on a flight with the free Journey Prayer Planner on the website."
+      },
+      {
+        "type": "new",
+        "text": "Ask Siri for the next prayer on iPhone."
+      },
+      {
+        "type": "new",
+        "text": "New widgets for Now and Next, Current Prayer, the Day bar and the Hijri calendar."
+      },
+      {
+        "type": "new",
+        "text": "Prayer time pages for 100 cities, with printable and Ramadan timetables."
+      },
+      {
+        "type": "new",
+        "text": "Prayer time methods from the religious authorities of Bosnia, Albania, Kazakhstan and Kyrgyzstan. Always follow your local religious authority."
+      },
+      {
+        "type": "new",
+        "text": "A friendly You are all set screen after setup, and a short reason beside the Qibla direction."
+      },
+      {
+        "type": "improved",
+        "text": "The Masjid tab has a bigger map and a bottom panel you can drag smoothly."
+      },
+      {
+        "type": "improved",
+        "text": "Every prayer time now shows where it comes from, and the privacy table is in plain words."
+      },
+      {
+        "type": "improved",
+        "text": "Widgets follow your Light or Dark choice and the look you picked."
+      },
+      {
+        "type": "improved",
+        "text": "The Timekeepers row in Settings is clearer."
+      },
+      {
+        "type": "fixed",
+        "text": "The Friday leave label in Alerts is no longer squeezed."
+      },
+      {
+        "type": "fixed",
+        "text": "The Falak tab icon now looks right on every look."
+      },
+      {
+        "type": "fixed",
+        "text": "Labels on the mosque screen are easier to read on the light looks."
+      }
+    ]
+  }
 }

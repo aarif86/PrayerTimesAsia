@@ -260,6 +260,8 @@ data class Preferences(
     val namingOverride: NamingStyle? = null,
     val use24Hour: Boolean = false,
     val hijriAdjustment: Int = 0,
+    /** "Match my masjid": minutes by prayer name, only used where times are calculated on the phone (Nudge.kt). */
+    val prayerNudge: Map<String, Int> = emptyMap(),
 
     // New installs are told when each prayer begins; alerts only go out once the phone allows them.
     val notificationsEnabled: Boolean = true,

@@ -18,6 +18,7 @@ import { blessedNote } from '../core/appWords'
 import { earlyMinutes, isAway } from '../core/away'
 import { azanPlays, hasAlarm } from '../core/alertMode'
 import { store } from './store'
+import { alreadyFired, claimAlert } from './firedAlerts'
 import { tr } from '../core/appWords'
 import { ramadanWord } from '../core/ramadanWords'
 
@@ -333,7 +334,7 @@ export function scheduleAlerts(): void {
     }).filter((a): a is NonNullable<typeof a> => a !== null))
     return
   }
-  const next = upcomingAlerts(now).find((a) => !fired.has(a.id))
+    const next = upcomingAlerts(now).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
   if (!next) return
   // Timers drift while a tab sleeps; re-arm at most every minute and fire within 60 s of the time.
   const wait = Math.min(next.at - now, 60_000)
@@ -341,6 +342,8 @@ export function scheduleAlerts(): void {
     const t = Date.now()
     if (t >= next.at && t - next.at < 60_000 && !fired.has(next.id)) {
       fired.add(next.id)
+      // One alert, once: another open tab, or this page before a reload, may already have played it.
+      if (!claimAlert(next.id, t)) { scheduleAlerts(); return }
       const done = next.unlessPrayed && (store.isPrayed(next.unlessPrayed.prayer, next.unlessPrayed.at) || store.isExcused(next.unlessPrayed.at))
       if (!done) {
         void show(next.title, next.body, next.id, next.silent)

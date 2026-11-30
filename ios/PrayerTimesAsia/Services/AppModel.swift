@@ -368,6 +368,8 @@ final class AppModel {
             result = computed
             result.grade = method.id == "ummalqura" ? .official : .calculated
         }
+        // "Match my masjid": only on times worked out on this phone, never on a published timetable.
+        if Nudge.allowed(timeKind(result)) { result = Nudge.apply(result, prefs.prayerNudge) }
         // Jamaah: your own masjid first, else a published masjid profile here.
         if let jamaahFrom = myMasjidHere?.profile ?? mosque {
             result.mosqueName = jamaahFrom.name
@@ -821,6 +823,13 @@ final class AppModel {
 
     // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
 
+    /// Whether "Match my masjid" applies here: only where the times are worked out on the phone.
+    var nudgeAvailable: Bool {
+        guard let place = activePlace, officialSource == nil else { return false }
+        if isMethodAutomatic, let mosque = mosques.profile(near: place.coordinates), mosque.method != nil { return false }
+        return Nudge.allowed(TimeKind.of(grade: method.id == "ummalqura" ? .official : .calculated, hasOfficialTimetable: false, method: method))
+    }
+
     /// What kind of time a day's times are: published timetable, formula, masjid timetable or calculated.
     func timeKind(_ day: PrayerDay) -> TimeKind {
         TimeKind.of(grade: day.grade, hasOfficialTimetable: day.grade == .official && day.officialSource != nil, method: method)
@@ -901,7 +910,7 @@ final class AppModel {
     func day(of g: CivilDay) -> PrayerDay? { day(containing: g.noon(in: timeZone)) }
 
     /// Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it.
-    func imsak(_ day: PrayerDay) -> Date { day.time(.fajr).addingTimeInterval(-600) }
+    func imsak(_ day: PrayerDay) -> Date { day.fajrAsCalculated.addingTimeInterval(-600) }
 
     enum FastingMomentKind { case imsak, berbuka }
     /// In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it,
@@ -1157,7 +1166,8 @@ final class AppModel {
                                                 body: place.name, fireDate: $0.0, sound: .alarm(sound))
                 }
             }
-            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus)
+            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus,
+                                             topUp: (W("alerts.nfTopupTitle"), W("alerts.nfTopupBody")))
         }
         WidgetBridge.publish(self)
     }

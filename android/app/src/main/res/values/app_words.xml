@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Use my location</string>
     <string name="welcome_chooseCity" formatted="false">Choose a city instead</string>
     <string name="welcome_bringIn" formatted="false">Bring in settings from another phone</string>
-    <string name="welcome_privacy" formatted="false">No outside ads. No account. Your location stays on your device.</string>
+    <string name="welcome_privacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your device.</string>
     <string name="app_sections" formatted="false">Sections</string>
     <string name="app_backToSite" formatted="false">Back to prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Prayer</string>
@@ -136,7 +136,7 @@
     <string name="hadith_hide" formatted="false">Hide this hadith</string>
     <string name="hadith_hidden" formatted="false">Hadith hidden here. Bring them all back in Settings, Hadith.</string>
     <string name="makers_title" formatted="false">Built fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia is free, with no outside ads and nothing tracked. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with the team at Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">Prayer Times Asia was made for our own family and is free for yours, for the sake of Allah. No ads, no subscription, no free trial, no card, and what is free today will never be placed behind a paywall. Nasar Digital, under our company Nasar Pte Ltd in Singapore, pays for building the app, the App Store and Google Play fees, the hosting and every other cost. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.</string>
     <string name="makers_opens" formatted="false">{name}, opens {site}</string>
     <string name="makers_sponsored" formatted="false">Sponsored</string>
     <string name="qibla_choosePlace" formatted="false">Choose a place to find the qibla.</string>
@@ -592,6 +592,7 @@
     <string name="settings_sources" formatted="false">Sources and credits</string>
     <string name="settings_helpVerify" formatted="false">Help verify times where you are</string>
     <string name="settings_designLook" formatted="false">Design a new look</string>
+    <string name="settings_whatsNew" formatted="false">What\'s new</string>
     <string name="settings_version" formatted="false">Version</string>
     <string name="settings_versionN" formatted="false">Version {v}</string>
     <string name="settings_aboutVersion" formatted="false">About Prayer Times Asia, version {v}</string>
@@ -688,7 +689,7 @@
     <string name="app_toLeft" formatted="false">Move to the left</string>
     <string name="app_toRight" formatted="false">Move to the right</string>
     <string name="app_websiteHome" formatted="false">Website home</string>
-    <string name="phone_welcomePrivacy" formatted="false">No outside ads. No account. Your location stays on your phone.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your phone.</string>
     <string name="phone_privacyLocation" formatted="false">Your exact location never leaves your phone.</string>
     <string name="phone_privacyAds" formatted="false">No outside ads, no accounts, no tracking across other apps.</string>
     <string name="phone_masjidSearchApple" formatted="false">Nearby masjid search goes through Apple Maps and OpenStreetMap (only the area is sent).</string>
@@ -738,6 +739,9 @@
     <string name="widget_lockScreen" formatted="false">Lock Screen</string>
     <string name="widget_liveCountdown" formatted="false">Live countdown</string>
     <string name="widget_liveCountdownSub" formatted="false">Shows a countdown to the next prayer on the Lock Screen and in the Dynamic Island. Add widgets from your Home Screen. Touch and hold, then tap Edit.</string>
+    <string name="card_viewTimes" formatted="false">View times</string>
+    <string name="card_updated" formatted="false">Updated {time}</string>
+    <string name="card_refresh" formatted="false">Refresh</string>
     <string name="widget_addIphone" formatted="false">Touch and hold your Home Screen, tap Edit, then Add Widget and search for Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Touch and hold your home screen, tap Widgets and find Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Open Prayer Times Asia to set your location.</string>
@@ -1260,6 +1264,17 @@
     <string name="source_kindExplainFormula" formatted="false">Worked out on your device with the authority\'s own published method. It can differ from their printed timetable by a minute or two.</string>
     <string name="source_kindExplainCalculated" formatted="false">Worked out on your device with a widely used international method, because there is no official timetable here for the app to use. Your local masjid may differ by a few minutes.</string>
     <string name="source_kindExplainMasjid" formatted="false">From your masjid\'s own timetable.</string>
+    <string name="source_line_published" formatted="false">Times from {authority}, {year} timetable</string>
+    <string name="source_line_worked" formatted="false">Worked out with the {authority} method</string>
+    <string name="source_line_masjid" formatted="false">Times from {authority}</string>
+    <string name="nudge_title" formatted="false">Match my masjid</string>
+    <string name="nudge_foot" formatted="false">Only if your local masjid differs from these calculated times. Alerts and the countdown follow. Imsak and sunrise stay as they are. Always follow your local religious authority.</string>
+    <string name="nudge_min" formatted="false">{n} min</string>
+    <string name="nudge_zero" formatted="false">As calculated</string>
+    <string name="nudge_earlier" formatted="false">{name} one minute earlier</string>
+    <string name="nudge_later" formatted="false">{name} one minute later</string>
+    <string name="nudge_line" formatted="false">{name} {n} min, set by you</string>
+    <string name="nudge_reset" formatted="false">Put all back as calculated</string>
     <string name="source_selangor2027" formatted="false">Selangor changes to nine district timetables on 1 January 2027. JAKIM has not published the new zone codes yet, so for now these times follow the old zone and can differ from your masjid by a few minutes. We will update the app when JAKIM publishes them. Always follow your masjid and your local religious authority.</string>
     <string name="travel_sourceTitle" formatted="false">You are away from {country}</string>
     <string name="travel_sourceBody" formatted="false">You chose {method} in Settings, so your times still follow {country}. Here they are worked out with its formula, not read from a published timetable. Follow where you are instead, or keep it if that is what you meant.</string>
@@ -1778,4 +1793,26 @@
     <string name="desktop_alertsOk" formatted="false">Alerts arrive on time, even with the window closed</string>
     <string name="desktop_alertsOkSub" formatted="false">This app keeps running by the clock. Send a test alert to see one.</string>
     <string name="desktop_checkPc" formatted="false">Check this PC</string>
+    <string name="alerts_nfTitle" formatted="false">Alerts not firing?</string>
+    <string name="alerts_nfCardSub" formatted="false">Send a real test, find out why and get the exact fix. On silent or in a Focus, only alarms ring.</string>
+    <string name="alerts_nfStep1" formatted="false">Send a real test</string>
+    <string name="alerts_nfStep1Sub" formatted="false">We send a test in a few seconds. Lock your phone first, the way it is when a prayer comes.</string>
+    <string name="alerts_nfDidSee" formatted="false">Did you see the banner?</string>
+    <string name="alerts_nfDidHear" formatted="false">Did you hear the sound?</string>
+    <string name="alerts_nfYes" formatted="false">Yes</string>
+    <string name="alerts_nfNo" formatted="false">No</string>
+    <string name="alerts_nfAllGood" formatted="false">All good. Your alerts will arrive like this.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Nothing showed. Notifications or a Focus may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSound" formatted="false">No sound. The side switch may be on silent, and notifications stay quiet then. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Make {name} an alarm</string>
+    <string name="alerts_nfRunway" formatted="false">Alerts are planned until {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Open the app before then and they are planned again.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Open the app now so your alerts keep coming.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Keep your prayer alerts going</string>
+    <string name="alerts_nfTopupBody" formatted="false">Open Prayer Times Asia once so your alerts are planned again.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Send a real test, find out why and get the exact fix. On silent or Do Not Disturb, only alarms ring.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Nothing showed. Notifications, Do Not Disturb or battery saving may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app\'s alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfChannelOff" formatted="false">An alert type is turned off</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">In your phone\'s settings for this app, prayer alerts or alarms are switched off. Turn them back on.</string>
 </resources>

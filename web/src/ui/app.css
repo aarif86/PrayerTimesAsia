@@ -405,6 +405,10 @@ input, select, textarea { font: inherit; color: inherit; }
 .test-card { display: block; padding: 14px 16px; margin-bottom: 18px; }
 .test-card .sub { display: block; font-size: 13px; color: var(--fg2); margin-top: 4px; }
 .test-card-btn { border: 0; cursor: pointer; min-height: 44px; font-family: inherit; }
+.test-ask { margin-top: 12px; }
+.test-ask-row { display: flex; gap: 8px; margin-top: 6px; }
+.test-ask .pill-btn { flex: 1; justify-content: center; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
+.test-ask .pill-btn.quiet.on { background: var(--accent); color: var(--on-accent); }
 
 /* "You are all set" after first setup */
 .allset { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 30, 0.72); }

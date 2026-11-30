@@ -9,7 +9,7 @@ struct Coordinates: Codable, Hashable, Sendable {
 struct PrayerDay: Sendable, Equatable {
     /// The local calendar date these times belong to.
     let year: Int, month: Int, day: Int
-    let times: [Prayer: Date]
+    var times: [Prayer: Date]
     /// Set when these times come from an authority's published table rather
     /// than the on-device calculation.
     var officialSource: String? = nil
@@ -22,8 +22,13 @@ struct PrayerDay: Sendable, Equatable {
     /// picked (brief v03 §2).
     var alternate: [Prayer: Date] = [:]
     var alternateSource: String? = nil
+    /// Minutes the person moved a prayer to match their masjid (Nudge.swift). Only on calculated times.
+    var nudged: [Prayer: Int] = [:]
 
     func time(_ prayer: Prayer) -> Date { times[prayer]! }
+
+    /// Subuh before any nudge, so Imsak stays where it was.
+    var fajrAsCalculated: Date { time(.fajr).addingTimeInterval(-Double(nudged[.fajr] ?? 0) * 60) }
 
     /// Times in chronological order (same order as `Prayer.allCases`).
     var ordered: [(prayer: Prayer, time: Date)] { Prayer.allCases.map { ($0, time($0)) } }
