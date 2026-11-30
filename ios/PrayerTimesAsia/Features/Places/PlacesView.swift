@@ -79,6 +79,35 @@ struct PlacesView: View {
                         }
                         .badge(model.prefs.useGPS ? Text(W("common.on")) : nil)
                     }
+                    if !model.location.isDenied {
+                        Section {
+                            Button { model.recheckLocation() } label: {
+                                Label(W("places.checkAgain"), systemImage: "arrow.clockwise")
+                                    .frame(minHeight: 44, alignment: .leading)
+                            }
+                            if let here = model.gpsPlace {
+                                ForEach(Array(NearbyCities.nearest(to: here).enumerated()), id: \.offset) { _, item in
+                                    Button { pick(item.place) } label: {
+                                        HStack {
+                                            placeRow(item.place)
+                                            Text(W("places.kmAway", ["km": max(1, Int(item.km.rounded()))]))
+                                                .font(.caption).foregroundStyle(.secondary)
+                                        }
+                                        .frame(minHeight: 44)
+                                    }
+                                }
+                            }
+                        } header: {
+                            Text(W("places.nearby"))
+                        }
+                    }
+                    if !model.prefs.useGPS {
+                        Section {
+                            Text(W("places.autoOff")).font(.footnote).foregroundStyle(.secondary)
+                            Button(W("places.autoOffSwitch")) { model.useGPS(); dismiss() }
+                                .frame(minHeight: 44, alignment: .leading)
+                        }
+                    }
                     if !model.prefs.savedPlaces.isEmpty {
                         Section(W("places.saved")) {
                             ForEach(model.prefs.savedPlaces) { place in

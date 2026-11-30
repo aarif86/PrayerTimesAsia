@@ -1816,6 +1816,18 @@ extension AppWords {
         "alerts.nfNoSoundAndroid": "No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app's alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.",
         "alerts.nfChannelOff": "An alert type is turned off",
         "alerts.nfChannelOffSub": "In your phone's settings for this app, prayer alerts or alarms are switched off. Turn them back on.",
+        "places.checkAgain": "Check my location again",
+        "places.checking": "Checking your location…",
+        "places.checkedSame": "Still {place}. Nothing to change.",
+        "places.nearby": "Nearest cities",
+        "places.kmAway": "{km} km away",
+        "places.autoOff": "Automatic location is off. Times follow the city you picked.",
+        "places.autoOffSwitch": "Switch automatic location back on",
+        "places.nowIn": "You are now in {place}. Times updated.",
+        "today.hijriOff": "Date looks a day off?",
+        "hijriFix.title": "Hijri date",
+        "hijriFix.note": "Move the date by a day if your local moon sighting is different. Please follow your local religious authority.",
+        "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.",
     ]
 
     static let msLines: [String: String] = [
@@ -3633,6 +3645,18 @@ extension AppWords {
         "alerts.nfNoSoundAndroid": "Tiada bunyi. Telefon anda mungkin pada senyap atau Jangan Ganggu, atau bunyi dimatikan untuk makluman aplikasi ini. Pilih Penggera untuk solat yang anda mesti dengar, kerana penggera berbunyi walaupun senyap.",
         "alerts.nfChannelOff": "Satu jenis makluman dimatikan",
         "alerts.nfChannelOffSub": "Dalam tetapan telefon untuk aplikasi ini, makluman solat atau penggera dimatikan. Hidupkannya semula.",
+        "places.checkAgain": "Semak lokasi saya semula",
+        "places.checking": "Menyemak lokasi anda…",
+        "places.checkedSame": "Masih {place}. Tiada yang perlu diubah.",
+        "places.nearby": "Bandar terdekat",
+        "places.kmAway": "{km} km dari sini",
+        "places.autoOff": "Lokasi automatik dimatikan. Waktu mengikut bandar yang anda pilih.",
+        "places.autoOffSwitch": "Hidupkan semula lokasi automatik",
+        "places.nowIn": "Anda kini berada di {place}. Waktu telah dikemas kini.",
+        "today.hijriOff": "Tarikh nampak tersasar sehari?",
+        "hijriFix.title": "Tarikh Hijrah",
+        "hijriFix.note": "Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.",
+        "hijriFix.published": "Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini.",
     ]
 
     static let idLines: [String: String] = [
@@ -5450,5 +5474,17 @@ extension AppWords {
         "alerts.nfNoSoundAndroid": "Tidak ada suara. Ponsel Anda mungkin dalam mode senyap atau Jangan Ganggu, atau suara dimatikan untuk pemberitahuan aplikasi ini. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.",
         "alerts.nfChannelOff": "Satu jenis pemberitahuan dimatikan",
         "alerts.nfChannelOffSub": "Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali.",
+        "places.checkAgain": "Periksa lokasi saya lagi",
+        "places.checking": "Memeriksa lokasi Anda…",
+        "places.checkedSame": "Masih {place}. Tidak ada yang perlu diubah.",
+        "places.nearby": "Kota terdekat",
+        "places.kmAway": "{km} km dari sini",
+        "places.autoOff": "Lokasi otomatis dimatikan. Waktu mengikuti kota yang Anda pilih.",
+        "places.autoOffSwitch": "Nyalakan lagi lokasi otomatis",
+        "places.nowIn": "Anda sekarang berada di {place}. Waktu sudah diperbarui.",
+        "today.hijriOff": "Tanggal terlihat meleset sehari?",
+        "hijriFix.title": "Tanggal Hijriah",
+        "hijriFix.note": "Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.",
+        "hijriFix.published": "Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.",
     ]
 }

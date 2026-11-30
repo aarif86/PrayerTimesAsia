@@ -1812,5 +1812,17 @@
   "alerts.nfNoBannerAndroid": "Nothing showed. Notifications, Do Not Disturb or battery saving may be holding it. Fix the rows below, then send the test again.",
   "alerts.nfNoSoundAndroid": "No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app's alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.",
   "alerts.nfChannelOff": "An alert type is turned off",
-  "alerts.nfChannelOffSub": "In your phone's settings for this app, prayer alerts or alarms are switched off. Turn them back on."
+  "alerts.nfChannelOffSub": "In your phone's settings for this app, prayer alerts or alarms are switched off. Turn them back on.",
+  "places.checkAgain": "Check my location again",
+  "places.checking": "Checking your location…",
+  "places.checkedSame": "Still {place}. Nothing to change.",
+  "places.nearby": "Nearest cities",
+  "places.kmAway": "{km} km away",
+  "places.autoOff": "Automatic location is off. Times follow the city you picked.",
+  "places.autoOffSwitch": "Switch automatic location back on",
+  "places.nowIn": "You are now in {place}. Times updated.",
+  "today.hijriOff": "Date looks a day off?",
+  "hijriFix.title": "Hijri date",
+  "hijriFix.note": "Move the date by a day if your local moon sighting is different. Please follow your local religious authority.",
+  "hijriFix.published": "Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here."
 }

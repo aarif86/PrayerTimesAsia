@@ -1815,4 +1815,16 @@
     <string name="alerts_nfNoSoundAndroid" formatted="false">No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app\'s alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
     <string name="alerts_nfChannelOff" formatted="false">An alert type is turned off</string>
     <string name="alerts_nfChannelOffSub" formatted="false">In your phone\'s settings for this app, prayer alerts or alarms are switched off. Turn them back on.</string>
+    <string name="places_checkAgain" formatted="false">Check my location again</string>
+    <string name="places_checking" formatted="false">Checking your location…</string>
+    <string name="places_checkedSame" formatted="false">Still {place}. Nothing to change.</string>
+    <string name="places_nearby" formatted="false">Nearest cities</string>
+    <string name="places_kmAway" formatted="false">{km} km away</string>
+    <string name="places_autoOff" formatted="false">Automatic location is off. Times follow the city you picked.</string>
+    <string name="places_autoOffSwitch" formatted="false">Switch automatic location back on</string>
+    <string name="places_nowIn" formatted="false">You are now in {place}. Times updated.</string>
+    <string name="today_hijriOff" formatted="false">Date looks a day off?</string>
+    <string name="hijriFix_title" formatted="false">Hijri date</string>
+    <string name="hijriFix_note" formatted="false">Move the date by a day if your local moon sighting is different. Please follow your local religious authority.</string>
+    <string name="hijriFix_published" formatted="false">Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.</string>
 </resources>

@@ -8,7 +8,7 @@ import { formatHijriDate, gregorianFromHijri, type HijriDate } from '../core/hij
 import { MISSED, type FastMark } from '../core/ramadanContent'
 import { endPauseLinked, fastMarkFor, pauseLinked, setFastLinked, toggleExcusedLinked } from '../core/womensDays'
 import { BUNDLED_CALENDAR, withBundled } from '../core/bundledCalendar'
-import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, seasonFor, type CivilDay, type Season } from '../core/season'
+import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, publishedHijri, seasonFor, type CivilDay, type Season } from '../core/season'
 import { masjidProfile, MY_MASJID_RADIUS_KM, parseMasjidLink, type MasjidLink } from '../core/masjidLink'
 import { methodWithId, type CalculationMethod } from '../core/methods'
 import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
@@ -59,6 +59,9 @@ class AppStore {
   demo: Demo | null
   gpsPlace: Place | null = null
   gpsStatus: GpsStatus = 'idle'
+  /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+  cityNotice: { name: string; at: number } | null = null
+  private noticeBase: Place | null = null
   tab: Tab = 'today'
   showJourney = false
   mosques: MosqueDataset = { version: 1, licence: 'CC-BY-4.0', mosques: [] }
@@ -82,7 +85,7 @@ class AppStore {
     this.calendar = withBundled(c)
     // Open on the last place GPS found, so the times show at once instead of
     // "Finding where you are" while the browser gets a fresh fix.
-    if (!this.demo) this.gpsPlace = readJSON<Place>(LAST_GPS_KEY)
+    if (!this.demo) { this.gpsPlace = readJSON<Place>(LAST_GPS_KEY); this.noticeBase = this.prefs.useGPS ? this.gpsPlace : this.prefs.manualPlace }
     if (this.demo && new URLSearchParams(location.search).get('masjid') === 'link') this.pendingMasjid = DEMO_MASJID
     if (typeof location !== 'undefined' && !this.demo) {
       this.readMasjidLink()
@@ -763,8 +766,24 @@ class AppStore {
     }
   }
 
+  /** "Check my location again" and pull to refresh: ask afresh, not from a saved answer. */
+  recheckLocation(): void {
+    if (this.demo || !('geolocation' in navigator)) return
+    this.gpsStatus = 'locating'
+    this.emit()
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { this.forceFix = true; this.handleFix(pos.coords.latitude, pos.coords.longitude) },
+      (err) => { this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : (this.gpsPlace ? 'ok' : 'unavailable'); this.emit() },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+  }
+
+  dismissCityNotice(): void { this.cityNotice = null; this.emit() }
+  private forceFix = false
+
   private handleFix(lat: number, lng: number): void {
-    if (this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
+    const forced = this.forceFix
+    this.forceFix = false
+    if (!forced && this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
       Math.abs(this.gpsPlace.coordinates.longitude - lng) < 0.005 && this.gpsStatus === 'ok') return
     const tz = deviceTimeZone()
     const city = nearestCity(lat, lng, 25)
@@ -801,6 +820,8 @@ class AppStore {
       p.useGPS = false
       if (!p.savedPlaces.some((s) => isNear(s, chosen))) p.savedPlaces = [chosen, ...p.savedPlaces].slice(0, 20)
     })
+    this.noticeBase = chosen
+    this.cityNotice = null
     this.arrived(chosen)
   }
 
@@ -816,6 +837,7 @@ class AppStore {
 
   /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
   private arrived(place: Place): void {
+    this.noticeCityChange(place)
     this.update((p) => {
       if (!p.home && place.countryCode && place.name !== 'Current location') p.home = place
       const code = place.countryCode
@@ -828,6 +850,21 @@ class AppStore {
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
       }
     })
+  }
+
+  /** One quiet line when the city changes, also inside the same country. */
+  private noticeCityChange(place: Place): void {
+    if (place.name === 'Current location') return
+    const before = this.noticeBase
+    this.noticeBase = place
+    if (!before || before.name === 'Current location') return
+    if (before.name === place.name && distanceKm(before.coordinates, place.coordinates) < 10) return
+    this.cityNotice = { name: place.name, at: Date.now() }
+  }
+
+  /** Does the local authority publish today's Hijri date? Then there is nothing to correct by hand. */
+  hijriIsPublished(ms: number): boolean {
+    return publishedHijri(this.civil(ms), this.calendar.month_starts, this.communityAuthority) != null
   }
 
   // MARK: Data

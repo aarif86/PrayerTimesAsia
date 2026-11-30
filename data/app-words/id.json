@@ -1812,5 +1812,17 @@
   "alerts.nfNoBannerAndroid": "Tidak ada yang muncul. Notifikasi, Jangan Ganggu atau penghemat baterai mungkin menahannya. Perbaiki baris di bawah, lalu kirim uji lagi.",
   "alerts.nfNoSoundAndroid": "Tidak ada suara. Ponsel Anda mungkin dalam mode senyap atau Jangan Ganggu, atau suara dimatikan untuk pemberitahuan aplikasi ini. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.",
   "alerts.nfChannelOff": "Satu jenis pemberitahuan dimatikan",
-  "alerts.nfChannelOffSub": "Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali."
+  "alerts.nfChannelOffSub": "Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali.",
+  "places.checkAgain": "Periksa lokasi saya lagi",
+  "places.checking": "Memeriksa lokasi Anda…",
+  "places.checkedSame": "Masih {place}. Tidak ada yang perlu diubah.",
+  "places.nearby": "Kota terdekat",
+  "places.kmAway": "{km} km dari sini",
+  "places.autoOff": "Lokasi otomatis dimatikan. Waktu mengikuti kota yang Anda pilih.",
+  "places.autoOffSwitch": "Nyalakan lagi lokasi otomatis",
+  "places.nowIn": "Anda sekarang berada di {place}. Waktu sudah diperbarui.",
+  "today.hijriOff": "Tanggal terlihat meleset sehari?",
+  "hijriFix.title": "Tanggal Hijriah",
+  "hijriFix.note": "Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.",
+  "hijriFix.published": "Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini."
 }

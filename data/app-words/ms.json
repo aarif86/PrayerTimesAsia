@@ -1812,5 +1812,17 @@
   "alerts.nfNoBannerAndroid": "Tiada yang muncul. Notifikasi, Jangan Ganggu atau penjimatan bateri mungkin menahannya. Betulkan baris di bawah, kemudian hantar ujian sekali lagi.",
   "alerts.nfNoSoundAndroid": "Tiada bunyi. Telefon anda mungkin pada senyap atau Jangan Ganggu, atau bunyi dimatikan untuk makluman aplikasi ini. Pilih Penggera untuk solat yang anda mesti dengar, kerana penggera berbunyi walaupun senyap.",
   "alerts.nfChannelOff": "Satu jenis makluman dimatikan",
-  "alerts.nfChannelOffSub": "Dalam tetapan telefon untuk aplikasi ini, makluman solat atau penggera dimatikan. Hidupkannya semula."
+  "alerts.nfChannelOffSub": "Dalam tetapan telefon untuk aplikasi ini, makluman solat atau penggera dimatikan. Hidupkannya semula.",
+  "places.checkAgain": "Semak lokasi saya semula",
+  "places.checking": "Menyemak lokasi anda…",
+  "places.checkedSame": "Masih {place}. Tiada yang perlu diubah.",
+  "places.nearby": "Bandar terdekat",
+  "places.kmAway": "{km} km dari sini",
+  "places.autoOff": "Lokasi automatik dimatikan. Waktu mengikut bandar yang anda pilih.",
+  "places.autoOffSwitch": "Hidupkan semula lokasi automatik",
+  "places.nowIn": "Anda kini berada di {place}. Waktu telah dikemas kini.",
+  "today.hijriOff": "Tarikh nampak tersasar sehari?",
+  "hijriFix.title": "Tarikh Hijrah",
+  "hijriFix.note": "Ubah tarikh sehari jika rukyah di tempat anda berbeza. Sila ikut pihak berkuasa agama tempatan anda.",
+  "hijriFix.published": "Pihak berkuasa agama tempatan anda menerbitkan tarikh Hijrah, jadi aplikasi ini mengikutinya. Tiada yang perlu diubah di sini."
 }
