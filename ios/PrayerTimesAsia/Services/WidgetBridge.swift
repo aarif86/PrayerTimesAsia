@@ -116,6 +116,6 @@ enum LiveCountdown {
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { false }
-    static func refresh(_ model: AppModel) {}
+    static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {}
 }
 #endif
