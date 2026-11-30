@@ -40,6 +40,7 @@
     var h = u.hostname, p = u.pathname;
     if (h === 'apps.apple.com') return /write-review/.test(u.search) ? 'review-ios' : 'store-ios';
     if (h === 'play.google.com') return /showAllReviews/.test(u.search) ? 'review-android' : 'store-android';
+    if (h === 'apps.microsoft.com') return 'store-windows';
     if (h === 'testflight.apple.com') return 'testflight';
     if (h === 'www.instagram.com') return 'social-instagram';
     if (h === 'www.facebook.com') return 'social-facebook';
