@@ -1,6 +1,7 @@
-import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Check, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
-import { useEffect, useState } from 'preact/hooks'
-import { alertMode, ALL_LEVELS, applyToAllFive, fridayMode, type AllLevel, modesFor, notifies, setAlertMode, setFridayMode, setNotify, type AlertMode } from '../core/alertMode'
+import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Volume2, Check, ChevronLeft, ChevronRight, ChevronsUpDown, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
+import { createPortal } from 'preact/compat'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { alertChoice, alertMode, ALL_LEVELS, applyToAllFive, choicesFor, fridayMode, type AllLevel, nextAlertChoice, notifies, setAlertChoice, setFridayMode, setNotify, type AlertChoice, type AlertMode } from '../core/alertMode'
 import type { PrayerDay } from '../core/engine'
 import { inSingapore } from '../core/friday'
 import { JUMUAH_LEAVE_CHOICES, leaveChoiceLabel, SECOND_SESSION_FROM, type JumuahSession } from '../core/jumuahLeave'
@@ -13,9 +14,11 @@ import {
 } from '../core/wakeup'
 import { previewAlarm, stopAlarm } from '../services/alarmSound'
 import { availableVoices, azanAvailable, azanUrl, type AzanVoice, hasFajr, hasFull, playAzan, stopAzan, voiceOrDefault } from '../services/azan'
+import { isDesktopApp } from '../services/desktop'
 import { alertSupport, anyAlarm, downloadWakeICS, nextJumuahLeave, nextWakeUp, permission, requestPermission, testAlert } from '../services/notifications'
 import { REMINDER_CHOICES, type Preferences } from '../services/prefs'
 import { AWAY_CHOICES, AWAY_PRAYERS, isAway } from '../core/away'
+import { endChoicesFor } from '../core/endReminder'
 import { HomeQuestion } from './Sheets'
 import { store, useNow, useStore } from '../services/store'
 import { openSheet, Sheet, ToggleItem } from './common'
@@ -42,15 +45,16 @@ export function WakeChip({ now, open }: { now: number; open: () => void }) {
 }
 
 /** The bell beside a prayer on the Prayer screen: shows Off, Notify or Alarm. */
-export function ModeIcon({ mode, size = 16 }: { mode: AlertMode; size?: number }) {
+export function ModeIcon({ mode, size = 16 }: { mode: AlertChoice; size?: number }) {
+  if (mode === 'azan') return <Volume2 size={size} />
   if (mode === 'alarm') return <AlarmClock size={size} />
   if (mode === 'notify') return <Bell size={size} fill="currentColor" />
   return <BellOff size={size} style={{ opacity: 0.4 }} />
 }
 
-const MODE_KEY: Record<AlertMode, AppWordKey> = { off: 'alerts.modeOff', notify: 'alerts.modeNotify', alarm: 'alerts.modeAlarm' }
-/** Off, Notify or Alarm, in the app's language. */
-export const modeWord = (m: AlertMode): string => tr(MODE_KEY[m])
+const MODE_KEY: Record<AlertChoice, AppWordKey> = { off: 'alerts.modeOff', notify: 'alerts.modeNotify', alarm: 'alerts.modeAlarm', azan: 'alerts.modeAzan' }
+/** Azan, Notification, Alarm or Off, in the app's language. */
+export const modeWord = (m: AlertChoice): string => tr(MODE_KEY[m])
 
 /** Ask the browser once, the first time anything is turned on. */
 async function ask(): Promise<void> {
@@ -60,13 +64,12 @@ async function ask(): Promise<void> {
 
 /** One prayer to its next choice, from the bell. Says what changed, for screen readers too. */
 export function cycleAlert(prayer: Prayer): string {
-  const modes = modesFor(prayer)
-  const next = modes[(modes.indexOf(alertMode(store.prefs, prayer)) + 1) % modes.length]
-  store.update((x) => setAlertMode(x, prayer, next))
+  const next = nextAlertChoice(store.prefs, prayer, azanAvailable())
+  store.update((x) => setAlertChoice(x, prayer, next))
   if (next === 'off') stopAlarm()
   else void ask()
   const name = store.name(prayer)
-  return tr(next === 'off' ? 'alerts.nowOff' : next === 'notify' ? 'alerts.nowNotify' : 'alerts.nowAlarm', { name })
+  return tr(next === 'off' ? 'alerts.nowOff' : next === 'alarm' ? 'alerts.nowAlarm' : next === 'azan' ? 'alerts.nowAzan' : 'alerts.nowNotify', { name })
 }
 
 /** When this choice would next ring: today if it is still ahead, else tomorrow. */
@@ -167,15 +170,15 @@ function alertNext(now: number, prayer: Prayer): number | null {
 /** The bar under a prayer that is on: "Alarm 6:20 AM" in bold, then what it is. */
 function chipWords(now: number, prayer: Prayer): [string, string] {
   const p = store.prefs
-  const mode = alertMode(p, prayer)
+  const mode = alertChoice(p, prayer, azanAvailable())
   const at = alertNext(now, prayer)
   const time = at === null ? '' : store.formatted(at)
   if (mode === 'off') return [modeWord('off'), '']
-  if (mode === 'notify') {
-    const lead = time ? tr('alerts.chipNotify', { time }) : modeWord('notify')
+  if (mode === 'notify' || mode === 'azan') {
+    const lead = time ? tr(mode === 'azan' ? 'alerts.chipAzan' : 'alerts.chipNotify', { time }) : modeWord(mode)
     if (prayer === 'sunrise') return [lead, tr('alerts.whenEnds', { name: store.name('fajr') })]
     const parts: string[] = []
-    if (azanAvailable() && p.azanSound) parts.push(tr('alerts.withAzan'))
+    if (mode === 'azan') parts.push(tr('alerts.withAzan'))
     if (p.reminderMinutesBefore > 0) parts.push(tr('alerts.earlyN', { n: p.reminderMinutesBefore }))
     return [lead, parts.length ? parts.join(', ') : tr('alerts.whenBegins')]
   }
@@ -186,13 +189,16 @@ function chipWords(now: number, prayer: Prayer): [string, string] {
   return [time ? tr('alerts.chipAlarm', { time }) : modeWord('alarm'), rest]
 }
 
-/** One prayer in the list: its name and Off, Notify, Alarm, then a bar with the time and Change when it is on. */
-function ModeBlock({ name, mode, modes, words, open, pick }: { name: string; mode: AlertMode; modes: AlertMode[]; words: [string, string]; open: () => void; pick: (m: AlertMode) => void }) {
+/** One prayer in the list: its name and one button with the choice. The button opens the pick sheet, like the iPhone. Below it, a bar with the time and Change when it is on. */
+function ModeBlock({ name, sub, mode, modes, words, open, pick, alarmHelp }: { name: string; sub?: string; mode: AlertChoice; modes: AlertChoice[]; words: [string, string]; open: () => void; pick: (m: AlertChoice) => void; alarmHelp?: string }) {
+  const [sheet, setSheet] = useState(false)
   return (
     <div class="item mode-block">
       <div class="mode-row">
-        <span class="label mode-row-name">{name}{mode === 'off' && <span class="sub">{modeWord('off')}</span>}</span>
-        <ModeSwitch name={name} modes={modes} value={mode} pick={pick} />
+        <span class="label mode-row-name">{name}</span>
+        <button type="button" class="mode-pick" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-label={`${name}, ${modeWord(mode)}. ${tr('alerts.pickHint')}`}>
+          {modeWord(mode)}<ChevronsUpDown size={13} />
+        </button>
       </div>
       {mode !== 'off' && (
         <button class={`mode-chip mode-chip-${mode}`} onClick={open} aria-label={tr('alerts.changeAria', { name, summary: words.filter(Boolean).join(', ') })}>
@@ -201,7 +207,38 @@ function ModeBlock({ name, mode, modes, words, open, pick }: { name: string; mod
           <span class="mode-chip-go">{tr('alerts.change')}<ChevronRight size={14} /></span>
         </button>
       )}
+      {sheet && <ChoiceSheet name={name} sub={sub} modes={modes} value={mode} alarmHelp={alarmHelp} pick={pick} close={() => setSheet(false)} />}
     </div>
+  )
+}
+
+/** The pop-up that opens from a prayer row: Azan, Notification, Alarm or Off, each with what it means, then Done. Same as the iPhone. */
+function ChoiceSheet({ name, sub, modes, value, alarmHelp = tr(MODE_HELP.alarm), pick, close }: { name: string; sub?: string; modes: AlertChoice[]; value: AlertChoice; alarmHelp?: string; pick: (m: AlertChoice) => void; close: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null
+    box.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); close() } }
+    window.addEventListener('keydown', onKey, true)
+    return () => { window.removeEventListener('keydown', onKey, true); if (before?.isConnected) before.focus({ preventScroll: true }) }
+  }, [])
+  return createPortal(
+    <div class="sheet-backdrop choice-backdrop" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+      <div ref={box} tabIndex={-1} class="sheet choice-sheet" role="dialog" aria-modal="true" aria-label={name}>
+        <div class="grabber" />
+        <div class="choice-sheet-head"><h2>{name}</h2>{sub && <span class="sub">{sub}</span>}</div>
+        <div class="group" role="radiogroup" aria-label={name}>
+          {modes.map((m) => (
+            <button type="button" role="radio" aria-checked={value === m} class={`item choice-radio ${value === m ? 'on' : ''}`} onClick={() => pick(m)}>
+              <span class="choice-dot" aria-hidden="true" />
+              <span class="label"><b>{modeWord(m)}</b><span class="sub">{m === 'alarm' ? alarmHelp : tr(MODE_HELP[m])}</span></span>
+            </button>
+          ))}
+        </div>
+        <button class="choice-done" onClick={close}>{tr('common.done')}</button>
+      </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -214,17 +251,6 @@ function whenText(now: number, at: number): string {
 }
 
 
-/** Off, Notify, Alarm in a row. */
-function ModeSwitch({ name, modes, value, pick }: { name: string; modes: AlertMode[]; value: AlertMode; pick: (m: AlertMode) => void }) {
-  return (
-    <div class="segmented mode-switch" role="group" aria-label={name}>
-      {modes.map((m) => (
-        <button type="button" aria-pressed={value === m} class={`mode-${m}`} onClick={(e) => { e.stopPropagation(); pick(m) }}>{modeWord(m)}</button>
-      ))}
-    </div>
-  )
-}
-
 function Choice({ label, detail, on, pick }: { label: string; detail?: string | null; on: boolean; pick: () => void }) {
   return (
     <button class="item choice" onClick={pick} aria-pressed={on}>
@@ -236,9 +262,9 @@ function Choice({ label, detail, on, pick }: { label: string; detail?: string | 
 }
 
 /** What a choice means, written on the big cards of a prayer's page. */
-const MODE_HELP: Record<AlertMode, AppWordKey> = { off: 'alerts.helpOff', notify: 'alerts.helpNotify', alarm: 'alerts.helpAlarm' }
+const MODE_HELP: Record<AlertChoice, AppWordKey> = { off: 'alerts.helpOff', notify: 'alerts.helpNotify', alarm: 'alerts.helpAlarm', azan: 'alerts.helpAzan' }
 
-function ModeCards({ modes, value, pick, alarmHelp = tr(MODE_HELP.alarm) }: { modes: AlertMode[]; value: AlertMode; pick: (m: AlertMode) => void; alarmHelp?: string }) {
+function ModeCards({ modes, value, pick, alarmHelp = tr(MODE_HELP.alarm) }: { modes: AlertChoice[]; value: AlertChoice; pick: (m: AlertChoice) => void; alarmHelp?: string }) {
   return (
     <div class="mode-cards">
       {modes.map((m) => (
@@ -288,6 +314,12 @@ function problems(): string[] {
   return out
 }
 
+/** The time under a prayer's name in the pick sheet: when that prayer next starts. */
+function prayerSub(now: number, prayer: Prayer): string | undefined {
+  const t = soonAt(now, (d) => d.times[prayer])
+  return t ? store.formatted(t) : undefined
+}
+
 function MainPage({ open }: { open: (v: View) => void }) {
   const s = useStore()
   const now = useNow(30_000)
@@ -296,7 +328,6 @@ function MainPage({ open }: { open: (v: View) => void }) {
   const app = phoneAppOffer()
   const friday = prayerName('dhuhr', s.naming, true)
   const issues = problems()
-  const [testMsg, setTestMsg] = useState<'sent' | 'blocked' | null>(null)
   const setSahur = (t: SahurTiming | null) => { store.update((x) => { x.sahurAlarm = t }); if (t) void ask(); else stopAlarm() }
   const [justSet, setJustSet] = useState<Prayer | null>(null)
   useEffect(() => {
@@ -304,9 +335,9 @@ function MainPage({ open }: { open: (v: View) => void }) {
     const t = setTimeout(() => setJustSet(null), 6000)
     return () => clearTimeout(t)
   }, [justSet])
-  const pick = (prayer: Prayer, m: AlertMode) => {
+  const pick = (prayer: Prayer, m: AlertChoice) => {
     const was = alertMode(store.prefs, prayer)
-    store.update((x) => setAlertMode(x, prayer, m))
+    store.update((x) => setAlertChoice(x, prayer, m))
     if (m === 'off') stopAlarm(); else void ask()
     setJustSet(m === 'alarm' && was !== 'alarm' ? prayer : null)
   }
@@ -338,18 +369,11 @@ function MainPage({ open }: { open: (v: View) => void }) {
       <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
         <span class="check-card-head">
           {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
-          <b>{issues.length ? issues[0] : tr('alerts.webOpen')}</b>
+          <b>{issues.length ? issues[0] : isDesktopApp() ? tr('desktop.alertsOk') : tr('alerts.nfTitle')}</b>
         </span>
-        <span class="sub">{issues.length ? tr('alerts.tapFix') : tr('alerts.usePhoneApp')}</span>
-        <span class="check-card-btn">{tr('alerts.checkPhone')}</span>
+        <span class="sub">{issues.length ? tr('alerts.tapFix') : isDesktopApp() ? tr('desktop.alertsOkSub') : tr('alerts.nfCardSub')}</span>
+        <span class="check-card-btn">{isDesktopApp() ? tr('desktop.checkPc') : tr('alerts.checkPhone')}</span>
       </button>
-
-      <div class="glass card test-card">
-        <b>{tr('test.title')}</b>
-        <span class="sub">{tr('test.sub')}</span>
-        <button class="check-card-btn test-card-btn" onClick={() => void testAlert().then(setTestMsg)}>{tr('settings.testAlert')}</button>
-        {testMsg && <span class="sub test-card-msg" role="status">{testMsg === 'sent' ? tr('test.sent') : tr('test.blocked')}</span>}
-      </div>
 
       <section>
         <h2 class="group-title">{tr('alerts.eachPrayer')}</h2>
@@ -360,12 +384,12 @@ function MainPage({ open }: { open: (v: View) => void }) {
             <ChevronRight size={18} />
           </button>
           {PRAYERS.map((prayer) => (
-            <ModeBlock name={s.name(prayer)} mode={alertMode(p, prayer)} modes={modesFor(prayer)} words={chipWords(now, prayer)}
+            <ModeBlock name={s.name(prayer)} sub={prayerSub(now, prayer)} mode={alertChoice(p, prayer, azanAvailable())} modes={choicesFor(prayer, azanAvailable())} words={chipWords(now, prayer)}
               open={() => open({ kind: 'prayer', prayer })} pick={(m) => pick(prayer, m)} />
           ))}
-          <ModeBlock name={tr('alerts.fridayLeave', { friday })} mode={fridayMode(p)} modes={['off', 'notify', 'alarm']}
+          <ModeBlock name={tr('alerts.fridayLeave', { friday })} mode={fridayMode(p)} modes={['notify', 'alarm', 'off']}
             words={[modeWord(fridayMode(p)), tr('alerts.fridayStarts', { when: leaveChoiceLabel(p.jumuahReminderMinutes).toLocaleLowerCase(appLocale()) })]}
-            open={() => open({ kind: 'friday' })} pick={pickFriday} />
+            open={() => open({ kind: 'friday' })} pick={(m) => pickFriday(m === 'azan' ? 'notify' : m)} />
           <button class="item" onClick={() => open({ kind: 'early' })}>
             <span class="label">{tr('early.row')}<span class="sub">{earlySummary(p)}</span></span>
             <ChevronRight size={18} />
@@ -515,8 +539,8 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
   const now = useNow(30_000)
   const p = s.prefs
   const name = s.name(prayer)
-  const mode = alertMode(p, prayer)
-  const pick = (m: AlertMode) => { store.update((x) => setAlertMode(x, prayer, m)); if (m === 'off') stopAlarm(); else void ask() }
+  const mode = alertChoice(p, prayer, azanAvailable())
+  const pick = (m: AlertChoice) => { store.update((x) => setAlertChoice(x, prayer, m)); if (m === 'off') stopAlarm(); else void ask() }
   const setWake = (t: WakeUpTiming) => store.update((x) => { x.wakeUp = t })
   const setPrayerAlarm = (pr: AlarmPrayer, t: PrayerAlarmTiming) => store.update((x) => { x[ALARM_KEY[pr]] = t })
   const atStart = prayer === 'fajr' ? p.wakeUp === 'atFajr' : prayer !== 'sunrise' && p[ALARM_KEY[prayer as AlarmPrayer]] === 'atStart'
@@ -534,7 +558,7 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
         </div>
       )}
       <h2 class="group-title">{tr('alerts.howReach', { name })}</h2>
-      <ModeCards modes={modesFor(prayer)} value={mode} pick={pick}
+      <ModeCards modes={choicesFor(prayer, azanAvailable())} value={mode} pick={pick}
         alarmHelp={prayer === 'fajr' ? tr('alerts.helpAlarmFajr', { name }) : undefined} />
 
       {mode === 'alarm' && prayer === 'fajr' && (
@@ -584,6 +608,20 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
           </div>
         </section>
       )}
+      {prayer !== 'sunrise' && mode !== 'off' && (
+        <section>
+          <div class="group">
+            <label class="item">
+              <span class="label">{tr('alerts.endReminder')}<span class="sub">{tr('alerts.endReminderSub')}</span></span>
+              <select class="inline-select" value={String(p.endMinutes[prayer] ?? 0)} aria-label={tr('alerts.endReminder')}
+                onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.endMinutes = { ...x.endMinutes, [prayer]: v } }); if (v > 0) void ask() }}>
+                <option value="0">{tr('common.off')}</option>
+                {endChoicesFor(prayer).map((m) => <option value={String(m)}>{prayer === 'isha' ? tr('alerts.endBeforeSubuh', { name: s.name('fajr') }) : tr('common.minBefore', { n: m })}</option>)}
+              </select>
+            </label>
+          </div>
+        </section>
+      )}
       {prayer === 'fajr' && p.wakeUp === 'fajrMinus30' && <div class="hadith-after-group"><Hadith id="nightPrayer" variant="line" /></div>}
     </Sheet>
   )
@@ -600,7 +638,7 @@ function FridayPage({ back }: { back: () => void }) {
   const next = nextJumuahLeave(now)
   const [h, m] = SECOND_SESSION_FROM.split(':').map((x) => parseInt(x, 10))
   const twoPM = s.clock(h * 60 + m)
-  const pick = (md: AlertMode) => { store.update((x) => setFridayMode(x, md)); if (md === 'off') stopAlarm(); else void ask() }
+  const pick = (c: AlertChoice) => { const md: AlertMode = c === 'azan' ? 'notify' : c; store.update((x) => setFridayMode(x, md)); if (md === 'off') stopAlarm(); else void ask() }
   const nextText = next ? tr(s.dayKey(next.leave) === s.dayKey(now) ? 'jumuah.nextToday' : 'jumuah.nextFriday', { leave: s.formatted(next.leave), friday, start: s.formatted(next.start) }) : null
   const firstFrom = sg && p.jumuahSession === 'second' ? twoPM : s.myMasjidHere?.jumuah ? tr('jumuah.ownTime', { friday }) : tr('jumuah.startOf', { dhuhr: s.name('dhuhr') })
 
@@ -608,7 +646,7 @@ function FridayPage({ back }: { back: () => void }) {
     <Sheet title={tr('jumuah.leaveFor', { friday })} full>
       <BackBar back={back} />
       <h2 class="group-title">{tr('alerts.howReminder')}</h2>
-      <ModeCards modes={['off', 'notify', 'alarm']} value={mode} pick={pick} />
+      <ModeCards modes={['notify', 'alarm', 'off']} value={mode} pick={pick} />
       {mode !== 'off' && (
         <section>
           <div class="group">
@@ -658,6 +696,7 @@ function CheckPage({ back }: { back: () => void }) {
   return (
     <Sheet title={tr('alerts.checkTitle')} full>
       <BackBar back={back} />
+      <TestStep />
       <section>
         <div class="group">
           {support === 'supported' && perm === 'granted' && <Row ok title={tr('alerts.allowed')} />}
@@ -673,7 +712,7 @@ function CheckPage({ back }: { back: () => void }) {
             </Row>
           )}
           {support === 'unsupported' && <Row ok={false} title={tr('alertsHelp.cant')} />}
-          <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />
+          {!isDesktopApp() && <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />}
           <Row ok={false} title={tr('alerts.silent')} sub={tr('alerts.silentSub')} />
           {notifyFriday && (
             <Row ok={false} title={tr('alerts.fridayIsNotify', { friday: prayerName('dhuhr', s.naming, true) })} sub={tr('alerts.makeAlarmSub')}>
@@ -695,6 +734,39 @@ function CheckPage({ back }: { back: () => void }) {
   )
 }
 
+/** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+function TestStep() {
+  const [sent, setSent] = useState<'sent' | 'blocked' | null>(null)
+  const [saw, setSaw] = useState<boolean | null>(null)
+  const [heard, setHeard] = useState<boolean | null>(null)
+  const ask = (q: string, answer: boolean | null, set: (v: boolean) => void) => (
+    <div class="test-ask">
+      <b>{q}</b>
+      <div class="test-ask-row">
+        <button class={`pill-btn quiet ${answer === true ? 'on' : ''}`} aria-pressed={answer === true} onClick={() => set(true)}>{tr('alerts.nfYes')}</button>
+        <button class={`pill-btn quiet ${answer === false ? 'on' : ''}`} aria-pressed={answer === false} onClick={() => set(false)}>{tr('alerts.nfNo')}</button>
+      </div>
+    </div>
+  )
+  return (
+    <div class="glass card test-card">
+      <b>{tr('alerts.nfStep1')}</b>
+      <span class="sub">{tr('alerts.nfStep1Sub')}</span>
+      <button class="check-card-btn test-card-btn" onClick={() => { setSaw(null); setHeard(null); void testAlert().then(setSent) }}>{tr('settings.testAlert')}</button>
+      {sent === 'blocked' && <span class="sub test-card-msg" role="status">{tr('test.blocked')}</span>}
+      {sent === 'sent' && (
+        <>
+          {ask(tr('alerts.nfDidSee'), saw, setSaw)}
+          {saw === false && <span class="sub" role="status">{tr('alerts.nfNoBannerAndroid')}</span>}
+          {saw === true && ask(tr('alerts.nfDidHear'), heard, setHeard)}
+          {heard === true && <span class="sub" role="status">{tr('alerts.nfAllGood')}</span>}
+          {heard === false && <span class="sub" role="status">{tr('alerts.nfNoSoundAndroid')}</span>}
+        </>
+      )}
+    </div>
+  )
+}
+
 const ALL_WORDS: Record<AllLevel, { name: () => string; desc: () => string }> = {
   off: { name: () => tr('alerts.modeOff'), desc: () => tr('all.offDesc') },
   notify: { name: () => tr('all.notifyName'), desc: () => tr('all.notifyDesc') },
@@ -707,7 +779,7 @@ function AllPage({ back }: { back: () => void }) {
   const s = useStore()
   const p = s.prefs
   const levels = ALL_LEVELS.filter((l) => l !== 'azan' || azanAvailable())
-  const [level, setLevel] = useState<AllLevel>(alertMode(p, 'dhuhr') === 'alarm' ? 'alarm' : alertMode(p, 'dhuhr') === 'notify' ? (p.azanSound && azanAvailable() ? 'azan' : 'notify') : 'off')
+  const [level, setLevel] = useState<AllLevel>((() => { const c = alertChoice(p, 'dhuhr', azanAvailable()); return c === 'alarm' ? 'alarm' : c === 'azan' ? 'azan' : c === 'notify' ? 'notify' : 'off' })())
   const [early, setEarly] = useState<string>('keep')
   const fajrOwn = p.wakeUp != null
   const [fajrToo, setFajrToo] = useState(!fajrOwn)

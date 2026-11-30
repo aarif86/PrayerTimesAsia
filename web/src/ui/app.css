@@ -266,6 +266,8 @@ input, select, textarea { font: inherit; color: inherit; }
   .site-link:hover { border-color: var(--gold); }
   .site-link:hover .site-link-arrow { transform: translateX(-3px); }
 }
+/* Inside the Windows app there is no website around the app. */
+:root[data-desktop] .site-link { display: none !important; }
 /* Prayer tracker sheet */
 .tracker-top { display: flex; flex-direction: column; gap: 10px; }
 .tracker-streak { display: flex; align-items: center; gap: 8px; color: var(--accent); }
@@ -374,7 +376,11 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* Alerts and alarms: the time and Change under each prayer that is on */
 .mode-block { flex-direction: column; align-items: stretch; gap: 8px; padding-right: 10px; }
-.mode-block .mode-row { display: flex; align-items: center; padding: 0; }
+.mode-block .mode-row { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; padding: 0; }
+/* Four choices do not fit beside the name: the choices sit under it, full width. */
+.mode-block .mode-row-name { flex: 1 1 100%; }
+.mode-block .mode-switch { flex: 1 1 100%; display: flex; }
+.mode-block .mode-switch button { flex: 1 1 auto; padding: 7px 4px; white-space: nowrap; }
 .mode-block .mode-row-name { display: block; }
 .mode-chip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--stroke); color: inherit; text-align: left; font-size: 13px; }
 .mode-chip-alarm > svg:first-child { color: var(--gold, #E2B65A); }
@@ -399,3 +405,16 @@ input, select, textarea { font: inherit; color: inherit; }
 .test-card { display: block; padding: 14px 16px; margin-bottom: 18px; }
 .test-card .sub { display: block; font-size: 13px; color: var(--fg2); margin-top: 4px; }
 .test-card-btn { border: 0; cursor: pointer; min-height: 44px; font-family: inherit; }
+.test-ask { margin-top: 12px; }
+.test-ask-row { display: flex; gap: 8px; margin-top: 6px; }
+.test-ask .pill-btn { flex: 1; justify-content: center; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
+.test-ask .pill-btn.quiet.on { background: var(--accent); color: var(--on-accent); }
+
+/* "You are all set" after first setup */
+.allset { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 30, 0.72); }
+.allset-card { width: min(100%, 380px); text-align: center; padding: 24px 20px; border-radius: 28px; background: var(--card-bg, #151a45); color: #eef0fa; }
+.allset-card .onb-primary { background: #e2b65a; color: #151100; margin: 14px 0 8px; }
+.allset-check { color: #e2b65a; }
+.allset-rows { text-align: left; margin-top: 12px; }
+.allset-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.allset-rows span { opacity: 0.75; }

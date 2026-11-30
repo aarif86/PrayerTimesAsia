@@ -118,11 +118,11 @@ must_replace('<span class="cur">EN</span>', f'<span class="cur">{table.get("_lab
 must_replace(f'href="../{lang}/" hreflang="{lang}" lang="{lang}"', f'href="./" hreflang="{lang}" lang="{lang}" aria-current="page"')
 # A short line under the hero saying the app itself is in English for now.
 if table.get('_appnote'):
-    m = re.search(r'<p class="note">[\s\S]*?</p>', work)
+    m = re.search(r'<p class="trust">[\s\S]*?</p>', work)
     work = work[:m.end()] + f'\n        <p class="app-lang">{html.escape(table["_appnote"], quote=False)}</p>' + work[m.end():]
 # WhatsApp share text.
 must_replace(
-    'https://wa.me/?text=A%20free%20prayer%20app%20made%20by%20Ustaz%20Aarif%2C%20no%20outside%20ads%20https%3A%2F%2Fprayertimes.asia',
+    'https://wa.me/?text=A%20free%20prayer%20app%20made%20by%20Ustaz%20Aarif%2C%20no%20ads%20https%3A%2F%2Fprayertimes.asia',
     table['_share'])
 
 import os

@@ -106,6 +106,7 @@ import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.JakimZones
+import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
 import com.prayertimesasia.core.Official
 import com.prayertimesasia.core.Prayer
@@ -185,6 +186,7 @@ private object SettingsLinks {
     const val FACEBOOK = "https://www.facebook.com/prayertimesasia"
     const val VERIFY = "https://prayertimes.asia/verify.html?from=android-app"
     const val NEW_LOOK = "https://prayertimes.asia/new-look.html"
+    const val WHATS_NEW = "https://prayertimes.asia/whatsnew.html"
     const val PICKS_RULES = "https://prayertimes.asia/barakah-picks.html"
 }
 
@@ -427,6 +429,20 @@ private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
                 p.jakimZoneOverride) { z -> state.update { it.copy(jakimZoneOverride = z) } }
         }
     }
+    if (r.nudgeAvailable) {
+        Section(tr(R.string.nudge_title), tr(R.string.nudge_foot)) {
+            Nudge.prayers.forEach { prayer ->
+                val v = p.prayerNudge[prayer.raw] ?: 0
+                fun set(n: Int) = state.update { it.copy(prayerNudge = Nudge.clean(it.prayerNudge + (prayer.raw to n))) }
+                StepperRow(prayer.name(r.naming), if (v == 0) tr(R.string.nudge_zero) else tr(R.string.nudge_min, "n" to Nudge.label(v)),
+                    canDown = v > -Nudge.MAX_MINUTES, canUp = v < Nudge.MAX_MINUTES,
+                    onDown = { set(v - 1) }, onUp = { set(v + 1) })
+            }
+            if (p.prayerNudge.isNotEmpty()) {
+                LinkRow(tr(R.string.nudge_reset), null) { state.update { it.copy(prayerNudge = emptyMap()) } }
+            }
+        }
+    }
     Section(tr(R.string.settings_dates), tr(R.string.settings_hijriFoot)) {
         val n = p.hijriAdjustment
         val days = trCount(R.string.settings_days, R.string.settings_days_one, kotlin.math.abs(n))
@@ -486,6 +502,9 @@ private fun LookPage(state: AppState) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
+        }
+        SwitchRow(tr(R.string.settings_surprises), p.littleSurprises, tr(R.string.settings_surprisesSub)) { on ->
+            state.update { it.copy(littleSurprises = on) }
         }
     }
 }
@@ -635,9 +654,10 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     val uri = LocalUriHandler.current
     Section(null, tr(R.string.settings_motto)) {
         LinkRow(tr(R.string.settings_sources), null, onClick = openCredits)
+        LinkRow(tr(R.string.settings_whatsNew), null) { runCatching { uri.openUri(SettingsLinks.WHATS_NEW) } }
         LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
     }
-    Section(tr(R.string.settings_community)) {
+    Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
         LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
         LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }

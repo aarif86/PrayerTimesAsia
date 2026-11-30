@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { ChevronLeft, Info, X } from 'lucide-preact'
 import type { Coordinates, PrayerDay } from '../core/engine'
 import type { Prayer } from '../core/prayer'
+import { NUDGE_PRAYERS } from '../core/nudge'
 import { sourceAuthority } from '../core/official'
 import type { SourceGrade } from '../core/sources'
 import { store } from '../services/store'
-import { appLocale, gradeTitle, methodName, tr } from '../core/appWords'
+import { appLocale, methodName, tr } from '../core/appWords'
+import { timeKindTitle } from '../core/timeKind'
 
 /** A time with its AM/PM set smaller on the same baseline. Never wraps. */
 export function TimeText({ ms, size = 28, weight = 600, class: cls, style }: { ms: number; size?: number; weight?: number; class?: string; style?: JSX.CSSProperties }) {
@@ -46,7 +48,7 @@ export const GRADE_TINT: Record<SourceGrade, string> = {
 // ---------- Sheets: one at a time, like iOS ----------
 
 export type SheetKind =
-  | { kind: 'places'; forHome?: boolean } | { kind: 'sanad'; day: PrayerDay } | { kind: 'calendar' } | { kind: 'makers'; placement: string }
+  | { kind: 'places'; forHome?: boolean } | { kind: 'sanad'; day: PrayerDay } | { kind: 'calendar' } | { kind: 'hijriFix' } | { kind: 'makers'; placement: string }
   | { kind: 'journey' } | { kind: 'level' } | { kind: 'ar' } | { kind: 'falak-expert' } | { kind: 'shadow-steps' } | { kind: 'shadow-camera' } | { kind: 'alerts-help' } | { kind: 'credits' } | { kind: 'install' }
   | { kind: 'move-out' } | { kind: 'move-in'; code?: string } | { kind: 'tracker' } | { kind: 'log-prayer'; prayer: Prayer; t: number } | { kind: 'log-catchup' } | { kind: 'ramadan' } | { kind: 'wakeup'; prayer?: Prayer | 'friday'; view?: 'check' }
   | { kind: 'guide' } | { kind: 'feedback' } | { kind: 'review' } | { kind: 'suggest-room'; near?: Coordinates }
@@ -156,32 +158,54 @@ export function Segmented<T extends string | number>({ value, options, onChange 
 /** "Every time has a source. We show it." The badge by the prayer list. */
 export function SourceBadge({ day, compact }: { day: PrayerDay; compact?: boolean }) {
   const grade = day.grade
+  const kind = timeKindTitle(store.timeKindOf(day))
   const shortSource = grade === 'A'
-    ? `${gradeTitle(grade)} · ${store.officialSource && day.officialSource ? sourceAuthority(store.officialSource) : store.method.shortName}`
-    : grade === 'B' || grade === 'C' ? day.mosqueName ?? gradeTitle(grade) : `${gradeTitle(grade)} · ${store.method.shortName}`
+    ? `${kind} · ${store.officialSource && day.officialSource ? sourceAuthority(store.officialSource) : store.method.shortName}`
+    : grade === 'B' || grade === 'C' ? day.mosqueName ?? kind : `${kind} · ${store.method.shortName}`
   const sourceName = day.officialSource ?? methodName(store.method)
   return (
     <button class={`source-badge ${compact ? 'compact' : 'full'}`} onClick={() => openSheet({ kind: 'sanad', day })}
-      aria-label={tr('common.sourceBadge', { grade, name: gradeTitle(grade), detail: sourceName })}>
+      aria-label={tr('common.sourceBadge', { grade, name: kind, detail: sourceName })}>
       <span class="grade" style={{ background: GRADE_TINT[grade] }}>{grade}</span>
-      <span class="src">{compact ? shortSource : `${gradeTitle(grade)} · ${sourceName}`}</span>
+      <span class="src">{compact ? shortSource : `${kind} · ${sourceName}`}</span>
       {!compact && <span class="spacer" />}
       <Info size={compact ? 12 : 15} style={{ opacity: 0.7, flex: 'none' }} />
     </button>
   )
 }
 
-/** The quiet source line under the Centre Dial list: "Official · MUIS · Grade A". Tap for the full story. */
+/**
+ * The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A".
+ * Where the person has matched their masjid it adds which prayers they moved.
+ */
+export function sourceLineText(day: PrayerDay): string {
+  const kind = store.timeKindOf(day)
+  const authority = day.grade === 'A' && store.officialSource && day.officialSource
+    ? sourceAuthority(store.officialSource)
+    : day.grade === 'B' || day.grade === 'C' ? day.mosqueName ?? store.method.shortName : store.method.shortName
+  const base = kind === 'published' ? tr('source.line.published', { authority, year: day.year })
+    : kind === 'masjid' ? tr('source.line.masjid', { authority })
+    : tr('source.line.worked', { authority: kind === 'calculated' ? store.method.name : authority })
+  return `${base} · ${tr('source.grade')} ${day.grade}`
+}
+
+/** "Maghrib +2 min, set by you" for each moved prayer, or an empty list. */
+export function nudgeNotes(day: PrayerDay): string[] {
+  return NUDGE_PRAYERS.filter((p) => day.nudged?.[p]).map((p) => tr('nudge.line', {
+    name: store.name(p), n: `${day.nudged![p]! > 0 ? '+' : '\u2212'}${Math.abs(day.nudged![p]!)}`,
+  }))
+}
+
 export function SourceLine({ day }: { day: PrayerDay }) {
   const grade = day.grade
-  const authority = grade === 'A'
-    ? (store.officialSource && day.officialSource ? sourceAuthority(store.officialSource) : store.method.shortName)
-    : grade === 'B' || grade === 'C' ? day.mosqueName : store.method.shortName
   const sourceName = day.officialSource ?? methodName(store.method)
+  const kind = timeKindTitle(store.timeKindOf(day))
+  const notes = nudgeNotes(day)
   return (
     <button class="source-line" onClick={() => openSheet({ kind: 'sanad', day })}
-      aria-label={tr('common.sourceBadge', { grade, name: gradeTitle(grade), detail: sourceName })}>
-      <b>{gradeTitle(grade)}</b>{authority ? ` · ${authority}` : ''} · {tr('source.grade')} {grade}
+      aria-label={tr('common.sourceBadge', { grade, name: kind, detail: sourceName })}>
+      <span>{sourceLineText(day)}</span>
+      {notes.length > 0 && <span class="nudge-note">{notes.join(', ')}</span>}
     </button>
   )
 }

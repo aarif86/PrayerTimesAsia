@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.ui.today
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.WbSunny
@@ -62,9 +64,12 @@ import com.prayertimesasia.app.ui.theme.tint
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalendarAnnouncement
 import com.prayertimesasia.core.CalendarSanad
+import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.PrayerDay
+import com.prayertimesasia.core.Resolver
+import com.prayertimesasia.core.TimeKind
 import com.prayertimesasia.core.SourceGrade
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -82,16 +87,59 @@ val SourceGrade.icon: ImageVector
         SourceGrade.FALAK -> Icons.Filled.WbSunny
     }
 
-/** "Every time has a source. We show it." - "A · Official · MUIS ⓘ" */
+/** The plain source line: "Times from JAKIM, 2026 timetable · Grade A". Same words as the web and iPhone apps. */
+@Composable
+fun sourceLineText(r: Resolver, d: PrayerDay): String {
+    val authority = when (d.grade) {
+        SourceGrade.OFFICIAL -> r.officialSource?.authority ?: r.method.shortName
+        SourceGrade.MASJID, SourceGrade.COMMUNITY -> d.mosqueName ?: r.method.shortName
+        else -> r.method.shortName
+    }
+    val base = when (r.timeKind(d)) {
+        TimeKind.PUBLISHED -> tr(R.string.source_line_published, "authority" to authority, "year" to d.year)
+        TimeKind.MASJID -> tr(R.string.source_line_masjid, "authority" to authority)
+        TimeKind.CALCULATED -> tr(R.string.source_line_worked, "authority" to r.method.name)
+        else -> tr(R.string.source_line_worked, "authority" to authority)
+    }
+    return "$base · ${tr(R.string.source_grade)} ${d.grade.code}"
+}
+
+/** "Maghrib +2 min, set by you" for each prayer the person moved. */
+@Composable
+fun nudgeNotes(r: Resolver, d: PrayerDay): List<String> =
+    Nudge.prayers.mapNotNull { p ->
+        val m = d.nudged[p] ?: return@mapNotNull null
+        tr(R.string.nudge_line, "name" to p.name(r.naming), "n" to Nudge.label(m))
+    }
+
+/** The plain label for a kind of time, from the app words. */
+@Composable
+fun timeKindTitle(k: TimeKind): String = tr(when (k) {
+    TimeKind.PUBLISHED -> R.string.source_kindPublished
+    TimeKind.FORMULA -> R.string.source_kindFormula
+    TimeKind.MASJID -> R.string.source_kindMasjid
+    TimeKind.CALCULATED -> R.string.source_kindCalculated
+})
+
+@Composable
+fun timeKindExplanation(k: TimeKind): String = tr(when (k) {
+    TimeKind.PUBLISHED -> R.string.source_kindExplainPublished
+    TimeKind.FORMULA -> R.string.source_kindExplainFormula
+    TimeKind.MASJID -> R.string.source_kindExplainMasjid
+    TimeKind.CALCULATED -> R.string.source_kindExplainCalculated
+})
+
+/** "Every time has a source. We show it." - "Published timetable · MUIS ⓘ" */
 @Composable
 fun SourceBadge(state: AppState, day: PrayerDay, compact: Boolean = true, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val r = state.resolver
+    val kind = timeKindTitle(r.timeKind(day))
     val short = when (day.grade) {
-        SourceGrade.OFFICIAL -> "${day.grade.title} · ${r.officialSource?.authority ?: r.method.shortName}"
-        SourceGrade.MASJID, SourceGrade.COMMUNITY -> day.mosqueName ?: day.grade.title
-        else -> "${day.grade.title} · ${r.method.shortName}"
+        SourceGrade.OFFICIAL -> "$kind · ${r.officialSource?.authority ?: r.method.shortName}"
+        SourceGrade.MASJID, SourceGrade.COMMUNITY -> day.mosqueName ?: kind
+        else -> "$kind · ${r.method.shortName}"
     }
-    val full = "${day.grade.title} · ${day.officialSource ?: "${r.method.shortName} method"}"
+    val full = "$kind · ${day.officialSource ?: "${r.method.shortName} method"}"
     Row(
         modifier
             .clip(CircleShape)
@@ -149,9 +197,15 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Icon(day.grade.icon, null, Modifier.size(28.dp), tint = day.grade.tint)
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Grade ${day.grade.code} · ${day.grade.title}", style = Txt.headline, color = Palette.primary)
+                    Text(timeKindTitle(r.timeKind(day)), style = Txt.headline, color = Palette.primary)
                     Text(day.officialSource ?: r.method.name, style = Txt.subheadline, color = Palette.primary)
+                    Text(timeKindExplanation(r.timeKind(day)), style = Txt.footnote, color = Palette.secondary)
                     Text(detail, style = Txt.footnote, color = Palette.secondary)
+                    Text("Grade ${day.grade.code} · ${day.grade.title}", style = Txt.footnote, color = Palette.secondary)
+                    Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
+                    if (r.selangorNotice(day.time(Prayer.DHUHR))) {
+                        Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)
+                    }
                 }
             }
         }
@@ -348,6 +402,34 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                     }
                     HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
                 }
+                if (state.location.hasPermission) {
+                    item {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { state.recheckLocation() }.padding(vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Icon(Icons.Filled.Refresh, null, tint = Palette.accent)
+                            Text(tr(R.string.places_checkAgain), style = Txt.body, color = Palette.primary)
+                        }
+                        HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
+                    }
+                    state.gpsPlace?.let { here ->
+                        item { SectionHeader(tr(R.string.places_nearby)) }
+                        items(com.prayertimesasia.core.Cities.all
+                            .map { it to com.prayertimesasia.core.Geo.distanceKm(here.coordinates, com.prayertimesasia.core.Coordinates(it.lat, it.lng)) }
+                            .sortedBy { it.second }.take(3), key = { it.first.name + it.first.country }) { (city, km) ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.weight(1f)) { PlaceRow(city.place(), selected = false, onRemove = null) { pick(city.place()) } }
+                                Text(tr(R.string.places_kmAway, "km" to maxOf(1, Math.round(km).toInt())), style = Txt.caption, color = Palette.secondary)
+                            }
+                        }
+                    }
+                }
+                if (!state.prefs.useGPS) {
+                    item {
+                        Text(tr(R.string.places_autoOff), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(top = 12.dp))
+                        Text(tr(R.string.places_autoOffSwitch), style = Txt.subheadlineSemibold, color = Palette.accentText,
+                            modifier = Modifier.heightIn(min = 48.dp).clickable { state.useGPS(); onDone() }.padding(vertical = 14.dp))
+                    }
+                }
                 if (state.prefs.savedPlaces.isNotEmpty()) {
                     item { SectionHeader("Saved places") }
                     items(state.prefs.savedPlaces, key = { it.id }) { place ->
@@ -388,3 +470,29 @@ private fun PlaceRow(place: Place, selected: Boolean, onRemove: (() -> Unit)?, o
 /** For the Hijri line: "14 Jamadilawal 1448". */
 fun LocalDate.isToday(other: LocalDate) = this == other
 
+
+/** "Date looks a day off?" Moves the Hijri date by up to two days. Where the local religious authority publishes it there is nothing to move. */
+@Composable
+fun HijriFixSheetContent(state: AppState) {
+    val adj = state.prefs.hijriAdjustment
+    Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 32.dp)) {
+        Text(tr(R.string.hijriFix_title), style = Txt.headline, color = Palette.primary)
+        Spacer(Modifier.height(10.dp))
+        Text(state.resolver.hijri(state.now), style = Txt.bodySemibold, color = Palette.primary)
+        Spacer(Modifier.height(12.dp))
+        if (state.hijriIsPublished()) {
+            Text(tr(R.string.hijriFix_published), style = Txt.footnote, color = Palette.secondary)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr(R.string.settings_hijriDate), style = Txt.subheadline, color = Palette.primary, modifier = Modifier.weight(1f))
+                Text(if (adj == 0) tr(R.string.settings_sameDay) else "${if (adj > 0) "+" else ""}$adj", style = Txt.footnote, color = Palette.secondary)
+                Spacer(Modifier.width(10.dp))
+                StepButton("−", tr(R.string.settings_dayEarlier), adj > -2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment - 1).coerceAtLeast(-2)) } }
+                Spacer(Modifier.width(6.dp))
+                StepButton("+", tr(R.string.settings_dayLater), adj < 2) { state.update { it.copy(hijriAdjustment = (it.hijriAdjustment + 1).coerceAtMost(2)) } }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(tr(R.string.hijriFix_note), style = Txt.footnote, color = Palette.secondary)
+        }
+    }
+}

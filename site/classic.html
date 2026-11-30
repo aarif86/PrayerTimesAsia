@@ -243,6 +243,14 @@
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
+<style>    .web-badge { display: inline-flex; align-items: center; gap: 10px; height: 52px; box-sizing: border-box; padding: 0 16px 0 12px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; text-decoration: none; }
+    .web-badge svg { width: 28px; height: 28px; flex: none; }
+    .web-badge small { display: block; font-size: 0.64rem; font-weight: 500; line-height: 1.1; }
+    .web-badge b { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+    .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero-badges img { height: 52px; width: auto; display: block; }
+    .hero-badges .play { height: 76px; margin: -12px -12px -12px -12px; }
+</style>
 </head>
 <body>
 
@@ -266,7 +274,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Free, no outside ads, no account</span>
+        <span class="eyebrow">Free, no ads, no account</span>
         <h1>Know when to pray, <span>wherever you land</span> in Asia.</h1>
         <p class="lead">Prayer times and qibla for Muslims living and travelling across Asia. Official MUIS and JAKIM timetables at home, the right local method the moment you cross a border, and it keeps working with no signal.</p>
         <div class="btns">
@@ -295,7 +303,7 @@
         <li>Works offline</li>
         <li>Switches country for you</li>
         <li>Location stays on your phone</li>
-        <li>Free, no outside ads</li>
+        <li>Free, no ads</li>
       </ul>
     </div>
   </div>
@@ -489,17 +497,22 @@
         <div class="card">
           <h3>Any phone or computer</h3>
           <p>Open the web app in your browser and allow location. On a phone, use Share, then Add to Home Screen, to keep it like an app.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="app/">Open the web app</a></div>
+          <div class="btns"><a class="web-badge" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><small>Open in your browser</small><b>Web app</b></span></a></div>
         </div>
         <div class="card">
           <h3>iPhone</h3>
           <p>The iPhone app is on the App Store now. It's free, with nothing to sign up for.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener">Download on the App Store</a></div>
+          <div class="btns"><a class="store-badge" href="https://apps.apple.com/app/id6825604927" target="_blank" rel="noopener"><img src="img/download-on-the-app-store.svg" alt="Download on the App Store" style="height:52px;width:auto;display:block" /></a></div>
         </div>
         <div class="card">
           <h3>Android</h3>
           <p>The Android app is on Google Play now. It's free, with nothing to sign up for.</p>
-          <div class="btns"><a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener">Get it on Google Play</a></div>
+          <div class="btns"><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.prayertimesasia.app" target="_blank" rel="noopener"><img src="img/get-it-on-google-play.png" alt="Get it on Google Play" style="height:52px;width:auto;display:block" /></a></div>
+        </div>
+        <div class="card">
+          <h3>Windows</h3>
+          <p>The Windows app is on the Microsoft Store now. It's free, with nothing to sign up for.</p>
+          <div class="btns"><a class="ms-badge" href="https://apps.microsoft.com/detail/9pjp1c2l5cwb" target="_blank" rel="noopener"><img src="img/get-from-microsoft.svg" alt="Get it from Microsoft Store" height="52" style="height:52px;width:auto;display:block" /></a></div>
         </div>
       </div>
     </div>

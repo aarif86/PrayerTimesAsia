@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Prayer Times Asia",
+  "version": "1.0.1",
+  "identifier": "asia.prayertimes.windows",
+  "build": {
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Prayer Times Asia",
+        "width": 1100,
+        "height": 780,
+        "minWidth": 440,
+        "minHeight": 600,
+        "center": true,
+        "visible": false,
+        "additionalBrowserArgs": "--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows"
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Nasar Pte Ltd",
+    "copyright": "Prayer Times Asia, free and open source (AGPL-3.0)",
+    "category": "Lifestyle",
+    "shortDescription": "Prayer times, qibla and falak, free with no ads.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": false }
+    }
+  }
+}

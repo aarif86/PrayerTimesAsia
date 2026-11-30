@@ -21,6 +21,8 @@ struct NearbyView: View {
     @State private var openOnly = false
     @State private var allFriday = false
     @State private var showAbout = false
+    /// Where the bottom panel rests: small (just the search button), half (map and list share the screen, the start), or large.
+    @AppStorage("masjidSheetStop") private var stopRaw = SheetStop.half.rawValue
     @State private var suggesting = false
     /// When Near me last found the person, so Suggest a prayer room only offers a recent spot as the room's pin.
     @State private var nearMeAt: Date?
@@ -33,6 +35,7 @@ struct NearbyView: View {
     @AppStorage("masjidTripMode") private var modeRaw = TripMode.walk.rawValue
     @Environment(\.openURL) private var openURL
 
+    private var stop: SheetStop { SheetStop(rawValue: stopRaw) ?? .half }
     private var mode: TripMode { TripMode(rawValue: modeRaw) ?? .walk }
     private var use24: Bool { model.prefs.use24Hour }
 
@@ -93,15 +96,7 @@ struct NearbyView: View {
             TimelineView(.periodic(from: .now, by: 300)) { context in
                 let now = context.date
                 let list = visible(at: now)
-                VStack(spacing: look == .bands ? 0 : -overlap) {
-                    map(list)
-                    ScrollView {
-                        content(list: list, now: now)
-                            .padding(.bottom, 14)
-                    }
-                    .background(sheetBackground)
-                    .zIndex(1)
-                }
+                layout(list: list, now: now)
             }
             .background(SkyNow())
             .navigationTitle(W("masjid.title"))
@@ -142,6 +137,69 @@ struct NearbyView: View {
 
     // MARK: Sheet
 
+    private enum SheetStop: Int, CaseIterable { case small, half, large }
+
+    /// Holds the finger position of the panel drag, apart from the map, and glides back with the same spring when let go.
+    private struct SheetDragHost<Content: View>: View {
+        let committed: CGFloat
+        let minHeight: CGFloat
+        let maxHeight: CGFloat
+        let content: (CGFloat, GestureState<CGFloat>) -> Content
+        @GestureState(resetTransaction: Transaction(animation: .snappy)) private var drag: CGFloat = 0
+        var body: some View {
+            content(min(max(committed - drag, minHeight), maxHeight), $drag)
+        }
+    }
+
+    private func sheetHeight(_ stop: SheetStop, total: CGFloat) -> CGFloat {
+        switch stop {
+        case .small: return min(200, total * 0.3)
+        case .half: return total * 0.5 + overlap
+        case .large: return total * 0.88
+        }
+    }
+
+    /// The bottom panel. Drag the handle area up or down (or tap it) to give the map or the list more room.
+    private func sheet(list: [PrayerSpace], now: Date, height: CGFloat, total: CGFloat, drag: GestureState<CGFloat>) -> some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 0) {
+                LookStrip(look: look, p: p)
+                if look == .bands {
+                    Capsule().fill(p.tx3.opacity(0.5)).frame(width: 38, height: 5).padding(.top, 6)
+                }
+            }
+                .padding(.bottom, 6)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .top)
+                .contentShape(Rectangle())
+                .gesture(
+                    // Global space: the handle itself moves while dragging, so a local space made the drag feed back on itself and shake.
+                    DragGesture(minimumDistance: 4, coordinateSpace: .global)
+                        .updating(drag) { v, state, _ in state = v.translation.height }
+                        .onEnded { v in
+                            let target = sheetHeight(stop, total: total) - v.predictedEndTranslation.height
+                            let best = SheetStop.allCases.min { abs(sheetHeight($0, total: total) - target) < abs(sheetHeight($1, total: total) - target) } ?? .half
+                            withAnimation(.snappy) { stopRaw = best.rawValue }
+                            if best == .large { selected = nil }
+                        }
+                )
+                .onTapGesture { withAnimation(.snappy) { stopRaw = (stop == .large ? SheetStop.half : SheetStop(rawValue: stop.rawValue + 1)!).rawValue } }
+                .accessibilityElement()
+                .accessibilityLabel(W("masjid.listSize"))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAdjustableAction { dir in
+                    let next = dir == .increment ? stop.rawValue + 1 : stop.rawValue - 1
+                    if let s = SheetStop(rawValue: next) { withAnimation(.snappy) { stopRaw = s.rawValue } }
+                }
+            ScrollView {
+                content(list: list, now: now)
+                    .padding(.bottom, 14)
+            }
+            .id("\(modeRaw)-\(kind)-\(openOnly)")
+        }
+        .frame(height: height, alignment: .top)
+        .background(sheetBackground)
+    }
+
     /// How far the list sheet rides up over the map (none in Colour Bands, which is flat).
     private var overlap: CGFloat { look == .bands ? 0 : 24 }
 
@@ -164,6 +222,41 @@ struct NearbyView: View {
     }
 
     // MARK: Map
+
+    /// Phone: the map on top and the list sheet riding up over it. Mac: the list down
+    /// the left and the map filling the rest of the window, the way Maps does it.
+    @ViewBuilder
+    private func layout(list: [PrayerSpace], now: Date) -> some View {
+        #if targetEnvironment(macCatalyst)
+        HStack(spacing: 0) {
+            ScrollView {
+                content(list: list, now: now)
+                    .padding(.vertical, 14)
+            }
+            .frame(width: 400)
+            .background(.regularMaterial)
+            map(list)
+        }
+        #else
+        GeometryReader { geo in
+            let total = geo.size.height
+            let committed = sheetHeight(stop, total: total)
+            ZStack(alignment: .bottom) {
+                VStack(spacing: 0) {
+                    map(list).frame(height: max(total - committed + overlap, 140))
+                    Spacer(minLength: 0)
+                }
+                .animation(.snappy, value: stopRaw)
+                // The drag lives inside this little holder, so moving the panel never rebuilds the map.
+                SheetDragHost(committed: committed,
+                              minHeight: sheetHeight(.small, total: total),
+                              maxHeight: sheetHeight(.large, total: total)) { live, drag in
+                    sheet(list: list, now: now, height: live, total: total, drag: drag)
+                }
+            }
+        }
+        #endif
+    }
 
     @ViewBuilder
     private func map(_ list: [PrayerSpace]) -> some View {
@@ -208,7 +301,6 @@ struct NearbyView: View {
             }
         }
         }
-        .containerRelativeFrame(.vertical) { length, _ in min(look == .simple ? 300 : 340, length * 0.42) }
         .overlay(alignment: .bottom) {
             if let s = selected { pinCard(s).padding(.bottom, overlap) }
         }
@@ -286,9 +378,7 @@ struct NearbyView: View {
     private func content(list: [PrayerSpace], now: Date) -> some View {
         let eid = currentEid(now)
         let friday = isFridayMorning(now)
-        LazyVStack(alignment: .leading, spacing: 12) {
-            LookStrip(look: look, p: p)
-
+        VStack(alignment: .leading, spacing: 12) {
             if let m = model.prefs.myMasjid, let here {
                 YourMasjidCard(link: m, from: here, mode: mode, singapore: singapore, eid: eid,
                                onFocus: focus, onDirections: { directions(to: mapItem(m.name, m.coordinates)) })
@@ -996,7 +1086,7 @@ private struct EidCard: View {
 
 // MARK: - The look's own parts
 
-/// The slim strip on top of the list sheet: kawung dots for Centre Dial, the sun's curve for
+/// The slim strip on top of the list sheet: just the handle for Centre Dial, the sun's curve for
 /// Sun Path, six colour stripes for Colour Bands, a thin gold line for Calm Gold.
 private struct LookStrip: View {
     let look: TodayStyle
@@ -1031,13 +1121,7 @@ private struct LookStrip: View {
             }
             .accessibilityHidden(true)
         default:
-            VStack(spacing: 10) {
-                grab
-                KawungDots()
-                    .frame(height: 10)
-                    .padding(.horizontal)
-            }
-            .accessibilityHidden(true)
+            grab
         }
     }
 

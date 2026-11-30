@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// What the app hands the widgets: the next week of times (already merged with
 /// official MUIS/JAKIM tables) plus how to show them. Lives in the App Group so
@@ -40,6 +41,8 @@ struct WidgetSnapshot: Codable, Sendable {
     var fastWords: FastWords? = nil
     /// The app's words language ("en", "ms" or "id"), so the widgets speak it too.
     var appLang: String? = nil
+    /// The app's Light/Dark choice ("light", "dark" or "system"), so the widgets match the app and not only the phone.
+    var appearance: String? = nil
 
     struct Fast: Codable, Sendable { var imsak: Date; var berbuka: Date }
     struct FastWords: Codable, Sendable { var imsak: String; var berbuka: String }
@@ -58,6 +61,11 @@ struct WidgetSnapshot: Codable, Sendable {
     func save() {
         guard let data = try? JSONEncoder().encode(self) else { return }
         UserDefaults(suiteName: Self.appGroup)?.set(data, forKey: Self.key)
+    }
+
+    /// Light or Dark when the app is set to one; nil follows the phone.
+    var forcedScheme: ColorScheme? {
+        switch appearance { case "light": .light; case "dark": .dark; default: nil }
     }
 
     var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }

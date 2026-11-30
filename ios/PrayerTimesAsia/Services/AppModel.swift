@@ -20,6 +20,10 @@ final class AppModel {
     /// The place resolved from the latest GPS fix.
     private(set) var gpsPlace: Place?
     private(set) var isResolvingPlace = false
+    /// The quiet "You are now in ..." line. Lives in memory only, never saved.
+    private(set) var cityNotice: String?
+    @ObservationIgnored private var noticeBase: Place?
+    @ObservationIgnored private var forceNextFix = false
     var selectedTab: Tab = .today
     /// Settings opens as a sheet from the gear on Today.
     /// Journey opens as a sheet (from Settings or the musafir chip).
@@ -47,6 +51,8 @@ final class AppModel {
     }
     /// "Welcome back" after a reinstall brought the settings back.
     var showWelcomeBack = false
+    /// The Prayer screen tip asks the root view to open the quick guide.
+    var showTourRequest = false
     /// A masjid from a screen's QR code, waiting for the user to say yes.
     var pendingMasjid: MasjidLink?
 
@@ -73,7 +79,7 @@ final class AppModel {
         // Open on the last place GPS found, so the times show at once instead of
         // "Finding where you are" while the phone gets a fresh fix. The fresh fix
         // then updates the place (and the country's method) in place.
-        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace() }
+        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace(); noticeBase = prefs.useGPS ? gpsPlace : prefs.manualPlace }
     }
 
     // MARK: Last GPS place
@@ -195,6 +201,10 @@ final class AppModel {
             p.ishaAlarm = .atStart
             p.alarmSound = .chime
         }
+        // Screenshots of the guided setup: a Subuh alarm before sunrise and a Tahajjud alarm.
+        if args.contains("-wake-subuh") { p.wakeUp = .sunriseMinus30; p.tahajjudAlarm = .fajrMinus30 }
+        // Screenshots of Alerts and alarms: Subuh kept quiet so the list shows Azan and Notification side by side.
+        if args.contains("-quiet-subuh") { p.quietPrayers = [.fajr] }
         if args.contains("-demo-visitor") {
             // A visitor from Sydney in Kuala Lumpur: International names, Malay underneath.
             p.home = Place(name: "Sydney", region: nil, countryCode: "AU", countryName: "Australia",
@@ -364,6 +374,8 @@ final class AppModel {
             result = computed
             result.grade = method.id == "ummalqura" ? .official : .calculated
         }
+        // "Match my masjid": only on times worked out on this phone, never on a published timetable.
+        if Nudge.allowed(timeKind(result)) { result = Nudge.apply(result, prefs.prayerNudge) }
         // Jamaah: your own masjid first, else a published masjid profile here.
         if let jamaahFrom = myMasjidHere?.profile ?? mosque {
             result.mosqueName = jamaahFrom.name
@@ -795,7 +807,9 @@ final class AppModel {
     /// Called when GPS moves. Reverse-geocodes when online; falls back to the
     /// phone's time zone for the country when offline, so times still appear.
     func handle(location newLocation: CLLocation) {
-        if let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
+        let forced = forceNextFix
+        forceNextFix = false
+        if !forced, let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
         lastGeocoded = newLocation
         let coords = Coordinates(latitude: newLocation.coordinate.latitude, longitude: newLocation.coordinate.longitude)
 
@@ -835,7 +849,35 @@ final class AppModel {
         refreshOfficialTimetable()
     }
 
+    /// "Check my location again" and pull down to refresh: ask afresh, not from a saved answer.
+    func recheckLocation() {
+        guard !Self.isDemo else { return }
+        if location.isDenied { return }
+        if !location.isAuthorized { location.requestPermission(); return }
+        forceNextFix = true
+        location.requestFresh()
+    }
+
+    func dismissCityNotice() { cityNotice = nil }
+
+    /// One quiet line when the city changes, also inside the same country.
+    private func noticeCityChange(_ place: Place) {
+        guard place.name != "Current location" else { return }
+        let before = noticeBase
+        noticeBase = place
+        guard let before, before.name != "Current location" else { return }
+        if before.name == place.name, Geo.distanceKm(before.coordinates, place.coordinates) < 10 { return }
+        cityNotice = place.name
+    }
+
+    /// Does the local authority publish today's Hijri date? Then there is nothing to correct by hand.
+    func hijriIsPublished(_ date: Date) -> Bool {
+        Season.publishedHijri(civil(date), starts: hijriCalendar.dataset.monthStarts, authority: communityAuthority) != nil
+    }
+
     func choose(manual place: Place) {
+        noticeBase = place
+        cityNotice = nil
         prefs.manualPlace = place
         prefs.useGPS = false
         if !prefs.savedPlaces.contains(where: { $0.isNear(place) }) {
@@ -864,6 +906,7 @@ final class AppModel {
 
     /// Travel mode: notice a new country, remember when we got here, show the welcome card.
     private func arrived(at place: Place) {
+        noticeCityChange(place)
         var p = prefs
         if p.home == nil, place.countryCode != nil, place.name != "Current location" { p.home = place }
         if let code = place.countryCode, code != p.lastCountryCode {
@@ -907,6 +950,49 @@ final class AppModel {
     func closeLongDaysNote(_ key: String) {
         prefs.longDaysClosed = Array((prefs.longDaysClosed.filter { $0 != key } + [key]).suffix(30))
     }
+
+    // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
+
+    /// Whether "Match my masjid" applies here: only where the times are worked out on the phone.
+    var nudgeAvailable: Bool {
+        guard let place = activePlace, officialSource == nil else { return false }
+        if isMethodAutomatic, let mosque = mosques.profile(near: place.coordinates), mosque.method != nil { return false }
+        return Nudge.allowed(TimeKind.of(grade: method.id == "ummalqura" ? .official : .calculated, hasOfficialTimetable: false, method: method))
+    }
+
+    /// What kind of time a day's times are: published timetable, formula, masjid timetable or calculated.
+    func timeKind(_ day: PrayerDay) -> TimeKind {
+        TimeKind.of(grade: day.grade, hasOfficialTimetable: day.grade == .official && day.officialSource != nil, method: method)
+    }
+
+    /// Selangor moves from three zones to nine district timetables on 1 January 2027.
+    /// Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
+    /// Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
+    func selangorNotice(_ now: Date) -> Bool {
+        guard case .jakim(let zone)? = officialSource else { return false }
+        return ["SGR01", "SGR02", "SGR03"].contains(zone) && civil(now).year >= 2027
+    }
+
+    var selangorNoteClosed: Bool { prefs.sourceAwayClosed.contains("selangor2027") }
+
+    /// A method pinned in Settings and used in another country: the country the times still follow.
+    var awayFromSourceCountry: CountryProfile? {
+        TimeKind.awayFromMethodCountry(pinned: !isMethodAutomatic, method: method, placeCountry: activePlace?.countryCode)
+    }
+
+    /// The note for a pinned method used abroad, unless it was closed for this method and country.
+    func sourceAwayNote() -> (key: String, country: String, method: String)? {
+        guard let away = awayFromSourceCountry, let here = activePlace?.countryCode, !here.isEmpty else { return nil }
+        let key = "\(method.id)>\(here.uppercased())"
+        return prefs.sourceAwayClosed.contains(key) ? nil : (key, away.name, method.name)
+    }
+
+    func closeSourceAwayNote(_ key: String) {
+        prefs.sourceAwayClosed = Array((prefs.sourceAwayClosed.filter { $0 != key } + [key]).suffix(30))
+    }
+
+    /// "Follow where I am": let the app pick the method for the country you are in.
+    func followWhereIAm() { prefs.methodOverrideID = nil }
 
     var isSeasonPreview: Bool { prefs.seasonPreview != .off }
 
@@ -954,7 +1040,7 @@ final class AppModel {
     func day(of g: CivilDay) -> PrayerDay? { day(containing: g.noon(in: timeZone)) }
 
     /// Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it.
-    func imsak(_ day: PrayerDay) -> Date { day.time(.fajr).addingTimeInterval(-600) }
+    func imsak(_ day: PrayerDay) -> Date { day.fajrAsCalculated.addingTimeInterval(-600) }
 
     enum FastingMomentKind { case imsak, berbuka }
     /// In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it,
@@ -1099,9 +1185,36 @@ final class AppModel {
 
     /// New installs have alerts on, so ask the phone once, right after the welcome screen, if it may show them.
     /// Alerts are only scheduled once the answer is Allow; if not, "Check my phone" explains how to change it.
+    static func dayKey(_ date: Date = .now) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today.
+    var tourTipDue: Bool {
+        let p = prefs
+        guard p.hasOnboarded, !p.guideShown, activePlace != nil else { return false }
+        let today = Self.dayKey()
+        // A new day counts as one of the 3; the 4th day never shows it.
+        let days = p.tourTipDay == today ? p.tourTipDays : p.tourTipDays + 1
+        return days <= 3 && p.tourTipClosedDay != today
+    }
+
+    /// Called when the tip is on screen: counts today once.
+    func countTourTip() {
+        let today = Self.dayKey()
+        guard prefs.tourTipDay != today else { return }
+        prefs.tourTipDays += 1
+        prefs.tourTipDay = today
+    }
+
+    func closeTourTip() { prefs.tourTipClosedDay = Self.dayKey() }
+
     func askForAlertsAfterWelcome() {
         guard prefs.notificationsEnabled else { return }
         Task {
+            // Let the prayer times show first; the question comes a moment later.
+            try? await Task.sleep(for: .seconds(2))
             let ok = await NotificationScheduler.requestPermission()
             await refreshNotificationStatus()
             if ok { scheduleNotifications() }
@@ -1116,27 +1229,43 @@ final class AppModel {
         let anyEarly = atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 })
         let onTime = prefs.notificationsEnabled
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
+        let endOn = prefs.endMinutes.values.contains { $0 > 0 }
         let jumuah = prefs.jumuahReminderMinutes
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
-        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + (nudges ? 4 : 0) + (jumuah > 0 ? 1 : 0)
+        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
         let days = max(2, min(12, 60 / max(perDay, 1)))
         for offset in -1..<days {
             guard let pd = day(containing: noon(.now, plus: offset)) else { continue }
-            if nudges, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
-                for w in PrayerWindow.windows(of: pd, next: next) where prefs.notifyPrayers.contains(w.prayer) {
+            if nudges || endOn, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
+                for w in PrayerWindow.windows(of: pd, next: next) {
+                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
+                    let id = "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge"
                     // Already ticked or excused: no nudge (ticking reschedules).
+                    let ticked = prefs.trackerEnabled && !trackerPaused && (isPrayed(w.prayer, on: w.start) || isExcused(w.start))
+                    let chosen = prefs.endMinutes[w.prayer.rawValue] ?? 0
+                    if chosen > 0 {
+                        // "Before time ends": the person's own choice. It stands in for the tracker nudge, so there is one alert, not two.
+                        guard let left = EndReminder.left(w, minutes: chosen), !ticked else { continue }
+                        let at = w.end.addingTimeInterval(Double(-left) * 60)
+                        alerts.append(.init(
+                            id: id,
+                            title: W("notify.nudgeTitle", ["name": name, "n": left]),
+                            body: W("notify.endBody", ["name": name, "next": EndReminder.next(w.prayer).name(naming, isFriday: false), "time": formatted(w.end)]),
+                            fireDate: at, silent: isSilent(at, prayer: w.prayer)))
+                        continue
+                    }
+                    guard nudges, prefs.notifyPrayers.contains(w.prayer) else { continue }
                     if isPrayed(w.prayer, on: w.start) || isExcused(w.start) { continue }
                     // Open until Subuh: a nudge then would only disturb sleep.
                     if w.prayer == .isha { continue }
                     let at = w.nudgeAt
-                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
                     let left = Int((w.end.timeIntervalSince(at) / 60).rounded())
                     alerts.append(.init(
-                        id: "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge",
+                        id: id,
                         title: W("notify.nudgeTitle", ["name": name, "n": left]),
                         body: W("notify.nudgeBody", ["name": name, "time": formatted(w.end)]),
                         fireDate: at, silent: isSilent(at, prayer: w.prayer)))
@@ -1181,12 +1310,12 @@ final class AppModel {
                 if prayer == .maghrib && isRamadanDay(time) {
                     alerts.append(.init(id: id, title: W("notify.iftarName", ["name": name, "time": formatted(time)]),
                                         body: W("notify.breakFast"), fireDate: time,
-                                        sound: prefs.azanSound ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent))
+                                        sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent))
                     continue
                 }
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
                                     body: AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
-                                    sound: prefs.azanSound ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent))
+                                    sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent))
             }
         }
         // Subuh wake-up: a real alarm (AlarmKit, iOS 26+) where possible,
@@ -1210,7 +1339,8 @@ final class AppModel {
                                                 body: place.name, fireDate: $0.0, sound: .alarm(sound))
                 }
             }
-            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all)
+            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus,
+                                             topUp: (W("alerts.nfTopupTitle"), W("alerts.nfTopupBody")))
         }
         WidgetBridge.publish(self)
     }
@@ -1273,6 +1403,9 @@ final class AppModel {
                SahurDay.rings(on: pd, prefs.sahurDays, timeZone: timeZone, hijriAdjustment: prefs.hijriAdjustment) {
                 out.append(WakeUp(date: sahur.date(in: pd), title: W("phone.notify.wakeSahur", ["a": fajr, "b": formatted(pd.time(.fajr))]), isSahur: true))
             }
+            if let taha = prefs.tahajjudAlarm {
+                out.append(WakeUp(date: taha.date(in: pd), title: W("phone.notify.wakeTahajjud", ["a": fajr, "b": formatted(pd.time(.fajr))]), isSahur: false))
+            }
             if let timing = prefs.wakeUp {
                 let title = timing == .fajrMinus30
                     ? W("phone.notify.wakeTahajjud", ["a": fajr, "b": formatted(pd.time(.fajr))])
@@ -1286,6 +1419,7 @@ final class AppModel {
                 let name = prayer.name(naming, isFriday: isFriday(start))
                 let title = timing == .endMinus30
                     ? W("phone.notify.endsIn30", ["a": name, "b": formatted(end)])
+                    : timing.isBeforeStart ? W("phone.notify.beginsIn", ["a": name, "n": timing.minutesBeforeStart ?? 0, "b": formatted(start)])
                     : prayer == .isha ? W("phone.notify.timeFor", ["a": name, "b": formatted(start)]) : W("phone.notify.timeForOpen", ["a": name, "b": formatted(end)])
                 out.append(WakeUp(date: timing.date(start: start, end: end), title: title, isSahur: false, prayer: prayer))
             }

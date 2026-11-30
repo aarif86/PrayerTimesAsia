@@ -8,7 +8,7 @@ import { formatHijriDate, gregorianFromHijri, type HijriDate } from '../core/hij
 import { MISSED, type FastMark } from '../core/ramadanContent'
 import { endPauseLinked, fastMarkFor, pauseLinked, setFastLinked, toggleExcusedLinked } from '../core/womensDays'
 import { BUNDLED_CALENDAR, withBundled } from '../core/bundledCalendar'
-import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, seasonFor, type CivilDay, type Season } from '../core/season'
+import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, publishedHijri, seasonFor, type CivilDay, type Season } from '../core/season'
 import { masjidProfile, MY_MASJID_RADIUS_KM, parseMasjidLink, type MasjidLink } from '../core/masjidLink'
 import { methodWithId, type CalculationMethod } from '../core/methods'
 import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
@@ -16,6 +16,8 @@ import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/mu
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
+import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
+import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
 import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
   disagreements, jamaahTimes, mosqueAsr, mosqueMethod, mosqueNear, type MosqueDataset, type MosqueProfile,
@@ -57,6 +59,9 @@ class AppStore {
   demo: Demo | null
   gpsPlace: Place | null = null
   gpsStatus: GpsStatus = 'idle'
+  /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+  cityNotice: { name: string; at: number } | null = null
+  private noticeBase: Place | null = null
   tab: Tab = 'today'
   showJourney = false
   mosques: MosqueDataset = { version: 1, licence: 'CC-BY-4.0', mosques: [] }
@@ -80,7 +85,7 @@ class AppStore {
     this.calendar = withBundled(c)
     // Open on the last place GPS found, so the times show at once instead of
     // "Finding where you are" while the browser gets a fresh fix.
-    if (!this.demo) this.gpsPlace = readJSON<Place>(LAST_GPS_KEY)
+    if (!this.demo) { this.gpsPlace = readJSON<Place>(LAST_GPS_KEY); this.noticeBase = this.prefs.useGPS ? this.gpsPlace : this.prefs.manualPlace }
     if (this.demo && new URLSearchParams(location.search).get('masjid') === 'link') this.pendingMasjid = DEMO_MASJID
     if (typeof location !== 'undefined' && !this.demo) {
       this.readMasjidLink()
@@ -307,6 +312,35 @@ class AppStore {
     return place ? officialSourceFor(place, this.method, this.prefs.jakimZoneOverride) : null
   }
 
+  /** Whether "Match my masjid" applies here: only where the times are worked out on the device. */
+  get nudgeAvailable(): boolean {
+    const place = this.activePlace
+    if (!place || this.officialSource) return false
+    const mosque = mosqueNear(this.mosques, place.coordinates)
+    if (this.isMethodAutomatic && mosque && mosqueMethod(mosque)) return false
+    return nudgeAllowed(timeKind(this.method.id === 'ummalqura' ? 'A' : 'D', false, this.method))
+  }
+
+  /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
+  timeKindOf(day: PrayerDay): TimeKind {
+    return timeKind(day.grade, day.grade === 'A' && day.officialSource != null, this.method)
+  }
+
+  /**
+   * Selangor moves from three zones to nine district timetables on 1 January 2027.
+   * Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
+   * Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
+   */
+  selangorNotice(now: number): boolean {
+    const src = this.officialSource
+    return src?.kind === 'jakim' && /^SGR0[1-3]$/.test(src.zone) && this.civil(now).year >= 2027
+  }
+
+  /** A method pinned in Settings, used in another country: the country the times still follow. */
+  get awayFromSourceCountry() {
+    return awayFromMethodCountry(!this.isMethodAutomatic, this.method, this.activePlace?.countryCode)
+  }
+
   get nearbyMosque(): MosqueProfile | null {
     const place = this.activePlace
     return place ? mosqueNear(this.mosques, place.coordinates) : null
@@ -360,6 +394,8 @@ class AppStore {
     } else {
       result = { ...computed, grade: this.method.id === 'ummalqura' ? 'A' : 'D' }
     }
+    // "Match my masjid": only on times worked out on this device, never on a published timetable.
+    if (nudgeAllowed(this.timeKindOf(result))) result = applyNudges(result, this.prefs.prayerNudge)
     // Jamaah: your own masjid first, else a published masjid profile here.
     const mine = this.myMasjidHere
     const jamaahFrom = mine ? masjidProfile(mine) : mosque
@@ -426,6 +462,19 @@ class AppStore {
     return this.prefs.longDaysClosed.includes(key) ? null : key
   }
 
+  /** The note for a pinned method used abroad, unless it was closed for this method and country. */
+  sourceAwayNote(): { key: string; country: string; method: string } | null {
+    const away = this.awayFromSourceCountry
+    const here = this.activePlace?.countryCode
+    if (!away || !here) return null
+    const key = `${this.method.id}>${here.toUpperCase()}`
+    return this.prefs.sourceAwayClosed.includes(key) ? null : { key, country: away.name, method: this.method.name }
+  }
+
+  closeSourceAwayNote(key: string): void {
+    this.update((p) => { p.sourceAwayClosed = [...p.sourceAwayClosed.filter((k) => k !== key), key].slice(-30) })
+  }
+
   closeLongDaysNote(key: string): void {
     this.update((p) => { p.longDaysClosed = [...p.longDaysClosed.filter((k) => k !== key), key].slice(-30) })
   }
@@ -477,7 +526,7 @@ class AppStore {
   }
 
   /** Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
-  imsak(day: PrayerDay): number { return day.times.fajr - 10 * 60_000 }
+  imsak(day: PrayerDay): number { return fajrAsCalculated(day) - 10 * 60_000 }
 
   /**
    * In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it.
@@ -717,8 +766,24 @@ class AppStore {
     }
   }
 
+  /** "Check my location again" and pull to refresh: ask afresh, not from a saved answer. */
+  recheckLocation(): void {
+    if (this.demo || !('geolocation' in navigator)) return
+    this.gpsStatus = 'locating'
+    this.emit()
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { this.forceFix = true; this.handleFix(pos.coords.latitude, pos.coords.longitude) },
+      (err) => { this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : (this.gpsPlace ? 'ok' : 'unavailable'); this.emit() },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+  }
+
+  dismissCityNotice(): void { this.cityNotice = null; this.emit() }
+  private forceFix = false
+
   private handleFix(lat: number, lng: number): void {
-    if (this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
+    const forced = this.forceFix
+    this.forceFix = false
+    if (!forced && this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
       Math.abs(this.gpsPlace.coordinates.longitude - lng) < 0.005 && this.gpsStatus === 'ok') return
     const tz = deviceTimeZone()
     const city = nearestCity(lat, lng, 25)
@@ -755,6 +820,8 @@ class AppStore {
       p.useGPS = false
       if (!p.savedPlaces.some((s) => isNear(s, chosen))) p.savedPlaces = [chosen, ...p.savedPlaces].slice(0, 20)
     })
+    this.noticeBase = chosen
+    this.cityNotice = null
     this.arrived(chosen)
   }
 
@@ -770,6 +837,7 @@ class AppStore {
 
   /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
   private arrived(place: Place): void {
+    this.noticeCityChange(place)
     this.update((p) => {
       if (!p.home && place.countryCode && place.name !== 'Current location') p.home = place
       const code = place.countryCode
@@ -782,6 +850,21 @@ class AppStore {
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
       }
     })
+  }
+
+  /** One quiet line when the city changes, also inside the same country. */
+  private noticeCityChange(place: Place): void {
+    if (place.name === 'Current location') return
+    const before = this.noticeBase
+    this.noticeBase = place
+    if (!before || before.name === 'Current location') return
+    if (before.name === place.name && distanceKm(before.coordinates, place.coordinates) < 10) return
+    this.cityNotice = { name: place.name, at: Date.now() }
+  }
+
+  /** Does the local authority publish today's Hijri date? Then there is nothing to correct by hand. */
+  hijriIsPublished(ms: number): boolean {
+    return publishedHijri(this.civil(ms), this.calendar.month_starts, this.communityAuthority) != null
   }
 
   // MARK: Data

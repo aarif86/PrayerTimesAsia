@@ -222,8 +222,8 @@ private fun RootContent(state: AppState) {
             state.pendingMasjid?.let { link ->
                 AppSheet({ state.pendingMasjid = null }) { MasjidLinkSheetContent(state, link) }
             }
-            // New users see the quick guide once, right after choosing their place.
-            if (state.prefs.guideShown != true && overlay == null && state.pendingMasjid == null) GuideDialog(state) {}
+            // The quick guide no longer opens by itself: a small tip on the Prayer screen offers it, and Settings, Help opens it too.
+            if (state.showTourRequest) GuideDialog(state) { state.showTourRequest = false }
         }
     }
 }

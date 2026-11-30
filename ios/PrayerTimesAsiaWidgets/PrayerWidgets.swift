@@ -5,10 +5,16 @@ import WidgetKit
 struct PrayerTimesAsiaWidgets: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
+        NowNextWidget()
+        CurrentPrayerWidget()
+        DayBarWidget()
         TimetableWidget()
+        HijriCalendarWidget()
         LockScreenWidget()
+        #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
-        #if canImport(AlarmKit)
+        #endif
+        #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             WakeUpAlarmActivity()
         }
@@ -67,8 +73,13 @@ extension WidgetSnapshot {
             for p in Prayer.allCases { times[p.rawValue] = d.time(p) }
             days.append(Day(year: d.year, month: d.month, day: d.day, times: times))
         }
-        return WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
-                              use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        var preview = WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
+                                     use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        // The gallery sample wears the look and Light/Dark the person picked in the app.
+        let saved = load()
+        preview.style = saved?.style
+        preview.appearance = saved?.appearance
+        return preview
     }
 }
 
@@ -80,7 +91,7 @@ struct NextPrayerWidget: Widget {
             NextPrayerView(entry: entry)
         }
         .configurationDisplayName("Next prayer")
-        .description("Countdown to the next prayer, under your Living Sky.")
+        .description("The next prayer and how long to wait.")
         // Large too, so "Large" shows when someone touches and holds this widget to
         // resize it (it opens the full timetable, in the Prayer screen's look).
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
@@ -97,8 +108,9 @@ struct NextPrayerView: View {
             // The big size is the whole day, the same card as "Today's timetable" in the app's own look.
             let style = WidgetStyleChoice.app.resolved(entry.snapshot)
             AnyView(TimetableCard(snapshot: entry.snapshot, date: entry.date, style: style))
+                .widgetScheme(entry.snapshot)
                 .containerBackground(for: .widget) {
-                    TimetableCard.background(entry.snapshot, at: entry.date, style: style)
+                    TimetableCard.background(entry.snapshot, at: entry.date, style: style).widgetScheme(entry.snapshot)
                 }
         } else {
             smallOrMedium
@@ -111,12 +123,16 @@ struct NextPrayerView: View {
                 let style = WidgetStyleChoice.app.resolved(s)
                 let head = Self.headline(s, next: next, date: entry.date)
                 AnyView(content(s, head: head, style: style))
+                    .widgetScheme(s)
                     .containerBackground(for: .widget) {
-                        if style.look == .bands && family == .systemSmall {
-                            BandsPalette.color(head.prayer)
-                        } else {
-                            TimetableCard.background(s, at: entry.date, style: style)
+                        Group {
+                            if style.look == .bands && family == .systemSmall {
+                                BandsPalette.color(head.prayer)
+                            } else {
+                                TimetableCard.background(s, at: entry.date, style: style)
+                            }
                         }
+                        .widgetScheme(s)
                     }
             } else {
                 Text(W("widget.setLocation"))
@@ -186,7 +202,7 @@ struct LockScreenWidget: Widget {
             LockScreenView(entry: entry)
                 .containerBackground(for: .widget) { Color.clear }
         }
-        .configurationDisplayName("Next prayer")
+        .configurationDisplayName("Next prayer on Lock Screen")
         .description("The next prayer on your Lock Screen.")
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
     }

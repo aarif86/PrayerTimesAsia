@@ -91,7 +91,7 @@ import com.prayertimesasia.app.ui.theme.Look
 import com.prayertimesasia.app.ui.theme.Lucide
 import com.prayertimesasia.app.ui.theme.Rounded
 import com.prayertimesasia.app.ui.theme.tint
-import com.prayertimesasia.core.AlertMode
+import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.BlessedTime
 import com.prayertimesasia.core.Prayer
@@ -99,9 +99,9 @@ import com.prayertimesasia.core.PrayerDay
 import com.prayertimesasia.core.SourceGrade
 import com.prayertimesasia.core.TimeFormat
 import com.prayertimesasia.core.TodayStyle
-import com.prayertimesasia.core.alertMode
+import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.allFiveNotify
-import com.prayertimesasia.core.nextAlertMode
+import com.prayertimesasia.core.nextAlertChoice
 import com.prayertimesasia.core.secondsSince
 import java.time.Instant
 import kotlin.math.max
@@ -407,6 +407,8 @@ private fun SmallDial(f: TodayFrame, size: Dp, gold: Boolean, col: PageColors) {
     val zone = f.state.resolver.zone
     val mid = midnight(f.day, zone)
     Box(Modifier.size(size).semantics { contentDescription = spoken }, contentAlignment = Alignment.Center) {
+        // Little surprise: a warm glow behind the dial at Iftar.
+        if (f.iftarWarm) Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0x66FFAA5A), Color.Transparent))))
         if (gold) {
             val k = size.value / 214f
             val goldFill = Color(0xFFE2B65A)
@@ -626,7 +628,7 @@ private fun PrayerRowV12(
     val passed = time <= now && !isCurrent
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
-    val mode = p.alertMode(prayer)
+    val mode = p.alertChoice(prayer, azanAvailable())
     val simple = look.simple
     val noBar = simple || look.gold
     val dotColor = if (look.gold) (if (look.dark) Color(0xFFE2B65A) else Color(0xFFA87A12)) else col.accent
@@ -700,7 +702,7 @@ private fun FlowLine(content: @Composable androidx.compose.foundation.layout.Flo
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun BellV12(state: AppState, prayer: Prayer, mode: AlertMode, col: PageColors) {
+private fun BellV12(state: AppState, prayer: Prayer, mode: AlertChoice, col: PageColors) {
     val look = LocalLook.current
     val name = state.resolver.prayerName(prayer, Instant.now())
     val alarmColor = if (look.gold && !look.dark) Color(0xFFA87A12) else if (look.gold) Color(0xFFE2B65A) else col.accent
@@ -708,7 +710,7 @@ private fun BellV12(state: AppState, prayer: Prayer, mode: AlertMode, col: PageC
         Modifier.size(48.dp).clip(CircleShape)
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() }, indication = null,
-                onClickLabel = "Change to ${state.prefs.nextAlertMode(prayer).word}",
+                onClickLabel = "Change to ${state.prefs.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = "Open $name in Alerts and alarms",
                 onLongClick = { state.openAlerts(prayer.raw) },
                 onClick = { state.cycleAlert(prayer) },
@@ -717,11 +719,12 @@ private fun BellV12(state: AppState, prayer: Prayer, mode: AlertMode, col: PageC
         contentAlignment = Alignment.Center,
     ) {
         when (mode) {
-            AlertMode.OFF -> Icon(Lucide.bellOff(), null, Modifier.size(22.dp), tint = col.fg3.copy(alpha = col.fg3.alpha * 0.8f * 0.4f))
-            AlertMode.NOTIFY -> Icon(AppIcons.line("bell-filled", "M10.268 21a2 2 0 0 0 3.464 0",
+            AlertChoice.OFF -> Icon(Lucide.bellOff(), null, Modifier.size(22.dp), tint = col.fg3.copy(alpha = col.fg3.alpha * 0.8f * 0.4f))
+            AlertChoice.NOTIFY -> Icon(AppIcons.line("bell-filled", "M10.268 21a2 2 0 0 0 3.464 0",
                 "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
                 width = 2f, fill = false), null, Modifier.size(22.dp), tint = col.fg3.copy(alpha = col.fg3.alpha * 0.8f))
-            AlertMode.ALARM -> Icon(Lucide.alarmClock(), null, Modifier.size(22.dp), tint = alarmColor)
+            AlertChoice.AZAN -> Icon(Lucide.volume2(), null, Modifier.size(22.dp), tint = col.fg3.copy(alpha = col.fg3.alpha * 0.8f))
+            AlertChoice.ALARM -> Icon(Lucide.alarmClock(), null, Modifier.size(22.dp), tint = alarmColor)
         }
     }
 }
@@ -782,27 +785,21 @@ private fun ColumnScope.AllFiveLine(state: AppState, col: PageColors) {
     }
 }
 
-/** "Official · MUIS · Grade A": tap for the source. */
+/** "Times from JAKIM, 2026 timetable · Grade A", plus any prayer moved to match a masjid. Tap for the source. */
 @Composable
 private fun SourceLine(f: TodayFrame, col: PageColors, modifier: Modifier = Modifier, size: TextUnit = 15.sp, color: Color = col.fg3, onClick: () -> Unit) {
     val r = f.state.resolver
     val d = f.shown
-    val authority = when (d.grade) {
-        SourceGrade.OFFICIAL -> r.officialSource?.authority ?: r.method.shortName
-        SourceGrade.MASJID, SourceGrade.COMMUNITY -> d.mosqueName
-        else -> r.method.shortName
-    }
-    val text = androidx.compose.ui.text.buildAnnotatedString {
-        pushStyle(androidx.compose.ui.text.SpanStyle(color = col.accent, fontWeight = FontWeight.Bold))
-        append(d.grade.title)
-        pop()
-        if (authority != null) append(" · $authority")
-        append(" · ${tr(R.string.source_grade)} ${d.grade.code}")
-    }
+    val kindTitle = timeKindTitle(r.timeKind(d))
+    val line = sourceLineText(r, d)
+    val notes = nudgeNotes(r, d)
     Box(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick)
-        .semantics { contentDescription = "Source: grade ${d.grade.code}, ${d.grade.title}, ${d.officialSource ?: r.method.shortName}" }
+        .semantics { contentDescription = "Source: grade ${d.grade.code}, $kindTitle, ${d.officialSource ?: r.method.shortName}. ${notes.joinToString(". ")}" }
         .padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-        Text(text, fontFamily = Body, fontSize = size, color = color, textAlign = TextAlign.Center, maxLines = 2)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(line, fontFamily = Body, fontSize = size, color = color, textAlign = TextAlign.Center, maxLines = 2)
+            notes.forEach { Text(it, fontFamily = Body, fontSize = size, fontWeight = FontWeight.SemiBold, color = col.accent, textAlign = TextAlign.Center, maxLines = 2) }
+        }
     }
 }
 
@@ -936,7 +933,7 @@ private fun BandV12(
 ) {
     val r = state.resolver
     val p = state.prefs
-    val mode = p.alertMode(prayer)
+    val mode = p.alertChoice(prayer, azanAvailable())
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
     val parts = r.timeParts(time)
@@ -944,7 +941,7 @@ private fun BandV12(
     Row(
         Modifier.fillMaxWidth().heightIn(min = height).background(bandColor(prayer))
             .combinedClickable(
-                onClickLabel = if (trackable) (if (prayed) "Mark as not prayed" else "Mark as prayed") else if (hideBell) "Open Alerts and alarms" else "Change to ${p.nextAlertMode(prayer).word}",
+                onClickLabel = if (trackable) (if (prayed) "Mark as not prayed" else "Mark as prayed") else if (hideBell) "Open Alerts and alarms" else "Change to ${p.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = "Open $name in Alerts and alarms",
                 onLongClick = { state.openAlerts(prayer.raw) },
                 onClick = { if (trackable) state.togglePrayed(prayer, time) else if (hideBell) state.openAlerts() else state.cycleAlert(prayer) },
@@ -978,8 +975,8 @@ private fun BandV12(
         TimeV12(parts, 32.sp, 15.sp, FontWeight.Medium, Color.White, Color.White.copy(alpha = 0.9f), gap = 5.dp)
         Box(Modifier.padding(start = 10.dp).size(22.dp).clearAndSetSemantics {}) {
             if (!hideBell) Icon(
-                when (mode) { AlertMode.ALARM -> Lucide.alarmClock(); AlertMode.NOTIFY -> Lucide.bellRing(); AlertMode.OFF -> Lucide.bellOff() },
-                null, Modifier.size(22.dp), tint = Color.White.copy(alpha = if (mode == AlertMode.OFF) 0.55f else 1f),
+                when (mode) { AlertChoice.ALARM -> Lucide.alarmClock(); AlertChoice.NOTIFY -> Lucide.bellRing(); AlertChoice.AZAN -> Lucide.volume2(); AlertChoice.OFF -> Lucide.bellOff() },
+                null, Modifier.size(22.dp), tint = Color.White.copy(alpha = if (mode == AlertChoice.OFF) 0.55f else 1f),
             )
         }
     }

@@ -38,8 +38,13 @@ data class PrayerDay(
      */
     val alternate: Map<Prayer, Instant> = emptyMap(),
     val alternateSource: String? = null,
+    /** Minutes the person moved a prayer to match their masjid (Nudge.kt). Only on calculated times. */
+    val nudged: Map<Prayer, Int> = emptyMap(),
 ) {
     fun time(prayer: Prayer): Instant = times.getValue(prayer)
+
+    /** Subuh before any nudge, so Imsak stays where it was. */
+    val fajrAsCalculated: Instant get() = time(Prayer.FAJR).minusSeconds((nudged[Prayer.FAJR] ?: 0) * 60L)
 
     /** Times in chronological order (same order as [Prayer.all]). */
     val ordered: List<Pair<Prayer, Instant>> get() = Prayer.all.map { it to time(it) }
@@ -120,7 +125,8 @@ object PrayerEngine {
         val midnightUTC = Astro.utcMidnight(year, month, day)
         val times = Prayer.all.associateWith { prayer ->
             val hoursUTC = t.getValue(prayer) - lng / 15
-            val seconds = hoursUTC * 3600 + (method.offsets[prayer] ?: 0.0) * 60
+            val offset = (if (lat >= CalculationMethod.NORTH_FROM_LATITUDE) method.northOffsets[prayer] else null) ?: method.offsets[prayer] ?: 0.0
+            val seconds = hoursUTC * 3600 + offset * 60
             // Round UP to the whole minute: a time is never shown earlier than it is.
             val minutes = ceil(seconds / 60)
             midnightUTC.plusSeconds((minutes * 60).toLong())

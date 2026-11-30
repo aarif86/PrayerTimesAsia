@@ -167,3 +167,10 @@ export function nearestCity(lat: number, lng: number, maxKm = 25): Place | null 
   }
   return best && bestKm <= maxKm ? best : null
 }
+
+/** The nearest few built-in cities to a spot, closest first, so a wrong guess is one tap to fix. */
+export function nearestCities(lat: number, lng: number, count = 3): { place: Place; km: number }[] {
+  const here = { latitude: lat, longitude: lng }
+  return CITIES.map((place) => ({ place, km: distanceKm(place.coordinates, here) }))
+    .sort((a, b) => a.km - b.km).slice(0, count)
+}

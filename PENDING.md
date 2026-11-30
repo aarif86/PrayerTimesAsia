@@ -12,17 +12,19 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 - [x] **Apple, send the app for review** (done, iPhone 1.0 released 26 November 2026) - after the switch, press Add for Review and then Submit in App Store Connect. Everything else (text in English, Malay and Indonesian, screenshots, privacy, build) is already filled in.
 - [ ] **Google Play review** - sent 17 November as Nasar Pte Ltd (can take up to 7 days). Google's emails go to the nasarpteltd inbox.
 - [ ] **Samsung Galaxy Store** - after Google approves, upload Play's signed APK. Steps in the thread "Publish on Samsung Galaxy Store".
-- [ ] **Time Sensitive prayer alerts on iPhone** - Apple Developer, Identifiers, com.prayertimesasia.app, tick *Time Sensitive Notifications*, Save. Then tell Claude. Alarms already ring through Focus; this is for the notifications.
+- [x] **Time Sensitive prayer alerts on iPhone** - capability ticked and profile regenerated 28 Nov. Still to do: update the GitHub secret APPLE_PROVISIONING_PROFILE_BASE64 with the new profile before the next iPhone build.
 - [ ] **Read and OK the open pull requests** - store listings (#118), masjid screen extras (#115), Malay and Indonesian app (#132, #133), one place for alerts and alarms (#136), Mac trial (#137), Android update message (#56).
 
 ### Other devices
 
 - [ ] **Microsoft Store account for Nasar Pte Ltd** - free for companies. Needed for the Windows app. Claude can walk you through it step by step.
+- [ ] **Someone with a Windows PC** - to run the 16 step check in [docs/windows-app.md](docs/windows-app.md) on the Windows app draft. About 15 minutes.
 - [ ] **Someone with a recent Mac** - to try the Mac app once the trial build works. Your own Mac is too old to run it.
 - [ ] **A quick real-device check** - when the watch and TV apps exist, a friend or a TestFlight tester checks that the alarm really rings, the wrist tap and the compass.
 
 ### Checks by people
 
+- [ ] **Selangor nine districts, 1 January 2027** - JAKIM has not published the new zone codes (checked 29 Nov). Ask JAKIM or the Selangor Mufti Department which codes e-Solat will use, then follow [docs/selangor-2027.md](docs/selangor-2027.md). Until then the apps show a plain notice from 1 January.
 - [ ] **Falak committee review** - send [docs/falak-review.md](docs/falak-review.md) to the MUIS Falak Committee. Their notes go on the board.
 - [ ] **Worldwide sources** - read [docs/worldwide-times.md](docs/worldwide-times.md) (ideally with the falak committee) and tell Claude anything to change.
 - [ ] **Native speakers** - Malay and Indonesian for the app, website and store text; Arabic, Urdu, Bangla, Turkish and French for the website pages and prayer names.

@@ -260,6 +260,8 @@ data class Preferences(
     val namingOverride: NamingStyle? = null,
     val use24Hour: Boolean = false,
     val hijriAdjustment: Int = 0,
+    /** "Match my masjid": minutes by prayer name, only used where times are calculated on the phone (Nudge.kt). */
+    val prayerNudge: Map<String, Int> = emptyMap(),
 
     // New installs are told when each prayer begins; alerts only go out once the phone allows them.
     val notificationsEnabled: Boolean = true,
@@ -269,8 +271,12 @@ data class Preferences(
     /** Early reminder when the phone is away from the confirmed home (AwayReminder.kt). On by default, 1 hour, Fajr off. */
     val awayReminder: Boolean = true,
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
+    /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (EndReminder.kt). */
+    val endMinutes: Map<String, Int> = EndReminder.DEFAULT_MINUTES,
     /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings. */
     val azanSound: Boolean = true,
+    /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
+    val quietPrayers: Set<Prayer> = emptySet(),
     /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
     val azanFull: Boolean = false,
     /** Which azan voice plays (app Azan.kt). Falls back to the first voice in the app. */
@@ -289,6 +295,8 @@ data class Preferences(
     val musafirChipDismissed: Boolean = false,
     /** Long summer days notes closed, one per place and summer ([LongDays.key]). Stays on this phone. */
     val longDaysClosed: List<String> = emptyList(),
+    /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone. */
+    val sourceAwayClosed: List<String> = emptyList(),
     val trip: List<TripStop> = emptyList(),
 
     // Prayer tracker (opt-in)
@@ -369,12 +377,18 @@ data class Preferences(
     val largeText: Boolean = false,
     /** The moving opening screen. Off goes straight to the app; it still shows the first time. */
     val showOpening: Boolean = true,
+    /** Small quiet touches (a line when the qibla is found, a warm word when the Fajr alert is set). Off means none. */
+    val littleSurprises: Boolean = true,
     /**
      * The quick guide (swipe cards) was seen or skipped; Settings > Help opens it again.
      * Null until set; anything not true shows it once. A new key (the old one was "guideSeen"),
      * so testers set up before the guide came see it once too.
      */
     val guideShown: Boolean? = null,
+    /** The "Take the quick tour" tip on the Prayer screen: counted on up to 3 separate days, then never again. Days are yyyy-MM-dd. */
+    val tourTipDays: Int = 0,
+    val tourTipDay: String = "",
+    val tourTipClosedDay: String = "",
     /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
     val jumuahReminderMinutes: Int = 0,
     /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */
@@ -447,6 +461,7 @@ data class Preferences(
             ishaAlarm = ishaAlarm.takeIf { it != PrayerAlarmTiming.END_MINUS_30 },
             tarawihRakaat = tarawihRakaat?.takeIf { it in Tarawih.CHOICES },
             awayMinutes = AwayReminder.clean(awayMinutes),
+            endMinutes = EndReminder.clean(endMinutes),
         )
     }
 }

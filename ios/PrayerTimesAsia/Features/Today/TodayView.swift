@@ -46,13 +46,7 @@ struct TodayView: View {
             LookBackdrop(sky: sky)
             // Fill the screen when it all fits; otherwise (small phones, Show more
             // open, bigger text) scroll. Every look follows the web app's layout.
-            ViewThatFits(in: .vertical) {
-                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
-                ScrollView {
-                    v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
-                }
-                .scrollIndicators(.hidden)
-            }
+            pageForDevice(now: now, day: day, shown: shown, current: current, next: next)
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .top) {
@@ -64,6 +58,14 @@ struct TodayView: View {
                     .padding(.top, 52)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .allowsHitTesting(false)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .ptaToast)) { note in
+            guard let line = note.object as? String else { return }
+            withAnimation(.snappy) { styleToast = line }
+            Task {
+                try? await Task.sleep(for: .seconds(2.2))
+                withAnimation(.easeOut) { if styleToast == line { styleToast = nil } }
             }
         }
         .onChange(of: model.prefs.appearance) { _, appearance in
@@ -91,6 +93,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines(showHijriLink: dayOffset == 0)
             if dayOffset == 0 { TodayNotes(now: now) }
             PrayerList(day: shown, now: now,
                        current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
@@ -150,6 +153,13 @@ struct TodayView: View {
         })
     }
 
+    /// Little surprise: in Ramadan, for 20 minutes after Maghrib, the dial glows warm (off with the Settings switch).
+    private func iftarWarm(current: (prayer: Prayer, time: Date)?, now: Date) -> Bool {
+        guard model.prefs.littleSurprises, let c = current, c.prayer == .maghrib,
+              now >= c.time, now.timeIntervalSince(c.time) < 20 * 60 else { return false }
+        return model.season(at: now).phase == .ramadan
+    }
+
     @ViewBuilder
     private func headerDial(now: Date, day: PrayerDay, current: (prayer: Prayer, time: Date)?,
                             next: (prayer: Prayer, time: Date)?, size: CGFloat) -> some View {
@@ -161,6 +171,7 @@ struct TodayView: View {
                     label: PrayerCountdown(now: now, next: next, model: model).label,
                     isNext: lead.isNext)
                 .frame(width: size, height: size)
+                .iftarGlow(iftarWarm(current: current, now: now))
         }
     }
 
@@ -250,6 +261,7 @@ struct TodayView: View {
             topBar(now)
             if model.showAlertsPrompt { alertsPrompt }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines(showHijriLink: dayOffset == 0)
             if dayOffset == 0 { TodayNotes(now: now) }
             dateHeader(shown)
             dial(now: now, shown: shown, current: current, next: next)
@@ -473,6 +485,7 @@ struct TodayView: View {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines(showHijriLink: dayOffset == 0)
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
             .padding(.horizontal, Theme.gutter)
@@ -563,6 +576,7 @@ struct TodayView: View {
                             label: PrayerCountdown(now: now, next: next, model: model).label,
                             isNext: lead.isNext)
                         .frame(width: 148, height: 148)
+                        .iftarGlow(iftarWarm(current: current, now: now))
                         .frame(maxWidth: .infinity)
                 }
                 VStack(spacing: 8) {
@@ -580,6 +594,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines(showHijriLink: dayOffset == 0)
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             sunDayNavigator(shown)
@@ -626,6 +641,7 @@ struct TodayView: View {
                 if model.showAlertsPrompt { alertsPrompt }
                 prayerHadith(next)
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines(showHijriLink: dayOffset == 0)
                 if dayOffset == 0 { TodayNotes(now: now) }
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 sunDayNavigator(shown)
@@ -1417,11 +1433,57 @@ private struct BlessedBand: View {
 /// The long summer days note, then the Ramadan and Syawal card. One view, so the
 /// Prayer pages' types stay as shallow as before.
 private struct TodayNotes: View {
+    @Environment(AppModel.self) private var model
     let now: Date
 
     var body: some View {
+        TourTip()
         LongDaysNote(now: now)
+        SourceAwayNote()
+        SelangorNote(now: now)
         SeasonCard(now: now)
+        // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
+        if model.prefs.littleSurprises {
+            if model.isFriday(now) { quiet(W("today.jumuahLine")) }
+            if model.season(at: now).oddNight { quiet(W("today.qadrLine")) }
+        }
+    }
+
+    private func quiet(_ text: String) -> some View {
+        Text(text).font(.footnote).foregroundStyle(Theme.accentText)
+            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
+}
+
+/// "New here? Take the quick tour": a small one-time nudge on the first 3 days, never forced.
+private struct TourTip: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.tourTipDue {
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "lightbulb.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(W("tour.tipTitle")).font(.headline)
+                        Text(W("tour.tipSub")).font(.subheadline).opacity(0.85).fixedSize(horizontal: false, vertical: true)
+                        Button { model.showTourRequest = true } label: {
+                            Text(W("tour.tipGo")).font(.footnote.weight(.bold))
+                                .padding(.horizontal, 14).frame(minHeight: 44)
+                                .background(Capsule().fill(Theme.accent)).foregroundStyle(.black.opacity(0.85))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeTourTip() } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(W("tour.tipClose"))
+                }
+            }
+            .onAppear { model.countTourTip() }
+        }
     }
 }
 
@@ -1452,6 +1514,109 @@ private struct LongDaysNote: View {
                 }
             }
         }
+    }
+}
+
+/// A method pinned in Settings and used in another country: say whose times these are.
+private struct SourceAwayNote: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let n = model.sourceAwayNote() {
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "globe").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(W("travel.sourceTitle", ["country": n.country])).font(.headline)
+                        Text(W("travel.sourceBody", ["method": n.method, "country": n.country]))
+                            .font(.subheadline)
+                            .opacity(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button { withAnimation(.snappy) { model.followWhereIAm() } } label: {
+                            Text(W("travel.sourceFollow")).font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .padding(.top, 6)
+                    }
+                    Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeSourceAwayNote(n.key) } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(W("common.dismiss"))
+                }
+            }
+        }
+    }
+}
+
+/// Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app.
+private struct SelangorNote: View {
+    @Environment(AppModel.self) private var model
+    let now: Date
+
+    var body: some View {
+        if model.selangorNotice(now), !model.selangorNoteClosed {
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "mappin.circle.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    Text(W("source.selangor2027"))
+                        .font(.subheadline)
+                        .opacity(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeSourceAwayNote("selangor2027") } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(W("common.dismiss"))
+                }
+            }
+        }
+    }
+}
+
+/// The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the
+/// Location card) and the small "Date looks a day off?" link that opens the Hijri correction.
+private struct WrongPlaceLines: View {
+    @Environment(AppModel.self) private var model
+    var showHijriLink: Bool
+    @State private var showPlaces = false
+    @State private var showHijri = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let city = model.cityNotice {
+                HStack(spacing: 0) {
+                    Button { model.dismissCityNotice(); showPlaces = true } label: {
+                        Text(W("places.nowIn", ["place": city]))
+                            .font(.footnote).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    Button { model.dismissCityNotice() } label: {
+                        Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                            .frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(W("common.dismiss"))
+                }
+                .padding(.leading, 14)
+                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .transition(.opacity)
+                .task(id: city) {
+                    try? await Task.sleep(for: .seconds(10))
+                    withAnimation(.easeOut(duration: 0.6)) { if model.cityNotice == city { model.dismissCityNotice() } }
+                }
+            }
+            if showHijriLink {
+                Button { showHijri = true } label: {
+                    Text(W("today.hijriOff")).font(.footnote).underline().foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+            }
+        }
+        .sheet(isPresented: $showPlaces) { PlacesView() }
+        .sheet(isPresented: $showHijri) { HijriFixView() }
     }
 }
 
@@ -1572,6 +1737,103 @@ extension TodayView {
         V12Type.font(size, weight, display: display, typeSize)
     }
 
+    /// A phone shows one page that fits the screen or scrolls. A wide Mac window shows
+    /// the dial and the notes on the left and the day's times on the right, like a Mac
+    /// app would, and keeps the one column looks to a comfortable width.
+    @ViewBuilder
+    func pageForDevice(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        #if targetEnvironment(macCatalyst)
+        macPage(now: now, day: day, shown: shown, current: current, next: next)
+        #else
+        ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+                .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
+                    // Pull down to look for your location again.
+                    guard v.translation.height > 110, abs(v.translation.width) < v.translation.height / 2 else { return }
+                    model.recheckLocation()
+                })
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        }
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func macPage(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> AnyView {
+        let phone = AnyView(ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        })
+        let twoPart = lookStyle != .bands && lookStyle != .simple
+        let column: CGFloat = lookStyle == .bands ? 820 : (lookStyle == .simple ? 560 : 640)
+        return AnyView(GeometryReader { geo in
+            if twoPart && geo.size.width >= 620 {
+                AnyView(macTwoPart(now: now, day: day, shown: shown, current: current, next: next))
+            } else {
+                AnyView(phone.frame(maxWidth: column).frame(maxWidth: .infinity))
+            }
+        })
+    }
+    #endif
+
+    #if targetEnvironment(macCatalyst)
+    private func macTwoPart(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        HStack(alignment: .top, spacing: 20) {
+            ScrollView {
+                VStack(spacing: 10) {
+                    v12TopBar(now)
+                    AnyView(v12Hero(now: now, day: day, current: current, next: next))
+                    if model.showAlertsPrompt { alertsPrompt }
+                    prayerHadith(next)
+                    if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                    if dayOffset == 0 { TodayNotes(now: now) }
+                    if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
+                }
+                .padding(.bottom, 16)
+            }
+            .scrollIndicators(.hidden)
+            .frame(width: 390)
+
+            VStack(alignment: .leading, spacing: 8) {
+                v12DayNav(shown)
+                ScrollView {
+                    VStack(spacing: 10) {
+                        V12List(look: lookStyle, day: shown, now: now,
+                                current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                                next: dayOffset == 0 ? next : nil,
+                                showMore: $showMore,
+                                onSwipe: { step in withAnimation(.snappy) { dayOffset += step } })
+                        // A Mac window has the room for the month, with the Hijri day under
+                        // each date. Click a day to see its times above.
+                        HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days } })
+                            .padding(14)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
+                        if dayOffset == 0 { ReviewLine(now: now) }
+                        if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                V12SourceLine(day: shown, look: lookStyle).frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: 640)
+        }
+        .foregroundStyle(pal.tx)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.gutter)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+    }
+    #endif
+
     func v12Page(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?, fill: Bool) -> AnyView {
         if lookStyle == .bands {
             return AnyView(v12Bands(now: now, shown: shown, current: current, next: next, fill: fill))
@@ -1588,6 +1850,7 @@ extension TodayView {
             if model.showAlertsPrompt { alertsPrompt }
             if lookStyle != .simple { prayerHadith(next) }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines(showHijriLink: dayOffset == 0)
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             v12DayNav(shown)
@@ -1639,6 +1902,7 @@ extension TodayView {
                 urgent: count.urgent,
                 spoken: inPrayer ? W("phone.today.nowLeft", ["name": name, "left": count.count]) : W("phone.today.nextIn", ["name": nextName, "left": TodayView.spoken(next.time.timeIntervalSince(now))]))
             .frame(width: gold ? 204 : 190, height: gold ? 204 : 190)
+            .iftarGlow(iftarWarm(current: model.current(at: now), now: now))
             .frame(maxWidth: .infinity)
             .padding(.top, 2)
     }
@@ -1886,6 +2150,7 @@ extension TodayView {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines(showHijriLink: dayOffset == 0)
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
@@ -2423,6 +2688,20 @@ private struct V12List: View {
             if trackable { model.toggleMadeUp(prayer, on: time) }
         }
         .accessibilityValue(isCurrent ? "now" : "")
+        #if targetEnvironment(macCatalyst)
+        // Mouse manners: the row lights up under the pointer, and a right click offers
+        // what a click or the bell would do.
+        .modifier(MacHover(corner: 12))
+        .contextMenu {
+            if trackable {
+                Button(prayed ? "Mark as not prayed" : "Mark as prayed", systemImage: prayed ? "circle" : "checkmark.circle") {
+                    withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
+                }
+                Divider()
+            }
+            AlertMenuItems(prayer: prayer)
+        }
+        #endif
     }
 
     private func bell(_ prayer: Prayer, _ mode: AlertMode) -> some View {
@@ -2520,7 +2799,7 @@ private struct V12AllFiveLine: View {
     }
 }
 
-/// "Calculated · MUIS · Grade D". Tap for where these times come from.
+/// "Formula · MUIS · Grade D". Tap for where these times come from.
 private struct V12SourceLine: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -2528,21 +2807,16 @@ private struct V12SourceLine: View {
     let look: TodayStyle
     @State private var showSanad = false
 
-    private var authority: String? {
-        switch day.grade {
-        case .official: model.officialSource?.authority ?? model.method.shortName
-        case .masjid, .community: day.mosqueName
-        default: model.method.shortName
-        }
-    }
-
     var body: some View {
         let p = look.palette
         let size: CGFloat = look == .bands ? 13 : 15
         Button { showSanad = true } label: {
-            (Text(day.grade.title).bold().foregroundColor(look == .bands ? p.tx2 : p.accent)
-                + Text(authority.map { " · \($0)" } ?? "")
-                + Text(" · \(W("source.grade")) \(day.grade.rawValue)"))
+            VStack(spacing: 2) {
+                Text(model.sourceLine(day))
+                ForEach(model.nudgeNotes(day), id: \.self) { note in
+                    Text(note).fontWeight(.semibold).foregroundColor(look == .bands ? p.tx2 : p.accent)
+                }
+            }
                 .font(V12Type.font(size, .regular, display: false, min(typeSize, .accessibility2)))
                 .foregroundStyle(look == .bands ? p.tx2 : p.tx3)
                 .multilineTextAlignment(look == .bands ? .leading : .center)
@@ -2550,7 +2824,7 @@ private struct V12SourceLine: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(W("phone.a11y.sourceGrade", ["grade": day.grade.rawValue, "a": day.grade.title]))
+        .accessibilityLabel(W("phone.a11y.sourceGrade", ["grade": day.grade.rawValue, "a": model.timeKind(day).title]))
         .accessibilityHint(W("phone.source.showsWhere"))
         .sheet(isPresented: $showSanad) { SanadSheet(day: day) }
     }
@@ -2685,5 +2959,12 @@ private struct V12BlessedBand: View {
         .opacity(time <= now ? 0.7 : 1)
         .transition(.opacity.combined(with: .move(edge: .top)))
         .accessibilityElement(children: .combine)
+    }
+}
+
+private extension View {
+    /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
+    func iftarGlow(_ on: Bool) -> some View {
+        self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
     }
 }

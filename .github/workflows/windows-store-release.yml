@@ -1,0 +1,176 @@
+name: Release to Microsoft Store
+
+# Manual-only, like "Release to TestFlight" and "Release to Google Play".
+# Builds the Windows app on a Windows machine, packs the Store file (.msix) and sends
+# it to the Microsoft Store through the Store's own submission service.
+# Owner guide in plain words: docs/windows-store-release.md
+#
+# Repo secrets (Settings > Secrets and variables > Actions):
+#   AZURE_AD_TENANT_ID, AZURE_AD_APPLICATION_CLIENT_ID, AZURE_AD_APPLICATION_SECRET, SELLER_ID
+# Repo variable (only for "flight"): MSSTORE_FLIGHT_ID   (the test group, made once in Partner Center)
+
+on:
+  workflow_dispatch:
+    inputs:
+      where:
+        description: "draft = only put it in Partner Center to look at. flight = send to the Windows test group. production = send to everyone."
+        type: choice
+        options: [draft, flight, production]
+        default: flight
+      confirm:
+        description: "Only for production: type the word release"
+        type: string
+        default: ""
+      rollout:
+        description: "Only for production: share of people who get it first, 1 to 100"
+        type: string
+        default: "100"
+
+concurrency:
+  group: windows-store-release
+  cancel-in-progress: false
+
+env:
+  STORE_ID: 9PJP1C2L5CWB   # Prayer Times Asia in Partner Center (public, not a secret)
+
+jobs:
+  # Cheap Linux job first: a run that is not set up yet stops in seconds.
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the answers and the secrets
+        env:
+          WHERE: ${{ inputs.where }}
+          CONFIRM: ${{ inputs.confirm }}
+          ROLLOUT: ${{ inputs.rollout }}
+          FLIGHT: ${{ vars.MSSTORE_FLIGHT_ID }}
+          S1: ${{ secrets.AZURE_AD_TENANT_ID }}
+          S2: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          S3: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+          S4: ${{ secrets.SELLER_ID }}
+        run: |
+          names=(AZURE_AD_TENANT_ID AZURE_AD_APPLICATION_CLIENT_ID AZURE_AD_APPLICATION_SECRET SELLER_ID)
+          missing=""
+          for i in 1 2 3 4; do
+            v="S$i"
+            if [ -z "${!v}" ]; then missing="$missing ${names[$((i-1))]}"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secrets:$missing - follow docs/windows-store-release.md part A."
+            exit 1
+          fi
+          if [ "$WHERE" = "production" ]; then
+            if [ "$CONFIRM" != "release" ]; then
+              echo "::error::To send to everyone, type the word release in the confirm box. Nothing was sent."
+              exit 1
+            fi
+            if ! [[ "$ROLLOUT" =~ ^[0-9]+$ ]] || [ "$ROLLOUT" -lt 1 ] || [ "$ROLLOUT" -gt 100 ]; then
+              echo "::error::Rollout must be a whole number from 1 to 100."
+              exit 1
+            fi
+          fi
+          if [ "$WHERE" = "flight" ] && [ -z "$FLIGHT" ]; then
+            echo "::error::No test group yet. Make the Windows test group in Partner Center and save its id as the variable MSSTORE_FLIGHT_ID (docs/windows-store-release.md part B)."
+            exit 1
+          fi
+          echo "Ready: $WHERE"
+
+  send:
+    needs: preflight
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            windows/package-lock.json
+
+      - name: Build the web app (links relative, so it runs from files)
+        working-directory: web
+        env:
+          BASE_PATH: ./
+        run: |
+          npm ci
+          npm run build
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows/src-tauri
+
+      - name: Build the Windows app
+        working-directory: windows
+        run: |
+          npm ci
+          npx tauri build
+
+      # The Store wants a higher version every time. Like Android's version code, the
+      # third number is the run number, so it only ever goes up (last number must stay 0).
+      - name: Pack the Microsoft Store file (unsigned, the Store signs it)
+        working-directory: windows
+        env:
+          MSSTORE_BUILD: ${{ github.run_number }}
+          MSSTORE_IDENTITY_NAME: ${{ vars.MSSTORE_IDENTITY_NAME }}
+          MSSTORE_PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
+          MSSTORE_PUBLISHER_DISPLAY: ${{ vars.MSSTORE_PUBLISHER_DISPLAY }}
+        run: |
+          python -m pip install --quiet pillow
+          python tools/make_msix.py
+
+      - name: Keep the Store file
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-store-package
+          path: windows/dist/*.msix
+          if-no-files-found: error
+
+      - name: Install the Microsoft Store command line tool
+        uses: microsoft/microsoft-store-apppublisher@v1.1
+
+      - name: Sign in to Partner Center with the API key
+        env:
+          TENANT: ${{ secrets.AZURE_AD_TENANT_ID }}
+          SELLER: ${{ secrets.SELLER_ID }}
+          CLIENT: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+        run: msstore reconfigure --tenantId $env:TENANT --sellerId $env:SELLER --clientId $env:CLIENT --clientSecret $env:SECRET
+
+      - name: Send to the Microsoft Store
+        shell: pwsh
+        env:
+          WHERE: ${{ inputs.where }}
+          ROLLOUT: ${{ inputs.rollout }}
+          FLIGHT: ${{ vars.MSSTORE_FLIGHT_ID }}
+        run: |
+          $msix = (Get-ChildItem windows/dist/*.msix | Select-Object -First 1).FullName
+          Write-Host "Package: $msix"
+          switch ($env:WHERE) {
+            "draft"      { msstore publish $msix -id $env:STORE_ID --noCommit }
+            "flight"     { msstore publish $msix -id $env:STORE_ID --flightId $env:FLIGHT }
+            "production" { msstore publish $msix -id $env:STORE_ID --packageRolloutPercentage $env:ROLLOUT }
+          }
+          if ($LASTEXITCODE -ne 0) { throw "msstore publish failed (exit code $LASTEXITCODE)" }
+
+      - name: Say what happened
+        if: always()
+        shell: pwsh
+        env:
+          WHERE: ${{ inputs.where }}
+          STATUS: ${{ job.status }}
+        run: |
+          $lines = @("## Microsoft Store build ${{ github.run_number }}", "")
+          if ($env:STATUS -eq "success") {
+            switch ($env:WHERE) {
+              "draft"      { $lines += "Put in Partner Center as a **draft** only. Nothing was sent for checking. Open Partner Center > Prayer Times Asia > the new submission to look, or run this again as flight." }
+              "flight"     { $lines += "Sent to the **Windows test group**. Microsoft checks it first (usually a few hours to a couple of days), then the test group gets it from the Store." }
+              "production" { $lines += "Sent to **everyone** at ${{ inputs.rollout }}%. Microsoft checks it first. If the listing is set to manual publish, press Publish in Partner Center when it passes." }
+            }
+          } else {
+            $lines += "Did not finish. Open the failed step above and read the red message, then see docs/windows-store-release.md, part D."
+          }
+          $lines | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
