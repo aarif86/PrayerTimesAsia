@@ -459,9 +459,8 @@ fun SelangorNote(state: AppState, now: Instant) {
  * card) and the small "Date looks a day off?" link that opens the Hijri correction.
  */
 @Composable
-fun WrongPlaceLines(state: AppState, showHijriLink: Boolean) {
+fun WrongPlaceLines(state: AppState) {
     var showPlaces by remember { mutableStateOf(false) }
-    var showHijri by remember { mutableStateOf(false) }
     val city = state.cityNotice
     if (city != null) {
         androidx.compose.runtime.LaunchedEffect(city) {
@@ -477,13 +476,17 @@ fun WrongPlaceLines(state: AppState, showHijriLink: Boolean) {
                 .clickable { state.dismissCityNotice() }.padding(16.dp), tint = Palette.secondary)
         }
     }
-    if (showHijriLink) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { showHijri = true }, contentAlignment = Alignment.Center) {
-            Text(tr(R.string.today_hijriOff), style = Txt.footnote, color = Palette.secondary,
-                textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
-        }
-    }
     if (showPlaces) AppSheet(onDismiss = { showPlaces = false }) { PlacesSheetContent(state, onDone = { showPlaces = false }) }
+}
+
+/** The small "Date looks a day off?" link. Sits with the quiet lines under the times. */
+@Composable
+fun HijriOffLink(state: AppState) {
+    var showHijri by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { showHijri = true }, contentAlignment = Alignment.Center) {
+        Text(tr(R.string.today_hijriOff), style = Txt.footnote, color = Palette.secondary,
+            textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
+    }
     if (showHijri) AppSheet(onDismiss = { showHijri = false }) { HijriFixSheetContent(state) }
 }
 

@@ -225,7 +225,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
         HadithView(f.state, HadithId.COOL_PRAYERS, tag = "Before ${next!!.name(f.state.resolver.naming)}")
     }
     if (!p.arrivalBannerDismissed) ArrivalCard(f.state)
-    WrongPlaceLines(f.state, showHijriLink = f.offset == 0)
+    WrongPlaceLines(f.state)
     if (f.offset == 0) LongDaysNote(f.state, f.now)
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
@@ -247,6 +247,7 @@ private fun QuietLine(text: String) {
 @Composable
 internal fun Makers(f: TodayFrame) {
     if (f.offset == 0) ReviewLine(f.state, f.now, f.current?.second, f.next?.second)
+    if (f.offset == 0) HijriOffLink(f.state)
     if (!f.state.prefs.showOffers || !f.state.prefs.showMore) return
     val r = f.state.resolver
     // Never in the half hour before Berbuka in Ramadan.
