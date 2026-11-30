@@ -13,7 +13,9 @@ struct WatchRoot: View {
                    let lead = WatchLead(snapshot, at: context.date) {
                     TabView {
                         WatchRingPage(snapshot: snapshot, day: day, lead: lead, now: context.date, look: look)
+                            .containerBackground(look.background, for: .tabView)
                         WatchListPage(snapshot: snapshot, day: day, lead: lead, look: look)
+                            .containerBackground(look.background, for: .tabView)
                     }
                     .tabViewStyle(.verticalPage)
                 } else {
@@ -22,9 +24,9 @@ struct WatchRoot: View {
                         .multilineTextAlignment(.center)
                         .foregroundStyle(look.fg)
                         .padding()
+                        .containerBackground(look.background, for: .tabView)
                 }
             }
-            .containerBackground(look.background, for: .navigation)
         }
     }
 }
