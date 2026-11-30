@@ -10,6 +10,26 @@ struct WatchLook {
     var accent: Color
     var rowHighlight: Color
 
+    /// Colour Bands paints the page in the prayer's own band colour, as the phone does.
+    func pageBackground(_ lead: WatchLead) -> LinearGradient {
+        guard isBands else { return background }
+        let c = WatchLook.band(lead.prayer)
+        return LinearGradient(colors: [c, c], startPoint: .top, endPoint: .bottom)
+    }
+
+    var isBands = false
+
+    static func band(_ prayer: Prayer) -> Color {
+        switch prayer {
+        case .fajr: Color(red: 0.13, green: 0.43, blue: 0.36)
+        case .sunrise: Color(red: 0.51, green: 0.60, blue: 0.29)
+        case .dhuhr: Color(red: 0.70, green: 0.55, blue: 0.11)
+        case .asr: Color(red: 0.86, green: 0.47, blue: 0.14)
+        case .maghrib: Color(red: 0.88, green: 0.43, blue: 0.33)
+        case .isha: Color(red: 0.86, green: 0.31, blue: 0.35)
+        }
+    }
+
     static func of(_ style: TodayStyle?) -> WatchLook {
         switch (style ?? .centre).look {
         case .sunPath:
@@ -19,7 +39,7 @@ struct WatchLook {
         case .bands:
             WatchLook(background: .init(colors: [Color(hex: 0x232326), Color(hex: 0x1B1B1D)], startPoint: .top, endPoint: .bottom),
                       fg: Color(hex: 0xF4F2EE), fg2: Color(hex: 0xC7C7CC), accent: Color(hex: 0xF2A65A),
-                      rowHighlight: Color.white.opacity(0.14))
+                      rowHighlight: Color.white.opacity(0.14), isBands: true)
         case .simple:
             WatchLook(background: .init(colors: [.white, Color(hex: 0xF1F0FA)], startPoint: .top, endPoint: .bottom),
                       fg: Color(hex: 0x0E1236), fg2: Color(hex: 0x2E345E), accent: Color(hex: 0x4B3CBF),

@@ -62,7 +62,8 @@ struct ComplicationView: View {
         if let s = entry.snapshot, let day = s.day(containing: entry.date), let lead = WatchLead(s, at: entry.date) {
             switch family {
             case .accessoryCircular:
-                SundialRing(day: day, timeZone: s.timeZone, now: entry.date, lineWidth: 5) {
+                SundialRing(day: day, nextFajr: s.nextFajr(after: day), timeZone: s.timeZone, now: entry.date,
+                            thickness: 0.11, glyphs: false) {
                     VStack(spacing: 0) {
                         Text(lead.shortName)
                             .font(.system(size: 9, weight: .medium))
@@ -77,7 +78,8 @@ struct ComplicationView: View {
                 }
             case .accessoryRectangular:
                 HStack(spacing: 8) {
-                    SundialRing(day: day, timeZone: s.timeZone, now: entry.date, lineWidth: 5) { EmptyView() }
+                    SundialRing(day: day, nextFajr: s.nextFajr(after: day), timeZone: s.timeZone, now: entry.date,
+                                thickness: 0.12, glyphs: false) { EmptyView() }
                         .frame(width: 40, height: 40)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(lead.name).font(.headline).lineLimit(1)
