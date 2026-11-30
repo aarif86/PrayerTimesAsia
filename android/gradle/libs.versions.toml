@@ -17,6 +17,7 @@ robolectric = "4.14.1"
 roborazzi = "1.39.0"
 androidxTestCore = "1.6.1"
 androidxTestExt = "1.2.1"
+playServicesWearable = "19.0.0"
 
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
@@ -41,6 +42,7 @@ camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax"
 androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
 play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }

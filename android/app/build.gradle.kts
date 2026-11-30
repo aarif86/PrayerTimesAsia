@@ -93,6 +93,7 @@ kotlin {
 
 
 dependencies {
+    implementation(libs.play.services.wearable)
     implementation(project(":core"))
 
     implementation(platform(libs.compose.bom))

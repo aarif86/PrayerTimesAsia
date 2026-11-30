@@ -1,0 +1,44 @@
+name: Wear OS build
+
+# Builds the Wear OS watch app (Samsung Galaxy Watch, Pixel Watch), runs its tests, and
+# keeps the test APK. Not part of the Google Play release yet.
+
+on:
+  pull_request:
+    paths: ['android/wear/**', 'android/app/src/main/kotlin/com/prayertimesasia/app/widget/WatchSender.kt', 'android/settings.gradle.kts', 'android/gradle/libs.versions.toml', '.github/workflows/wear.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: wear-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Wear unit tests and debug APK
+        run: ./gradlew :wear:testDebugUnitTest :wear:assembleDebug
+      - name: Upload the watch APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prayer-times-asia-wear-debug-apk
+          path: android/wear/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wear-test-reports
+          path: android/wear/build/reports/tests/
+          if-no-files-found: ignore
