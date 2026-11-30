@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Gunakan lokasi saya</string>
     <string name="welcome_chooseCity" formatted="false">Pilih bandar</string>
     <string name="welcome_bringIn" formatted="false">Bawa masuk tetapan dari telefon lain</string>
-    <string name="welcome_privacy" formatted="false">Tiada iklan luar. Tiada akaun. Lokasi anda kekal dalam peranti anda.</string>
+    <string name="welcome_privacy" formatted="false">Percuma kerana Allah. Tiada iklan, tiada langganan, tiada kad. Lokasi anda kekal dalam peranti anda.</string>
     <string name="app_sections" formatted="false">Bahagian</string>
     <string name="app_backToSite" formatted="false">Kembali ke prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Solat</string>
@@ -136,7 +136,7 @@
     <string name="hadith_hide" formatted="false">Sembunyikan hadis ini</string>
     <string name="hadith_hidden" formatted="false">Hadis disembunyikan di sini. Paparkan semula dalam Tetapan, Hadis.</string>
     <string name="makers_title" formatted="false">Dibina fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia adalah percuma, tanpa iklan luar dan tanpa penjejakan. Ia dibina dan dijaga oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah, bersama pasukan Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">Prayer Times Asia dibina untuk keluarga kami sendiri dan percuma untuk keluarga anda, kerana Allah. Tiada iklan, tiada langganan, tiada percubaan percuma dan tiada kad, dan apa yang percuma hari ini tidak akan dialihkan ke sebalik tembok bayaran. Nasar Digital, di bawah syarikat kami Nasar Pte Ltd di Singapura, menanggung kos membina aplikasi, yuran App Store dan Google Play, pengehosan dan semua kos lain. Ia dibina dan dijaga oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah.</string>
     <string name="makers_opens" formatted="false">{name}, membuka {site}</string>
     <string name="makers_sponsored" formatted="false">Tajaan</string>
     <string name="qibla_choosePlace" formatted="false">Pilih tempat untuk mencari kiblat.</string>
@@ -689,7 +689,7 @@
     <string name="app_toLeft" formatted="false">Alih ke kiri</string>
     <string name="app_toRight" formatted="false">Alih ke kanan</string>
     <string name="app_websiteHome" formatted="false">Laman utama web</string>
-    <string name="phone_welcomePrivacy" formatted="false">Tiada iklan luar. Tiada akaun. Lokasi anda kekal dalam telefon anda.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Percuma kerana Allah. Tiada iklan, tiada langganan, tiada kad. Lokasi anda kekal dalam telefon anda.</string>
     <string name="phone_privacyLocation" formatted="false">Lokasi tepat anda tidak pernah keluar dari telefon anda.</string>
     <string name="phone_privacyAds" formatted="false">Tiada iklan luar, tiada akaun, tiada penjejakan merentas aplikasi lain.</string>
     <string name="phone_masjidSearchApple" formatted="false">Carian masjid berdekatan melalui Apple Maps dan OpenStreetMap (hanya kawasan yang dihantar).</string>

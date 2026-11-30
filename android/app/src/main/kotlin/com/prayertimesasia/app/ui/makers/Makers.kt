@@ -115,7 +115,7 @@ fun MakersSheetContent(placement: String, state: AppState? = null) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(Dims.gutter), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         state?.let { HadithView(it, HadithId.FIXED_TIMES, tag = "Al Quran") }
         Text(tr(R.string.makers_title), style = display(26.sp, FontWeight.Bold), color = Palette.primary)
-        Text("Prayer Times Asia is free, with no outside ads and nothing tracked. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with the team at Nasar Digital (Nasar Pte Ltd).",
+        Text(tr(R.string.makers_body),
             style = Txt.body, color = Palette.secondary)
         CommunityCard.ours(state?.offerCountry ?: "").forEach { MakersCard(it, placement, state = state) }
         Spacer(Modifier.width(1.dp))
