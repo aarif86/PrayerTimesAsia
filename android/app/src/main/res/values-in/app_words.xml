@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Gunakan lokasi saya</string>
     <string name="welcome_chooseCity" formatted="false">Pilih kota</string>
     <string name="welcome_bringIn" formatted="false">Ambil pengaturan dari ponsel lain</string>
-    <string name="welcome_privacy" formatted="false">Tanpa iklan luar. Tanpa akun. Lokasi Anda tetap di perangkat Anda.</string>
+    <string name="welcome_privacy" formatted="false">Gratis karena Allah. Tanpa iklan, tanpa langganan, tanpa kartu. Lokasi Anda tetap di perangkat Anda.</string>
     <string name="app_sections" formatted="false">Bagian</string>
     <string name="app_backToSite" formatted="false">Kembali ke prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Salat</string>
@@ -136,7 +136,7 @@
     <string name="hadith_hide" formatted="false">Sembunyikan hadis ini</string>
     <string name="hadith_hidden" formatted="false">Hadis disembunyikan di sini. Tampilkan lagi di Pengaturan, Hadis.</string>
     <string name="makers_title" formatted="false">Dibuat fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia gratis, tanpa iklan luar dan tanpa pelacakan. Aplikasi ini dibuat dan dikelola oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah, bersama tim Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">Prayer Times Asia dibuat untuk keluarga kami sendiri dan gratis untuk keluarga Anda, karena Allah. Tanpa iklan, tanpa langganan, tanpa percobaan gratis dan tanpa kartu, dan apa yang gratis hari ini tidak akan dipindahkan ke balik tembok bayar. Nasar Digital, di bawah perusahaan kami Nasar Pte Ltd di Singapura, menanggung biaya pembuatan aplikasi, biaya App Store dan Google Play, hosting, dan semua biaya lain. Aplikasi ini dibuat dan dikelola oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah.</string>
     <string name="makers_opens" formatted="false">{name}, membuka {site}</string>
     <string name="makers_sponsored" formatted="false">Bersponsor</string>
     <string name="qibla_choosePlace" formatted="false">Pilih tempat untuk mencari kiblat.</string>
@@ -689,7 +689,7 @@
     <string name="app_toLeft" formatted="false">Pindah ke kiri</string>
     <string name="app_toRight" formatted="false">Pindah ke kanan</string>
     <string name="app_websiteHome" formatted="false">Beranda situs</string>
-    <string name="phone_welcomePrivacy" formatted="false">Tanpa iklan luar. Tanpa akun. Lokasi Anda tetap di ponsel Anda.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Gratis karena Allah. Tanpa iklan, tanpa langganan, tanpa kartu. Lokasi Anda tetap di ponsel Anda.</string>
     <string name="phone_privacyLocation" formatted="false">Lokasi tepat Anda tidak pernah keluar dari ponsel Anda.</string>
     <string name="phone_privacyAds" formatted="false">Tanpa iklan luar, tanpa akun, tanpa pelacakan di aplikasi lain.</string>
     <string name="phone_masjidSearchApple" formatted="false">Pencarian masjid terdekat lewat Apple Maps dan OpenStreetMap (hanya area yang dikirim).</string>
@@ -739,6 +739,9 @@
     <string name="widget_lockScreen" formatted="false">Layar Kunci</string>
     <string name="widget_liveCountdown" formatted="false">Hitung mundur langsung</string>
     <string name="widget_liveCountdownSub" formatted="false">Menampilkan hitung mundur ke salat berikutnya di Layar Kunci dan Dynamic Island. Tambahkan widget dari Layar Utama Anda. Sentuh dan tahan, lalu ketuk Edit.</string>
+    <string name="card_viewTimes" formatted="false">Lihat waktu</string>
+    <string name="card_updated" formatted="false">Diperbarui {time}</string>
+    <string name="card_refresh" formatted="false">Muat ulang</string>
     <string name="widget_addIphone" formatted="false">Sentuh dan tahan Layar Utama Anda, ketuk Edit, lalu Tambah Widget dan cari Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Sentuh dan tahan layar utama Anda, ketuk Widget dan cari Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Buka Prayer Times Asia untuk mengatur lokasi Anda.</string>
@@ -1770,6 +1773,26 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Buka Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Keluar</string>
+    <string name="desktop_group" formatted="false">Di PC ini</string>
+    <string name="desktop_startOnLogin" formatted="false">Buka saat PC ini menyala</string>
+    <string name="desktop_startOnLoginSub" formatted="false">Aplikasi terbuka diam diam di dekat jam, sehingga pemberitahuan Anda siap.</string>
+    <string name="desktop_keepRunning" formatted="false">Tetap berjalan saat saya menutup jendela</string>
+    <string name="desktop_keepRunningSub" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_whatsNew" formatted="false">Apa yang baru</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia untuk Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">Salat berikutnya dan sisa waktu tampil saat Anda mengarahkan kursor ke ikon di dekat jam.</string>
+    <string name="desktop_whatsNew2" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu setelah Anda menutup jendela.</string>
+    <string name="desktop_whatsNew3" formatted="false">Anda bisa memilih agar aplikasi terbuka saat PC Anda menyala.</string>
+    <string name="desktop_whatsNew4" formatted="false">Lima tampilan yang sama, terang dan gelap, dengan bilah menu di kiri atau kanan.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Masih berjalan di dekat jam</string>
+    <string name="desktop_stillRunningBody" formatted="false">Pemberitahuan salat Anda terus datang. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_alertsOk" formatted="false">Pemberitahuan datang tepat waktu, bahkan saat jendela ditutup</string>
+    <string name="desktop_alertsOkSub" formatted="false">Aplikasi ini terus berjalan di dekat jam. Kirim pemberitahuan uji coba untuk melihatnya.</string>
+    <string name="desktop_checkPc" formatted="false">Periksa PC ini</string>
     <string name="alerts_nfTitle" formatted="false">Pemberitahuan tidak muncul?</string>
     <string name="alerts_nfCardSub" formatted="false">Kirim uji sungguhan, cari tahu sebabnya dan dapatkan solusinya. Saat senyap atau dalam Fokus, hanya alarm yang berbunyi.</string>
     <string name="alerts_nfStep1" formatted="false">Kirim uji sungguhan</string>
@@ -1792,6 +1815,18 @@
     <string name="alerts_nfNoSoundAndroid" formatted="false">Tidak ada suara. Ponsel Anda mungkin dalam mode senyap atau Jangan Ganggu, atau suara dimatikan untuk pemberitahuan aplikasi ini. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.</string>
     <string name="alerts_nfChannelOff" formatted="false">Satu jenis pemberitahuan dimatikan</string>
     <string name="alerts_nfChannelOffSub" formatted="false">Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali.</string>
+    <string name="places_checkAgain" formatted="false">Periksa lokasi saya lagi</string>
+    <string name="places_checking" formatted="false">Memeriksa lokasi Anda…</string>
+    <string name="places_checkedSame" formatted="false">Masih {place}. Tidak ada yang perlu diubah.</string>
+    <string name="places_nearby" formatted="false">Kota terdekat</string>
+    <string name="places_kmAway" formatted="false">{km} km dari sini</string>
+    <string name="places_autoOff" formatted="false">Lokasi otomatis dimatikan. Waktu mengikuti kota yang Anda pilih.</string>
+    <string name="places_autoOffSwitch" formatted="false">Nyalakan lagi lokasi otomatis</string>
+    <string name="places_nowIn" formatted="false">Anda sekarang berada di {place}. Waktu sudah diperbarui.</string>
+    <string name="today_hijriOff" formatted="false">Tanggal terlihat meleset sehari?</string>
+    <string name="hijriFix_title" formatted="false">Tanggal Hijriah</string>
+    <string name="hijriFix_note" formatted="false">Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.</string>
+    <string name="hijriFix_published" formatted="false">Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.</string>
     <string name="tour_tipTitle" formatted="false">Baru di sini? Ikuti tur singkat</string>
     <string name="tour_tipSub" formatted="false">Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.</string>
     <string name="tour_tipGo" formatted="false">Ikuti tur</string>

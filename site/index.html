@@ -295,6 +295,8 @@
     details:not(.lang)[open] summary::after { content: "–"; }
     details p { color: var(--muted); }
 
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 8px; }
+    .chip { border: 1px solid var(--gold); color: var(--gold); border-radius: 99px; padding: 6px 16px; font-weight: 700; font-size: .95rem; }
     footer { border-top: 1px solid var(--card-line); padding: 36px 0 48px; color: var(--muted); font-size: 0.92rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
     footer a { color: var(--muted); }
@@ -647,7 +649,7 @@
       <div>
         <span class="eyebrow">Asia first. Now worldwide.</span>
         <h1>The right prayer time, <span>wherever you land.</span></h1>
-        <p class="lead">Free, with no outside ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.</p>
+        <p class="lead">Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.</p>
         <div class="btns">
           <a class="btn btn-primary" href="app/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
@@ -1159,6 +1161,18 @@
     </div>
   </section>
 
+  <section id="why-free" class="why-free">
+    <div class="wrap">
+      <div class="band center">
+        <span class="eyebrow">Why it is free</span>
+        <h2>Made for our own family. Free for yours.</h2>
+        <div class="chips"><span class="chip">No ads</span><span class="chip">No subscription</span><span class="chip">No free trial</span><span class="chip">No card</span></div>
+        <p class="lead">As Muslims, and as an ustaz and an ustazah, we believe a reminder to pray is not something to be sold. What is free today will never be taken away and placed behind a paywall. We do it for the sake of Allah, and Nasar Digital, under our company Nasar Pte Ltd in Singapore, pays for every cost, so you never pay.</p>
+        <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="why.html">Read why, from us</a></div>
+      </div>
+    </div>
+  </section>
+
   <section id="promises" class="promises">
     <div class="wrap">
       <div class="center">
@@ -1279,10 +1293,12 @@
   <div class="wrap">
     <div>
       <strong style="color: var(--text)">Prayer Times Asia</strong><br />
-      Built fisabilillah in Singapore by <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a>.
+      Built fisabilillah in Singapore by <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a>.<br />
+      Made for our family. Free for yours, for the sake of Allah. <a href="why.html">Read why</a>
     </div>
     <div>
       <a href="app/">Web app</a> ·
+      <a href="why.html">Why it is free</a> ·
       <a href="privacy.html">Privacy</a> ·
       <a href="join.html">Timekeepers</a> ·
       <a href="press.html">Press</a> ·

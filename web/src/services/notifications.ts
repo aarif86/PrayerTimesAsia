@@ -8,6 +8,7 @@ import { leaveWords, SECOND_SESSION_FROM } from '../core/jumuahLeave'
 import { ALARM_KEY, ALARM_PRAYERS, prayerAlarmTime, sahurRings, sahurTime, wakeUpTime, type AlarmPrayer } from '../core/wakeup'
 import { inQuietHours, nudgeAt, windowsOf } from '../core/window'
 import { azanUrl, playAzan } from './azan'
+import { desktopNotify, isDesktopApp, syncAlerts } from './desktop'
 import { playAlarm } from './alarmSound'
 import { hadithAlertLine, type HadithId } from '../core/hadith'
 import { alertLine } from '../core/alertLines'
@@ -36,6 +37,8 @@ export function alertSupport(): AlertSupport {
   if (typeof window === 'undefined') return 'unsupported'
   // The demo (the website's phone frame) acts as if alerts were allowed, so visitors can tap around.
   if (store.demo) return 'supported'
+  // The Windows app shows its own notifications.
+  if (isDesktopApp()) return 'supported'
   if ('Notification' in window) return 'supported'
   // iPhone and iPad Safari only offer notifications to apps added to the Home Screen.
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -43,12 +46,12 @@ export function alertSupport(): AlertSupport {
 }
 
 export function permission(): NotificationPermission | 'unsupported' {
-  if (store.demo) return 'granted'
+  if (store.demo || isDesktopApp()) return 'granted'
   return 'Notification' in window ? Notification.permission : 'unsupported'
 }
 
 export async function requestPermission(): Promise<boolean> {
-  if (store.demo) return true
+  if (store.demo || isDesktopApp()) return true
   if (!('Notification' in window)) return false
   if (Notification.permission === 'granted') return true
   if (Notification.permission === 'denied') return false
@@ -320,7 +323,18 @@ export function scheduleAlerts(): void {
   if (timer) { clearTimeout(timer); timer = null }
   if (store.demo || permission() !== 'granted') return
   const now = Date.now()
-  const next = upcomingAlerts(now).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
+  // In the Windows app the shell keeps time, so alerts arrive with the window closed too.
+  if (isDesktopApp()) {
+    syncAlerts(upcomingAlerts(now).filter((a) => a.at > now - 60_000).map((a) => {
+      const alarm = isAlarm(a.id)
+      const quiet = !!a.silent
+      const azan = !alarm && !quiet && !!a.prayer && azanPlays(store.prefs, a.prayer)
+      const done = !!a.unlessPrayed && (store.isPrayed(a.unlessPrayed.prayer, a.unlessPrayed.at) || store.isExcused(a.unlessPrayed.at))
+      return done ? null : { id: a.id, title: a.title, body: a.body, at: a.at, silent: quiet, sound: alarm ? 'alarm' as const : azan ? 'azan' as const : 'none' as const, fajr: a.prayer === 'fajr' }
+    }).filter((a): a is NonNullable<typeof a> => a !== null))
+    return
+  }
+    const next = upcomingAlerts(now).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
   if (!next) return
   // Timers drift while a tab sleeps; re-arm at most every minute and fire within 60 s of the time.
   const wait = Math.min(next.at - now, 60_000)
@@ -342,6 +356,7 @@ export function scheduleAlerts(): void {
 }
 
 export async function show(title: string, body: string, tag: string, silent = false): Promise<void> {
+  if (isDesktopApp() && await desktopNotify(title, body, silent)) return
   const options: NotificationOptions = { body, tag, silent, requireInteraction: tag.endsWith('-early') || isAlarm(tag), icon: `${import.meta.env.BASE_URL}icons/icon-192.png`, badge: `${import.meta.env.BASE_URL}icons/badge-96.png` }
   try {
     const reg = await navigator.serviceWorker?.getRegistration()
