@@ -1773,6 +1773,26 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Buka Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Keluar</string>
+    <string name="desktop_group" formatted="false">Pada PC ini</string>
+    <string name="desktop_startOnLogin" formatted="false">Buka apabila PC ini dihidupkan</string>
+    <string name="desktop_startOnLoginSub" formatted="false">Ia dibuka senyap di sebelah jam, supaya makluman anda sedia.</string>
+    <string name="desktop_keepRunning" formatted="false">Terus berjalan apabila saya tutup tetingkap</string>
+    <string name="desktop_keepRunningSub" formatted="false">Makluman dan azan tetap tiba tepat pada masanya. Untuk keluar, guna ikon di sebelah jam.</string>
+    <string name="desktop_whatsNew" formatted="false">Apa yang baharu</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia untuk Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">Solat seterusnya dan baki masa dipaparkan apabila anda letakkan tetikus pada ikon di sebelah jam.</string>
+    <string name="desktop_whatsNew2" formatted="false">Makluman dan azan terus tiba tepat pada masanya selepas anda tutup tetingkap.</string>
+    <string name="desktop_whatsNew3" formatted="false">Anda boleh pilih supaya ia dibuka apabila PC anda dihidupkan.</string>
+    <string name="desktop_whatsNew4" formatted="false">Lima gaya yang sama, cerah dan gelap, dengan bar menu di kiri atau kanan.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Masih berjalan di sebelah jam</string>
+    <string name="desktop_stillRunningBody" formatted="false">Makluman solat anda terus tiba. Untuk keluar, guna ikon di sebelah jam.</string>
+    <string name="desktop_alertsOk" formatted="false">Makluman tiba tepat pada masanya, walaupun tetingkap ditutup</string>
+    <string name="desktop_alertsOkSub" formatted="false">Aplikasi ini terus berjalan di sebelah jam. Hantar makluman ujian untuk melihatnya.</string>
+    <string name="desktop_checkPc" formatted="false">Semak PC ini</string>
     <string name="alerts_nfTitle" formatted="false">Makluman tidak berbunyi?</string>
     <string name="alerts_nfCardSub" formatted="false">Hantar ujian sebenar, ketahui puncanya dan dapatkan penyelesaiannya. Ketika senyap atau dalam Fokus, hanya penggera yang berbunyi.</string>
     <string name="alerts_nfStep1" formatted="false">Hantar ujian sebenar</string>

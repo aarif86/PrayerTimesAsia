@@ -14,6 +14,7 @@ import { mosqueMethod, type SourceGrade } from '../core/sources'
 import { isValidTimeZone, noonDaysAfter } from '../core/tz'
 import { searchCities } from '../services/cities'
 import { alertSupport } from '../services/notifications'
+import { isDesktopApp } from '../services/desktop'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
 import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet } from './common'
@@ -402,7 +403,7 @@ export function AlertsHelpSheet() {
         {support === 'unsupported' && <p class="headline">{tr('alertsHelp.cant')}</p>}
         {support === 'supported' && <p class="headline">{tr('alertsHelp.blocked')}</p>}
         {support === 'supported' && <p class="subhead">{tr('alertsHelp.allow')}</p>}
-        <p class="subhead">{tr('alertsHelp.webOnly')} {tr('alertsHelp.calendarRings')}</p>
+        {!isDesktopApp() && <p class="subhead">{tr('alertsHelp.webOnly')} {tr('alertsHelp.calendarRings')}</p>}
         <button class="primary-btn" onClick={closeSheet}>{tr('common.ok')}</button>
       </div>
     </Sheet>
