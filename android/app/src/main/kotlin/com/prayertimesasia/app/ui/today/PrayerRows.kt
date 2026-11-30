@@ -59,6 +59,7 @@ import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.TimeText
 import com.prayertimesasia.app.ui.components.quietClick
+import com.prayertimesasia.app.ui.components.tickClick
 import com.prayertimesasia.app.ui.theme.BandsPalette
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Rounded
@@ -182,7 +183,7 @@ private fun PrayerRow(
                 if (isCurrent) Modifier.clip(rowShape).background(prayer.tint.copy(alpha = 0.16f), rowShape)
                     .border(1.dp, prayer.tint.copy(alpha = 0.45f), rowShape) else Modifier,
             )
-            .quietClick { if (trackable) state.togglePrayed(prayer, time) else onTap?.invoke() }
+            .then(if (trackable) Modifier.tickClick(tr(R.string.tracker_markMadeUp), { state.toggleMadeUp(prayer, time) }) { state.togglePrayed(prayer, time) } else Modifier.quietClick { onTap?.invoke() })
             .semantics { contentDescription = spoken },
     ) {
         Row(

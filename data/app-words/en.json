@@ -1852,5 +1852,15 @@
   "rug.ramadanRule": "Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.",
   "rug.ramadanProgress": "{done} of {n} days",
   "rug.ramadanEarned": "Added to your collection.",
-  "rug.ramadanYear": "Ramadan {year}"
+  "rug.ramadanYear": "Ramadan {year}",
+  "tracker.pauseHaid": "Pause for haid or nifas",
+  "tracker.pauseHaidHelp": "Rest days, nothing is owed. Every day until you end the pause weaves gold threads and keeps your streak. If you are ill, keep ticking your prayers as you are able.",
+  "tracker.restToday": "Rest day today",
+  "tracker.restUndo": "Rest day today (tap to undo)",
+  "tracker.pausedRest": "Resting since {date}. Nothing is owed on these days, and your streak waits for you.",
+  "tracker.rest": "Rest day",
+  "tracker.madeUp": "Made up",
+  "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
+  "tracker.markMadeUp": "Mark as made up",
+  "tracker.madeUpCount": "{n} made up this month"
 }

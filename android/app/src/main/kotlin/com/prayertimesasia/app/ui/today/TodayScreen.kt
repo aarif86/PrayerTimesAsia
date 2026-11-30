@@ -466,6 +466,9 @@ private fun PrayerMark(state: AppState, day: PrayerDay, prayer: Prayer, time: In
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text(if (prayed) "Mark as not prayed" else "Mark as prayed") },
                     onClick = { menu = false; state.togglePrayed(prayer, time) })
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(tr(R.string.tracker_markMadeUp)) },
+                    onClick = { menu = false; state.toggleMadeUp(prayer, time) })
             }
         }
     }

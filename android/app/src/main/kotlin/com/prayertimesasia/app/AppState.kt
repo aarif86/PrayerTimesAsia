@@ -21,6 +21,7 @@ import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
+import com.prayertimesasia.core.Rugs
 import com.prayertimesasia.core.nextAlertChoice
 import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.withAlertMode
@@ -331,13 +332,45 @@ class AppState(
 
     // MARK: Tracker
 
-    fun togglePrayed(prayer: Prayer, on: Instant) = update { p ->
+    /** A tap ticks a prayer as prayed on time, or takes the tick away (made up or not). */
+    fun togglePrayed(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = false)
+
+    /** Press and hold: ticks a prayer as made up (qada). On a made up prayer it takes the tick away. */
+    fun toggleMadeUp(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = true)
+
+    private fun setPrayed(prayer: Prayer, on: Instant, madeUp: Boolean) = update { p ->
         val key = resolver.dayKey(on)
-        val set = (p.prayedLog[key] ?: emptySet()).let { if (prayer in it) it - prayer else it + prayer }
+        val ticked = (p.prayedLog[key] ?: emptySet())
+        val wasMadeUp = prayer in (p.madeUpLog[key] ?: emptySet())
+        // Tap on a ticked prayer unticks it. Hold on a made up prayer unticks it. Hold on an on time tick turns it into made up.
+        val remove = prayer in ticked && (!madeUp || wasMadeUp)
+        val set = if (remove) ticked - prayer else ticked + prayer
+        val made = (p.madeUpLog[key] ?: emptySet()).let { if (remove || !madeUp) it - prayer else it + prayer }
         var log = if (set.isEmpty()) p.prayedLog - key else p.prayedLog + (key to set)
-        // Keep about a year of history.
-        if (log.size > 400) log = log - log.keys.min()
-        p.copy(prayedLog = log)
+        var madeLog = if (made.isEmpty()) p.madeUpLog - key else p.madeUpLog + (key to made)
+        var archived = p.rugArchived
+        // Keep about a year of history. Threads of days that fall off the end move to the archive, so the collection never shrinks.
+        while (log.size > 400) {
+            val oldest = log.keys.min()
+            if (oldest !in p.excusedDays) archived += Rugs.dayThreads(log[oldest].orEmpty().count { it in Prayer.obligatory }, false)
+            log = log - oldest
+            madeLog = madeLog - oldest
+        }
+        p.copy(prayedLog = log, madeUpLog = madeLog, rugArchived = archived)
+    }
+
+    /** Pick the Ramadan rug to work toward. Locked from the 21st night, and once one is earned. */
+    fun pickRamadanRug(rugId: String) = update { p ->
+        val r = resolver.ramadanRug(now) ?: return@update p
+        if (!r.canPick || r.earned != null) return@update p
+        p.copy(ramadanPicks = p.ramadanPicks + (r.year to rugId))
+    }
+
+    /** On the last day of Ramadan the picked rug is added to the collection if enough days counted. Safe to call any time. */
+    fun settleRamadanRug() = update { p ->
+        val r = resolver.ramadanRug(now) ?: return@update p
+        val grant = Rugs.grant(r) ?: return@update p
+        p.copy(ramadanEarned = p.ramadanEarned + (r.year to grant))
     }
 
     /** Pause for haid, nifas or illness: today and every day until it's ended count as excused, so the streak waits.

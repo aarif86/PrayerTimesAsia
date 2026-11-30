@@ -264,6 +264,38 @@ class Resolver(
     fun trackerDay(key: String, today: String): Pair<Int, Boolean> =
         (prefs.prayedLog[key].orEmpty().count { it in Prayer.obligatory }) to isExcused(key, today)
 
+    /** Was this prayer made up (qada) rather than prayed on time. */
+    fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
+
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+    fun rugThreads(now: Instant): Int {
+        val today = dayKey(now)
+        val days = HashSet<String>(prefs.prayedLog.keys)
+        days += prefs.excusedDays
+        prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
+        var total = prefs.rugArchived
+        for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
+        return total
+    }
+
+    /**
+     * This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+     * Null outside the stretch from mid Sha'ban to the first week of Syawal.
+     */
+    fun ramadanRug(now: Instant): Rugs.RamadanState? {
+        val s = season(now)
+        if (s.phase == Season.Phase.NONE || (s.phase == Season.Phase.SYAWAL && (s.syawalDay ?: 99) > 7)) return null
+        val year = s.hijri.year
+        val days = monthDays(year, 9).map { it.toString() }
+        if (days.isEmpty()) return null
+        val today = dayKey(now)
+        val lockedNight = if (s.phase != Season.Phase.SYAABAN && s.phase != Season.Phase.RAMADAN) true else (s.nightTonight ?: 0) >= Rugs.RAMADAN_PICK_LOCK_NIGHT
+        val counted = days.count { k -> k <= today && trackerDay(k, today).let { (n, ex) -> Rugs.ramadanDayCounts(n, ex) } }
+        val key = year.toString()
+        return Rugs.RamadanState(key, counted, Rugs.RAMADAN_REQUIRED_DAYS, days.last(), today >= days.last(), !lockedNight,
+            prefs.ramadanPicks[key], prefs.ramadanEarned[key])
+    }
+
     /**
      * Consecutive days with all five prayers marked (or excused). Today counts
      * once complete; an unfinished today doesn't break the streak.

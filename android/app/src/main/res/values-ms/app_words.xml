@@ -1855,4 +1855,14 @@
     <string name="rug_ramadanProgress" formatted="false">{done} daripada {n} hari</string>
     <string name="rug_ramadanEarned" formatted="false">Ditambah ke koleksi anda.</string>
     <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
+    <string name="tracker_pauseHaid" formatted="false">Jeda untuk haid atau nifas</string>
+    <string name="tracker_pauseHaidHelp" formatted="false">Hari rehat, tiada solat perlu diganti. Setiap hari sehingga anda menamatkan jeda menenun benang emas dan mengekalkan rentetan anda. Jika anda sakit, teruskan menanda solat mengikut kemampuan.</string>
+    <string name="tracker_restToday" formatted="false">Hari rehat hari ini</string>
+    <string name="tracker_restUndo" formatted="false">Hari rehat hari ini (ketik untuk batal)</string>
+    <string name="tracker_pausedRest" formatted="false">Berehat sejak {date}. Tiada solat perlu diganti pada hari ini, dan rentetan anda menunggu.</string>
+    <string name="tracker_rest" formatted="false">Hari rehat</string>
+    <string name="tracker_madeUp" formatted="false">Qada</string>
+    <string name="tracker_madeUpHint" formatted="false">Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.</string>
+    <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
+    <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
 </resources>

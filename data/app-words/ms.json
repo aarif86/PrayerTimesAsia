@@ -1852,5 +1852,15 @@
   "rug.ramadanRule": "Solat kelima-lima pada sekurang-kurangnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dikira. Permaidani anda dibuka pada hari terakhir Ramadan.",
   "rug.ramadanProgress": "{done} daripada {n} hari",
   "rug.ramadanEarned": "Ditambah ke koleksi anda.",
-  "rug.ramadanYear": "Ramadan {year}"
+  "rug.ramadanYear": "Ramadan {year}",
+  "tracker.pauseHaid": "Jeda untuk haid atau nifas",
+  "tracker.pauseHaidHelp": "Hari rehat, tiada solat perlu diganti. Setiap hari sehingga anda menamatkan jeda menenun benang emas dan mengekalkan rentetan anda. Jika anda sakit, teruskan menanda solat mengikut kemampuan.",
+  "tracker.restToday": "Hari rehat hari ini",
+  "tracker.restUndo": "Hari rehat hari ini (ketik untuk batal)",
+  "tracker.pausedRest": "Berehat sejak {date}. Tiada solat perlu diganti pada hari ini, dan rentetan anda menunggu.",
+  "tracker.rest": "Hari rehat",
+  "tracker.madeUp": "Qada",
+  "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
+  "tracker.markMadeUp": "Tandakan sebagai qada",
+  "tracker.madeUpCount": "{n} qada bulan ini"
 }
