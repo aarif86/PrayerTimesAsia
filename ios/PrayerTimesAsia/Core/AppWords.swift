@@ -114,7 +114,11 @@ final class AppLanguage {
 /// One line of the app's words in the app language. A view that calls this
 /// redraws when the App words choice changes.
 func W(_ key: String, _ args: [String: CustomStringConvertible] = [:]) -> String {
-    Device.words(AppWords.text(key, AppLanguage.shared.lang, args))
+    #if targetEnvironment(macCatalyst)
+    return Device.words(AppWords.text(key, AppLanguage.shared.lang, args))
+    #else
+    return AppWords.text(key, AppLanguage.shared.lang, args)
+    #endif
 }
 
 /// A line with one {time} hole, cut into the words before and after it, for
