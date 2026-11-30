@@ -453,7 +453,6 @@
   "A Tarawih counter, the last ten nights, and zakat al-Fitr links to your official body.": "تراویح کا کاؤنٹر، آخری دس راتیں، اور آپ کے سرکاری ادارے کے صدقۂ فطر کے لنک۔",
   "Five looks, each in dark or light.": "پانچ شکلیں، ہر ایک گہرے یا روشن انداز میں۔",
   "The free masjid screen in the Big and Simple look, dark": "مفت مسجد اسکرین، Big and Simple شکل، گہرا",
-  "Free for the sake of Allah, with no ads and no subscriptions. Built fisabilillah in Singapore, for every Muslim, everywhere.": "اللہ کی رضا کے لیے مفت، بغیر اشتہارات اور بغیر سبسکرپشن۔ سنگاپور میں اللہ کی رضا کے لیے بنائی گئی، ہر مسلمان کے لیے، ہر جگہ۔",
   "Why it is free": "یہ مفت کیوں ہے",
   "Made for our own family. Free for yours.": "ہم نے اپنے خاندان کے لیے بنائی۔ آپ کے خاندان کے لیے مفت۔",
   "No subscription": "کوئی سبسکرپشن نہیں",
@@ -474,7 +473,6 @@
   "Prayer Times Asia is now on your PC.": "Prayer Times Asia اب آپ کے پی سی پر۔",
   "Next prayer by the clock": "گھڑی کے ساتھ اگلی نماز",
   "Azan with the window closed": "ونڈو بند ہو تب بھی اذان",
-  "Free, no ads": "مفت، کوئی اشتہار نہیں",
   "See the next prayer and the time left on the icon by your clock. Your alerts and azan still arrive on time, even when the window is closed. It is the same free app as on iPhone and Android.": "گھڑی کے ساتھ آئیکن پر اگلی نماز اور باقی وقت دیکھیں۔ ونڈو بند ہو تب بھی الرٹس اور اذان وقت پر آتے ہیں۔ یہ وہی مفت ایپ ہے جو آئی فون اور اینڈرائیڈ پر ہے۔",
   "Works on Windows 10 and Windows 11.": "ونڈوز 10 اور ونڈوز 11 پر چلتی ہے۔",
   "Is there a Windows app?": "کیا ونڈوز ایپ ہے؟",
@@ -482,5 +480,16 @@
   "Windows": "Windows",
   "Mac": "Mac",
   "Open in your browser": "اپنے براؤزر میں کھولیں",
-  "Web app, iPhone, Android and Windows. Free on all four.": "ویب ایپ، آئی فون، اینڈرائیڈ اور ونڈوز۔ چاروں پر مفت۔"
+  "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "ہم نے اپنے خاندان کے لیے بنائی، آپ کے خاندان کے لیے مفت۔ کوئی اشتہار نہیں، کوئی سبسکرپشن نہیں۔ سنگاپور میں فی سبیل اللہ استاذ عارف رازف اور استاذہ نسیبہ حمزہ نے بنائی۔",
+  "Web app, phones and Windows.": "ویب ایپ، فون اور ونڈوز۔",
+  "Phones": "فون",
+  "Free on iPhone and Android.": "آئی فون اور اینڈرائیڈ پر مفت۔",
+  "Free on the Microsoft Store.": "مائیکروسافٹ اسٹور پر مفت۔",
+  "Open it in any browser. Nothing to install.": "کسی بھی براؤزر میں کھولیں۔ کچھ انسٹال کرنے کی ضرورت نہیں۔",
+  "Previous device": "پچھلا آلہ",
+  "Next device": "اگلا آلہ",
+  "Apple Watch": "Apple Watch",
+  "Coming soon. Alerts even when the window is closed.": "جلد آ رہا ہے۔ ونڈو بند ہونے پر بھی الرٹس۔",
+  "Coming soon. The next prayer on your wrist.": "جلد آ رہا ہے۔ اگلی نماز آپ کی کلائی پر۔",
+  "Pause slides": "سلائیڈز روکیں"
 }
