@@ -274,13 +274,29 @@
     .hd-cap { color: var(--muted); margin: 12px 0 0; min-height: 1.6em; }
     .hd-cap span:not(.on) { display: none; }
     @media (max-width: 900px) {
-      .hd-stage { height: 440px; }
-      .hd-slide .fit { transform: scale(.66); }
-      .hd-slide .fit.wide { transform: scale(.52); }
+      /* Phones: headline first, then the devices (smaller, with room around them), then the text and badges. */
+      .hero { padding: 28px 0 32px; }
+      .hero .wrap { display: flex; flex-direction: column; align-items: center; }
+      .hero .hero-text { display: contents; }
+      .hero .eyebrow { order: 1; margin-bottom: 8px; font-size: 0.72rem; }
+      .hero h1 { order: 2; font-size: 2.05rem; margin-bottom: 0; }
+      .hero-devices { order: 3; width: 100%; margin-top: 18px; }
+      .hero .lead { order: 4; font-size: 1rem; margin-top: 22px; }
+      .hero .hero-badges { order: 5; }
+      .hero .note { display: none; }
+      .hero .trust { order: 7; margin-top: 16px; }
+      .hd-stage { height: 310px; }
+      .hd-slide .fit { transform: scale(.48); }
+      .hd-slide .fit.wide { transform: scale(.44); }
       .hd-arr { display: none; }
-      .hd-tabs { gap: 6px 18px; }
+      .hd-row { margin-top: 10px; }
+      .hd-tabs { gap: 0 13px; flex-wrap: nowrap; }
+      .hd-tabs button { font-size: 0.8rem; padding: 4px 0 8px; white-space: nowrap; }
+      .hd-pause { position: absolute; right: 0; bottom: 0; z-index: 4; width: 28px; height: 28px; }
+      .hd-cap { font-size: 0.9rem; margin-top: 8px; padding: 0 34px; }
+      .hero .app-lang { order: 8; }
     }
-    @media (max-width: 380px) { .hd-slide .fit { transform: scale(.58); } .hd-slide .fit.wide { transform: scale(.46); } .hd-stage { height: 390px; } }
+    @media (max-width: 380px) { .hd-slide .fit { transform: scale(.44); } .hd-slide .fit.wide { transform: scale(.4); } .hd-stage { height: 285px; } .hd-tabs { gap: 0 10px; } .hd-tabs button { font-size: 0.75rem; } }
 
     .phone {
       border-radius: 38px; padding: 8px; background: #05071a;
