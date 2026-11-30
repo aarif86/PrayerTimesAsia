@@ -533,7 +533,7 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 @media (max-width: 340px) {
   html[data-large-text] #app { zoom: 1; }
   html[data-large-text] .today.style-simple { zoom: 1; }
-  html[data-large-text] .pname { font-size: 17px; }
+  html[data-large-text] #app .pname { font-size: 17px; }
   html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
   html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
 }
