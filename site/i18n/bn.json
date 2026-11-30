@@ -480,15 +480,20 @@
   "Mac": "Mac",
   "Open in your browser": "আপনার ব্রাউজারে খুলুন",
   "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "আমাদের নিজের পরিবারের জন্য বানানো, আপনার পরিবারের জন্য বিনামূল্যে। কোনো বিজ্ঞাপন নেই, কোনো সাবস্ক্রিপশন নেই। সিঙ্গাপুরে ফি সাবিলিল্লাহ বানিয়েছেন উস্তাজ আরিফ রাজিফ ও উস্তাজা নাসিবাহ হামজাহ।",
-  "Web app, phones and Windows.": "ওয়েব অ্যাপ, ফোন ও উইন্ডোজ।",
+  "Web app, phones, Windows and TV.": "ওয়েব অ্যাপ, ফোন, উইন্ডোজ ও টিভি।",
   "Phones": "ফোন",
   "Free on iPhone and Android.": "আইফোন ও অ্যান্ড্রয়েডে বিনামূল্যে।",
   "Free on the Microsoft Store.": "মাইক্রোসফট স্টোরে বিনামূল্যে।",
   "Open it in any browser. Nothing to install.": "যেকোনো ব্রাউজারে খুলুন। কিছু ইনস্টল করতে হবে না।",
+  "Free for mosques and homes.": "মসজিদ ও ঘরের জন্য বিনামূল্যে।",
   "Previous device": "আগের ডিভাইস",
   "Next device": "পরের ডিভাইস",
   "Apple Watch": "Apple Watch",
   "Coming soon. Alerts even when the window is closed.": "শীঘ্রই আসছে। জানালা বন্ধ থাকলেও সতর্কবার্তা।",
   "Coming soon. The next prayer on your wrist.": "শীঘ্রই আসছে। পরের নামাজ আপনার কবজিতে।",
-  "Pause slides": "স্লাইড থামান"
+  "Pause slides": "স্লাইড থামান",
+  "For mosques and homes": "মসজিদ ও ঘরের জন্য",
+  "TV screen": "টিভি স্ক্রিন",
+  "TV": "TV",
+  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "টিভিতে মসজিদের স্ক্রিন, নামাজের সময় ও পরের নামাজ পর্যন্ত বাকি সময় দেখাচ্ছে"
 }

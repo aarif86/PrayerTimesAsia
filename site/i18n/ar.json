@@ -480,15 +480,20 @@
   "Mac": "Mac",
   "Open in your browser": "افتحه في متصفحك",
   "Made for our own family, free for yours. No ads, no subscriptions. Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah.": "صُنع لعائلتنا أولًا، ومجاني لعائلتك. بلا إعلانات ولا اشتراكات. صُنع في سبيل الله في سنغافورة على يد الأستاذ عارف رازف والأستاذة نسيبة حمزة.",
-  "Web app, phones and Windows.": "تطبيق الويب والهواتف وويندوز.",
+  "Web app, phones, Windows and TV.": "تطبيق الويب والهواتف وويندوز والتلفاز.",
   "Phones": "الهواتف",
   "Free on iPhone and Android.": "مجاني على آيفون وأندرويد.",
   "Free on the Microsoft Store.": "مجاني على متجر مايكروسوفت.",
   "Open it in any browser. Nothing to install.": "افتحه في أي متصفح. لا حاجة إلى التثبيت.",
+  "Free for mosques and homes.": "مجاني للمساجد والبيوت.",
   "Previous device": "الجهاز السابق",
   "Next device": "الجهاز التالي",
   "Apple Watch": "Apple Watch",
   "Coming soon. Alerts even when the window is closed.": "قريبًا. تنبيهات حتى عند إغلاق النافذة.",
   "Coming soon. The next prayer on your wrist.": "قريبًا. الصلاة القادمة على معصمك.",
-  "Pause slides": "إيقاف العرض مؤقتًا"
+  "Pause slides": "إيقاف العرض مؤقتًا",
+  "For mosques and homes": "للمساجد والبيوت",
+  "TV screen": "شاشة التلفاز",
+  "TV": "TV",
+  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "شاشة المسجد على التلفاز تعرض مواقيت الصلاة والوقت المتبقي للصلاة القادمة"
 }
