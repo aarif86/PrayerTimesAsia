@@ -6,7 +6,7 @@ import { useNow, useStore } from '../services/store'
 import { closeSheet, openSheet, Sheet } from './common'
 import { Hadith } from './Hadith'
 import { appLocale, tr, trWith } from '../core/appWords'
-import { RugCollection } from './Rugs'
+import { RugCollection, RugPitch } from './Rugs'
 
 /** The five arcs of today's ring, one for each prayer. */
 function arc(i: number): string {
@@ -44,8 +44,9 @@ export function TrackerSheet() {
     return (
       <Sheet title={tr('settings.trackerOn')}>
         <div class="glass card tracker-off">
-          <p>{tr('settings.trackerFoot')}</p>
-          <button class="pill-btn" onClick={() => s.update((x) => { x.trackerEnabled = true })}>{tr('common.turnOn')}</button>
+          <RugPitch country={s.rugCountry} />
+          <p class="caption secondary">{tr('rug.pitchPrivate')}</p>
+          <button class="pill-btn tracker-on-btn" onClick={() => s.update((x) => { x.trackerEnabled = true })}>{tr('common.turnOn')}</button>
           <button class="pill-btn quiet" onClick={() => closeSheet()}>{tr('common.notNow')}</button>
         </div>
       </Sheet>

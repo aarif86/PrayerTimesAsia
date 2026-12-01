@@ -1876,5 +1876,10 @@
   "tracker.madeUp": "Qada",
   "tracker.madeUpHint": "Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.",
   "tracker.markMadeUp": "Tandai sebagai qada",
-  "tracker.madeUpCount": "{n} qada bulan ini"
+  "tracker.madeUpCount": "{n} qada bulan ini",
+  "rug.pitchTitle": "Tenun sajadah Anda",
+  "rug.pitchBody": "Setiap salat yang Anda centang menenun satu benang. Sekitar 30 hari menyelesaikan satu sajadah, lalu masuk ke koleksi Anda. Salat yang terlewat tidak pernah mengurai tenunan.",
+  "rug.pitchTry": "Coba sehari, dan lihat benang pertama muncul.",
+  "rug.pitchRamadan": "Ramadan juga punya sajadah istimewa untuk diraih.",
+  "rug.pitchPrivate": "Pribadi, disimpan di perangkat ini saja. Tanpa poin, tanpa level."
 }
