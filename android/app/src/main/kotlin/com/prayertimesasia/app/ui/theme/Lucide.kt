@@ -28,6 +28,7 @@ object Lucide {
     fun chevronDown(w: Float = 2f) = icon("chevron-down", w, "m6 9 6 6 6-6")
     fun chevronUp(w: Float = 2f) = icon("chevron-up", w, "m18 15-6-6-6 6")
     fun alarmClock(w: Float = 2f) = icon("alarm-clock", w, c(12f, 13f, 8f), "M12 9v4l2 2", "M5 3 2 6", "m22 6-3-3", "M6.38 18.7 4 21", "M17.64 18.67 20 21")
+    fun alarmClockCheck(w: Float = 2f) = icon("alarm-clock-check", w, c(12f, 13f, 8f), "m9 13 2 2 4-4", "M5 3 2 6", "m22 6-3-3", "M6.38 18.7 4 21", "M17.64 18.67 20 21")
     fun ellipsis(w: Float = 2.4f) = icon("ellipsis", w, c(12f, 12f, 1f), c(19f, 12f, 1f), c(5f, 12f, 1f))
     fun bellRing(w: Float = 2f) = icon("bell-ring", w, "M10.268 21a2 2 0 0 0 3.464 0", "M22 8c0-2.3-.8-4.3-2-6",
         "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",

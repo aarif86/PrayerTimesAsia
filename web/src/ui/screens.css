@@ -1466,7 +1466,6 @@ html[data-large-text] .pname { font-size: 20px; }
 .look-tile { flex: none; width: 132px; scroll-snap-align: start; text-align: left; color: var(--s-tx, var(--fg)); }
 .look-pic { position: relative; display: block; aspect-ratio: 390 / 560; border-radius: 14px; background-size: cover; background-position: top; border: 3px solid transparent; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); overflow: hidden; }
 .look-tile[aria-checked="true"] .look-pic { border-color: var(--accent); }
-.look-tile[aria-checked="true"] .look-name { color: var(--accent); }
 .look-name { display: block; margin: 5px 3px 0; font-size: 13px; font-weight: 700; line-height: 1.15; }
 .look-tick { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
 .look-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }

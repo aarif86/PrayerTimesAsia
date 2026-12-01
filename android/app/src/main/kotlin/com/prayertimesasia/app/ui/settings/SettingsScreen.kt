@@ -7,6 +7,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -200,6 +202,54 @@ internal fun lookName(style: TodayStyle): String = when (style.look) {
     else -> tr(R.string.style_centre)
 }
 
+/**
+ * Top of Settings: Auto, Light or Dark, and the five looks as pictures of the top two thirds of the screen.
+ * Settings, then a look: two taps. The full Look and feel page stays below.
+ */
+@Composable
+private fun LookStrip(state: AppState) {
+    val look = LocalLook.current
+    val col = com.prayertimesasia.app.ui.today.pageColors()
+    val p = state.prefs
+    val dark = look.dark
+    val chosen = p.todayStyle.look
+    Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2, maxLines = 1,
+                modifier = Modifier.weight(1f).semantics { heading() })
+            Box(Modifier.width(190.dp)) {
+                com.prayertimesasia.app.ui.today.Segmented(
+                    listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
+                    p.appearance,
+                ) { a -> state.update { it.copy(appearance = a) } }
+            }
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            TodayStyle.looks.forEach { style ->
+                val on = style == chosen
+                val name = lookName(style)
+                val picture = when (style) {
+                    TodayStyle.SUN_PATH -> if (dark) R.drawable.look_sunpath_dark else R.drawable.look_sunpath_light
+                    TodayStyle.BANDS -> if (dark) R.drawable.look_bands_dark else R.drawable.look_bands_light
+                    TodayStyle.SIMPLE -> if (dark) R.drawable.look_simple_dark else R.drawable.look_simple_light
+                    TodayStyle.GOLD -> if (dark) R.drawable.look_gold_dark else R.drawable.look_gold_light
+                    else -> if (dark) R.drawable.look_centre_dark else R.drawable.look_centre_light
+                }
+                val shape = RoundedCornerShape(14.dp)
+                Column(Modifier.width(132.dp).clickable(role = Role.RadioButton) { state.update { it.copy(todayStyle = style) } }
+                    .semantics(mergeDescendants = true) { selected = on; contentDescription = name }) {
+                    Image(painterResource(picture), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(390f / 560f).clip(shape)
+                            .border(3.dp, if (on) col.accent else Color.Transparent, shape))
+                    Text(name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (on) col.accent else look.c.tx,
+                        modifier = Modifier.padding(start = 3.dp, top = 5.dp))
+                }
+            }
+        }
+    }
+}
+
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
@@ -222,6 +272,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
                     modifier = Modifier.padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
             }
+            item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
                 Section(null) {

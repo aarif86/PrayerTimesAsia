@@ -227,7 +227,7 @@ private fun TopBarV12(f: TodayFrame, openPlaces: () -> Unit) {
                 background = pageColors().accent.copy(alpha = 0.25f)) { state.showJourney = true }
         }
         WakeChipV12(state)
-        MenuButtonV12(f)
+        StreakButtonV12(f)
     }
 }
 
@@ -270,7 +270,7 @@ private fun PlaceChipV12(state: AppState, onClick: () -> Unit, modifier: Modifie
     }
 }
 
-/** The alarm clock: shows the next alarm's time when one is set. Opens Alerts and alarms. */
+/** The alarm clock: a plain circle, and a lit circle (the look's colour) when an alarm is set. Opens Alerts and alarms. */
 @Composable
 private fun WakeChipV12(state: AppState) {
     val col = pageColors()
@@ -280,88 +280,74 @@ private fun WakeChipV12(state: AppState) {
         return
     }
     val label = tr(R.string.alerts_chipNext, "time" to state.resolver.formatted(next.at))
-    val shape = buttonShape().let { if (it == CircleShape) RoundedCornerShape(999.dp) else it }
-    Row(
-        Modifier.height(44.dp).clip(shape).background(col.accent.copy(alpha = 0.3f), shape)
-            .clickable(onClickLabel = label) { state.openAlerts() }.semantics(mergeDescendants = true) { contentDescription = label }
-            .padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Icon(Lucide.alarmClock(), null, Modifier.size(16.dp), tint = col.fg)
-        Text(state.resolver.formatted(next.at).removeSuffix(" AM").removeSuffix(" PM").removeSuffix(" am").removeSuffix(" pm"),
-            fontFamily = Body, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = col.fg,
-            style = TextStyle(fontFeatureSettings = "tnum"), modifier = Modifier.clearAndSetSemantics {})
-    }
+    val shape = buttonShape()
+    Box(
+        Modifier.size(44.dp).clip(shape).background(col.accent.copy(alpha = 0.16f), shape).border(2.5.dp, col.accent, shape)
+            .clickable(onClickLabel = label, role = Role.Button) { state.openAlerts() }
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { Icon(Lucide.alarmClockCheck(), null, Modifier.size(18.dp), tint = col.accent) }
 }
 
-/** The menu: light or dark, the look, the prayer streak (web MenuButton). */
+/**
+ * The prayer tracker: the circle (a rounded square in Colour Bands) is cut into five arcs, one per prayer,
+ * starting at the top and going clockwise. A prayer ticked today fills its arc. At five of five, or on a rest
+ * day, the ring is whole and the tick lights up. It never counts days and never shows a miss.
+ */
 @Composable
-private fun MenuButtonV12(f: TodayFrame) {
+private fun StreakButtonV12(f: TodayFrame) {
     val state = f.state
-    val look = LocalLook.current
+    if (!state.prefs.trackerEnabled) return
+    val r = state.resolver
     val col = pageColors()
-    var open by remember { mutableStateOf(false) }
-    var looks by remember { mutableStateOf(false) }
-    Box {
-        RoundButton(Lucide.ellipsis(), tr(R.string.today_menuButton), iconSize = 18.dp) { open = true }
-        if (open) {
-            val close = { open = false; looks = false }
-            Popup(
-                alignment = Alignment.TopEnd, offset = with(LocalDensity.current) { IntOffset(0, 52.dp.roundToPx()) },
-                onDismissRequest = close, properties = PopupProperties(focusable = true),
-            ) {
-                val shape = if (look.bands) RoundedCornerShape(4.dp) else RoundedCornerShape(20.dp)
-                val bg = if (look.dark) Color(28, 28, 38).copy(alpha = 0.97f) else Color(246, 246, 250).copy(alpha = 0.98f)
-                val line = if (look.dark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.08f)
-                Column(Modifier.width(262.dp).clip(shape).background(bg, shape).border(1.dp, line, shape)) {
-                    if (looks) {
-                        MenuItem(Lucide.chevronLeft(), tr(R.string.menu_back), null, line) { looks = false }
-                        TodayStyle.looks.forEachIndexed { i, st ->
-                            val on = st == state.prefs.todayStyle.look
-                            MenuItem(if (on) Lucide.circleCheck() else null, st.label, null, if (i < TodayStyle.looks.lastIndex) line else null,
-                                selected = on) { close(); state.update { it.copy(todayStyle = st) } }
-                        }
-                    } else {
-                        Column(Modifier.fillMaxWidth().drawBehind { drawLine(line, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }
-                            .padding(horizontal = 16.dp, vertical = 12.dp)) {
-                            Text(tr(R.string.menu_appearance).uppercase(), fontFamily = Body, fontSize = 12.sp, letterSpacing = 0.72.sp, color = col.fg2,
-                                modifier = Modifier.padding(bottom = 8.dp))
-                            Segmented(
-                                listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
-                                state.prefs.appearance,
-                            ) { a -> state.update { it.copy(appearance = a) } }
-                        }
-                        MenuItem(Lucide.palette(), tr(R.string.menu_lookAndFeel), state.prefs.todayStyle.look.label, line) { looks = true }
-                        val r = state.resolver
-                        val streak = when {
-                            !state.prefs.trackerEnabled -> tr(R.string.common_off)
-                            state.prefs.trackerPausedSince != null -> tr(R.string.today_trackerPaused).removePrefix(",").trim()
-                            r.isExcused(f.now) -> tr(R.string.today_trackerExcused).removePrefix(",").trim()
-                            else -> r.streak(f.now).let { n -> trCount(R.string.menu_days, R.string.menu_days_one, n, "n" to n) }
-                        }
-                        MenuItem(Lucide.circleCheck(), tr(R.string.menu_streak), streak, null) { close(); state.showTracker = true }
-                    }
+    val shape = buttonShape()
+    val square = LocalLook.current.bands
+    val ticked = state.prefs.prayedLog[r.dayKey(f.now)].orEmpty().filter { it in Prayer.obligatory }.toSet()
+    val rest = r.isExcused(f.now)
+    val done = Prayer.obligatory.map { rest || it in ticked }
+    val count = done.count { it }
+    val all = count == Prayer.obligatory.size
+    val stateWord = when {
+        state.prefs.trackerPausedSince != null -> tr(R.string.today_trackerPaused).removePrefix(",").trim()
+        rest -> tr(R.string.today_trackerExcused).removePrefix(",").trim()
+        else -> "$count/${Prayer.obligatory.size}"
+    }
+    val label = "${tr(R.string.menu_streak)}, ${trCount(R.string.menu_days, R.string.menu_days_one, r.streak(f.now), "n" to r.streak(f.now))}, $stateWord"
+    val off = col.fg.copy(alpha = 0.28f)
+    Box(
+        Modifier.size(44.dp).clip(shape).background(col.card, shape).border(1.dp, col.stroke, shape)
+            .clickable(onClickLabel = label, role = Role.Button) { state.showTracker = true }
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val u = 1.dp.toPx()
+            val stroke = Stroke(width = 3 * u, cap = StrokeCap.Round)
+            if (!square) {
+                val gap = 9f
+                for (i in done.indices) {
+                    drawArc(if (done[i]) col.accent else off, startAngle = -90f + i * 72f + gap / 2, sweepAngle = 72f - gap, useCenter = false,
+                        topLeft = Offset(2 * u, 2 * u), size = Size(38 * u, 38 * u), style = stroke)
+                }
+            } else {
+                val l = 2 * u; val t = 2 * u; val rt = 40 * u; val b = 40 * u; val rad = 11 * u; val cx = 21 * u
+                val path = Path().apply {
+                    moveTo(cx, t); lineTo(rt - rad, t)
+                    arcTo(androidx.compose.ui.geometry.Rect(rt - 2 * rad, t, rt, t + 2 * rad), -90f, 90f, false); lineTo(rt, b - rad)
+                    arcTo(androidx.compose.ui.geometry.Rect(rt - 2 * rad, b - 2 * rad, rt, b), 0f, 90f, false); lineTo(l + rad, b)
+                    arcTo(androidx.compose.ui.geometry.Rect(l, b - 2 * rad, l + 2 * rad, b), 90f, 90f, false); lineTo(l, t + rad)
+                    arcTo(androidx.compose.ui.geometry.Rect(l, t, l + 2 * rad, t + 2 * rad), 180f, 90f, false); lineTo(cx, t); close()
+                }
+                val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
+                val len = measure.length
+                for (i in done.indices) {
+                    val seg = Path()
+                    measure.getSegment((i * 0.2f + 0.03f) * len, (i * 0.2f + 0.17f) * len, seg, true)
+                    drawPath(seg, if (done[i]) col.accent else off, style = stroke)
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun MenuItem(icon: ImageVector?, text: String, detail: String?, line: Color?, selected: Boolean = false, onClick: () -> Unit) {
-    val col = pageColors()
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .then(if (line != null) Modifier.drawBehind { drawLine(line, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) } else Modifier)
-            .clickable(onClick = onClick).semantics { if (selected) stateDescription = "Selected" }
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (icon != null) Icon(icon, null, Modifier.size(20.dp), tint = col.accent) else Spacer(Modifier.size(20.dp))
-        Text(text, fontFamily = Body, fontSize = 16.sp, color = col.fg, modifier = Modifier.weight(1f))
-        if (detail != null) Text(detail, fontFamily = Body, fontSize = 14.sp, color = col.fg2, maxLines = 1)
+        Icon(Lucide.check(2.6f), null, Modifier.size(18.dp), tint = if (all) col.accent else col.fg)
     }
 }
 
