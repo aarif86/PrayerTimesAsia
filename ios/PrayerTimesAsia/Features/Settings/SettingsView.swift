@@ -931,18 +931,27 @@ struct LookPictureStrip: View {
         "Look-\(s.rawValue)-\(scheme == .dark ? "dark" : "light")"
     }
 
+    private var lookTitle: some View {
+        Text(W("settings.lookFeel")).font(.headline).lineLimit(1)
+    }
+
+    private var appearancePicker: some View {
+        @Bindable var model = model
+        return Picker(W("settings.appearance"), selection: $model.prefs.appearance) {
+            Text(W("common.automatic")).tag(Appearance.system)
+            Text(W("appearance.light")).tag(Appearance.light)
+            Text(W("appearance.dark")).tag(Appearance.dark)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+    }
+
     var body: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                Text(W("settings.lookFeel")).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
-                Picker(W("settings.appearance"), selection: $model.prefs.appearance) {
-                    Text(W("common.automatic")).tag(Appearance.system)
-                    Text(W("appearance.light")).tag(Appearance.light)
-                    Text(W("appearance.dark")).tag(Appearance.dark)
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { lookTitle; appearancePicker }
+                VStack(alignment: .leading, spacing: 8) { lookTitle; appearancePicker }
             }
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
