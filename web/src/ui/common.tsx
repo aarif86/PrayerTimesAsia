@@ -30,6 +30,15 @@ export function short(ms: number): string {
   return h > 0 ? `${h}h ${m}m` : `${m}m`
 }
 
+/** The coarse wording ("22m", "45s") for lines that refresh only every 30 seconds (Ramadan). */
+export function shortCoarse(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  if (s < 60) return `${s}s`
+  const minutes = Math.floor((s + 59) / 60)
+  const h = Math.floor(minutes / 60), m = minutes % 60
+  return h > 0 ? `${h}h ${m}m` : `${m}m`
+}
+
 /** short() for screen readers: "3 hours 8 minutes", read once when focused rather than every second. */
 export function spokenShort(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
