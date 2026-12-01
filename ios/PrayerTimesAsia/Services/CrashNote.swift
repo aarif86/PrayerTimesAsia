@@ -12,7 +12,7 @@ final class CrashNote: NSObject, MXMetricManagerSubscriber {
     func didReceive(_ payloads: [MXDiagnosticPayload]) {
         for p in payloads {
             if let c = p.crashDiagnostics?.last { Self.save(Self.line(type: c.exceptionType, signal: c.signal, reason: c.terminationReason, end: p.timeStampEnd)) }
-            else if p.hangDiagnostics?.last != nil { Self.save(Self.line(text: "App stopped answering", end: p.timeStampEnd)) }
+            else if p.hangDiagnostics?.last != nil, DeviceDetails.lastProblem() == nil { Self.save(Self.line(text: "App stopped answering", end: p.timeStampEnd)) }
         }
     }
 

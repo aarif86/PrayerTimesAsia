@@ -167,6 +167,7 @@ fun NoteContent(state: AppState, start: Reviews.NoteKind = Reviews.NoteKind.KIND
     val p = state.prefs
     val r = state.resolver
     val metrics = context.resources.displayMetrics
+    val lastProblem = remember { LastProblem.read(context) }
     fun yn(b: Boolean) = if (b) "Yes" else "No"
     val lines = DeviceDetails.lines(DeviceDetails.Input(
         product = "Android app", version = BuildConfig.VERSION_NAME, system = "Android ${Build.VERSION.RELEASE}",
@@ -174,7 +175,7 @@ fun NoteContent(state: AppState, start: Reviews.NoteKind = Reviews.NoteKind.KIND
         alerts = yn(androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()),
         look = p.todayStyle.name.lowercase(), theme = p.appearance.name.lowercase(), largeText = p.largeText,
         countryCode = state.resolver.activePlace?.countryCode, city = if (withCity) state.resolver.activePlace?.name else null,
-        lastProblem = LastProblem.read(context),
+        lastProblem = lastProblem,
         more = listOf(
             DetailLine("device_alerts_on", "Alerts switched on", yn(p.notificationsEnabled)),
             DetailLine("device_alert_prayers", "Prayers with alerts", p.notifyPrayers.size.toString()),

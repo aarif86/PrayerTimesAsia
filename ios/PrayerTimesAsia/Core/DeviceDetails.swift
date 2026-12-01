@@ -63,9 +63,13 @@ enum DeviceDetails {
     /// Remembers a short plain line about the last time the app closed unexpectedly. No personal data.
     static func rememberProblem(_ line: String, defaults: UserDefaults = .standard) {
         defaults.set(String(line.replacingOccurrences(of: "\n", with: " ").prefix(160)), forKey: lastKey)
+        defaults.set(Date().timeIntervalSince1970, forKey: lastKey + ".at")
     }
 
     static func lastProblem(defaults: UserDefaults = .standard) -> String? {
+        // A line older than about 30 days is no longer offered.
+        let at = defaults.double(forKey: lastKey + ".at")
+        if at > 0, Date().timeIntervalSince1970 - at > 30 * 86_400 { return nil }
         let v = defaults.string(forKey: lastKey)
         return (v?.isEmpty ?? true) ? nil : v
     }
