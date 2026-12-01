@@ -230,9 +230,17 @@ input, select, textarea { font: inherit; color: inherit; }
   .tabbar button:hover { background: var(--fill2); }
   .tabbar button[aria-current="page"]:hover { background: var(--fill); }
 }
-/* Tablets (and small windows): the phone column was left tiny in a big screen. Make it a little wider and scale what is in it, so the words and times are easy to read. */
+/* Tablets (and small windows): the phone column was left tiny in a big screen. Make it wider and scale what is in it (about 1.4 times), so it looks properly sized for a tablet.
+   The side menu bar only needs room on its own side, so the other side keeps a small margin. */
 @media (min-width: 760px) and (max-width: 1100px) {
-  .shell { --col-pad: max(var(--rail-room, 0px), calc((100% - 600px) / 2)); }
+  .shell { --col-w: 672px; --col-pad: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); }
+  .screen > * { zoom: 1.4; }
+  :root:is([data-menu="auto"], [data-menu="left"]) .screen { padding-left: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); padding-right: max(24px, calc((100% - var(--col-w)) / 2)); }
+  :root[data-menu="right"] .screen { padding-right: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); padding-left: max(24px, calc((100% - var(--col-w)) / 2)); }
+}
+/* From 900 px the "back to website" button sits at the top left, so keep the column a little narrower there so the two never touch. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .shell { --col-w: 600px; }
   .screen > * { zoom: 1.25; }
 }
 /* The side bar needs the height for its five buttons, so a phone held sideways keeps the bottom bar. */
