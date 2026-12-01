@@ -35,6 +35,8 @@ data class WatchSnapshot(
     /** Prayer raw name to its choice word: Azan, Notification, Alarm or Off. */
     val alerts: Map<String, String> = emptyMap(),
     /** Prayer raw name to azan, notify, alarm or off, for the icon. */
+    /** "{name} in {time}" in the phone's language. */
+    val wordNameIn: String = "{name} in {time}",
     val alertKeys: Map<String, String> = emptyMap(),
 ) {
     @Serializable

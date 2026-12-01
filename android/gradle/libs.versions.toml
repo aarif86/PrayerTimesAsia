@@ -18,6 +18,10 @@ roborazzi = "1.39.0"
 androidxTestCore = "1.6.1"
 androidxTestExt = "1.2.1"
 playServicesWearable = "19.0.0"
+watchfaceComplications = "1.2.1"
+wearTiles = "1.4.1"
+protolayout = "1.2.1"
+guava = "33.3.1-android"
 
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
@@ -43,6 +47,10 @@ androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref
 play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
+wear-complications-source = { module = "androidx.wear.watchface:watchface-complications-data-source-ktx", version.ref = "watchfaceComplications" }
+wear-tiles = { module = "androidx.wear.tiles:tiles", version.ref = "wearTiles" }
+wear-protolayout = { module = "androidx.wear.protolayout:protolayout", version.ref = "protolayout" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }

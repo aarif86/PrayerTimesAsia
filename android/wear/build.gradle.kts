@@ -54,5 +54,9 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation("androidx.compose.foundation:foundation")
     implementation(libs.play.services.wearable)
+    implementation(libs.wear.complications.source)
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.guava)
     testImplementation(libs.junit)
 }

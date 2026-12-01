@@ -15,6 +15,10 @@ data class Lead(
     val label: String,
     /** How far through this stretch we are, 0 to 1, for the ring. */
     val progress: Float,
+    /** The moment the count runs to, in seconds. */
+    val targetSec: Long = 0,
+    /** The next prayer's name, for "Zohor in 57m". */
+    val nextPrayerName: String = "",
 ) {
     companion object {
         fun of(s: WatchSnapshot, nowSec: Long): Lead? {
@@ -32,7 +36,7 @@ data class Lead(
                 name = name, inWindow = inWindow, nextName = next.name, prayer = prayer, count = count,
                 kicker = if (inWindow) current.name else s.labelNext,
                 label = if (inWindow) s.labelLeft else s.labelUntil.replace("{name}", next.name),
-                progress = progress,
+                progress = progress, targetSec = target, nextPrayerName = next.name,
             )
         }
 

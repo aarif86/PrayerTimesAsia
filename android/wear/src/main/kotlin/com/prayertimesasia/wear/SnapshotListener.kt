@@ -12,5 +12,8 @@ class SnapshotListener : WearableListenerService() {
             if (e.type != DataEvent.TYPE_CHANGED || e.dataItem.uri.path != "/prayer-snapshot") continue
             DataMapItem.fromDataItem(e.dataItem).dataMap.getString("json")?.let { SnapshotStore.save(this, it) }
         }
+        // New times: redraw the watch face and the Tile.
+        NextPrayerComplication.refresh(this)
+        NextPrayerTile.refresh(this)
     }
 }
