@@ -1477,7 +1477,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .top-bar .round-btn.lit, .v12 .top-bar .round-btn.lit { color: var(--accent); border: 2.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); box-sizing: border-box; }
 .streak-btn { position: relative; }
 .top-bar .streak-btn svg.ring, .v12 .top-bar .streak-btn svg.ring { position: absolute; left: -1px; top: -1px; width: 44px; height: 44px; }
-.streak-btn .ring path { stroke: currentColor; opacity: 0.28; }
+.streak-btn .ring path { stroke: currentColor; opacity: 0.42; }
 .streak-btn .ring path.on { stroke: var(--accent); opacity: 1; }
 .top-bar .streak-btn svg.tick, .v12 .top-bar .streak-btn svg.tick { width: 18px; height: 18px; position: relative; }
 .streak-btn.done svg.tick { color: var(--accent); }

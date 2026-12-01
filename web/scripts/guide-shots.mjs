@@ -32,10 +32,7 @@ const dark = { style: 'centre', appearance: 'dark', now: NIGHT }
 const tab = (name) => (p) => p.getByRole('button', { name, exact: true })
 const scrollTo = (sel) => (p) => p.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'center' }), sel)
 const topBtn = (n) => (p) => p.locator('button.round-btn').nth(n)
-const openMenu = (p) => p.locator('button.round-btn').nth(1).click()
 const openAlerts = (p) => p.locator('button.round-btn').first().click()
-const menuRow = (re) => (p) => p.locator('button.mi, a.mi').filter({ hasText: re }).first()
-const lookRow = /Look and feel|Rupa dan|Gaya tampilan/
 const alertsThen = (more) => async (p) => { await openAlerts(p); await p.waitForTimeout(500); if (more) await more(p) }
 
 /** name: [query, before (what to do first), target (what the finger points at)] */
@@ -46,16 +43,12 @@ const SHOTS = {
   tomorrow: [light, (p) => p.getByRole('button', { name: 'Next day' }).click(), (p) => p.locator('.day-nav-main')],
   more: [light, scrollTo('.more-link'), (p) => p.locator('.more-link')],
   more_open: [light, async (p) => { await p.locator('.more-link').click(); await p.waitForTimeout(400); await scrollTo('.more-link')(p) }, (p) => p.locator('.more-link')],
-  // The top bar and menu
+  // The top bar and looks
   btn_alarm: [dark, null, topBtn(0)],
-  btn_menu: [dark, null, topBtn(1)],
-  menu_open: [dark, openMenu, (p) => p.getByRole('button', { name: 'Light', exact: true }).locator('..')],
-  menu_look: [dark, openMenu, menuRow(lookRow)],
-  menu_streak: [dark, openMenu, menuRow(/Prayer streak|Rentetan/)],
-  // Looks
-  look_list: [dark, async (p) => { await openMenu(p); await p.waitForTimeout(300); await menuRow(lookRow)(p).click(); await p.waitForTimeout(400) }, (p) => p.locator('button.mi').filter({ hasText: 'Sun Path' }).locator('..')],
-  look_gold: [{ style: 'gold', appearance: 'light', now: DAY }, null, topBtn(1)],
-  look_dark: [{ style: 'bands', appearance: 'dark', now: NIGHT }, null, topBtn(1)],
+  btn_streak: [{ ...dark, tracker: 'on' }, null, (p) => p.locator('button.streak-btn')],
+  settings_looks: [{ ...dark, tab: 'settings' }, null, (p) => p.locator('.look-strip')],
+  look_gold: [{ style: 'gold', appearance: 'light', now: DAY, tab: 'settings' }, null, (p) => p.locator('.look-tile[aria-checked=true]')],
+  look_dark: [{ style: 'bands', appearance: 'dark', now: NIGHT, tab: 'settings' }, null, (p) => p.locator('.look-tile[aria-checked=true]')],
   // Alerts and alarms
   alarm_all: [dark, alertsThen(), (p) => p.locator('.sheet button.item').filter({ hasText: /Set for all|Tetapkan untuk|Atur untuk/ }).first()],
   alarm_each: [dark, alertsThen(), (p) => p.locator('.sheet .mode-block').first()],

@@ -29,7 +29,7 @@ export function StreakButton({ now }: { now: number }) {
   const state = store.trackerPaused ? tr('today.trackerPaused').replace(/^,\s*/, '') : rest ? tr('today.trackerExcused').replace(/^,\s*/, '') : `${count}/${OBLIGATORY.length}`
   return (
     <button class={`round-btn streak-btn${all ? ' done' : ''}`} onClick={() => openSheet({ kind: 'tracker' })}
-      aria-label={`${tr('menu.streak')}, ${tr('menu.days', { n: store.streak(now) })}, ${state}`}>
+      aria-label={`${tr('settings.trackerOn')}, ${state}, ${tr('menu.streak')} ${tr('menu.days', { n: store.streak(now) })}`}>
       <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
         {OBLIGATORY.map((_, i) => (
           <path d={square ? SQUARE : ROUND(i)} pathLength={square ? 100 : undefined}
