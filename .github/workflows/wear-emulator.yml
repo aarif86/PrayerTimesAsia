@@ -46,5 +46,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: wear-emulator-pictures
-          path: wear-shots/*.png
+          path: |
+            wear-shots/*.png
+            wear-shots/*.xml
           if-no-files-found: ignore

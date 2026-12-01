@@ -16,10 +16,17 @@ PY
 )</string></map>"
   printf '%s' "$xml" > /tmp/snapshot.xml
   adb push /tmp/snapshot.xml /data/local/tmp/snapshot.xml >/dev/null
-  adb shell run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/snapshot.xml shared_prefs/snapshot.xml'
+  if ! adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/snapshot.xml shared_prefs/snapshot.xml; ls -l shared_prefs'"; then
+    echo "Could not put the pretend phone copy on the watch"; fail=1; continue
+  fi
   adb logcat -c
   adb shell am start -W -n $PKG/com.prayertimesasia.wear.MainActivity >/dev/null
   sleep 4
+  # The first page must show real prayer words (a prayer name), not the waiting screen.
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$look-ui.xml" >/dev/null 2>&1
+  if ! grep -qE "Subuh|Syuruk|Zohor|Asar|Maghrib|Isyak" "$OUT/$look-ui.xml" 2>/dev/null; then
+    echo "Look $look: the watch did not show prayer times"; fail=1
+  fi
   for page in 1 2 3 4; do
     adb exec-out screencap -p > "$OUT/$look-page$page.png"
     adb shell input swipe 180 300 180 80 300   # swipe up to the next page
