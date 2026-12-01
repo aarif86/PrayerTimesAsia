@@ -21,8 +21,17 @@ export function TimeText({ ms, size = 28, weight = 600, class: cls, style }: { m
   )
 }
 
-/** "9h 22m", "22m", "45s". */
+/** "9h 22m", "22m"; in the last 5 minutes a live "4:59", "0:45" (m:ss) so nobody misses the prayer. */
 export function short(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  if (s <= 300) return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+  const minutes = Math.floor((s + 59) / 60)
+  const h = Math.floor(minutes / 60), m = minutes % 60
+  return h > 0 ? `${h}h ${m}m` : `${m}m`
+}
+
+/** The coarse wording ("22m", "45s") for lines that refresh only every 30 seconds (Ramadan). */
+export function shortCoarse(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
   if (s < 60) return `${s}s`
   const minutes = Math.floor((s + 59) / 60)
