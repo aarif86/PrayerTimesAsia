@@ -80,6 +80,42 @@ final class AppModel {
         // "Finding where you are" while the phone gets a fresh fix. The fresh fix
         // then updates the place (and the country's method) in place.
         if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace(); noticeBase = prefs.useGPS ? gpsPlace : prefs.manualPlace }
+        // Follow me when I travel: iOS can start the app in the background for a big move.
+        // Listen from the first moment so that fix is not missed.
+        if !Self.isDemo {
+            location.onFix = { [weak self] fix in self?.backgroundFix(fix) }
+            if prefs.followTravel { location.setFollowing(true) }
+        }
+    }
+
+    // MARK: Follow me when I travel
+
+    /// The country we were in before a background move, to tell if it changed.
+    @ObservationIgnored private var countryBeforeBackgroundMove: String?
+    @ObservationIgnored private var backgroundMovePending = false
+
+    /// A fix that arrived while the app is closed or in the background. Works the place out
+    /// as usual (which also rewrites alarms and widgets), then says hello in a new country.
+    private func backgroundFix(_ fix: CLLocation) {
+        guard prefs.followTravel, prefs.useGPS, UIApplication.shared.applicationState != .active else { return }
+        countryBeforeBackgroundMove = prefs.lastCountryCode
+        backgroundMovePending = true
+        handle(location: fix)
+    }
+
+    /// Called once the city name is known. Notifies only when the country changed.
+    private func finishBackgroundMove(at place: Place) {
+        guard backgroundMovePending else { return }
+        backgroundMovePending = false
+        guard let code = place.countryCode, let before = countryBeforeBackgroundMove, before != code,
+              place.name != "Current location" else { return }
+        let content = UNMutableNotificationContent()
+        let name = place.countryName ?? place.name
+        content.title = W("travel.welcomeTitle", ["place": name])
+        content.body = W("travel.welcomeBody", ["place": name])
+        content.sound = .default
+        let request = UNNotificationRequest(identifier: "travel-welcome", content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(request)
     }
 
     // MARK: Last GPS place
@@ -697,6 +733,7 @@ final class AppModel {
 
     func preferencesChanged(from old: Preferences) {
         prefs.save()
+        if prefs.followTravel != old.followTravel { location.setFollowing(prefs.followTravel) }
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
         var a = prefs, b = old
         a.prayedLog = [:]; b.prayedLog = [:]
@@ -838,6 +875,7 @@ final class AppModel {
                     coordinates: coords,
                     district: mark.subAdministrativeArea)
                 self.adopt(gps: place)
+                self.finishBackgroundMove(at: place)
             }
         }
     }

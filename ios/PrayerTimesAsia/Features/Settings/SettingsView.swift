@@ -659,10 +659,25 @@ private struct LanguagePage: View {
 
 private struct LockScreenPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         @Bindable var model = model
         Form {
+            Section {
+                Toggle(isOn: $model.prefs.followTravel) {
+                    Text(W("travel.followTitle"))
+                    Text(W("travel.followSub"))
+                }
+                if model.prefs.followTravel && !model.location.hasAlways {
+                    Text(W("travel.followNeedsAlways")).font(.footnote)
+                    Button(W("travel.openSettings")) {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                }
+            } footer: {
+                Text(W("travel.followRecommend"))
+            }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {
                     Text(W("widget.liveCountdown"))

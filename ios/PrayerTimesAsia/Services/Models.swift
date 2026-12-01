@@ -336,6 +336,11 @@ struct Preferences: Codable, Equatable, Sendable {
     /// The Lock Screen prayer card (a Live Activity), from an hour before each prayer until it ends. On by default.
     var liveActivityEnabled = true
 
+    /// "Follow me when I travel": iOS wakes the app quietly when the phone moves to a new
+    /// area, so widgets, alarms and the city follow even when the app is closed. Needs
+    /// "Always" location. Off by default. The place stays on the phone.
+    var followTravel = false
+
     // Prayer tracker (opt-in)
     var trackerEnabled = false
     /// "yyyy-MM-dd" (local date) → prayers marked as prayed.
@@ -553,6 +558,7 @@ struct Preferences: Codable, Equatable, Sendable {
         sourceAwayClosed = v(.sourceAwayClosed, d.sourceAwayClosed)
         trip = v(.trip, d.trip)
         liveActivityEnabled = v(.liveActivityEnabled, d.liveActivityEnabled)
+        followTravel = v(.followTravel, d.followTravel)
         trackerEnabled = v(.trackerEnabled, d.trackerEnabled)
         prayedLog = v(.prayedLog, d.prayedLog)
         excusedDays = v(.excusedDays, d.excusedDays)

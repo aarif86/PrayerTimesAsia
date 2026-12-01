@@ -1899,5 +1899,12 @@
   "feedback.sendNote": "Hantar nota saya",
   "feedback.replyTitle": "Sila balas kepada saya",
   "feedback.replySub": "Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.",
-  "feedback.goesToForm": "Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar."
+  "feedback.goesToForm": "Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.",
+  "travel.followTitle": "Ikut saya semasa bermusafir",
+  "travel.followSub": "Mengemas kini widget, penggera dan bandar anda apabila anda merentas sempadan atau berpindah ke bandar baharu, walaupun aplikasi ditutup. Lokasi anda kekal dalam telefon anda dan tidak dihantar ke mana-mana.",
+  "travel.followRecommend": "Jika anda kerap merentas sempadan atau bermusafir, kami syorkan anda menghidupkannya, supaya waktu solat anda betul sebaik sahaja anda tiba.",
+  "travel.followNeedsAlways": "Supaya ini berfungsi apabila aplikasi ditutup, pilih Sentiasa dalam tetapan Lokasi telefon anda.",
+  "travel.openSettings": "Buka Tetapan",
+  "travel.welcomeTitle": "Selamat datang ke {place}",
+  "travel.welcomeBody": "Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya."
 }
