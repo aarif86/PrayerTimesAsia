@@ -212,11 +212,13 @@ function ShowMoreLink({ c }: { c: Ctx }) {
   )
 }
 
+const SITE_NAME = 'prayertimes.asia \u2197'
+
 /** Today's one community card, below the times and only with Show more open (docs/community-cards.md). */
 function Offer({ c }: { c: Ctx }) {
   if (!c.showMore) return null
   // A quiet way back to the website, in a browser only (the installed app has no website around it).
-  const site = !isStandalone() && <a class="site-line" href="../" aria-label={tr('app.backToWebsite')}>prayertimes.asia ↗</a>
+  const site = !isStandalone() && <a class="site-line" href="../" aria-label={tr('app.backToWebsite')}>{SITE_NAME}</a>
   if (!store.prefs.showOffers) return site || null
   // Never a card in the half hour before Berbuka in Ramadan.
   if (c.next?.prayer === 'maghrib' && c.next.time - c.now < 30 * 60_000 && store.season(c.now).phase === 'ramadan') return site || null
