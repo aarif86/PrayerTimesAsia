@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
-import { X } from 'lucide-preact'
+import { Check, X } from 'lucide-preact'
 import { buildRugs, ramadanRugs, rugAt, rugOrder, rugProgress, THREADS_PER_RUG, type RamadanRugState, type RugInfo } from '../core/rugs'
 import { tr, trWith } from '../core/appWords'
 
@@ -131,23 +131,28 @@ function RamadanCard({ state, rugs, onPick, onOpen }: { state: RamadanRugState; 
  * The invitation shown while the tracker is off: the tracker comes first, and a sample rug weaving itself
  * shows the reward for staying consistent. Short on purpose. Nothing here is saved.
  */
-export function RugPitch({ country }: { country: string | null }) {
+export function RugPitch({ country, fajr }: { country: string | null; fajr: string }) {
   const order = rugOrder(ALL, country)
   const [f, setF] = useState(0.06)
-  useEffect(() => { const t = setTimeout(() => setF(0.62), 350); return () => clearTimeout(t) }, [])
+  const [ticked, setTicked] = useState(false)
+  useEffect(() => {
+    const a = setTimeout(() => setTicked(true), 900)
+    const b = setTimeout(() => setF(0.62), 1300)
+    return () => { clearTimeout(a); clearTimeout(b) }
+  }, [])
   const first = order[0]
   if (!first) return null
-  const next = order.filter((r) => r !== first).slice(0, 2)
   return (
     <div class="rug-pitch">
       <div class="rug-pitch-stage rug-sample">
         <Rug rug={first} fraction={f} width={104} />
-        <div class="rug-pitch-next" aria-hidden="true">
-          {next.map((r) => <Rug rug={r} width={44} />)}
-        </div>
       </div>
       <div class="rug-pitch-text">
         <p>{tr('rug.pitchTick')}</p>
+        <div class="rug-pitch-row" aria-hidden="true">
+          <span>{fajr}</span>
+          <span class={`rug-pitch-tick${ticked ? ' on' : ''}`}><Check size={14} strokeWidth={3.4} /></span>
+        </div>
         <p>{tr('rug.pitchEarn')}</p>
       </div>
     </div>
