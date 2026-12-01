@@ -233,7 +233,7 @@ export function App() {
       {sheet?.kind === 'alerts-help' && <AlertsHelpSheet />}
       {sheet?.kind === 'install' && <InstallSheet />}
       {sheet?.kind === 'credits' && <CreditsSheet />}
-      {sheet?.kind === 'feedback' && <FeedbackSheet />}
+      {sheet?.kind === 'feedback' && <FeedbackSheet about={sheet.about} />}
       {sheet?.kind === 'review' && <ReviewSheet />}
       {sheet?.kind === 'suggest-room' && <SuggestRoomSheet near={sheet.near} />}
       {s.pendingMasjid && !sheet && <MasjidLinkSheet m={s.pendingMasjid} />}

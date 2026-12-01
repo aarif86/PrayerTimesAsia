@@ -471,3 +471,9 @@ input, select, textarea { font: inherit; color: inherit; }
 .rug-choice { border-radius: 10px; padding: 4px; border: 2px solid transparent; }
 .rug-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .rug-choice:disabled { opacity: .5; }
+
+/* Device details list in the note sheet. */
+.device-see { margin-top: 10px; font-size: 14px; }
+.device-see summary { cursor: pointer; color: var(--accent, #f2c063); padding: 6px 0; }
+.device-lines { list-style: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.12); line-height: 1.7; }
+.device-lines b { margin-right: 6px; }

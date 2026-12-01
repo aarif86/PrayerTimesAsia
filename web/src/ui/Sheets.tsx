@@ -426,6 +426,7 @@ export function AlertsHelpSheet() {
         {support === 'supported' && <p class="headline">{tr('alertsHelp.blocked')}</p>}
         {support === 'supported' && <p class="subhead">{tr('alertsHelp.allow')}</p>}
         {!isDesktopApp() && <p class="subhead">{tr('alertsHelp.webOnly')} {tr('alertsHelp.calendarRings')}</p>}
+        <button class="plain-btn" onClick={() => openSheet({ kind: 'feedback', about: 'broke' })}>{tr('alertsHelp.report')}</button>
         <button class="primary-btn" onClick={closeSheet}>{tr('common.ok')}</button>
       </div>
     </Sheet>
