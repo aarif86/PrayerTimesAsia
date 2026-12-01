@@ -56,7 +56,7 @@ enum WidgetText {
 
     /// Ticks by itself between timeline entries.
     static func countdown(_ label: String, _ date: Date, _ until: Date) -> Text {
-        Text("\(label) ") + WidgetText.countdown(date, until).monospacedDigit()
+        Text("\(label) ") + WidgetText.countdown(date, until, window: WidgetText.tightWindow).monospacedDigit()
     }
 }
 
@@ -247,7 +247,9 @@ struct WidgetSimpleHero: View {
                 let label = title != nil || lead?.isNext == true ? "in" : "\(snapshot.name(next?.prayer ?? .fajr, at: until)) in"
                 WidgetText.countdown(label, date, until)
                     .font(.system(size: countSize, weight: .bold, design: .rounded))
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                    // A live timer would otherwise stretch the pill across the whole widget.
+                    .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 14).padding(.vertical, 3)
                     .background(pal.cur, in: Capsule())
             }

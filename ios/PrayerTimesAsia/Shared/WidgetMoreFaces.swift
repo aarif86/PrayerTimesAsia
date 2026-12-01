@@ -19,7 +19,7 @@ enum WidgetMore {
     /// A live timer with its words around it: "1:34:12 left", "in 1:34:12".
     static func timer(_ key: String, _ date: Date, _ until: Date) -> Text {
         let parts = Wsplit(key)
-        return Text(parts.0) + WidgetText.countdown(date, until).monospacedDigit() + Text(parts.1)
+        return Text(parts.0) + WidgetText.countdown(date, until, window: WidgetText.tightWindow).monospacedDigit() + Text(parts.1)
     }
 
 
@@ -252,7 +252,7 @@ extension WidgetMore {
     /// "Maghrib in 1:34:12" built from a line with {name} and {time} holes.
     static func timer(_ key: String, _ date: Date, _ until: Date, name: String) -> Text {
         let line = W(key, ["name": name, "time": "\u{1}"]).components(separatedBy: "\u{1}")
-        return Text(line.first ?? "") + WidgetText.countdown(date, until).monospacedDigit()
+        return Text(line.first ?? "") + WidgetText.countdown(date, until, window: WidgetText.tightWindow).monospacedDigit()
             + Text(line.count > 1 ? line[1] : "")
     }
 }
