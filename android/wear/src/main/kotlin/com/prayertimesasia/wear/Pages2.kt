@@ -117,7 +117,11 @@ fun QiblaPage(s: WatchSnapshot, look: Look) {
             .semantics(mergeDescendants = true) { contentDescription = "${s.wordQibla}, $line" },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.fillMaxSize().padding(if (s.style == "sunpath" || s.style == "simple") 0.dp else 26.dp)) {
+        Canvas(
+            if (s.style == "sunpath" || s.style == "simple") Modifier.fillMaxSize()
+            // Leave room under the dial for the words, so the two never overlap.
+            else Modifier.fillMaxSize().padding(start = 34.dp, end = 34.dp, top = 14.dp, bottom = 64.dp),
+        ) {
             when (s.style) {
                 "sunpath" -> sunCurve(look, rel)
                 "bands" -> bandsDial(bigHeading, rel, aligned, green)
@@ -303,7 +307,7 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
         androidx.compose.foundation.lazy.LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 62.dp, bottom = 62.dp, start = 30.dp, end = 30.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 62.dp, bottom = 62.dp, start = 22.dp, end = 22.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -323,20 +327,20 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
                                 nodes.forEach { Wearable.getMessageClient(context).sendMessage(it.id, "/cycle-alert", p.toByteArray()) }
                             }
                         }
-                        .padding(horizontal = 10.dp, vertical = if (big) 9.dp else 6.dp)
+                        .padding(horizontal = 8.dp, vertical = if (big) 9.dp else 6.dp)
                         .semantics(mergeDescendants = true) { contentDescription = "$name, $word" },
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
-                        Modifier.size(if (big) 32.dp else 26.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        Modifier.size(if (big) 28.dp else 24.dp).clip(androidx.compose.foundation.shape.CircleShape)
                             .background(if (on) look.accent else look.rowHighlight),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Canvas(Modifier.size(if (big) 20.dp else 16.dp)) { choiceIcon(key, if (on) look.top else look.fg2) }
+                        Canvas(Modifier.size(if (big) 18.dp else 15.dp)) { choiceIcon(key, if (on) look.top else look.fg2) }
                     }
-                    Text(name, if (big) look.fg else look.fg2, if (big) 18.sp else 14.sp, Modifier.weight(1f), if (big) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
-                    Text(word, if (big) look.accent else look.fg2, if (big) 12.sp else 10.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                    Text(name, if (big) look.fg else look.fg2, if (big) 15.sp else 13.sp, Modifier.weight(1f), if (big) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+                    Text(word, if (big) look.accent else look.fg2, if (big) 11.sp else 10.sp, weight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         }
