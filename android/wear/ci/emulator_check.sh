@@ -26,6 +26,8 @@ PY
   shown=0
   for try in $(seq 1 20); do
     sleep 3
+    # The very first start on a fresh emulator can fall back to the watch face: start it again.
+    if [ $((try % 5)) = 0 ]; then adb shell am start -W -n $PKG/com.prayertimesasia.wear.MainActivity >/dev/null; fi
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$look-ui.xml" >/dev/null 2>&1
     if grep -qE "Subuh|Syuruk|Zohor|Asar|Maghrib|Isyak" "$OUT/$look-ui.xml" 2>/dev/null; then shown=1; break; fi
   done
