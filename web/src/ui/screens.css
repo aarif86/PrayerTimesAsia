@@ -529,6 +529,14 @@
 html[data-large-text] #app { zoom: 1.2; }
 /* Big and Simple is already sized for older eyes: Large text adds only a little (net 1.1), so the rows are not squeezed. */
 html[data-large-text] .today.style-simple { zoom: 0.9167; }
+/* Very narrow screens (foldable cover screens, small old phones): big text would push names over times and cut off the menu button, so keep the layout at normal scale and only nudge the names. */
+@media (max-width: 340px) {
+  html[data-large-text] #app { zoom: 1; }
+  html[data-large-text] .today.style-simple { zoom: 1; }
+  html[data-large-text] #app .pname { font-size: 17px; }
+  html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
+}
 
 /* Prayer colours as words: on light skies the pale tints are deepened (same hue)
    so "NOW", the current prayer's name and "in 5m" read at about 5 to 1. */
