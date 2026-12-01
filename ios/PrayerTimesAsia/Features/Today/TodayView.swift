@@ -2013,61 +2013,60 @@ extension TodayView {
         .accessibilityLabel(W("phone.a11y.changeLocation", ["place": name]))
     }
 
-    /// The alarm clock, with the next alarm's time when one is set.
+    /// The alarm clock: a plain circle, and a lit circle (the look's colour) when an alarm is set. Opens Alerts and alarms.
     private func v12WakeChip(_ now: Date) -> some View {
         let next = model.nextWakeUp(after: now)
         let fajr = Prayer.fajr.name(model.naming)
+        let shape = v12Shape(22)
         return Button { model.openAlerts() } label: {
-            HStack(spacing: 5) {
-                Image(systemName: next == nil ? "alarm" : "alarm.fill").font(.system(size: next == nil ? 19 : 15, weight: .medium))
-                if let next {
-                    Text(model.formatted(next.date).replacingOccurrences(of: " AM", with: "").replacingOccurrences(of: " PM", with: ""))
-                        .font(vf(15, .semibold)).monospacedDigit()
+            ZStack {
+                if next == nil {
+                    v12Chip(22)
+                } else {
+                    shape.fill(pal.accent.opacity(0.16))
+                    shape.strokeBorder(pal.accent, lineWidth: 2.5)
                 }
+                Image(systemName: next == nil ? "alarm" : "alarm.fill").font(.system(size: next == nil ? 19 : 17, weight: .medium))
+                    .foregroundStyle(next == nil ? pal.tx : pal.accent)
             }
-            .foregroundStyle(next == nil ? pal.tx : pal.accent)
-            .padding(.horizontal, next == nil ? 0 : 12)
-            .frame(minWidth: 44, minHeight: 44)
-            .background(v12Chip(22))
+            .frame(width: 44, height: 44)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(next.map { W("phone.today.nextAlarm", ["time": model.formatted($0.date)]) } ?? W("settings.alertsAlarms"))
         .accessibilityHint(W("phone.a11y.alertsHint", ["name": fajr]))
     }
 
-    /// The menu: light or dark, the five looks, and the prayer tracker.
+    /// The prayer tracker: a circle (a rounded square in Colour Bands) cut into five arcs, one per prayer,
+    /// from the top and clockwise. A prayer ticked today fills its arc; at five of five, or on a rest day,
+    /// the ring is whole and the tick lights up. No number, no miss shown. Hidden while the tracker is off.
+    @ViewBuilder
     private func v12Menu(_ now: Date) -> some View {
-        Menu {
-            Section(W("settings.appearance")) {
-                ForEach(Appearance.allCases) { a in
-                    Button { withAnimation(.easeInOut) { model.prefs.appearance = a } } label: {
-                        if a == model.prefs.appearance { Label(v12AppearanceWord(a), systemImage: "checkmark") } else { Text(v12AppearanceWord(a)) }
-                    }
-                }
-            }
-            Menu {
-                ForEach(TodayStyle.looks) { style in
-                    Button { withAnimation(.snappy) { model.prefs.todayStyle = style } } label: {
-                        if style == model.prefs.todayStyle { Label(style.label, systemImage: "checkmark") } else { Text(style.label) }
-                    }
-                }
-            } label: {
-                Label(W("settings.lookFeel"), systemImage: "paintpalette")
-            }
+        if model.prefs.trackerEnabled {
+            let prayers: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
+            let rest = model.isExcused(now)
+            let done = prayers.map { rest || model.isPrayed($0, on: now) }
+            let count = done.filter { $0 }.count
+            let all = count == prayers.count
+            let square = lookStyle == .bands
+            let word = model.trackerPaused ? W("today.trackerPaused").trimmingCharacters(in: CharacterSet(charactersIn: ", "))
+                : rest ? W("tracker.excusedToday")
+                : W("tracker.tickedOf", ["n": count, "total": prayers.count])
             Button { showTracker = true } label: {
-                Label(W("settings.trackerOn"), systemImage: "checkmark.circle")
-                Text(v12TrackerWord(now))
-            }
-        } label: {
-            Image(systemName: "ellipsis").font(.system(size: 18, weight: .bold))
-                .foregroundStyle(pal.tx)
+                ZStack {
+                    v12Chip(22)
+                    ForEach(0..<5, id: \.self) { i in
+                        V12RingArc(square: square, index: i)
+                            .stroke(done[i] ? pal.accent : pal.tx.opacity(0.42), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    }
+                    .frame(width: 38, height: 38)
+                    Image(systemName: "checkmark").font(.system(size: 16, weight: .heavy))
+                        .foregroundStyle(all ? pal.accent : pal.tx)
+                }
                 .frame(width: 44, height: 44)
-                .background(v12Chip(22))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(W("settings.trackerOn")), \(word)")
         }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: model.prefs.todayStyle)
-        .accessibilityLabel(W("phone.a11y.menuLook", ["name": model.prefs.todayStyle.label]))
-        .accessibilityHint(W("phone.a11y.menuHint"))
     }
 
     private func v12AppearanceWord(_ a: Appearance) -> String {
@@ -2076,13 +2075,6 @@ extension TodayView {
         case .light: W("appearance.light")
         case .dark: W("appearance.dark")
         }
-    }
-
-    private func v12TrackerWord(_ now: Date) -> String {
-        if !model.prefs.trackerEnabled { return W("common.off") }
-        if model.trackerPaused { return W("today.trackerPaused") }
-        if model.isExcused(now) { return W("tracker.excusedToday") }
-        return model.streak == 1 ? W("phone.today.oneDay") : W("settings.days", ["n": model.streak])
     }
 
     // MARK: Date
@@ -2957,5 +2949,35 @@ private extension View {
     /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
     func iftarGlow(_ on: Bool) -> some View {
         self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
+    }
+}
+
+/// One of the tracker's five arcs. Round: 72 degree pieces with a small gap. Colour Bands: the same cut along a
+/// rounded square, starting at the top middle and going clockwise.
+struct V12RingArc: Shape {
+    var square: Bool
+    var index: Int
+    func path(in rect: CGRect) -> Path {
+        var whole = Path()
+        if square {
+            let r = min(rect.width, rect.height) * 0.29
+            let l = rect.minX, t = rect.minY, rt = rect.maxX, b = rect.maxY
+            whole.move(to: CGPoint(x: rect.midX, y: t))
+            whole.addLine(to: CGPoint(x: rt - r, y: t))
+            whole.addArc(center: CGPoint(x: rt - r, y: t + r), radius: r, startAngle: .degrees(-90), endAngle: .degrees(0), clockwise: false)
+            whole.addLine(to: CGPoint(x: rt, y: b - r))
+            whole.addArc(center: CGPoint(x: rt - r, y: b - r), radius: r, startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
+            whole.addLine(to: CGPoint(x: l + r, y: b))
+            whole.addArc(center: CGPoint(x: l + r, y: b - r), radius: r, startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
+            whole.addLine(to: CGPoint(x: l, y: t + r))
+            whole.addArc(center: CGPoint(x: l + r, y: t + r), radius: r, startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+            whole.addLine(to: CGPoint(x: rect.midX, y: t))
+            return whole.trimmedPath(from: CGFloat(index) * 0.2 + 0.03, to: CGFloat(index) * 0.2 + 0.17)
+        }
+        let gap = 9.0
+        let start = -90.0 + Double(index) * 72 + gap / 2
+        whole.addArc(center: CGPoint(x: rect.midX, y: rect.midY), radius: min(rect.width, rect.height) / 2,
+                     startAngle: .degrees(start), endAngle: .degrees(start + 72 - gap), clockwise: false)
+        return whole
     }
 }
