@@ -1881,7 +1881,7 @@ extension AppWords {
         "tracker.markMadeUp": "Mark as made up",
         "tracker.madeUpCount": "{n} made up this month",
         "rug.pitchTick": "Tick off your five prayers each day.",
-        "rug.pitchEarn": "Stay consistent and earn a rug.",
+        "rug.pitchEarn": "Each prayer weaves a thread. Keep going and collect rugs, even rare Ramadan ones.",
         "rug.pitchPrivate": "Private, kept on this device.",
     ]
 
@@ -3765,7 +3765,7 @@ extension AppWords {
         "tracker.markMadeUp": "Tandakan sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
         "rug.pitchTick": "Tandakan lima waktu solat anda setiap hari.",
-        "rug.pitchEarn": "Istiqamah dan dapatkan sejadah.",
+        "rug.pitchEarn": "Setiap solat menenun satu benang. Teruskan dan kumpul sejadah, termasuk sejadah Ramadan yang jarang ada.",
         "rug.pitchPrivate": "Peribadi, disimpan pada peranti ini.",
     ]
 
@@ -5649,7 +5649,7 @@ extension AppWords {
         "tracker.markMadeUp": "Tandai sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
         "rug.pitchTick": "Centang lima waktu salat Anda setiap hari.",
-        "rug.pitchEarn": "Istikamah dan raih sajadah.",
+        "rug.pitchEarn": "Setiap salat menenun satu benang. Teruskan dan kumpulkan sajadah, termasuk sajadah Ramadan yang langka.",
         "rug.pitchPrivate": "Pribadi, disimpan di perangkat ini.",
     ]
 }

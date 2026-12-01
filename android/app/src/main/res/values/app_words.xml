@@ -1880,6 +1880,6 @@
     <string name="tracker_markMadeUp" formatted="false">Mark as made up</string>
     <string name="tracker_madeUpCount" formatted="false">{n} made up this month</string>
     <string name="rug_pitchTick" formatted="false">Tick off your five prayers each day.</string>
-    <string name="rug_pitchEarn" formatted="false">Stay consistent and earn a rug.</string>
+    <string name="rug_pitchEarn" formatted="false">Each prayer weaves a thread. Keep going and collect rugs, even rare Ramadan ones.</string>
     <string name="rug_pitchPrivate" formatted="false">Private, kept on this device.</string>
 </resources>

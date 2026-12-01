@@ -1880,6 +1880,6 @@
     <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
     <string name="rug_pitchTick" formatted="false">Tandakan lima waktu solat anda setiap hari.</string>
-    <string name="rug_pitchEarn" formatted="false">Istiqamah dan dapatkan sejadah.</string>
+    <string name="rug_pitchEarn" formatted="false">Setiap solat menenun satu benang. Teruskan dan kumpul sejadah, termasuk sejadah Ramadan yang jarang ada.</string>
     <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini.</string>
 </resources>
