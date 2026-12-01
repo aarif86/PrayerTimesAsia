@@ -34,7 +34,7 @@ struct SettingsView: View {
             Form {
                 // The looks and Light, Dark or Auto, right at the top: two taps to change a look.
                 Section {
-                    LookStrip()
+                    LookPictureStrip()
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
@@ -921,7 +921,7 @@ extension Bundle {
 
 
 /// A swipe strip of the five looks (the top of each Prayer screen) with Auto, Light and Dark above it.
-struct LookStrip: View {
+struct LookPictureStrip: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
 
