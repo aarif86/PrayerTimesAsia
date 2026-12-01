@@ -428,7 +428,7 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* "You are all set" after first setup */
 .allset { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 30, 0.72); }
-.allset-tour { display: block; margin: 10px auto 0; padding: 10px 14px; min-height: 44px; background: none; border: 0; color: var(--accent, inherit); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.allset-tour { display: block; margin: 10px auto 0; padding: 10px 14px; min-height: 44px; background: none; border: 0; color: #e2b65a; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .allset-card { width: min(100%, 380px); text-align: center; padding: 24px 20px; border-radius: 28px; background: var(--card-bg, #151a45); color: #eef0fa; }
 .allset-card .onb-primary { background: #e2b65a; color: #151100; margin: 14px 0 8px; }
 .allset-check { color: #e2b65a; }
