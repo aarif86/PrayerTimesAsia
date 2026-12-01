@@ -29,10 +29,10 @@ object TimeFormat {
         return if (use24Hour) h24.format(z) to null else h12.format(z) to ampm.format(z)
     }
 
-    /** "9h 22m", "22m", "45s". */
+    /** "9h 22m", "22m"; the last 5 minutes count live as m:ss ("4:59") so nobody misses the prayer. */
     fun short(seconds: Double): String {
         val s = max(0, ceil(seconds).toInt())
-        if (s < 60) return "${s}s"
+        if (s <= 300) return fmt("%d:%02d", s / 60, s % 60)
         val minutes = (s + 59) / 60
         val h = minutes / 60
         val m = minutes % 60
