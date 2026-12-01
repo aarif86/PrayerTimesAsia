@@ -1886,5 +1886,9 @@
   "feedback.deviceOff": "Tidak ada yang dikirim sampai Anda menyalakan detail di atas.",
   "settings.reportProblem": "Laporkan masalah",
   "settings.timeWrong": "Ada waktu yang tampak salah? Beritahu kami",
-  "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah"
+  "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
+  "feedback.sendNote": "Kirim catatan saya",
+  "feedback.replyTitle": "Mohon balas kepada saya",
+  "feedback.replySub": "Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.",
+  "feedback.goesToForm": "Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan."
 }

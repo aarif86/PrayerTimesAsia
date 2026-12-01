@@ -1886,5 +1886,9 @@
   "feedback.deviceOff": "Nothing is sent until you switch on the details above.",
   "settings.reportProblem": "Report a problem",
   "settings.timeWrong": "A time looks wrong? Tell us",
-  "alertsHelp.report": "Still not working? Report a problem"
+  "alertsHelp.report": "Still not working? Report a problem",
+  "feedback.sendNote": "Send my note",
+  "feedback.replyTitle": "Please reply to me",
+  "feedback.replySub": "Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.",
+  "feedback.goesToForm": "The next page asks for your email so we can thank you. Every note is read by a real person."
 }

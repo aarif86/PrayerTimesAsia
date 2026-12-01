@@ -37,12 +37,13 @@ export function noteUrl(about: string, note: string, place = '', fields: Record<
 }
 
 /** The note kinds become the form's "What is this about" choices. Exported for tests. */
-export function noteLink(kind: NoteKind, text: string, details: string | null, mayShare: boolean, fields: Record<string, string> = {}): string {
+export function noteLink(kind: NoteKind, text: string, details: string | null, mayShare: boolean, fields: Record<string, string> = {}, reply = false): string {
   const k = KINDS.find((x) => x.id === kind) ?? KINDS[0]
   const lines = [text.trim() || '(no words)']
   if (kind === 'kind') lines.push(mayShare ? 'You may share these words on the website, without my name.' : 'Please keep these words private.')
+  lines.push(reply ? 'Please reply to me.' : 'No reply needed.')
   if (details) lines.push('', details)
-  return noteUrl(k.subject, lines.join('\n').trim(), '', fields)
+  return noteUrl(k.subject, lines.join('\n').trim(), '', { ...fields, note_reply_wanted: reply ? 'Yes' : 'No' })
 }
 
 /** How alerts, times and the place are set up. Plain facts only, shown to the person before sending. */
@@ -69,6 +70,7 @@ export function FeedbackSheet({ about }: { about?: NoteKind }) {
   const [sendDetails, setSendDetails] = useState(false)
   const [withCity, setWithCity] = useState(false)
   const [mayShare, setMayShare] = useState(false)
+  const [reply, setReply] = useState(false)
   const place = s.activePlace
   const lines = deviceLines({
     version: VERSION, ua: navigator.userAgent, language: navigator.language || 'en',
@@ -82,7 +84,7 @@ export function FeedbackSheet({ about }: { about?: NoteKind }) {
   })
   const fields = sendDetails ? Object.fromEntries(lines.map((l) => [l.key, l.value])) : {}
   const details = sendDetails ? deviceText(lines) : null
-  const href = noteLink(kind, text, details, mayShare, fields)
+  const href = noteLink(kind, text, details, mayShare, fields, reply)
   const hint = tr(KINDS.find((x) => x.id === kind)!.hint)
 
 
@@ -102,6 +104,7 @@ export function FeedbackSheet({ about }: { about?: NoteKind }) {
         <div class="group">
           <ToggleItem label={tr('feedback.deviceTitle')} sub={tr('feedback.deviceSub')} on={sendDetails} onChange={setSendDetails} />
           {sendDetails && <ToggleItem label={tr('feedback.deviceCity')} sub={tr('feedback.deviceCitySub')} on={withCity} onChange={setWithCity} />}
+          <ToggleItem label={tr('feedback.replyTitle')} sub={tr('feedback.replySub')} on={reply} onChange={setReply} />
           {kind === 'kind' && <ToggleItem label={tr('feedback.mayShare')} sub={tr('feedback.mayShareSub')} on={mayShare} onChange={setMayShare} />}
         </div>
         <details class="device-see">
@@ -111,8 +114,8 @@ export function FeedbackSheet({ about }: { about?: NoteKind }) {
             ? <ul class="device-lines">{lines.map((l) => <li><b>{l.label}</b> {l.value}</li>)}</ul>
             : <p class="footnote secondary">{tr('feedback.deviceOff')}</p>}
         </details>
-        <a class="primary-btn" href={href} target="_blank" rel="noopener" onClick={() => { store.usageAction('tapNote'); store.update((x) => { x.feedbackSentAt = Date.now() }); setTimeout(closeSheet, 400) }}><Mail size={16} /> {tr('feedback.send')}</a>
-        <p class="footnote secondary">{tr('feedback.goesTo', { email: FEEDBACK_EMAIL })}</p>
+        <a class="primary-btn" href={href} target="_blank" rel="noopener" onClick={() => { store.usageAction('tapNote'); store.update((x) => { x.feedbackSentAt = Date.now() }); setTimeout(closeSheet, 400) }}><Mail size={16} /> {tr('feedback.sendNote')}</a>
+        <p class="footnote secondary">{tr('feedback.goesToForm')}</p>
       </div>
     </Sheet>
   )

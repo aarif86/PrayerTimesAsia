@@ -1889,4 +1889,8 @@
     <string name="settings_reportProblem" formatted="false">Report a problem</string>
     <string name="settings_timeWrong" formatted="false">A time looks wrong? Tell us</string>
     <string name="alertsHelp_report" formatted="false">Still not working? Report a problem</string>
+    <string name="feedback_sendNote" formatted="false">Send my note</string>
+    <string name="feedback_replyTitle" formatted="false">Please reply to me</string>
+    <string name="feedback_replySub" formatted="false">Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.</string>
+    <string name="feedback_goesToForm" formatted="false">The next page asks for your email so we can thank you. Every note is read by a real person.</string>
 </resources>

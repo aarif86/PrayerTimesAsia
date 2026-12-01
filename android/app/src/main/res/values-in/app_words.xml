@@ -1889,4 +1889,8 @@
     <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
     <string name="settings_timeWrong" formatted="false">Ada waktu yang tampak salah? Beritahu kami</string>
     <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
+    <string name="feedback_sendNote" formatted="false">Kirim catatan saya</string>
+    <string name="feedback_replyTitle" formatted="false">Mohon balas kepada saya</string>
+    <string name="feedback_replySub" formatted="false">Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.</string>
+    <string name="feedback_goesToForm" formatted="false">Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.</string>
 </resources>

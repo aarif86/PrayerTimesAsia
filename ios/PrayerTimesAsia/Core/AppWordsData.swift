@@ -1890,6 +1890,10 @@ extension AppWords {
         "settings.reportProblem": "Report a problem",
         "settings.timeWrong": "A time looks wrong? Tell us",
         "alertsHelp.report": "Still not working? Report a problem",
+        "feedback.sendNote": "Send my note",
+        "feedback.replyTitle": "Please reply to me",
+        "feedback.replySub": "Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.",
+        "feedback.goesToForm": "The next page asks for your email so we can thank you. Every note is read by a real person.",
     ]
 
     static let msLines: [String: String] = [
@@ -3781,6 +3785,10 @@ extension AppWords {
         "settings.reportProblem": "Laporkan masalah",
         "settings.timeWrong": "Waktu nampak salah? Beritahu kami",
         "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
+        "feedback.sendNote": "Hantar nota saya",
+        "feedback.replyTitle": "Sila balas kepada saya",
+        "feedback.replySub": "Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.",
+        "feedback.goesToForm": "Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.",
     ]
 
     static let idLines: [String: String] = [
@@ -5672,5 +5680,9 @@ extension AppWords {
         "settings.reportProblem": "Laporkan masalah",
         "settings.timeWrong": "Ada waktu yang tampak salah? Beritahu kami",
         "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
+        "feedback.sendNote": "Kirim catatan saya",
+        "feedback.replyTitle": "Mohon balas kepada saya",
+        "feedback.replySub": "Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.",
+        "feedback.goesToForm": "Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.",
     ]
 }

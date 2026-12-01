@@ -1889,4 +1889,8 @@
     <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
     <string name="settings_timeWrong" formatted="false">Waktu nampak salah? Beritahu kami</string>
     <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
+    <string name="feedback_sendNote" formatted="false">Hantar nota saya</string>
+    <string name="feedback_replyTitle" formatted="false">Sila balas kepada saya</string>
+    <string name="feedback_replySub" formatted="false">Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.</string>
+    <string name="feedback_goesToForm" formatted="false">Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.</string>
 </resources>

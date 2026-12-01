@@ -17,9 +17,9 @@ describe('reviews', () => {
     const u = new URL(noteLink('kind', ' Thank you ', 'Version 1', true))
     expect(u.origin + u.pathname).toBe('https://prayertimes.asia/note.html')
     expect(u.searchParams.get('note_is_about')).toBe('A kind word')
-    expect(u.searchParams.get('note_to_the_makers')).toBe('Thank you\nYou may share these words on the website, without my name.\n\nVersion 1')
+    expect(u.searchParams.get('note_to_the_makers')).toBe('Thank you\nYou may share these words on the website, without my name.\nNo reply needed.\n\nVersion 1')
     expect(new URL(noteLink('time', '', null, false)).searchParams.get('note_is_about')).toBe('A prayer time looks wrong')
-    expect(new URL(noteLink('idea', '', null, true)).searchParams.get('note_to_the_makers')).toBe('(no words)')
+    expect(new URL(noteLink('idea', '', null, true)).searchParams.get('note_to_the_makers')).toContain('(no words)')
   })
   it('adds the place only when there is one', () => {
     expect(new URL(noteUrl('Suggest a prayer room', 'Place: X', 'X')).searchParams.get('note_masjid_or_place')).toBe('X')

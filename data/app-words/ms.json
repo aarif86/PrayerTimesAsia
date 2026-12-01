@@ -1886,5 +1886,9 @@
   "feedback.deviceOff": "Tiada apa dihantar sehingga anda hidupkan butiran di atas.",
   "settings.reportProblem": "Laporkan masalah",
   "settings.timeWrong": "Waktu nampak salah? Beritahu kami",
-  "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah"
+  "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
+  "feedback.sendNote": "Hantar nota saya",
+  "feedback.replyTitle": "Sila balas kepada saya",
+  "feedback.replySub": "Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.",
+  "feedback.goesToForm": "Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar."
 }
