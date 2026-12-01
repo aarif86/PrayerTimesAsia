@@ -5,7 +5,7 @@ name: Wear OS build
 
 on:
   pull_request:
-    paths: ['android/wear/**', 'android/app/src/main/kotlin/com/prayertimesasia/app/widget/Watch*.kt', 'android/settings.gradle.kts', 'android/gradle/libs.versions.toml', '.github/workflows/wear.yml']
+    paths: ['android/wear/**', '.github/workflows/play-release.yml', 'android/app/src/main/kotlin/com/prayertimesasia/app/widget/Watch*.kt', 'android/settings.gradle.kts', 'android/gradle/libs.versions.toml', '.github/workflows/wear.yml']
   workflow_dispatch:
 
 concurrency:
@@ -27,7 +27,7 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Wear unit tests and debug APK
-        run: ./gradlew :wear:testDebugUnitTest :wear:assembleDebug
+        run: ./gradlew :wear:testDebugUnitTest :wear:assembleDebug :wear:bundleRelease
       - name: Upload the watch APK
         if: always()
         uses: actions/upload-artifact@v4

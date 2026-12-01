@@ -23,6 +23,10 @@ on:
         type: choice
         options: [draft, inProgress, completed]
         default: draft
+      include_watch:
+        description: "Also send the Wear OS watch app in the same release (testing tracks only; needs Wear OS turned on in Play Console)"
+        type: boolean
+        default: false
       rollout:
         description: "With inProgress: share of users who get it first, 0.1 = 10% (staged rollout)"
         type: string
@@ -83,9 +87,18 @@ jobs:
           export UPLOAD_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
           echo -n "$KEYSTORE_BASE64" | base64 -d > "$UPLOAD_KEYSTORE_PATH"
           ./gradlew :app:bundleRelease
-          rm -f "$UPLOAD_KEYSTORE_PATH"
           f=app/build/outputs/bundle/release/app-release.aab
           mv "$f" "app/build/outputs/bundle/release/prayer-times-asia-${{ github.run_number }}.aab"
+          if [ "${{ inputs.include_watch }}" = "true" ]; then
+            if [ "${{ inputs.track }}" = "production" ]; then
+              echo "::error::The watch app is not sent to production yet. Use internal or alpha."
+              exit 1
+            fi
+            # A separate, much higher version number: phone and watch share one Play listing.
+            WEAR_VERSION_CODE=$((100000000 + ${{ github.run_number }})) ./gradlew :wear:bundleRelease
+            mv wear/build/outputs/bundle/release/wear-release.aab "app/build/outputs/bundle/release/prayer-times-asia-wear-${{ github.run_number }}.aab"
+          fi
+          rm -f "$UPLOAD_KEYSTORE_PATH"
 
       - name: Offer the .aab for download
         id: upload-aab
