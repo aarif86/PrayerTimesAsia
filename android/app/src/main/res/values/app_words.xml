@@ -1038,7 +1038,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} min after azan</string>
     <string name="feedback_title" formatted="false">A note to the makers</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.</string>
-    <string name="feedback_about" formatted="false">What is your note about?</string>
+    <string name="feedback_about" formatted="false">How may we help you?</string>
     <string name="feedback_kind" formatted="false">A kind word</string>
     <string name="feedback_kindHint" formatted="false">What has the app helped you with?</string>
     <string name="feedback_idea" formatted="false">An idea</string>
@@ -1879,4 +1879,12 @@
     <string name="tracker_madeUpHint" formatted="false">Tap a prayer to tick it. Press and hold to mark it as made up.</string>
     <string name="tracker_markMadeUp" formatted="false">Mark as made up</string>
     <string name="tracker_madeUpCount" formatted="false">{n} made up this month</string>
+    <string name="feedback_deviceTitle" formatted="false">Send device details to the developer for troubleshooting</string>
+    <string name="feedback_deviceSub" formatted="false">Helps us find the problem faster. Tap below to see exactly what is sent.</string>
+    <string name="feedback_deviceCity" formatted="false">Include my city</string>
+    <string name="feedback_deviceCitySub" formatted="false">Only the city name, never your exact location.</string>
+    <string name="feedback_deviceSee" formatted="false">See exactly what is sent</string>
+    <string name="feedback_deviceNever" formatted="false">No name, no email, no exact location and no advertising ID.</string>
+    <string name="feedback_deviceOff" formatted="false">Nothing is sent until you switch on the details above.</string>
+    <string name="settings_reportProblem" formatted="false">Report a problem</string>
 </resources>

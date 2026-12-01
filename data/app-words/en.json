@@ -1036,7 +1036,7 @@
   "myMasjid.afterAzan": "{n} min after azan",
   "feedback.title": "A note to the makers",
   "feedback.intro": "Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.",
-  "feedback.about": "What is your note about?",
+  "feedback.about": "How may we help you?",
   "feedback.kind": "A kind word",
   "feedback.kindHint": "What has the app helped you with?",
   "feedback.idea": "An idea",
@@ -1876,5 +1876,13 @@
   "tracker.madeUp": "Made up",
   "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
   "tracker.markMadeUp": "Mark as made up",
-  "tracker.madeUpCount": "{n} made up this month"
+  "tracker.madeUpCount": "{n} made up this month",
+  "feedback.deviceTitle": "Send device details to the developer for troubleshooting",
+  "feedback.deviceSub": "Helps us find the problem faster. Tap below to see exactly what is sent.",
+  "feedback.deviceCity": "Include my city",
+  "feedback.deviceCitySub": "Only the city name, never your exact location.",
+  "feedback.deviceSee": "See exactly what is sent",
+  "feedback.deviceNever": "No name, no email, no exact location and no advertising ID.",
+  "feedback.deviceOff": "Nothing is sent until you switch on the details above.",
+  "settings.reportProblem": "Report a problem"
 }

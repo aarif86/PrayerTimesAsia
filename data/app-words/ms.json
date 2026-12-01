@@ -1036,7 +1036,7 @@
   "myMasjid.afterAzan": "{n} minit selepas azan",
   "feedback.title": "Nota kepada pembuat aplikasi",
   "feedback.intro": "Ustaz Aarif dan pasukan Nasar Digital membaca setiap nota. Baik atau buruk, ia membantu kami menjadikan aplikasi ini lebih baik untuk semua.",
-  "feedback.about": "Nota anda tentang apa?",
+  "feedback.about": "Bagaimana kami boleh membantu anda?",
   "feedback.kind": "Kata yang baik",
   "feedback.kindHint": "Apakah yang telah dibantu oleh aplikasi ini?",
   "feedback.idea": "Cadangan",
@@ -1876,5 +1876,13 @@
   "tracker.madeUp": "Qada",
   "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
   "tracker.markMadeUp": "Tandakan sebagai qada",
-  "tracker.madeUpCount": "{n} qada bulan ini"
+  "tracker.madeUpCount": "{n} qada bulan ini",
+  "feedback.deviceTitle": "Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah",
+  "feedback.deviceSub": "Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.",
+  "feedback.deviceCity": "Sertakan bandar saya",
+  "feedback.deviceCitySub": "Nama bandar sahaja, tidak pernah lokasi tepat anda.",
+  "feedback.deviceSee": "Lihat apa yang dihantar",
+  "feedback.deviceNever": "Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.",
+  "feedback.deviceOff": "Tiada apa dihantar sehingga anda hidupkan butiran di atas.",
+  "settings.reportProblem": "Laporkan masalah"
 }

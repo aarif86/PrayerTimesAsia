@@ -1039,7 +1039,7 @@ extension AppWords {
         "myMasjid.afterAzan": "{n} min after azan",
         "feedback.title": "A note to the makers",
         "feedback.intro": "Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.",
-        "feedback.about": "What is your note about?",
+        "feedback.about": "How may we help you?",
         "feedback.kind": "A kind word",
         "feedback.kindHint": "What has the app helped you with?",
         "feedback.idea": "An idea",
@@ -1880,6 +1880,14 @@ extension AppWords {
         "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
         "tracker.markMadeUp": "Mark as made up",
         "tracker.madeUpCount": "{n} made up this month",
+        "feedback.deviceTitle": "Send device details to the developer for troubleshooting",
+        "feedback.deviceSub": "Helps us find the problem faster. Tap below to see exactly what is sent.",
+        "feedback.deviceCity": "Include my city",
+        "feedback.deviceCitySub": "Only the city name, never your exact location.",
+        "feedback.deviceSee": "See exactly what is sent",
+        "feedback.deviceNever": "No name, no email, no exact location and no advertising ID.",
+        "feedback.deviceOff": "Nothing is sent until you switch on the details above.",
+        "settings.reportProblem": "Report a problem",
     ]
 
     static let msLines: [String: String] = [
@@ -2920,7 +2928,7 @@ extension AppWords {
         "myMasjid.afterAzan": "{n} minit selepas azan",
         "feedback.title": "Nota kepada pembuat aplikasi",
         "feedback.intro": "Ustaz Aarif dan pasukan Nasar Digital membaca setiap nota. Baik atau buruk, ia membantu kami menjadikan aplikasi ini lebih baik untuk semua.",
-        "feedback.about": "Nota anda tentang apa?",
+        "feedback.about": "Bagaimana kami boleh membantu anda?",
         "feedback.kind": "Kata yang baik",
         "feedback.kindHint": "Apakah yang telah dibantu oleh aplikasi ini?",
         "feedback.idea": "Cadangan",
@@ -3761,6 +3769,14 @@ extension AppWords {
         "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
         "tracker.markMadeUp": "Tandakan sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
+        "feedback.deviceTitle": "Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah",
+        "feedback.deviceSub": "Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.",
+        "feedback.deviceCity": "Sertakan bandar saya",
+        "feedback.deviceCitySub": "Nama bandar sahaja, tidak pernah lokasi tepat anda.",
+        "feedback.deviceSee": "Lihat apa yang dihantar",
+        "feedback.deviceNever": "Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.",
+        "feedback.deviceOff": "Tiada apa dihantar sehingga anda hidupkan butiran di atas.",
+        "settings.reportProblem": "Laporkan masalah",
     ]
 
     static let idLines: [String: String] = [
@@ -4801,7 +4817,7 @@ extension AppWords {
         "myMasjid.afterAzan": "{n} menit setelah azan",
         "feedback.title": "Catatan untuk pembuat aplikasi",
         "feedback.intro": "Ustaz Aarif dan tim Nasar Digital membaca setiap catatan. Baik atau buruk, catatan Anda membantu kami membuat aplikasi ini lebih baik untuk semua.",
-        "feedback.about": "Catatan Anda tentang apa?",
+        "feedback.about": "Bagaimana kami bisa membantu Anda?",
         "feedback.kind": "Kata yang baik",
         "feedback.kindHint": "Apa yang sudah dibantu oleh aplikasi ini?",
         "feedback.idea": "Ide",
@@ -5642,5 +5658,13 @@ extension AppWords {
         "tracker.madeUpHint": "Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.",
         "tracker.markMadeUp": "Tandai sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
+        "feedback.deviceTitle": "Kirim detail perangkat kepada pengembang untuk mengatasi masalah",
+        "feedback.deviceSub": "Membantu kami menemukan masalah lebih cepat. Ketuk di bawah untuk melihat apa yang dikirim.",
+        "feedback.deviceCity": "Sertakan kota saya",
+        "feedback.deviceCitySub": "Hanya nama kota, tidak pernah lokasi tepat Anda.",
+        "feedback.deviceSee": "Lihat apa yang dikirim",
+        "feedback.deviceNever": "Tanpa nama, tanpa email, tanpa lokasi tepat dan tanpa ID iklan.",
+        "feedback.deviceOff": "Tidak ada yang dikirim sampai Anda menyalakan detail di atas.",
+        "settings.reportProblem": "Laporkan masalah",
     ]
 }

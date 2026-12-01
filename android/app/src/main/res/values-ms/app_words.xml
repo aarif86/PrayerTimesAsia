@@ -1038,7 +1038,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} minit selepas azan</string>
     <string name="feedback_title" formatted="false">Nota kepada pembuat aplikasi</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif dan pasukan Nasar Digital membaca setiap nota. Baik atau buruk, ia membantu kami menjadikan aplikasi ini lebih baik untuk semua.</string>
-    <string name="feedback_about" formatted="false">Nota anda tentang apa?</string>
+    <string name="feedback_about" formatted="false">Bagaimana kami boleh membantu anda?</string>
     <string name="feedback_kind" formatted="false">Kata yang baik</string>
     <string name="feedback_kindHint" formatted="false">Apakah yang telah dibantu oleh aplikasi ini?</string>
     <string name="feedback_idea" formatted="false">Cadangan</string>
@@ -1879,4 +1879,12 @@
     <string name="tracker_madeUpHint" formatted="false">Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.</string>
     <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
+    <string name="feedback_deviceTitle" formatted="false">Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah</string>
+    <string name="feedback_deviceSub" formatted="false">Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.</string>
+    <string name="feedback_deviceCity" formatted="false">Sertakan bandar saya</string>
+    <string name="feedback_deviceCitySub" formatted="false">Nama bandar sahaja, tidak pernah lokasi tepat anda.</string>
+    <string name="feedback_deviceSee" formatted="false">Lihat apa yang dihantar</string>
+    <string name="feedback_deviceNever" formatted="false">Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.</string>
+    <string name="feedback_deviceOff" formatted="false">Tiada apa dihantar sehingga anda hidupkan butiran di atas.</string>
+    <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
 </resources>
