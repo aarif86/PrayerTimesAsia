@@ -96,6 +96,7 @@ import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.AlertMode
 import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.AwayReminder
+import com.prayertimesasia.core.EndReminder
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.PrayerAlarmTiming
@@ -162,7 +163,6 @@ private fun AlertsMainList(state: AppState, go: (String?) -> Unit) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             Text(tr(R.string.alerts_title), style = Txt.title3, color = Palette.primary, modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp))
             CheckCard { go("check") }
-            TestCard(state)
             EachPrayerSection(state, go) { justSet = it }
             NextAlarmSection(state)
             ExtrasSection(state)
@@ -186,33 +186,6 @@ private fun AlertsMainList(state: AppState, go: (String?) -> Unit) {
                 Text(tr(R.string.alerts_changeTime), style = Txt.footnoteSemibold, color = Palette.sunArc,
                     modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { justSet = null; go(prayer.raw) }.padding(8.dp))
             }
-        }
-    }
-}
-
-/** "Check that it works": one tap sends a sample alert a few seconds later. */
-@Composable
-private fun TestCard(state: AppState) {
-    val context = LocalContext.current
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
-    var sent by remember { mutableStateOf<Boolean?>(null) }
-    val current = state.resolver.current(java.time.Instant.now())
-    val name = current?.let { state.resolver.prayerName(it.first, it.second) } ?: Prayer.FAJR.name(state.resolver.naming)
-    val title = tr(R.string.notify_testTitle, "name" to name)
-    val body = tr(R.string.notify_testBody)
-    Column(
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp)).background(Palette.sunArc.copy(alpha = 0.14f)).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(tr(R.string.test_title), style = Txt.subheadlineSemibold, color = Palette.primary)
-        Text(tr(R.string.test_sub), style = Txt.footnote, color = Palette.secondary)
-        Text(tr(R.string.settings_testAlert), style = Txt.footnoteSemibold, color = Color.Black,
-            modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape).background(Palette.sunArc)
-                .clickable { scope.launch { sent = state.sendTestAlert(title, body) } }
-                .padding(horizontal = 14.dp, vertical = 12.dp))
-        sent?.let { ok ->
-            Text(tr(if (ok) R.string.test_sent else R.string.test_blocked), style = Txt.footnote, color = Palette.secondary)
         }
     }
 }
@@ -286,9 +259,9 @@ private fun CheckCard(open: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.NotificationsActive, null, Modifier.size(18.dp), tint = Palette.primary)
-            Text(tr(R.string.phone_alerts_silentTitle), style = Txt.subheadlineSemibold, color = Palette.primary)
+            Text(tr(R.string.alerts_nfTitle), style = Txt.subheadlineSemibold, color = Palette.primary)
         }
-        Text(tr(R.string.phone_alerts_silentSub), style = Txt.footnote, color = Palette.secondary)
+        Text(tr(R.string.alerts_nfCardSubAndroid), style = Txt.footnote, color = Palette.secondary)
         Text(tr(R.string.alerts_checkPhone), style = Txt.footnoteSemibold, color = Color.Black,
             modifier = Modifier.clip(CircleShape).background(Palette.sunArc).padding(horizontal = 12.dp, vertical = 6.dp))
     }
@@ -394,6 +367,17 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
                     listOf(offWord to 0) + awayChoices, mins) { m -> state.setAwayMinutes(prayer, m) }
             }
             Text(tr(R.string.early_howEarlyFoot), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        }
+    }
+    // "Before time ends": one quiet reminder per prayer, Off until chosen.
+    Section(tr(R.string.alerts_endReminder), tr(R.string.alerts_endReminderSub)) {
+        EndReminder.PRAYERS.forEach { prayer ->
+            val mins = p.endMinutes[prayer.raw] ?: 0
+            val choices = EndReminder.choicesFor(prayer).map {
+                (if (prayer == Prayer.ISHA) tr(R.string.alerts_endBeforeSubuh, "name" to Prayer.FAJR.name(r.naming)) else tr(R.string.early_min, "n" to it)) to it
+            }
+            PickerRow(prayer.name(r.naming), choices.firstOrNull { it.second == mins }?.first ?: offWord,
+                listOf(offWord to 0) + choices, mins) { m -> state.setEndMinutes(prayer, m) }
         }
     }
 }
@@ -819,6 +803,8 @@ private fun CheckPhonePage(state: AppState) {
     }
     val check = remember(tick) { PhoneCheck.read(context) }
     val p = state.prefs
+    TestStep(state)
+    RunwayRow(state)
     Section(tr(R.string.phone_check_notifications), tr(R.string.phone_check_notificationsFoot)) {
         CheckRow(
             if (check.notificationsAllowed) tr(R.string.phone_check_notifyOn) else tr(R.string.phone_check_notifyOff),
@@ -826,6 +812,10 @@ private fun CheckPhonePage(state: AppState) {
             check.notificationsAllowed,
             if (check.notificationsAllowed) null else tr(R.string.common_turnOn) to { PhoneCheck.openNotificationSettings(context) },
         )
+        if (check.channelsOff) {
+            CheckRow(tr(R.string.alerts_nfChannelOff), tr(R.string.alerts_nfChannelOffSub), false,
+                tr(R.string.common_turnOn) to { PhoneCheck.openNotificationSettings(context) })
+        }
         CheckRow(
             if (check.silent) tr(R.string.phone_check_silent) else tr(R.string.phone_check_soundOn),
             if (check.silent) tr(R.string.phone_check_silentSub) else null,
@@ -892,6 +882,8 @@ private data class PhoneCheck(
     val doNotDisturb: Boolean,
     val exactAlarms: Boolean,
     val batteryFree: Boolean,
+    /** One of our alert types (prayer times, reminders, alarms) is switched off in the phone's settings. */
+    val channelsOff: Boolean,
 ) {
     companion object {
         fun read(context: Context): PhoneCheck {
@@ -905,6 +897,11 @@ private data class PhoneCheck(
                 doNotDisturb = nm.currentInterruptionFilter > NotificationManager.INTERRUPTION_FILTER_ALL,
                 exactAlarms = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms(),
                 batteryFree = power.isIgnoringBatteryOptimizations(context.packageName),
+                channelsOff = Build.VERSION.SDK_INT >= 26 && listOf(
+                    com.prayertimesasia.app.alarms.Notifications.PRAYER,
+                    com.prayertimesasia.app.alarms.Notifications.REMINDER,
+                    com.prayertimesasia.app.alarms.Notifications.WAKE,
+                ).any { nm.getNotificationChannel(it)?.importance == NotificationManager.IMPORTANCE_NONE },
             )
         }
 
@@ -920,5 +917,76 @@ private data class PhoneCheck(
         private fun open(context: Context, intent: Intent) {
             runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
+    }
+}
+
+/** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+@Composable
+private fun TestStep(state: AppState) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var sent by remember { mutableStateOf<Boolean?>(null) }
+    var saw by remember { mutableStateOf<Boolean?>(null) }
+    var heard by remember { mutableStateOf<Boolean?>(null) }
+    val current = state.resolver.current(java.time.Instant.now())
+    val name = current?.let { state.resolver.prayerName(it.first, it.second) } ?: Prayer.FAJR.name(state.resolver.naming)
+    val title = tr(R.string.notify_testTitle, "name" to name)
+    val body = tr(R.string.notify_testBody)
+    Column(
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp)).background(Palette.sunArc.copy(alpha = 0.14f)).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(tr(R.string.alerts_nfStep1), style = Txt.subheadlineSemibold, color = Palette.primary)
+        Text(tr(R.string.alerts_nfStep1Sub), style = Txt.footnote, color = Palette.secondary)
+        Text(tr(R.string.settings_testAlert), style = Txt.footnoteSemibold, color = Color.Black,
+            modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape).background(Palette.sunArc)
+                .clickable { saw = null; heard = null; scope.launch { sent = state.sendTestAlert(title, body) } }
+                .padding(horizontal = 14.dp, vertical = 12.dp))
+        if (sent == false) Text(tr(R.string.test_blocked), style = Txt.footnote, color = Palette.secondary)
+        if (sent == true) {
+            YesNo(tr(R.string.alerts_nfDidSee), saw) { saw = it }
+            if (saw == false) Text(tr(R.string.alerts_nfNoBannerAndroid), style = Txt.footnote, color = Palette.secondary)
+            if (saw == true) YesNo(tr(R.string.alerts_nfDidHear), heard) { heard = it }
+            if (heard == true) Text(tr(R.string.alerts_nfAllGood), style = Txt.footnote, color = Palette.secondary)
+            if (heard == false) {
+                Text(tr(R.string.alerts_nfNoSoundAndroid), style = Txt.footnote, color = Palette.secondary)
+                val fajr = Prayer.FAJR.name(state.resolver.naming)
+                Text(tr(R.string.alerts_nfMakeAlarm, "name" to fajr), style = Txt.footnoteSemibold, color = Color.Black,
+                    modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape).background(Palette.sunArc)
+                        .clickable { state.setAlertMode(Prayer.FAJR, AlertMode.ALARM) }
+                        .padding(horizontal = 14.dp, vertical = 12.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun YesNo(question: String, answer: Boolean?, onAnswer: (Boolean) -> Unit) {
+    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(question, style = Txt.subheadlineSemibold, color = Palette.primary)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((label, value) in listOf(tr(R.string.alerts_nfYes) to true, tr(R.string.alerts_nfNo) to false)) {
+                val on = answer == value
+                Text(label, style = Txt.footnoteSemibold, color = if (on) Color.Black else Palette.primary,
+                    modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape)
+                        .background(if (on) Palette.sunArc else Palette.secondary.copy(alpha = 0.15f))
+                        .semantics { if (on) contentDescription = label }
+                        .clickable { onAnswer(value) }
+                        .padding(horizontal = 24.dp, vertical = 12.dp))
+            }
+        }
+    }
+}
+
+/** How far ahead alerts are planned. They are planned again every time one rings or the app opens. */
+@Composable
+private fun RunwayRow(state: AppState) {
+    val until = AlarmScheduler.plan(state.resolver, Instant.now())
+        .filter { it.kind != AlarmScheduler.Kind.REFRESH }.maxOfOrNull { it.at } ?: return
+    val ok = until.isAfter(Instant.now().plus(java.time.Duration.ofHours(12)))
+    val date = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM").withZone(java.time.ZoneId.systemDefault()).format(until)
+    Section(null) {
+        CheckRow(tr(R.string.alerts_nfRunway, "date" to date),
+            tr(if (ok) R.string.alerts_nfRunwayOk else R.string.alerts_nfRunwayLow), ok, null)
     }
 }

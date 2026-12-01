@@ -2,13 +2,15 @@ import AudioToolbox
 import AVFoundation
 import SwiftUI
 import UserNotifications
-#if canImport(AlarmKit)
+#if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
 import AlarmKit
 #endif
 
 /// The pages inside Alerts and alarms.
 enum AlertsPage: Hashable {
     case prayer(Prayer)
+    /// The Azan, Notification, Alarm, Off choice for one prayer (a page, not a sheet over the sheet).
+    case choose(Prayer)
     case friday
     case check
     case all
@@ -28,17 +30,19 @@ struct WakeUpView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var path: [AlertsPage] = []
+    /// A prayer just switched to Alarm: the list says when it rings.
+    @State private var justSet: Prayer?
 
     var body: some View {
         NavigationStack(path: $path) {
-            AlertsMainList(path: $path)
+            AlertsMainList(path: $path, justSet: $justSet)
                 .navigationTitle(W("settings.alertsAlarms"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
                 }
                 .navigationDestination(for: AlertsPage.self) { page in
-                    AlertsPageView(page: page, path: $path)
+                    AlertsPageView(page: page, path: $path, justSet: $justSet)
                 }
         }
         .onAppear {
@@ -57,9 +61,11 @@ struct WakeUpView: View {
 private struct AlertsPageView: View {
     let page: AlertsPage
     @Binding var path: [AlertsPage]
+    @Binding var justSet: Prayer?
     var body: some View {
         switch page {
         case .prayer(let prayer): AnyView(PrayerAlertPage(prayer: prayer))
+        case .choose(let prayer): AnyView(PrayerChoiceSheet(prayer: prayer, justSet: $justSet))
         case .friday: AnyView(FridayAlertPage())
         case .check: AnyView(CheckPhonePage())
         case .all: AnyView(AllFivePage())
@@ -120,13 +126,20 @@ func applyAlertChoice(_ choice: AlertChoice, _ prayer: Prayer, model: AppModel) 
     }
 }
 
-/// The sheet that opens from a prayer row: Azan, Notification, Alarm or Off, then Done.
+/// The page that opens from a prayer row: Azan, Notification, Alarm or Off, then Done.
+/// A page inside Alerts and alarms, not a sheet over the sheet.
 private struct PrayerChoiceSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     let prayer: Prayer
-    let pick: (AlertChoice) -> Void
+    @Binding var justSet: Prayer?
+
+    private func pick(_ new: AlertChoice) {
+        let was = model.prefs.alertMode(prayer)
+        applyAlertChoice(new, prayer, model: model)
+        withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
+    }
 
     var body: some View {
         let current = model.prefs.alertChoice(prayer)
@@ -168,6 +181,7 @@ private struct PrayerChoiceSheet: View {
             .padding(.horizontal, 20).padding(.bottom, 16)
         }
         .background(SkyNow())
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -247,17 +261,18 @@ private struct AlertsMainList: View {
     @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     /// A prayer just switched to Alarm here: a short line says when it rings, with Change time.
-    @State private var justSet: Prayer?
+    @Binding var justSet: Prayer?
     @Environment(\.look) private var look
 
     var body: some View {
+        ScrollViewReader { proxy in
         Form {
             Group {
                 GuideEntrySection(path: $path).lookRows(look)
                 CheckCardSection(path: $path).lookRows(look)
-                TestAlertSection().lookRows(look)
                 EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
                 AwayReminderSection().lookRows(look)
+                EndReminderSection().lookRows(look)
             }
             Group {
                 NextAlarmSection().lookRows(look)
@@ -272,6 +287,12 @@ private struct AlertsMainList: View {
         .scrollContentBackground(.hidden)
         .background(SkyNow())
         .tint(look.palette.accent)
+        .onAppear {
+            // Screenshot helper: jump to the Friday leave row.
+            if ProcessInfo.processInfo.arguments.contains("-alerts-friday-row") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("fridayRow", anchor: .center) }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
@@ -292,6 +313,7 @@ private struct AlertsMainList: View {
                     withAnimation { justSet = nil }
                 }
             }
+        }
         }
     }
 }
@@ -379,10 +401,10 @@ private struct CheckCardSection: View {
         Section {
             Button { path.append(.check) } label: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(W("phone.alerts.silentFocus"), systemImage: "bell.badge")
+                    Label(W("alerts.nfTitle"), systemImage: "bell.badge")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text(W("phone.alerts.silentSub"))
+                    Text(W("alerts.nfCardSub"))
                         .font(.footnote).foregroundStyle(.secondary)
                     Text(W("alerts.checkPhone"))
                         .font(.footnote.weight(.bold))
@@ -396,40 +418,6 @@ private struct CheckCardSection: View {
             .buttonStyle(.plain)
         }
     }
-}
-
-/// "Check that it works": one tap sends a sample alert about 3 seconds later.
-private struct TestAlertSection: View {
-    @Environment(\.look) private var look
-    @Environment(AppModel.self) private var model
-    @State private var result: Bool?
-
-    var body: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(W("test.title")).font(.subheadline.weight(.semibold))
-                Text(W("phone.alerts.sampleSoon"))
-                    .font(.footnote).foregroundStyle(.secondary)
-                Button {
-                    Task { result = await send() }
-                } label: {
-                    Text(W("settings.testAlert"))
-                        .font(.footnote.weight(.bold))
-                        .padding(.horizontal, 14).padding(.vertical, 12)
-                        .frame(minHeight: 44)
-                        .background(Capsule().fill(look.palette.btn))
-                        .foregroundStyle(look.palette.onBtn)
-                }
-                .buttonStyle(.plain)
-                if let result {
-                    Text(result ? W("phone.alerts.testComing") : W("phone.alerts.notAllowedIphone"))
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-            }
-        }
-    }
-
-    private func send() async -> Bool { await sendSampleAlert(model: model) }
 }
 
 /// Set for all prayers: one level and an optional early reminder, applied to the five prayers.
@@ -546,7 +534,7 @@ private struct EachPrayerSection: View {
     @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     @Binding var justSet: Prayer?
-    @State private var sheetPrayer: Prayer?
+    @State private var demoOpened = false
     @Environment(\.look) private var look
 
     var body: some View {
@@ -571,7 +559,7 @@ private struct EachPrayerSection: View {
                 row(name: prayer.name(model.naming), mode: mode, lead: chip.lead, rest: chip.rest,
                     open: { path.append(.prayer(prayer)) },
                     control: {
-                        Button { sheetPrayer = prayer } label: {
+                        Button { path.append(.choose(prayer)) } label: {
                             HStack(spacing: 4) {
                                 Text(model.prefs.alertChoice(prayer).word).font(.subheadline.weight(.semibold))
                                 Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
@@ -595,6 +583,7 @@ private struct EachPrayerSection: View {
                 control: {
                     AlertModePicker(name: friday, modes: AlertMode.allCases, value: fridayMode, pick: { applyFridayMode($0, model: model) })
                 })
+            .id("fridayRow")
             HeadsUpPicker()
             Button { path.append(.words) } label: {
                 HStack {
@@ -611,28 +600,32 @@ private struct EachPrayerSection: View {
             Text(W("phone.alerts.pickOff"))
         }
         .onAppear {
-            if ProcessInfo.processInfo.arguments.contains("-alerts-sheet") { sheetPrayer = .asr }
-        }
-        .sheet(item: $sheetPrayer) { prayer in
-            PrayerChoiceSheet(prayer: prayer) { new in
-                let was = model.prefs.alertMode(prayer)
-                applyAlertChoice(new, prayer, model: model)
-                withAnimation { justSet = (new == .alarm && was != .alarm) ? prayer : nil }
-            }
-            .presentationDetents([.fraction(0.8), .large])
+            // Screenshots: -alerts-sheet opens Asar's choice page, once.
+            if !demoOpened && ProcessInfo.processInfo.arguments.contains("-alerts-sheet") { demoOpened = true; path.append(.choose(.asr)) }
         }
     }
 
     private func row<Control: View>(name: String, mode: AlertMode, lead: String, rest: String,
                      open: @escaping () -> Void, @ViewBuilder control: () -> Control) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(name).foregroundStyle(.primary)
-                    if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            // Name and control share a line only when the name fits on one line.
+            // Otherwise (long name like "Jumaat, leave for the masjid", Malay or
+            // Indonesian words, big text) the control drops under the name, so the
+            // name is never squeezed into a narrow column.
+            let label = VStack(alignment: .leading, spacing: 2) {
+                Text(name).foregroundStyle(.primary)
+                if mode == .off { Text(W("common.off")).font(.footnote).foregroundStyle(.secondary) }
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    label.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    control()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                control()
+                VStack(alignment: .leading, spacing: 8) {
+                    label.frame(maxWidth: .infinity, alignment: .leading)
+                    control().frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if mode != .off {
                 Button(action: open) {
@@ -730,7 +723,7 @@ private struct NextAlarmSection: View {
 
     private var alarmNote: String {
         if #available(iOS 26.0, *) {
-            return "An alarm rings even in Silent mode and Focus, like the Clock app. Tap Stop to end it. Snooze 5 min rings it once more in 5 minutes."
+            return Device.words("An alarm rings even in Silent mode and Focus, like the Clock app. Tap Stop to end it. Snooze 5 min rings it once more in 5 minutes.")
         }
         return W("phone.alerts.alarmAsNotification")
     }
@@ -1318,6 +1311,12 @@ private struct CheckPhonePage: View {
         let notifyCount = Prayer.obligatory.filter { model.prefs.alertMode($0) == .notify }.count
         Form {
             Section {
+                TestStep()
+            }.lookRows(look)
+            if NotificationScheduler.plannedUntil != nil {
+                Section { RunwayRow() }.lookRows(look)
+            }
+            Section {
                 switch notifications {
                 case .authorized, .provisional, .ephemeral:
                     CheckRow(ok: true, title: W("alerts.allowed"))
@@ -1383,7 +1382,7 @@ private struct CheckPhonePage: View {
     }
 
     private func currentAlarmAccess() -> AlarmAccess {
-        #if canImport(AlarmKit)
+        #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             switch AlarmManager.shared.authorizationState {
             case .authorized: return .allowed
@@ -1397,7 +1396,7 @@ private struct CheckPhonePage: View {
     }
 
     private func requestAlarms() async {
-        #if canImport(AlarmKit)
+        #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             _ = try? await AlarmManager.shared.requestAuthorization()
         }
@@ -1534,6 +1533,33 @@ private struct AwayReminderSection: View {
 }
 
 
+/// "Before time ends": one quiet reminder per prayer, Off until chosen.
+private struct EndReminderSection: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Section {
+            ForEach(EndReminder.prayers) { prayer in
+                Picker(prayer.name(model.naming), selection: Binding(
+                    get: { model.prefs.endMinutes[prayer.rawValue] ?? 0 },
+                    set: { m in
+                        model.prefs.endMinutes[prayer.rawValue] = m
+                        if m > 0 { Task { await askForAlerts() } }
+                    })) {
+                    Text(W("common.off")).tag(0)
+                    ForEach(EndReminder.choices(for: prayer), id: \.self) { m in
+                        Text(prayer == .isha ? W("alerts.endBeforeSubuh", ["name": Prayer.fajr.name(model.naming)]) : W("early.min", ["n": m])).tag(m)
+                    }
+                }
+                .pickerStyle(.menu)
+            }
+        } header: {
+            Text(W("alerts.endReminder"))
+        } footer: {
+            Text(W("alerts.endReminderSub"))
+        }
+    }
+}
+
 /// Switches in Calm Gold use the light gold fill, not the deep gold used for small words.
 private struct LookSwitch: ViewModifier {
     @Environment(\.look) private var look
@@ -1544,4 +1570,92 @@ private struct LookSwitch: ViewModifier {
 
 private extension View {
     func lookSwitch() -> some View { modifier(LookSwitch()) }
+}
+
+// MARK: - The real test and the runway
+
+/// Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix.
+private struct TestStep: View {
+    @Environment(\.look) private var look
+    @Environment(AppModel.self) private var model
+    /// nil before the test, true once it is on its way, false when the phone does not allow alerts.
+    @State private var sent: Bool?
+    @State private var saw: Bool?
+    @State private var heard: Bool?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(W("alerts.nfStep1")).font(.subheadline.weight(.semibold))
+            Text(W("alerts.nfStep1Sub")).font(.footnote).foregroundStyle(.secondary)
+            Button {
+                saw = nil; heard = nil
+                Task { sent = await sendSampleAlert(model: model) }
+            } label: {
+                Text(W("settings.testAlert"))
+                    .font(.footnote.weight(.bold))
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .frame(minHeight: 44)
+                    .background(Capsule().fill(look.palette.btn))
+                    .foregroundStyle(look.palette.onBtn)
+            }
+            .buttonStyle(.plain)
+            if sent == false {
+                CheckRow(ok: false, title: W("phone.alerts.notAllowedIphone"))
+            }
+            if sent == true {
+                question(W("alerts.nfDidSee"), answer: $saw)
+                if saw == false {
+                    CheckRow(ok: false, title: W("alerts.nfNoBanner"))
+                }
+                if saw == true {
+                    question(W("alerts.nfDidHear"), answer: $heard)
+                }
+                if heard == true {
+                    CheckRow(ok: true, title: W("alerts.nfAllGood"))
+                }
+                if heard == false {
+                    CheckRow(ok: false, title: W("alerts.nfNoSound"),
+                             button: W("alerts.nfMakeAlarm", ["name": Prayer.fajr.name(model.naming)])) {
+                        applyAlertMode(.alarm, .fajr, model: model)
+                    }
+                }
+            }
+        }
+    }
+
+    private func question(_ text: String, answer: Binding<Bool?>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(text).font(.body.weight(.semibold))
+            HStack(spacing: 8) {
+                choice(W("alerts.nfYes"), on: answer.wrappedValue == true) { answer.wrappedValue = true }
+                choice(W("alerts.nfNo"), on: answer.wrappedValue == false) { answer.wrappedValue = false }
+            }
+        }
+        .padding(.top, 6)
+    }
+
+    private func choice(_ title: String, on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.footnote.weight(.bold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Capsule().fill(on ? look.palette.btn : Color.secondary.opacity(0.15)))
+                .foregroundStyle(on ? look.palette.onBtn : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// How far ahead the phone has alerts waiting. iPhone holds 64 and has no background refresh, so
+/// this is the honest answer to "will they stop?".
+private struct RunwayRow: View {
+    var body: some View {
+        if let until = NotificationScheduler.plannedUntil {
+            let low = until.timeIntervalSinceNow < 2 * 86_400
+            let date = until.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+            CheckRow(ok: !low, title: W("alerts.nfRunway", ["date": date]),
+                     detail: low ? W("alerts.nfRunwayLow") : W("alerts.nfRunwayOk"))
+        }
+    }
 }

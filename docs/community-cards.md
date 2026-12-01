@@ -1,7 +1,7 @@
 # Barakah Picks, our community cards and their rules
 
 Barakah Picks is not a normal ad. Prayer Times Asia never shows Google, Facebook,
-Instagram or any other outside ads, so nobody else decides what shows up next to your
+Instagram or any other ads, so nobody else decides what shows up next to your
 salah. Instead there is one small card that we fill ourselves, with our own services
 and, from time to time, a halal Muslim business or cause we checked by hand. It is safe
 for the whole family. Agreed by Ustaz Aarif Raziff on 17 November 2026.

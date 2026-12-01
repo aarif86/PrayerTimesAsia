@@ -46,13 +46,7 @@ struct TodayView: View {
             LookBackdrop(sky: sky)
             // Fill the screen when it all fits; otherwise (small phones, Show more
             // open, bigger text) scroll. Every look follows the web app's layout.
-            ViewThatFits(in: .vertical) {
-                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
-                ScrollView {
-                    v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
-                }
-                .scrollIndicators(.hidden)
-            }
+            pageForDevice(now: now, day: day, shown: shown, current: current, next: next)
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .top) {
@@ -99,6 +93,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             PrayerList(day: shown, now: now,
                        current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
@@ -266,6 +261,7 @@ struct TodayView: View {
             topBar(now)
             if model.showAlertsPrompt { alertsPrompt }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             dateHeader(shown)
             dial(now: now, shown: shown, current: current, next: next)
@@ -489,6 +485,7 @@ struct TodayView: View {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
             .padding(.horizontal, Theme.gutter)
@@ -597,6 +594,7 @@ struct TodayView: View {
             if model.showAlertsPrompt { alertsPrompt }
             prayerHadith(next)
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             sunDayNavigator(shown)
@@ -643,6 +641,7 @@ struct TodayView: View {
                 if model.showAlertsPrompt { alertsPrompt }
                 prayerHadith(next)
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 sunDayNavigator(shown)
@@ -1156,8 +1155,12 @@ private struct PrayerList: View {
             withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
         }
         .sensoryFeedback(.success, trigger: prayed) { _, new in new }
+        .madeUpMenu(prayer, time, enabled: trackable, model: model)
         .accessibilityAction(named: prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark")) {
             if trackable { model.togglePrayed(prayer, on: time) }
+        }
+        .accessibilityAction(named: W("phone.tracker.madeUp")) {
+            if trackable { model.toggleMadeUp(prayer, on: time) }
         }
         .background {
             if isCurrent {
@@ -1219,6 +1222,10 @@ private struct PrayerMark: View {
                 Button { withAnimation(.snappy) { model.togglePrayed(prayer, on: time) } } label: {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
+                }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
                 }
             }
         } label: {
@@ -1335,6 +1342,10 @@ private struct PrayerBand: View {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
                 }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
+                }
             }
         } label: {
             HStack(alignment: .center, spacing: 8) {
@@ -1426,6 +1437,7 @@ private struct TodayNotes: View {
     let now: Date
 
     var body: some View {
+        TourTip()
         LongDaysNote(now: now)
         SourceAwayNote()
         SelangorNote(now: now)
@@ -1440,6 +1452,38 @@ private struct TodayNotes: View {
     private func quiet(_ text: String) -> some View {
         Text(text).font(.footnote).foregroundStyle(Theme.accentText)
             .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
+}
+
+/// "New here? Take the quick tour": a small one-time nudge on the first 3 days, never forced.
+private struct TourTip: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.tourTipDue {
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "lightbulb.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(W("tour.tipTitle")).font(.headline)
+                        Text(W("tour.tipSub")).font(.subheadline).opacity(0.85).fixedSize(horizontal: false, vertical: true)
+                        Button { model.showTourRequest = true } label: {
+                            Text(W("tour.tipGo")).font(.footnote.weight(.bold))
+                                .padding(.horizontal, 14).frame(minHeight: 44)
+                                .background(Capsule().fill(Theme.accent)).foregroundStyle(.black.opacity(0.85))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeTourTip() } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(W("tour.tipClose"))
+                }
+            }
+            .onAppear { model.countTourTip() }
+        }
     }
 }
 
@@ -1529,6 +1573,41 @@ private struct SelangorNote: View {
                 }
             }
         }
+    }
+}
+
+/// The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the
+/// Location card). The "Date looks a day off?" fix now lives in the Calendar sheet.
+private struct WrongPlaceLines: View {
+    @Environment(AppModel.self) private var model
+    @State private var showPlaces = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let city = model.cityNotice {
+                HStack(spacing: 0) {
+                    Button { model.dismissCityNotice(); showPlaces = true } label: {
+                        Text(W("places.nowIn", ["place": city]))
+                            .font(.footnote).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    Button { model.dismissCityNotice() } label: {
+                        Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                            .frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(W("common.dismiss"))
+                }
+                .padding(.leading, 14)
+                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .transition(.opacity)
+                .task(id: city) {
+                    try? await Task.sleep(for: .seconds(10))
+                    withAnimation(.easeOut(duration: 0.6)) { if model.cityNotice == city { model.dismissCityNotice() } }
+                }
+            }
+        }
+        .sheet(isPresented: $showPlaces) { PlacesView() }
     }
 }
 
@@ -1649,6 +1728,103 @@ extension TodayView {
         V12Type.font(size, weight, display: display, typeSize)
     }
 
+    /// A phone shows one page that fits the screen or scrolls. A wide Mac window shows
+    /// the dial and the notes on the left and the day's times on the right, like a Mac
+    /// app would, and keeps the one column looks to a comfortable width.
+    @ViewBuilder
+    func pageForDevice(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        #if targetEnvironment(macCatalyst)
+        macPage(now: now, day: day, shown: shown, current: current, next: next)
+        #else
+        ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+                .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
+                    // Pull down to look for your location again.
+                    guard v.translation.height > 110, abs(v.translation.width) < v.translation.height / 2 else { return }
+                    model.recheckLocation()
+                })
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        }
+        #endif
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func macPage(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> AnyView {
+        let phone = AnyView(ViewThatFits(in: .vertical) {
+            v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: true)
+            ScrollView {
+                v12Page(now: now, day: day, shown: shown, current: current, next: next, fill: false)
+            }
+            .refreshable { model.recheckLocation() }
+            .scrollIndicators(.hidden)
+        })
+        let twoPart = lookStyle != .bands && lookStyle != .simple
+        let column: CGFloat = lookStyle == .bands ? 820 : (lookStyle == .simple ? 560 : 640)
+        return AnyView(GeometryReader { geo in
+            if twoPart && geo.size.width >= 620 {
+                AnyView(macTwoPart(now: now, day: day, shown: shown, current: current, next: next))
+            } else {
+                AnyView(phone.frame(maxWidth: column).frame(maxWidth: .infinity))
+            }
+        })
+    }
+    #endif
+
+    #if targetEnvironment(macCatalyst)
+    private func macTwoPart(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?) -> some View {
+        HStack(alignment: .top, spacing: 20) {
+            ScrollView {
+                VStack(spacing: 10) {
+                    v12TopBar(now)
+                    AnyView(v12Hero(now: now, day: day, current: current, next: next))
+                    if model.showAlertsPrompt { alertsPrompt }
+                    prayerHadith(next)
+                    if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                    if dayOffset == 0 { TodayNotes(now: now) }
+                    if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
+                }
+                .padding(.bottom, 16)
+            }
+            .scrollIndicators(.hidden)
+            .frame(width: 390)
+
+            VStack(alignment: .leading, spacing: 8) {
+                v12DayNav(shown)
+                ScrollView {
+                    VStack(spacing: 10) {
+                        V12List(look: lookStyle, day: shown, now: now,
+                                current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                                next: dayOffset == 0 ? next : nil,
+                                showMore: $showMore,
+                                onSwipe: { step in withAnimation(.snappy) { dayOffset += step } })
+                        // A Mac window has the room for the month, with the Hijri day under
+                        // each date. Click a day to see its times above.
+                        HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days } })
+                            .padding(14)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
+                        if dayOffset == 0 { ReviewLine(now: now) }
+                        if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                V12SourceLine(day: shown, look: lookStyle).frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: 640)
+        }
+        .foregroundStyle(pal.tx)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.gutter)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+    }
+    #endif
+
     func v12Page(now: Date, day: PrayerDay, shown: PrayerDay, current: Moment?, next: Moment?, fill: Bool) -> AnyView {
         if lookStyle == .bands {
             return AnyView(v12Bands(now: now, shown: shown, current: current, next: next, fill: fill))
@@ -1665,6 +1841,7 @@ extension TodayView {
             if model.showAlertsPrompt { alertsPrompt }
             if lookStyle != .simple { prayerHadith(next) }
             if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             v12DayNav(shown)
@@ -1836,61 +2013,60 @@ extension TodayView {
         .accessibilityLabel(W("phone.a11y.changeLocation", ["place": name]))
     }
 
-    /// The alarm clock, with the next alarm's time when one is set.
+    /// The alarm clock: a plain circle, and a lit circle (the look's colour) when an alarm is set. Opens Alerts and alarms.
     private func v12WakeChip(_ now: Date) -> some View {
         let next = model.nextWakeUp(after: now)
         let fajr = Prayer.fajr.name(model.naming)
+        let shape = v12Shape(22)
         return Button { model.openAlerts() } label: {
-            HStack(spacing: 5) {
-                Image(systemName: next == nil ? "alarm" : "alarm.fill").font(.system(size: next == nil ? 19 : 15, weight: .medium))
-                if let next {
-                    Text(model.formatted(next.date).replacingOccurrences(of: " AM", with: "").replacingOccurrences(of: " PM", with: ""))
-                        .font(vf(15, .semibold)).monospacedDigit()
+            ZStack {
+                if next == nil {
+                    v12Chip(22)
+                } else {
+                    shape.fill(pal.accent.opacity(0.16))
+                    shape.strokeBorder(pal.accent, lineWidth: 2.5)
                 }
+                Image(systemName: next == nil ? "alarm" : "alarm.fill").font(.system(size: next == nil ? 19 : 17, weight: .medium))
+                    .foregroundStyle(next == nil ? pal.tx : pal.accent)
             }
-            .foregroundStyle(next == nil ? pal.tx : pal.accent)
-            .padding(.horizontal, next == nil ? 0 : 12)
-            .frame(minWidth: 44, minHeight: 44)
-            .background(v12Chip(22))
+            .frame(width: 44, height: 44)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(next.map { W("phone.today.nextAlarm", ["time": model.formatted($0.date)]) } ?? W("settings.alertsAlarms"))
         .accessibilityHint(W("phone.a11y.alertsHint", ["name": fajr]))
     }
 
-    /// The menu: light or dark, the five looks, and the prayer tracker.
+    /// The prayer tracker: a circle (a rounded square in Colour Bands) cut into five arcs, one per prayer,
+    /// from the top and clockwise. A prayer ticked today fills its arc; at five of five, or on a rest day,
+    /// the ring is whole and the tick lights up. No number, no miss shown. Hidden while the tracker is off.
+    @ViewBuilder
     private func v12Menu(_ now: Date) -> some View {
-        Menu {
-            Section(W("settings.appearance")) {
-                ForEach(Appearance.allCases) { a in
-                    Button { withAnimation(.easeInOut) { model.prefs.appearance = a } } label: {
-                        if a == model.prefs.appearance { Label(v12AppearanceWord(a), systemImage: "checkmark") } else { Text(v12AppearanceWord(a)) }
-                    }
-                }
-            }
-            Menu {
-                ForEach(TodayStyle.looks) { style in
-                    Button { withAnimation(.snappy) { model.prefs.todayStyle = style } } label: {
-                        if style == model.prefs.todayStyle { Label(style.label, systemImage: "checkmark") } else { Text(style.label) }
-                    }
-                }
-            } label: {
-                Label(W("settings.lookFeel"), systemImage: "paintpalette")
-            }
+        if model.prefs.trackerEnabled {
+            let prayers: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
+            let rest = model.isExcused(now)
+            let done = prayers.map { rest || model.isPrayed($0, on: now) }
+            let count = done.filter { $0 }.count
+            let all = count == prayers.count
+            let square = lookStyle == .bands
+            let word = model.trackerPaused ? W("today.trackerPaused").trimmingCharacters(in: CharacterSet(charactersIn: ", "))
+                : rest ? W("tracker.excusedToday")
+                : W("tracker.tickedOf", ["n": count, "total": prayers.count])
             Button { showTracker = true } label: {
-                Label(W("settings.trackerOn"), systemImage: "checkmark.circle")
-                Text(v12TrackerWord(now))
-            }
-        } label: {
-            Image(systemName: "ellipsis").font(.system(size: 18, weight: .bold))
-                .foregroundStyle(pal.tx)
+                ZStack {
+                    v12Chip(22)
+                    ForEach(0..<5, id: \.self) { i in
+                        V12RingArc(square: square, index: i)
+                            .stroke(done[i] ? pal.accent : pal.tx.opacity(0.42), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    }
+                    .frame(width: 38, height: 38)
+                    Image(systemName: "checkmark").font(.system(size: 16, weight: .heavy))
+                        .foregroundStyle(all ? pal.accent : pal.tx)
+                }
                 .frame(width: 44, height: 44)
-                .background(v12Chip(22))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(W("settings.trackerOn")), \(word)")
         }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: model.prefs.todayStyle)
-        .accessibilityLabel(W("phone.a11y.menuLook", ["name": model.prefs.todayStyle.label]))
-        .accessibilityHint(W("phone.a11y.menuHint"))
     }
 
     private func v12AppearanceWord(_ a: Appearance) -> String {
@@ -1899,13 +2075,6 @@ extension TodayView {
         case .light: W("appearance.light")
         case .dark: W("appearance.dark")
         }
-    }
-
-    private func v12TrackerWord(_ now: Date) -> String {
-        if !model.prefs.trackerEnabled { return W("common.off") }
-        if model.trackerPaused { return W("today.trackerPaused") }
-        if model.isExcused(now) { return W("tracker.excusedToday") }
-        return model.streak == 1 ? W("phone.today.oneDay") : W("settings.days", ["n": model.streak])
     }
 
     // MARK: Date
@@ -1964,6 +2133,7 @@ extension TodayView {
                 }
                 if model.showAlertsPrompt { alertsPrompt }
                 if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                WrongPlaceLines()
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
@@ -2492,11 +2662,29 @@ private struct V12List: View {
             withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
         }
         .sensoryFeedback(.success, trigger: prayed) { _, new in new }
+        .madeUpMenu(prayer, time, enabled: trackable, model: model)
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark")) {
             if trackable { model.togglePrayed(prayer, on: time) }
         }
+        .accessibilityAction(named: W("phone.tracker.madeUp")) {
+            if trackable { model.toggleMadeUp(prayer, on: time) }
+        }
         .accessibilityValue(isCurrent ? "now" : "")
+        #if targetEnvironment(macCatalyst)
+        // Mouse manners: the row lights up under the pointer, and a right click offers
+        // what a click or the bell would do.
+        .modifier(MacHover(corner: 12))
+        .contextMenu {
+            if trackable {
+                Button(prayed ? "Mark as not prayed" : "Mark as prayed", systemImage: prayed ? "circle" : "checkmark.circle") {
+                    withAnimation(.snappy) { model.togglePrayed(prayer, on: time) }
+                }
+                Divider()
+            }
+            AlertMenuItems(prayer: prayer)
+        }
+        #endif
     }
 
     private func bell(_ prayer: Prayer, _ mode: AlertMode) -> some View {
@@ -2602,21 +2790,16 @@ private struct V12SourceLine: View {
     let look: TodayStyle
     @State private var showSanad = false
 
-    private var authority: String? {
-        switch day.grade {
-        case .official: model.officialSource?.authority ?? model.method.shortName
-        case .masjid, .community: day.mosqueName
-        default: model.method.shortName
-        }
-    }
-
     var body: some View {
         let p = look.palette
         let size: CGFloat = look == .bands ? 13 : 15
         Button { showSanad = true } label: {
-            (Text(model.timeKind(day).title).bold().foregroundColor(look == .bands ? p.tx2 : p.accent)
-                + Text(authority.map { " · \($0)" } ?? "")
-                + Text(" · \(W("source.grade")) \(day.grade.rawValue)"))
+            VStack(spacing: 2) {
+                Text(model.sourceLine(day))
+                ForEach(model.nudgeNotes(day), id: \.self) { note in
+                    Text(note).fontWeight(.semibold).foregroundColor(look == .bands ? p.tx2 : p.accent)
+                }
+            }
                 .font(V12Type.font(size, .regular, display: false, min(typeSize, .accessibility2)))
                 .foregroundStyle(look == .bands ? p.tx2 : p.tx3)
                 .multilineTextAlignment(look == .bands ? .leading : .center)
@@ -2670,6 +2853,10 @@ private struct V12Band: View {
                 Button { withAnimation(.snappy) { model.togglePrayed(prayer, on: time) } } label: {
                     Label(prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark"),
                           systemImage: prayed ? "xmark.circle" : "checkmark.circle")
+                }
+                Button { withAnimation(.snappy) { model.toggleMadeUp(prayer, on: time) } } label: {
+                    Label(model.isMadeUp(prayer, on: time) ? W("phone.tracker.madeUpUndo") : W("phone.tracker.madeUp"),
+                          systemImage: "arrow.counterclockwise.circle")
                 }
             }
         } label: {
@@ -2762,5 +2949,35 @@ private extension View {
     /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
     func iftarGlow(_ on: Bool) -> some View {
         self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
+    }
+}
+
+/// One of the tracker's five arcs. Round: 72 degree pieces with a small gap. Colour Bands: the same cut along a
+/// rounded square, starting at the top middle and going clockwise.
+struct V12RingArc: Shape {
+    var square: Bool
+    var index: Int
+    func path(in rect: CGRect) -> Path {
+        var whole = Path()
+        if square {
+            let r = min(rect.width, rect.height) * 0.29
+            let l = rect.minX, t = rect.minY, rt = rect.maxX, b = rect.maxY
+            whole.move(to: CGPoint(x: rect.midX, y: t))
+            whole.addLine(to: CGPoint(x: rt - r, y: t))
+            whole.addArc(center: CGPoint(x: rt - r, y: t + r), radius: r, startAngle: .degrees(-90), endAngle: .degrees(0), clockwise: false)
+            whole.addLine(to: CGPoint(x: rt, y: b - r))
+            whole.addArc(center: CGPoint(x: rt - r, y: b - r), radius: r, startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
+            whole.addLine(to: CGPoint(x: l + r, y: b))
+            whole.addArc(center: CGPoint(x: l + r, y: b - r), radius: r, startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
+            whole.addLine(to: CGPoint(x: l, y: t + r))
+            whole.addArc(center: CGPoint(x: l + r, y: t + r), radius: r, startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+            whole.addLine(to: CGPoint(x: rect.midX, y: t))
+            return whole.trimmedPath(from: CGFloat(index) * 0.2 + 0.03, to: CGFloat(index) * 0.2 + 0.17)
+        }
+        let gap = 9.0
+        let start = -90.0 + Double(index) * 72 + gap / 2
+        whole.addArc(center: CGPoint(x: rect.midX, y: rect.midY), radius: min(rect.width, rect.height) / 2,
+                     startAngle: .degrees(start), endAngle: .degrees(start + 72 - gap), clockwise: false)
+        return whole
     }
 }

@@ -68,6 +68,7 @@ object WidgetUpdater {
         runCatching { CurrentPrayerWidget().updateAll(context) }
         runCatching { DayBarWidget().updateAll(context) }
         runCatching { HijriCalendarWidget().updateAll(context) }
+        runCatching { WatchSender.send(context) }
     }
 }
 

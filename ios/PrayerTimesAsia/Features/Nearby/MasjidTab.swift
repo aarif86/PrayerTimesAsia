@@ -96,23 +96,7 @@ struct NearbyView: View {
             TimelineView(.periodic(from: .now, by: 300)) { context in
                 let now = context.date
                 let list = visible(at: now)
-                GeometryReader { geo in
-                    let total = geo.size.height
-                    let committed = sheetHeight(stop, total: total)
-                    ZStack(alignment: .bottom) {
-                        VStack(spacing: 0) {
-                            map(list).frame(height: max(total - committed + overlap, 140))
-                            Spacer(minLength: 0)
-                        }
-                        .animation(.snappy, value: stopRaw)
-                        // The drag lives inside this little holder, so moving the panel never rebuilds the map.
-                        SheetDragHost(committed: committed,
-                                      minHeight: sheetHeight(.small, total: total),
-                                      maxHeight: sheetHeight(.large, total: total)) { live, drag in
-                            sheet(list: list, now: now, height: live, total: total, drag: drag)
-                        }
-                    }
-                }
+                layout(list: list, now: now)
             }
             .background(SkyNow())
             .navigationTitle(W("masjid.title"))
@@ -238,6 +222,41 @@ struct NearbyView: View {
     }
 
     // MARK: Map
+
+    /// Phone: the map on top and the list sheet riding up over it. Mac: the list down
+    /// the left and the map filling the rest of the window, the way Maps does it.
+    @ViewBuilder
+    private func layout(list: [PrayerSpace], now: Date) -> some View {
+        #if targetEnvironment(macCatalyst)
+        HStack(spacing: 0) {
+            ScrollView {
+                content(list: list, now: now)
+                    .padding(.vertical, 14)
+            }
+            .frame(width: 400)
+            .background(.regularMaterial)
+            map(list)
+        }
+        #else
+        GeometryReader { geo in
+            let total = geo.size.height
+            let committed = sheetHeight(stop, total: total)
+            ZStack(alignment: .bottom) {
+                VStack(spacing: 0) {
+                    map(list).frame(height: max(total - committed + overlap, 140))
+                    Spacer(minLength: 0)
+                }
+                .animation(.snappy, value: stopRaw)
+                // The drag lives inside this little holder, so moving the panel never rebuilds the map.
+                SheetDragHost(committed: committed,
+                              minHeight: sheetHeight(.small, total: total),
+                              maxHeight: sheetHeight(.large, total: total)) { live, drag in
+                    sheet(list: list, now: now, height: live, total: total, drag: drag)
+                }
+            }
+        }
+        #endif
+    }
 
     @ViewBuilder
     private func map(_ list: [PrayerSpace]) -> some View {

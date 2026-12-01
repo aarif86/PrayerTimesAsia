@@ -260,6 +260,8 @@ data class Preferences(
     val namingOverride: NamingStyle? = null,
     val use24Hour: Boolean = false,
     val hijriAdjustment: Int = 0,
+    /** "Match my masjid": minutes by prayer name, only used where times are calculated on the phone (Nudge.kt). */
+    val prayerNudge: Map<String, Int> = emptyMap(),
 
     // New installs are told when each prayer begins; alerts only go out once the phone allows them.
     val notificationsEnabled: Boolean = true,
@@ -269,14 +271,18 @@ data class Preferences(
     /** Early reminder when the phone is away from the confirmed home (AwayReminder.kt). On by default, 1 hour, Fajr off. */
     val awayReminder: Boolean = true,
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
+    /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (EndReminder.kt). */
+    val endMinutes: Map<String, Int> = EndReminder.DEFAULT_MINUTES,
     /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings. */
     val azanSound: Boolean = true,
     /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
     val quietPrayers: Set<Prayer> = emptySet(),
     /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
     val azanFull: Boolean = false,
-    /** Which azan voice plays (app Azan.kt). Falls back to the first voice in the app. */
-    val azanVoice: String = "asim",
+    /** Which azan voice plays (app Azan.kt). Defaults to Al-Aqsa. */
+    val azanVoice: String = "aqsa",
+    /** Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done. */
+    val azanAqsaDefault: Boolean = true,
 
     val musafirThresholdKm: Double = 81.0,
     /** Pinned JAKIM zone; null = nearest to where you are. */
@@ -303,6 +309,14 @@ data class Preferences(
     val excusedDays: Set<String> = emptySet(),
     /** "yyyy-MM-dd" the tracker was paused (haid, nifas, illness); every day from then until the pause ends counts as excused. */
     val trackerPausedSince: String? = null,
+    /** Prayers on a day that were made up (qada), a subset of [prayedLog]. They count like any tick and are drawn dashed. */
+    val madeUpLog: Map<String, Set<Prayer>> = emptyMap(),
+    /** Rug threads from days older than the kept history, so the collection never shrinks. See [Rugs]. */
+    val rugArchived: Int = 0,
+    /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
+    val ramadanPicks: Map<String, String> = emptyMap(),
+    /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
+    val ramadanEarned: Map<String, String> = emptyMap(),
 
     /** Subuh wake-up alarm; null = off. */
     val wakeUp: WakeUpTiming? = null,
@@ -381,6 +395,10 @@ data class Preferences(
      * so testers set up before the guide came see it once too.
      */
     val guideShown: Boolean? = null,
+    /** The "Take the quick tour" tip on the Prayer screen: counted on up to 3 separate days, then never again. Days are yyyy-MM-dd. */
+    val tourTipDays: Int = 0,
+    val tourTipDay: String = "",
+    val tourTipClosedDay: String = "",
     /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
     val jumuahReminderMinutes: Int = 0,
     /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */
@@ -436,12 +454,17 @@ data class Preferences(
 
     companion object {
         fun decode(text: String?): Preferences =
-            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
+            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it).moveAsimToAqsa(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
 
         /** Saved settings without the alerts choice come from before it defaulted to on: keep them Off. */
         private fun Preferences.keepOldAlertChoice(text: String): Preferences =
             if (runCatching { (CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).containsKey("notificationsEnabled") }.getOrDefault(true)) this
             else copy(notificationsEnabled = false)
+
+        /** One time: saved settings from before the move that are still on Asim go to Al-Aqsa. A pick made later sticks. */
+        private fun Preferences.moveAsimToAqsa(text: String): Preferences =
+            if (azanVoice == "asim" && runCatching { !(CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).containsKey("azanAqsaDefault") }.getOrDefault(false)) copy(azanVoice = "aqsa")
+            else this
 
         /** Times of day must be real ones and the Jumaat reminder one of the choices. */
         private fun Preferences.sane(): Preferences = copy(
@@ -453,6 +476,7 @@ data class Preferences(
             ishaAlarm = ishaAlarm.takeIf { it != PrayerAlarmTiming.END_MINUS_30 },
             tarawihRakaat = tarawihRakaat?.takeIf { it in Tarawih.CHOICES },
             awayMinutes = AwayReminder.clean(awayMinutes),
+            endMinutes = EndReminder.clean(endMinutes),
         )
     }
 }

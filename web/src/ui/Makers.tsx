@@ -9,7 +9,7 @@ import { tr } from '../core/appWords'
 /**
  * The app is free and built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with Nasar Digital (Nasar Pte Ltd).
  * The cards are our own services and, from time to time, a hand picked halal
- * sponsor for the user's country (data/community-cards.json). No outside ads,
+ * sponsor for the user's country (data/community-cards.json). No ads,
  * nothing tracked: each card just opens the website (Makers.swift).
  */
 /** The name of the card space. One place to change it (Makers.swift and Makers.kt have the same). */
@@ -60,9 +60,11 @@ export function MakersAbout({ placement, country }: { placement: string; country
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '8px' }}>
       <Hadith id="fixedTimes" tag="Al Quran" />
       <h3 class="display" style={{ fontSize: '26px', fontWeight: 700, margin: 0 }}>{tr('makers.title')}</h3>
-      <p class="secondary" style={{ margin: 0 }}>
+      <p class="secondary" style={{ margin: 0, whiteSpace: 'pre-line' }}>
         {tr('makers.body')}
       </p>
+      <a href="https://prayertimes.asia/why.html" target="_blank" rel="noopener noreferrer"
+        class="accent-text">{tr('makers.readWhy')}</a>
       {ourCards(country, new Date()).map((c) => <MakersCard card={c} placement={placement} />)}
     </div>
   )

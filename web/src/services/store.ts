@@ -8,14 +8,16 @@ import { formatHijriDate, gregorianFromHijri, type HijriDate } from '../core/hij
 import { MISSED, type FastMark } from '../core/ramadanContent'
 import { endPauseLinked, fastMarkFor, pauseLinked, setFastLinked, toggleExcusedLinked } from '../core/womensDays'
 import { BUNDLED_CALENDAR, withBundled } from '../core/bundledCalendar'
-import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, seasonFor, type CivilDay, type Season } from '../core/season'
+import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, parseCivil, previewShift, publishedHijri, ramadanDays, seasonFor, type CivilDay, type Season } from '../core/season'
 import { masjidProfile, MY_MASJID_RADIUS_KM, parseMasjidLink, type MasjidLink } from '../core/masjidLink'
 import { methodWithId, type CalculationMethod } from '../core/methods'
 import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
+import { countRamadanDays, dayThreads, RAMADAN_REQUIRED_DAYS, ramadanGrant, ramadanPickLocked, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
+import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
 import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
@@ -58,6 +60,9 @@ class AppStore {
   demo: Demo | null
   gpsPlace: Place | null = null
   gpsStatus: GpsStatus = 'idle'
+  /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+  cityNotice: { name: string; at: number } | null = null
+  private noticeBase: Place | null = null
   tab: Tab = 'today'
   showJourney = false
   mosques: MosqueDataset = { version: 1, licence: 'CC-BY-4.0', mosques: [] }
@@ -81,7 +86,7 @@ class AppStore {
     this.calendar = withBundled(c)
     // Open on the last place GPS found, so the times show at once instead of
     // "Finding where you are" while the browser gets a fresh fix.
-    if (!this.demo) this.gpsPlace = readJSON<Place>(LAST_GPS_KEY)
+    if (!this.demo) { this.gpsPlace = readJSON<Place>(LAST_GPS_KEY); this.noticeBase = this.prefs.useGPS ? this.gpsPlace : this.prefs.manualPlace }
     if (this.demo && new URLSearchParams(location.search).get('masjid') === 'link') this.pendingMasjid = DEMO_MASJID
     if (typeof location !== 'undefined' && !this.demo) {
       this.readMasjidLink()
@@ -177,6 +182,8 @@ class AppStore {
 
   /** Counts separate days the app was opened, on this device only (for the one gentle note card). */
   countOpenDay(): void {
+    // Also the moment to hand over a Ramadan rug earned while the tracker was closed.
+    if (this.prefs.hasOnboarded) this.settleRamadanRug()
     if (this.demo || !this.prefs.hasOnboarded) return
     const d = new Date(), key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
     if (this.prefs.lastOpenDay === key) return
@@ -308,6 +315,15 @@ class AppStore {
     return place ? officialSourceFor(place, this.method, this.prefs.jakimZoneOverride) : null
   }
 
+  /** Whether "Match my masjid" applies here: only where the times are worked out on the device. */
+  get nudgeAvailable(): boolean {
+    const place = this.activePlace
+    if (!place || this.officialSource) return false
+    const mosque = mosqueNear(this.mosques, place.coordinates)
+    if (this.isMethodAutomatic && mosque && mosqueMethod(mosque)) return false
+    return nudgeAllowed(timeKind(this.method.id === 'ummalqura' ? 'A' : 'D', false, this.method))
+  }
+
   /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
   timeKindOf(day: PrayerDay): TimeKind {
     return timeKind(day.grade, day.grade === 'A' && day.officialSource != null, this.method)
@@ -381,6 +397,8 @@ class AppStore {
     } else {
       result = { ...computed, grade: this.method.id === 'ummalqura' ? 'A' : 'D' }
     }
+    // "Match my masjid": only on times worked out on this device, never on a published timetable.
+    if (nudgeAllowed(this.timeKindOf(result))) result = applyNudges(result, this.prefs.prayerNudge)
     // Jamaah: your own masjid first, else a published masjid profile here.
     const mine = this.myMasjidHere
     const jamaahFrom = mine ? masjidProfile(mine) : mosque
@@ -511,7 +529,7 @@ class AppStore {
   }
 
   /** Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
-  imsak(day: PrayerDay): number { return day.times.fajr - 10 * 60_000 }
+  imsak(day: PrayerDay): number { return fajrAsCalculated(day) - 10 * 60_000 }
 
   /**
    * In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it.
@@ -659,7 +677,11 @@ class AppStore {
       if (!Object.keys(at).length) delete prefs.prayedAt[key]
       if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
       const keys = Object.keys(prefs.prayedLog).sort()
-      if (keys.length > 400) { delete prefs.prayedLog[keys[0]]; delete prefs.prayedAt[keys[0]] }
+      if (keys.length > 400) {
+        // A rest day stays counted through excusedDays, so only the ticks of an ordinary day move to the archive.
+        if (!prefs.excusedDays.includes(keys[0])) prefs.rugArchived += dayThreads((prefs.prayedLog[keys[0]] ?? []).filter((x) => OBLIGATORY.includes(x)).length, false)
+        delete prefs.prayedLog[keys[0]]; delete prefs.prayedAt[keys[0]]
+      }
     })
   }
 
@@ -700,6 +722,65 @@ class AppStore {
   }
 
   get trackerPaused(): boolean { return !!this.prefs.trackerPausedSince }
+
+  /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+  rugThreads(now = this.now()): number {
+    const today = this.dayKey(now)
+    const days = new Set<string>([...Object.keys(this.prefs.prayedLog), ...this.prefs.excusedDays])
+    const since = this.prefs.trackerPausedSince
+    if (since && since <= today) for (const k of daysFrom(since, today)) days.add(k)
+    let total = this.prefs.rugArchived
+    for (const k of days) { const d = this.trackerDay(k); total += dayThreads(d.prayed, d.excused) }
+    return total
+  }
+
+  /**
+   * This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+   * Null outside the stretch from mid Syaaban to the first days of Syawal.
+   */
+  ramadanRug(now = this.now()): RamadanRugState | null {
+    const s = this.season(now)
+    if (s.phase === 'none' || (s.phase === 'syawal' && (s.syawalDay ?? 99) > 7)) return null
+    const days = ramadanDays(this.civil(now), (g) => this.hijriOfCivil(g)).map(civilKey)
+    if (!days.length) return null
+    const today = this.dayKey(now)
+    const year = String(s.hijri.year)
+    const lastDay = days[days.length - 1]
+    // The pick locks from the 21st night (the evening of the 20th) and stays locked, including the last day.
+    const lockedNight = ramadanPickLocked(s.phase, s.ramadanDay)
+    return {
+      year,
+      counted: countRamadanDays(days, today, (k) => this.trackerDay(k)),
+      required: RAMADAN_REQUIRED_DAYS,
+      days,
+      lastDay,
+      ended: today >= lastDay,
+      canPick: !lockedNight,
+      pick: this.prefs.ramadanPicks[year] ?? null,
+      earned: this.prefs.ramadanEarned[year] ?? null,
+    }
+  }
+
+  pickRamadanRug(rugId: string, now = this.now()): void {
+    // The tester's "Try Ramadan" shifts the Hijri date but not the real days, so it never saves a pick.
+    if (this.isSeasonPreview) return
+    const r = this.ramadanRug(now)
+    if (!r || !r.canPick || r.earned) return
+    this.update((p) => { p.ramadanPicks[r.year] = rugId })
+  }
+
+  /** On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time. */
+  settleRamadanRug(now = this.now()): void {
+    if (this.isSeasonPreview) return
+    const r = this.ramadanRug(now)
+    const grant = r ? ramadanGrant(r) : null
+    if (r && grant) this.update((p) => { p.ramadanEarned[r.year] = grant })
+  }
+
+  /** The country rugs follow: home if it is set, otherwise where the app is now. */
+  get rugCountry(): string | null {
+    return this.prefs.home?.countryCode ?? this.activePlace?.countryCode ?? null
+  }
 
   /** Pause for haid, nifas or illness: today and every day until it's ended count as excused, so the streak waits. */
   /** In Ramadan the paused days read as "Period" in the fast record too. */
@@ -751,8 +832,24 @@ class AppStore {
     }
   }
 
+  /** "Check my location again" and pull to refresh: ask afresh, not from a saved answer. */
+  recheckLocation(): void {
+    if (this.demo || !('geolocation' in navigator)) return
+    this.gpsStatus = 'locating'
+    this.emit()
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { this.forceFix = true; this.handleFix(pos.coords.latitude, pos.coords.longitude) },
+      (err) => { this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : (this.gpsPlace ? 'ok' : 'unavailable'); this.emit() },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+  }
+
+  dismissCityNotice(): void { this.cityNotice = null; this.emit() }
+  private forceFix = false
+
   private handleFix(lat: number, lng: number): void {
-    if (this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
+    const forced = this.forceFix
+    this.forceFix = false
+    if (!forced && this.gpsPlace && Math.abs(this.gpsPlace.coordinates.latitude - lat) < 0.005 &&
       Math.abs(this.gpsPlace.coordinates.longitude - lng) < 0.005 && this.gpsStatus === 'ok') return
     const tz = deviceTimeZone()
     const city = nearestCity(lat, lng, 25)
@@ -789,6 +886,8 @@ class AppStore {
       p.useGPS = false
       if (!p.savedPlaces.some((s) => isNear(s, chosen))) p.savedPlaces = [chosen, ...p.savedPlaces].slice(0, 20)
     })
+    this.noticeBase = chosen
+    this.cityNotice = null
     this.arrived(chosen)
   }
 
@@ -804,6 +903,7 @@ class AppStore {
 
   /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
   private arrived(place: Place): void {
+    this.noticeCityChange(place)
     this.update((p) => {
       if (!p.home && place.countryCode && place.name !== 'Current location') p.home = place
       const code = place.countryCode
@@ -816,6 +916,21 @@ class AppStore {
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
       }
     })
+  }
+
+  /** One quiet line when the city changes, also inside the same country. */
+  private noticeCityChange(place: Place): void {
+    if (place.name === 'Current location') return
+    const before = this.noticeBase
+    this.noticeBase = place
+    if (!before || before.name === 'Current location') return
+    if (before.name === place.name && distanceKm(before.coordinates, place.coordinates) < 10) return
+    this.cityNotice = { name: place.name, at: Date.now() }
+  }
+
+  /** Does the local authority publish today's Hijri date? Then there is nothing to correct by hand. */
+  hijriIsPublished(ms: number): boolean {
+    return publishedHijri(this.civil(ms), this.calendar.month_starts, this.communityAuthority) != null
   }
 
   // MARK: Data
@@ -947,13 +1062,17 @@ function demoPreferences(demo: Demo): Preferences {
   }
   // ?tracker=month (a month of history) or ?tracker=paused (the same, paused two days ago).
   const tracker = q.get('tracker')
-  if (tracker === 'month' || tracker === 'paused') {
+  if (tracker === 'month' || tracker === 'paused' || tracker === 'long') {
     const pattern = [5, 5, 4, 5, 5, 3, 5, 5, 5, 2, 5, 5, 4, 5, 5, 5, 5, 4, 5, 5, 5, 3, 5, 5, 5, 5]
     for (let back = 1; back <= 30; back++) {
       const key = dayKey(now - back * 86_400_000, 'Asia/Singapore')
       if (back >= 12 && back <= 17) { p.excusedDays.push(key); continue }
       const n = pattern[back % pattern.length]
       p.prayedLog[key] = OBLIGATORY.slice(0, n)
+    }
+    if (tracker === 'long') {
+      // ?tracker=long adds two months of full days before that, so the collection has finished rugs in it.
+      for (let back = 31; back <= 100; back++) p.prayedLog[dayKey(now - back * 86_400_000, 'Asia/Singapore')] = [...OBLIGATORY]
     }
     p.prayedLog[dayKey(now, 'Asia/Singapore')] = OBLIGATORY.slice(0, 1)
     if (tracker === 'paused') p.trackerPausedSince = dayKey(now - 2 * 86_400_000, 'Asia/Singapore')

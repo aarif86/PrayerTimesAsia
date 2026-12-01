@@ -40,4 +40,11 @@ describe('Leave for Jumaat', () => {
     expect(decodePreferences({ todayStyle: 'gold' }).todayStyle).toBe('gold')
     expect(decodePreferences({ todayStyle: 'nonsense' }).todayStyle).toBe('centre')
   })
+
+  it('moves Asim to Al-Aqsa once, then keeps a later pick', () => {
+    expect(decodePreferences({ azanVoice: 'asim' }).azanVoice).toBe('aqsa')
+    expect(decodePreferences({ azanVoice: 'khalaf' }).azanVoice).toBe('khalaf')
+    expect(decodePreferences({ azanVoice: 'asim', azanAqsaDefault: true }).azanVoice).toBe('asim')
+    expect(decodePreferences({}).azanVoice).toBe('aqsa')
+  })
 })

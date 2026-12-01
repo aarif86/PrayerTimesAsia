@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.alarms
 
+import com.prayertimesasia.core.EndReminder
 import com.prayertimesasia.core.azanPlays
 import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.RamadanContent
@@ -58,14 +59,28 @@ object AlarmScheduler {
         for (offset in -1..2) {
             val day = r.day(now, offset) ?: continue
             val key = "${day.year}-${day.month}-${day.day}"
-            if (nudges) {
+            val endOn = p.endMinutes.values.any { it > 0 }
+            if (nudges || endOn) {
                 r.day(now, offset + 1)?.let { next ->
                     for (w in PrayerWindow.windowsOf(day, next)) {
+                        val name = r.prayerName(w.prayer, w.start)
+                        val chosen = p.endMinutes[w.prayer.raw] ?: 0
+                        if (chosen > 0) {
+                            // "Before time ends": the person's own choice. It stands in for the tracker nudge, so there is one alert, not two.
+                            val left = EndReminder.left(w, chosen) ?: continue
+                            if (p.trackerEnabled && p.trackerPausedSince == null && (r.isPrayed(w.prayer, w.start) || r.isExcused(w.start))) continue
+                            val at = w.end.minusSeconds(left * 60L)
+                            out += Alert("$key-${w.prayer.raw}-nudge", NotifyWords.line(r.appLang, "notify.nudgeTitle", "name" to name, "n" to left),
+                                NotifyWords.line(r.appLang, "notify.endBody", "name" to name, "next" to r.prayerName(EndReminder.next(w.prayer), w.end), "time" to r.formatted(w.end)),
+                                at, Kind.NUDGE, silent = r.isSilent(at, w.prayer),
+                                unlessPrayed = if (p.trackerEnabled && p.trackerPausedSince == null) w.prayer to w.start else null)
+                            continue
+                        }
+                        if (!nudges) continue
                         // Isyak is open until Subuh: a nudge then would only disturb sleep.
                         if (w.prayer == Prayer.ISHA || w.prayer !in p.notifyPrayers) continue
                         if (r.isPrayed(w.prayer, w.start) || r.isExcused(w.start)) continue
                         val at = w.nudgeAt
-                        val name = r.prayerName(w.prayer, w.start)
                         val left = (w.end.epochSecond - at.epochSecond) / 60
                         out += Alert("$key-${w.prayer.raw}-nudge", NotifyWords.line(r.appLang, "notify.nudgeTitle", "name" to name, "n" to left),
                             NotifyWords.line(r.appLang, "notify.nudgeBody", "name" to name, "time" to r.formatted(w.end)), at, Kind.NUDGE,

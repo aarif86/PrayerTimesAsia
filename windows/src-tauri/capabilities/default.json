@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the app window may do: listen for alerts from the shell and open links in the browser.",
+  "windows": ["main"],
+  "permissions": ["core:default", "opener:default"]
+}

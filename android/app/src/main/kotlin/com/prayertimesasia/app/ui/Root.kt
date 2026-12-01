@@ -99,6 +99,7 @@ import com.prayertimesasia.app.ui.today.SanadSheetContent
 import com.prayertimesasia.app.ui.today.TodayScreen
 import com.prayertimesasia.app.widget.TimetableCardPreview
 import com.prayertimesasia.app.widget.WidgetModel
+import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.PrayerDay
 import com.prayertimesasia.core.TodayStyle
@@ -114,6 +115,7 @@ sealed class Overlay {
     data object About : Overlay()
     data object WidgetPreview : Overlay()
     data object Credits : Overlay()
+    data class NoteAbout(val kind: Reviews.NoteKind) : Overlay()
     data object Level : Overlay()
     data object Camera : Overlay()
     data object ShadowCamera : Overlay()
@@ -175,6 +177,8 @@ fun PrayerTimesRoot(state: AppState) {
 
 @Composable
 private fun RootContent(state: AppState) {
+    // On the last day of Ramadan a picked rug is added to the collection even if the tracker is not opened.
+    LaunchedEffect(Unit) { if (state.fixedNow == null) state.settleRamadanRug() }
     LaunchedEffect(state.fixedNow) {
         if (state.fixedNow != null) return@LaunchedEffect
         while (true) {
@@ -222,8 +226,8 @@ private fun RootContent(state: AppState) {
             state.pendingMasjid?.let { link ->
                 AppSheet({ state.pendingMasjid = null }) { MasjidLinkSheetContent(state, link) }
             }
-            // New users see the quick guide once, right after choosing their place.
-            if (state.prefs.guideShown != true && overlay == null && state.pendingMasjid == null) GuideDialog(state) {}
+            // The quick guide no longer opens by itself: a small tip on the Prayer screen offers it, and Settings, Help opens it too.
+            if (state.showTourRequest) GuideDialog(state) { state.showTourRequest = false }
         }
     }
 }
@@ -247,7 +251,8 @@ fun TabContent(state: AppState, open: (Overlay) -> Unit) {
         Tab.SETTINGS -> SettingsScreen(state, openPlaces = { open(Overlay.Places) }, openWidgetPreview = { open(Overlay.WidgetPreview) },
             openCredits = { open(Overlay.Credits) }, openMoveOut = { open(Overlay.MoveOut) }, openMoveIn = { open(Overlay.MoveIn) },
             openGuide = { open(Overlay.Guide) },
-            openReview = { open(Overlay.Review) }, openNote = { open(Overlay.Note) })
+            openReview = { open(Overlay.Review) }, openNote = { open(Overlay.Note) }, openProblem = { open(Overlay.NoteAbout(Reviews.NoteKind.BROKE)) },
+            openTimeNote = { open(Overlay.NoteAbout(Reviews.NoteKind.TIME)) })
     }
 }
 
@@ -267,6 +272,7 @@ private fun Overlays(state: AppState, overlay: Overlay?, set: (Overlay?) -> Unit
         Overlay.MoveIn -> AppSheet(close) { MoveInContent(state, close) }
         Overlay.Review -> AppSheet(close) { ReviewContent(state) { set(Overlay.Note) } }
         Overlay.Note -> AppSheet(close) { NoteContent(state) }
+        is Overlay.NoteAbout -> AppSheet(close) { NoteContent(state, overlay.kind) }
         Overlay.Camera -> Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             FalakCameraScreen(state, close)
         }

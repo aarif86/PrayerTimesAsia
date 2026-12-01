@@ -1,6 +1,6 @@
 import { alertMode } from '../core/alertMode'
-import { useEffect, useState } from 'preact/hooks'
-import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -9,16 +9,18 @@ import { flag, profileMethod } from '../core/regions'
 import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
 import { APPEARANCES, APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
 import { browserLocales, store, useStore } from '../services/store'
-import { openSheet, SelectItem, ToggleItem } from './common'
+import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
 import { canInstall, install, isStandalone, phoneAppOffer } from './pwa'
+import { getDesktopSettings, isDesktopApp, setKeepRunning, setStartOnLogin, type DesktopSettings } from '../services/desktop'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { daysToRamadan } from './Ramadan'
 
 import { VERSION } from './version'
 import { APP_LANGUAGE_LABEL, appearanceLabel, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
+import { cleanNudges, NUDGE_MAX, NUDGE_PRAYERS } from '../core/nudge'
 export { VERSION }
 
 
@@ -41,10 +43,11 @@ const LINKS = {
   facebook: 'https://www.facebook.com/prayertimesasia',
   verify: 'https://prayertimes.asia/verify.html?from=web-app',
   newLook: 'https://prayertimes.asia/new-look.html',
+  whatsNew: 'https://prayertimes.asia/whatsnew.html',
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
-type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'move' | 'privacy' | 'help' | 'picks' | 'about'
+type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
 
 /** A main page row: a small coloured icon, the name, and the current choice on the right. */
 function NavItem({ icon, color, label, value, onClick, id }: { icon: preact.ComponentChildren; color: string; label: string; value?: string; onClick: () => void; id?: string }) {
@@ -77,7 +80,7 @@ export function SettingsScreen() {
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.lookFeel'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'),
-    move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'),
+    move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
     <div class={`page settings v12s v12st st-${look}`}>
@@ -96,10 +99,59 @@ export function SettingsScreen() {
       {page === 'help' && <HelpPage />}
       {page === 'picks' && <PicksPage />}
       {page === 'about' && <AboutPage />}
+      {page === 'whatsnew' && <WhatsNewPage />}
     </div>
   )
 }
 
+
+const LOOK_PICTURES = import.meta.glob('../assets/looks/*.webp', { eager: true, import: 'default', query: '?url' }) as Record<string, string>
+
+/** Light or dark right now: the page sets it on the root, so Auto shows what is on screen. */
+function useShownScheme(): 'light' | 'dark' {
+  const read = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+  const [scheme, setScheme] = useState<'light' | 'dark'>(read)
+  useEffect(() => {
+    const watch = new MutationObserver(() => setScheme(read()))
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => watch.disconnect()
+  }, [])
+  return scheme
+}
+
+/**
+ * Top of Settings: Light, Dark or Auto, and the five looks as pictures of their top two thirds.
+ * Settings, then a look: two taps. The full Look and feel page stays below.
+ */
+function LookStrip() {
+  const p = useStore().prefs
+  const scheme = useShownScheme()
+  const row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    if (on && row.current) row.current.scrollLeft = Math.max(0, on.offsetLeft - 16)
+  }, [])
+  return (
+    <section class="look-strip" aria-label={tr('settings.lookFeel')}>
+      <div class="look-strip-head">
+        <h2 class="group-title">{tr('settings.lookFeel')}</h2>
+        <Segmented value={p.appearance} onChange={(v) => store.update((x) => { x.appearance = v as Appearance })}
+          options={[{ value: 'system', label: tr('menu.auto') }, { value: 'light', label: tr('menu.light') }, { value: 'dark', label: tr('menu.dark') }]} />
+      </div>
+      <div class="look-row" ref={row} role="radiogroup" aria-label={tr('settings.prayerScreen')}>
+        {TODAY_STYLES.map((t) => (
+          <button class="look-tile" role="radio" aria-checked={p.todayStyle === t} aria-label={styleLabel(t)}
+            onClick={() => store.update((x) => { x.todayStyle = t as TodayStyle })}>
+            <span class="look-pic" style={{ backgroundImage: `url(${LOOK_PICTURES[`../assets/looks/${t}-${scheme}.webp`]})` }}>
+              {p.todayStyle === t && <span class="look-tick"><Check size={13} strokeWidth={3.5} /></span>}
+            </span>
+            <span class="look-name">{styleLabel(t)}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function SettingsMain({ go }: { go: (p: Page) => void }) {
   const s = useStore()
@@ -122,7 +174,12 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
   return (
     <div class={`page settings v12s v12st st-main st-${s.prefs.todayStyle}`}>
       <h1 class="h-title" style={{ margin: '28px 0 4px' }}>{tr('settings.title')}</h1>
+      <LookStrip />
       <AppCard onClick={() => go('about')} />
+
+      <Group>
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
+      </Group>
 
       <Group>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
@@ -144,6 +201,8 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         )}
       </Group>
 
+      {isDesktopApp() && <DesktopGroup go={go} />}
+
       <Group>
         <NavItem icon={<MoonStar size={17} />} color="#3a3480" label={tr('settings.ramadan')}
           value={p.seasonPreview === 'off' ? tr('settings.ramadanStarts') : tr('settings.pretendOn')} onClick={() => go('ramadan')} />
@@ -155,6 +214,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
         <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacy')} onClick={() => go('privacy')} />
         <NavItem icon={<CircleHelp size={17} />} color="#ff9f0a" label={tr('settings.help')} onClick={() => go('help')} />
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
       </Group>
 
       <Group id="makers">
@@ -166,6 +226,32 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       </Group>
       <p class="group-foot" style={{ textAlign: 'center', marginTop: '18px' }}>{tr('settings.versionN', { v: VERSION })}</p>
     </div>
+  )
+}
+
+/** Only in the Windows app: open at start, keep running by the clock, and what's new. */
+function DesktopGroup({ go }: { go: (p: Page) => void }) {
+  const [d, setD] = useState<DesktopSettings | null>(null)
+  useEffect(() => { void getDesktopSettings().then((v) => v && setD(v)) }, [])
+  return (
+    <Group title={tr('desktop.group')}>
+      {d && <ToggleItem label={tr('desktop.startOnLogin')} sub={tr('desktop.startOnLoginSub')} on={d.startOnLogin}
+        onChange={(v) => { setD({ ...d, startOnLogin: v }); void setStartOnLogin(v).then((r) => r !== undefined && setD((x) => x && { ...x, startOnLogin: r })) }} />}
+      {d && <ToggleItem label={tr('desktop.keepRunning')} sub={tr('desktop.keepRunningSub')} on={d.keepRunning}
+        onChange={(v) => { setD({ ...d, keepRunning: v }); void setKeepRunning(v) }} />}
+      <NavItem icon={<Sparkles size={17} />} color="#ffb800" label={tr('desktop.whatsNew')} onClick={() => go('whatsnew')} />
+    </Group>
+  )
+}
+
+function WhatsNewPage() {
+  return (
+    <Group title={tr('desktop.whatsNewIntro')} foot={tr('settings.versionN', { v: VERSION })}>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew1')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew2')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew3')}</p>
+      <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{tr('desktop.whatsNew4')}</p>
+    </Group>
   )
 }
 
@@ -223,6 +309,28 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
         )}
       </Group>
 
+      {s.nudgeAvailable && (
+        <Group title={tr('nudge.title')} foot={tr('nudge.foot')}>
+          {NUDGE_PRAYERS.map((pr) => {
+            const v = p.prayerNudge?.[pr] ?? 0
+            const set = (n: number) => store.update((x) => { x.prayerNudge = cleanNudges({ ...x.prayerNudge, [pr]: n }) })
+            return (
+              <div class="item">
+                <span class="label">{s.name(pr)}</span>
+                <span class="value">{v === 0 ? tr('nudge.zero') : tr('nudge.min', { n: `${v > 0 ? '+' : '\u2212'}${Math.abs(v)}` })}</span>
+                <span class="stepper">
+                  <button aria-label={tr('nudge.earlier', { name: s.name(pr) })} disabled={v <= -NUDGE_MAX} onClick={() => set(v - 1)}>−</button>
+                  <button aria-label={tr('nudge.later', { name: s.name(pr) })} disabled={v >= NUDGE_MAX} onClick={() => set(v + 1)}>+</button>
+                </span>
+              </div>
+            )
+          })}
+          {Object.keys(cleanNudges(p.prayerNudge)).length > 0 && (
+            <button class="item" onClick={() => store.update((x) => { x.prayerNudge = {} })}><span class="label">{tr('nudge.reset')}</span></button>
+          )}
+        </Group>
+      )}
+
       <Group title={tr('settings.dates')} foot={tr('settings.hijriFoot')}>
         <div class="item">
           <span class="label">{tr('settings.hijriDate')}</span>
@@ -232,6 +340,10 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
             <button aria-label={tr('settings.dayLater')} disabled={p.hijriAdjustment >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
           </span>
         </div>
+      </Group>
+
+      <Group>
+        <NavItem icon={<Clock size={17} />} color="#ff453a" label={tr('settings.timeWrong')} onClick={() => openSheet({ kind: 'feedback', about: 'time' })} />
       </Group>
 
       <Group title={tr('settings.addToCalendar')}>
@@ -422,6 +534,7 @@ function AboutPage() {
       <Group foot={tr('settings.motto')}>
         <a class="item" href="../"><span class="label">{tr('settings.aboutApp')}</span><ChevronRight size={16} class="secondary" /></a>
         <button class="item" onClick={() => openSheet({ kind: 'credits' })}><span class="label">{tr('settings.sources')}</span><ChevronRight size={16} class="secondary" /></button>
+        <a class="item" href={LINKS.whatsNew} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.whatsNew')}</span><ChevronRight size={16} class="secondary" /></a>
         <a class="item" href={LINKS.newLook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.designLook')}</span><ChevronRight size={16} class="secondary" /></a>
       </Group>
       <Group title={tr('settings.community')} foot={tr('settings.joinTimekeepersLine')}>

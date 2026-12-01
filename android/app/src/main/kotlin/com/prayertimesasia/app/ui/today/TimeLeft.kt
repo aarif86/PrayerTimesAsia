@@ -34,7 +34,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prayertimesasia.app.AppState
+import com.prayertimesasia.app.R
 import com.prayertimesasia.app.ui.components.Dims
+import com.prayertimesasia.app.ui.components.tickClick
+import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.app.ui.theme.display
@@ -127,7 +130,7 @@ fun SimplePage(state: AppState, day: PrayerDay, current: Pair<Prayer, Instant>?,
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 76.dp).leftBar(prayer.tint, 5.dp, 14.dp).clip(shape)
                     .background(if (isNow) prayer.tint.copy(alpha = 0.22f) else Palette.primary.copy(alpha = 0.07f), shape)
-                    .then(if (trackable) Modifier.clickable { state.togglePrayed(prayer, time) } else Modifier)
+                    .then(if (trackable) Modifier.tickClick(tr(R.string.tracker_markMadeUp), { state.toggleMadeUp(prayer, time) }) { state.togglePrayed(prayer, time) } else Modifier)
                     .semantics { contentDescription = "${r.prayerName(prayer, time)} ${r.formatted(time)}${if (prayed) ", prayed" else ""}" },
                 verticalAlignment = Alignment.CenterVertically,
             ) {

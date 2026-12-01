@@ -5,9 +5,11 @@ import UserNotifications
 /// that each show the current choice, and every detail one tap deeper.
 /// Same groups on Android and the web app.
 struct SettingsView: View {
+    @AppStorage("macSidebarRight") private var sidebarRight = false
     @Environment(AppModel.self) private var model
     @State private var showReview = false
     @State private var showNote = false
+    @State private var showProblem = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     /// A main tab (no Done button) rather than a sheet.
@@ -31,6 +33,13 @@ struct SettingsView: View {
         NavigationStack {
             ScrollViewReader { proxy in
             Form {
+                // The looks and Light, Dark or Auto, right at the top: two taps to change a look.
+                Section {
+                    LookPictureStrip()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+
                 // The app's own card: the icon on the navy compass-ring colour. Opens About and credits.
                 Section {
                     LookAppCard()
@@ -63,6 +72,11 @@ struct SettingsView: View {
                     NavigationLink { LookPage() } label: {
                         SettingsRow(W("settings.lookFeel"), icon: "paintpalette.fill", slot: 3, color: .purple, value: model.prefs.todayStyle.label)
                     }
+                    #if targetEnvironment(macCatalyst)
+                    Toggle(isOn: $sidebarRight) {
+                        SettingsRow("Side bar on the right", icon: "sidebar.right", color: .gray)
+                    }
+                    #endif
                     NavigationLink { LanguagePage() } label: {
                         SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appLang))
                     }
@@ -98,6 +112,10 @@ struct SettingsView: View {
                     NavigationLink { HelpPage() } label: {
                         SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
+                    Button { showProblem = true } label: {
+                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 6, color: .red)
+                    }
+                    .foregroundStyle(.primary)
                 }
                 .lookRows(look)
 
@@ -139,6 +157,7 @@ struct SettingsView: View {
             .settingsPage(W("tab.settings"), inline: false)
             .sheet(isPresented: $showReview) { ReviewView() }
             .sheet(isPresented: $showNote) { NoteView() }
+            .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
@@ -323,6 +342,7 @@ enum SettingsLinks {
     static let facebook = URL(string: "https://www.facebook.com/prayertimesasia")!
     static let verify = URL(string: "https://prayertimes.asia/verify.html?from=iphone-app")!
     static let newLook = URL(string: "https://prayertimes.asia/new-look.html")!
+    static let whatsNew = URL(string: "https://prayertimes.asia/whatsnew.html")!
     static let picksRules = URL(string: "https://prayertimes.asia/barakah-picks.html")!
 
     /// TestFlight and debug builds only. The store app never shows tester switches.
@@ -341,9 +361,12 @@ private struct SettingsPageStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
+            // On a wide Mac window the list keeps a comfortable reading width.
+            .macReadingWidth()
             .background(SkyNow())
             .navigationTitle(title)
-            .navigationBarTitleDisplayMode(inline ? .inline : .large)
+            // On a Mac the side bar already says Settings, so the title stays small over the centred list.
+            .navigationBarTitleDisplayMode(inline || Device.isMac ? .inline : .large)
     }
 }
 
@@ -397,6 +420,7 @@ private struct LocationPage: View {
 private struct PrayerTimesPage: View {
     @Environment(AppModel.self) private var model
     @State private var downloading = false
+    @State private var showTimeNote = false
 
     var body: some View {
         @Bindable var model = model
@@ -443,6 +467,29 @@ private struct PrayerTimesPage: View {
                 Text(W("settings.calcFootShort"))
             }
 
+            if model.nudgeAvailable {
+                Section {
+                    ForEach(Nudge.prayers) { prayer in
+                        let value = model.prefs.prayerNudge[prayer.rawValue] ?? 0
+                        Stepper(value: Binding(
+                            get: { model.prefs.prayerNudge[prayer.rawValue] ?? 0 },
+                            set: { model.prefs.prayerNudge = Nudge.clean(model.prefs.prayerNudge.merging([prayer.rawValue: $0]) { $1 }) }
+                        ), in: -Nudge.maxMinutes...Nudge.maxMinutes) {
+                            LabeledContent(prayer.name(model.naming),
+                                           value: value == 0 ? W("nudge.zero") : W("nudge.min", ["n": Nudge.label(value)]))
+                        }
+                        .accessibilityLabel(prayer.name(model.naming))
+                    }
+                    if !model.prefs.prayerNudge.isEmpty {
+                        Button(W("nudge.reset")) { model.prefs.prayerNudge = [:] }
+                    }
+                } header: {
+                    Text(W("nudge.title"))
+                } footer: {
+                    Text(W("nudge.foot"))
+                }
+            }
+
             Section {
                 Stepper(value: $model.prefs.hijriAdjustment, in: -2...2) {
                     LabeledContent(W("settings.hijriDate"),
@@ -452,6 +499,12 @@ private struct PrayerTimesPage: View {
                 Text(W("settings.dates"))
             } footer: {
                 Text(W("settings.hijriFoot"))
+            }
+
+            Section {
+                Button { showTimeNote = true } label: {
+                    Label(W("settings.timeWrong"), systemImage: "clock")
+                }
             }
 
             Section {
@@ -476,6 +529,7 @@ private struct PrayerTimesPage: View {
             }
         }
         .settingsPage(W("today.title"))
+        .sheet(isPresented: $showTimeNote) { NoteView(kind: .time) }
     }
 
     private var timetableStatus: String {
@@ -778,6 +832,7 @@ private struct PrivacyPage: View {
 
 private struct HelpPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var showGuide = false
 
     var body: some View {
@@ -789,10 +844,12 @@ private struct HelpPage: View {
                 Link(destination: SettingsLinks.faq) {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
                 }
-                Link(destination: SettingsLinks.verify) {
+                Button {
+                    model.usageAction("tapVerify")
+                    openURL(SettingsLinks.verify)
+                } label: {
                     Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
                 }
-                .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapVerify") })
             } footer: {
                 Text(W("phone.settings.quickGuide"))
             }
@@ -829,6 +886,7 @@ private struct PicksPage: View {
 
 struct AboutPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     var body: some View {
         Form {
             Section {
@@ -838,13 +896,16 @@ struct AboutPage: View {
             }
             Section {
                 NavigationLink(W("settings.sources")) { CreditsView() }
+                Link(W("settings.whatsNew"), destination: SettingsLinks.whatsNew)
                 Link(W("settings.designLook"), destination: SettingsLinks.newLook)
             } footer: {
                 Text(W("phone.settings.builtAsia"))
             }
             Section {
-                Link(W("settings.joinTimekeepers"), destination: SettingsLinks.join)
-                    .simultaneousGesture(TapGesture().onEnded { model.usageAction("tapJoin") })
+                Button(W("settings.joinTimekeepers")) {
+                    model.usageAction("tapJoin")
+                    openURL(SettingsLinks.join)
+                }
                 Link(W("settings.instagram"), destination: SettingsLinks.instagram)
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
@@ -869,5 +930,76 @@ extension Bundle {
         let v = infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let b = infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(v) (\(b))"
+    }
+}
+
+
+/// A swipe strip of the five looks (the top of each Prayer screen) with Auto, Light and Dark above it.
+struct LookPictureStrip: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+
+    private let looks: [TodayStyle] = [.centre, .sunPath, .bands, .simple, .gold]
+
+    private func picture(_ s: TodayStyle) -> String {
+        "Look-\(s.rawValue)-\(scheme == .dark ? "dark" : "light")"
+    }
+
+    private var lookTitle: some View {
+        Text(W("settings.lookFeel")).font(.headline).lineLimit(1)
+    }
+
+    private var appearancePicker: some View {
+        @Bindable var model = model
+        return Picker(W("settings.appearance"), selection: $model.prefs.appearance) {
+            Text(W("common.automatic")).tag(Appearance.system)
+            Text(W("appearance.light")).tag(Appearance.light)
+            Text(W("appearance.dark")).tag(Appearance.dark)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+    }
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(alignment: .leading, spacing: 10) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { lookTitle; appearancePicker }
+                VStack(alignment: .leading, spacing: 8) { lookTitle; appearancePicker }
+            }
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(looks) { style in
+                            let on = model.prefs.todayStyle == style
+                            Button { withAnimation(.snappy) { model.prefs.todayStyle = style } } label: {
+                                VStack(spacing: 5) {
+                                    Image(picture(style)).resizable().aspectRatio(390.0 / 560.0, contentMode: .fit)
+                                        .frame(width: 120)
+                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                            .strokeBorder(on ? style.palette.accent : Color.clear, lineWidth: 3))
+                                        .overlay(alignment: .topTrailing) {
+                                            if on {
+                                                Image(systemName: "checkmark.circle.fill").font(.system(size: 22))
+                                                    .foregroundStyle(.white, style.palette.accent).padding(6)
+                                            }
+                                        }
+                                    Text(style.label).font(.footnote.weight(.bold)).foregroundStyle(.primary)
+                                        .lineLimit(2).multilineTextAlignment(.center).frame(width: 120)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .id(style)
+                            .accessibilityLabel(style.label)
+                            .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .onAppear { proxy.scrollTo(model.prefs.todayStyle, anchor: .center) }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
     }
 }

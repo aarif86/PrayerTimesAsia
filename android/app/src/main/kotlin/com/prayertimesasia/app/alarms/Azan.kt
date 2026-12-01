@@ -15,6 +15,8 @@ import android.net.Uri
  * With no voices at all the switch stays hidden and alerts use the phone's sound.
  */
 object Azan {
+    const val DEFAULT = "aqsa"
+
     /** Every voice slot, in the order shown. The last four wait for permission. */
     val VOICES = listOf("asim", "makkah", "khalaf", "sudais", "aqsa", "egypt", "madinah")
 
@@ -28,8 +30,8 @@ object Azan {
     /** The voices whose recordings are in the app. */
     fun voices(context: Context): List<String> = VOICES.filter { has(context, it, Kind.SHORT) || has(context, it, Kind.FULL) }
 
-    /** The chosen voice, or the first one there if it is missing. */
-    fun voiceOrDefault(context: Context, voice: String?): String? = voices(context).let { all -> all.firstOrNull { it == voice } ?: all.firstOrNull() }
+    /** The chosen voice, or the default (Al-Aqsa) if it is missing, or the first one there. */
+    fun voiceOrDefault(context: Context, voice: String?): String? = voices(context).let { all -> all.firstOrNull { it == voice } ?: all.firstOrNull { it == DEFAULT } ?: all.firstOrNull() }
 
     /** True when the app has its own recording, or the person picked their own (see [OwnAzan]). */
     fun isAvailable(context: Context): Boolean = voices(context).isNotEmpty() || OwnAzan.isSet(context)

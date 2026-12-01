@@ -1,3 +1,5 @@
+// The Live Activity is iPhone and iPad only; a Mac has no Lock Screen countdown.
+#if !targetEnvironment(macCatalyst)
 import ActivityKit
 import SwiftUI
 import WidgetKit
@@ -7,28 +9,8 @@ struct PrayerLiveActivity: Widget {
 
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
-            HStack(spacing: 14) {
-                Image(systemName: context.state.symbol)
-                    .font(.title2)
-                    .foregroundStyle(Self.glow)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(context.state.prayerName) at \(context.state.timeText)")
-                        .font(.headline)
-                    Text(context.attributes.placeName)
-                        .font(.caption)
-                        .opacity(0.75)
-                }
-                Spacer()
-                countdown(context.state.time)
-                    .font(.system(size: 30, weight: .semibold, design: .rounded))
-            }
-            .padding(16)
-            // VoiceOver reads it as one line: "Asar at 4:10 PM, Pasir Ris, 1:02:09".
-            .accessibilityElement(children: .combine)
-            .foregroundStyle(.white)
-            .activityBackgroundTint(Color(red: 0.07, green: 0.09, blue: 0.25).opacity(0.92))
-            .activitySystemActionForegroundColor(.white)
+            PrayerLockCard(state: context.state, isStale: context.isStale)
+                .activityBackgroundTint(.clear)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -43,14 +25,14 @@ struct PrayerLiveActivity: Widget {
                     HStack {
                         Text(context.attributes.placeName).font(.caption).opacity(0.75)
                         Spacer()
-                        countdown(context.state.time).font(.title2.weight(.semibold))
+                        countdown(context.state.target).font(.title2.weight(.semibold))
                     }
                 }
             } compactLeading: {
                 Image(systemName: context.state.symbol).foregroundStyle(Self.glow)
                     .accessibilityLabel(context.state.prayerName)
             } compactTrailing: {
-                countdown(context.state.time)
+                countdown(context.state.target)
                     .frame(maxWidth: 52)
                     .font(.caption.weight(.semibold))
             } minimal: {
@@ -67,3 +49,4 @@ struct PrayerLiveActivity: Widget {
             .multilineTextAlignment(.trailing)
     }
 }
+#endif

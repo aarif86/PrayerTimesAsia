@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
-  AlarmClock, BellOff, BellRing, Calendar, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Ellipsis,
-  CloudMoon, Globe, Heart, Palette, Star, MapPin, Navigation, Smartphone, Sparkles, Sun, Undo2, Utensils, Volume2, X,
+  AlarmClock, BellOff, BellRing, Calendar, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
+  CloudMoon, Globe, Star, MapPin, Navigation, Smartphone, Sparkles, Sun, Undo2, Utensils, Volume2, X,
 } from 'lucide-preact'
 import { BLESSED_NAME, type BlessedTime } from '../core/blessed'
 import { extraMode, isExtra, nextExtraMode, type ExtraTime } from '../core/extraAlerts'
@@ -16,22 +16,22 @@ import { flag } from '../core/regions'
 import { noonDaysAfter } from '../core/tz'
 import { nudgeAt } from '../core/window'
 import { alertSupport, permission, requestPermission } from '../services/notifications'
-import { TODAY_STYLES } from '../services/prefs'
 import { readString, writeString } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
 import { cycleAlert, ModeIcon, modeWord, WakeChip } from './WakeUp'
 import { alertChoice, alertMode, allFiveNotify } from '../core/alertMode'
 import { azanAvailable } from '../services/azan'
-import { fmtDate, openSheet, Segmented, useDayRequests, short, SourceLine, Switch, TimeText } from './common'
+import { fmtDate, openSheet, useDayRequests, short, SourceLine, Switch, TimeText } from './common'
 import { HomeQuestion } from './Sheets'
 import { DayDial, GoldDial, SunPath, tint } from './Dials'
-import { cardOfTheDay, cardURL } from '../core/communityCards'
-import { MakersCard, PICKS_NAME } from './Makers'
-import { appBannerShownByBrowser, isStandalone, phoneAppOffer } from './pwa'
+import { cardOfTheDay } from '../core/communityCards'
+import { MakersCard } from './Makers'
+import { StreakButton } from './StreakButton'
+import { appBannerShownByBrowser, phoneAppOffer } from './pwa'
 import { TabJourney } from './icons'
 import { SeasonCard } from './Ramadan'
 import { Hadith } from './Hadith'
-import { blessedNote, styleLabel, tr } from '../core/appWords'
+import { blessedNote, tr } from '../core/appWords'
 
 type Moment = { prayer: Prayer; time: number } | null
 
@@ -93,11 +93,30 @@ function announce(text: string) {
   if (el) el.textContent = text
 }
 
+/** Pull down on the Prayer screen to look for your location again. */
+function usePullToRecheck() {
+  useEffect(() => {
+    const el = document.querySelector('.screen') as HTMLElement | null
+    if (!el) return
+    let y0: number | null = null
+    const down = (e: TouchEvent) => { y0 = el.scrollTop <= 0 ? e.touches[0].clientY : null }
+    const move = (e: TouchEvent) => {
+      if (y0 != null && e.touches[0].clientY - y0 > 90) { y0 = null; store.recheckLocation() }
+    }
+    const up = () => { y0 = null }
+    el.addEventListener('touchstart', down, { passive: true })
+    el.addEventListener('touchmove', move, { passive: true })
+    el.addEventListener('touchend', up, { passive: true })
+    return () => { el.removeEventListener('touchstart', down); el.removeEventListener('touchmove', move); el.removeEventListener('touchend', up) }
+  }, [])
+}
+
 export function TodayScreen() {
   const s = useStore()
   const now = useNow()
   const [offset, setOffset] = useState(0)
   useDayRequests(setOffset)
+  usePullToRecheck()
   const [showMore, setShowMoreState] = useState(() => s.demo ? s.demo.more : readString('today.showMore') === '1')
   const [toast, showToast] = useToast()
   useEffect(() => {
@@ -143,70 +162,6 @@ interface Ctx {
 
 // ---------- Buttons ----------
 
-/** The menu: pick a look, change light or dark, go to the website. */
-function MenuButton({ c }: { c: Ctx }) {
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
-  const [looks, setLooks] = useState(false)
-  const card = store.prefs.showOffers ? cardOfTheDay(store.offerCountry, new Date(c.now)) : null
-  const ref = useRef<HTMLButtonElement>(null)
-  const a = store.prefs.appearance
-  const open = () => {
-    const r = ref.current!.getBoundingClientRect()
-    setMenu({ x: Math.max(12, Math.min(r.right - 262, window.innerWidth - 274)), y: r.bottom + 8 })
-  }
-  const pick = (style: (typeof TODAY_STYLES)[number]) => {
-    store.update((p) => { p.todayStyle = style })
-    c.showToast(styleLabel(style))
-  }
-  return (
-    <>
-      <button ref={ref} class="round-btn" aria-haspopup="menu" aria-expanded={!!menu} aria-label={tr('today.styleButton', { name: styleLabel(store.prefs.todayStyle) })} onClick={open}>
-        <Ellipsis size={18} strokeWidth={2.4} />
-      </button>
-      {menu && (
-        <div class="sheet-backdrop" style={{ background: 'rgba(0,0,0,0.28)' }} onClick={() => { setMenu(null); setLooks(false) }}>
-          <div class="menu" style={{ left: `${menu.x}px`, top: `${menu.y}px` }} role="menu" onClick={(e) => e.stopPropagation()}>
-            {looks ? (
-              <>
-                <button role="menuitem" class="mi" onClick={() => setLooks(false)}><ChevronLeft size={20} /><span>{tr('menu.back')}</span></button>
-                {TODAY_STYLES.map((st) => (
-                  <button role="menuitemradio" aria-checked={st === store.prefs.todayStyle} class="mi" onClick={() => { setMenu(null); setLooks(false); pick(st) }}>
-                    <span class="mi-tick">{st === store.prefs.todayStyle && <CircleCheck size={20} />}</span>
-                    <span>{styleLabel(st)}</span>
-                  </button>
-                ))}
-              </>
-            ) : (
-              <>
-                <div class="mi mi-block">
-                  <div class="mi-cap">{tr('menu.appearance').toLocaleUpperCase()}</div>
-                  <Segmented value={a} onChange={(v) => store.update((p) => { p.appearance = v })}
-                    options={[{ value: 'system', label: tr('menu.auto') }, { value: 'light', label: tr('menu.light') }, { value: 'dark', label: tr('menu.dark') }]} />
-                </div>
-                <button role="menuitem" class="mi" onClick={() => setLooks(true)}>
-                  <Palette size={20} /><span>{tr('menu.lookAndFeel')}</span><em>{styleLabel(store.prefs.todayStyle)}</em>
-                </button>
-                <button role="menuitem" class="mi" onClick={() => { setMenu(null); openSheet({ kind: 'tracker' }) }}>
-                  <CircleCheck size={20} /><span>{tr('menu.streak')}</span><em>{!store.prefs.trackerEnabled ? tr('common.off') : store.trackerPaused ? tr('today.trackerPaused').replace(/^,\s*/, '') : store.isExcused(c.now) ? tr('today.trackerExcused').replace(/^,\s*/, '') : tr('menu.days', { n: store.streak(c.now) })}</em>
-                </button>
-                {!isStandalone() && (
-                  <a role="menuitem" class="mi" href="../"><Globe size={20} /><span>prayertimes.asia</span><em>↗</em></a>
-                )}
-                {card && (
-                  <a role="menuitem" class="mi mi-pick" href={cardURL(card, 'menu')} target="_blank" rel="noopener noreferrer sponsored"
-                    onClick={() => store.countCard('Card.tapped', { id: card.id, kind: card.kind, placement: 'menu' })}>
-                    <Heart size={20} /><span><small>{(card.kind === 'sponsor' ? `${PICKS_NAME} · ${tr('makers.sponsored')}` : PICKS_NAME).toLocaleUpperCase()}</small>{card.title}</span><em>↗</em>
-                  </a>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
 /** The luggage button. On pages with the big Musafir line it only shows once that line is closed. */
 function JourneyButton({ now, withChip = false }: { now: number; withChip?: boolean }) {
   if (!store.prefs.musafirEnabled || store.musafirStatus(now)?.kind !== 'traveller') return null
@@ -219,13 +174,13 @@ function JourneyButton({ now, withChip = false }: { now: number; withChip?: bool
   )
 }
 
-/** Top right of every look: the trip button when travelling, streak, the alarm, and the menu. */
+/** Top right of every look: the trip button when travelling, the alarm, and the prayer tracker. */
 function Controls({ c }: { c: Ctx }) {
   return (
     <>
       <JourneyButton now={c.now} />
       <WakeChip now={c.now} open={() => openSheet({ kind: 'wakeup' })} />
-      <MenuButton c={c} />
+      <StreakButton now={c.now} />
     </>
   )
 }
@@ -374,6 +329,23 @@ function LongDaysNote({ now }: { now: number }) {
         </div>
         <button aria-label={w.close} onClick={() => store.closeLongDaysNote(key)} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
       </div>
+    </div>
+  )
+}
+
+/** One quiet line when the city changes. Fades after about 10 seconds. Tapping it opens the Location card. */
+function CityNotice() {
+  const n = store.cityNotice
+  useEffect(() => {
+    if (!n) return
+    const t = setTimeout(() => store.dismissCityNotice(), 10_000)
+    return () => clearTimeout(t)
+  }, [n?.at])
+  if (!n) return null
+  return (
+    <div class="city-notice" role="status">
+      <button class="text" onClick={() => { store.dismissCityNotice(); openSheet({ kind: 'places' }) }}>{tr('places.nowIn', { place: n.name })}</button>
+      <button class="x" aria-label={tr('common.dismiss')} onClick={() => store.dismissCityNotice()}><X size={16} strokeWidth={3} /></button>
     </div>
   )
 }
@@ -658,6 +630,7 @@ function SimplePage({ c }: { c: Ctx }) {
       )}
       <TopPrompt />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -676,6 +649,7 @@ function SimplePage({ c }: { c: Ctx }) {
 function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
   const date = c.shown.times.dhuhr
   return (
+    <>
     <div class="day-nav">
       <button class="chev" aria-label={tr('today.prevDay')} onClick={() => c.setOffset(c.offset - 1)}><ChevronLeft size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
       <button class="day-nav-main" onClick={() => dateTap(c)} aria-label={c.offset === 0 ? tr('today.datesSources') : tr('today.backToToday')}>
@@ -684,6 +658,7 @@ function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
       </button>
       <button class="chev" aria-label={tr('today.nextDay')} onClick={() => c.setOffset(c.offset + 1)}><ChevronRight size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
     </div>
+    </>
   )
 }
 
@@ -712,6 +687,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -757,6 +733,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -794,6 +771,7 @@ function BandsPage({ c }: { c: Ctx }) {
         )}
         <TopPrompt />
         <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
@@ -806,7 +784,7 @@ function BandsPage({ c }: { c: Ctx }) {
         </button>
         <button aria-label={tr('today.nextDay')} onClick={() => c.setOffset(offset + 1)}><ChevronRight size={20} strokeWidth={2.6} /></button>
       </div>
-      <div class="bands" {...swipe}>
+        <div class="bands" {...swipe}>
         {PRAYERS.map((p) => <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
           next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />)}
         {blessed.map(([b, t]) => <BlessedBand b={b} t={t} now={now} />)}

@@ -1,0 +1,58 @@
+# The Mac app: everything in project.yml (the iPhone app), plus what only the
+# Mac needs. The iPhone project is generated from project.yml alone, so nothing
+# here can change the iPhone build.
+#
+#   xcodegen generate --spec project-mac.yml
+
+include:
+  - project.yml
+
+settings:
+  base:
+    SUPPORTS_MACCATALYST: YES
+
+# The Mac App Store needs the App Sandbox. These Mac-only entitlement files replace
+# the iPhone ones on the Mac build only (Time Sensitive Notifications is iPhone only).
+
+targets:
+  PrayerTimesAsia:
+    # The Mac App Store needs a category in the Info.plist.
+    info:
+      path: Generated/Info.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.reference
+    settings:
+      base:
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MacEntitlements/App.entitlements
+        # Names of the Mac profiles that tools/mac_signing.py makes for one release build.
+        # Empty everywhere else (the trial build is unsigned).
+        "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "${MAC_APP_PROFILE}"
+    dependencies:
+      - target: MacMenuBar
+        embed: true
+        codeSign: true
+        platformFilter: macCatalyst
+        copy:
+          destination: plugins
+
+  PrayerTimesAsiaWidgets:
+    settings:
+      base:
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MacEntitlements/Widgets.entitlements
+        "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "${MAC_WIDGETS_PROFILE}"
+
+  # The menu bar item (next prayer at the top of the screen). Built for the
+  # Mac alone and packed inside the app, which loads it when it starts.
+  MacMenuBar:
+    type: bundle
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: MacMenuBar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.menubar
+        SUPPORTS_MACCATALYST: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPrincipalClass: MenuBarPlugin
+        SKIP_INSTALL: YES

@@ -14,9 +14,11 @@ import {
 } from '../core/wakeup'
 import { previewAlarm, stopAlarm } from '../services/alarmSound'
 import { availableVoices, azanAvailable, azanUrl, type AzanVoice, hasFajr, hasFull, playAzan, stopAzan, voiceOrDefault } from '../services/azan'
+import { isDesktopApp } from '../services/desktop'
 import { alertSupport, anyAlarm, downloadWakeICS, nextJumuahLeave, nextWakeUp, permission, requestPermission, testAlert } from '../services/notifications'
 import { REMINDER_CHOICES, type Preferences } from '../services/prefs'
 import { AWAY_CHOICES, AWAY_PRAYERS, isAway } from '../core/away'
+import { endChoicesFor } from '../core/endReminder'
 import { HomeQuestion } from './Sheets'
 import { store, useNow, useStore } from '../services/store'
 import { openSheet, Sheet, ToggleItem } from './common'
@@ -24,7 +26,7 @@ import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { Hadith } from './Hadith'
 import { phoneAppOffer } from './pwa'
 
-/** The alarm clock on the Prayer screen: shows the next alarm's time when one is set. */
+/** The alarm clock on the Prayer screen: a plain circle, and a lit circle when an alarm is set (the time is in its name for screen readers). */
 export function WakeChip({ now, open }: { now: number; open: () => void }) {
   const next = nextWakeUp(now)
   if (!next) {
@@ -35,9 +37,8 @@ export function WakeChip({ now, open }: { now: number; open: () => void }) {
     )
   }
   return (
-    <button class="streak-chip wake-chip" onClick={open} aria-label={tr('alerts.chipNext', { time: store.formatted(next.at) })}>
-      <AlarmClockCheck size={16} />
-      <span class="mono">{store.formatted(next.at).replace(/ ?[AP]M$/i, '')}</span>
+    <button class="round-btn lit" onClick={open} aria-label={tr('alerts.chipNext', { time: store.formatted(next.at) })}>
+      <AlarmClockCheck size={18} />
     </button>
   )
 }
@@ -326,7 +327,6 @@ function MainPage({ open }: { open: (v: View) => void }) {
   const app = phoneAppOffer()
   const friday = prayerName('dhuhr', s.naming, true)
   const issues = problems()
-  const [testMsg, setTestMsg] = useState<'sent' | 'blocked' | null>(null)
   const setSahur = (t: SahurTiming | null) => { store.update((x) => { x.sahurAlarm = t }); if (t) void ask(); else stopAlarm() }
   const [justSet, setJustSet] = useState<Prayer | null>(null)
   useEffect(() => {
@@ -368,18 +368,11 @@ function MainPage({ open }: { open: (v: View) => void }) {
       <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
         <span class="check-card-head">
           {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
-          <b>{issues.length ? issues[0] : tr('alerts.webOpen')}</b>
+          <b>{issues.length ? issues[0] : isDesktopApp() ? tr('desktop.alertsOk') : tr('alerts.nfTitle')}</b>
         </span>
-        <span class="sub">{issues.length ? tr('alerts.tapFix') : tr('alerts.usePhoneApp')}</span>
-        <span class="check-card-btn">{tr('alerts.checkPhone')}</span>
+        <span class="sub">{issues.length ? tr('alerts.tapFix') : isDesktopApp() ? tr('desktop.alertsOkSub') : tr('alerts.nfCardSub')}</span>
+        <span class="check-card-btn">{isDesktopApp() ? tr('desktop.checkPc') : tr('alerts.checkPhone')}</span>
       </button>
-
-      <div class="glass card test-card">
-        <b>{tr('test.title')}</b>
-        <span class="sub">{tr('test.sub')}</span>
-        <button class="check-card-btn test-card-btn" onClick={() => void testAlert().then(setTestMsg)}>{tr('settings.testAlert')}</button>
-        {testMsg && <span class="sub test-card-msg" role="status">{testMsg === 'sent' ? tr('test.sent') : tr('test.blocked')}</span>}
-      </div>
 
       <section>
         <h2 class="group-title">{tr('alerts.eachPrayer')}</h2>
@@ -614,6 +607,20 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
           </div>
         </section>
       )}
+      {prayer !== 'sunrise' && mode !== 'off' && (
+        <section>
+          <div class="group">
+            <label class="item">
+              <span class="label">{tr('alerts.endReminder')}<span class="sub">{tr('alerts.endReminderSub')}</span></span>
+              <select class="inline-select" value={String(p.endMinutes[prayer] ?? 0)} aria-label={tr('alerts.endReminder')}
+                onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.endMinutes = { ...x.endMinutes, [prayer]: v } }); if (v > 0) void ask() }}>
+                <option value="0">{tr('common.off')}</option>
+                {endChoicesFor(prayer).map((m) => <option value={String(m)}>{prayer === 'isha' ? tr('alerts.endBeforeSubuh', { name: s.name('fajr') }) : tr('common.minBefore', { n: m })}</option>)}
+              </select>
+            </label>
+          </div>
+        </section>
+      )}
       {prayer === 'fajr' && p.wakeUp === 'fajrMinus30' && <div class="hadith-after-group"><Hadith id="nightPrayer" variant="line" /></div>}
     </Sheet>
   )
@@ -688,6 +695,7 @@ function CheckPage({ back }: { back: () => void }) {
   return (
     <Sheet title={tr('alerts.checkTitle')} full>
       <BackBar back={back} />
+      <TestStep />
       <section>
         <div class="group">
           {support === 'supported' && perm === 'granted' && <Row ok title={tr('alerts.allowed')} />}
@@ -703,7 +711,7 @@ function CheckPage({ back }: { back: () => void }) {
             </Row>
           )}
           {support === 'unsupported' && <Row ok={false} title={tr('alertsHelp.cant')} />}
-          <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />
+          {!isDesktopApp() && <Row ok={false} title={tr('alerts.stayOpen')} sub={tr('alerts.stayOpenSub')} />}
           <Row ok={false} title={tr('alerts.silent')} sub={tr('alerts.silentSub')} />
           {notifyFriday && (
             <Row ok={false} title={tr('alerts.fridayIsNotify', { friday: prayerName('dhuhr', s.naming, true) })} sub={tr('alerts.makeAlarmSub')}>
@@ -722,6 +730,39 @@ function CheckPage({ back }: { back: () => void }) {
         </section>
       )}
     </Sheet>
+  )
+}
+
+/** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+function TestStep() {
+  const [sent, setSent] = useState<'sent' | 'blocked' | null>(null)
+  const [saw, setSaw] = useState<boolean | null>(null)
+  const [heard, setHeard] = useState<boolean | null>(null)
+  const ask = (q: string, answer: boolean | null, set: (v: boolean) => void) => (
+    <div class="test-ask">
+      <b>{q}</b>
+      <div class="test-ask-row">
+        <button class={`pill-btn quiet ${answer === true ? 'on' : ''}`} aria-pressed={answer === true} onClick={() => set(true)}>{tr('alerts.nfYes')}</button>
+        <button class={`pill-btn quiet ${answer === false ? 'on' : ''}`} aria-pressed={answer === false} onClick={() => set(false)}>{tr('alerts.nfNo')}</button>
+      </div>
+    </div>
+  )
+  return (
+    <div class="glass card test-card">
+      <b>{tr('alerts.nfStep1')}</b>
+      <span class="sub">{tr('alerts.nfStep1Sub')}</span>
+      <button class="check-card-btn test-card-btn" onClick={() => { setSaw(null); setHeard(null); void testAlert().then(setSent) }}>{tr('settings.testAlert')}</button>
+      {sent === 'blocked' && <span class="sub test-card-msg" role="status">{tr('test.blocked')}</span>}
+      {sent === 'sent' && (
+        <>
+          {ask(tr('alerts.nfDidSee'), saw, setSaw)}
+          {saw === false && <span class="sub" role="status">{tr('alerts.nfNoBannerAndroid')}</span>}
+          {saw === true && ask(tr('alerts.nfDidHear'), heard, setHeard)}
+          {heard === true && <span class="sub" role="status">{tr('alerts.nfAllGood')}</span>}
+          {heard === false && <span class="sub" role="status">{tr('alerts.nfNoSoundAndroid')}</span>}
+        </>
+      )}
+    </div>
   )
 }
 

@@ -529,6 +529,14 @@
 html[data-large-text] #app { zoom: 1.2; }
 /* Big and Simple is already sized for older eyes: Large text adds only a little (net 1.1), so the rows are not squeezed. */
 html[data-large-text] .today.style-simple { zoom: 0.9167; }
+/* Very narrow screens (foldable cover screens, small old phones): big text would push names over times and cut off the menu button, so keep the layout at normal scale and only nudge the names. */
+@media (max-width: 340px) {
+  html[data-large-text] #app { zoom: 1; }
+  html[data-large-text] .today.style-simple { zoom: 1; }
+  html[data-large-text] #app .pname { font-size: 17px; }
+  html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
+}
 
 /* Prayer colours as words: on light skies the pale tints are deepened (same hue)
    so "NOW", the current prayer's name and "in 5m" read at about 5 to 1. */
@@ -927,7 +935,8 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12 .more-link { display: flex; justify-content: center; align-items: center; gap: 4px; width: 100%; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); }
 .v12 .syuruk-hadith { padding: 0 12px 8px; }
 .v12 .source-line { align-self: center; font-size: 15px; color: var(--fg3); text-align: center; min-height: 44px; margin-top: -8px; }
-.v12 .source-line b { color: var(--accent); font-weight: 700; }
+.v12 .source-line { color: var(--fg2); }
+.v12 .source-line .nudge-note { display: block; font-size: 13px; color: var(--accent); font-weight: 600; }
 /* Tab bar: the current tab in the accent colour */
 .tabbar button { color: var(--fg2); }
 .tabbar button[aria-current="page"] { background: none; color: var(--accent); font-weight: 700; }
@@ -1438,3 +1447,36 @@ html[data-large-text] .pname { font-size: 20px; }
 .choice-radio.on .choice-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
 .choice-done { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; background: var(--accent); color: var(--on-accent); }
 .m-bands .mode-pick, .m-bands .choice-done { border-radius: 0; }
+
+/* Wrong city and Hijri fix (quiet line and link) */
+.city-notice { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--stroke); font-size: 14px; color: var(--fg2); animation: city-notice-fade 10s ease forwards; }
+.city-notice .text { flex: 1; min-height: 44px; text-align: left; color: inherit; font: inherit; }
+.city-notice .x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg2); }
+@keyframes city-notice-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .city-notice { animation: none; } }
+
+/* ---------- Looks at the top of Settings: pictures of each look, Light/Dark/Auto beside the title ---------- */
+.look-strip { margin: 6px 0 18px; }
+.look-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.look-strip-head .group-title { margin: 0; padding: 0; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.look-strip-head .segmented { flex: none; }
+.look-strip-head .segmented button { padding: 5px 11px; font-size: 13px; }
+.look-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: -16px; padding: 3px 16px 2px 3px; margin-left: -3px; }
+.look-row::-webkit-scrollbar { display: none; }
+.look-tile { flex: none; width: 132px; scroll-snap-align: start; text-align: left; color: var(--s-tx, var(--fg)); }
+.look-pic { position: relative; display: block; aspect-ratio: 390 / 560; border-radius: 14px; background-size: cover; background-position: top; border: 3px solid transparent; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.look-tile[aria-checked="true"] .look-pic { border-color: var(--accent); }
+.look-name { display: block; margin: 5px 3px 0; font-size: 13px; font-weight: 700; line-height: 1.15; }
+.look-tick { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.look-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+
+/* ---------- Top bar: place chip, alarm and prayer tracker. The chip shrinks (name ends with ...) so both circles always stay. ---------- */
+.top-bar .place-chip { min-width: 0; flex: 0 1 auto; }
+.top-bar .round-btn { flex: none; }
+.top-bar .round-btn.lit, .v12 .top-bar .round-btn.lit { color: var(--accent); border: 2.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); box-sizing: border-box; }
+.streak-btn { position: relative; }
+.top-bar .streak-btn svg.ring, .v12 .top-bar .streak-btn svg.ring { position: absolute; left: -1px; top: -1px; width: 44px; height: 44px; }
+.streak-btn .ring path { stroke: currentColor; opacity: 0.42; }
+.streak-btn .ring path.on { stroke: var(--accent); opacity: 1; }
+.top-bar .streak-btn svg.tick, .v12 .top-bar .streak-btn svg.tick { width: 18px; height: 18px; position: relative; }
+.streak-btn.done svg.tick { color: var(--accent); }

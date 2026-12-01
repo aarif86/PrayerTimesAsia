@@ -239,6 +239,16 @@
         <h2>Tell us in a few words.</h2>
         <p class="lead">It takes about a minute. We use your email only to thank you and to reply about this note.</p>
       </div>
+      <div class="sheet small" id="devbox" style="margin-bottom:18px">
+        <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+          <input type="checkbox" id="devtick" style="margin-top:6px;width:20px;height:20px;accent-color:#f2c063">
+          <span><b>Send device details to the developer for troubleshooting</b><br><span class="muted">Helps us find the problem faster. Please tick this before you write your note.</span></span>
+        </label>
+        <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">See exactly what is sent</summary>
+          <p class="muted" style="margin:10px 0 6px">Only these lines. No name, no email, no exact location and no advertising ID.</p>
+          <pre id="devlines" style="white-space:pre-wrap;margin:0;font-size:0.9rem;color:var(--text)"></pre>
+        </details>
+      </div>
       <div class="sheet small">
         <iframe src="https://api.nasardigital.com/widget/form/gPw1g5Wdk4n4zQwTsEpx" id="inline-gPw1g5Wdk4n4zQwTsEpx" title="Prayer Times Asia notes and prayer rooms form"
           data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate"
@@ -266,7 +276,8 @@
 <footer class="site">
   <div class="wrap">
     <p>Built fisabilillah in Singapore.</p>
-    <p><a href="./">Home</a> · <a href="join.html">Timekeepers</a> · <a href="privacy.html">Privacy</a> · <a href="press.html">Press</a> · <a href="credits.html">Credits</a> · <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a></p>
+    <p>Made for our family. Free for yours, for the sake of Allah. <a href="why.html">Read why</a></p>
+    <p><a href="./">Home</a> · <a href="join.html">Timekeepers</a> · <a href="privacy.html">Privacy</a> · <a href="press.html">Press</a> · <a href="credits.html">Credits</a> · <a href="note.html?note_is_about=Something%20is%20not%20working">Report a problem</a> · <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a></p>
   </div>
 </footer>
 
@@ -321,9 +332,44 @@
 <script>
   // The apps open this page with the note already written (for example ?note_is_about=An%20idea).
   // Hand those words to the form so the person only has to add their email and press Submit.
+  // The device details tick box adds a few plain lines about the browser, only when ticked.
   (function () {
     var f = document.getElementById('inline-gPw1g5Wdk4n4zQwTsEpx');
-    if (f && location.search) f.src = f.src.split('?')[0] + location.search;
+    if (!f) return;
+    var base = f.src.split('?')[0];
+    var q = new URLSearchParams(location.search);
+    var fromApp = q.has('device_product');
+    var box = document.getElementById('devbox');
+    if (fromApp && box) box.style.display = 'none'; // the app already asked
+    function lines() {
+      var ua = navigator.userAgent, os = 'Unknown', br = 'Unknown', m;
+      if (/Windows/.test(ua)) os = 'Windows'; else if (/Android/.test(ua)) { m = ua.match(/Android ([\d.]+)/); os = 'Android ' + (m ? m[1] : ''); }
+      else if (/iPhone|iPad|iPod/.test(ua)) { m = ua.match(/OS (\d+)[_.](\d+)/); os = 'iOS ' + (m ? m[1] + '.' + m[2] : ''); }
+      else if (/Mac OS X/.test(ua)) os = 'macOS'; else if (/Linux/.test(ua)) os = 'Linux';
+      if (/Edg\//.test(ua)) { m = ua.match(/Edg\/(\d+)/); br = 'Edge ' + (m ? m[1] : ''); }
+      else if (/Firefox\//.test(ua)) { m = ua.match(/Firefox\/(\d+)/); br = 'Firefox ' + (m ? m[1] : ''); }
+      else if (/Chrome\//.test(ua)) { m = ua.match(/Chrome\/(\d+)/); br = 'Chrome ' + (m ? m[1] : ''); }
+      else if (/Safari\//.test(ua)) { m = ua.match(/Version\/(\d+)/); br = 'Safari ' + (m ? m[1] : ''); }
+      return [['device_product', 'Product', 'Website'], ['device_system', 'System', os.trim()], ['device_browser', 'Browser', br.trim()],
+        ['device_language', 'Language', navigator.language || ''], ['device_screen', 'Screen', screen.width + ' by ' + screen.height]];
+    }
+    var pre = document.getElementById('devlines');
+    if (pre) pre.textContent = lines().map(function (l) { return l[1] + ': ' + l[2]; }).join('\n');
+    function apply() {
+      var p = new URLSearchParams(location.search);
+      if (!p.has('note_reply_line')) p.set('note_reply_line', 'Your note has been passed to the team.');
+      var tick = document.getElementById('devtick');
+      if (tick && tick.checked) {
+        var ls = lines(), text = ls.map(function (l) { return l[1] + ': ' + l[2]; }).join('\n');
+        ls.forEach(function (l) { p.set(l[0], l[2]); });
+        p.set('note_to_the_makers', ((p.get('note_to_the_makers') || '') + '\n\nDevice details\n' + text).trim());
+      }
+      var qs = p.toString();
+      f.src = base + (qs ? '?' + qs : '');
+    }
+    var t = document.getElementById('devtick');
+    if (t) t.addEventListener('change', apply);
+    apply();
   })();
 </script>
 <script src="https://api.nasardigital.com/js/form_embed.js" async></script>

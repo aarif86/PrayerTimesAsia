@@ -20,6 +20,10 @@ final class AppModel {
     /// The place resolved from the latest GPS fix.
     private(set) var gpsPlace: Place?
     private(set) var isResolvingPlace = false
+    /// The quiet "You are now in ..." line. Lives in memory only, never saved.
+    private(set) var cityNotice: String?
+    @ObservationIgnored private var noticeBase: Place?
+    @ObservationIgnored private var forceNextFix = false
     var selectedTab: Tab = .today
     /// Settings opens as a sheet from the gear on Today.
     /// Journey opens as a sheet (from Settings or the musafir chip).
@@ -47,6 +51,8 @@ final class AppModel {
     }
     /// "Welcome back" after a reinstall brought the settings back.
     var showWelcomeBack = false
+    /// The Prayer screen tip asks the root view to open the quick guide.
+    var showTourRequest = false
     /// A masjid from a screen's QR code, waiting for the user to say yes.
     var pendingMasjid: MasjidLink?
 
@@ -73,7 +79,7 @@ final class AppModel {
         // Open on the last place GPS found, so the times show at once instead of
         // "Finding where you are" while the phone gets a fresh fix. The fresh fix
         // then updates the place (and the country's method) in place.
-        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace() }
+        if !Self.isDemo { gpsPlace = Self.loadLastGPSPlace(); noticeBase = prefs.useGPS ? gpsPlace : prefs.manualPlace }
     }
 
     // MARK: Last GPS place
@@ -368,6 +374,8 @@ final class AppModel {
             result = computed
             result.grade = method.id == "ummalqura" ? .official : .calculated
         }
+        // "Match my masjid": only on times worked out on this phone, never on a published timetable.
+        if Nudge.allowed(timeKind(result)) { result = Nudge.apply(result, prefs.prayerNudge) }
         // Jamaah: your own masjid first, else a published masjid profile here.
         if let jamaahFrom = myMasjidHere?.profile ?? mosque {
             result.mosqueName = jamaahFrom.name
@@ -509,13 +517,41 @@ final class AppModel {
         prefs.prayedLog[dayKey(date)]?.contains(prayer) ?? false
     }
 
+    /// Tap: ticked as prayed on time, or tap again to take the tick off (a made up tick goes too).
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
         var set = prefs.prayedLog[key] ?? []
-        if set.contains(prayer) { set.remove(prayer) } else { set.insert(prayer) }
+        var madeUp = prefs.madeUpLog[key] ?? []
+        if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }
+        store(set, madeUp, key)
+    }
+
+    /// Press and hold: ticked as made up (qada). Done again, it takes the tick off.
+    func toggleMadeUp(_ prayer: Prayer, on date: Date) {
+        let key = dayKey(date)
+        var set = prefs.prayedLog[key] ?? []
+        var madeUp = prefs.madeUpLog[key] ?? []
+        if madeUp.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer); madeUp.insert(prayer) }
+        store(set, madeUp, key)
+    }
+
+    func isMadeUp(_ prayer: Prayer, on date: Date) -> Bool {
+        prefs.madeUpLog[dayKey(date)]?.contains(prayer) ?? false
+    }
+
+    private func store(_ set: Set<Prayer>, _ madeUp: Set<Prayer>, _ key: String) {
         prefs.prayedLog[key] = set.isEmpty ? nil : set
-        // Keep about a year of history.
-        if prefs.prayedLog.count > 400, let oldest = prefs.prayedLog.keys.min() { prefs.prayedLog[oldest] = nil }
+        let kept = madeUp.intersection(set)
+        prefs.madeUpLog[key] = kept.isEmpty ? nil : kept
+        // Keep about a year of history. The threads of the day that drops off stay woven in the rug.
+        if prefs.prayedLog.count > 400, let oldest = prefs.prayedLog.keys.min() {
+            if !prefs.excusedDays.contains(oldest) {
+                let n = (prefs.prayedLog[oldest] ?? []).intersection(Prayer.obligatory).count
+                prefs.rugArchived += Rugs.dayThreads(prayed: n, excused: false)
+            }
+            prefs.prayedLog[oldest] = nil
+            prefs.madeUpLog[oldest] = nil
+        }
     }
 
     func isExcused(_ date: Date) -> Bool { isExcused(key: dayKey(date)) }
@@ -533,6 +569,67 @@ final class AppModel {
     }
 
     var trackerPaused: Bool { prefs.trackerPausedSince != nil }
+
+    /// How many of this day's prayers were made up.
+    func madeUpCount(_ key: String) -> Int {
+        (prefs.madeUpLog[key] ?? []).intersection(Prayer.obligatory).count
+    }
+
+    // MARK: Prayer rugs (Core/Rugs.swift, same rules as the web)
+
+    /// The country rugs follow: home if it is set, otherwise where the app is now.
+    var rugCountry: String? { prefs.home?.countryCode ?? activePlace?.countryCode }
+
+    /// Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day.
+    var rugThreads: Int {
+        let today = dayKey(.now)
+        var days = Set(prefs.prayedLog.keys).union(prefs.excusedDays)
+        if let since = prefs.trackerPausedSince, since <= today { days.formUnion(Self.days(from: since, to: today)) }
+        var total = prefs.rugArchived
+        for k in days { let d = trackerDay(k); total += Rugs.dayThreads(prayed: d.prayed, excused: d.excused) }
+        return total
+    }
+
+    /// This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+    /// Nil outside the stretch from mid Syaaban to the first days of Syawal.
+    var ramadanRug: Rugs.RamadanState? {
+        let s = season(at: .now)
+        if s.phase == .none || (s.phase == .syawal && (s.syawalDay ?? 99) > 7) { return nil }
+        // Walk to 1 Ramadan from anywhere in Syaaban to Syawal, then to its last day.
+        var g = civil(.now)
+        var h = hijri(of: g)
+        var steps = 0
+        while !(h.month == 9 && h.day == 1) && steps < 80 {
+            g = g.adding(h.month >= 10 || (h.month == 9 && h.day > 1) ? -1 : 1)
+            h = hijri(of: g)
+            steps += 1
+        }
+        var days: [String] = []
+        while hijri(of: g).month == 9 && days.count < 30 { days.append(g.key); g = g.adding(1) }
+        guard let lastDay = days.last else { return nil }
+        let today = dayKey(.now)
+        let year = String(s.hijri.year)
+        let locked = (s.phase != .syaaban && s.phase != .ramadan) ? true : (s.nightTonight ?? 0) >= Rugs.ramadanPickLockNight
+        var counted = 0
+        for k in days where k <= today {
+            let d = trackerDay(k)
+            if Rugs.ramadanDayCounts(prayed: d.prayed, excused: d.excused) { counted += 1 }
+        }
+        return Rugs.RamadanState(year: year, counted: counted, required: Rugs.ramadanRequiredDays, lastDay: lastDay,
+                                 ended: today >= lastDay, canPick: !locked,
+                                 pick: prefs.ramadanPicks[year], earned: prefs.ramadanEarned[year])
+    }
+
+    func pickRamadanRug(_ rugID: String) {
+        guard let r = ramadanRug, r.canPick, r.earned == nil else { return }
+        prefs.ramadanPicks[r.year] = rugID
+    }
+
+    /// On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time.
+    func settleRamadanRug() {
+        guard let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
+        prefs.ramadanEarned[r.year] = grant
+    }
 
     /// Pause for haid, nifas or illness: today and every day until it's ended
     /// count as excused, so the streak waits.
@@ -605,6 +702,10 @@ final class AppModel {
         a.prayedLog = [:]; b.prayedLog = [:]
         a.excusedDays = []; b.excusedDays = []
         a.trackerPausedSince = nil; b.trackerPausedSince = nil
+        a.madeUpLog = [:]; b.madeUpLog = [:]
+        a.rugArchived = 0; b.rugArchived = 0
+        a.ramadanPicks = [:]; b.ramadanPicks = [:]
+        a.ramadanEarned = [:]; b.ramadanEarned = [:]
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
         a.tarawihLog = []; b.tarawihLog = []
@@ -706,7 +807,9 @@ final class AppModel {
     /// Called when GPS moves. Reverse-geocodes when online; falls back to the
     /// phone's time zone for the country when offline, so times still appear.
     func handle(location newLocation: CLLocation) {
-        if let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
+        let forced = forceNextFix
+        forceNextFix = false
+        if !forced, let last = lastGeocoded, newLocation.distance(from: last) < 1_000, gpsPlace != nil { return }
         lastGeocoded = newLocation
         let coords = Coordinates(latitude: newLocation.coordinate.latitude, longitude: newLocation.coordinate.longitude)
 
@@ -746,7 +849,35 @@ final class AppModel {
         refreshOfficialTimetable()
     }
 
+    /// "Check my location again" and pull down to refresh: ask afresh, not from a saved answer.
+    func recheckLocation() {
+        guard !Self.isDemo else { return }
+        if location.isDenied { return }
+        if !location.isAuthorized { location.requestPermission(); return }
+        forceNextFix = true
+        location.requestFresh()
+    }
+
+    func dismissCityNotice() { cityNotice = nil }
+
+    /// One quiet line when the city changes, also inside the same country.
+    private func noticeCityChange(_ place: Place) {
+        guard place.name != "Current location" else { return }
+        let before = noticeBase
+        noticeBase = place
+        guard let before, before.name != "Current location" else { return }
+        if before.name == place.name, Geo.distanceKm(before.coordinates, place.coordinates) < 10 { return }
+        cityNotice = place.name
+    }
+
+    /// Does the local authority publish today's Hijri date? Then there is nothing to correct by hand.
+    func hijriIsPublished(_ date: Date) -> Bool {
+        Season.publishedHijri(civil(date), starts: hijriCalendar.dataset.monthStarts, authority: communityAuthority) != nil
+    }
+
     func choose(manual place: Place) {
+        noticeBase = place
+        cityNotice = nil
         prefs.manualPlace = place
         prefs.useGPS = false
         if !prefs.savedPlaces.contains(where: { $0.isNear(place) }) {
@@ -775,6 +906,7 @@ final class AppModel {
 
     /// Travel mode: notice a new country, remember when we got here, show the welcome card.
     private func arrived(at place: Place) {
+        noticeCityChange(place)
         var p = prefs
         if p.home == nil, place.countryCode != nil, place.name != "Current location" { p.home = place }
         if let code = place.countryCode, code != p.lastCountryCode {
@@ -820,6 +952,13 @@ final class AppModel {
     }
 
     // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
+
+    /// Whether "Match my masjid" applies here: only where the times are worked out on the phone.
+    var nudgeAvailable: Bool {
+        guard let place = activePlace, officialSource == nil else { return false }
+        if isMethodAutomatic, let mosque = mosques.profile(near: place.coordinates), mosque.method != nil { return false }
+        return Nudge.allowed(TimeKind.of(grade: method.id == "ummalqura" ? .official : .calculated, hasOfficialTimetable: false, method: method))
+    }
 
     /// What kind of time a day's times are: published timetable, formula, masjid timetable or calculated.
     func timeKind(_ day: PrayerDay) -> TimeKind {
@@ -901,7 +1040,7 @@ final class AppModel {
     func day(of g: CivilDay) -> PrayerDay? { day(containing: g.noon(in: timeZone)) }
 
     /// Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it.
-    func imsak(_ day: PrayerDay) -> Date { day.time(.fajr).addingTimeInterval(-600) }
+    func imsak(_ day: PrayerDay) -> Date { day.fajrAsCalculated.addingTimeInterval(-600) }
 
     enum FastingMomentKind { case imsak, berbuka }
     /// In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it,
@@ -1046,9 +1185,36 @@ final class AppModel {
 
     /// New installs have alerts on, so ask the phone once, right after the welcome screen, if it may show them.
     /// Alerts are only scheduled once the answer is Allow; if not, "Check my phone" explains how to change it.
+    static func dayKey(_ date: Date = .now) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today.
+    var tourTipDue: Bool {
+        let p = prefs
+        guard p.hasOnboarded, !p.guideShown, activePlace != nil else { return false }
+        let today = Self.dayKey()
+        // A new day counts as one of the 3; the 4th day never shows it.
+        let days = p.tourTipDay == today ? p.tourTipDays : p.tourTipDays + 1
+        return days <= 3 && p.tourTipClosedDay != today
+    }
+
+    /// Called when the tip is on screen: counts today once.
+    func countTourTip() {
+        let today = Self.dayKey()
+        guard prefs.tourTipDay != today else { return }
+        prefs.tourTipDays += 1
+        prefs.tourTipDay = today
+    }
+
+    func closeTourTip() { prefs.tourTipClosedDay = Self.dayKey() }
+
     func askForAlertsAfterWelcome() {
         guard prefs.notificationsEnabled else { return }
         Task {
+            // Let the prayer times show first; the question comes a moment later.
+            try? await Task.sleep(for: .seconds(2))
             let ok = await NotificationScheduler.requestPermission()
             await refreshNotificationStatus()
             if ok { scheduleNotifications() }
@@ -1063,27 +1229,43 @@ final class AppModel {
         let anyEarly = atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 })
         let onTime = prefs.notificationsEnabled
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
+        let endOn = prefs.endMinutes.values.contains { $0 > 0 }
         let jumuah = prefs.jumuahReminderMinutes
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
-        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + (nudges ? 4 : 0) + (jumuah > 0 ? 1 : 0)
+        let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
         let days = max(2, min(12, 60 / max(perDay, 1)))
         for offset in -1..<days {
             guard let pd = day(containing: noon(.now, plus: offset)) else { continue }
-            if nudges, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
-                for w in PrayerWindow.windows(of: pd, next: next) where prefs.notifyPrayers.contains(w.prayer) {
+            if nudges || endOn, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
+                for w in PrayerWindow.windows(of: pd, next: next) {
+                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
+                    let id = "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge"
                     // Already ticked or excused: no nudge (ticking reschedules).
+                    let ticked = prefs.trackerEnabled && !trackerPaused && (isPrayed(w.prayer, on: w.start) || isExcused(w.start))
+                    let chosen = prefs.endMinutes[w.prayer.rawValue] ?? 0
+                    if chosen > 0 {
+                        // "Before time ends": the person's own choice. It stands in for the tracker nudge, so there is one alert, not two.
+                        guard let left = EndReminder.left(w, minutes: chosen), !ticked else { continue }
+                        let at = w.end.addingTimeInterval(Double(-left) * 60)
+                        alerts.append(.init(
+                            id: id,
+                            title: W("notify.nudgeTitle", ["name": name, "n": left]),
+                            body: W("notify.endBody", ["name": name, "next": EndReminder.next(w.prayer).name(naming, isFriday: false), "time": formatted(w.end)]),
+                            fireDate: at, silent: isSilent(at, prayer: w.prayer)))
+                        continue
+                    }
+                    guard nudges, prefs.notifyPrayers.contains(w.prayer) else { continue }
                     if isPrayed(w.prayer, on: w.start) || isExcused(w.start) { continue }
                     // Open until Subuh: a nudge then would only disturb sleep.
                     if w.prayer == .isha { continue }
                     let at = w.nudgeAt
-                    let name = w.prayer.name(naming, isFriday: isFriday(w.start))
                     let left = Int((w.end.timeIntervalSince(at) / 60).rounded())
                     alerts.append(.init(
-                        id: "\(pd.year)-\(pd.month)-\(pd.day)-\(w.prayer.rawValue)-nudge",
+                        id: id,
                         title: W("notify.nudgeTitle", ["name": name, "n": left]),
                         body: W("notify.nudgeBody", ["name": name, "time": formatted(w.end)]),
                         fireDate: at, silent: isSilent(at, prayer: w.prayer)))
@@ -1157,7 +1339,8 @@ final class AppModel {
                                                 body: place.name, fireDate: $0.0, sound: .alarm(sound))
                 }
             }
-            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus)
+            NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus,
+                                             topUp: (W("alerts.nfTopupTitle"), W("alerts.nfTopupBody")))
         }
         WidgetBridge.publish(self)
     }

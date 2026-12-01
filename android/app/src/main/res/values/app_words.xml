@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Use my location</string>
     <string name="welcome_chooseCity" formatted="false">Choose a city instead</string>
     <string name="welcome_bringIn" formatted="false">Bring in settings from another phone</string>
-    <string name="welcome_privacy" formatted="false">No outside ads. No account. Your location stays on your device.</string>
+    <string name="welcome_privacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your device.</string>
     <string name="app_sections" formatted="false">Sections</string>
     <string name="app_backToSite" formatted="false">Back to prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Prayer</string>
@@ -139,7 +139,8 @@
     <string name="hadith_hide" formatted="false">Hide this hadith</string>
     <string name="hadith_hidden" formatted="false">Hadith hidden here. Bring them all back in Settings, Hadith.</string>
     <string name="makers_title" formatted="false">Built fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia is free, with no outside ads and nothing tracked. It is built and looked after by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with the team at Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">It began on a family trip to Vietnam. The prayer apps we tried were confusing and full of ads, and everyone turned to us to find the times. So we built the app we wished we had, for our own family first.\n\nWe use it every day, to remember our prayers and keep track of them.\n\nAs Muslims, and as an ustaz and an ustazah, we believe a reminder to pray is not something to be sold. So there is no price, ever. No ads, no subscription, no free trial, no card. What is free today will never be taken away and placed behind a paywall.\n\nOne small card about our own work or a halal business we chose may show on the Prayer screen under Show more, and you can turn it off in Settings.\n\nWe do not look to people for our reward. We look to Allah, our Creator, and ask for His mercy and acceptance. That is the only payment we hope for.\n\nNasar Digital, under our company Nasar Pte Ltd in Singapore, pays for building the app, the App Store and Google Play fees, the hosting and every other cost. May everyone who uses it, shares it or helps with it share in the barakah.\n\nIf it helps you, pass it on to someone you love.\n\nUstaz Aarif Raziff and Ustazah Nasibah Hamzah</string>
+    <string name="makers_readWhy" formatted="false">Read why on our website</string>
     <string name="makers_opens" formatted="false">{name}, opens {site}</string>
     <string name="makers_sponsored" formatted="false">Sponsored</string>
     <string name="qibla_choosePlace" formatted="false">Choose a place to find the qibla.</string>
@@ -574,7 +575,7 @@
     <string name="settings_accuracyFoot" formatted="false">Every day shows its source grade. A is official, B is confirmed by a masjid, C is checked by the community, D is calculated. F (falak) marks a reading from your own shadow stick, which only checks the times. In Singapore, Malaysia and Indonesia the app downloads the official MUIS, JAKIM or Kemenag timetable for the year (only the year, zone code or regency name is sent) and keeps it in this browser for offline use. If an authority is down, the app\'s own calendar feeds (built weekly from the same tables) stand in. Everywhere else, and before that download, times are calculated in your browser with the country\'s own method, the same engine as the iPhone app, checked against every day of the 2026 MUIS, JAKIM and Kemenag timetables. For Singapore it is never earlier than the official time (at most 2 minutes later). For Malaysia and Indonesia it is within about 2 minutes.</string>
     <string name="settings_privacy" formatted="false">Privacy</string>
     <string name="settings_privacyFull" formatted="false">Full privacy details</string>
-    <string name="settings_privacy1" formatted="false">No outside ads, no accounts, no tracking across other apps or sites.</string>
+    <string name="settings_privacy1" formatted="false">No ads, no accounts, no tracking across other apps or sites.</string>
     <string name="settings_privacy2" formatted="false">Your exact location stays in this browser. The place name comes from a built in list, not a server.</string>
     <string name="settings_usage" formatted="false">Share anonymous usage counts</string>
     <string name="settings_usageSub" formatted="false">Tells us how many people use the app and in which city and country, so we know where to add official timetables. A random number stands in for you. No name, no exact location, no IP address kept.</string>
@@ -595,6 +596,7 @@
     <string name="settings_sources" formatted="false">Sources and credits</string>
     <string name="settings_helpVerify" formatted="false">Help verify times where you are</string>
     <string name="settings_designLook" formatted="false">Design a new look</string>
+    <string name="settings_whatsNew" formatted="false">What\'s new</string>
     <string name="settings_version" formatted="false">Version</string>
     <string name="settings_versionN" formatted="false">Version {v}</string>
     <string name="settings_aboutVersion" formatted="false">About Prayer Times Asia, version {v}</string>
@@ -691,9 +693,9 @@
     <string name="app_toLeft" formatted="false">Move to the left</string>
     <string name="app_toRight" formatted="false">Move to the right</string>
     <string name="app_websiteHome" formatted="false">Website home</string>
-    <string name="phone_welcomePrivacy" formatted="false">No outside ads. No account. Your location stays on your phone.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Free for the sake of Allah. No ads, no subscription, no card. Your location stays on your phone.</string>
     <string name="phone_privacyLocation" formatted="false">Your exact location never leaves your phone.</string>
-    <string name="phone_privacyAds" formatted="false">No outside ads, no accounts, no tracking across other apps.</string>
+    <string name="phone_privacyAds" formatted="false">No ads, no accounts, no tracking across other apps.</string>
     <string name="phone_masjidSearchApple" formatted="false">Nearby masjid search goes through Apple Maps and OpenStreetMap (only the area is sent).</string>
     <string name="phone_masjidListAndroid" formatted="false">Places from OpenStreetMap (© OpenStreetMap contributors), kept on your phone and updated weekly. Only the area is sent.</string>
     <string name="phone_searchCity" formatted="false">Search any city, like Hanoi, Istanbul, London or Toronto. Times are calculated on your phone, so they keep working offline.</string>
@@ -741,6 +743,9 @@
     <string name="widget_lockScreen" formatted="false">Lock Screen</string>
     <string name="widget_liveCountdown" formatted="false">Live countdown</string>
     <string name="widget_liveCountdownSub" formatted="false">Shows a countdown to the next prayer on the Lock Screen and in the Dynamic Island. Add widgets from your Home Screen. Touch and hold, then tap Edit.</string>
+    <string name="card_viewTimes" formatted="false">View times</string>
+    <string name="card_updated" formatted="false">Updated {time}</string>
+    <string name="card_refresh" formatted="false">Refresh</string>
     <string name="widget_addIphone" formatted="false">Touch and hold your Home Screen, tap Edit, then Add Widget and search for Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Touch and hold your home screen, tap Widgets and find Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Open Prayer Times Asia to set your location.</string>
@@ -818,6 +823,10 @@
     <string name="alerts_eachPrayer" formatted="false">Each prayer</string>
     <string name="alerts_openPage" formatted="false">{name}, {summary}. Opens its page</string>
     <string name="alerts_fridayLeave" formatted="false">{friday}, leave for the masjid</string>
+    <string name="alerts_endReminder" formatted="false">Before time ends</string>
+    <string name="alerts_endReminderSub" formatted="false">One quiet notification before this prayer\'s time ends. No azan, no alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 min before {name}</string>
+    <string name="notify_endBody" formatted="false">{name} is open until {next} at {time}.</string>
     <string name="alerts_headsUp" formatted="false">Early reminder</string>
     <string name="alerts_headsUpSub" formatted="false">An extra notification this many minutes before each prayer set to Notify</string>
     <string name="alerts_headsUpSame" formatted="false">The same for every prayer set to Notify</string>
@@ -1032,7 +1041,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} min after azan</string>
     <string name="feedback_title" formatted="false">A note to the makers</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.</string>
-    <string name="feedback_about" formatted="false">What is your note about?</string>
+    <string name="feedback_about" formatted="false">How may we help you?</string>
     <string name="feedback_kind" formatted="false">A kind word</string>
     <string name="feedback_kindHint" formatted="false">What has the app helped you with?</string>
     <string name="feedback_idea" formatted="false">An idea</string>
@@ -1263,6 +1272,17 @@
     <string name="source_kindExplainFormula" formatted="false">Worked out on your device with the authority\'s own published method. It can differ from their printed timetable by a minute or two.</string>
     <string name="source_kindExplainCalculated" formatted="false">Worked out on your device with a widely used international method, because there is no official timetable here for the app to use. Your local masjid may differ by a few minutes.</string>
     <string name="source_kindExplainMasjid" formatted="false">From your masjid\'s own timetable.</string>
+    <string name="source_line_published" formatted="false">Times from {authority}, {year} timetable</string>
+    <string name="source_line_worked" formatted="false">Worked out with the {authority} method</string>
+    <string name="source_line_masjid" formatted="false">Times from {authority}</string>
+    <string name="nudge_title" formatted="false">Match my masjid</string>
+    <string name="nudge_foot" formatted="false">Only if your local masjid differs from these calculated times. Alerts and the countdown follow. Imsak and sunrise stay as they are. Always follow your local religious authority.</string>
+    <string name="nudge_min" formatted="false">{n} min</string>
+    <string name="nudge_zero" formatted="false">As calculated</string>
+    <string name="nudge_earlier" formatted="false">{name} one minute earlier</string>
+    <string name="nudge_later" formatted="false">{name} one minute later</string>
+    <string name="nudge_line" formatted="false">{name} {n} min, set by you</string>
+    <string name="nudge_reset" formatted="false">Put all back as calculated</string>
     <string name="source_selangor2027" formatted="false">Selangor changes to nine district timetables on 1 January 2027. JAKIM has not published the new zone codes yet, so for now these times follow the old zone and can differ from your masjid by a few minutes. We will update the app when JAKIM publishes them. Always follow your masjid and your local religious authority.</string>
     <string name="travel_sourceTitle" formatted="false">You are away from {country}</string>
     <string name="travel_sourceBody" formatted="false">You chose {method} in Settings, so your times still follow {country}. Here they are worked out with its formula, not read from a published timetable. Follow where you are instead, or keep it if that is what you meant.</string>
@@ -1440,7 +1460,7 @@
     <string name="phone_settings_hideHadith" formatted="false">Tap ✕ on any hadith to hide just that one.</string>
     <string name="phone_settings_sendMine" formatted="false">Send my settings</string>
     <string name="phone_settings_moveBody" formatted="false">A QR code or link carries your places, choices and tracker. No account and nothing uploaded. Works with iPhone, Android and the web. Restoring a new iPhone from an iCloud backup brings them too.</string>
-    <string name="phone_settings_noAds" formatted="false">No outside ads and no accounts</string>
+    <string name="phone_settings_noAds" formatted="false">No ads and no accounts</string>
     <string name="phone_settings_shareCounts" formatted="false">Share anonymous counts</string>
     <string name="phone_settings_countsFoot" formatted="false">Tells us which cities use the app, so we know where to add official timetables. A random number stands in for you. Never your name, exact location or IP address.</string>
     <string name="phone_settings_openIphone" formatted="false">Open iPhone Settings</string>
@@ -1762,4 +1782,119 @@
     <string name="guide_back" formatted="false">Back</string>
     <string name="alerts_nowAzan" formatted="false">{name} azan on</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} in {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Open Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Quit</string>
+    <string name="desktop_group" formatted="false">On this PC</string>
+    <string name="desktop_startOnLogin" formatted="false">Open when this PC starts</string>
+    <string name="desktop_startOnLoginSub" formatted="false">It opens quietly by the clock, so your alerts are ready.</string>
+    <string name="desktop_keepRunning" formatted="false">Keep running when I close the window</string>
+    <string name="desktop_keepRunningSub" formatted="false">Alerts and azan still come on time. To quit, use the icon by the clock.</string>
+    <string name="desktop_whatsNew" formatted="false">What\'s new</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia for Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">The next prayer and the time left show when you hover over the icon by the clock.</string>
+    <string name="desktop_whatsNew2" formatted="false">Alerts and azan keep coming on time after you close the window.</string>
+    <string name="desktop_whatsNew3" formatted="false">You can choose to open it when your PC starts.</string>
+    <string name="desktop_whatsNew4" formatted="false">The same five looks, light and dark, and the menu bar on the left or right.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Still running by the clock</string>
+    <string name="desktop_stillRunningBody" formatted="false">Your prayer alerts keep coming. To quit, use the icon by the clock.</string>
+    <string name="desktop_alertsOk" formatted="false">Alerts arrive on time, even with the window closed</string>
+    <string name="desktop_alertsOkSub" formatted="false">This app keeps running by the clock. Send a test alert to see one.</string>
+    <string name="desktop_checkPc" formatted="false">Check this PC</string>
+    <string name="alerts_nfTitle" formatted="false">Alerts not firing?</string>
+    <string name="alerts_nfCardSub" formatted="false">Send a real test, find out why and get the exact fix. On silent or in a Focus, only alarms ring.</string>
+    <string name="alerts_nfStep1" formatted="false">Send a real test</string>
+    <string name="alerts_nfStep1Sub" formatted="false">We send a test in a few seconds. Lock your phone first, the way it is when a prayer comes.</string>
+    <string name="alerts_nfDidSee" formatted="false">Did you see the banner?</string>
+    <string name="alerts_nfDidHear" formatted="false">Did you hear the sound?</string>
+    <string name="alerts_nfYes" formatted="false">Yes</string>
+    <string name="alerts_nfNo" formatted="false">No</string>
+    <string name="alerts_nfAllGood" formatted="false">All good. Your alerts will arrive like this.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Nothing showed. Notifications or a Focus may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSound" formatted="false">No sound. The side switch may be on silent, and notifications stay quiet then. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Make {name} an alarm</string>
+    <string name="alerts_nfRunway" formatted="false">Alerts are planned until {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Open the app before then and they are planned again.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Open the app now so your alerts keep coming.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Keep your prayer alerts going</string>
+    <string name="alerts_nfTopupBody" formatted="false">Open Prayer Times Asia once so your alerts are planned again.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Send a real test, find out why and get the exact fix. On silent or Do Not Disturb, only alarms ring.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Nothing showed. Notifications, Do Not Disturb or battery saving may be holding it. Fix the rows below, then send the test again.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">No sound. Your phone may be on silent or Do Not Disturb, or sound is off for this app\'s alerts. Choose Alarm for the prayers you must hear, because alarms ring on silent.</string>
+    <string name="alerts_nfChannelOff" formatted="false">An alert type is turned off</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">In your phone\'s settings for this app, prayer alerts or alarms are switched off. Turn them back on.</string>
+    <string name="places_checkAgain" formatted="false">Check my location again</string>
+    <string name="places_checking" formatted="false">Checking your location…</string>
+    <string name="places_checkedSame" formatted="false">Still {place}. Nothing to change.</string>
+    <string name="places_nearby" formatted="false">Nearest cities</string>
+    <string name="places_kmAway" formatted="false">{km} km away</string>
+    <string name="places_autoOff" formatted="false">Automatic location is off. Times follow the city you picked.</string>
+    <string name="places_autoOffSwitch" formatted="false">Switch automatic location back on</string>
+    <string name="places_nowIn" formatted="false">You are now in {place}. Times updated.</string>
+    <string name="today_hijriOff" formatted="false">Date looks a day off?</string>
+    <string name="hijriFix_title" formatted="false">Hijri date</string>
+    <string name="hijriFix_note" formatted="false">Move the date by a day if your local moon sighting is different. Please follow your local religious authority.</string>
+    <string name="hijriFix_published" formatted="false">Your local religious authority publishes the Hijri date, so this app follows it. Nothing to change here.</string>
+    <string name="tour_tipTitle" formatted="false">New here? Take the quick tour</string>
+    <string name="tour_tipSub" formatted="false">One minute to see where everything is. It is always in Settings, Help.</string>
+    <string name="tour_tipGo" formatted="false">Take the tour</string>
+    <string name="tour_tipClose" formatted="false">Close</string>
+    <string name="rug_yours" formatted="false">Your rug</string>
+    <string name="rug_woven" formatted="false">{n} percent woven</string>
+    <string name="rug_progressLabel" formatted="false">Rug progress</string>
+    <string name="rug_help" formatted="false">Each prayer weaves a thread, on time or made up. A day of rest weaves a soft gold thread. A missed prayer never unweaves it.</string>
+    <string name="rug_collection" formatted="false">Your collection</string>
+    <string name="rug_firstOne" formatted="false">Finish your first rug and it is kept here, private on this device.</string>
+    <string name="rug_locked" formatted="false">Coming</string>
+    <string name="rug_finishedCount" formatted="false">{n} rugs finished</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} rug finished</string>
+    <string name="rug_close" formatted="false">Close</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} of 5 today</string>
+    <string name="tracker_allFiveToday" formatted="false">All five today. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Made up (qada)</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Remove made up tick</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Pause for haid or nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">These are rest days. Nothing is owed, and your streak and rug wait for you. End the pause when you are clean again.</string>
+    <string name="phone_tracker_illness" formatted="false">Unwell? Keep praying as you are able. Illness does not pause the tracker, because your prayers are still due.</string>
+    <string name="phone_tracker_restToday" formatted="false">Rest day today</string>
+    <string name="phone_tracker_restUndo" formatted="false">Rest day today (tap to undo)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Rest day</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Made up</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Tap a prayer for on time. Press and hold it for a made up prayer.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} of 5 prayers, {m} made up</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">rest day</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} on time</string>
+    <string name="phone_tracker_viewRug" formatted="false">View rug</string>
+    <string name="rug_ramadanTitle" formatted="false">Ramadan edition</string>
+    <string name="rug_ramadanPick" formatted="false">Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.</string>
+    <string name="rug_ramadanLocked" formatted="false">Your choice is set for the last ten nights.</string>
+    <string name="rug_ramadanRule" formatted="false">Pray all five on at least {n} days of Ramadan, on time or made up. Days of rest count too. Your rug unlocks on the last day of Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} of {n} days</string>
+    <string name="rug_ramadanEarned" formatted="false">Added to your collection.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
+    <string name="tracker_pauseHaid" formatted="false">Pause for haid or nifas</string>
+    <string name="tracker_pauseHaidHelp" formatted="false">Rest days, nothing is owed. Every day until you end the pause weaves gold threads and keeps your streak. If you are ill, keep ticking your prayers as you are able.</string>
+    <string name="tracker_restToday" formatted="false">Rest day today</string>
+    <string name="tracker_restUndo" formatted="false">Rest day today (tap to undo)</string>
+    <string name="tracker_pausedRest" formatted="false">Resting since {date}. Nothing is owed on these days, and your streak waits for you.</string>
+    <string name="tracker_rest" formatted="false">Rest day</string>
+    <string name="tracker_madeUp" formatted="false">Made up</string>
+    <string name="tracker_madeUpHint" formatted="false">Tap a prayer to tick it. Press and hold to mark it as made up.</string>
+    <string name="tracker_markMadeUp" formatted="false">Mark as made up</string>
+    <string name="tracker_madeUpCount" formatted="false">{n} made up this month</string>
+    <string name="feedback_deviceTitle" formatted="false">Send device details to the developer for troubleshooting</string>
+    <string name="feedback_deviceSub" formatted="false">Helps us find the problem faster. Tap below to see exactly what is sent.</string>
+    <string name="feedback_deviceCity" formatted="false">Include my city</string>
+    <string name="feedback_deviceCitySub" formatted="false">Only the city name, never your exact location.</string>
+    <string name="feedback_deviceSee" formatted="false">See exactly what is sent</string>
+    <string name="feedback_deviceNever" formatted="false">No name, no email, no exact location and no advertising ID.</string>
+    <string name="feedback_deviceOff" formatted="false">Nothing is sent until you switch on the details above.</string>
+    <string name="settings_reportProblem" formatted="false">Report a problem</string>
+    <string name="settings_timeWrong" formatted="false">A time looks wrong? Tell us</string>
+    <string name="alertsHelp_report" formatted="false">Still not working? Report a problem</string>
+    <string name="feedback_sendNote" formatted="false">Send my note</string>
+    <string name="feedback_replyTitle" formatted="false">Please reply to me</string>
+    <string name="feedback_replySub" formatted="false">Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.</string>
+    <string name="feedback_goesToForm" formatted="false">The next page asks for your email so we can thank you. Every note is read by a real person.</string>
 </resources>

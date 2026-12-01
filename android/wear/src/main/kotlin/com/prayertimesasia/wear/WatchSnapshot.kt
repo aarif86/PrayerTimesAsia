@@ -1,0 +1,50 @@
+package com.prayertimesasia.wear
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/**
+ * What the phone sends (app/.../widget/WatchSender.kt): the next 7 days of times, the look,
+ * and the phone's own words, so the watch needs no location, network or word list.
+ */
+@Serializable
+data class WatchSnapshot(
+    val v: Int = 1,
+    val place: String = "",
+    /** centre, sunpath, bands, simple or gold. */
+    val style: String = "centre",
+    val labelNext: String = "Next prayer",
+    val labelLeft: String = "left to pray",
+    /** Has a {name} hole, like "until {name}". */
+    val labelUntil: String = "until {name}",
+    val unitH: String = "h",
+    val unitM: String = "m",
+    val entries: List<Entry> = emptyList(),
+    val lat: Double = 0.0,
+    val lon: Double = 0.0,
+    /** Degrees clockwise from true north to the Ka'bah, and its words. */
+    val qibla: Double = -1.0,
+    val qiblaPoint: String = "",
+    val qiblaKm: String = "",
+    val wordQibla: String = "Qibla",
+    /** Have a {deg} hole. */
+    val wordTurnLeft: String = "Turn left {deg}°",
+    val wordTurnRight: String = "Turn right {deg}°",
+    val wordFacing: String = "You're facing the qibla",
+    val wordAlerts: String = "Alerts and alarms",
+    /** Prayer raw name to its choice word: Azan, Notification, Alarm or Off. */
+    val alerts: Map<String, String> = emptyMap(),
+    /** Prayer raw name to azan, notify, alarm or off, for the icon. */
+    /** "{name} in {time}" in the phone's language. */
+    val wordNameIn: String = "{name} in {time}",
+    val alertKeys: Map<String, String> = emptyMap(),
+) {
+    @Serializable
+    data class Entry(val p: String, val name: String, val t: Long, val time: String)
+
+    companion object {
+        private val json = Json { ignoreUnknownKeys = true }
+        fun parse(text: String?): WatchSnapshot? =
+            runCatching { json.decodeFromString<WatchSnapshot>(text ?: return null) }.getOrNull()?.takeIf { it.entries.isNotEmpty() }
+    }
+}

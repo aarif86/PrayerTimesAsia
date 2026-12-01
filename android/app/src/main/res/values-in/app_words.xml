@@ -11,7 +11,7 @@
     <string name="welcome_useLocation" formatted="false">Gunakan lokasi saya</string>
     <string name="welcome_chooseCity" formatted="false">Pilih kota</string>
     <string name="welcome_bringIn" formatted="false">Ambil pengaturan dari ponsel lain</string>
-    <string name="welcome_privacy" formatted="false">Tanpa iklan luar. Tanpa akun. Lokasi Anda tetap di perangkat Anda.</string>
+    <string name="welcome_privacy" formatted="false">Gratis karena Allah. Tanpa iklan, tanpa langganan, tanpa kartu. Lokasi Anda tetap di perangkat Anda.</string>
     <string name="app_sections" formatted="false">Bagian</string>
     <string name="app_backToSite" formatted="false">Kembali ke prayertimes.asia</string>
     <string name="tab_prayer" formatted="false">Salat</string>
@@ -139,7 +139,8 @@
     <string name="hadith_hide" formatted="false">Sembunyikan hadis ini</string>
     <string name="hadith_hidden" formatted="false">Hadis disembunyikan di sini. Tampilkan lagi di Pengaturan, Hadis.</string>
     <string name="makers_title" formatted="false">Dibuat fisabilillah</string>
-    <string name="makers_body" formatted="false">Prayer Times Asia gratis, tanpa iklan luar dan tanpa pelacakan. Aplikasi ini dibuat dan dikelola oleh Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah, bersama tim Nasar Digital (Nasar Pte Ltd).</string>
+    <string name="makers_body" formatted="false">Semuanya bermula dari perjalanan keluarga ke Vietnam. Aplikasi jadwal sholat yang kami coba membingungkan dan penuh iklan, dan semua orang meminta kami mencarikan waktunya. Jadi kami membuat aplikasi yang kami impikan, untuk keluarga kami sendiri lebih dulu.\n\nKami memakainya setiap hari, untuk mengingat sholat dan mencatatnya.\n\nSebagai Muslim, dan sebagai seorang ustaz dan seorang ustazah, kami yakin pengingat untuk sholat bukan sesuatu yang pantas dijual. Jadi tidak ada harga, selamanya. Tanpa iklan, tanpa langganan, tanpa uji coba gratis, dan tanpa kartu. Apa yang gratis hari ini tidak akan diambil kembali dan ditaruh di balik pembayaran.\n\nSatu kartu kecil tentang karya kami atau usaha halal pilihan kami mungkin muncul di layar Sholat di bawah Lihat lainnya, dan Anda bisa mematikannya di Pengaturan.\n\nKami tidak mengharapkan imbalan dari manusia. Kami berharap kepada Allah, Pencipta kami, dan memohon rahmat serta penerimaan-Nya. Itulah satu-satunya bayaran yang kami harapkan.\n\nNasar Digital, di bawah perusahaan kami Nasar Pte Ltd di Singapura, menanggung biaya pembuatan aplikasi, biaya App Store dan Google Play, hosting, dan setiap biaya lain. Semoga siapa pun yang memakainya, membagikannya, atau membantunya ikut mendapat berkah.\n\nJika ini bermanfaat bagi Anda, sampaikan kepada orang yang Anda sayangi.\n\nUstaz Aarif Raziff dan Ustazah Nasibah Hamzah</string>
+    <string name="makers_readWhy" formatted="false">Baca alasannya di situs kami</string>
     <string name="makers_opens" formatted="false">{name}, membuka {site}</string>
     <string name="makers_sponsored" formatted="false">Bersponsor</string>
     <string name="qibla_choosePlace" formatted="false">Pilih tempat untuk mencari kiblat.</string>
@@ -574,7 +575,7 @@
     <string name="settings_accuracyFoot" formatted="false">Setiap hari menampilkan tingkat sumbernya. A resmi, B dikonfirmasi masjid, C diperiksa komunitas, D dihitung. F (falak) menandai pembacaan dari tongkat bayangan Anda sendiri, yang hanya memeriksa waktu. Di Singapura, Malaysia dan Indonesia, aplikasi mengunduh jadwal resmi MUIS, JAKIM atau Kemenag untuk tahun itu (hanya tahun, kode zona atau nama kabupaten yang dikirim) dan menyimpannya di peramban ini untuk dipakai tanpa internet. Jika situs otoritas sedang tidak dapat diakses, feed kalender aplikasi sendiri (dibuat tiap minggu dari tabel yang sama) yang dipakai. Di tempat lain, dan sebelum unduhan itu, waktu dihitung di peramban Anda dengan metode negara itu sendiri, mesin yang sama dengan aplikasi iPhone, diperiksa terhadap setiap hari jadwal MUIS, JAKIM dan Kemenag 2026. Untuk Singapura, tidak pernah lebih awal dari waktu resmi (paling lambat 2 menit). Untuk Malaysia dan Indonesia, selisihnya sekitar 2 menit.</string>
     <string name="settings_privacy" formatted="false">Privasi</string>
     <string name="settings_privacyFull" formatted="false">Rincian privasi lengkap</string>
-    <string name="settings_privacy1" formatted="false">Tanpa iklan luar, tanpa akun, tanpa pelacakan di aplikasi atau situs lain.</string>
+    <string name="settings_privacy1" formatted="false">Tanpa iklan, tanpa akun, tanpa pelacakan di aplikasi atau situs lain.</string>
     <string name="settings_privacy2" formatted="false">Lokasi tepat Anda tetap di peramban ini. Nama tempat diambil dari daftar bawaan, bukan server.</string>
     <string name="settings_usage" formatted="false">Bagikan hitungan pemakaian anonim</string>
     <string name="settings_usageSub" formatted="false">Memberi tahu kami berapa banyak orang yang memakai aplikasi dan di kota serta negara mana, agar kami tahu di mana perlu menambah jadwal resmi. Angka acak dipakai sebagai pengganti Anda. Tanpa nama, tanpa lokasi tepat, tanpa alamat IP yang disimpan.</string>
@@ -595,6 +596,7 @@
     <string name="settings_sources" formatted="false">Sumber dan kredit</string>
     <string name="settings_helpVerify" formatted="false">Bantu verifikasi waktu di tempat Anda</string>
     <string name="settings_designLook" formatted="false">Rancang tampilan baru</string>
+    <string name="settings_whatsNew" formatted="false">Apa yang baru</string>
     <string name="settings_version" formatted="false">Versi</string>
     <string name="settings_versionN" formatted="false">Versi {v}</string>
     <string name="settings_aboutVersion" formatted="false">Tentang Prayer Times Asia, versi {v}</string>
@@ -691,9 +693,9 @@
     <string name="app_toLeft" formatted="false">Pindah ke kiri</string>
     <string name="app_toRight" formatted="false">Pindah ke kanan</string>
     <string name="app_websiteHome" formatted="false">Beranda situs</string>
-    <string name="phone_welcomePrivacy" formatted="false">Tanpa iklan luar. Tanpa akun. Lokasi Anda tetap di ponsel Anda.</string>
+    <string name="phone_welcomePrivacy" formatted="false">Gratis karena Allah. Tanpa iklan, tanpa langganan, tanpa kartu. Lokasi Anda tetap di ponsel Anda.</string>
     <string name="phone_privacyLocation" formatted="false">Lokasi tepat Anda tidak pernah keluar dari ponsel Anda.</string>
-    <string name="phone_privacyAds" formatted="false">Tanpa iklan luar, tanpa akun, tanpa pelacakan di aplikasi lain.</string>
+    <string name="phone_privacyAds" formatted="false">Tanpa iklan, tanpa akun, tanpa pelacakan di aplikasi lain.</string>
     <string name="phone_masjidSearchApple" formatted="false">Pencarian masjid terdekat lewat Apple Maps dan OpenStreetMap (hanya area yang dikirim).</string>
     <string name="phone_masjidListAndroid" formatted="false">Daftar tempat dari OpenStreetMap (© kontributor OpenStreetMap), disimpan di ponsel Anda dan diperbarui tiap minggu. Hanya area yang dikirim.</string>
     <string name="phone_searchCity" formatted="false">Cari kota mana pun, seperti Hanoi, Istanbul, London atau Toronto. Waktu dihitung di ponsel Anda, jadi tetap berfungsi tanpa internet.</string>
@@ -741,6 +743,9 @@
     <string name="widget_lockScreen" formatted="false">Layar Kunci</string>
     <string name="widget_liveCountdown" formatted="false">Hitung mundur langsung</string>
     <string name="widget_liveCountdownSub" formatted="false">Menampilkan hitung mundur ke salat berikutnya di Layar Kunci dan Dynamic Island. Tambahkan widget dari Layar Utama Anda. Sentuh dan tahan, lalu ketuk Edit.</string>
+    <string name="card_viewTimes" formatted="false">Lihat waktu</string>
+    <string name="card_updated" formatted="false">Diperbarui {time}</string>
+    <string name="card_refresh" formatted="false">Muat ulang</string>
     <string name="widget_addIphone" formatted="false">Sentuh dan tahan Layar Utama Anda, ketuk Edit, lalu Tambah Widget dan cari Prayer Times Asia.</string>
     <string name="widget_addAndroid" formatted="false">Sentuh dan tahan layar utama Anda, ketuk Widget dan cari Prayer Times Asia.</string>
     <string name="widget_setLocation" formatted="false">Buka Prayer Times Asia untuk mengatur lokasi Anda.</string>
@@ -818,6 +823,10 @@
     <string name="alerts_eachPrayer" formatted="false">Setiap salat</string>
     <string name="alerts_openPage" formatted="false">{name}, {summary}. Membuka halamannya</string>
     <string name="alerts_fridayLeave" formatted="false">{friday}, berangkat ke masjid</string>
+    <string name="alerts_endReminder" formatted="false">Sebelum waktu habis</string>
+    <string name="alerts_endReminderSub" formatted="false">Satu pemberitahuan senyap sebelum waktu salat ini habis. Tanpa azan, tanpa alarm.</string>
+    <string name="alerts_endBeforeSubuh" formatted="false">30 menit sebelum {name}</string>
+    <string name="notify_endBody" formatted="false">Waktu {name} berlangsung sampai {next} pukul {time}.</string>
     <string name="alerts_headsUp" formatted="false">Pengingat awal</string>
     <string name="alerts_headsUpSub" formatted="false">Pemberitahuan tambahan beberapa menit sebelum setiap salat yang diatur ke Beri tahu</string>
     <string name="alerts_headsUpSame" formatted="false">Sama untuk setiap salat yang diatur ke Beri tahu</string>
@@ -1032,7 +1041,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} menit setelah azan</string>
     <string name="feedback_title" formatted="false">Catatan untuk pembuat aplikasi</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif dan tim Nasar Digital membaca setiap catatan. Baik atau buruk, catatan Anda membantu kami membuat aplikasi ini lebih baik untuk semua.</string>
-    <string name="feedback_about" formatted="false">Catatan Anda tentang apa?</string>
+    <string name="feedback_about" formatted="false">Bagaimana kami bisa membantu Anda?</string>
     <string name="feedback_kind" formatted="false">Kata yang baik</string>
     <string name="feedback_kindHint" formatted="false">Apa yang sudah dibantu oleh aplikasi ini?</string>
     <string name="feedback_idea" formatted="false">Ide</string>
@@ -1263,6 +1272,17 @@
     <string name="source_kindExplainFormula" formatted="false">Dihitung di perangkat Anda dengan metode yang diterbitkan otoritas itu sendiri. Hasilnya bisa berbeda satu dua menit dari jadwal cetaknya.</string>
     <string name="source_kindExplainCalculated" formatted="false">Dihitung di perangkat Anda dengan metode internasional yang banyak dipakai, karena tidak ada jadwal resmi di sini yang bisa dipakai aplikasi. Masjid setempat mungkin berbeda beberapa menit.</string>
     <string name="source_kindExplainMasjid" formatted="false">Dari jadwal masjid Anda sendiri.</string>
+    <string name="source_line_published" formatted="false">Waktu dari {authority}, jadwal {year}</string>
+    <string name="source_line_worked" formatted="false">Dihitung dengan metode {authority}</string>
+    <string name="source_line_masjid" formatted="false">Waktu dari {authority}</string>
+    <string name="nudge_title" formatted="false">Sesuaikan dengan masjid saya</string>
+    <string name="nudge_foot" formatted="false">Hanya jika masjid setempat Anda berbeda dari waktu hitungan ini. Alarm dan hitung mundur mengikutinya. Imsak dan terbit matahari tidak berubah. Selalu ikuti otoritas agama setempat.</string>
+    <string name="nudge_min" formatted="false">{n} menit</string>
+    <string name="nudge_zero" formatted="false">Sesuai hitungan</string>
+    <string name="nudge_earlier" formatted="false">{name} lebih awal satu menit</string>
+    <string name="nudge_later" formatted="false">{name} lebih lambat satu menit</string>
+    <string name="nudge_line" formatted="false">{name} {n} menit, diatur oleh Anda</string>
+    <string name="nudge_reset" formatted="false">Kembalikan semua sesuai hitungan</string>
     <string name="source_selangor2027" formatted="false">Selangor beralih ke sembilan jadwal per daerah mulai 1 Januari 2027. JAKIM belum menerbitkan kode zona baru, jadi untuk sementara waktu ini mengikuti zona lama dan bisa berbeda beberapa menit dari masjid Anda. Kami akan memperbarui aplikasi saat JAKIM menerbitkannya. Selalu ikuti masjid dan otoritas agama setempat Anda.</string>
     <string name="travel_sourceTitle" formatted="false">Anda sedang di luar {country}</string>
     <string name="travel_sourceBody" formatted="false">Anda memilih {method} di Pengaturan, jadi waktu Anda masih mengikuti {country}. Di sini waktu dihitung dengan rumusnya, bukan dibaca dari jadwal terbitan. Ikuti tempat Anda berada, atau biarkan jika memang itu maksud Anda.</string>
@@ -1440,7 +1460,7 @@
     <string name="phone_settings_hideHadith" formatted="false">Ketuk ✕ pada hadis mana pun untuk menyembunyikan yang itu saja.</string>
     <string name="phone_settings_sendMine" formatted="false">Kirim pengaturan saya</string>
     <string name="phone_settings_moveBody" formatted="false">Kode QR atau tautan membawa tempat, pilihan, dan pelacak Anda. Tanpa akun dan tidak ada yang diunggah. Berfungsi dengan iPhone, Android, dan web. Memulihkan iPhone baru dari cadangan iCloud juga membawanya.</string>
-    <string name="phone_settings_noAds" formatted="false">Tanpa iklan luar dan tanpa akun</string>
+    <string name="phone_settings_noAds" formatted="false">Tanpa iklan dan tanpa akun</string>
     <string name="phone_settings_shareCounts" formatted="false">Bagikan hitungan anonim</string>
     <string name="phone_settings_countsFoot" formatted="false">Memberi tahu kami kota mana yang memakai aplikasi, agar kami tahu di mana menambah jadwal resmi. Angka acak mewakili Anda. Tidak pernah nama, lokasi tepat, atau alamat IP Anda.</string>
     <string name="phone_settings_openIphone" formatted="false">Buka Pengaturan iPhone</string>
@@ -1762,4 +1782,119 @@
     <string name="guide_back" formatted="false">Kembali</string>
     <string name="alerts_nowAzan" formatted="false">Azan {name} diaktifkan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
+    <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
+    <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
+    <string name="desktop_trayOpen" formatted="false">Buka Prayer Times Asia</string>
+    <string name="desktop_trayQuit" formatted="false">Keluar</string>
+    <string name="desktop_group" formatted="false">Di PC ini</string>
+    <string name="desktop_startOnLogin" formatted="false">Buka saat PC ini menyala</string>
+    <string name="desktop_startOnLoginSub" formatted="false">Aplikasi terbuka diam diam di dekat jam, sehingga pemberitahuan Anda siap.</string>
+    <string name="desktop_keepRunning" formatted="false">Tetap berjalan saat saya menutup jendela</string>
+    <string name="desktop_keepRunningSub" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_whatsNew" formatted="false">Apa yang baru</string>
+    <string name="desktop_whatsNewIntro" formatted="false">Prayer Times Asia untuk Windows</string>
+    <string name="desktop_whatsNew1" formatted="false">Salat berikutnya dan sisa waktu tampil saat Anda mengarahkan kursor ke ikon di dekat jam.</string>
+    <string name="desktop_whatsNew2" formatted="false">Pemberitahuan dan azan tetap datang tepat waktu setelah Anda menutup jendela.</string>
+    <string name="desktop_whatsNew3" formatted="false">Anda bisa memilih agar aplikasi terbuka saat PC Anda menyala.</string>
+    <string name="desktop_whatsNew4" formatted="false">Lima tampilan yang sama, terang dan gelap, dengan bilah menu di kiri atau kanan.</string>
+    <string name="desktop_stillRunningTitle" formatted="false">Masih berjalan di dekat jam</string>
+    <string name="desktop_stillRunningBody" formatted="false">Pemberitahuan salat Anda terus datang. Untuk keluar, gunakan ikon di dekat jam.</string>
+    <string name="desktop_alertsOk" formatted="false">Pemberitahuan datang tepat waktu, bahkan saat jendela ditutup</string>
+    <string name="desktop_alertsOkSub" formatted="false">Aplikasi ini terus berjalan di dekat jam. Kirim pemberitahuan uji coba untuk melihatnya.</string>
+    <string name="desktop_checkPc" formatted="false">Periksa PC ini</string>
+    <string name="alerts_nfTitle" formatted="false">Pemberitahuan tidak muncul?</string>
+    <string name="alerts_nfCardSub" formatted="false">Kirim uji sungguhan, cari tahu sebabnya dan dapatkan solusinya. Saat senyap atau dalam Fokus, hanya alarm yang berbunyi.</string>
+    <string name="alerts_nfStep1" formatted="false">Kirim uji sungguhan</string>
+    <string name="alerts_nfStep1Sub" formatted="false">Kami kirim uji dalam beberapa detik. Kunci ponsel Anda dulu, seperti saat waktu salat tiba.</string>
+    <string name="alerts_nfDidSee" formatted="false">Apakah Anda melihat notifikasinya?</string>
+    <string name="alerts_nfDidHear" formatted="false">Apakah Anda mendengar suaranya?</string>
+    <string name="alerts_nfYes" formatted="false">Ya</string>
+    <string name="alerts_nfNo" formatted="false">Tidak</string>
+    <string name="alerts_nfAllGood" formatted="false">Semuanya baik. Pemberitahuan Anda akan tiba seperti ini.</string>
+    <string name="alerts_nfNoBanner" formatted="false">Tidak ada yang muncul. Notifikasi atau Fokus mungkin menahannya. Perbaiki baris di bawah, lalu kirim uji lagi.</string>
+    <string name="alerts_nfNoSound" formatted="false">Tidak ada suara. Tombol samping mungkin dalam mode senyap, dan notifikasi tidak bersuara saat itu. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.</string>
+    <string name="alerts_nfMakeAlarm" formatted="false">Jadikan {name} alarm</string>
+    <string name="alerts_nfRunway" formatted="false">Pemberitahuan direncanakan sampai {date}</string>
+    <string name="alerts_nfRunwayOk" formatted="false">Buka aplikasi sebelum itu dan semuanya direncanakan lagi.</string>
+    <string name="alerts_nfRunwayLow" formatted="false">Buka aplikasi sekarang agar pemberitahuan Anda terus datang.</string>
+    <string name="alerts_nfTopupTitle" formatted="false">Pertahankan pemberitahuan salat Anda</string>
+    <string name="alerts_nfTopupBody" formatted="false">Buka Prayer Times Asia sekali agar pemberitahuan Anda direncanakan lagi.</string>
+    <string name="alerts_nfCardSubAndroid" formatted="false">Kirim uji sungguhan, cari tahu sebabnya dan dapatkan solusinya. Saat senyap atau Jangan Ganggu, hanya alarm yang berbunyi.</string>
+    <string name="alerts_nfNoBannerAndroid" formatted="false">Tidak ada yang muncul. Notifikasi, Jangan Ganggu atau penghemat baterai mungkin menahannya. Perbaiki baris di bawah, lalu kirim uji lagi.</string>
+    <string name="alerts_nfNoSoundAndroid" formatted="false">Tidak ada suara. Ponsel Anda mungkin dalam mode senyap atau Jangan Ganggu, atau suara dimatikan untuk pemberitahuan aplikasi ini. Pilih Alarm untuk salat yang harus Anda dengar, karena alarm tetap berbunyi saat senyap.</string>
+    <string name="alerts_nfChannelOff" formatted="false">Satu jenis pemberitahuan dimatikan</string>
+    <string name="alerts_nfChannelOffSub" formatted="false">Di pengaturan ponsel untuk aplikasi ini, pemberitahuan salat atau alarm dimatikan. Aktifkan kembali.</string>
+    <string name="places_checkAgain" formatted="false">Periksa lokasi saya lagi</string>
+    <string name="places_checking" formatted="false">Memeriksa lokasi Anda…</string>
+    <string name="places_checkedSame" formatted="false">Masih {place}. Tidak ada yang perlu diubah.</string>
+    <string name="places_nearby" formatted="false">Kota terdekat</string>
+    <string name="places_kmAway" formatted="false">{km} km dari sini</string>
+    <string name="places_autoOff" formatted="false">Lokasi otomatis dimatikan. Waktu mengikuti kota yang Anda pilih.</string>
+    <string name="places_autoOffSwitch" formatted="false">Nyalakan lagi lokasi otomatis</string>
+    <string name="places_nowIn" formatted="false">Anda sekarang berada di {place}. Waktu sudah diperbarui.</string>
+    <string name="today_hijriOff" formatted="false">Tanggal terlihat meleset sehari?</string>
+    <string name="hijriFix_title" formatted="false">Tanggal Hijriah</string>
+    <string name="hijriFix_note" formatted="false">Geser tanggal sehari jika rukyat di tempat Anda berbeda. Mohon ikuti otoritas agama setempat Anda.</string>
+    <string name="hijriFix_published" formatted="false">Otoritas agama setempat Anda menerbitkan tanggal Hijriah, jadi aplikasi ini mengikutinya. Tidak ada yang perlu diubah di sini.</string>
+    <string name="tour_tipTitle" formatted="false">Baru di sini? Ikuti tur singkat</string>
+    <string name="tour_tipSub" formatted="false">Satu menit untuk melihat letak semuanya. Selalu ada di Pengaturan, Bantuan.</string>
+    <string name="tour_tipGo" formatted="false">Ikuti tur</string>
+    <string name="tour_tipClose" formatted="false">Tutup</string>
+    <string name="rug_yours" formatted="false">Sajadah Anda</string>
+    <string name="rug_woven" formatted="false">{n} persen ditenun</string>
+    <string name="rug_progressLabel" formatted="false">Kemajuan sajadah</string>
+    <string name="rug_help" formatted="false">Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.</string>
+    <string name="rug_collection" formatted="false">Koleksi Anda</string>
+    <string name="rug_firstOne" formatted="false">Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.</string>
+    <string name="rug_locked" formatted="false">Akan datang</string>
+    <string name="rug_finishedCount" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_finishedCount_one" formatted="false">{n} sajadah selesai</string>
+    <string name="rug_close" formatted="false">Tutup</string>
+    <string name="tracker_todayOfFive" formatted="false">{n} dari 5 hari ini</string>
+    <string name="tracker_allFiveToday" formatted="false">Kelimanya hari ini. Alhamdulillah.</string>
+    <string name="phone_tracker_madeUp" formatted="false">Diqadha</string>
+    <string name="phone_tracker_madeUpUndo" formatted="false">Hapus tanda qadha</string>
+    <string name="phone_tracker_pauseHaid" formatted="false">Jeda untuk haid atau nifas</string>
+    <string name="phone_tracker_pauseHaidHelp" formatted="false">Ini hari istirahat. Tidak ada salat yang harus diganti, dan rentetan serta sajadah Anda menunggu. Akhiri jeda saat Anda sudah suci.</string>
+    <string name="phone_tracker_illness" formatted="false">Kurang sehat? Teruslah salat sesuai kemampuan. Sakit tidak menjeda pelacak karena salat Anda tetap wajib.</string>
+    <string name="phone_tracker_restToday" formatted="false">Hari istirahat hari ini</string>
+    <string name="phone_tracker_restUndo" formatted="false">Hari istirahat hari ini (ketuk untuk batal)</string>
+    <string name="phone_tracker_legendRest" formatted="false">Hari istirahat</string>
+    <string name="phone_tracker_legendMadeUp" formatted="false">Diqadha</string>
+    <string name="phone_tracker_holdHelp" formatted="false">Ketuk salat untuk tepat waktu. Tekan dan tahan untuk salat yang diqadha.</string>
+    <string name="phone_tracker_ofFiveToday" formatted="false">{n} dari 5 salat, {m} diqadha</string>
+    <string name="phone_tracker_restDayLabel" formatted="false">hari istirahat</string>
+    <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
+    <string name="phone_tracker_viewRug" formatted="false">Lihat sajadah</string>
+    <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
+    <string name="rug_ramadanPick" formatted="false">Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.</string>
+    <string name="rug_ramadanLocked" formatted="false">Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
+    <string name="rug_ramadanRule" formatted="false">Salat kelimanya pada sedikitnya {n} hari Ramadan, tepat waktu atau diqada. Hari uzur juga dihitung. Sajadah Anda terbuka pada hari terakhir Ramadan.</string>
+    <string name="rug_ramadanProgress" formatted="false">{done} dari {n} hari</string>
+    <string name="rug_ramadanEarned" formatted="false">Ditambahkan ke koleksi Anda.</string>
+    <string name="rug_ramadanYear" formatted="false">Ramadan {year}</string>
+    <string name="tracker_pauseHaid" formatted="false">Jeda untuk haid atau nifas</string>
+    <string name="tracker_pauseHaidHelp" formatted="false">Hari istirahat, tidak ada salat yang perlu diganti. Setiap hari sampai Anda mengakhiri jeda menenun benang emas dan menjaga rangkaian beruntun Anda. Jika Anda sakit, tetaplah mencentang salat sesuai kemampuan.</string>
+    <string name="tracker_restToday" formatted="false">Hari istirahat hari ini</string>
+    <string name="tracker_restUndo" formatted="false">Hari istirahat hari ini (ketuk untuk batal)</string>
+    <string name="tracker_pausedRest" formatted="false">Istirahat sejak {date}. Tidak ada salat yang perlu diganti pada hari ini, dan rangkaian beruntun Anda menunggu.</string>
+    <string name="tracker_rest" formatted="false">Hari istirahat</string>
+    <string name="tracker_madeUp" formatted="false">Qada</string>
+    <string name="tracker_madeUpHint" formatted="false">Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.</string>
+    <string name="tracker_markMadeUp" formatted="false">Tandai sebagai qada</string>
+    <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
+    <string name="feedback_deviceTitle" formatted="false">Kirim detail perangkat kepada pengembang untuk mengatasi masalah</string>
+    <string name="feedback_deviceSub" formatted="false">Membantu kami menemukan masalah lebih cepat. Ketuk di bawah untuk melihat apa yang dikirim.</string>
+    <string name="feedback_deviceCity" formatted="false">Sertakan kota saya</string>
+    <string name="feedback_deviceCitySub" formatted="false">Hanya nama kota, tidak pernah lokasi tepat Anda.</string>
+    <string name="feedback_deviceSee" formatted="false">Lihat apa yang dikirim</string>
+    <string name="feedback_deviceNever" formatted="false">Tanpa nama, tanpa email, tanpa lokasi tepat dan tanpa ID iklan.</string>
+    <string name="feedback_deviceOff" formatted="false">Tidak ada yang dikirim sampai Anda menyalakan detail di atas.</string>
+    <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
+    <string name="settings_timeWrong" formatted="false">Ada waktu yang tampak salah? Beritahu kami</string>
+    <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
+    <string name="feedback_sendNote" formatted="false">Kirim catatan saya</string>
+    <string name="feedback_replyTitle" formatted="false">Mohon balas kepada saya</string>
+    <string name="feedback_replySub" formatted="false">Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.</string>
+    <string name="feedback_goesToForm" formatted="false">Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.</string>
 </resources>

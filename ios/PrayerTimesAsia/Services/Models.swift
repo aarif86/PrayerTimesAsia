@@ -288,6 +288,8 @@ struct Preferences: Codable, Equatable, Sendable {
     /// A new install follows the phone's own clock setting; after that it is the user's choice.
     var use24Hour = Preferences.phoneUses24Hour
     var hijriAdjustment = 0
+    /// "Match my masjid": minutes by prayer name, only used where times are calculated on the phone (Nudge.swift).
+    var prayerNudge: [String: Int] = [:]
 
     // New installs are told when each prayer begins; alerts only go out once the phone allows them.
     var notificationsEnabled = true
@@ -298,6 +300,8 @@ struct Preferences: Codable, Equatable, Sendable {
     /// Early reminder when the phone is away from the confirmed home (Core/AwayReminder.swift). On by default, 1 hour, Fajr off.
     var awayReminder = true
     var awayMinutes: [String: Int] = AwayReminder.defaultMinutes
+    /// "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (Core/EndReminder.swift).
+    var endMinutes: [String: Int] = EndReminder.off
     static let defaultReminderMinutes = 15
     static let reminderChoices = [5, 10, 15, 20, 30, 45, 60]
     /// Prayer time alerts play the azan (a Subuh azan at Subuh) instead of the
@@ -308,8 +312,10 @@ struct Preferences: Codable, Equatable, Sendable {
     var quietPrayers: Set<Prayer> = []
     /// Full azan instead of the short call (opening takbir only). Fajr always uses the short call.
     var azanFull = false
-    /// Which azan voice plays (Azan.swift). Falls back to the first voice in the app.
-    var azanVoice = "asim"
+    /// Which azan voice plays (Azan.swift). Defaults to Al-Aqsa.
+    var azanVoice = "aqsa"
+    /// Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done.
+    var azanAqsaDefault = true
 
     var musafirThresholdKm: Double = 81
     /// Pinned JAKIM zone; nil = nearest to where you are.
@@ -327,8 +333,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var sourceAwayClosed: [String] = []
     var trip: [TripStop] = []
 
-    /// Keep a Live Activity countdown to the next prayer on the Lock Screen.
-    var liveActivityEnabled = false
+    /// The Lock Screen prayer card (a Live Activity), from an hour before each prayer until it ends. On by default.
+    var liveActivityEnabled = true
 
     // Prayer tracker (opt-in)
     var trackerEnabled = false
@@ -339,6 +345,14 @@ struct Preferences: Codable, Equatable, Sendable {
     /// "yyyy-MM-dd" the tracker was paused (haid, nifas, illness); every day from
     /// then until the pause ends counts as excused. nil = not paused.
     var trackerPausedSince: String?
+    /// Days and prayers that were made up (qada) rather than prayed on time. Always a subset of `prayedLog`.
+    var madeUpLog: [String: Set<Prayer>] = [:]
+    /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
+    var rugArchived = 0
+    /// Ramadan rug picked to earn, by Hijri year ("1448" gives a rug id).
+    var ramadanPicks: [String: String] = [:]
+    /// Ramadan rugs earned, by Hijri year.
+    var ramadanEarned: [String: String] = [:]
 
     /// Subuh wake-up alarm; nil = off.
     var wakeUp: WakeUpTiming?
@@ -455,6 +469,11 @@ struct Preferences: Codable, Equatable, Sendable {
     var littleSurprises = true
     /// The quick guide (swipe cards) was seen or skipped. Settings > Help opens it again.
     var guideShown = false
+    /// The little "Take the quick tour" tip on the Prayer screen: shown on up to 3 separate days, then never again
+    /// (taking the tour stops it at once). Day is the last day it was counted, as yyyy-MM-dd; closed is the day it was closed.
+    var tourTipDays = 0
+    var tourTipDay = ""
+    var tourTipClosedDay = ""
     /// Fridays: a reminder this many minutes before Jumaat (0 = off).
     var jumuahReminderMinutes = 0
     static let jumuahReminderChoices = JumuahLeave.choices
@@ -510,16 +529,20 @@ struct Preferences: Codable, Equatable, Sendable {
         appLanguageOverride = v(.appLanguageOverride, d.appLanguageOverride)
         use24Hour = v(.use24Hour, d.use24Hour)
         hijriAdjustment = v(.hijriAdjustment, d.hijriAdjustment)
+        prayerNudge = Nudge.clean(v(.prayerNudge, d.prayerNudge))
         // Saved settings without this choice come from before it defaulted to on: keep them Off.
         notificationsEnabled = v(.notificationsEnabled, false)
         notifyPrayers = v(.notifyPrayers, d.notifyPrayers)
         reminderMinutesBefore = v(.reminderMinutesBefore, d.reminderMinutesBefore)
         awayReminder = v(.awayReminder, d.awayReminder)
         awayMinutes = AwayReminder.clean(v(.awayMinutes, d.awayMinutes))
+        endMinutes = EndReminder.clean(v(.endMinutes, d.endMinutes))
         azanSound = v(.azanSound, d.azanSound)
         quietPrayers = v(.quietPrayers, d.quietPrayers)
         azanFull = v(.azanFull, d.azanFull)
         azanVoice = v(.azanVoice, d.azanVoice)
+        // One time: still on Asim and never moved yet goes to Al-Aqsa. A pick made later sticks.
+        if let moved = try? c.decodeIfPresent(Bool.self, forKey: .azanAqsaDefault), moved {} else if azanVoice == "asim" { azanVoice = "aqsa" }
         musafirThresholdKm = v(.musafirThresholdKm, d.musafirThresholdKm)
         jakimZoneOverride = v(.jakimZoneOverride, d.jakimZoneOverride)
         lastCountryCode = v(.lastCountryCode, d.lastCountryCode)
@@ -534,6 +557,10 @@ struct Preferences: Codable, Equatable, Sendable {
         prayedLog = v(.prayedLog, d.prayedLog)
         excusedDays = v(.excusedDays, d.excusedDays)
         trackerPausedSince = v(.trackerPausedSince, d.trackerPausedSince)
+        madeUpLog = v(.madeUpLog, d.madeUpLog)
+        rugArchived = v(.rugArchived, d.rugArchived)
+        ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
+        ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
         wakeUp = v(.wakeUp, d.wakeUp)
         sahurAlarm = v(.sahurAlarm, d.sahurAlarm)
         tahajjudAlarm = v(.tahajjudAlarm, d.tahajjudAlarm)
@@ -580,6 +607,9 @@ struct Preferences: Codable, Equatable, Sendable {
         // Everyone sees the quick guide once, testers who were set up before it came too
         // (new key, so the old "guideSeen" that skipped them is left behind).
         guideShown = v(.guideShown, false)
+        tourTipDays = v(.tourTipDays, d.tourTipDays)
+        tourTipDay = v(.tourTipDay, d.tourTipDay)
+        tourTipClosedDay = v(.tourTipClosedDay, d.tourTipClosedDay)
         jumuahReminderMinutes = v(.jumuahReminderMinutes, d.jumuahReminderMinutes)
         jumuahReminderMinutes = JumuahLeave.snap(jumuahReminderMinutes)
         jumuahSession = v(.jumuahSession, d.jumuahSession)

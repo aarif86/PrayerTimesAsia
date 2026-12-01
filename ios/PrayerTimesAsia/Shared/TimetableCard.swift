@@ -107,7 +107,7 @@ struct TimetableCard: View {
                 }
                 if let next {
                     (Text(lead?.isNext == true ? Wsplit("today.in").0 : "\(s.name(next.prayer, at: next.time)) \(Wsplit("today.in").0)")
-                     + Text(timerInterval: date...max(date, next.time), countsDown: true).monospacedDigit())
+                     + WidgetText.countdown(date, next.time).monospacedDigit())
                         .font(.system(size: 14, weight: .medium)).foregroundStyle(pal.fg2)
                 }
                 Spacer(minLength: 0)

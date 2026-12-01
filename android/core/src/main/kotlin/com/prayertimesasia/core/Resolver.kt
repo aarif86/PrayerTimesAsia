@@ -134,6 +134,8 @@ class Resolver(
         } else {
             result = computed.copy(grade = if (method.id == "ummalqura") SourceGrade.OFFICIAL else SourceGrade.CALCULATED)
         }
+        // "Match my masjid": only on times worked out on this phone, never on a published timetable.
+        if (Nudge.allowed(timeKind(result))) result = Nudge.apply(result, prefs.prayerNudge)
         // Jamaah: your own masjid first, else a published masjid profile here.
         val jamaahFrom = myMasjidHere?.profile ?: mosque
         if (jamaahFrom != null) {
@@ -262,6 +264,38 @@ class Resolver(
     fun trackerDay(key: String, today: String): Pair<Int, Boolean> =
         (prefs.prayedLog[key].orEmpty().count { it in Prayer.obligatory }) to isExcused(key, today)
 
+    /** Was this prayer made up (qada) rather than prayed on time. */
+    fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
+
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+    fun rugThreads(now: Instant): Int {
+        val today = dayKey(now)
+        val days = HashSet<String>(prefs.prayedLog.keys)
+        days += prefs.excusedDays
+        prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
+        var total = prefs.rugArchived
+        for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
+        return total
+    }
+
+    /**
+     * This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
+     * Null outside the stretch from mid Sha'ban to the first week of Syawal.
+     */
+    fun ramadanRug(now: Instant): Rugs.RamadanState? {
+        val s = season(now)
+        if (s.phase == Season.Phase.NONE || (s.phase == Season.Phase.SYAWAL && (s.syawalDay ?: 99) > 7)) return null
+        val year = s.hijri.year
+        val days = monthDays(year, 9).map { it.toString() }
+        if (days.isEmpty()) return null
+        val today = dayKey(now)
+        val lockedNight = if (s.phase != Season.Phase.SYAABAN && s.phase != Season.Phase.RAMADAN) true else (s.nightTonight ?: if (s.phase == Season.Phase.RAMADAN) Int.MAX_VALUE else 0) >= Rugs.RAMADAN_PICK_LOCK_NIGHT
+        val counted = days.count { k -> k <= today && trackerDay(k, today).let { (n, ex) -> Rugs.ramadanDayCounts(n, ex) } }
+        val key = year.toString()
+        return Rugs.RamadanState(key, counted, Rugs.RAMADAN_REQUIRED_DAYS, days.last(), today >= days.last(), !lockedNight,
+            prefs.ramadanPicks[key], prefs.ramadanEarned[key])
+    }
+
     /**
      * Consecutive days with all five prayers marked (or excused). Today counts
      * once complete; an unfinished today doesn't break the streak.
@@ -312,6 +346,15 @@ class Resolver(
     }
 
     // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
+
+    /** Whether "Match my masjid" applies here: only where the times are worked out on the phone. */
+    val nudgeAvailable: Boolean
+        get() {
+            val place = activePlace ?: return false
+            if (officialSource != null) return false
+            if (isMethodAutomatic && mosques.profile(place.coordinates)?.method != null) return false
+            return Nudge.allowed(TimeKind.of(if (method.id == "ummalqura") SourceGrade.OFFICIAL else SourceGrade.CALCULATED, false, method))
+        }
 
     /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
     fun timeKind(day: PrayerDay): TimeKind =
@@ -368,7 +411,7 @@ class Resolver(
     fun dayOf(g: LocalDate): PrayerDay? = day(g.atTime(12, 0).atZone(zone).toInstant())
 
     /** Imsak: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
-    fun imsak(day: PrayerDay): Instant = day.time(Prayer.FAJR).minusSeconds(600)
+    fun imsak(day: PrayerDay): Instant = day.fajrAsCalculated.minusSeconds(600)
 
     enum class FastingKind { IMSAK, BERBUKA }
 

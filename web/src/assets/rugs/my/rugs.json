@@ -1,0 +1,8 @@
+{
+  "country": "MY",
+  "rugs": [
+    { "file": "modern-malaysia", "name": "Modern Malaysia", "note": "KLCC twin towers" },
+    { "file": "royal-nusantara", "name": "Royal Nusantara", "note": "Royal mosque" },
+    { "file": "garden-nusantara", "name": "Garden of Nusantara", "note": "Garden and songket" }
+  ]
+}
