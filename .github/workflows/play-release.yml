@@ -24,7 +24,7 @@ on:
         options: [draft, inProgress, completed]
         default: draft
       include_watch:
-        description: "Also send the Wear OS watch app in the same release (testing tracks only; needs Wear OS turned on in Play Console)"
+        description: "Also send the Wear OS watch app to its own wear:<track> Wear OS track (testing tracks only; needs Wear OS turned on in Play Console)"
         type: boolean
         default: false
       rollout:
@@ -151,6 +151,7 @@ jobs:
             if [ -n "$URL" ]; then echo "[Download the .aab]($URL) (a zip with the .aab inside)."; fi
             if [ "$SENT" = "true" ]; then
               echo "Sent to the **${{ inputs.track }}** track as **${{ inputs.status }}**. Finish in Play Console → Test and release."
+              if [ "${{ inputs.include_watch }}" = "true" ]; then echo "The watch app went to the **wear:${{ inputs.track }}** Wear OS track."; fi
             else
               echo "Not sent to Play (no PLAY_SERVICE_ACCOUNT_JSON secret yet): upload the .aab by hand in Play Console."
             fi
