@@ -43,7 +43,7 @@ export function noteLink(kind: NoteKind, text: string, details: string | null, m
   if (kind === 'kind') lines.push(mayShare ? 'You may share these words on the website, without my name.' : 'Please keep these words private.')
   lines.push(reply ? 'Please reply to me.' : 'No reply needed.')
   if (details) lines.push('', details)
-  return noteUrl(k.subject, lines.join('\n').trim(), '', { ...fields, note_reply_wanted: reply ? 'Yes' : 'No' })
+  return noteUrl(k.subject, lines.join('\n').trim(), '', { ...fields, note_reply_wanted: reply ? 'Yes' : 'No', note_reply_line: reply ? 'We will write back soon.' : 'Your note has been passed to the team.' })
 }
 
 /** How alerts, times and the place are set up. Plain facts only, shown to the person before sending. */

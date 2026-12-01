@@ -357,6 +357,7 @@
     if (pre) pre.textContent = lines().map(function (l) { return l[1] + ': ' + l[2]; }).join('\n');
     function apply() {
       var p = new URLSearchParams(location.search);
+      if (!p.has('note_reply_line')) p.set('note_reply_line', 'Your note has been passed to the team.');
       var tick = document.getElementById('devtick');
       if (tick && tick.checked) {
         var ls = lines(), text = ls.map(function (l) { return l[1] + ': ' + l[2]; }).join('\n');
@@ -368,7 +369,7 @@
     }
     var t = document.getElementById('devtick');
     if (t) t.addEventListener('change', apply);
-    if (location.search) apply();
+    apply();
   })();
 </script>
 <script src="https://api.nasardigital.com/js/form_embed.js" async></script>
