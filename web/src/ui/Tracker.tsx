@@ -3,7 +3,7 @@ import { Check, ChevronLeft, ChevronRight, CircleCheck, Droplet, Pause, Play } f
 import { OBLIGATORY } from '../core/prayer'
 import { ymdKey } from '../core/tz'
 import { useNow, useStore } from '../services/store'
-import { openSheet, Sheet } from './common'
+import { closeSheet, openSheet, Sheet } from './common'
 import { Hadith } from './Hadith'
 import { appLocale, tr, trWith } from '../core/appWords'
 import { RugCollection } from './Rugs'
@@ -39,6 +39,18 @@ export function TrackerSheet() {
   const isThisMonth = shown.y === ty && shown.m === tm
   const since = s.prefs.trackerPausedSince
   const sinceLabel = since ? new Date(`${since}T12:00:00Z`).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''
+
+  if (!s.prefs.trackerEnabled) {
+    return (
+      <Sheet title={tr('settings.trackerOn')}>
+        <div class="glass card tracker-off">
+          <p>{tr('settings.trackerFoot')}</p>
+          <button class="pill-btn" onClick={() => s.update((x) => { x.trackerEnabled = true })}>{tr('common.turnOn')}</button>
+          <button class="pill-btn quiet" onClick={() => closeSheet()}>{tr('common.notNow')}</button>
+        </div>
+      </Sheet>
+    )
+  }
 
   return (
     <Sheet title={tr('settings.trackerOn')} full>
