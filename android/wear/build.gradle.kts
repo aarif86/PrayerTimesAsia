@@ -17,7 +17,9 @@ android {
         applicationId = "com.prayertimesasia.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntOrNull() ?: 1
+        // Phone and watch bundles share one Play listing, so their version numbers must differ.
+        // The Play release workflow passes a separate, much higher number for the watch.
+        versionCode = providers.environmentVariable("WEAR_VERSION_CODE").orNull?.toIntOrNull() ?: 1
         versionName = "1.2.0"
     }
 
@@ -28,6 +30,22 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        // The Play upload key, only present in the "Release to Google Play" workflow.
+        val uploadKeystore = providers.environmentVariable("UPLOAD_KEYSTORE_PATH").orNull
+        if (uploadKeystore != null) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storePassword = providers.environmentVariable("UPLOAD_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("UPLOAD_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("UPLOAD_KEY_PASSWORD").get()
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
         }
     }
 
