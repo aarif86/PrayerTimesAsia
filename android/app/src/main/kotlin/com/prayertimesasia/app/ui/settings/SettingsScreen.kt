@@ -147,6 +147,8 @@ fun SettingsScreen(
     openGuide: () -> Unit = {},
     openReview: () -> Unit = {},
     openNote: () -> Unit = {},
+    openProblem: () -> Unit = {},
+    openTimeNote: () -> Unit = {},
 ) {
     // Apple style: a short main page of rows that show the current choice, and every
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
@@ -158,7 +160,7 @@ fun SettingsScreen(
         Box(Modifier.fillMaxSize()) {
             when (page) {
                 "location" -> SettingsPage(tr(R.string.settings_location), settingsWord, { page = null }) { LocationPage(state, openPlaces) }
-                "times" -> SettingsPage(tr(R.string.settings_prayerTimes), settingsWord, { page = null }) { PrayerTimesPage(state) { page = "accuracy" } }
+                "times" -> SettingsPage(tr(R.string.settings_prayerTimes), settingsWord, { page = null }) { PrayerTimesPage(state, openTimeNote) { page = "accuracy" } }
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
                 "look" -> SettingsPage(tr(R.string.settings_lookFeel), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
@@ -172,7 +174,7 @@ fun SettingsScreen(
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
-                else -> SettingsMain(state, listState, { page = it }, openReview, openNote)
+                else -> SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem)
             }
         }
     }
@@ -254,7 +256,7 @@ private fun LookStrip(state: AppState) {
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
-private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit) {
+private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -304,6 +306,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
                     NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
                     NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 3), onClick = openProblem)
                 }
             }
             item {
@@ -445,7 +448,7 @@ private fun LocationPage(state: AppState, openPlaces: () -> Unit) {
 }
 
 @Composable
-private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
+private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccuracy: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -502,6 +505,9 @@ private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
             canDown = n > -2, canUp = n < 2,
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
+    }
+    Section(null) {
+        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
     }
     Section(tr(R.string.settings_addToCalendar)) {
         val feed = source?.calendarFeed

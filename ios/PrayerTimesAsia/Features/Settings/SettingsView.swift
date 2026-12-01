@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var showReview = false
     @State private var showNote = false
+    @State private var showProblem = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     /// A main tab (no Done button) rather than a sheet.
@@ -111,6 +112,10 @@ struct SettingsView: View {
                     NavigationLink { HelpPage() } label: {
                         SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
+                    Button { showProblem = true } label: {
+                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 6, color: .red)
+                    }
+                    .foregroundStyle(.primary)
                 }
                 .lookRows(look)
 
@@ -152,6 +157,7 @@ struct SettingsView: View {
             .settingsPage(W("tab.settings"), inline: false)
             .sheet(isPresented: $showReview) { ReviewView() }
             .sheet(isPresented: $showNote) { NoteView() }
+            .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
@@ -414,6 +420,7 @@ private struct LocationPage: View {
 private struct PrayerTimesPage: View {
     @Environment(AppModel.self) private var model
     @State private var downloading = false
+    @State private var showTimeNote = false
 
     var body: some View {
         @Bindable var model = model
@@ -495,6 +502,12 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
+                Button { showTimeNote = true } label: {
+                    Label(W("settings.timeWrong"), systemImage: "clock")
+                }
+            }
+
+            Section {
                 if let feed = model.officialSource?.calendarFeed {
                     Link(destination: feed) {
                         Label(W("settings.subscribe"), systemImage: "calendar.badge.plus")
@@ -516,6 +529,7 @@ private struct PrayerTimesPage: View {
             }
         }
         .settingsPage(W("today.title"))
+        .sheet(isPresented: $showTimeNote) { NoteView(kind: .time) }
     }
 
     private var timetableStatus: String {
