@@ -24,7 +24,7 @@ on:
         options: [draft, inProgress, completed]
         default: draft
       include_watch:
-        description: "Also send the Wear OS watch app in the same release (testing tracks only; needs Wear OS turned on in Play Console)"
+        description: "Also send the Wear OS watch app to its own wear:<track> Wear OS track (testing tracks only; needs Wear OS turned on in Play Console)"
         type: boolean
         default: false
       rollout:
@@ -96,7 +96,8 @@ jobs:
             fi
             # A separate, much higher version number: phone and watch share one Play listing.
             WEAR_VERSION_CODE=$((100000000 + ${{ github.run_number }})) ./gradlew :wear:bundleRelease
-            mv wear/build/outputs/bundle/release/wear-release.aab "app/build/outputs/bundle/release/prayer-times-asia-wear-${{ github.run_number }}.aab"
+            mkdir -p wear/build/outputs/bundle/to-play
+            mv wear/build/outputs/bundle/release/wear-release.aab "wear/build/outputs/bundle/to-play/prayer-times-asia-wear-${{ github.run_number }}.aab"
           fi
           rm -f "$UPLOAD_KEYSTORE_PATH"
 
@@ -126,6 +127,18 @@ jobs:
           userFraction: ${{ inputs.status == 'inProgress' && inputs.rollout || '' }}
           whatsNewDirectory: android/play-whatsnew
 
+      # Google Play keeps the watch app on its own Wear OS tracks, named wear:internal, wear:alpha.
+      - name: Send the watch app to its Wear OS track
+        if: steps.play.outputs.ready == 'true' && inputs.include_watch
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.prayertimesasia.app
+          releaseFiles: android/wear/build/outputs/bundle/to-play/*.aab
+          track: wear:${{ inputs.track }}
+          status: ${{ inputs.status }}
+          userFraction: ${{ inputs.status == 'inProgress' && inputs.rollout || '' }}
+
       - name: Say what happened
         if: always()
         env:
@@ -138,6 +151,7 @@ jobs:
             if [ -n "$URL" ]; then echo "[Download the .aab]($URL) (a zip with the .aab inside)."; fi
             if [ "$SENT" = "true" ]; then
               echo "Sent to the **${{ inputs.track }}** track as **${{ inputs.status }}**. Finish in Play Console → Test and release."
+              if [ "${{ inputs.include_watch }}" = "true" ]; then echo "The watch app went to the **wear:${{ inputs.track }}** Wear OS track."; fi
             else
               echo "Not sent to Play (no PLAY_SERVICE_ACCOUNT_JSON secret yet): upload the .aab by hand in Play Console."
             fi
