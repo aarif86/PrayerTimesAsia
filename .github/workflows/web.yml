@@ -164,6 +164,7 @@ jobs:
           ! grep -q "__TELEMETRYDECK_APP_ID__" _site/index.html _site/ms/index.html _site/id/index.html _site/ar/index.html _site/ur/index.html _site/bn/index.html _site/tr/index.html _site/fr/index.html
           # Every image and page the promo page links to is there.
           for f in $(grep -oE '(src|href)="[^"#:]+"' _site/index.html | sed -E 's/^[a-z]+="//; s/"$//' | sort -u); do
+            f="${f%%\?*}"
             case "$f" in */) f="${f}index.html" ;; esac
             test -e "_site/$f" || { echo "::error::site/index.html links to a missing file: $f"; exit 1; }
           done
