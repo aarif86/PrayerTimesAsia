@@ -77,6 +77,7 @@ object WatchSender {
                 "qibla" to JsonPrimitive(bearing),
                 "qiblaPoint" to JsonPrimitive(Geo.compassPoint(bearing)),
                 "qiblaKm" to JsonPrimitive(words.km(Geo.distanceKm(c, Geo.kaaba).toInt())),
+                "wordNameIn" to JsonPrimitive(words.nameIn),
                 "wordQibla" to JsonPrimitive(words.qibla),
                 "wordTurnLeft" to JsonPrimitive(words.turnLeft),
                 "wordTurnRight" to JsonPrimitive(words.turnRight),
@@ -101,6 +102,7 @@ object WatchSender {
         val qibla: String = "Qibla", val turnLeft: String = "Turn left {deg}°", val turnRight: String = "Turn right {deg}°",
         val facing: String = "You're facing the qibla", val alertsTitle: String = "Alerts and alarms",
         val azan: String = "Azan", val notification: String = "Notification", val alarm: String = "Alarm", val off: String = "Off",
+        val nameIn: String = "{name} in {time}",
         val azanAvailable: Boolean = true,
         /** "7,282 km" for a whole number of kilometres. */
         val km: (Int) -> String = { "$it km" },
@@ -125,6 +127,7 @@ object WatchSender {
             notification = context.getString(R.string.alerts_modeNotify),
             alarm = context.getString(R.string.alerts_modeAlarm),
             off = context.getString(R.string.alerts_modeOff),
+            nameIn = context.getString(R.string.today_nextIn),
             azanAvailable = com.prayertimesasia.app.alarms.Azan.isAvailable(context),
             km = { n -> AppWords.fill(context.getString(R.string.common_km), arrayOf("n" to java.text.NumberFormat.getIntegerInstance(java.util.Locale.US).format(n))) },
         )
