@@ -1038,7 +1038,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} menit setelah azan</string>
     <string name="feedback_title" formatted="false">Catatan untuk pembuat aplikasi</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif dan tim Nasar Digital membaca setiap catatan. Baik atau buruk, catatan Anda membantu kami membuat aplikasi ini lebih baik untuk semua.</string>
-    <string name="feedback_about" formatted="false">Catatan Anda tentang apa?</string>
+    <string name="feedback_about" formatted="false">Bagaimana kami bisa membantu Anda?</string>
     <string name="feedback_kind" formatted="false">Kata yang baik</string>
     <string name="feedback_kindHint" formatted="false">Apa yang sudah dibantu oleh aplikasi ini?</string>
     <string name="feedback_idea" formatted="false">Ide</string>
@@ -1884,4 +1884,18 @@
     <string name="rug_pitchTry" formatted="false">Coba sehari, dan lihat benang pertama muncul.</string>
     <string name="rug_pitchRamadan" formatted="false">Ramadan juga punya sajadah istimewa untuk diraih.</string>
     <string name="rug_pitchPrivate" formatted="false">Pribadi, disimpan di perangkat ini saja. Tanpa poin, tanpa level.</string>
+    <string name="feedback_deviceTitle" formatted="false">Kirim detail perangkat kepada pengembang untuk mengatasi masalah</string>
+    <string name="feedback_deviceSub" formatted="false">Membantu kami menemukan masalah lebih cepat. Ketuk di bawah untuk melihat apa yang dikirim.</string>
+    <string name="feedback_deviceCity" formatted="false">Sertakan kota saya</string>
+    <string name="feedback_deviceCitySub" formatted="false">Hanya nama kota, tidak pernah lokasi tepat Anda.</string>
+    <string name="feedback_deviceSee" formatted="false">Lihat apa yang dikirim</string>
+    <string name="feedback_deviceNever" formatted="false">Tanpa nama, tanpa email, tanpa lokasi tepat dan tanpa ID iklan.</string>
+    <string name="feedback_deviceOff" formatted="false">Tidak ada yang dikirim sampai Anda menyalakan detail di atas.</string>
+    <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
+    <string name="settings_timeWrong" formatted="false">Ada waktu yang tampak salah? Beritahu kami</string>
+    <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
+    <string name="feedback_sendNote" formatted="false">Kirim catatan saya</string>
+    <string name="feedback_replyTitle" formatted="false">Mohon balas kepada saya</string>
+    <string name="feedback_replySub" formatted="false">Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.</string>
+    <string name="feedback_goesToForm" formatted="false">Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.</string>
 </resources>

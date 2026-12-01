@@ -1,6 +1,6 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
+import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -178,6 +178,10 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       <AppCard onClick={() => go('about')} />
 
       <Group>
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
+      </Group>
+
+      <Group>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
         <NavItem icon={<Clock size={17} />} color="#2f9e8f" label={tr('settings.prayerTimes')} value={s.method.shortName} onClick={() => go('times')} />
         <NavItem icon={<AlarmClock size={17} />} color="#ff453a" label={tr('settings.alertsAlarms')} value={alertsSummary} onClick={() => openSheet({ kind: 'wakeup' })} />
@@ -210,6 +214,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
         <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacy')} onClick={() => go('privacy')} />
         <NavItem icon={<CircleHelp size={17} />} color="#ff9f0a" label={tr('settings.help')} onClick={() => go('help')} />
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
       </Group>
 
       <Group id="makers">
@@ -335,6 +340,10 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
             <button aria-label={tr('settings.dayLater')} disabled={p.hijriAdjustment >= 2} onClick={() => store.update((x) => { x.hijriAdjustment = Math.min(2, x.hijriAdjustment + 1) })}>+</button>
           </span>
         </div>
+      </Group>
+
+      <Group>
+        <NavItem icon={<Clock size={17} />} color="#ff453a" label={tr('settings.timeWrong')} onClick={() => openSheet({ kind: 'feedback', about: 'time' })} />
       </Group>
 
       <Group title={tr('settings.addToCalendar')}>
