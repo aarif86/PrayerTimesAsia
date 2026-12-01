@@ -1894,6 +1894,13 @@ extension AppWords {
         "feedback.replyTitle": "Please reply to me",
         "feedback.replySub": "Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.",
         "feedback.goesToForm": "The next page asks for your email so we can thank you. Every note is read by a real person.",
+        "travel.followTitle": "Follow me when I travel",
+        "travel.followSub": "Updates your widgets, alarms and city when you cross a border or move to a new town, even if the app is closed. Your location stays on your phone and is never sent anywhere.",
+        "travel.followRecommend": "If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.",
+        "travel.followNeedsAlways": "For this to work when the app is closed, choose Always in the Location settings of your phone.",
+        "travel.openSettings": "Open Settings",
+        "travel.welcomeTitle": "Welcome to {place}",
+        "travel.welcomeBody": "Your prayer times and alerts now follow {place}. Tap to check them.",
     ]
 
     static let msLines: [String: String] = [
@@ -3789,6 +3796,13 @@ extension AppWords {
         "feedback.replyTitle": "Sila balas kepada saya",
         "feedback.replySub": "Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.",
         "feedback.goesToForm": "Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.",
+        "travel.followTitle": "Ikut saya semasa bermusafir",
+        "travel.followSub": "Mengemas kini widget, penggera dan bandar anda apabila anda merentas sempadan atau berpindah ke bandar baharu, walaupun aplikasi ditutup. Lokasi anda kekal dalam telefon anda dan tidak dihantar ke mana-mana.",
+        "travel.followRecommend": "Jika anda kerap merentas sempadan atau bermusafir, kami syorkan anda menghidupkannya, supaya waktu solat anda betul sebaik sahaja anda tiba.",
+        "travel.followNeedsAlways": "Supaya ini berfungsi apabila aplikasi ditutup, pilih Sentiasa dalam tetapan Lokasi telefon anda.",
+        "travel.openSettings": "Buka Tetapan",
+        "travel.welcomeTitle": "Selamat datang ke {place}",
+        "travel.welcomeBody": "Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya.",
     ]
 
     static let idLines: [String: String] = [
@@ -5684,5 +5698,12 @@ extension AppWords {
         "feedback.replyTitle": "Mohon balas kepada saya",
         "feedback.replySub": "Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.",
         "feedback.goesToForm": "Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.",
+        "travel.followTitle": "Ikuti saya saat bepergian",
+        "travel.followSub": "Memperbarui widget, alarm, dan kota Anda saat Anda melintasi perbatasan atau pindah ke kota baru, walaupun aplikasi ditutup. Lokasi Anda tetap di ponsel Anda dan tidak dikirim ke mana pun.",
+        "travel.followRecommend": "Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan Anda menyalakannya, agar jadwal salat Anda tepat begitu Anda tiba.",
+        "travel.followNeedsAlways": "Agar ini berfungsi saat aplikasi ditutup, pilih Selalu di pengaturan Lokasi ponsel Anda.",
+        "travel.openSettings": "Buka Pengaturan",
+        "travel.welcomeTitle": "Selamat datang di {place}",
+        "travel.welcomeBody": "Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.",
     ]
 }

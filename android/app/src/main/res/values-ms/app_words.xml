@@ -1893,4 +1893,11 @@
     <string name="feedback_replyTitle" formatted="false">Sila balas kepada saya</string>
     <string name="feedback_replySub" formatted="false">Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.</string>
     <string name="feedback_goesToForm" formatted="false">Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.</string>
+    <string name="travel_followTitle" formatted="false">Ikut saya semasa bermusafir</string>
+    <string name="travel_followSub" formatted="false">Mengemas kini widget, penggera dan bandar anda apabila anda merentas sempadan atau berpindah ke bandar baharu, walaupun aplikasi ditutup. Lokasi anda kekal dalam telefon anda dan tidak dihantar ke mana-mana.</string>
+    <string name="travel_followRecommend" formatted="false">Jika anda kerap merentas sempadan atau bermusafir, kami syorkan anda menghidupkannya, supaya waktu solat anda betul sebaik sahaja anda tiba.</string>
+    <string name="travel_followNeedsAlways" formatted="false">Supaya ini berfungsi apabila aplikasi ditutup, pilih Sentiasa dalam tetapan Lokasi telefon anda.</string>
+    <string name="travel_openSettings" formatted="false">Buka Tetapan</string>
+    <string name="travel_welcomeTitle" formatted="false">Selamat datang ke {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya.</string>
 </resources>

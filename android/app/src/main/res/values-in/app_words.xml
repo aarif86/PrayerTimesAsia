@@ -1893,4 +1893,11 @@
     <string name="feedback_replyTitle" formatted="false">Mohon balas kepada saya</string>
     <string name="feedback_replySub" formatted="false">Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.</string>
     <string name="feedback_goesToForm" formatted="false">Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.</string>
+    <string name="travel_followTitle" formatted="false">Ikuti saya saat bepergian</string>
+    <string name="travel_followSub" formatted="false">Memperbarui widget, alarm, dan kota Anda saat Anda melintasi perbatasan atau pindah ke kota baru, walaupun aplikasi ditutup. Lokasi Anda tetap di ponsel Anda dan tidak dikirim ke mana pun.</string>
+    <string name="travel_followRecommend" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan Anda menyalakannya, agar jadwal salat Anda tepat begitu Anda tiba.</string>
+    <string name="travel_followNeedsAlways" formatted="false">Agar ini berfungsi saat aplikasi ditutup, pilih Selalu di pengaturan Lokasi ponsel Anda.</string>
+    <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
+    <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.</string>
 </resources>

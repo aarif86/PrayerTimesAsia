@@ -1893,4 +1893,11 @@
     <string name="feedback_replyTitle" formatted="false">Please reply to me</string>
     <string name="feedback_replySub" formatted="false">Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.</string>
     <string name="feedback_goesToForm" formatted="false">The next page asks for your email so we can thank you. Every note is read by a real person.</string>
+    <string name="travel_followTitle" formatted="false">Follow me when I travel</string>
+    <string name="travel_followSub" formatted="false">Updates your widgets, alarms and city when you cross a border or move to a new town, even if the app is closed. Your location stays on your phone and is never sent anywhere.</string>
+    <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
+    <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
+    <string name="travel_openSettings" formatted="false">Open Settings</string>
+    <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
 </resources>
