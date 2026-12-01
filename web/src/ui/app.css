@@ -230,6 +230,11 @@ input, select, textarea { font: inherit; color: inherit; }
   .tabbar button:hover { background: var(--fill2); }
   .tabbar button[aria-current="page"]:hover { background: var(--fill); }
 }
+/* Tablets (and small windows): the phone column was left tiny in a big screen. Make it a little wider and scale what is in it, so the words and times are easy to read. */
+@media (min-width: 760px) and (max-width: 1100px) {
+  .shell { --col-pad: max(var(--rail-room, 0px), calc((100% - 600px) / 2)); }
+  .screen > * { zoom: 1.25; }
+}
 /* The side bar needs the height for its five buttons, so a phone held sideways keeps the bottom bar. */
 @media (min-width: 700px) and (min-height: 500px) {
   :root:is([data-menu="auto"], [data-menu="left"], [data-menu="right"]) { --rail-room: 112px; }
