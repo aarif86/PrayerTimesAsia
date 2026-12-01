@@ -21,12 +21,15 @@ PY
   fi
   adb logcat -c
   adb shell am start -W -n $PKG/com.prayertimesasia.wear.MainActivity >/dev/null
-  sleep 4
-  # The first page must show real prayer words (a prayer name), not the waiting screen.
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$look-ui.xml" >/dev/null 2>&1
-  if ! grep -qE "Subuh|Syuruk|Zohor|Asar|Maghrib|Isyak" "$OUT/$look-ui.xml" 2>/dev/null; then
-    echo "Look $look: the watch did not show prayer times"; fail=1
-  fi
+  # The first page must show real prayer words (a prayer name). The emulator can be slow to
+  # start the app, so look again for up to 60 seconds before calling it a failure.
+  shown=0
+  for try in $(seq 1 20); do
+    sleep 3
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$look-ui.xml" >/dev/null 2>&1
+    if grep -qE "Subuh|Syuruk|Zohor|Asar|Maghrib|Isyak" "$OUT/$look-ui.xml" 2>/dev/null; then shown=1; break; fi
+  done
+  if [ $shown = 0 ]; then echo "Look $look: the watch did not show prayer times"; fail=1; fi
   for page in 1 2 3 4; do
     adb exec-out screencap -p > "$OUT/$look-page$page.png"
     adb shell input swipe 180 300 180 80 300   # swipe up to the next page
