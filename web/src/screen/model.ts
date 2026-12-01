@@ -390,6 +390,7 @@ export function clockParts(ms: number, tz: string, h24: boolean, seconds = false
 
 /** "4h 39m" or "40m", as the app writes time left (rounded up to the minute). */
 export function shortLeft(ms: number): string {
+  if (ms > 0 && ms <= 300_000) return countdown(ms) // last 5 minutes: live m:ss
   const mins = Math.max(0, Math.ceil(ms / 60_000))
   const h = Math.floor(mins / 60), m = mins % 60
   return h > 0 ? `${h}h ${m}m` : `${m}m`
