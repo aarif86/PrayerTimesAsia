@@ -32,6 +32,13 @@ struct SettingsView: View {
         NavigationStack {
             ScrollViewReader { proxy in
             Form {
+                // The looks and Light, Dark or Auto, right at the top: two taps to change a look.
+                Section {
+                    LookPictureStrip()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+
                 // The app's own card: the icon on the navy compass-ring colour. Opens About and credits.
                 Section {
                     LookAppCard()
@@ -909,5 +916,76 @@ extension Bundle {
         let v = infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let b = infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(v) (\(b))"
+    }
+}
+
+
+/// A swipe strip of the five looks (the top of each Prayer screen) with Auto, Light and Dark above it.
+struct LookPictureStrip: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+
+    private let looks: [TodayStyle] = [.centre, .sunPath, .bands, .simple, .gold]
+
+    private func picture(_ s: TodayStyle) -> String {
+        "Look-\(s.rawValue)-\(scheme == .dark ? "dark" : "light")"
+    }
+
+    private var lookTitle: some View {
+        Text(W("settings.lookFeel")).font(.headline).lineLimit(1)
+    }
+
+    private var appearancePicker: some View {
+        @Bindable var model = model
+        return Picker(W("settings.appearance"), selection: $model.prefs.appearance) {
+            Text(W("common.automatic")).tag(Appearance.system)
+            Text(W("appearance.light")).tag(Appearance.light)
+            Text(W("appearance.dark")).tag(Appearance.dark)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+    }
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(alignment: .leading, spacing: 10) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { lookTitle; appearancePicker }
+                VStack(alignment: .leading, spacing: 8) { lookTitle; appearancePicker }
+            }
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(looks) { style in
+                            let on = model.prefs.todayStyle == style
+                            Button { withAnimation(.snappy) { model.prefs.todayStyle = style } } label: {
+                                VStack(spacing: 5) {
+                                    Image(picture(style)).resizable().aspectRatio(390.0 / 560.0, contentMode: .fit)
+                                        .frame(width: 120)
+                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                            .strokeBorder(on ? style.palette.accent : Color.clear, lineWidth: 3))
+                                        .overlay(alignment: .topTrailing) {
+                                            if on {
+                                                Image(systemName: "checkmark.circle.fill").font(.system(size: 22))
+                                                    .foregroundStyle(.white, style.palette.accent).padding(6)
+                                            }
+                                        }
+                                    Text(style.label).font(.footnote.weight(.bold)).foregroundStyle(.primary)
+                                        .lineLimit(2).multilineTextAlignment(.center).frame(width: 120)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .id(style)
+                            .accessibilityLabel(style.label)
+                            .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .onAppear { proxy.scrollTo(model.prefs.todayStyle, anchor: .center) }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
     }
 }

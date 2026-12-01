@@ -1,5 +1,5 @@
 import { alertMode } from '../core/alertMode'
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS } from '../core/methods'
@@ -9,7 +9,7 @@ import { flag, profileMethod } from '../core/regions'
 import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
 import { APPEARANCES, APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
 import { browserLocales, store, useStore } from '../services/store'
-import { openSheet, SelectItem, ToggleItem } from './common'
+import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
@@ -105,6 +105,54 @@ export function SettingsScreen() {
 }
 
 
+const LOOK_PICTURES = import.meta.glob('../assets/looks/*.webp', { eager: true, import: 'default', query: '?url' }) as Record<string, string>
+
+/** Light or dark right now: the page sets it on the root, so Auto shows what is on screen. */
+function useShownScheme(): 'light' | 'dark' {
+  const read = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+  const [scheme, setScheme] = useState<'light' | 'dark'>(read)
+  useEffect(() => {
+    const watch = new MutationObserver(() => setScheme(read()))
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => watch.disconnect()
+  }, [])
+  return scheme
+}
+
+/**
+ * Top of Settings: Light, Dark or Auto, and the five looks as pictures of their top two thirds.
+ * Settings, then a look: two taps. The full Look and feel page stays below.
+ */
+function LookStrip() {
+  const p = useStore().prefs
+  const scheme = useShownScheme()
+  const row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    if (on && row.current) row.current.scrollLeft = Math.max(0, on.offsetLeft - 16)
+  }, [])
+  return (
+    <section class="look-strip" aria-label={tr('settings.lookFeel')}>
+      <div class="look-strip-head">
+        <h2 class="group-title">{tr('settings.lookFeel')}</h2>
+        <Segmented value={p.appearance} onChange={(v) => store.update((x) => { x.appearance = v as Appearance })}
+          options={[{ value: 'system', label: tr('menu.auto') }, { value: 'light', label: tr('menu.light') }, { value: 'dark', label: tr('menu.dark') }]} />
+      </div>
+      <div class="look-row" ref={row} role="radiogroup" aria-label={tr('settings.prayerScreen')}>
+        {TODAY_STYLES.map((t) => (
+          <button class="look-tile" role="radio" aria-checked={p.todayStyle === t} aria-label={styleLabel(t)}
+            onClick={() => store.update((x) => { x.todayStyle = t as TodayStyle })}>
+            <span class="look-pic" style={{ backgroundImage: `url(${LOOK_PICTURES[`../assets/looks/${t}-${scheme}.webp`]})` }}>
+              {p.todayStyle === t && <span class="look-tick"><Check size={13} strokeWidth={3.5} /></span>}
+            </span>
+            <span class="look-name">{styleLabel(t)}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function SettingsMain({ go }: { go: (p: Page) => void }) {
   const s = useStore()
   const p = s.prefs
@@ -126,6 +174,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
   return (
     <div class={`page settings v12s v12st st-main st-${s.prefs.todayStyle}`}>
       <h1 class="h-title" style={{ margin: '28px 0 4px' }}>{tr('settings.title')}</h1>
+      <LookStrip />
       <AppCard onClick={() => go('about')} />
 
       <Group>
