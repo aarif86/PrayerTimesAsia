@@ -310,13 +310,13 @@ private fun StreakButtonV12(f: TodayFrame) {
     val stateWord = when {
         state.prefs.trackerPausedSince != null -> tr(R.string.today_trackerPaused).removePrefix(",").trim()
         rest -> tr(R.string.today_trackerExcused).removePrefix(",").trim()
-        else -> "$count/${Prayer.obligatory.size}"
+        else -> tr(R.string.tracker_tickedOf, "n" to count, "total" to Prayer.obligatory.size)
     }
-    val label = "${tr(R.string.menu_streak)}, ${trCount(R.string.menu_days, R.string.menu_days_one, r.streak(f.now), "n" to r.streak(f.now))}, $stateWord"
-    val off = col.fg.copy(alpha = 0.28f)
+    val label = "${tr(R.string.settings_trackerOn)}, $stateWord"
+    val off = col.fg.copy(alpha = 0.42f)
     Box(
         Modifier.size(44.dp).clip(shape).background(col.card, shape).border(1.dp, col.stroke, shape)
-            .clickable(onClickLabel = label, role = Role.Button) { state.showTracker = true }
+            .clickable(onClickLabel = tr(R.string.settings_trackerOn), role = Role.Button) { state.showTracker = true }
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
@@ -327,10 +327,10 @@ private fun StreakButtonV12(f: TodayFrame) {
                 val gap = 9f
                 for (i in done.indices) {
                     drawArc(if (done[i]) col.accent else off, startAngle = -90f + i * 72f + gap / 2, sweepAngle = 72f - gap, useCenter = false,
-                        topLeft = Offset(2 * u, 2 * u), size = Size(38 * u, 38 * u), style = stroke)
+                        topLeft = Offset(3 * u, 3 * u), size = Size(38 * u, 38 * u), style = stroke)
                 }
             } else {
-                val l = 2 * u; val t = 2 * u; val rt = 40 * u; val b = 40 * u; val rad = 11 * u; val cx = 21 * u
+                val l = 3 * u; val t = 3 * u; val rt = 41 * u; val b = 41 * u; val rad = 11 * u; val cx = 22 * u
                 val path = Path().apply {
                     moveTo(cx, t); lineTo(rt - rad, t)
                     arcTo(androidx.compose.ui.geometry.Rect(rt - 2 * rad, t, rt, t + 2 * rad), -90f, 90f, false); lineTo(rt, b - rad)

@@ -243,7 +243,7 @@ private fun LookStrip(state: AppState) {
                     Image(painterResource(picture), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().aspectRatio(390f / 560f).clip(shape)
                             .border(3.dp, if (on) col.accent else Color.Transparent, shape))
-                    Text(name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (on) col.accent else look.c.tx,
+                    Text(name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = look.c.tx,
                         modifier = Modifier.padding(start = 3.dp, top = 5.dp))
                 }
             }
