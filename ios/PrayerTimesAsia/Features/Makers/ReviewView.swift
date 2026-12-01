@@ -15,12 +15,13 @@ enum Reviews {
     static let notePage = "https://prayertimes.asia/note.html"
 
     /// The site's note page with the form already filled in. Sending it there thanks the person and emails a confirmation.
-    static func noteURL(about: String, note: String, place: String = "") -> URL? {
+    static func noteURL(about: String, note: String, place: String = "", fields: [String: String] = [:]) -> URL? {
         var c = URLComponents(string: notePage)
         var items = [URLQueryItem(name: "note_is_about", value: about),
                      URLQueryItem(name: "note_to_the_makers", value: note.trimmingCharacters(in: .whitespacesAndNewlines))]
         let p = place.trimmingCharacters(in: .whitespacesAndNewlines)
         if !p.isEmpty { items.append(URLQueryItem(name: "note_masjid_or_place", value: p)) }
+        for k in fields.keys.sorted() { items.append(URLQueryItem(name: k, value: fields[k])) }
         c?.queryItems = items
         return c?.url
     }
@@ -135,15 +136,20 @@ struct ReviewView: View {
 }
 
 /// "A note to the makers": a private note that opens the site note page, filled in.
+/// Device details are off until the person switches them on, and the exact lines are shown first.
 struct NoteView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @State private var kind: Kind = .kind
+    @State private var kind: Kind
     @State private var text = ""
-    @State private var addDetails = true
+    @State private var sendDetails = false
+    @State private var withCity = false
+    @State private var reply = false
     @State private var mayShare = false
-    @State private var copied = false
+
+    /// `kind` is where the note starts: "Report a problem" opens it on "Something is not working".
+    init(kind: Kind = .kind) { _kind = State(initialValue: kind) }
 
     enum Kind: String, CaseIterable, Identifiable {
         case kind, idea, time, broke
@@ -154,6 +160,15 @@ struct NoteView: View {
             case .idea: W("feedback.idea")
             case .time: W("feedback.time")
             case .broke: W("feedback.broke")
+            }
+        }
+        /// The form's "What is this about" choice. English, whatever the app's language.
+        var subject: String {
+            switch self {
+            case .kind: "A kind word"
+            case .idea: "An idea"
+            case .time: "A prayer time looks wrong"
+            case .broke: "Something is not working"
             }
         }
         var icon: String {
@@ -174,21 +189,47 @@ struct NoteView: View {
         }
     }
 
-    /// The email the note becomes (same wording as the web and Android apps).
-    static func email(kind: Kind, text: String, details: String?, mayShare: Bool) -> (subject: String, body: String) {
+    /// The note's words (same wording as the web and Android apps).
+    static func email(kind: Kind, text: String, details: String?, mayShare: Bool, reply: Bool? = nil) -> (subject: String, body: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         var lines = [trimmed.isEmpty ? "(no words)" : trimmed, ""]
         if kind == .kind { lines.append(mayShare ? "You may share these words on the website, without my name." : "Please keep these words private.") }
+        if let reply { lines.append(reply ? "Please reply to me." : "No reply needed.") }
         if let details { lines += ["", details] }
         let body = lines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines) + "\n"
         return ("\(kind.label) | Prayer Times Asia", body)
     }
 
-    private var details: String? {
-        guard addDetails else { return nil }
-        var s = "Version \(Bundle.main.appVersion), iPhone"
-        if let p = model.activePlace { s += ", \(p.name)" + (p.countryCode.map { " (\($0))" } ?? "") }
-        return s + ", \(model.sourceShort)"
+    /// The lines shown and sent. Plain facts only.
+    private var lines: [DetailLine] {
+        let p = model.prefs
+        func yn(_ b: Bool) -> String { b ? "Yes" : "No" }
+        #if targetEnvironment(macCatalyst)
+        let product = "Mac app"
+        let system = "macOS " + ProcessInfo.processInfo.operatingSystemVersionString.replacingOccurrences(of: "Version ", with: "")
+        #else
+        let product = UIDevice.current.userInterfaceIdiom == .pad ? "iPad app" : "iPhone app"
+        let system = "iOS " + UIDevice.current.systemVersion
+        #endif
+        let b = UIScreen.main.bounds
+        let more = [
+            DetailLine(key: "device_alerts_on", label: "Alerts switched on", value: yn(p.notificationsEnabled)),
+            DetailLine(key: "device_alert_prayers", label: "Prayers with alerts", value: String(p.notifyPrayers.count)),
+            DetailLine(key: "device_azan", label: "Azan", value: p.azanSound ? "\(p.azanVoice), \(p.azanFull ? "full" : "short")" : "Off"),
+            DetailLine(key: "device_method", label: "Calculation", value: model.method.shortName),
+            DetailLine(key: "device_source", label: "Times from", value: model.sourceShort),
+            DetailLine(key: "device_place_zone", label: "Place time zone", value: model.timeZone.identifier),
+            DetailLine(key: "device_phone_zone", label: "Phone time zone", value: TimeZone.current.identifier),
+            DetailLine(key: "device_tracker", label: "Prayer tracker", value: yn(p.trackerEnabled)),
+        ]
+        return DeviceDetails.lines(.init(
+            product: product, version: Bundle.main.appVersion, system: system,
+            language: Locale.preferredLanguages.first ?? "en",
+            screen: "\(Int(b.width)) by \(Int(b.height))",
+            alerts: model.notificationsAllowed ? "Yes" : "No",
+            look: p.todayStyle.rawValue, theme: p.appearance.rawValue, largeText: p.largeText,
+            countryCode: model.activePlace?.countryCode, city: withCity ? model.activePlace?.name : nil,
+            lastProblem: DeviceDetails.lastProblem(), more: more))
     }
 
     var body: some View {
@@ -197,36 +238,34 @@ struct NoteView: View {
                 Section {
                     Text(W("feedback.intro"))
                         .font(.subheadline)
-                    Picker(W("phone.review.about"), selection: $kind) {
+                    Picker(W("feedback.about"), selection: $kind) {
                         ForEach(Kind.allCases) { k in Label(k.label, systemImage: k.icon).tag(k) }
                     }
                 }
                 Section {
                     TextField(kind.hint, text: $text, axis: .vertical).lineLimit(5...10)
-                        .onChange(of: text) { _, _ in copied = false }
                         .accessibilityLabel(W("feedback.yourNote"))
                 }
                 Section {
-                    Toggle(isOn: $addDetails) {
-                        VStack(alignment: .leading) {
-                            Text(W("feedback.addDetails"))
-                            Text(W("feedback.addDetailsSub")).font(.footnote).foregroundStyle(.secondary)
-                        }
-                    }
-                    if kind == .kind {
-                        Toggle(isOn: $mayShare) {
-                            VStack(alignment: .leading) {
-                                Text(W("feedback.mayShare"))
-                                Text(W("feedback.mayShareSub")).font(.footnote).foregroundStyle(.secondary)
+                    toggle($sendDetails, W("feedback.deviceTitle"), W("feedback.deviceSub"))
+                    if sendDetails { toggle($withCity, W("feedback.deviceCity"), W("feedback.deviceCitySub")) }
+                    toggle($reply, W("feedback.replyTitle"), W("feedback.replySub"))
+                    if kind == .kind { toggle($mayShare, W("feedback.mayShare"), W("feedback.mayShareSub")) }
+                    DisclosureGroup(W("feedback.deviceSee")) {
+                        Text(W("feedback.deviceNever")).font(.footnote).foregroundStyle(.secondary)
+                        if sendDetails {
+                            ForEach(lines, id: \.key) { l in
+                                (Text(l.label + " ").bold() + Text(l.value)).font(.footnote)
                             }
+                        } else {
+                            Text(W("feedback.deviceOff")).font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }
                 Section {
-                    Button { send() } label: { Label(W("phone.review.send"), systemImage: "paperplane.fill").bold() }
-                    Button { copyNote() } label: { Label(copied ? W("common.copied") : W("feedback.copy"), systemImage: "doc.on.doc") }
+                    Button { send() } label: { Label(W("feedback.sendNote"), systemImage: "paperplane.fill").bold() }
                 } footer: {
-                    Text(W("phone.review.opensNote"))
+                    Text(W("feedback.goesToForm"))
                 }
             }
             .navigationTitle(W("feedback.title"))
@@ -235,16 +274,23 @@ struct NoteView: View {
         }
     }
 
-    private func send() {
-        let mail = Self.email(kind: kind, text: text, details: details, mayShare: mayShare)
-        model.usageAction("tapNote")
-        if let url = Reviews.noteURL(about: kind == .time ? "A prayer time looks wrong" : kind.label, note: mail.body) { openURL(url) }
+    private func toggle(_ on: Binding<Bool>, _ title: String, _ sub: String) -> some View {
+        Toggle(isOn: on) {
+            VStack(alignment: .leading) {
+                Text(title)
+                Text(sub).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
     }
 
-    private func copyNote() {
-        let mail = Self.email(kind: kind, text: text, details: details, mayShare: mayShare)
-        UIPasteboard.general.string = "To \(Reviews.feedbackEmail)\n\(mail.subject)\n\n\(mail.body)"
-        copied = true
+    private func send() {
+        let l = sendDetails ? lines : []
+        let mail = Self.email(kind: kind, text: text, details: sendDetails ? DeviceDetails.text(l) : nil, mayShare: mayShare, reply: reply)
+        var fields = Dictionary(uniqueKeysWithValues: l.map { ($0.key, $0.value) })
+        fields["note_reply_wanted"] = reply ? "Yes" : "No"
+        fields["note_reply_line"] = reply ? DeviceDetails.replyYes : DeviceDetails.replyNo
+        model.usageAction("tapNote")
+        if let url = Reviews.noteURL(about: kind.subject, note: mail.body, fields: fields) { openURL(url) }
     }
 }
 
