@@ -1495,10 +1495,10 @@ html[data-large-text] .pname { font-size: 20px; }
 .rug-pitch-text p { font-size: 18px; }
 .rug-pitch-text p + p { font-weight: 700; }
 .rug-pitch-stage { display: flex; align-items: flex-end; gap: 8px; flex: none; }
-.rug-pitch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,0.08); border-inline-start: 3px solid #8aa0e8; font-weight: 600; }
-.rug-pitch-tick { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--fg); opacity: 0.35; display: grid; place-items: center; color: transparent; transition: all .35s ease; }
-.rug-pitch-tick.on { background: var(--accent); border-color: var(--accent); color: var(--bg-check, #fff); opacity: 1; transform: scale(1.1); }
-@media (prefers-reduced-motion: reduce) { .rug-pitch-tick { transition: none; } }
+.rug-pitch-row .prayer-row { padding: 8px 10px 8px 14px; gap: 8px; }
+.rug-pitch-row .check { animation: pitch-pop .4s ease; }
+@keyframes pitch-pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rug-pitch-row .check { animation: none; } }
 .rug-sample .rug-woven { transition: clip-path 2.4s cubic-bezier(.3,.6,.2,1); }
 .rug-sample .rug-weft { transition: bottom 2.4s cubic-bezier(.3,.6,.2,1); }
 @media (prefers-reduced-motion: reduce) { .rug-sample .rug-woven, .rug-sample .rug-weft { transition: none; } }

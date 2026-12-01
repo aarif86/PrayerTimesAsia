@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
-import { Check, X } from 'lucide-preact'
+import { CheckCircle2, X } from 'lucide-preact'
+import type { JSX } from 'preact'
+import { tint } from './Dials'
+import { TimeText } from './common'
 import { buildRugs, ramadanRugs, rugAt, rugOrder, rugProgress, THREADS_PER_RUG, type RamadanRugState, type RugInfo } from '../core/rugs'
 import { tr, trWith } from '../core/appWords'
 
@@ -131,7 +134,7 @@ function RamadanCard({ state, rugs, onPick, onOpen }: { state: RamadanRugState; 
  * The invitation shown while the tracker is off: the tracker comes first, and a sample rug weaving itself
  * shows the reward for staying consistent. Short on purpose. Nothing here is saved.
  */
-export function RugPitch({ country, fajr }: { country: string | null; fajr: string }) {
+export function RugPitch({ country, fajr, fajrAt }: { country: string | null; fajr: string; fajrAt: number | null }) {
   const order = rugOrder(ALL, country)
   const [f, setF] = useState(0.06)
   const [ticked, setTicked] = useState(false)
@@ -149,10 +152,20 @@ export function RugPitch({ country, fajr }: { country: string | null; fajr: stri
       </div>
       <div class="rug-pitch-text">
         <p>{tr('rug.pitchTick')}</p>
-        <div class="rug-pitch-row" aria-hidden="true">
-          <span>{fajr}</span>
-          <span class={`rug-pitch-tick${ticked ? ' on' : ''}`}><Check size={14} strokeWidth={3.4} /></span>
-        </div>
+        {fajrAt != null && (
+          <div class="rug-pitch-row" aria-hidden="true" style={{ '--tint': tint('fajr'), '--tint-soft': tint('fajr', 0.16), '--tint-line': tint('fajr', 0.45) } as JSX.CSSProperties}>
+            <div class="prayer-row current">
+              <span class="bar" />
+              <div class="names">
+                <div class="name-line">
+                  <span class="pname">{fajr}</span>
+                  {ticked && <CheckCircle2 size={16} class="check" fill="var(--accent)" color="var(--bg-check, #fff)" />}
+                </div>
+              </div>
+              <TimeText ms={fajrAt} size={20} />
+            </div>
+          </div>
+        )}
         <p>{tr('rug.pitchEarn')}</p>
       </div>
     </div>
