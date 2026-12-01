@@ -138,7 +138,7 @@ struct SeasonCard: View {
                     VStack(alignment: .leading, spacing: 1) {
                         if let moment {
                             Text((moment.kind == .imsak ? t(.imsakIn) : t(.berbukaIn)).uppercased()).font(.caption2.weight(.heavy))
-                            Text(TodayView.short(moment.time.timeIntervalSince(now))).font(Theme.display(30, .bold)).monospacedDigit()
+                            Text(TodayView.shortCoarse(moment.time.timeIntervalSince(now))).font(Theme.display(30, .bold)).monospacedDigit()
                                 .foregroundStyle(goldText).contentTransition(.numericText(countsDown: true))
                                 .accessibilityLabel(t.spoken(moment.time.timeIntervalSince(now)))
                             Text("\(moment.kind == .imsak ? t(.finishSahurBy) : t(.maghribAt)) \(model.formatted(moment.time))").font(.footnote).foregroundStyle(.secondary)
@@ -288,7 +288,7 @@ struct RamadanView: View {
                 }
                 if inRamadan, let m = model.fastingMoment(now) {
                     let word = m.kind == .imsak ? t(.imsak) : t(.berbuka)
-                    Text(t(.countIn, ["w": word, "l": TodayView.short(m.time.timeIntervalSince(now))]))
+                    Text(t(.countIn, ["w": word, "l": TodayView.shortCoarse(m.time.timeIntervalSince(now))]))
                         .font(.headline).monospacedDigit().foregroundStyle(goldText).frame(maxWidth: .infinity)
                         .accessibilityLabel(t(.countIn, ["w": word, "l": t.spoken(m.time.timeIntervalSince(now))]))
                         .accessibilityAddTraits(.updatesFrequently)

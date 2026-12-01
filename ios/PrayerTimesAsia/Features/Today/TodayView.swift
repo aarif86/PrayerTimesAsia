@@ -890,6 +890,16 @@ struct TodayView: View {
         return h > 0 ? "\(h)\(uh) \(m)\(um)" : "\(m)\(um)"
     }
 
+    /// The old minutes-and-seconds-under-a-minute wording, for lines that refresh only every 30 seconds (Ramadan).
+    static func shortCoarse(_ seconds: TimeInterval) -> String {
+        let s = max(0, Int(seconds.rounded(.up)))
+        let uh = W("phone.unit.h"), um = W("phone.unit.m"), us = W("phone.unit.s")
+        if s < 60 { return "\(s)\(us)" }
+        let minutes = (s + 59) / 60
+        let h = minutes / 60, m = minutes % 60
+        return h > 0 ? "\(h)\(uh) \(m)\(um)" : "\(m)\(um)"
+    }
+
     /// "1 hour 5 minutes" for VoiceOver.
     static func spoken(_ seconds: TimeInterval) -> String {
         let f = DateComponentsFormatter()
