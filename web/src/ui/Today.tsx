@@ -484,7 +484,7 @@ function AllFiveLine() {
 function jamaahText(day: PrayerDay, p: Prayer, now: number): string | null {
   const j = day.jamaah[p]
   if (j == null) return null
-  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · in ${short(j - now)}` : `Jamaah ${store.formatted(j)}`
+  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · ${tr('today.inTime', { time: short(j - now) })}` : `Jamaah ${store.formatted(j)}`
 }
 
 function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit }: { p: Prayer; t: number; now: number; day: PrayerDay; isCurrent: boolean; next: Moment; onTap?: () => void; slim?: boolean; lit?: boolean }) {

@@ -9,7 +9,8 @@ export function AllSetCard({ now }: { now: number }) {
   const day = store.day(now)
   const next = store.next(now)
   const asr = store.asrSchool === 'hanafi' ? tr('settings.hanafi') : tr('settings.shafii')
-  const done = () => store.update((p) => { p.allSetShown = true })
+  const done = () => store.update((p) => { p.allSetShown = true; p.guideShown = true })
+  const tour = () => store.update((p) => { p.allSetShown = true })
   return (
     <div class="allset" role="dialog" aria-modal="true" aria-label={tr('allset.title')}>
       <div class="allset-card">
@@ -26,6 +27,7 @@ export function AllSetCard({ now }: { now: number }) {
         </div>
         {next && <p class="caption">{tr('allset.inTime', { time: short(next.time - now) })}</p>}
         <button class="onb-primary allset-go" onClick={done}>{tr('allset.go')}</button>
+        <button class="allset-tour" onClick={tour}>{tr('allset.tour')}</button>
         <p class="caption">{tr('allset.change')}</p>
       </div>
     </div>

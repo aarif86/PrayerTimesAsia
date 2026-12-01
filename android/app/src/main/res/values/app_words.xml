@@ -41,6 +41,9 @@
     <string name="common_showMore" formatted="false">Show more</string>
     <string name="common_showLess" formatted="false">Show less</string>
     <string name="common_km" formatted="false">{n} km</string>
+    <string name="common_unitHour" formatted="false">h</string>
+    <string name="common_unitMin" formatted="false">m</string>
+    <string name="common_unitSec" formatted="false">s</string>
     <string name="common_minBefore" formatted="false">{n} min before</string>
     <string name="common_automatic" formatted="false">Automatic</string>
     <string name="common_and" formatted="false">and</string>
@@ -1663,6 +1666,7 @@
     <string name="allset_place" formatted="false">Place</string>
     <string name="allset_next" formatted="false">Next prayer</string>
     <string name="allset_inTime" formatted="false">in {time}</string>
+    <string name="allset_tour" formatted="false">Take the quick tour</string>
     <string name="allset_go" formatted="false">Show my prayer times</string>
     <string name="allset_change" formatted="false">You can change any of this in Settings.</string>
     <string name="qibla_whyCompass" formatted="false">We use the compass only to turn the dial toward Qibla. Nothing is sent anywhere.</string>
