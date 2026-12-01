@@ -20,7 +20,7 @@ enum WidgetText {
     static func countdown(_ from: Date, _ until: Date, window: TimeInterval = roomyWindow) -> Text {
         let left = until.timeIntervalSince(from)
         if left > 0 && left <= window {
-            return Text(timerInterval: from...until, pauseTime: nil, countsDown: true, showsHours: window > tightWindow).monospacedDigit()
+            return Text(timerInterval: from...until, pauseTime: nil, countsDown: true, showsHours: false).monospacedDigit()
         }
         return Text(short(from, until))
     }
