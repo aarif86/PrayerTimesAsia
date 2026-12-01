@@ -26,7 +26,7 @@ import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { Hadith } from './Hadith'
 import { phoneAppOffer } from './pwa'
 
-/** The alarm clock on the Prayer screen: shows the next alarm's time when one is set. */
+/** The alarm clock on the Prayer screen: a plain circle, and a lit circle when an alarm is set (the time is in its name for screen readers). */
 export function WakeChip({ now, open }: { now: number; open: () => void }) {
   const next = nextWakeUp(now)
   if (!next) {
@@ -37,9 +37,8 @@ export function WakeChip({ now, open }: { now: number; open: () => void }) {
     )
   }
   return (
-    <button class="streak-chip wake-chip" onClick={open} aria-label={tr('alerts.chipNext', { time: store.formatted(next.at) })}>
-      <AlarmClockCheck size={16} />
-      <span class="mono">{store.formatted(next.at).replace(/ ?[AP]M$/i, '')}</span>
+    <button class="round-btn lit" onClick={open} aria-label={tr('alerts.chipNext', { time: store.formatted(next.at) })}>
+      <AlarmClockCheck size={18} />
     </button>
   )
 }
