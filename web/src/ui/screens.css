@@ -1454,3 +1454,19 @@ html[data-large-text] .pname { font-size: 20px; }
 .city-notice .x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg2); }
 @keyframes city-notice-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .city-notice { animation: none; } }
+
+/* ---------- Looks at the top of Settings: pictures of each look, Light/Dark/Auto beside the title ---------- */
+.look-strip { margin: 6px 0 18px; }
+.look-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.look-strip-head .group-title { margin: 0; padding: 0; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.look-strip-head .segmented { flex: none; }
+.look-strip-head .segmented button { padding: 5px 11px; font-size: 13px; }
+.look-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: -16px; padding: 3px 16px 2px 3px; margin-left: -3px; }
+.look-row::-webkit-scrollbar { display: none; }
+.look-tile { flex: none; width: 132px; scroll-snap-align: start; text-align: left; color: var(--s-tx, var(--fg)); }
+.look-pic { position: relative; display: block; aspect-ratio: 390 / 560; border-radius: 14px; background-size: cover; background-position: top; border: 3px solid transparent; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.look-tile[aria-checked="true"] .look-pic { border-color: var(--accent); }
+.look-tile[aria-checked="true"] .look-name { color: var(--accent); }
+.look-name { display: block; margin: 5px 3px 0; font-size: 13px; font-weight: 700; line-height: 1.15; }
+.look-tick { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.look-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
