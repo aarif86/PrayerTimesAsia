@@ -58,7 +58,13 @@ import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.app.ui.today.AppSheet
+import com.prayertimesasia.core.DetailLine
+import com.prayertimesasia.core.DeviceDetails
 import com.prayertimesasia.core.Reviews
+import com.prayertimesasia.app.R
+import com.prayertimesasia.app.ui.components.tr
+import android.os.Build
+import java.util.Locale
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -147,55 +153,100 @@ private fun Step(n: Int, bold: String, rest: String) {
     }
 }
 
-/** "A note to the makers": a private note that opens the person's own email app. */
+/** "A note to the makers": a private note that opens the site's note page, filled in. Device details are off until switched on. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NoteContent(state: AppState) {
+fun NoteContent(state: AppState, start: Reviews.NoteKind = Reviews.NoteKind.KIND) {
     val context = LocalContext.current
-    var kind by remember { mutableStateOf(Reviews.NoteKind.KIND) }
+    var kind by remember { mutableStateOf(start) }
     var text by remember { mutableStateOf("") }
-    var addDetails by remember { mutableStateOf(true) }
+    var sendDetails by remember { mutableStateOf(false) }
+    var withCity by remember { mutableStateOf(false) }
+    var reply by remember { mutableStateOf(false) }
     var mayShare by remember { mutableStateOf(false) }
-    var copied by remember { mutableStateOf(false) }
-    val details = if (!addDetails) null else buildString {
-        append("Version ${BuildConfig.VERSION_NAME}, Android")
-        state.resolver.activePlace?.let { p -> append(", ${p.name}"); p.countryCode?.let { append(" ($it)") } }
-    }
-    val mail = Reviews.noteEmail(kind, text, details, mayShare)
+    val p = state.prefs
+    val r = state.resolver
+    val metrics = context.resources.displayMetrics
+    fun yn(b: Boolean) = if (b) "Yes" else "No"
+    val lines = DeviceDetails.lines(DeviceDetails.Input(
+        product = "Android app", version = BuildConfig.VERSION_NAME, system = "Android ${Build.VERSION.RELEASE}",
+        language = Locale.getDefault().toLanguageTag(), screen = "${metrics.widthPixels} by ${metrics.heightPixels}",
+        alerts = yn(androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()),
+        look = p.todayStyle.name.lowercase(), theme = p.appearance.name.lowercase(), largeText = p.largeText,
+        countryCode = state.resolver.activePlace?.countryCode, city = if (withCity) state.resolver.activePlace?.name else null,
+        lastProblem = LastProblem.read(context),
+        more = listOf(
+            DetailLine("device_alerts_on", "Alerts switched on", yn(p.notificationsEnabled)),
+            DetailLine("device_alert_prayers", "Prayers with alerts", p.notifyPrayers.size.toString()),
+            DetailLine("device_azan", "Azan", if (p.azanSound) "${p.azanVoice}, ${if (p.azanFull) "full" else "short"}" else "Off"),
+            DetailLine("device_method", "Calculation", r.method.shortName),
+            DetailLine("device_source", "Times from", r.sourceShort),
+            DetailLine("device_place_zone", "Place time zone", r.zone.id),
+            DetailLine("device_phone_zone", "Phone time zone", java.time.ZoneId.systemDefault().id),
+            DetailLine("device_tracker", "Prayer tracker", yn(p.trackerEnabled)),
+        )))
+    val shown = if (sendDetails) lines else emptyList()
+    val mail = Reviews.noteEmail(kind, text, if (sendDetails) DeviceDetails.text(lines) else null, mayShare, reply)
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(Dims.gutter), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("A note to the makers", style = Txt.headline, color = Palette.primary)
-        Text("Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.",
-            style = Txt.subheadline, color = Palette.primary)
+        Text(tr(R.string.feedback_title), style = Txt.headline, color = Palette.primary)
+        Text(tr(R.string.feedback_intro), style = Txt.subheadline, color = Palette.primary)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Reviews.NoteKind.entries.forEach { k ->
                 val on = k == kind
-                Text(k.label, style = Txt.subheadlineSemibold, color = if (on) Color.Black.copy(alpha = 0.85f) else Palette.primary,
+                Text(kindLabel(k), style = Txt.subheadlineSemibold, color = if (on) Color.Black.copy(alpha = 0.85f) else Palette.primary,
                     modifier = Modifier.clip(CircleShape).background(if (on) Palette.sunArc else Palette.primary.copy(alpha = 0.06f))
                         .border(1.dp, if (on) Palette.sunArc else Palette.primary.copy(alpha = 0.15f), CircleShape)
                         .clickable { kind = k }.padding(horizontal = 14.dp, vertical = 8.dp))
             }
         }
-        OutlinedTextField(text, { text = it; copied = false }, Modifier.fillMaxWidth(), minLines = 5, maxLines = 10,
-            placeholder = { Text(kind.hint) })
-        SwitchLine("Add my city and app version", "Helps us check your times. Never your exact location.", addDetails) { addDetails = it }
-        if (kind == Reviews.NoteKind.KIND) SwitchLine("You may share my words", "On our website, without your name.", mayShare) { mayShare = it }
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), minLines = 5, maxLines = 10,
+            placeholder = { Text(kindHint(kind)) })
+        SwitchLine(tr(R.string.feedback_deviceTitle), tr(R.string.feedback_deviceSub), sendDetails) { sendDetails = it }
+        if (sendDetails) SwitchLine(tr(R.string.feedback_deviceCity), tr(R.string.feedback_deviceCitySub), withCity) { withCity = it }
+        SwitchLine(tr(R.string.feedback_replyTitle), tr(R.string.feedback_replySub), reply) { reply = it }
+        if (kind == Reviews.NoteKind.KIND) SwitchLine(tr(R.string.feedback_mayShare), tr(R.string.feedback_mayShareSub), mayShare) { mayShare = it }
+        var seeing by remember { mutableStateOf(false) }
+        Text(tr(R.string.feedback_deviceSee), style = Txt.subheadlineSemibold, color = Palette.primary,
+            modifier = Modifier.clickable { seeing = !seeing }.padding(vertical = 4.dp))
+        if (seeing) {
+            Text(tr(R.string.feedback_deviceNever), style = Txt.footnote, color = Palette.secondary)
+            if (sendDetails) shown.forEach { l ->
+                Text(buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(l.label) }
+                    append(" ${l.value}")
+                }, style = Txt.footnote, color = Palette.primary)
+            } else Text(tr(R.string.feedback_deviceOff), style = Txt.footnote, color = Palette.secondary)
+        }
         Box(Modifier.fillMaxWidth().clip(CircleShape).background(Palette.sunArc).clickable {
             state.usageAction("tapNote")
-            val uri = Reviews.noteUrl(Reviews.about(kind), mail.second)
+            val fields = shown.associate { it.key to it.value } +
+                mapOf("note_reply_wanted" to yn(reply), "note_reply_line" to if (reply) DeviceDetails.REPLY_YES else DeviceDetails.REPLY_NO)
+            val uri = Reviews.noteUrl(Reviews.about(kind), mail.second, fields = fields)
             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }.padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
-            Text("Send your note", style = Txt.bodySemibold, color = Color.Black.copy(alpha = 0.85f))
+            Text(tr(R.string.feedback_sendNote), style = Txt.bodySemibold, color = Color.Black.copy(alpha = 0.85f))
         }
-        Box(Modifier.fillMaxWidth().clip(CircleShape).background(Palette.primary.copy(alpha = 0.08f)).clickable {
-            context.copy("To ${Reviews.FEEDBACK_EMAIL}\n${mail.first}\n\n${mail.second}"); copied = true
-        }.padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-            Text(if (copied) "Copied" else "No email app? Copy the note", style = Txt.subheadlineSemibold, color = Palette.primary)
-        }
-        Text("It goes to ${Reviews.FEEDBACK_EMAIL}. We reply within a few days, insyaAllah.", style = Txt.footnote, color = Palette.secondary)
+        Text(tr(R.string.feedback_goesToForm), style = Txt.footnote, color = Palette.secondary)
         Spacer(Modifier.height(8.dp))
     }
 }
+
+@Composable
+private fun kindLabel(k: Reviews.NoteKind): String = tr(when (k) {
+    Reviews.NoteKind.KIND -> R.string.feedback_kind
+    Reviews.NoteKind.IDEA -> R.string.feedback_idea
+    Reviews.NoteKind.TIME -> R.string.feedback_time
+    Reviews.NoteKind.BROKE -> R.string.feedback_broke
+})
+
+@Composable
+private fun kindHint(k: Reviews.NoteKind): String = tr(when (k) {
+    Reviews.NoteKind.KIND -> R.string.feedback_kindHint
+    Reviews.NoteKind.IDEA -> R.string.feedback_ideaHint
+    Reviews.NoteKind.TIME -> R.string.feedback_timeHint
+    Reviews.NoteKind.BROKE -> R.string.feedback_brokeHint
+})
 
 @Composable
 private fun SwitchLine(label: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) {

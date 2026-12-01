@@ -99,6 +99,7 @@ import com.prayertimesasia.app.ui.today.SanadSheetContent
 import com.prayertimesasia.app.ui.today.TodayScreen
 import com.prayertimesasia.app.widget.TimetableCardPreview
 import com.prayertimesasia.app.widget.WidgetModel
+import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.PrayerDay
 import com.prayertimesasia.core.TodayStyle
@@ -114,6 +115,7 @@ sealed class Overlay {
     data object About : Overlay()
     data object WidgetPreview : Overlay()
     data object Credits : Overlay()
+    data class NoteAbout(val kind: Reviews.NoteKind) : Overlay()
     data object Level : Overlay()
     data object Camera : Overlay()
     data object ShadowCamera : Overlay()
@@ -249,7 +251,8 @@ fun TabContent(state: AppState, open: (Overlay) -> Unit) {
         Tab.SETTINGS -> SettingsScreen(state, openPlaces = { open(Overlay.Places) }, openWidgetPreview = { open(Overlay.WidgetPreview) },
             openCredits = { open(Overlay.Credits) }, openMoveOut = { open(Overlay.MoveOut) }, openMoveIn = { open(Overlay.MoveIn) },
             openGuide = { open(Overlay.Guide) },
-            openReview = { open(Overlay.Review) }, openNote = { open(Overlay.Note) })
+            openReview = { open(Overlay.Review) }, openNote = { open(Overlay.Note) }, openProblem = { open(Overlay.NoteAbout(Reviews.NoteKind.BROKE)) },
+            openTimeNote = { open(Overlay.NoteAbout(Reviews.NoteKind.TIME)) })
     }
 }
 
@@ -269,6 +272,7 @@ private fun Overlays(state: AppState, overlay: Overlay?, set: (Overlay?) -> Unit
         Overlay.MoveIn -> AppSheet(close) { MoveInContent(state, close) }
         Overlay.Review -> AppSheet(close) { ReviewContent(state) { set(Overlay.Note) } }
         Overlay.Note -> AppSheet(close) { NoteContent(state) }
+        is Overlay.NoteAbout -> AppSheet(close) { NoteContent(state, overlay.kind) }
         Overlay.Camera -> Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             FalakCameraScreen(state, close)
         }
