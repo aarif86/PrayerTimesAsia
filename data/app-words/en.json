@@ -1877,9 +1877,7 @@
   "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
   "tracker.markMadeUp": "Mark as made up",
   "tracker.madeUpCount": "{n} made up this month",
-  "rug.pitchTitle": "Weave a prayer rug",
-  "rug.pitchBody": "Every prayer you tick weaves one thread. About 30 days finishes a rug, and it joins your collection. A missed prayer never unweaves anything.",
-  "rug.pitchTry": "Try it for a day, and watch the first thread appear.",
-  "rug.pitchRamadan": "Ramadan has special rugs to earn too.",
-  "rug.pitchPrivate": "Private, kept only on this device. No points, no levels."
+  "rug.pitchTick": "Tick off your five prayers each day.",
+  "rug.pitchEarn": "Stay consistent and earn a rug.",
+  "rug.pitchPrivate": "Private, kept on this device."
 }

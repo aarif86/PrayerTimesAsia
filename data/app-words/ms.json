@@ -1877,9 +1877,7 @@
   "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
   "tracker.markMadeUp": "Tandakan sebagai qada",
   "tracker.madeUpCount": "{n} qada bulan ini",
-  "rug.pitchTitle": "Tenun sejadah anda",
-  "rug.pitchBody": "Setiap solat yang anda tanda menenun satu benang. Kira-kira 30 hari menyiapkan satu sejadah, dan ia masuk ke koleksi anda. Solat yang tertinggal tidak pernah menguraikan tenunan.",
-  "rug.pitchTry": "Cuba sehari, dan lihat benang pertama muncul.",
-  "rug.pitchRamadan": "Ramadan juga ada sejadah istimewa untuk diraih.",
-  "rug.pitchPrivate": "Peribadi, disimpan pada peranti ini sahaja. Tiada mata, tiada tahap."
+  "rug.pitchTick": "Tandakan lima waktu solat anda setiap hari.",
+  "rug.pitchEarn": "Istiqamah dan dapatkan sejadah.",
+  "rug.pitchPrivate": "Peribadi, disimpan pada peranti ini."
 }

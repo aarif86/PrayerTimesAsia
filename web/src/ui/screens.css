@@ -1489,11 +1489,13 @@ html[data-large-text] .pname { font-size: 20px; }
 /* The quiet way back to the website, under the card of the day (browser only). */
 .site-line { display: block; text-align: center; margin: 10px 0 4px; font-size: 14px; font-weight: 600; color: var(--fg); opacity: 0.6; text-decoration: none; }
 .site-line:hover { opacity: 0.9; }
-.rug-pitch { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rug-pitch { display: flex; flex-direction: row; align-items: center; gap: 16px; text-align: start; }
+.rug-pitch-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .rug-pitch p { margin: 0; line-height: 1.45; }
-.rug-pitch-title { font-size: 22px; }
-.rug-pitch-stage { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
-.rug-pitch-next { display: flex; flex-direction: column; gap: 8px; }
+.rug-pitch-text p { font-size: 18px; }
+.rug-pitch-text p + p { font-weight: 700; }
+.rug-pitch-stage { display: flex; align-items: flex-end; gap: 8px; flex: none; }
+.rug-pitch-next { display: flex; flex-direction: column; gap: 6px; }
 .rug-sample .rug-woven { transition: clip-path 2.4s cubic-bezier(.3,.6,.2,1); }
 .rug-sample .rug-weft { transition: bottom 2.4s cubic-bezier(.3,.6,.2,1); }
 @media (prefers-reduced-motion: reduce) { .rug-sample .rug-woven, .rug-sample .rug-weft { transition: none; } }

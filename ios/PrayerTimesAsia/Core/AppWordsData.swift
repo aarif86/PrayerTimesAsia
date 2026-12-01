@@ -1880,11 +1880,9 @@ extension AppWords {
         "tracker.madeUpHint": "Tap a prayer to tick it. Press and hold to mark it as made up.",
         "tracker.markMadeUp": "Mark as made up",
         "tracker.madeUpCount": "{n} made up this month",
-        "rug.pitchTitle": "Weave a prayer rug",
-        "rug.pitchBody": "Every prayer you tick weaves one thread. About 30 days finishes a rug, and it joins your collection. A missed prayer never unweaves anything.",
-        "rug.pitchTry": "Try it for a day, and watch the first thread appear.",
-        "rug.pitchRamadan": "Ramadan has special rugs to earn too.",
-        "rug.pitchPrivate": "Private, kept only on this device. No points, no levels.",
+        "rug.pitchTick": "Tick off your five prayers each day.",
+        "rug.pitchEarn": "Stay consistent and earn a rug.",
+        "rug.pitchPrivate": "Private, kept on this device.",
     ]
 
     static let msLines: [String: String] = [
@@ -3766,11 +3764,9 @@ extension AppWords {
         "tracker.madeUpHint": "Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.",
         "tracker.markMadeUp": "Tandakan sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
-        "rug.pitchTitle": "Tenun sejadah anda",
-        "rug.pitchBody": "Setiap solat yang anda tanda menenun satu benang. Kira-kira 30 hari menyiapkan satu sejadah, dan ia masuk ke koleksi anda. Solat yang tertinggal tidak pernah menguraikan tenunan.",
-        "rug.pitchTry": "Cuba sehari, dan lihat benang pertama muncul.",
-        "rug.pitchRamadan": "Ramadan juga ada sejadah istimewa untuk diraih.",
-        "rug.pitchPrivate": "Peribadi, disimpan pada peranti ini sahaja. Tiada mata, tiada tahap.",
+        "rug.pitchTick": "Tandakan lima waktu solat anda setiap hari.",
+        "rug.pitchEarn": "Istiqamah dan dapatkan sejadah.",
+        "rug.pitchPrivate": "Peribadi, disimpan pada peranti ini.",
     ]
 
     static let idLines: [String: String] = [
@@ -5652,10 +5648,8 @@ extension AppWords {
         "tracker.madeUpHint": "Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.",
         "tracker.markMadeUp": "Tandai sebagai qada",
         "tracker.madeUpCount": "{n} qada bulan ini",
-        "rug.pitchTitle": "Tenun sajadah Anda",
-        "rug.pitchBody": "Setiap salat yang Anda centang menenun satu benang. Sekitar 30 hari menyelesaikan satu sajadah, lalu masuk ke koleksi Anda. Salat yang terlewat tidak pernah mengurai tenunan.",
-        "rug.pitchTry": "Coba sehari, dan lihat benang pertama muncul.",
-        "rug.pitchRamadan": "Ramadan juga punya sajadah istimewa untuk diraih.",
-        "rug.pitchPrivate": "Pribadi, disimpan di perangkat ini saja. Tanpa poin, tanpa level.",
+        "rug.pitchTick": "Centang lima waktu salat Anda setiap hari.",
+        "rug.pitchEarn": "Istikamah dan raih sajadah.",
+        "rug.pitchPrivate": "Pribadi, disimpan di perangkat ini.",
     ]
 }
