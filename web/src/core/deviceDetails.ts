@@ -18,6 +18,8 @@ export interface DeviceInput {
   desktopApp: boolean
   installed: boolean
   lastProblem?: string | null
+  /** More plain lines about how alerts, times and the place are set up. */
+  more?: DetailLine[]
 }
 
 export interface DetailLine { key: string; label: string; value: string }
@@ -56,6 +58,7 @@ export function deviceLines(i: DeviceInput): DetailLine[] {
   if (i.alerts) out.push({ key: 'device_alerts', label: 'Alerts allowed', value: i.alerts === 'granted' ? 'Yes' : i.alerts === 'denied' ? 'No' : 'Not asked' })
   if (i.countryCode) out.push({ key: 'device_country', label: 'Country', value: i.countryCode.toUpperCase() })
   if (i.city) out.push({ key: 'device_city', label: 'City', value: i.city })
+  if (i.more) out.push(...i.more)
   if (i.lastProblem) out.push({ key: 'device_last_problem', label: 'Last problem', value: i.lastProblem })
   return out
 }

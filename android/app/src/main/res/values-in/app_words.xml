@@ -1887,4 +1887,6 @@
     <string name="feedback_deviceNever" formatted="false">Tanpa nama, tanpa email, tanpa lokasi tepat dan tanpa ID iklan.</string>
     <string name="feedback_deviceOff" formatted="false">Tidak ada yang dikirim sampai Anda menyalakan detail di atas.</string>
     <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
+    <string name="settings_timeWrong" formatted="false">Ada waktu yang tampak salah? Beritahu kami</string>
+    <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
 </resources>

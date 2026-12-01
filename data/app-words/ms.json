@@ -1884,5 +1884,7 @@
   "feedback.deviceSee": "Lihat apa yang dihantar",
   "feedback.deviceNever": "Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.",
   "feedback.deviceOff": "Tiada apa dihantar sehingga anda hidupkan butiran di atas.",
-  "settings.reportProblem": "Laporkan masalah"
+  "settings.reportProblem": "Laporkan masalah",
+  "settings.timeWrong": "Waktu nampak salah? Beritahu kami",
+  "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah"
 }

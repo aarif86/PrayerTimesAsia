@@ -1887,4 +1887,6 @@
     <string name="feedback_deviceNever" formatted="false">Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.</string>
     <string name="feedback_deviceOff" formatted="false">Tiada apa dihantar sehingga anda hidupkan butiran di atas.</string>
     <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
+    <string name="settings_timeWrong" formatted="false">Waktu nampak salah? Beritahu kami</string>
+    <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
 </resources>

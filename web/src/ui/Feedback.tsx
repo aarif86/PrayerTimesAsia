@@ -7,6 +7,7 @@ import { VERSION } from './version'
 import { tr, trWith, type AppWordKey } from '../core/appWords'
 import { deviceLines, deviceText, lastProblem } from '../core/deviceDetails'
 import { isDesktopApp } from '../services/desktop'
+import { deviceTimeZone } from '../core/tz'
 
 /**
  * "A note to the makers": a short note to Ustaz Aarif and the Nasar Digital team.
@@ -44,6 +45,23 @@ export function noteLink(kind: NoteKind, text: string, details: string | null, m
   return noteUrl(k.subject, lines.join('\n').trim(), '', fields)
 }
 
+/** How alerts, times and the place are set up. Plain facts only, shown to the person before sending. */
+function setupLines(s: ReturnType<typeof useStore>): { key: string; label: string; value: string }[] {
+  const p = s.prefs
+  const yn = (b: boolean) => (b ? 'Yes' : 'No')
+  const deviceTz = deviceTimeZone()
+  return [
+    { key: 'device_alerts_on', label: 'Alerts switched on', value: yn(p.notificationsEnabled) },
+    { key: 'device_alert_prayers', label: 'Prayers with alerts', value: String(p.notifyPrayers.length) },
+    { key: 'device_azan', label: 'Azan', value: p.azanSound ? `${p.azanVoice}, ${p.azanFull ? 'full' : 'short'}` : 'Off' },
+    { key: 'device_method', label: 'Calculation', value: s.method.shortName },
+    { key: 'device_source', label: 'Times from', value: s.sourceShortIn('en') },
+    { key: 'device_place_zone', label: 'Place time zone', value: s.timeZone },
+    { key: 'device_phone_zone', label: 'Phone time zone', value: deviceTz },
+    { key: 'device_tracker', label: 'Prayer tracker', value: yn(p.trackerEnabled) },
+  ]
+}
+
 export function FeedbackSheet({ about }: { about?: NoteKind }) {
   const s = useStore()
   const [kind, setKind] = useState<NoteKind>(about ?? 'kind')
@@ -60,6 +78,7 @@ export function FeedbackSheet({ about }: { about?: NoteKind }) {
     countryCode: place?.countryCode, city: withCity ? place?.name : null,
     desktopApp: isDesktopApp(), installed: window.matchMedia?.('(display-mode: standalone)').matches ?? false,
     lastProblem: lastProblem(),
+    more: setupLines(s),
   })
   const fields = sendDetails ? Object.fromEntries(lines.map((l) => [l.key, l.value])) : {}
   const details = sendDetails ? deviceText(lines) : null

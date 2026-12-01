@@ -1887,4 +1887,6 @@
     <string name="feedback_deviceNever" formatted="false">No name, no email, no exact location and no advertising ID.</string>
     <string name="feedback_deviceOff" formatted="false">Nothing is sent until you switch on the details above.</string>
     <string name="settings_reportProblem" formatted="false">Report a problem</string>
+    <string name="settings_timeWrong" formatted="false">A time looks wrong? Tell us</string>
+    <string name="alertsHelp_report" formatted="false">Still not working? Report a problem</string>
 </resources>

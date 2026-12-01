@@ -1888,6 +1888,8 @@ extension AppWords {
         "feedback.deviceNever": "No name, no email, no exact location and no advertising ID.",
         "feedback.deviceOff": "Nothing is sent until you switch on the details above.",
         "settings.reportProblem": "Report a problem",
+        "settings.timeWrong": "A time looks wrong? Tell us",
+        "alertsHelp.report": "Still not working? Report a problem",
     ]
 
     static let msLines: [String: String] = [
@@ -3777,6 +3779,8 @@ extension AppWords {
         "feedback.deviceNever": "Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.",
         "feedback.deviceOff": "Tiada apa dihantar sehingga anda hidupkan butiran di atas.",
         "settings.reportProblem": "Laporkan masalah",
+        "settings.timeWrong": "Waktu nampak salah? Beritahu kami",
+        "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
     ]
 
     static let idLines: [String: String] = [
@@ -5666,5 +5670,7 @@ extension AppWords {
         "feedback.deviceNever": "Tanpa nama, tanpa email, tanpa lokasi tepat dan tanpa ID iklan.",
         "feedback.deviceOff": "Tidak ada yang dikirim sampai Anda menyalakan detail di atas.",
         "settings.reportProblem": "Laporkan masalah",
+        "settings.timeWrong": "Ada waktu yang tampak salah? Beritahu kami",
+        "alertsHelp.report": "Masih tidak berfungsi? Laporkan masalah",
     ]
 }
