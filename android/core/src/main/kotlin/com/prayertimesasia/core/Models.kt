@@ -270,6 +270,8 @@ data class Preferences(
     val reminderMinutesBefore: Int = 0,
     /** Early reminder when the phone is away from the confirmed home (AwayReminder.kt). On by default, 1 hour, Fajr off. */
     val awayReminder: Boolean = true,
+    /** "Follow me when I travel": the phone tells the app about a big move even when it is closed, so widgets, alarms and the city follow. Needs "Allow all the time" location. Off by default. */
+    val followTravel: Boolean = false,
     val awayMinutes: Map<String, Int> = AwayReminder.DEFAULT_MINUTES,
     /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (EndReminder.kt). */
     val endMinutes: Map<String, Int> = EndReminder.DEFAULT_MINUTES,

@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Only when the user turns on "Follow me when I travel" in Settings. The place stays on the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -57,6 +59,10 @@
 
         <receiver
             android:name=".alarms.AlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarms.TravelReceiver"
             android:exported="false" />
 
         <receiver

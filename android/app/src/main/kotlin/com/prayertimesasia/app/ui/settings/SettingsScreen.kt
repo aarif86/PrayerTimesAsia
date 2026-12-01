@@ -162,7 +162,7 @@ fun SettingsScreen(
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
                 "look" -> SettingsPage(tr(R.string.settings_lookFeel), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
-                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(openWidgetPreview) }
+                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
@@ -587,7 +587,17 @@ private fun LanguagePage(state: AppState) {
 }
 
 @Composable
-private fun HomeScreenPage(openWidgetPreview: () -> Unit) {
+private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
+    Section(null, tr(R.string.travel_followRecommend)) {
+        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { state.setFollowTravel(it) }
+        if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
+                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.fromParts("package", context.packageName, null)))
+            }
+        }
+    }
     Section(null, tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
     }
