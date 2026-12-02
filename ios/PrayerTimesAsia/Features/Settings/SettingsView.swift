@@ -70,7 +70,7 @@ struct SettingsView: View {
 
                 Section {
                     NavigationLink { LookPage() } label: {
-                        SettingsRow(W("settings.lookFeel"), icon: "paintpalette.fill", slot: 3, color: .purple, value: model.prefs.todayStyle.label)
+                        SettingsRow(W("settings.textTime"), icon: "textformat.size", slot: 3, color: .purple, value: model.prefs.largeText ? W("settings.biggerText") : "")
                     }
                     #if targetEnvironment(macCatalyst)
                     Toggle(isOn: $sidebarRight) {
@@ -573,28 +573,6 @@ private struct LookPage: View {
         @Bindable var model = model
         Form {
             Section {
-                Picker(W("settings.prayerScreen"), selection: $model.prefs.todayStyle) {
-                    ForEach(TodayStyle.looks) { Text($0.label).tag($0) }
-                }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            } header: {
-                Text(W("settings.prayerScreen"))
-            }
-            Section {
-                Picker(W("settings.appearance"), selection: $model.prefs.appearance) {
-                    Text(W("common.automatic")).tag(Appearance.system)
-                    Text(W("appearance.light")).tag(Appearance.light)
-                    Text(W("appearance.dark")).tag(Appearance.dark)
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-            } header: {
-                Text(W("settings.appearance"))
-            } footer: {
-                Text(W("settings.appearanceFoot"))
-            }
-            Section {
                 Toggle(W("settings.biggerText"), isOn: $model.prefs.largeText)
                 Toggle(W("settings.hour24"), isOn: $model.prefs.use24Hour)
                 Toggle(isOn: $model.prefs.showOpening) {
@@ -605,13 +583,11 @@ private struct LookPage: View {
                     Text(W("settings.surprises"))
                     Text(W("settings.surprisesSub"))
                 }
-            } header: {
-                Text(W("settings.textTime"))
             } footer: {
                 Text(W("settings.lookTip"))
             }
         }
-        .settingsPage(W("settings.lookFeel"))
+        .settingsPage(W("settings.textTime"))
     }
 }
 

@@ -162,7 +162,7 @@ fun SettingsScreen(
                 "location" -> SettingsPage(tr(R.string.settings_location), settingsWord, { page = null }) { LocationPage(state, openPlaces) }
                 "times" -> SettingsPage(tr(R.string.settings_prayerTimes), settingsWord, { page = null }) { PrayerTimesPage(state, openTimeNote) { page = "accuracy" } }
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
-                "look" -> SettingsPage(tr(R.string.settings_lookFeel), settingsWord, { page = null }) { LookPage(state) }
+                "look" -> SettingsPage(tr(R.string.settings_textTime), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
                 "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
@@ -288,7 +288,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             }
             item {
                 Section(null) {
-                    NavRow(tr(R.string.settings_lookFeel), "palette", bandIcon(2, 0), lookName(p.todayStyle)) { go("look") }
+                    NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
                     NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
@@ -538,24 +538,7 @@ private fun AccuracyPage() {
 private fun LookPage(state: AppState) {
     val p = state.prefs
     val look = LocalLook.current
-    Section(tr(R.string.settings_prayerScreen)) {
-        TodayStyle.looks.forEach { s ->
-            val on = p.todayStyle.look == s
-            RowShell({ state.update { it.copy(todayStyle = s) } }, modifier = Modifier.semantics { selected = on; role = Role.RadioButton }) {
-                Text(lookName(s), fontSize = rowText(), color = look.c.tx, modifier = Modifier.weight(1f))
-                if (on) Icon(LineIcons.of("check"), null, Modifier.size(18.dp), tint = look.c.accentText)
-            }
-        }
-    }
-    val appearanceName = @Composable { a: Appearance ->
-        when (a) { Appearance.SYSTEM -> tr(R.string.appearance_system); Appearance.LIGHT -> tr(R.string.appearance_light); Appearance.DARK -> tr(R.string.appearance_dark) }
-    }
-    Section(tr(R.string.settings_appearance), tr(R.string.settings_appearanceFoot)) {
-        PickerRow(tr(R.string.settings_appearance), appearanceName(p.appearance), Appearance.entries.map { appearanceName(it) to it }, p.appearance) { a ->
-            state.update { it.copy(appearance = a) }
-        }
-    }
-    Section(tr(R.string.settings_textTime), tr(R.string.settings_lookTip)) {
+    Section(null, tr(R.string.settings_lookTip)) {
         SwitchRow(tr(R.string.settings_biggerText), p.largeText, tr(R.string.settings_biggerTextSub)) { on -> state.update { it.copy(largeText = on) } }
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
