@@ -18,7 +18,7 @@ final class ShareNudgeTests: XCTestCase {
         XCTAssertEqual(r["rug:3"]?.rugId, "sg/rug3")
         XCTAssertEqual(r["rug:1"]?.done, true)
         XCTAssertEqual(r["rug:2"]?.done, true)
-        XCTAssertEqual(ShareNudges.due(r, now: 100, lastPromptAt: 0, enabled: true)?.id, "rug:3")
+        XCTAssertEqual(ShareNudges.due(r, now: 21 * 3600, lastPromptAt: 0, enabled: true)?.id, "rug:3")
     }
 
     func testFirstAskThenTwoRemindersThenStop() {
