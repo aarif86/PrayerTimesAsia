@@ -159,8 +159,12 @@ jobs:
             echo
             if [ -n "$URL" ]; then echo "[Download the .aab]($URL) (a zip with the .aab inside)."; fi
             if [ "$SENT" = "true" ]; then
-              echo "Sent to the **${{ inputs.track }}** track as **${{ inputs.status }}**. Finish in Play Console → Test and release."
-              if [ "${{ inputs.include_watch }}" = "true" ]; then echo "The watch app went to the **wear:${{ inputs.track }}** Wear OS track."; fi
+              if [ "${{ inputs.watch_only }}" = "true" ]; then
+                echo "Only the watch app was sent, to the **wear:${{ inputs.track }}** Wear OS track as **${{ inputs.status }}**. The phone app was not touched. Finish in Play Console → Test and release."
+              else
+                echo "Sent to the **${{ inputs.track }}** track as **${{ inputs.status }}**. Finish in Play Console → Test and release."
+                if [ "${{ inputs.include_watch }}" = "true" ]; then echo "The watch app went to the **wear:${{ inputs.track }}** Wear OS track."; fi
+              fi
             else
               echo "Not sent to Play (no PLAY_SERVICE_ACCOUNT_JSON secret yet): upload the .aab by hand in Play Console."
             fi
