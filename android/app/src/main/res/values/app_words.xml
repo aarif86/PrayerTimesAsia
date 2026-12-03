@@ -1873,6 +1873,9 @@
     <string name="phone_tracker_restDayLabel" formatted="false">rest day</string>
     <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} on time</string>
     <string name="phone_tracker_viewRug" formatted="false">View rug</string>
+    <string name="phone_mac_goMenu" formatted="false">Go</string>
+    <string name="phone_mac_sidebarRight" formatted="false">Side bar on the right</string>
+    <string name="phone_mac_settingsMenu" formatted="false">Settings…</string>
     <string name="rug_ramadanTitle" formatted="false">Ramadan edition</string>
     <string name="rug_ramadanPick" formatted="false">Choose the rug you want to earn this Ramadan. You can change your mind until the last ten nights.</string>
     <string name="rug_ramadanLocked" formatted="false">Your choice is set for the last ten nights.</string>

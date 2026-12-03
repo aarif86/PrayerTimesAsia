@@ -1873,6 +1873,9 @@
     <string name="phone_tracker_restDayLabel" formatted="false">hari istirahat</string>
     <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
     <string name="phone_tracker_viewRug" formatted="false">Lihat sajadah</string>
+    <string name="phone_mac_goMenu" formatted="false">Buka</string>
+    <string name="phone_mac_sidebarRight" formatted="false">Bilah sisi di sebelah kanan</string>
+    <string name="phone_mac_settingsMenu" formatted="false">Pengaturan…</string>
     <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
     <string name="rug_ramadanPick" formatted="false">Pilih sajadah yang ingin Anda raih pada Ramadan ini. Anda boleh menggantinya sampai sepuluh malam terakhir.</string>
     <string name="rug_ramadanLocked" formatted="false">Pilihan Anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
