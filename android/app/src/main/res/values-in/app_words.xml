@@ -1909,4 +1909,33 @@
     <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
     <string name="travel_welcomeBody" formatted="false">Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.</string>
+    <string name="share_rugTitle" formatted="false">Sajadah Anda selesai ditenun</string>
+    <string name="share_rugBody" formatted="false">Anda menenunnya salat demi salat. Mau membagikannya? Gratis dan tanpa iklan.</string>
+    <string name="share_rugRemind" formatted="false">Sajadah Anda yang selesai masih menunggu. Bagikan kepada teman kapan saja.</string>
+    <string name="share_ramadanTitle" formatted="false">Sajadah Ramadan Anda selesai ditenun</string>
+    <string name="share_ramadanBody" formatted="false">Ramadan Mubarak. Mau membagikannya kepada keluarga dan teman?</string>
+    <string name="share_ramadanRemind" formatted="false">Sajadah Ramadan Anda masih menunggu untuk dibagikan. Bagikan kapan saja.</string>
+    <string name="share_daysTitle" formatted="false">{n} hari salat</string>
+    <string name="share_daysBody" formatted="false">Anda sudah salat bersama kami selama {n} hari. Bagikan jika itu membuat Anda tersenyum.</string>
+    <string name="share_daysRemind" formatted="false">{n} hari Anda masih layak dibagikan. Bagikan kapan saja.</string>
+    <string name="share_button" formatted="false">Bagikan sajadah saya</string>
+    <string name="share_buttonDays" formatted="false">Bagikan</string>
+    <string name="share_saved" formatted="false">Tersimpan. Kata-kata Anda sudah disalin, tempelkan bersama gambar Anda.</string>
+    <string name="share_postRug" formatted="false">Sajadah saya selesai ditenun, satu benang untuk setiap salat. Gratis, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postRamadan" formatted="false">Sajadah Ramadan saya selesai ditenun. Ramadan Mubarak. Gratis, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postDays" formatted="false">{n} hari salat, satu benang setiap kali. Gratis, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_cardKickerRug" formatted="false">Sajadah saya selesai ditenun</string>
+    <string name="share_cardHeadRug" formatted="false">Satu benang untuk setiap salat</string>
+    <string name="share_cardThreads" formatted="false">{n} dari {t} benang</string>
+    <string name="share_cardKickerDays" formatted="false">Hari salat</string>
+    <string name="share_cardHeadDays" formatted="false">{n} hari, satu benang setiap kali</string>
+    <string name="share_cardSubDays" formatted="false">Menenun sajadah {name} saya</string>
+    <string name="share_cardRest" formatted="false">Hari istirahat juga dihitung</string>
+    <string name="share_cardKickerRamadan" formatted="false">Ramadan {year}</string>
+    <string name="share_cardHeadRamadan" formatted="false">Sajadah Ramadan saya selesai ditenun</string>
+    <string name="share_cardSubRamadan" formatted="false">Diraih salat demi salat, dengan karunia Allah</string>
+    <string name="share_cardMubarak" formatted="false">Ramadan Mubarak</string>
+    <string name="share_cardFoot" formatted="false">Prayer Times Asia · gratis, tanpa iklan · prayertimes.asia</string>
+    <string name="share_settingSwitch" formatted="false">Saran berbagi</string>
+    <string name="share_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
 </resources>
