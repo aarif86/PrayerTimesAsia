@@ -259,6 +259,12 @@ struct ShareRugSheet: View {
     }
 }
 
+struct ShareSession: Identifiable {
+    let rug: RugInfo
+    let nudgeID: String
+    var id: String { nudgeID }
+}
+
 /// The soft card on the Prayer screen at a happy moment. First ask right away, then a gentle reminder a day
 /// later and another three days after that, then it stops. Never close to the next prayer. The switch in
 /// Settings turns the card off and the Share my rug button in the collection stays.
@@ -267,12 +273,15 @@ struct ShareNudgeCard: View {
     /// Time of the next prayer, to stay away from the minutes before it.
     var next: Date?
     var dayOffset: Int
-    @State private var activeID: String?
-    @State private var sharing: RugInfo?
+    @State private var sharing: ShareSession?
+    private var activeID: String? { model.prefs.shareActiveID }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             content(now: context.date)
+        }
+        .sheet(item: $sharing) { session in
+            ShareRugSheet(rug: session.rug) { stop(session.nudgeID) }
         }
         .task { model.detectShareMoments() }
         .onChange(of: model.finishedRugCount) { _, _ in model.detectShareMoments() }
@@ -298,7 +307,7 @@ struct ShareNudgeCard: View {
             Color.clear.frame(height: 0).task(id: due.id) {
                 model.prefs.shareNudges[due.id] = ShareNudges.afterShown(due, now: now.timeIntervalSince1970)
                 model.prefs.shareLastPromptAt = now.timeIntervalSince1970
-                activeID = due.id
+                model.prefs.shareActiveID = due.id
             }
         }
     }
@@ -311,29 +320,26 @@ struct ShareNudgeCard: View {
                 Text(W("share.rugTitle")).font(.headline)
                 Text(W(reminder ? "share.rugRemind" : "share.rugBody")).font(.caption).foregroundStyle(.secondary)
                 HStack(spacing: 10) {
-                    Button { sharing = r } label: { Text(W("share.button")).font(.subheadline.weight(.semibold)) }
+                    Button { sharing = ShareSession(rug: r, nudgeID: n.id) } label: { Text(W("share.button")).font(.subheadline.weight(.semibold)) }
                         .buttonStyle(.borderedProminent).tint(Theme.accent)
                     if n.shown < ShareNudges.maxShows {
-                        Button { activeID = nil } label: { Text(W("share.remindLater")).font(.subheadline) }
+                        Button { model.prefs.shareActiveID = nil } label: { Text(W("share.remindLater")).font(.subheadline) }
                             .buttonStyle(.bordered)
                     }
                 }
             }
             Spacer(minLength: 0)
-            Button { stop(n) } label: { Image(systemName: "xmark").font(.caption.weight(.bold)).padding(6) }
+            Button { stop(n.id) } label: { Image(systemName: "xmark").font(.caption.weight(.bold)).padding(6) }
                 .buttonStyle(.plain)
                 .accessibilityLabel(W("common.dismiss"))
         }
         .padding(12)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .sheet(item: $sharing) { rug in
-            ShareRugSheet(rug: rug) { stop(n) }
-        }
     }
 
     /// The small cross, or a finished share, ends this moment for good. Remind me later keeps the reminders coming.
-    private func stop(_ n: ShareNudge) {
-        if let cur = model.prefs.shareNudges[n.id] { model.prefs.shareNudges[n.id] = ShareNudges.finished(cur) }
-        activeID = nil
+    private func stop(_ id: String) {
+        if let cur = model.prefs.shareNudges[id] { model.prefs.shareNudges[id] = ShareNudges.finished(cur) }
+        model.prefs.shareActiveID = nil
     }
 }

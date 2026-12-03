@@ -368,6 +368,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var shareSuggestions = true
     /// The headline and question used on the last share, so the next one differs ("2-3").
     var shareLastPair: String?
+    /// The share card on the Prayer screen right now, so it stays until the person answers it.
+    var shareActiveID: String?
 
     /// Subuh wake-up alarm; nil = off.
     var wakeUp: WakeUpTiming?
@@ -582,6 +584,7 @@ struct Preferences: Codable, Equatable, Sendable {
         shareLastPromptAt = v(.shareLastPromptAt, d.shareLastPromptAt)
         shareSuggestions = v(.shareSuggestions, d.shareSuggestions)
         shareLastPair = v(.shareLastPair, d.shareLastPair)
+        shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)
         sahurAlarm = v(.sahurAlarm, d.sahurAlarm)
         tahajjudAlarm = v(.tahajjudAlarm, d.tahajjudAlarm)

@@ -64,6 +64,12 @@ final class ShareNudgeTests: XCTestCase {
     }
 
     func testWordsHaveNoColonsOrDashesAndTheButtonIsExact() {
+        for lang in [RamadanContent.Lang.en, .ms, .id] {
+            for key in AppWords.enLines.keys where key.hasPrefix("shareCard.") {
+                let t = AppWords.text(key, lang, [:])
+                XCTAssertFalse(t.contains(":") || t.contains("—") || t.contains("–") || t.contains(" - "), key)
+            }
+        }
         XCTAssertEqual(AppWords.text("shareCard.button", .en, [:]), "Let us pray on time, together")
         XCTAssertEqual(AppWords.text("shareCard.legal", .en, [:]),
                        "Our own drawing. Not affiliated with or endorsed by the places shown.")

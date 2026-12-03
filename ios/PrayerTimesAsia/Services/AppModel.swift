@@ -770,6 +770,7 @@ final class AppModel {
         a.shareBaselined = false; b.shareBaselined = false
         a.shareLastPromptAt = 0; b.shareLastPromptAt = 0
         a.shareLastPair = nil; b.shareLastPair = nil
+        a.shareActiveID = nil; b.shareActiveID = nil
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
         a.tarawihLog = []; b.tarawihLog = []
