@@ -1909,4 +1909,25 @@
     <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
     <string name="travel_welcomeBody" formatted="false">Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.</string>
+    <string name="sunnah_tag" formatted="false">Sunnah</string>
+    <string name="sunnah_before" formatted="false">Qabliyah {n}</string>
+    <string name="sunnah_after" formatted="false">Ba’diyah {n}</string>
+    <string name="sunnah_aria" formatted="false">Shalat sunnah rawatib {name}. Ketuk untuk membaca lebih lanjut.</string>
+    <string name="sunnah_title" formatted="false">Sunnah Rawatib {name}</string>
+    <string name="sunnah_optional" formatted="false">Shalat sunnah. Bukan wajib.</string>
+    <string name="sunnah_fajrBefore" formatted="false">Dua rakaat singkat sebelum shalat Subuh.</string>
+    <string name="sunnah_dhuhrBefore" formatted="false">Dua rakaat sebelum shalat Zuhur.</string>
+    <string name="sunnah_dhuhrAfter" formatted="false">Dua rakaat sesudah shalat Zuhur.</string>
+    <string name="sunnah_maghribAfter" formatted="false">Dua rakaat sesudah shalat Maghrib, biasanya di rumah.</string>
+    <string name="sunnah_ishaAfter" formatted="false">Dua rakaat sesudah shalat Isya, biasanya di rumah.</string>
+    <string name="sunnah_rakaat" formatted="false">{n} rakaat</string>
+    <string name="sunnah_fromProphet" formatted="false">Dari Nabi</string>
+    <string name="sunnah_prayedIt" formatted="false">Saya sudah shalat</string>
+    <string name="sunnah_prayed" formatted="false">Sudah</string>
+    <string name="sunnah_takeAway" formatted="false">Hapus centang</string>
+    <string name="sunnah_weaves" formatted="false">Menenun sedikit lagi sajadah Anda.</string>
+    <string name="sunnah_weavesRamadan" formatted="false">Pada Ramadan, tenunannya dua kali lipat.</string>
+    <string name="sunnah_note" formatted="false">Jumlah mengikuti mazhab Syafi’i. Silakan ikuti otoritas agama setempat.</string>
+    <string name="settings_showSunnah" formatted="false">Tampilkan shalat sunnah rawatib</string>
+    <string name="settings_showSunnahSub" formatted="false">Satu baris halus di bawah setiap shalat saat Lihat lainnya dibuka.</string>
 </resources>
