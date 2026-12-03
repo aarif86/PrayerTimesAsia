@@ -95,7 +95,7 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
   const body = tr(`share.${kind}${reminder ? 'Remind' : 'Body'}` as AppWordKey, { n: n.days ?? 0 })
   const buttonKey = BUTTON_KEYS[n.kind]
   const close = () => setActiveId(null)
-  /** Not now ends this moment for good. Remind me later keeps the soft reminders coming. */
+  /** The small cross ends this moment for good. Remind me later keeps the soft reminders coming. */
   const stop = () => { store.update((x) => { x.shareNudges[n.id] = finished(x.shareNudges[n.id] ?? n) }); close() }
   const share = async () => {
     const r = await shareMoment(input)
@@ -113,11 +113,10 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
           <div class="share-nudge-actions">
             <button class="primary-btn" onClick={() => void share()}>{tr(buttonKey)}</button>
             {n.shown < MAX_SHOWS && <button class="ghost-btn" onClick={close}>{tr('share.remindLater')}</button>}
-            <button class="ghost-btn" onClick={stop}>{tr('common.notNow')}</button>
           </div>
         )}
       </div>
-      <button class="x" aria-label={tr('common.notNow')} onClick={close}><X size={15} strokeWidth={3} /></button>
+      <button class="x" aria-label={tr('common.dismiss')} onClick={stop}><X size={15} strokeWidth={3} /></button>
     </div>
   )
 }
