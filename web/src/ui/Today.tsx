@@ -31,6 +31,7 @@ import { appBannerShownByBrowser, phoneAppOffer } from './pwa'
 import { TabJourney } from './icons'
 import { SeasonCard } from './Ramadan'
 import { Hadith } from './Hadith'
+import { ShareNudgeCard } from './ShareNudge'
 import { blessedNote, tr } from '../core/appWords'
 
 type Moment = { prayer: Prayer; time: number } | null
@@ -629,6 +630,7 @@ function SimplePage({ c }: { c: Ctx }) {
         </div>
       )}
       <TopPrompt />
+      <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
       <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
@@ -685,6 +687,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <div class="row top-bar"><PlaceChip /><span class="spacer" /><Controls c={c} /></div>
       <div class="centre-dial"><SmallDial c={c} size={size} gold={gold} /></div>
       <TopPrompt />
+      <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
@@ -731,6 +734,7 @@ function SunPathPage({ c }: { c: Ctx }) {
         <SunPath width={width} height={120} now={now} day={c.day} tz={store.timeZone} v12 />
       </div>
       <TopPrompt />
+      <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
@@ -770,6 +774,7 @@ function BandsPage({ c }: { c: Ctx }) {
           <div class="bands-hero"><span class="bands-hero-name">{top.isNext ? store.name(top.prayer, top.time) : tr('today.nameNow', { name: store.name(top.prayer, top.time) })}</span><span class="bands-hero-count">{countdown(now).text}</span></div>
         )}
         <TopPrompt />
+        <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
         <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}

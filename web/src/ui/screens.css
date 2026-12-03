@@ -1480,3 +1480,13 @@ html[data-large-text] .pname { font-size: 20px; }
 .streak-btn .ring path.on { stroke: var(--accent); opacity: 1; }
 .top-bar .streak-btn svg.tick, .v12 .top-bar .streak-btn svg.tick { width: 18px; height: 18px; position: relative; }
 .streak-btn.done svg.tick { color: var(--accent); }
+
+/* Share your rug: a quiet card while the happy moment is fresh. */
+.share-nudge { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; margin: 6px 0; }
+.share-nudge .rug { flex: none; }
+.share-nudge-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.share-nudge-text b { font-size: 16px; line-height: 1.2; }
+.share-nudge-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.share-nudge-actions .primary-btn { padding: 8px 13px; font-size: 15px; }
+.share-nudge-actions .ghost-btn { padding: 8px 12px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); font-weight: 600; font-size: 15px; }
+.share-nudge .x { align-self: flex-start; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; opacity: 0.6; flex: none; }
