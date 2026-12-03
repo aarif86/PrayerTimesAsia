@@ -163,17 +163,22 @@ struct RugShareCard: View {
 
 /// Builds the card in the app words and draws it to a picture on the phone. Nothing is uploaded.
 enum ShareCardMaker {
-    static func card(rug: RugInfo, size: ShareCardSize, pair: SharePair) -> RugShareCard? {
+    /// A preview of a rug still being woven says "Weaving now", never that it is woven or unlocked, and shows
+    /// no numbers, no streak. Its headline and question come from the lines that stay true for an unfinished rug.
+    static func card(rug: RugInfo, size: ShareCardSize, pair: SharePair, preview: Bool = false) -> RugShareCard? {
         guard let info = ShareCardData.info(for: rug.id) else { return nil }
+        let head = preview ? W("shareCard.prevHead\((pair.head - 1) % 3 + 1)") : W("shareCard.head\(pair.head)")
+        let ask = W("shareCard.ask\(preview && pair.ask == 1 ? 2 : pair.ask)")
         return RugShareCard(rug: rug, info: info, size: size,
-                            head: W("shareCard.head\(pair.head)"), ask: W("shareCard.ask\(pair.ask)"),
-                            setLabel: W(info.setKey), numberText: W("shareCard.number", ["n": info.number, "t": info.total]),
+                            head: head, ask: ask,
+                            setLabel: W(info.setKey),
+                            numberText: preview ? W("shareCard.weavingNow") : W("shareCard.number", ["n": info.number, "t": info.total]),
                             button: W("shareCard.button"), legal: W("shareCard.legal"))
     }
 
     @MainActor
-    static func picture(rug: RugInfo, size: ShareCardSize, pair: SharePair) -> UIImage? {
-        guard let card = card(rug: rug, size: size, pair: pair) else { return nil }
+    static func picture(rug: RugInfo, size: ShareCardSize, pair: SharePair, preview: Bool = false) -> UIImage? {
+        guard let card = card(rug: rug, size: size, pair: pair, preview: preview) else { return nil }
         let renderer = ImageRenderer(content: card)
         renderer.scale = 1
         return renderer.uiImage
@@ -203,6 +208,8 @@ struct ShareRugSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let rug: RugInfo
+    /// The rug is still being woven, so the card is a preview.
+    var preview = false
     /// Called when the picture was really shared.
     var onShared: () -> Void = {}
     @State private var size: ShareCardSize = .feed
@@ -213,7 +220,7 @@ struct ShareRugSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 14) {
-                Picker(W("shareCard.title"), selection: $size) {
+                Picker(W(preview ? "shareCard.titlePreview" : "shareCard.title"), selection: $size) {
                     Text(W("shareCard.sizeFeed")).tag(ShareCardSize.feed)
                     Text(W("shareCard.sizeStory")).tag(ShareCardSize.story)
                 }
@@ -234,7 +241,7 @@ struct ShareRugSheet: View {
                 .disabled(image == nil)
             }
             .padding(16)
-            .navigationTitle(W("shareCard.title"))
+            .navigationTitle(W(preview ? "shareCard.titlePreview" : "shareCard.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(W("common.done")) { dismiss() } } }
         }
@@ -245,7 +252,7 @@ struct ShareRugSheet: View {
         .onChange(of: size) { _, _ in redraw() }
         .sheet(isPresented: $showSystemShare) {
             if let image {
-                ActivityView(items: [image, W("shareCard.caption")]) { completed in
+                ActivityView(items: [image, W(preview ? "shareCard.captionPreview" : "shareCard.caption")]) { completed in
                     if completed { onShared(); dismiss() }
                 }
                 .presentationDetents([.medium, .large])
@@ -255,7 +262,7 @@ struct ShareRugSheet: View {
 
     @MainActor private func redraw() {
         guard let pair else { return }
-        image = ShareCardMaker.picture(rug: rug, size: size, pair: pair)
+        image = ShareCardMaker.picture(rug: rug, size: size, pair: pair, preview: preview)
     }
 }
 
