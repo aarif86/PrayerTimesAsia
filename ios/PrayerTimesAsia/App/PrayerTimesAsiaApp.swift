@@ -22,6 +22,12 @@ struct PrayerTimesAsiaApp: App {
         #endif
     }
 
+    private func scheduleTopUp() {
+        #if !targetEnvironment(macCatalyst)
+        AlertTopUp.schedule()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -42,7 +48,7 @@ struct PrayerTimesAsiaApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { model.appBecameActive(); model.tickSky() }
-                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); AlertTopUp.schedule() }
+                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
                 }
                 .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
                 .onChange(of: model.location.location) { _, location in

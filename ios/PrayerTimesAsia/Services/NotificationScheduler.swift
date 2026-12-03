@@ -31,8 +31,13 @@ enum NotificationScheduler {
         let room = min(extras.count, extrasBudget, max(limit - 1, 0))
         let kept = Array(essentials.prefix(limit - room))
         guard let last = kept.last?.fireDate else { return Array(extras.prefix(limit)) }
-        let fit = extras.filter { $0.fireDate <= last }.prefix(limit - kept.count)
-        return (kept + fit).sorted { $0.fireDate < $1.fireDate }
+        var chosen = kept + extras.filter { $0.fireDate <= last }.prefix(limit - kept.count)
+        // Slots still free (few prayers planned, e.g. only nudges on): give them to the next extras.
+        if chosen.count < limit {
+            let have = Set(chosen.map(\.id))
+            chosen += extras.filter { !have.contains($0.id) }.prefix(limit - chosen.count)
+        }
+        return chosen.sorted { $0.fireDate < $1.fireDate }
     }
 
     static func requestPermission() async -> Bool {
