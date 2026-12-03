@@ -49,6 +49,11 @@ struct TodayView: View {
             pageForDevice(now: now, day: day, shown: shown, current: current, next: next)
         }
         .foregroundStyle(.primary)
+        .overlay(alignment: .bottom) {
+            ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
+                .padding(.horizontal, Theme.gutter)
+                .padding(.bottom, 8)
+        }
         .overlay(alignment: .top) {
             if let styleToast {
                 Text(styleToast)

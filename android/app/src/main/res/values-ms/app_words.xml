@@ -1939,4 +1939,29 @@
     <string name="share_settingSwitch" formatted="false">Cadangan berkongsi</string>
     <string name="share_settingSub" formatted="false">Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
+    <string name="shareCard_head1" formatted="false">Saya sudah membukanya</string>
+    <string name="shareCard_head2" formatted="false">Satu lagi untuk koleksi saya</string>
+    <string name="shareCard_head3" formatted="false">Ditenun satu solat demi satu solat</string>
+    <string name="shareCard_head4" formatted="false">Sejadah saya sudah siap</string>
+    <string name="shareCard_head5" formatted="false">Alhamdulillah, sejadah saya siap ditenun</string>
+    <string name="shareCard_head6" formatted="false">Sejadah baharu untuk rak saya</string>
+    <string name="shareCard_ask1" formatted="false">Bilakah giliran anda?</string>
+    <string name="shareCard_ask2" formatted="false">Yang mana akan anda tenun?</string>
+    <string name="shareCard_ask3" formatted="false">Apakah sejadah pertama anda?</string>
+    <string name="shareCard_ask4" formatted="false">Sudi menenun satu juga?</string>
+    <string name="shareCard_setSg" formatted="false">Set Singapura</string>
+    <string name="shareCard_setMy" formatted="false">Set Malaysia</string>
+    <string name="shareCard_setId" formatted="false">Set Indonesia</string>
+    <string name="shareCard_setBn" formatted="false">Set Brunei</string>
+    <string name="shareCard_number" formatted="false">{n} daripada {t}</string>
+    <string name="shareCard_button" formatted="false">Mari solat tepat pada waktunya, bersama</string>
+    <string name="shareCard_legal" formatted="false">Lukisan kami sendiri. Tidak berkaitan dengan atau disokong oleh tempat yang ditunjukkan.</string>
+    <string name="shareCard_alt" formatted="false">Kad sejadah, sejadah {name}, {set}</string>
+    <string name="shareCard_caption" formatted="false">Sejadah saya sudah siap ditenun. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_title" formatted="false">Kongsi sejadah saya</string>
+    <string name="shareCard_sizeFeed" formatted="false">Suapan 4 kali 5</string>
+    <string name="shareCard_sizeStory" formatted="false">Cerita 9 kali 16</string>
+    <string name="shareCard_share" formatted="false">Kongsi</string>
+    <string name="shareCard_note" formatted="false">Gambar dibuat di telefon anda. Tiada apa dihantar sehingga anda menekan Kongsi.</string>
+    <string name="shareCard_settingSub" formatted="false">Satu kad apabila anda menyiapkan sejadah, kemudian paling banyak dua peringatan lembut. Tidak pernah dekat waktu solat.</string>
 </resources>

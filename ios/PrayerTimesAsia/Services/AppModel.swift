@@ -626,6 +626,29 @@ final class AppModel {
         return total
     }
 
+    /// Everyday rugs finished so far.
+    var finishedRugCount: Int { Rugs.progress(totalThreads: rugThreads).finished }
+
+    /// Notices a rug that has just been finished and records it for the share card. The first time it runs,
+    /// rugs finished earlier are set aside quietly so an old rug is never offered.
+    func detectShareMoments(now: Date = .now) {
+        let order = Rugs.order(RugCatalog.all, country: rugCountry)
+        let finished = finishedRugCount
+        let t = now.timeIntervalSince1970
+        let updated = ShareNudges.record(prefs.shareNudges, finished: finished, baselined: prefs.shareBaselined, now: t) { n in
+            Rugs.rug(at: n - 1, in: order)?.id
+        }
+        if updated != prefs.shareNudges { prefs.shareNudges = updated }
+        if !prefs.shareBaselined { prefs.shareBaselined = true }
+    }
+
+    /// A random headline and question for one share, never the same pair as last time.
+    func nextSharePair() -> SharePair {
+        let pair = SharePair.next(after: prefs.shareLastPair) { Int.random(in: 0..<$0) }
+        prefs.shareLastPair = pair.key
+        return pair
+    }
+
     /// This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.
     /// Nil outside the stretch from mid Syaaban to the first days of Syawal.
     var ramadanRug: Rugs.RamadanState? {
@@ -743,6 +766,10 @@ final class AppModel {
         a.rugArchived = 0; b.rugArchived = 0
         a.ramadanPicks = [:]; b.ramadanPicks = [:]
         a.ramadanEarned = [:]; b.ramadanEarned = [:]
+        a.shareNudges = [:]; b.shareNudges = [:]
+        a.shareBaselined = false; b.shareBaselined = false
+        a.shareLastPromptAt = 0; b.shareLastPromptAt = 0
+        a.shareLastPair = nil; b.shareLastPair = nil
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
         a.tarawihLog = []; b.tarawihLog = []
