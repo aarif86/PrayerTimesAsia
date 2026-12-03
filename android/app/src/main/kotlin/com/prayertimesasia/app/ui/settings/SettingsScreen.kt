@@ -521,6 +521,9 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
     }
+    Section(null, tr(R.string.settings_showSunnahSub)) {
+        SwitchRow(tr(R.string.settings_showSunnah), state.prefs.showSunnah) { on -> state.update { it.copy(showSunnah = on) } }
+    }
     Section(null) {
         LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
     }
@@ -593,18 +596,10 @@ private fun LanguagePage(state: AppState) {
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
     Section(null, tr(R.string.travel_followRecommend)) {
-        var disclose by remember { mutableStateOf(false) }
         SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
             // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-            if (on && !state.location.hasBackgroundPermission) disclose = true else state.setFollowTravel(on)
+            if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
         }
-        if (disclose) AlertDialog(
-            onDismissRequest = { disclose = false },
-            title = { Text(tr(R.string.travel_followTitle)) },
-            text = { Text(tr(R.string.travel_disclosure)) },
-            confirmButton = { TextButton({ disclose = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
-            dismissButton = { TextButton({ disclose = false }) { Text(tr(R.string.travel_disclosureNo)) } },
-        )
         if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
             val context = androidx.compose.ui.platform.LocalContext.current
             LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
@@ -650,9 +645,6 @@ private fun TrackerPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
-    }
-    Section(null, null) {
-        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
     }
 }
 

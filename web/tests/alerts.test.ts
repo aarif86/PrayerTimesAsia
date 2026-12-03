@@ -14,7 +14,8 @@ const SG: Place = { id: 't-sg', name: 'Pasir Ris', countryCode: 'SG', countryNam
 const LONDON: Place = { id: 't-ldn', name: 'London', countryCode: 'GB', countryName: 'United Kingdom', timeZoneID: 'Europe/London', coordinates: { latitude: 51.5074, longitude: -0.1278 } }
 
 function use(place: Place | null, change: Partial<Preferences> = {}) {
-  store.prefs = { ...decodePreferences({}), hasOnboarded: true, useGPS: false, manualPlace: place, home: place, homeConfirmed: true, ...change }
+  store.prefs = { ...decodePreferences({}), hasOnboarded: true, trackerEnabled: false, // these tests are about the five alerts, not the tracker nudges
+    useGPS: false, manualPlace: place, home: place, homeConfirmed: true, ...change }
   store.emit()
 }
 

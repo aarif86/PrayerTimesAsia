@@ -304,7 +304,7 @@ data class Preferences(
     val trip: List<TripStop> = emptyList(),
 
     // Prayer tracker (opt-in)
-    val trackerEnabled: Boolean = false,
+    val trackerEnabled: Boolean = true,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */

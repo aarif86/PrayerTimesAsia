@@ -64,19 +64,19 @@ struct PrayerTimesAsiaApp: App {
         #if targetEnvironment(macCatalyst)
         // The Go menu at the top of the screen, with the usual Mac shortcuts.
         .commands {
-            CommandMenu("Go") {
-                Button("Prayer") { model.selectedTab = .today }.keyboardShortcut("1")
-                Button("Falak") { model.selectedTab = .falak }.keyboardShortcut("2")
-                Button("Masjid") { model.selectedTab = .nearby }.keyboardShortcut("3")
+            CommandMenu(W("phone.mac.goMenu")) {
+                Button(W("tab.prayer")) { model.selectedTab = .today }.keyboardShortcut("1")
+                Button(W("tab.falak")) { model.selectedTab = .falak }.keyboardShortcut("2")
+                Button(W("tab.masjid")) { model.selectedTab = .nearby }.keyboardShortcut("3")
                 Divider()
-                Button("Alerts and alarms") { model.selectedTab = .today; model.showWakeUp = true }
+                Button(W("settings.alertsAlarms")) { model.selectedTab = .today; model.showWakeUp = true }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
             }
             CommandGroup(after: .sidebar) {
-                Toggle("Side bar on the right", isOn: $sidebarRight)
+                Toggle(W("phone.mac.sidebarRight"), isOn: $sidebarRight)
             }
             CommandGroup(replacing: .appSettings) {
-                Button("Settings…") { model.selectedTab = .settings }.keyboardShortcut(",")
+                Button(W("phone.mac.settingsMenu")) { model.selectedTab = .settings }.keyboardShortcut(",")
             }
         }
         #endif
@@ -151,6 +151,14 @@ struct RootView: View {
             // (it sets showTourRequest), and Settings, Help opens it too.
             .fullScreenCover(isPresented: $showGuide, onDismiss: { model.prefs.guideShown = true }) { GuideView() }
             .onChange(of: model.showTourRequest) { _, on in if on { showGuide = true; model.showTourRequest = false } }
+            .task { model.askAboutTravelIfNeeded() }
+            .alert(W("travel.followTitle"), isPresented: $model.showTravelAsk) {
+                Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
+                    .keyboardShortcut(.defaultAction)
+                Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
+            } message: {
+                Text(W("travel.iphoneDisclosure"))
+            }
             .alert(W("phone.today.welcomeBack"), isPresented: $model.showWelcomeBack) {
                 Button(W("common.ok")) {}
             } message: {

@@ -248,7 +248,7 @@ class PrayerEngineTest {
         assertTrue(prefs.hasOnboarded)
         assertTrue(prefs.use24Hour)
         assertEquals(89.0, prefs.musafirThresholdKm, 0.0)
-        assertTrue(!prefs.trackerEnabled)
+        assertTrue(prefs.trackerEnabled)
         assertNull(prefs.wakeUp)
         assertNull(prefs.sahurAlarm)
         assertEquals(SahurDay.DEFAULT, prefs.sahurDays)

@@ -687,7 +687,7 @@ private fun PrayerRowV12(
             val src = day(f).alternateSource
             if (other != null && src != null) Text("$src ${r.formatted(other)}", fontFamily = Body, fontSize = 13.sp, color = col.fg2)
         }
-        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, dotColor)
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, col.accent, col.onAccent)
         }
         TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, 1.2f), cappedSp(if (simple) 15f else 13f, 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})
@@ -981,7 +981,7 @@ private fun BandV12(
                     fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.85f))
             }
         }
-        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White)
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White, Color.Black.copy(alpha = 0.82f))
         }
         TimeV12(parts, 32.sp, 15.sp, FontWeight.Medium, Color.White, Color.White.copy(alpha = 0.9f), gap = 5.dp)
         Box(Modifier.padding(start = 10.dp).size(22.dp).clearAndSetSemantics {}) {

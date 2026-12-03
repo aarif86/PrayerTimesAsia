@@ -1310,6 +1310,8 @@
     <string name="method_note_isna" formatted="false">Islamic Society of North America. Diikuti oleh banyak masjid di Amerika Syarikat dan Kanada.</string>
     <string name="method_note_moonsighting" formatted="false">Dibuat untuk negara di utara. Subuh dan Isyak mengikut musim supaya malam musim panas masih dapat dijalani. Biasa digunakan di United Kingdom, Ireland dan Amerika Utara.</string>
     <string name="method_note_uoif" formatted="false">Sudut 12° yang digunakan oleh Musulmans de France (dahulunya UOIF). Subuh lebih lewat dan Isyak lebih awal berbanding kebanyakan kaedah.</string>
+    <string name="method_note_gmp" formatted="false">Kaedah Grande Mosquée de Paris, dipadankan dengan jadual waktu Paris 2026 yang diterbitkannya. Subuh mengikut musim dan tidak pernah lebih awal daripada 18°, Isyak 90 minit selepas matahari terbenam, 5 minit ditambah pada tengah hari dan 3 minit selepas matahari terbenam, dan Asar pada satu panjang bayang.</string>
+    <string name="method_note_fianz" formatted="false">Kaedah FIANZ, Persekutuan Persatuan Islam New Zealand, dipadankan dengan jadual waktu 2026 yang diterbitkannya. Subuh dan Isyak menggunakan sudut bandar FIANZ yang terdekat, 18° di sekitar Auckland dan Hamilton, 17° di kebanyakan tengah Pulau Utara, dan kira kira 16° dan 15° dari Wellington ke selatan. Zuhur pada tengah hari dan Asar pada satu panjang bayang.</string>
     <string name="method_note_russia" formatted="false">Lembaga Kerohanian Muslim Rusia.</string>
     <string name="method_note_algeria" formatted="false">Kaedah Kementerian Hal Ehwal Agama dan Wakaf Algeria.</string>
     <string name="method_note_tunisia" formatted="false">Kaedah Kementerian Hal Ehwal Agama Tunisia.</string>
@@ -1888,6 +1890,9 @@
     <string name="phone_tracker_restDayLabel" formatted="false">hari rehat</string>
     <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
     <string name="phone_tracker_viewRug" formatted="false">Lihat hamparan</string>
+    <string name="phone_mac_goMenu" formatted="false">Pergi</string>
+    <string name="phone_mac_sidebarRight" formatted="false">Bar sisi di sebelah kanan</string>
+    <string name="phone_mac_settingsMenu" formatted="false">Tetapan…</string>
     <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
     <string name="rug_ramadanPick" formatted="false">Pilih permaidani yang anda mahu peroleh pada Ramadan ini. Anda boleh menukarnya sehingga sepuluh malam terakhir.</string>
     <string name="rug_ramadanLocked" formatted="false">Pilihan anda sudah ditetapkan untuk sepuluh malam terakhir.</string>
@@ -1927,7 +1932,7 @@
     <string name="travel_followRecommend" formatted="false">Jika anda kerap merentas sempadan atau bermusafir, kami syorkan anda menghidupkannya, supaya waktu solat anda betul sebaik sahaja anda tiba.</string>
     <string name="travel_followNeedsAlways" formatted="false">Supaya ini berfungsi apabila aplikasi ditutup, pilih Sentiasa dalam tetapan Lokasi telefon anda.</string>
     <string name="travel_openSettings" formatted="false">Buka Tetapan</string>
-    <string name="travel_iphoneDisclosure" formatted="false">Prayer Times Asia menggunakan lokasi anda di latar belakang, walaupun aplikasi ditutup, untuk mengesan apabila anda berpindah ke bandar atau negara baharu. Ia kemudian mengemas kini waktu solat, penggera dan widget anda, dan memberitahu anda apabila anda tiba di negara baharu. Lokasi tepat anda kekal dalam telefon anda dan tidak dihantar kepada kami. Seterusnya, iPhone anda akan bertanya tentang lokasi. Sila pilih Sentiasa Benarkan. Anda boleh mematikannya pada bila-bila masa.</string>
+    <string name="travel_iphoneDisclosure" formatted="false">Jika anda kerap merentas sempadan atau bermusafir, kami syorkan ini, supaya waktu solat anda betul sebaik sahaja anda tiba.\n\nUntuk ini, aplikasi menggunakan lokasi anda di latar belakang, walaupun aplikasi ditutup.\n\nLokasi tepat anda kekal dalam telefon anda. Hanya bandar dan negara mungkin dikira tanpa nama. Anda boleh mematikannya pada bila-bila masa.\n\nSeterusnya, iPhone anda akan bertanya tentang lokasi. Sila pilih Sentiasa Benarkan.</string>
     <string name="travel_iphoneDisclosureYes" formatted="false">Hidupkan</string>
     <string name="travel_iphoneDisclosureNo" formatted="false">Bukan sekarang</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang ke {place}</string>
@@ -1982,7 +1987,7 @@
     <string name="share_settingSwitch" formatted="false">Cadangan berkongsi</string>
     <string name="share_settingSub" formatted="false">Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
-    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpul lokasi anda di latar belakang, walaupun aplikasi ditutup atau tidak digunakan, untuk mengesan apabila anda bermusafir ke bandar atau negara baharu. Ia kemudian mengemas kini waktu solat, penggera dan widget anda, dan memberitahu anda apabila anda tiba di negara baharu. Lokasi anda kekal dalam telefon anda dan tidak dihantar kepada kami. Seterusnya, telefon anda akan meminta akses lokasi. Sila pilih Benarkan sepanjang masa. Anda boleh mematikannya pada bila-bila masa.</string>
+    <string name="travel_disclosure" formatted="false">Jika anda kerap merentas sempadan atau bermusafir, kami syorkan ini, supaya waktu solat anda betul sebaik sahaja anda tiba.\n\nUntuk ini, aplikasi menggunakan lokasi anda di latar belakang, walaupun aplikasi ditutup.\n\nLokasi tepat anda kekal dalam telefon anda. Hanya bandar dan negara mungkin dikira tanpa nama. Anda boleh mematikannya pada bila-bila masa.\n\nSeterusnya, telefon anda akan bertanya tentang lokasi. Sila pilih Benarkan sepanjang masa.</string>
     <string name="travel_disclosureYes" formatted="false">Hidupkan</string>
     <string name="travel_disclosureNo" formatted="false">Bukan sekarang</string>
     <string name="shareCard_head1" formatted="false">Saya sudah membukanya</string>
@@ -2010,4 +2015,66 @@
     <string name="shareCard_share" formatted="false">Kongsi</string>
     <string name="shareCard_note" formatted="false">Gambar dibuat di telefon anda. Tiada apa dihantar sehingga anda menekan Kongsi.</string>
     <string name="shareCard_settingSub" formatted="false">Satu kad apabila anda menyiapkan sejadah, kemudian paling banyak dua peringatan lembut. Tidak pernah dekat waktu solat.</string>
+    <string name="hear_stepN" formatted="false">Langkah {n} daripada 3</string>
+    <string name="hear_sendTitle" formatted="false">Hantar ujian kepada diri anda</string>
+    <string name="hear_sendSub" formatted="false">Kunci telefon anda, kemudian ketik butang. Notifikasi ujian tiba dalam beberapa saat, sama seperti ketika waktu solat tiba.</string>
+    <string name="hear_comingTitle" formatted="false">Ujian tiba dalam {n}</string>
+    <string name="hear_comingSub" formatted="false">Kunci telefon anda sekarang. Letakkan dekat dengan anda dan dengar.</string>
+    <string name="hear_sawTitle" formatted="false">Adakah anda nampak notifikasi itu?</string>
+    <string name="hear_sawSub" formatted="false">Kotak di atas skrin, atau pada skrin kunci, yang tertulis Prayer Times Asia.</string>
+    <string name="hear_heardTitle" formatted="false">Adakah anda dengar bunyinya?</string>
+    <string name="hear_heardSub" formatted="false">Azan atau bunyi bip ketika notifikasi tiba.</string>
+    <string name="hear_yesSaw" formatted="false">Ya, saya nampak</string>
+    <string name="hear_yesHeard" formatted="false">Ya, saya dengar</string>
+    <string name="hear_allGood" formatted="false">Alhamdulillah, semuanya baik. Notifikasi anda akan tiba seperti ini.</string>
+    <string name="hear_testAgain" formatted="false">Uji semula</string>
+    <string name="hear_restart" formatted="false">Mulakan ujian semula</string>
+    <string name="hear_didThis" formatted="false">Sudah, uji semula</string>
+    <string name="hear_noSoundTitle" formatted="false">Tiada bunyi? Semak satu demi satu</string>
+    <string name="hear_noSoundSub" formatted="false">Notifikasi tiba tetapi senyap. Kebanyakan orang menjumpainya pada dua yang pertama. Ketik satu sebab untuk lihat apa yang perlu dibuat.</string>
+    <string name="hear_noAlertTitle" formatted="false">Tiada notifikasi? Semak satu demi satu</string>
+    <string name="hear_noAlertSub" formatted="false">Tiada apa yang muncul. Mulakan dari atas. Ketik satu sebab untuk lihat apa yang perlu dibuat.</string>
+    <string name="hear_rSilent" formatted="false">Suis tepi berada pada senyap</string>
+    <string name="hear_rSilentS1" formatted="false">Lihat suis kecil di sebelah kiri iPhone anda.</string>
+    <string name="hear_rSilentS2" formatted="false">Jika anda nampak warna oren, ia pada senyap. Tolak ke arah skrin.</string>
+    <string name="hear_rSilentTip" formatted="false">Pada senyap, notifikasi tidak berbunyi. Penggera tetap berbunyi.</string>
+    <string name="hear_rVolume" formatted="false">Kelantangan rendah</string>
+    <string name="hear_rVolumeS1" formatted="false">Tekan butang naikkan kelantangan di sebelah kiri.</string>
+    <string name="hear_rVolumeS2" formatted="false">Lihat bar pada skrin. Naikkan sekurang-kurangnya separuh.</string>
+    <string name="hear_rFocus" formatted="false">Fokus atau Jangan Ganggu sedang aktif</string>
+    <string name="hear_rFocusS1" formatted="false">Leret ke bawah dari penjuru kanan atas skrin.</string>
+    <string name="hear_rFocusS2" formatted="false">Jika petak Fokus seperti Tidur atau Kerja menyala, ketik untuk mematikannya.</string>
+    <string name="hear_rFocusTip" formatted="false">Fokus boleh menyenyapkan bunyi walaupun notifikasi masih muncul.</string>
+    <string name="hear_rSound" formatted="false">Bunyi dimatikan untuk aplikasi ini</string>
+    <string name="hear_rSoundS1" formatted="false">Buka Tetapan, kemudian Notifikasi, kemudian Prayer Times Asia.</string>
+    <string name="hear_rSoundS2" formatted="false">Hidupkan Bunyi.</string>
+    <string name="hear_rAlarm" formatted="false">Masih tiada? Guna penggera</string>
+    <string name="hear_rAlarmS1" formatted="false">Penggera berbunyi walaupun pada senyap dan dalam Fokus.</string>
+    <string name="hear_rAlarmS2" formatted="false">Ketik di bawah dan kami jadikan {name} penggera. Anda boleh mengubahnya kemudian.</string>
+    <string name="hear_rOff" formatted="false">Notifikasi dimatikan untuk aplikasi ini</string>
+    <string name="hear_rOffS2" formatted="false">Hidupkan Benarkan Notifikasi.</string>
+    <string name="hear_rLock" formatted="false">Adakah telefon dikunci?</string>
+    <string name="hear_rLockS1" formatted="false">Kunci telefon dahulu, kemudian ketik butang ujian.</string>
+    <string name="hear_rLockS2" formatted="false">Notifikasi akan menyalakan skrin kunci dalam beberapa saat.</string>
+    <string name="hear_rLow" formatted="false">Mod Kuasa Rendah sedang aktif</string>
+    <string name="hear_rLowS1" formatted="false">Buka Tetapan, kemudian Bateri.</string>
+    <string name="hear_rLowS2" formatted="false">Matikan Mod Kuasa Rendah, atau biarkan hidup dan guna penggera untuk solat yang tidak boleh terlepas.</string>
+    <string name="hear_glanceTitle" formatted="false">Telefon anda sepintas lalu</string>
+    <string name="hear_glanceSub" formatted="false">Apa sahaja yang boleh menyebabkan anda terlepas solat berada di atas, setiap satu dengan satu butang.</string>
+    <string name="hear_glanceClear" formatted="false">Tiada apa yang perlu dibaiki. Telefon anda sedia.</string>
+    <string name="hear_glanceFine" formatted="false">Selebihnya baik ({n})</string>
+    <string name="hear_chooseAlarms" formatted="false">Pilih yang menjadi penggera</string>
+    <string name="hear_notifyOne" formatted="false">1 solat hanya notifikasi</string>
+    <string name="hear_notifyMany" formatted="false">{n} solat hanya notifikasi</string>
+    <string name="hear_notifySub" formatted="false">Ia senyap ketika telefon pada senyap. Pilih yang tidak boleh terlepas dan jadikan penggera.</string>
+    <string name="hear_aSilent" formatted="false">Telefon anda pada senyap atau getar</string>
+    <string name="hear_aSilentS1" formatted="false">Tekan butang naikkan kelantangan sehingga bar bunyi muncul.</string>
+    <string name="hear_aSilentS2" formatted="false">Pilih ikon loceng atau bunyi, bukan ikon getar atau senyap.</string>
+    <string name="hear_aDnd" formatted="false">Jangan Ganggu sedang aktif</string>
+    <string name="hear_aDndS1" formatted="false">Leret ke bawah dari atas skrin.</string>
+    <string name="hear_aDndS2" formatted="false">Jika Jangan Ganggu menyala, ketik untuk mematikannya.</string>
+    <string name="hear_aChannelS2" formatted="false">Buka notifikasi azan dan hidupkan Bunyi.</string>
+    <string name="hear_aBattery" formatted="false">Penjimat bateri mungkin menghentikan notifikasi</string>
+    <string name="hear_aBatteryS1" formatted="false">Buka Tetapan, kemudian Bateri, kemudian Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Pilih Tanpa had.</string>
 </resources>

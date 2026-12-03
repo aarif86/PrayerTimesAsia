@@ -90,6 +90,22 @@ final class AppModel {
 
     // MARK: Follow me when I travel
 
+    /// The one-time question (Turn on first, Not now). Shown once, a little after the
+    /// prayer times and the alerts question, to people who use their location. iOS still
+    /// asks for "Always" itself, so nothing starts without the person's own tap.
+    var showTravelAsk = false
+
+    func askAboutTravelIfNeeded() {
+        guard !Self.isDemo, prefs.hasOnboarded, prefs.useGPS, !prefs.travelAsked, !prefs.followTravel else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(12))
+            guard !prefs.travelAsked, !prefs.followTravel, !location.isDenied,
+                  UIApplication.shared.applicationState == .active else { return }
+            prefs.travelAsked = true
+            showTravelAsk = true
+        }
+    }
+
     /// The country we were in before a background move, to tell if it changed.
     @ObservationIgnored private var countryBeforeBackgroundMove: String?
     @ObservationIgnored private var backgroundMovePending = false

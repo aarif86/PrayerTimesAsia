@@ -799,12 +799,12 @@
   {
    "code": "FR",
    "name": "France",
-   "method": "mwl",
+   "method": "gmp",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "note": "France has no single body for prayer times. The Grande Mosquée de Paris uses 18°, Musulmans de France uses 12°. The app uses the Muslim World League method, which is close to 18°.",
-   "highLatitude": "angle",
+   "source": "authority",
+   "authority": "the Grande Mosquée de Paris",
+   "note": "France has no single body for prayer times. The app follows the method of the Grande Mosquée de Paris, fitted on its published Paris timetable. Musulmans de France uses 12°, which you can choose in Settings.",
    "zones": [
     "Europe/Paris"
    ],
@@ -851,7 +851,8 @@
      43.7102,
      7.262
     ]
-   ]
+   ],
+   "authorityUrl": "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"
   },
   {
    "code": "DE",
@@ -2548,8 +2549,9 @@
    "method": "mwl",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "note": "South African masjids and the Muslim Judicial Council publish local timetables, which the app cannot read yet, so it uses the Muslim World League method.",
+   "source": "authority",
+   "authority": "the Muslim Judicial Council",
+   "note": "South African masjids follow regional bodies. The Muslim Judicial Council in Cape Town publishes its times with the Muslim World League method, which the app uses. Many masjids in KwaZulu-Natal and Gauteng follow Jamiatul Ulama timetables with Hanafi Asr, which you can choose in Settings.",
    "highLatitude": "angle",
    "zones": [
     "Africa/Johannesburg"
@@ -2573,7 +2575,8 @@
      -29.8587,
      31.0218
     ]
-   ]
+   ],
+   "authorityUrl": "https://mjc.org.za/salaah-times/"
   },
   {
    "code": "US",
@@ -3032,11 +3035,12 @@
   {
    "code": "NZ",
    "name": "New Zealand",
-   "method": "mwl",
+   "method": "fianz",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "highLatitude": "angle",
+   "source": "authority",
+   "authority": "FIANZ, the Federation of Islamic Associations of New Zealand",
+   "note": "FIANZ publishes timetables for 20 cities. The app uses the timetable of the FIANZ city nearest to you, and that city's own angles on any day without one.",
    "zones": [
     "Pacific/Auckland"
    ],
@@ -3059,7 +3063,8 @@
      -43.5321,
      172.6362
     ]
-   ]
+   ],
+   "authorityUrl": "https://fianz.com/prayer-times/"
   },
   {
    "code": "FJ",

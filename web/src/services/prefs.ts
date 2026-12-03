@@ -243,7 +243,7 @@ export const DEFAULT_PREFS: Preferences = {
   longDaysClosed: [],
   sourceAwayClosed: [],
   trip: [],
-  trackerEnabled: false,
+  trackerEnabled: true,
   prayedLog: {},
   excusedDays: [],
   trackerPausedSince: null,

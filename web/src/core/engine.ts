@@ -41,10 +41,11 @@ export const ordered = (day: PrayerDay) => PRAYERS.map((p) => ({ prayer: p, time
  */
 export function compute(
   year: number, month: number, day: number,
-  coordinates: Coordinates, method: CalculationMethod, asr: AsrSchool, ramadan = false,
+  coordinates: Coordinates, base: CalculationMethod, asr: AsrSchool, ramadan = false,
 ): PrayerDay {
   const lat = coordinates.latitude
   const lng = coordinates.longitude
+  const method = localAngles(base, lat, lng)
   const jd0 = julianDay(year, month, day) - lng / (15 * 24)
 
   const noon = (t: number) => fix(12 - sun(jd0 + t).equationOfTime, 24)
@@ -93,6 +94,24 @@ export function compute(
     times[prayer] = midnight + minutes * 60_000
   }
   return { year, month, day, times, grade: 'D', jamaah: {}, alternate: {} }
+}
+
+/**
+ * The method with the Fajr and Isha angles of the nearest city in its
+ * nearestAngles list (plain distance in degrees, longitude scaled by latitude).
+ * Methods without the list come back unchanged.
+ */
+export function localAngles(method: CalculationMethod, lat: number, lng: number): CalculationMethod {
+  const list = method.nearestAngles
+  if (!list || list.length === 0) return method
+  const k = Math.cos(lat * Math.PI / 180)
+  let best = list[0]
+  let bestD = Infinity
+  for (const row of list) {
+    const d = (row[0] - lat) ** 2 + ((row[1] - lng) * k) ** 2
+    if (d < bestD) { bestD = d; best = row }
+  }
+  return { ...method, fajrAngle: best[2], ishaAngle: best[3] }
 }
 
 /**

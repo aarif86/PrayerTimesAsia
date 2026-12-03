@@ -74,7 +74,7 @@ struct SettingsView: View {
                     }
                     #if targetEnvironment(macCatalyst)
                     Toggle(isOn: $sidebarRight) {
-                        SettingsRow("Side bar on the right", icon: "sidebar.right", color: .gray)
+                        SettingsRow(W("phone.mac.sidebarRight"), icon: "sidebar.right", color: .gray)
                     }
                     #endif
                     NavigationLink { LanguagePage() } label: {
@@ -529,6 +529,12 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
+                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
+            } footer: {
+                Text(W("settings.showSunnahSub"))
+            }
+
+            Section {
                 Button { showTimeNote = true } label: {
                     Label(W("settings.timeWrong"), systemImage: "clock")
                 }
@@ -756,15 +762,12 @@ private struct TrackerPage: View {
                 Text(W("settings.trackerFootPhone")
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
-            Section {
-                Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
-            } footer: {
-                Text(W("shareCard.settingSub"))
-            }
-            Section {
-                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
-            } footer: {
-                Text(W("settings.showSunnahSub"))
+            if model.prefs.trackerEnabled {
+                Section {
+                    Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
+                } footer: {
+                    Text(W("shareCard.settingSub"))
+                }
             }
         }
         .settingsPage(W("settings.trackerOn"))

@@ -306,11 +306,13 @@ struct ShareNudgeCard: View {
     @ViewBuilder
     private func content(now: Date) -> some View {
         let p = model.prefs
-        if let id = activeID, let n = p.shareNudges[id], let r = rug(n), p.shareSuggestions, !isQuiet(now) {
+        // Tracker off means no rug cards at all.
+        let on = p.trackerEnabled && p.shareSuggestions
+        if let id = activeID, let n = p.shareNudges[id], let r = rug(n), on, !isQuiet(now) {
             card(n, r)
         } else if activeID == nil, !isQuiet(now),
                   let due = ShareNudges.due(p.shareNudges, now: now.timeIntervalSince1970, lastPromptAt: p.shareLastPromptAt,
-                                            enabled: p.shareSuggestions), rug(due) != nil {
+                                            enabled: on), rug(due) != nil {
             Color.clear.frame(height: 0).task(id: due.id) {
                 model.prefs.shareNudges[due.id] = ShareNudges.afterShown(due, now: now.timeIntervalSince1970)
                 model.prefs.shareLastPromptAt = now.timeIntervalSince1970

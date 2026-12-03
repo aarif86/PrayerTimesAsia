@@ -2681,6 +2681,8 @@ private struct V12List: View {
         }
         .foregroundStyle(passed ? pal.tx2 : pal.tx)
         .padding(.leading, bars ? 28 : 18).padding(.trailing, 2)
+        // A row with sunnah pills is taller than the plain 54, so give it its own top and bottom room (the web rows do too).
+        .padding(.vertical, SunnahLine.shown(model, showMore: showMore, prayer: prayer) ? 9 : 0)
         .frame(minHeight: simple ? 62 : 54)
         .background((isCurrent || lit) ? pal.tint : Color.clear)
         .overlay(alignment: .leading) {

@@ -19,6 +19,9 @@ final class OfficialTimetables {
         /// Brunei's Ministry of Religious Affairs (KHEU) timetable for one zone, from
         /// the app's own published copy (tools/fetch_brunei.py, via ruqqq/prayertimes-database).
         case brunei(zone: String)
+        /// New Zealand's FIANZ timetable for one city, from the app's own published
+        /// copy (tools/publish_fianz.py, from data/fianz/).
+        case fianz(city: String)
 
         var label: String {
             switch self {
@@ -27,6 +30,7 @@ final class OfficialTimetables {
             case .kemenag(let regency): "Kemenag · \(regency)"
             case .london: "London Unified Prayer Timetable"
             case .brunei(let zone): "Ministry of Religious Affairs, Brunei · zone \(zone)"
+            case .fianz(let city): "FIANZ timetable · \(city)"
             }
         }
 
@@ -38,6 +42,7 @@ final class OfficialTimetables {
             case .kemenag: "Kemenag"
             case .london: "London Unified"
             case .brunei: "KHEU"
+            case .fianz: "FIANZ"
             }
         }
 
@@ -48,7 +53,7 @@ final class OfficialTimetables {
             switch self {
             case .muis: name = "sg-muis"
             case .jakim(let zone): name = "my-\(zone.lowercased())"
-            case .kemenag, .london, .brunei: return nil
+            case .kemenag, .london, .brunei, .fianz: return nil
             }
             return URL(string: "webcal://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/\(name).ics")
         }
@@ -60,6 +65,7 @@ final class OfficialTimetables {
             case .kemenag(let regency): "kemenag-\(OfficialTimetables.kemenagCore(regency).core)-\(year)"
             case .london: "london-\(year)"
             case .brunei(let zone): "brunei-\(zone)-\(year)"
+            case .fianz(let city): "fianz-\(OfficialTimetables.fianzSlug(city))-\(year)"
             }
         }
     }
@@ -100,6 +106,8 @@ final class OfficialTimetables {
             return .kemenag(regency: name)
         case ("BN", "sea"):
             return .brunei(zone: nearestBruneiZone(to: place.coordinates))
+        case ("NZ", "fianz"):
+            return .fianz(city: nearestFianzCity(to: place.coordinates))
         case ("GB", "moonsighting") where Geo.distanceKm(place.coordinates, londonCentre) <= londonRadiusKm:
             return .london
         default: return nil
@@ -110,6 +118,31 @@ final class OfficialTimetables {
     /// Central London; the timetable is for Greater London.
     static let londonCentre = Coordinates(latitude: 51.5074, longitude: -0.1278)
     static let londonRadiusKm = 35.0
+
+    /// New Zealand's FIANZ city timetables, published by the feeds workflow
+    /// (tools/publish_fianz.py). The city nearest to you, the same city whose
+    /// angles the fianz method uses.
+    static let fianzCities: [(String, Double, Double)] = [
+        ("Whangarei", -35.7251, 174.3237), ("Auckland", -36.8485, 174.7633), ("Tauranga", -37.6878, 176.1651),
+        ("Hamilton", -37.787, 175.279), ("Rotorua", -38.1368, 176.2497), ("Taupo", -38.6857, 176.0702),
+        ("New Plymouth", -39.0556, 174.0752), ("Napier", -39.4928, 176.912), ("Hawera", -39.5917, 174.2833),
+        ("Taihape", -39.6764, 175.7975), ("Palmerston North", -40.3523, 175.6082), ("Masterton", -40.9597, 175.6575),
+        ("Nelson", -41.2706, 173.284), ("Wellington", -41.2865, 174.7762), ("Blenheim", -41.5134, 173.9612),
+        ("Christchurch", -43.5321, 172.6362), ("Queenstown", -45.0312, 168.6626), ("Dunedin", -45.8788, 170.5028),
+        ("Gore", -46.0988, 168.9456), ("Invercargill", -46.4132, 168.3538),
+    ]
+    nonisolated static func fianzSlug(_ city: String) -> String { city.lowercased().replacingOccurrences(of: " ", with: "-") }
+    static func fianzFeed(city: String) -> URL {
+        URL(string: "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/nz-\(fianzSlug(city)).json")!
+    }
+    static func nearestFianzCity(to c: Coordinates) -> String {
+        var best = ("Auckland", Double.greatestFiniteMagnitude)
+        for (city, lat, lng) in fianzCities {
+            let d = Geo.distanceKm(c, Coordinates(latitude: lat, longitude: lng))
+            if d < best.1 { best = (city, d) }
+        }
+        return best.0
+    }
 
     static func bruneiFeed(zone: String) -> URL {
         URL(string: "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/bn-\(zone.lowercased()).json")!
@@ -188,6 +221,8 @@ final class OfficialTimetables {
             case .brunei(let zone):
                 // Same file format as gb-london.json.
                 table = try Self.parseLondon(try await Self.get(Self.bruneiFeed(zone: zone))).filter { $0.key.hasPrefix("\(year)-") }
+            case .fianz(let city):
+                table = try Self.parseLondon(try await Self.get(Self.fianzFeed(city: city))).filter { $0.key.hasPrefix("\(year)-") }
             }
             // A year is ~365 rows; Kemenag comes month by month, so accept a
             // partial year (missing days fall back to the calculation).

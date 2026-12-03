@@ -77,9 +77,10 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
   const [activeId, setActiveId] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const p = store.prefs
+  const on = p.trackerEnabled && p.shareSuggestions // tracker off means no rug cards at all
   const quiet = offset !== 0 || (nextAt != null && nextAt - now < QUIET_BEFORE_PRAYER_MS)
   useEffect(() => { detectShareMoments(now) })
-  const due = !activeId && !quiet ? dueNudge(p.shareNudges, now, p.shareLastPromptAt, p.shareSuggestions) : null
+  const due = !activeId && !quiet ? dueNudge(p.shareNudges, now, p.shareLastPromptAt, on) : null
   useEffect(() => {
     if (!due || !inputFor(due)) return
     store.update((x) => { x.shareNudges[due.id] = afterShown(due, now); x.shareLastPromptAt = now })
@@ -87,7 +88,7 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
   }, [due?.id])
   const n = activeId ? p.shareNudges[activeId] : null
   const input = n ? inputFor(n) : null
-  if (!n || !input || quiet || !p.shareSuggestions) return null
+  if (!n || !input || quiet || !on) return null
   const rug = rugById(n.rugId)!
   const kind = n.kind === 'rug' ? 'rug' : n.kind === 'ramadan' ? 'ramadan' : 'days'
   const reminder = isReminder(n)

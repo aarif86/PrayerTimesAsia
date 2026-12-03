@@ -81,6 +81,8 @@ class AppState(
     var gpsPlace by mutableStateOf<Place?>(if (sideEffects) store?.lastGpsPlace() else null)
         private set
     /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+    /** The "Follow me when I travel" question (explanation box). Shown once after setup, and whenever the Settings switch is turned on. */
+    var showTravelAsk by mutableStateOf(false)
     var cityNotice by mutableStateOf<String?>(null)
         private set
     private var noticeBase: Place? = if (initialPrefs.useGPS) gpsPlace else initialPrefs.manualPlace
@@ -504,6 +506,15 @@ class AppState(
         if (install.getBoolean("notificationsAsked", false)) return
         install.edit().putBoolean("notificationsAsked", true).apply()
         scope.launch { if (permissions?.notifications() == true) rescheduleAlerts() }
+    }
+
+    /** Once after setup, ask about "Follow me when I travel" (Turn on is the main button). It stays in Settings either way. */
+    fun askTravelOnce() {
+        if (!sideEffects || !prefs.hasOnboarded || prefs.followTravel) return
+        val install = context.getSharedPreferences("install", Context.MODE_PRIVATE)
+        if (install.getBoolean("travelAsked", false)) return
+        install.edit().putBoolean("travelAsked", true).apply()
+        showTravelAsk = true
     }
 
     /** "Reminder before prayer": asks for notification permission, then rings [minutes] before each chosen prayer. */

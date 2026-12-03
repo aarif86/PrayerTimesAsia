@@ -11,9 +11,9 @@ name: Web
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'site/**', 'testdata/**', 'data/ramadan-words.json', 'data/community-cards.json', 'data/app-words/**', 'config/analytics.json', 'docs/website/changelog.json', 'tools/build_whatsnew_page.py', 'tools/build_credits_page.py', '.github/workflows/web.yml']
+    paths: ['web/**', 'site/**', 'testdata/**', 'data/fianz/**', 'data/ramadan-words.json', 'data/community-cards.json', 'data/app-words/**', 'config/analytics.json', 'docs/website/changelog.json', 'tools/build_whatsnew_page.py', 'tools/build_credits_page.py', '.github/workflows/web.yml']
   pull_request:
-    paths: ['web/**', 'site/**', 'testdata/**', 'data/ramadan-words.json', 'data/community-cards.json', 'data/app-words/**', 'config/analytics.json', 'docs/website/changelog.json', 'tools/build_whatsnew_page.py', 'tools/build_credits_page.py', '.github/workflows/web.yml']
+    paths: ['web/**', 'site/**', 'testdata/**', 'data/fianz/**', 'data/ramadan-words.json', 'data/community-cards.json', 'data/app-words/**', 'config/analytics.json', 'docs/website/changelog.json', 'tools/build_whatsnew_page.py', 'tools/build_credits_page.py', '.github/workflows/web.yml']
   # Daily rebuild so the "today" times written into the city pages stay fresh for search engines.
   schedule:
     - cron: '20 16 * * *'

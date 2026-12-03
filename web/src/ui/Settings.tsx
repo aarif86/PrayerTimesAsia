@@ -359,6 +359,10 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
       </Group>
 
       <Group>
+        <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
+      </Group>
+
+      <Group>
         <NavItem icon={<Clock size={17} />} color="#ff453a" label={tr('settings.timeWrong')} onClick={() => openSheet({ kind: 'feedback', about: 'time' })} />
       </Group>
 
@@ -453,9 +457,6 @@ function TrackerPage() {
         <ToggleItem label={tr('settings.trackerOn')} on={p.trackerEnabled} onChange={(v) => store.update((x) => { x.trackerEnabled = v })} />
         {p.trackerEnabled && <ToggleItem label={tr('share.settingSwitch')} sub={tr('share.settingSub')} on={p.shareSuggestions} onChange={(v) => store.update((x) => { x.shareSuggestions = v })} />}
         {p.trackerEnabled && <ToggleItem label={tr('settings.trackerShowTime')} sub={tr('settings.trackerShowTimeSub')} on={p.trackerShowTime} onChange={(v) => store.update((x) => { x.trackerShowTime = v })} />}
-      </Group>
-      <Group>
-        <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
       </Group>
     </>
   )

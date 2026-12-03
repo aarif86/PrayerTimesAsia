@@ -18,7 +18,7 @@ class AlarmPlanTest {
     private val now = DemoConfig.night // 4:49 am, before Subuh
 
     @Test fun nothingWhenAlertsAreOff() {
-        val r = Resolver(Preferences(useGPS = false, notificationsEnabled = false, manualPlace = place, home = place), locale = Locale("en", "SG"))
+        val r = Resolver(Preferences(useGPS = false, notificationsEnabled = false, trackerEnabled = false, manualPlace = place, home = place), locale = Locale("en", "SG"))
         val plan = AlarmScheduler.plan(r, now)
         assertTrue(plan.all { it.kind == AlarmScheduler.Kind.REFRESH })
     }

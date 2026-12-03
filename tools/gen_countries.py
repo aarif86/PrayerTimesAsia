@@ -16,7 +16,7 @@ countries = data['countries']
 
 METHODS = {'muis', 'jakim', 'kemenag', 'sea', 'mwl', 'karachi', 'ummalqura', 'dubai', 'qatar', 'kuwait', 'diyanet',
            'tehran', 'egyptian', 'isna', 'moonsighting', 'uoif', 'russia', 'algeria', 'tunisia', 'morocco', 'jordan',
-           'icbih', 'kmsh', 'qmdb', 'muftiyatkg'}
+           'icbih', 'kmsh', 'qmdb', 'muftiyatkg', 'gmp', 'fianz'}
 SOURCES = {'table', 'authority', 'standard'}
 RULES = {None, 'angle', 'seventh', 'middle'}
 NAMING = {'international', 'malay', 'indonesian', 'turkish', 'southAsian'}
@@ -124,7 +124,7 @@ kt += ['    )', '}', '']
 METHOD_NAMES = {'muis': 'MUIS', 'jakim': 'JAKIM', 'kemenag': 'Kemenag', 'sea': 'Southeast Asia 20°/18°', 'mwl': 'Muslim World League',
                 'karachi': 'Karachi', 'ummalqura': 'Umm al-Qura', 'dubai': 'UAE', 'qatar': 'Qatar', 'kuwait': 'Kuwait',
                 'diyanet': 'Diyanet', 'tehran': 'Tehran', 'egyptian': 'Egyptian', 'isna': 'ISNA', 'moonsighting': 'Moonsighting Committee',
-                'uoif': 'France 12°', 'russia': 'Muslims of Russia', 'algeria': 'Algeria', 'tunisia': 'Tunisia', 'morocco': 'Morocco',
+                'uoif': 'France 12°', 'gmp': 'Grande Mosquée de Paris', 'fianz': 'FIANZ New Zealand', 'russia': 'Muslims of Russia', 'algeria': 'Algeria', 'tunisia': 'Tunisia', 'morocco': 'Morocco',
                 'jordan': 'Jordan', 'icbih': 'Islamic Community of Bosnia and Herzegovina', 'kmsh': 'KMSH Albania', 'qmdb': 'QMDB Kazakhstan', 'muftiyatkg': 'Muftiyat Kyrgyzstan'}
 SOURCE_WORDS = {'table': 'Official timetable, downloaded', 'authority': "Authority's own method", 'standard': 'Standard method'}
 md = ['# Prayer times around the world', '',
