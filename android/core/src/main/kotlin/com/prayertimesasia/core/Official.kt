@@ -33,6 +33,11 @@ sealed class OfficialSource {
      * app's own published copy (tools/fetch_brunei.py, via ruqqq/prayertimes-database).
      */
     data class Brunei(val zone: String) : OfficialSource()
+    /**
+     * New Zealand's FIANZ timetable for one city, from the app's own published copy
+     * (tools/publish_fianz.py, from data/fianz/).
+     */
+    data class Fianz(val city: String) : OfficialSource()
 
     val label: String
         get() = when (this) {
@@ -41,6 +46,7 @@ sealed class OfficialSource {
             is Kemenag -> "Kemenag · $regency"
             London -> "London Unified Prayer Timetable"
             is Brunei -> "Ministry of Religious Affairs, Brunei · zone $zone"
+            is Fianz -> "FIANZ timetable · $city"
         }
 
     /** Authority name for the source badge. */
@@ -51,6 +57,7 @@ sealed class OfficialSource {
             is Kemenag -> "Kemenag"
             London -> "London Unified"
             is Brunei -> "KHEU"
+            is Fianz -> "FIANZ"
         }
 
     /** Subscribable calendar feed built by the iOS repo's feeds workflow from the same official table. */
@@ -59,7 +66,7 @@ sealed class OfficialSource {
             val name = when (this) {
                 Muis -> "sg-muis"
                 is Jakim -> "my-${zone.lowercase()}"
-                is Kemenag, London, is Brunei -> return null
+                is Kemenag, London, is Brunei, is Fianz -> return null
             }
             return "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/$name.ics"
         }
@@ -70,6 +77,7 @@ sealed class OfficialSource {
         is Kemenag -> "kemenag-${Official.kemenagCore(regency).core}-$year"
         London -> "london-$year"
         is Brunei -> "brunei-$zone-$year"
+        is Fianz -> "fianz-${Official.fianzSlug(city)}-$year"
     }
 }
 
@@ -100,6 +108,7 @@ object Official {
                 name?.let { OfficialSource.Kemenag(it) }
             }
             "BN" to "sea" -> OfficialSource.Brunei(nearestBruneiZone(place.coordinates))
+            "NZ" to "fianz" -> OfficialSource.Fianz(nearestFianzCity(place.coordinates))
             "GB" to "moonsighting" ->
                 if (Geo.distanceKm(place.coordinates, LONDON_CENTRE) <= LONDON_RADIUS_KM) OfficialSource.London else null
             else -> null
@@ -109,6 +118,25 @@ object Official {
     /** Central London; the timetable is for Greater London. */
     val LONDON_CENTRE = Coordinates(51.5074, -0.1278)
     const val LONDON_RADIUS_KM = 35.0
+
+    /**
+     * New Zealand's FIANZ city timetables, published by the feeds workflow
+     * (tools/publish_fianz.py). The city nearest to you, the same city whose
+     * angles the fianz method uses.
+     */
+    val FIANZ_CITIES: List<Triple<String, Double, Double>> = listOf(
+        Triple("Whangarei", -35.7251, 174.3237), Triple("Auckland", -36.8485, 174.7633), Triple("Tauranga", -37.6878, 176.1651),
+        Triple("Hamilton", -37.787, 175.279), Triple("Rotorua", -38.1368, 176.2497), Triple("Taupo", -38.6857, 176.0702),
+        Triple("New Plymouth", -39.0556, 174.0752), Triple("Napier", -39.4928, 176.912), Triple("Hawera", -39.5917, 174.2833),
+        Triple("Taihape", -39.6764, 175.7975), Triple("Palmerston North", -40.3523, 175.6082), Triple("Masterton", -40.9597, 175.6575),
+        Triple("Nelson", -41.2706, 173.284), Triple("Wellington", -41.2865, 174.7762), Triple("Blenheim", -41.5134, 173.9612),
+        Triple("Christchurch", -43.5321, 172.6362), Triple("Queenstown", -45.0312, 168.6626), Triple("Dunedin", -45.8788, 170.5028),
+        Triple("Gore", -46.0988, 168.9456), Triple("Invercargill", -46.4132, 168.3538),
+    )
+    fun fianzSlug(city: String) = city.lowercase().replace(' ', '-')
+    fun fianzFeed(city: String) = "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/nz-${fianzSlug(city)}.json"
+    fun nearestFianzCity(c: Coordinates): String =
+        FIANZ_CITIES.minByOrNull { (_, lat, lng) -> Geo.distanceKm(c, Coordinates(lat, lng)) }!!.first
 
     fun bruneiFeed(zone: String) = "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/bn-${zone.lowercase()}.json"
     /** KHEU's zones: BRN01 Brunei-Muara and Temburong, BRN02 Tutong (+1 min), BRN03 Belait (+3 min). */

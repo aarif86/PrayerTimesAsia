@@ -67,7 +67,7 @@ A nearby masjid's own timetable (data/mosques.json) still comes before all of th
 | Cyprus | Standard method | Diyanet | Shafi'i | method's own | The app uses Diyanet, which Turkish Cypriot masjids follow. |
 | United Kingdom | Standard method | Moonsighting Committee | Shafi'i | method's own | There is no single national body for UK prayer times, and many masjids print their own. Many London masjids follow the London Unified Prayer Timetable. The app uses the Moonsighting Committee method, which was made for northern countries. |
 | Ireland | Standard method | Moonsighting Committee | Shafi'i | method's own | Irish masjids publish their own timetables. The app uses the Moonsighting Committee method, made for northern countries. |
-| France | Standard method | Muslim World League | Shafi'i | angle | France has no single body for prayer times. The Grande Mosquée de Paris uses 18°, Musulmans de France uses 12°. The app uses the Muslim World League method, which is close to 18°. |
+| France | the Grande Mosquée de Paris (authority's own method) | Grande Mosquée de Paris | Shafi'i | method's own | France has no single body for prayer times. The app follows the method of the Grande Mosquée de Paris, fitted on its published Paris timetable. Musulmans de France uses 12°, which you can choose in Settings. |
 | Germany | Standard method | Muslim World League | Shafi'i | angle | The app uses the Muslim World League method. Many Turkish masjids here follow Diyanet, which you can choose in Settings. |
 | Netherlands | Standard method | Muslim World League | Shafi'i | angle | The app uses the Muslim World League method. Many Turkish masjids here follow Diyanet, which you can choose in Settings. |
 | Belgium | Standard method | Muslim World League | Shafi'i | angle | The app uses the Muslim World League method. Many Turkish masjids here follow Diyanet, which you can choose in Settings. |
@@ -140,7 +140,7 @@ A nearby masjid's own timetable (data/mosques.json) still comes before all of th
 | Mauritius | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Seychelles | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Nigeria | Standard method | Muslim World League | Shafi'i | method's own |  |
-| South Africa | Standard method | Muslim World League | Shafi'i | angle | South African masjids and the Muslim Judicial Council publish local timetables, which the app cannot read yet, so it uses the Muslim World League method. |
+| South Africa | the Muslim Judicial Council (authority's own method) | Muslim World League | Shafi'i | angle | South African masjids follow regional bodies. The Muslim Judicial Council in Cape Town publishes its times with the Muslim World League method, which the app uses. Many masjids in KwaZulu-Natal and Gauteng follow Jamiatul Ulama timetables with Hanafi Asr, which you can choose in Settings. |
 | United States | Standard method | ISNA | Shafi'i | method's own | There is no single national body. The app uses ISNA, which many North American masjids follow, and some follow the Moonsighting Committee instead. |
 | Canada | Standard method | ISNA | Shafi'i | method's own | There is no single national body. The app uses ISNA, which many North American masjids follow, and some follow the Moonsighting Committee instead. |
 | Mexico | Standard method | Muslim World League | Shafi'i | method's own |  |
@@ -154,6 +154,6 @@ A nearby masjid's own timetable (data/mosques.json) still comes before all of th
 | Guyana | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Suriname | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Australia | Standard method | Muslim World League | Shafi'i | angle | Australian masjids publish their own timetables. The app uses the Muslim World League method. |
-| New Zealand | Standard method | Muslim World League | Shafi'i | angle |  |
+| New Zealand | FIANZ, the Federation of Islamic Associations of New Zealand (authority's own method) | FIANZ New Zealand | Shafi'i | method's own | FIANZ publishes timetables for 20 cities. The app uses the timetable of the FIANZ city nearest to you, and that city's own angles on any day without one. |
 | Fiji | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Papua New Guinea | Standard method | Muslim World League | Shafi'i | method's own |  |

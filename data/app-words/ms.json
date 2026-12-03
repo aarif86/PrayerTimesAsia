@@ -1308,6 +1308,8 @@
   "method.note.isna": "Islamic Society of North America. Diikuti oleh banyak masjid di Amerika Syarikat dan Kanada.",
   "method.note.moonsighting": "Dibuat untuk negara di utara. Subuh dan Isyak mengikut musim supaya malam musim panas masih dapat dijalani. Biasa digunakan di United Kingdom, Ireland dan Amerika Utara.",
   "method.note.uoif": "Sudut 12° yang digunakan oleh Musulmans de France (dahulunya UOIF). Subuh lebih lewat dan Isyak lebih awal berbanding kebanyakan kaedah.",
+  "method.note.gmp": "Kaedah Grande Mosquée de Paris, dipadankan dengan jadual waktu Paris 2026 yang diterbitkannya. Subuh mengikut musim dan tidak pernah lebih awal daripada 18°, Isyak 90 minit selepas matahari terbenam, 5 minit ditambah pada tengah hari dan 3 minit selepas matahari terbenam, dan Asar pada satu panjang bayang.",
+  "method.note.fianz": "Kaedah FIANZ, Persekutuan Persatuan Islam New Zealand, dipadankan dengan jadual waktu 2026 yang diterbitkannya. Subuh dan Isyak menggunakan sudut bandar FIANZ yang terdekat, 18° di sekitar Auckland dan Hamilton, 17° di kebanyakan tengah Pulau Utara, dan kira kira 16° dan 15° dari Wellington ke selatan. Zuhur pada tengah hari dan Asar pada satu panjang bayang.",
   "method.note.russia": "Lembaga Kerohanian Muslim Rusia.",
   "method.note.algeria": "Kaedah Kementerian Hal Ehwal Agama dan Wakaf Algeria.",
   "method.note.tunisia": "Kaedah Kementerian Hal Ehwal Agama Tunisia.",

@@ -38,6 +38,24 @@
         "https://www.mora.gov.bn"
       ],
       [
+        "Federation of Islamic Associations of New Zealand (FIANZ)",
+        "New Zealand times come from the FIANZ timetables for 20 cities. The app uses the city nearest to you.",
+        "fianz.com",
+        "https://fianz.com/prayer-times/"
+      ],
+      [
+        "Grande Mosquée de Paris",
+        "France follows the method of the Grande Mosquée de Paris, checked against its published Paris timetable.",
+        "grandemosqueedeparis.fr",
+        "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"
+      ],
+      [
+        "Muslim Judicial Council, South Africa",
+        "South African times match the published Cape Town times of the Muslim Judicial Council.",
+        "mjc.org.za",
+        "https://mjc.org.za/salaah-times/"
+      ],
+      [
         "Every other country",
         "Where a country has a religious authority, the app follows it. Where it does not, the app uses what most masjids there use, and tells you which.",
         "See every country and its source",
@@ -148,6 +166,24 @@
         "https://www.mora.gov.bn"
       ],
       [
+        "Persekutuan Persatuan Islam New Zealand (FIANZ)",
+        "Waktu New Zealand diambil daripada jadual waktu FIANZ untuk 20 bandar. Aplikasi menggunakan bandar yang paling dekat dengan anda.",
+        "fianz.com",
+        "https://fianz.com/prayer-times/"
+      ],
+      [
+        "Grande Mosquée de Paris",
+        "Perancis mengikut kaedah Grande Mosquée de Paris, yang disemak dengan jadual waktu Paris yang diterbitkannya.",
+        "grandemosqueedeparis.fr",
+        "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"
+      ],
+      [
+        "Muslim Judicial Council, Afrika Selatan",
+        "Waktu Afrika Selatan sepadan dengan waktu Cape Town yang diterbitkan oleh Muslim Judicial Council.",
+        "mjc.org.za",
+        "https://mjc.org.za/salaah-times/"
+      ],
+      [
         "Setiap negara lain",
         "Jika sesebuah negara mempunyai pihak berkuasa agama, aplikasi mengikutnya. Jika tiada, aplikasi menggunakan kaedah yang digunakan oleh kebanyakan masjid di sana, dan memberitahu anda yang mana satu.",
         "Lihat setiap negara dan sumbernya",
@@ -256,6 +292,24 @@
         "Waktu Brunei diambil dari jadwal resmi Kementerian Hal Ehwal Ugama Brunei.",
         "mora.gov.bn",
         "https://www.mora.gov.bn"
+      ],
+      [
+        "Federasi Asosiasi Islam Selandia Baru (FIANZ)",
+        "Waktu Selandia Baru diambil dari jadwal waktu FIANZ untuk 20 kota. Aplikasi memakai kota yang paling dekat dengan Anda.",
+        "fianz.com",
+        "https://fianz.com/prayer-times/"
+      ],
+      [
+        "Grande Mosquée de Paris",
+        "Prancis mengikuti metode Grande Mosquée de Paris, yang diperiksa dengan jadwal waktu Paris yang diterbitkannya.",
+        "grandemosqueedeparis.fr",
+        "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"
+      ],
+      [
+        "Muslim Judicial Council, Afrika Selatan",
+        "Waktu Afrika Selatan sesuai dengan waktu Cape Town yang diterbitkan oleh Muslim Judicial Council.",
+        "mjc.org.za",
+        "https://mjc.org.za/salaah-times/"
       ],
       [
         "Setiap negara lain",
