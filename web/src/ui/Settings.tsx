@@ -432,10 +432,16 @@ function RamadanPage() {
 function TrackerPage() {
   const p = useStore().prefs
   return (
-    <Group foot={tr('settings.trackerFoot')}>
-      <ToggleItem label={tr('settings.trackerOn')} on={p.trackerEnabled} onChange={(v) => store.update((x) => { x.trackerEnabled = v })} />
-      {p.trackerEnabled && <ToggleItem label={tr('settings.trackerShowTime')} sub={tr('settings.trackerShowTimeSub')} on={p.trackerShowTime} onChange={(v) => store.update((x) => { x.trackerShowTime = v })} />}
-    </Group>
+    <>
+      <Group foot={tr('settings.trackerFoot')}>
+        <ToggleItem label={tr('settings.trackerOn')} on={p.trackerEnabled} onChange={(v) => store.update((x) => { x.trackerEnabled = v })} />
+        {p.trackerEnabled && <ToggleItem label={tr('share.settingSwitch')} sub={tr('share.settingSub')} on={p.shareSuggestions} onChange={(v) => store.update((x) => { x.shareSuggestions = v })} />}
+        {p.trackerEnabled && <ToggleItem label={tr('settings.trackerShowTime')} sub={tr('settings.trackerShowTimeSub')} on={p.trackerShowTime} onChange={(v) => store.update((x) => { x.trackerShowTime = v })} />}
+      </Group>
+      <Group>
+        <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
+      </Group>
+    </>
   )
 }
 

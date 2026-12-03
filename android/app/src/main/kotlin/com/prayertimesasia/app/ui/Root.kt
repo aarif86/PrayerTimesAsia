@@ -220,6 +220,9 @@ private fun RootContent(state: AppState) {
             if (state.showTracker) {
                 AppSheet({ state.showTracker = false }) { TrackerSheetContent(state) }
             }
+            state.sunnahCard?.let { (prayer, time) ->
+                AppSheet({ state.sunnahCard = null }) { com.prayertimesasia.app.ui.today.SunnahSheetContent(state, prayer, time) }
+            }
             if (state.showWakeUp) {
                 AppSheet({ state.showWakeUp = false }) { WakeUpSheetContent(state) }
             }

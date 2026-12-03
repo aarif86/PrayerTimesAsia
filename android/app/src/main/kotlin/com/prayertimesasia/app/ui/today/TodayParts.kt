@@ -23,11 +23,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
@@ -171,6 +171,24 @@ fun StreakChip(state: AppState, background: Color = Palette.primary.copy(alpha =
     val r = state.resolver
     val excused = r.isExcused(state.now)
     val paused = state.prefs.trackerPausedSince != null
+    if (!state.prefs.trackerEnabled) {
+        // Tracker is off: a faint dashed circle that still opens the tracker, so a new user can find it and turn it on.
+        val faint = Palette.primary.copy(alpha = 0.5f)
+        val offLabel = tr(R.string.settings_trackerOn)
+        Box(
+            Modifier.minTouch().clip(CircleShape).clickable { state.showTracker = true }
+                .semantics(mergeDescendants = true) { contentDescription = offLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            androidx.compose.foundation.Canvas(Modifier.size(34.dp)) {
+                val u = 1.dp.toPx()
+                drawCircle(faint, radius = 15 * u, style = androidx.compose.ui.graphics.drawscope.Stroke(
+                    width = 2 * u, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(3 * u, 5 * u), 0f)))
+            }
+            Icon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = faint)
+        }
+        return
+    }
     Box(
         Modifier.minTouch().clip(CircleShape).clickable { state.showTracker = true }
             .semantics(mergeDescendants = true) { contentDescription = "Prayer tracker: streak ${r.streak(state.now)} days${if (paused) ", paused" else if (excused) ", excused today" else ""}" },
@@ -203,7 +221,7 @@ fun HeaderButtons(state: AppState, showMusafir: Boolean = true, background: Colo
             MusafirButton(state, if (background == Palette.primary.copy(alpha = 0.1f)) Palette.accent.copy(alpha = 0.25f) else background)
         }
         WakeChip(state, background)
-        if (state.prefs.trackerEnabled) StreakChip(state, background)
+        StreakChip(state, background)
         AppearanceButton(state, background)
         StyleButton(state, background)
     }

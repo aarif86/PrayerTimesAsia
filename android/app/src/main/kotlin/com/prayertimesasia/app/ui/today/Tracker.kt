@@ -62,6 +62,10 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.R
+import com.prayertimesasia.app.ui.theme.tint
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
 
 /**
  * Five arcs, one for each prayer. A ticked prayer is filled, a made up prayer is drawn dashed, and the rest stay a quiet track.
@@ -93,6 +97,7 @@ private fun SegmentRing(ticked: Set<Prayer>, madeUp: Set<Prayer>, color: Color, 
 /** The prayer tracker: ring and streak, a pause for haid or nifas, the month, and the prayer rugs. Kept only on this phone. */
 @Composable
 fun TrackerSheetContent(state: AppState) {
+    if (!state.prefs.trackerEnabled) { TrackerOffCard(state); return }
     val r = state.resolver
     val todayKey = r.dayKey(state.now)
     val today = LocalDate.parse(todayKey)
@@ -248,5 +253,60 @@ private fun Legend(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Box(Modifier.size(10.dp).clip(CircleShape).background(color))
         Text(label, style = Txt.caption, color = Palette.secondary)
+    }
+}
+
+
+/**
+ * Shown instead of the tracker while it is switched off: tick the five prayers, and a rug is the reward for
+ * staying consistent. A real-looking Fajr row ticks, then the sample rug weaves itself. Nothing here is saved.
+ */
+@Composable
+private fun TrackerOffCard(state: AppState) {
+    val r = state.resolver
+    val country = state.prefs.home?.countryCode ?: r.activePlace?.countryCode
+    val rug = com.prayertimesasia.core.Rugs.order(country).firstOrNull()
+    var ticked by remember { mutableStateOf(false) }
+    var woven by remember { mutableStateOf(0.06f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(900)
+        ticked = true
+        kotlinx.coroutines.delay(400)
+        woven = 0.62f
+    }
+    val fajrTime = state.day()?.time(Prayer.FAJR)
+    val tint = Prayer.FAJR.tint
+    val rugFraction by androidx.compose.animation.core.animateFloatAsState(woven, androidx.compose.animation.core.tween(2400), label = "rug")
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(tr(R.string.settings_trackerOn), style = Txt.headline, color = Palette.primary)
+        GlassCard {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (rug != null) com.prayertimesasia.app.ui.today.RugPicture(rug, Modifier.width(104.dp), rugFraction)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(tr(R.string.rug_pitchTick), style = Txt.title3, color = Palette.primary)
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.16f))
+                            .border(1.dp, tint.copy(alpha = 0.45f), RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 8.dp)
+                            .clearAndSetSemantics {},
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(Modifier.width(3.dp).height(26.dp).clip(CircleShape).background(tint))
+                        Text(Prayer.FAJR.name(r.naming), style = Txt.headline, color = Palette.primary)
+                        Box(Modifier.size(18.dp).clip(CircleShape).background(if (ticked) Palette.accent else Color.Transparent)
+                            .border(2.dp, if (ticked) Palette.accent else Palette.secondary, CircleShape), contentAlignment = Alignment.Center) {
+                            if (ticked) Icon(Icons.Filled.Check, null, Modifier.size(12.dp), tint = Color(0xFF1B1410))
+                        }
+                        Spacer(Modifier.weight(1f))
+                        if (fajrTime != null) Text(r.formatted(fajrTime), style = Txt.title3, color = Palette.primary)
+                    }
+                    Text(tr(R.string.rug_pitchEarn), style = Txt.title3.copy(fontWeight = FontWeight.SemiBold), color = Palette.primary)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(tr(R.string.rug_pitchPrivate), style = Txt.caption, color = Palette.secondary)
+        }
+        Pill(tr(R.string.common_turnOn), null, Palette.accent, Color(0xFF1B1410)) { state.update { it.copy(trackerEnabled = true) } }
+        Pill(tr(R.string.common_notNow), null, Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.showTracker = false }
     }
 }

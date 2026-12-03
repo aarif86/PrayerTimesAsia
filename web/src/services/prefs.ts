@@ -4,6 +4,7 @@ import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../c
 import { TARAWIH_RAKAAT } from '../core/tarawih'
 import type { MasjidLink } from '../core/masjidLink'
 import type { Place } from '../core/place'
+import type { ShareNudge } from '../core/shareNudge'
 import type { FastMark } from '../core/ramadanContent'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { NAMING_STYLES, OBLIGATORY, PRAYERS, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
@@ -95,12 +96,24 @@ export interface Preferences {
   trackerPausedSince: string | null
   /** When each prayer was ticked (ms), by day. Only used to show the small "6:15 AM" after the tick. */
   prayedAt: Record<string, Partial<Record<Prayer, number>>>
+  /** Sunnah rawatib ticked, by day: ids like "fajr-before" (core/sunnah.ts). Kept apart from prayedLog so the streak and the Ramadan count only ever see the five. */
+  sunnahLog: Record<string, string[]>
+  /** The quiet sunnah line under each prayer when Show more is open. */
+  showSunnah: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
   ramadanPicks: Record<string, string>
   /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
   ramadanEarned: Record<string, string>
+  /** Share cards for happy moments (rug finished, Ramadan rug, 30 and 100 days), by moment. See core/shareNudge.ts. */
+  shareNudges: Record<string, ShareNudge>
+  /** When a share card was last put in front of the person (ms). */
+  shareLastPromptAt: number
+  /** Switch for share suggestions in Settings. */
+  shareSuggestions: boolean
+  /** Moments that were already in the past when this started, so they are never offered. */
+  shareBaselined: boolean
   /** Show that time after the tick. Off keeps just the tick. */
   trackerShowTime: boolean
   /** The Subuh alarm; null = off. On the web it rings only while the app is open (or through the calendar file). */
@@ -235,9 +248,15 @@ export const DEFAULT_PREFS: Preferences = {
   excusedDays: [],
   trackerPausedSince: null,
   prayedAt: {},
+  sunnahLog: {},
+  showSunnah: true,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
+  shareNudges: {},
+  shareLastPromptAt: 0,
+  shareSuggestions: true,
+  shareBaselined: false,
   trackerShowTime: true,
   wakeUp: null,
   sahurAlarm: null,

@@ -22,6 +22,7 @@ import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.Rugs
+import com.prayertimesasia.core.Sunnah
 import com.prayertimesasia.core.nextAlertChoice
 import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.withAlertMode
@@ -102,6 +103,8 @@ class AppState(
     /** The Prayer screen tip asks the root view to open the quick guide. */
     var showTourRequest by mutableStateOf(false)
     var showTracker by mutableStateOf(false)
+    /** The sunnah card: which prayer and which day (any instant of it). Null when closed. */
+    var sunnahCard by mutableStateOf<Pair<Prayer, Instant>?>(null)
     var showRamadan by mutableStateOf(false)
     /** Alerts and alarms (the alarm clock on the Prayer screen, Settings, or holding a bell). */
     var showWakeUp by mutableStateOf(false)
@@ -185,9 +188,9 @@ class AppState(
         if (!sideEffects) return
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
-        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
         if (a == b) return
         refreshOfficialTimetable()
@@ -400,6 +403,20 @@ class AppState(
             madeLog = madeLog - oldest
         }
         p.copy(prayedLog = log, madeUpLog = madeLog, rugArchived = archived)
+    }
+
+    /** Tick or untick a sunnah. Only used while the tracker is on. Kept apart from the five so streaks and the Ramadan count never see it. */
+    fun setSunnah(id: Sunnah.Id, on: Instant, done: Boolean) = update { p ->
+        val key = resolver.dayKey(on)
+        val set = (p.sunnahLog[key] ?: emptySet()).let { if (done) it + id.key else it - id.key }
+        var log = if (set.isEmpty()) p.sunnahLog - key else p.sunnahLog + (key to set)
+        var archived = p.sunnahArchived
+        while (log.size > 400) {
+            val oldest = log.keys.min()
+            archived += Sunnah.dayThreads(log[oldest].orEmpty().size, resolver.isRamadanKey(oldest))
+            log = log - oldest
+        }
+        p.copy(sunnahLog = log, sunnahArchived = archived)
     }
 
     /** Pick the Ramadan rug to work toward. Locked from the 21st night, and once one is earned. */
