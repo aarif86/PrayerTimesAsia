@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -67,6 +69,7 @@ private fun chipWord(g: Sunnah.Id): String =
  * The quiet line under a prayer ("Before 2  After 2"). Tap for the card. With the tracker on, a prayed one shows a tick.
  * Nothing at all for a missed one. Asr has none.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SunnahLine(state: AppState, prayer: Prayer, time: Instant, fg: Color, accent: Color, modifier: Modifier = Modifier) {
     val groups = Sunnah.forPrayer(prayer)
@@ -74,11 +77,12 @@ fun SunnahLine(state: AppState, prayer: Prayer, time: Instant, fg: Color, accent
     val ticks = state.prefs.trackerEnabled
     val r = state.resolver
     val said = tr(R.string.sunnah_aria, "name" to r.prayerName(prayer, time))
-    Row(
+    // A flow row: side by side when they fit, the second chip drops to the next line on a narrow phone or with large text, never cut off.
+    FlowRow(
         modifier.heightIn(min = 48.dp).clickable { state.sunnahCard = prayer to time }
             .semantics { contentDescription = said; role = Role.Button },
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         for (g in groups) {
             val done = ticks && r.isSunnahDone(g, time)
