@@ -80,6 +80,7 @@ struct SunnahCard: View {
         let groups = Sunnah.groups(for: prayer)
         let tickable = model.prefs.trackerEnabled && time <= Date()
         let h = Sunnah.hadith(for: prayer)
+        let pal = model.prefs.todayStyle.palette
         NavigationStack {
             List {
                 Section {
@@ -106,9 +107,13 @@ struct SunnahCard: View {
                                 }
                             } else {
                                 Button { withAnimation(.snappy) { model.setSunnah(g.id, on: time, done: true) } } label: {
+                                    // The sheet inherits the page's dark-navy text colour, so say the label colour outright:
+                                    // the look's own "on button" colour (white on the deep fill, deep brown on the light one).
                                     Text(W("sunnah.prayedIt")).fontWeight(.semibold).frame(maxWidth: .infinity)
+                                        .foregroundStyle(pal.onBtn)
                                 }
                                 .buttonStyle(.borderedProminent)
+                                .tint(pal.btn)
                             }
                         }
                     }
