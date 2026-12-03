@@ -1,3 +1,4 @@
+import { SunnahSheet } from './Sunnah'
 import { FeedbackSheet, ReviewSheet } from './Feedback'
 import { SuggestRoomSheet } from './SuggestRoom'
 import type { ComponentType } from 'preact'
@@ -223,6 +224,7 @@ export function App() {
       {sheet?.kind === 'tracker' && <TrackerSheet />}
       {sheet?.kind === 'log-prayer' && <LogPrayerSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'log-catchup' && <CatchUpSheet />}
+      {sheet?.kind === 'sunnah' && <SunnahSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'ramadan' && <RamadanSheet />}
       {sheet?.kind === 'wakeup' && <WakeUpSheet start={sheet.prayer} view={sheet.view} />}
       {sheet?.kind === 'level' && <LevelSheet />}

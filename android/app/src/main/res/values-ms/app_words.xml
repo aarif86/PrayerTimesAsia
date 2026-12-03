@@ -1907,4 +1907,24 @@
     <string name="travel_openSettings" formatted="false">Buka Tetapan</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang ke {place}</string>
     <string name="travel_welcomeBody" formatted="false">Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya.</string>
+    <string name="sunnah_before" formatted="false">Qabliyah {n}</string>
+    <string name="sunnah_after" formatted="false">Ba’diyah {n}</string>
+    <string name="sunnah_aria" formatted="false">Solat sunat rawatib {name}. Ketik untuk baca lagi.</string>
+    <string name="sunnah_title" formatted="false">Sunat Rawatib {name}</string>
+    <string name="sunnah_optional" formatted="false">Solat sunat. Bukan wajib.</string>
+    <string name="sunnah_fajrBefore" formatted="false">Dua rakaat ringkas sebelum solat Subuh.</string>
+    <string name="sunnah_dhuhrBefore" formatted="false">Dua rakaat sebelum solat Zohor.</string>
+    <string name="sunnah_dhuhrAfter" formatted="false">Dua rakaat selepas solat Zohor.</string>
+    <string name="sunnah_maghribAfter" formatted="false">Dua rakaat selepas solat Maghrib, selalunya di rumah.</string>
+    <string name="sunnah_ishaAfter" formatted="false">Dua rakaat selepas solat Isyak, selalunya di rumah.</string>
+    <string name="sunnah_rakaat" formatted="false">{n} rakaat</string>
+    <string name="sunnah_fromProphet" formatted="false">Daripada Nabi</string>
+    <string name="sunnah_prayedIt" formatted="false">Saya sudah solat</string>
+    <string name="sunnah_prayed" formatted="false">Sudah</string>
+    <string name="sunnah_takeAway" formatted="false">Buang tanda</string>
+    <string name="sunnah_weaves" formatted="false">Menenun sedikit lagi sejadah anda.</string>
+    <string name="sunnah_weavesRamadan" formatted="false">Dalam Ramadan, tenunannya dua kali ganda.</string>
+    <string name="sunnah_note" formatted="false">Bilangan mengikut mazhab Syafie. Sila ikut pihak berkuasa agama tempatan.</string>
+    <string name="settings_showSunnah" formatted="false">Tunjuk solat sunat rawatib</string>
+    <string name="settings_showSunnahSub" formatted="false">Satu baris halus di bawah setiap solat apabila Lihat lagi dibuka.</string>
 </resources>
