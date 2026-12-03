@@ -593,18 +593,10 @@ private fun LanguagePage(state: AppState) {
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
     Section(null, tr(R.string.travel_followRecommend)) {
-        var disclose by remember { mutableStateOf(false) }
         SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
             // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-            if (on && !state.location.hasBackgroundPermission) disclose = true else state.setFollowTravel(on)
+            if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
         }
-        if (disclose) AlertDialog(
-            onDismissRequest = { disclose = false },
-            title = { Text(tr(R.string.travel_followTitle)) },
-            text = { Text(tr(R.string.travel_disclosure)) },
-            confirmButton = { TextButton({ disclose = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
-            dismissButton = { TextButton({ disclose = false }) { Text(tr(R.string.travel_disclosureNo)) } },
-        )
         if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
             val context = androidx.compose.ui.platform.LocalContext.current
             LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {

@@ -1968,7 +1968,7 @@
   "share.settingSwitch": "Saran berbagi",
   "share.settingSub": "Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.",
   "share.remindLater": "Ingatkan saya nanti",
-  "travel.disclosure": "Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.",
+  "travel.disclosure": "Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan ini, agar jadwal salat Anda tepat begitu Anda tiba.\n\nUntuk ini, aplikasi menggunakan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup.\n\nLokasi tepat Anda tetap di ponsel Anda. Hanya kota dan negara yang mungkin dihitung tanpa nama. Anda dapat mematikannya kapan saja.\n\nSelanjutnya, ponsel Anda akan menanyakan soal lokasi. Silakan pilih Izinkan sepanjang waktu.",
   "travel.disclosureYes": "Nyalakan",
   "travel.disclosureNo": "Nanti saja",
   "shareCard.head1": "Sudah saya buka",
