@@ -9,13 +9,20 @@ def dump():
     adb("pull", "/sdcard/ui.xml", "/tmp/ui.xml")
     return ET.parse("/tmp/ui.xml").getroot()
 
+def _box(n, t):
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
+    return (x1 + x2) // 2, (y1 + y2) // 2, t.strip()
+
 def find(root, words):
-    for n in root.iter("node"):
-        t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
-        if any(w.lower() in t.lower() for w in words):
-            m = re.findall(r"\d+", n.get("bounds"))
-            x1, y1, x2, y2 = map(int, m)
-            return (x1 + x2) // 2, (y1 + y2) // 2, t.strip()
+    nodes = list(root.iter("node"))
+    texts = [((n.get("text") or "") + " " + (n.get("content-desc") or "")).strip() for n in nodes]
+    # Exact words first (so "Allow all the time" is the row, not a bigger block that mentions it), then partial.
+    for n, t in zip(nodes, texts):
+        if any(t.lower() == w.lower() for w in words):
+            return _box(n, t)
+    for n, t in zip(nodes, texts):
+        if any(w.lower() in t.lower() for w in words) and len(t) < 80:
+            return _box(n, t)
     return None
 
 def tap(words, tries=12, scroll=True, quiet=False):

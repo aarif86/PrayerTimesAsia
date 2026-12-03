@@ -22,7 +22,7 @@ done
 adb shell input keyevent KEYCODE_HOME; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
 adb exec-out screencap -p > "$OUT/0-home.png"
-adb shell screenrecord --time-limit 60 --size 720x1280 /sdcard/travel.mp4 &
+adb shell screenrecord --time-limit 40 --size 720x1280 /sdcard/travel.mp4 &
 REC=$!
 sleep 2
 $H "Settings"
