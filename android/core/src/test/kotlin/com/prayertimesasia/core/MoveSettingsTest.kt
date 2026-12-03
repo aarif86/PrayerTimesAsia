@@ -116,6 +116,37 @@ class MoveSettingsTest {
         assertNotNull(MovedSettings.fromCode(link)?.prayedLog?.get("2026-06-23"))
     }
 
+    @Test fun sunnahSwitchAndTicksTravelApartFromThePrayers() {
+        val here = Preferences(
+            showSunnah = false,
+            sunnahLog = mapOf("2026-12-01" to setOf("isha-after", "fajr-before"), "2026-12-02" to emptySet()),
+            prayedLog = mapOf("2026-12-01" to setOf(Prayer.FAJR)),
+        )
+        val code = MovedSettings.from(here)
+        assertEquals(false, code.showSunnah)
+        assertEquals(mapOf("2026-12-01" to listOf("fajr-before", "isha-after")), code.sunnahLog)
+        assertEquals(mapOf("2026-12-01" to listOf("fajr")), code.prayedLog)
+        val there = Preferences(sunnahLog = mapOf("2026-12-01" to setOf("dhuhr-after")))
+        val prefs = MovedSettings.fromCode(code.code)!!.appliedTo(there)
+        assertFalse(prefs.showSunnah)
+        assertEquals(mapOf("2026-12-01" to setOf("dhuhr-after", "fajr-before", "isha-after")), prefs.sunnahLog)
+        // The five prayers never see a sunnah.
+        assertEquals(mapOf("2026-12-01" to setOf(Prayer.FAJR)), prefs.prayedLog)
+    }
+
+    @Test fun unknownSunnahIdsAndBadDaysAreDropped() {
+        val moved = MovedSettings.MoveJson.decodeFromString(
+            MovedSettings.serializer(), """{"v":1,"sunnahLog":{"x":["fajr-before"],"2026-12-03":["witir","maghrib-after"]}}""",
+        )
+        val here = Preferences(sunnahLog = mapOf("2026-12-01" to setOf("fajr-before")), showSunnah = false)
+        val prefs = moved.appliedTo(here)
+        assertEquals(mapOf("2026-12-01" to setOf("fajr-before"), "2026-12-03" to setOf("maghrib-after")), prefs.sunnahLog)
+        // A plain code leaves the ticks here and turns the line back on (its default).
+        val plain = MovedSettings().appliedTo(here)
+        assertEquals(mapOf("2026-12-01" to setOf("fajr-before")), plain.sunnahLog)
+        assertTrue(plain.showSunnah)
+    }
+
     @Test fun ramadanRecordRoundTrip() {
         val moved = cases.first { it.name.startsWith("Ramadan record") }.settings
         val prefs = moved.appliedTo(Preferences())
