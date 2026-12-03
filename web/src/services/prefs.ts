@@ -96,6 +96,10 @@ export interface Preferences {
   trackerPausedSince: string | null
   /** When each prayer was ticked (ms), by day. Only used to show the small "6:15 AM" after the tick. */
   prayedAt: Record<string, Partial<Record<Prayer, number>>>
+  /** Sunnah rawatib ticked, by day: ids like "fajr-before" (core/sunnah.ts). Kept apart from prayedLog so the streak and the Ramadan count only ever see the five. */
+  sunnahLog: Record<string, string[]>
+  /** The quiet sunnah line under each prayer when Show more is open. */
+  showSunnah: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
@@ -244,6 +248,8 @@ export const DEFAULT_PREFS: Preferences = {
   excusedDays: [],
   trackerPausedSince: null,
   prayedAt: {},
+  sunnahLog: {},
+  showSunnah: true,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
