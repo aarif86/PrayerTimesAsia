@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths: ['ios/**', 'data/mosques.json', 'testdata/**', 'tools/reference_engine.py', '.github/workflows/ci.yml']
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     # Same files as the push rule: a change with no iPhone files in it does not need the Mac build.
     paths: ['ios/**', 'data/mosques.json', 'data/app-words/**', 'testdata/**', 'tools/reference_engine.py', 'tools/testflight_words.py', '.github/workflows/ci.yml']
   workflow_dispatch:
@@ -36,6 +37,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Draft pull requests skip the pictures. Mark ready for review, or run CI by hand
+          # (Actions > CI > Run workflow) on the branch, to get them.
+          if [ "${{ github.event.pull_request.draft }}" = "true" ]; then echo "app=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '^(ios/|\.github/workflows/ci\.yml)'; then
             echo "app=true" >> "$GITHUB_OUTPUT"
           else
@@ -232,9 +236,9 @@ jobs:
           shot -demo -simple -largetext -tab wakeup -wake-subuh -alerts-guide 101; xcrun simctl io "$UDID" screenshot screenshots/G2-subuh-simple-bigtext.png
           shot -demo -tab settings -settings-end; xcrun simctl io "$UDID" screenshot screenshots/5b-settings-makers.png
           # Every look, Dark and Light, on every tab: compared side by side with the web app.
-          # The full set is about 150 pictures and takes most of the run, so it is made on main
-          # and on manual runs. Pull requests keep the pictures above and skip this set.
-          if [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ github.event.inputs.quick }}" != "true" ]; then
+          # The full set is about 150 pictures and takes most of the run, so it is made on manual runs only
+          # (Run workflow, untick quick). Pull requests and pushes to main keep the pictures above and skip this set.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.quick }}" != "true" ]; then
             for look in centre sunpath bands simple gold; do
               for mode in dark light; do
                 for t in today qibla falak nearby settings; do
