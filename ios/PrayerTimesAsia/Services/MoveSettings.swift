@@ -78,6 +78,9 @@ struct MovedSettings: Codable, Equatable {
     var quranLog: [String]?
     /// The Tarawih counter's 8 or 20 rakaat.
     var tarawihRakaat: Int?
+    /// The quiet sunnah line under each prayer, and the sunnah ticks by day. Kept apart from `prayedLog` on purpose.
+    var showSunnah: Bool?
+    var sunnahLog: [String: [Sunnah.ID]]?
 
     static let version = 1
     static let prefix = "PTA1."
@@ -147,6 +150,10 @@ struct MovedSettings: Codable, Equatable {
         tarawihLog = (try? c.decodeIfPresent([Lenient<String>].self, forKey: .tarawihLog))?.map { $0.compactMap { $0.value } }
         quranLog = (try? c.decodeIfPresent([Lenient<String>].self, forKey: .quranLog))?.map { $0.compactMap { $0.value } }
         tarawihRakaat = field(.tarawihRakaat)
+        showSunnah = field(.showSunnah)
+        if let log: [String: [Lenient<Sunnah.ID>]] = field(.sunnahLog) {
+            sunnahLog = log.mapValues { $0.compactMap { $0.value } }
+        }
     }
 
     private struct Lenient<T: Decodable>: Decodable {
@@ -223,6 +230,9 @@ extension MovedSettings {
         tarawihLog = p.tarawihLog.isEmpty ? nil : p.tarawihLog.sorted()
         quranLog = p.quranLog.isEmpty ? nil : p.quranLog.sorted()
         tarawihRakaat = p.tarawihRakaat
+        showSunnah = changed(p.showSunnah, d.showSunnah)
+        let sunnah = p.sunnahLog.filter { !$0.value.isEmpty }
+        sunnahLog = sunnah.isEmpty ? nil : sunnah.mapValues { set in Sunnah.ID.allCases.filter { set.contains($0) } }
     }
 
     /// These preferences with the moved settings in place. Every moved setting
@@ -285,6 +295,11 @@ extension MovedSettings {
         out.tarawihLog.formUnion((tarawihLog ?? []).filter(Self.isDay))
         out.quranLog.formUnion((quranLog ?? []).filter(Self.isDay))
         out.tarawihRakaat = tarawihRakaat.flatMap { Tarawih.choices.contains($0) ? $0 : nil }
+        out.showSunnah = showSunnah ?? d.showSunnah
+        // Sunnah ticks are added to this phone's, like the tracker history, and never touch prayedLog.
+        for (day, ids) in sunnahLog ?? [:] where Self.isDay(day) && !ids.isEmpty {
+            out.sunnahLog[day, default: []].formUnion(ids)
+        }
         return out
     }
 
@@ -364,6 +379,7 @@ extension MovedSettings {
             var trimmed = base
             let recent = Set(days.suffix(keep))
             trimmed.prayedLog = keep == 0 ? nil : base.prayedLog?.filter { recent.contains($0.key) }
+            trimmed.sunnahLog = keep == 0 ? nil : base.sunnahLog?.filter { recent.contains($0.key) }
             let t = trimmed.link
             if t.count <= maxCharacters || keep == 0 { return (t, keep, ramadanTrimmed) }
         }
