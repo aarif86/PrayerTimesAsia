@@ -84,7 +84,7 @@ DIBUAT UNTUK ANDA
 
 PRIVAT DAN GRATIS
 • Tanpa daftar dan tanpa akun
-• Tanpa iklan dari luar dan tanpa pelacakan
+• Tanpa iklan. Hitungan penggunaan tanpa nama yang bisa dimatikan di Pengaturan
 • Lokasi persis Anda tidak pernah keluar dari ponsel
 • Gratis, tanpa pembelian apa pun, dan bersifat sumber terbuka
 
@@ -162,7 +162,7 @@ DIBUAT UNTUK ANDA
 
 PRIVAT DAN GRATIS
 • Tanpa daftar dan tanpa akun
-• Tanpa iklan dari luar dan tanpa pelacakan
+• Tanpa iklan. Hitungan penggunaan tanpa nama yang bisa dimatikan di Pengaturan
 • Lokasi persis Anda tidak pernah keluar dari ponsel
 • Gratis, tanpa pembelian apa pun, dan bersifat sumber terbuka
 
