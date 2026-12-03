@@ -84,7 +84,7 @@ DIREKA UNTUK ANDA
 
 PERIBADI DAN PERCUMA
 • Tidak perlu mendaftar atau membuka akaun
-• Tiada iklan dan tiada penjejakan
+• Tiada iklan. Kiraan penggunaan tanpa nama yang boleh dimatikan dalam Tetapan
 • Lokasi tepat anda tidak pernah keluar dari telefon
 • Percuma, tiada apa yang perlu dibeli, dan bersumber terbuka
 
@@ -162,7 +162,7 @@ DIREKA UNTUK ANDA
 
 PERIBADI DAN PERCUMA
 • Tidak perlu mendaftar atau membuka akaun
-• Tiada iklan dan tiada penjejakan
+• Tiada iklan. Kiraan penggunaan tanpa nama yang boleh dimatikan dalam Tetapan
 • Lokasi tepat anda tidak pernah keluar dari telefon
 • Percuma, tiada apa yang perlu dibeli, dan bersumber terbuka
 

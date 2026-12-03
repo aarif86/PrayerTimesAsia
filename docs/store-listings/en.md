@@ -83,7 +83,7 @@ MADE FOR YOU
 
 PRIVATE AND FREE
 • No sign up and no account
-• No ads and no tracking
+• No ads. Anonymous usage counts you can switch off in Settings
 • Your exact location never leaves your phone
 • Free, with nothing to buy, and open source
 
@@ -161,7 +161,7 @@ MADE FOR YOU
 
 PRIVATE AND FREE
 • No sign up and no account
-• No ads and no tracking
+• No ads. Anonymous usage counts you can switch off in Settings
 • Your exact location never leaves your phone
 • Free, with nothing to buy, and open source
 
