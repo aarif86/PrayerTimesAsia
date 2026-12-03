@@ -733,35 +733,111 @@ function CheckPage({ back }: { back: () => void }) {
   )
 }
 
-/** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+type HearPhase = 'start' | 'coming' | 'saw' | 'heard' | 'good' | 'noSound' | 'noBanner' | 'blocked'
+type HearReason = { id: string; title: string; steps: string[]; tip?: string }
+
+const SOUND_REASONS = (): HearReason[] => [
+  { id: 'silent', title: tr('hear.aSilent'), steps: [tr('hear.aSilentS1'), tr('hear.aSilentS2')], tip: tr('hear.rSilentTip') },
+  { id: 'dnd', title: tr('hear.aDnd'), steps: [tr('hear.aDndS1'), tr('hear.aDndS2')], tip: tr('hear.rFocusTip') },
+]
+const BANNER_REASONS = (): HearReason[] => [
+  { id: 'dnd', title: tr('hear.aDnd'), steps: [tr('hear.aDndS1'), tr('hear.aDndS2')], tip: tr('hear.rFocusTip') },
+]
+
+/** Make sure you hear it: send a real test, ask what happened one question at a time, and walk
+ *  through the usual reasons when there was no banner or no sound. Test again is always one tap away. */
 function TestStep() {
-  const [sent, setSent] = useState<'sent' | 'blocked' | null>(null)
-  const [saw, setSaw] = useState<boolean | null>(null)
-  const [heard, setHeard] = useState<boolean | null>(null)
-  const ask = (q: string, answer: boolean | null, set: (v: boolean) => void) => (
-    <div class="test-ask">
-      <b>{q}</b>
-      <div class="test-ask-row">
-        <button class={`pill-btn quiet ${answer === true ? 'on' : ''}`} aria-pressed={answer === true} onClick={() => set(true)}>{tr('alerts.nfYes')}</button>
-        <button class={`pill-btn quiet ${answer === false ? 'on' : ''}`} aria-pressed={answer === false} onClick={() => set(false)}>{tr('alerts.nfNo')}</button>
+  const [phase, setPhase] = useState<HearPhase>('start')
+  const [seconds, setSeconds] = useState(4)
+  const [open, setOpen] = useState<string | null>(null)
+  const run = useRef(0)
+  useEffect(() => () => { run.current++ }, [])
+
+  const begin = () => {
+    const mine = ++run.current
+    setOpen(null)
+    setSeconds(4)
+    setPhase('coming')
+    void testAlert().then(async (r) => {
+      if (mine !== run.current) return
+      if (r === 'blocked') { setPhase('blocked'); return }
+      for (let n = 4; n > 0; n--) {
+        await new Promise((res) => setTimeout(res, 1000))
+        if (mine !== run.current) return
+        setSeconds(n - 1)
+      }
+      setPhase('saw')
+    })
+  }
+  const restart = <button class="pill-btn quiet test-card-btn" onClick={begin}>{tr('hear.restart')}</button>
+  const step = (n: number) => <span class="sub"><b>{tr('hear.stepN', { n }).toUpperCase()}</b></span>
+  const reasons = (list: HearReason[]) => list.map((r, i) => {
+    const isOpen = open === r.id
+    return (
+      <div key={r.id} class="hear-reason">
+        <button class="hear-reason-head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : r.id)}>
+          <span class="hear-reason-n" aria-hidden="true">{i + 1}</span>
+          <b>{r.title}</b>
+        </button>
+        {isOpen && (
+          <div class="hear-reason-body">
+            <ol>{r.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            {r.tip && <span class="sub">{r.tip}</span>}
+            <button class="check-card-btn test-card-btn" onClick={begin}>{tr('hear.didThis')}</button>
+          </div>
+        )}
       </div>
+    )
+  })
+  const yesNo = (yes: string, onYes: () => void, onNo: () => void) => (
+    <div class="test-ask-row">
+      <button class="pill-btn quiet on" onClick={onYes}>{yes}</button>
+      <button class="pill-btn quiet" onClick={onNo}>{tr('alerts.nfNo')}</button>
     </div>
   )
   return (
     <div class="glass card test-card">
-      <b>{tr('alerts.nfStep1')}</b>
-      <span class="sub">{tr('alerts.nfStep1Sub')}</span>
-      <button class="check-card-btn test-card-btn" onClick={() => { setSaw(null); setHeard(null); void testAlert().then(setSent) }}>{tr('settings.testAlert')}</button>
-      {sent === 'blocked' && <span class="sub test-card-msg" role="status">{tr('test.blocked')}</span>}
-      {sent === 'sent' && (
-        <>
-          {ask(tr('alerts.nfDidSee'), saw, setSaw)}
-          {saw === false && <span class="sub" role="status">{tr('alerts.nfNoBannerAndroid')}</span>}
-          {saw === true && ask(tr('alerts.nfDidHear'), heard, setHeard)}
-          {heard === true && <span class="sub" role="status">{tr('alerts.nfAllGood')}</span>}
-          {heard === false && <span class="sub" role="status">{tr('alerts.nfNoSoundAndroid')}</span>}
-        </>
-      )}
+      {phase === 'start' && (<>
+        {step(1)}
+        <b>{tr('hear.sendTitle')}</b>
+        <span class="sub">{tr('hear.sendSub')}</span>
+        <button class="check-card-btn test-card-btn" onClick={begin}>{tr('settings.testAlert')}</button>
+      </>)}
+      {phase === 'blocked' && (<>
+        <span class="sub test-card-msg" role="status">{tr('test.blocked')}</span>
+        <button class="check-card-btn test-card-btn" onClick={begin}>{tr('hear.testAgain')}</button>
+      </>)}
+      {phase === 'coming' && (<>
+        {step(1)}
+        <b role="status">{tr('hear.comingTitle', { n: seconds })}</b>
+        <span class="sub">{tr('hear.comingSub')}</span>
+        <button class="pill-btn quiet test-card-btn" onClick={() => { run.current++; setPhase('start') }}>{tr('hear.restart')}</button>
+      </>)}
+      {phase === 'saw' && (<>
+        {step(2)}
+        <b>{tr('hear.sawTitle')}</b>
+        <span class="sub">{tr('hear.sawSub')}</span>
+        {yesNo(tr('hear.yesSaw'), () => setPhase('heard'), () => { setOpen('dnd'); setPhase('noBanner') })}
+        {restart}
+      </>)}
+      {phase === 'heard' && (<>
+        {step(3)}
+        <b>{tr('hear.heardTitle')}</b>
+        <span class="sub">{tr('hear.heardSub')}</span>
+        {yesNo(tr('hear.yesHeard'), () => setPhase('good'), () => { setOpen('silent'); setPhase('noSound') })}
+        {restart}
+      </>)}
+      {phase === 'good' && (<>
+        <span class="sub" role="status">{tr('hear.allGood')}</span>
+        <button class="pill-btn quiet test-card-btn" onClick={begin}>{tr('hear.testAgain')}</button>
+      </>)}
+      {(phase === 'noSound' || phase === 'noBanner') && (<>
+        <b>{phase === 'noSound' ? tr('hear.noSoundTitle') : tr('hear.noAlertTitle')}</b>
+        <span class="sub">{phase === 'noSound' ? tr('hear.noSoundSub') : tr('hear.noAlertSub')}</span>
+        {reasons(phase === 'noSound' ? SOUND_REASONS() : BANNER_REASONS())}
+        {phase === 'noBanner' && <span class="sub" role="status">{tr('alerts.nfNoBannerAndroid')}</span>}
+        {restart}
+      </>)}
     </div>
   )
 }

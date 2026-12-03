@@ -2047,5 +2047,15 @@
   "hear.chooseAlarms": "Pilih yang menjadi penggera",
   "hear.notifyOne": "1 solat hanya notifikasi",
   "hear.notifyMany": "{n} solat hanya notifikasi",
-  "hear.notifySub": "Ia senyap ketika telefon pada senyap. Pilih yang tidak boleh terlepas dan jadikan penggera."
+  "hear.notifySub": "Ia senyap ketika telefon pada senyap. Pilih yang tidak boleh terlepas dan jadikan penggera.",
+  "hear.aSilent": "Telefon anda pada senyap atau getar",
+  "hear.aSilentS1": "Tekan butang naikkan kelantangan sehingga bar bunyi muncul.",
+  "hear.aSilentS2": "Pilih ikon loceng atau bunyi, bukan ikon getar atau senyap.",
+  "hear.aDnd": "Jangan Ganggu sedang aktif",
+  "hear.aDndS1": "Leret ke bawah dari atas skrin.",
+  "hear.aDndS2": "Jika Jangan Ganggu menyala, ketik untuk mematikannya.",
+  "hear.aChannelS2": "Buka notifikasi azan dan hidupkan Bunyi.",
+  "hear.aBattery": "Penjimat bateri mungkin menghentikan notifikasi",
+  "hear.aBatteryS1": "Buka Tetapan, kemudian Bateri, kemudian Prayer Times Asia.",
+  "hear.aBatteryS2": "Pilih Tanpa had."
 }

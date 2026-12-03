@@ -2050,4 +2050,14 @@
     <string name="hear_notifyOne" formatted="false">1 prayer is only a notification</string>
     <string name="hear_notifyMany" formatted="false">{n} prayers are only notifications</string>
     <string name="hear_notifySub" formatted="false">They stay quiet on silent. Pick the ones you must never miss and make them alarms.</string>
+    <string name="hear_aSilent" formatted="false">Your phone is on silent or vibrate</string>
+    <string name="hear_aSilentS1" formatted="false">Press the volume up button until you see the sound bar.</string>
+    <string name="hear_aSilentS2" formatted="false">Choose the bell or sound icon, not the vibrate or mute icon.</string>
+    <string name="hear_aDnd" formatted="false">Do Not Disturb is on</string>
+    <string name="hear_aDndS1" formatted="false">Swipe down from the top of the screen.</string>
+    <string name="hear_aDndS2" formatted="false">If Do Not Disturb is lit, tap it to turn it off.</string>
+    <string name="hear_aChannelS2" formatted="false">Open the azan alerts and turn Sound on.</string>
+    <string name="hear_aBattery" formatted="false">Battery saver may stop alerts</string>
+    <string name="hear_aBatteryS1" formatted="false">Open Settings, then Battery, then Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Choose Unrestricted.</string>
 </resources>

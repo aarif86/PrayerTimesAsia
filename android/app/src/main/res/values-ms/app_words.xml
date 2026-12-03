@@ -2050,4 +2050,14 @@
     <string name="hear_notifyOne" formatted="false">1 solat hanya notifikasi</string>
     <string name="hear_notifyMany" formatted="false">{n} solat hanya notifikasi</string>
     <string name="hear_notifySub" formatted="false">Ia senyap ketika telefon pada senyap. Pilih yang tidak boleh terlepas dan jadikan penggera.</string>
+    <string name="hear_aSilent" formatted="false">Telefon anda pada senyap atau getar</string>
+    <string name="hear_aSilentS1" formatted="false">Tekan butang naikkan kelantangan sehingga bar bunyi muncul.</string>
+    <string name="hear_aSilentS2" formatted="false">Pilih ikon loceng atau bunyi, bukan ikon getar atau senyap.</string>
+    <string name="hear_aDnd" formatted="false">Jangan Ganggu sedang aktif</string>
+    <string name="hear_aDndS1" formatted="false">Leret ke bawah dari atas skrin.</string>
+    <string name="hear_aDndS2" formatted="false">Jika Jangan Ganggu menyala, ketik untuk mematikannya.</string>
+    <string name="hear_aChannelS2" formatted="false">Buka notifikasi azan dan hidupkan Bunyi.</string>
+    <string name="hear_aBattery" formatted="false">Penjimat bateri mungkin menghentikan notifikasi</string>
+    <string name="hear_aBatteryS1" formatted="false">Buka Tetapan, kemudian Bateri, kemudian Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Pilih Tanpa had.</string>
 </resources>

@@ -2051,6 +2051,16 @@ extension AppWords {
         "hear.notifyOne": "1 prayer is only a notification",
         "hear.notifyMany": "{n} prayers are only notifications",
         "hear.notifySub": "They stay quiet on silent. Pick the ones you must never miss and make them alarms.",
+        "hear.aSilent": "Your phone is on silent or vibrate",
+        "hear.aSilentS1": "Press the volume up button until you see the sound bar.",
+        "hear.aSilentS2": "Choose the bell or sound icon, not the vibrate or mute icon.",
+        "hear.aDnd": "Do Not Disturb is on",
+        "hear.aDndS1": "Swipe down from the top of the screen.",
+        "hear.aDndS2": "If Do Not Disturb is lit, tap it to turn it off.",
+        "hear.aChannelS2": "Open the azan alerts and turn Sound on.",
+        "hear.aBattery": "Battery saver may stop alerts",
+        "hear.aBatteryS1": "Open Settings, then Battery, then Prayer Times Asia.",
+        "hear.aBatteryS2": "Choose Unrestricted.",
     ]
 
     static let msLines: [String: String] = [
@@ -4103,6 +4113,16 @@ extension AppWords {
         "hear.notifyOne": "1 solat hanya notifikasi",
         "hear.notifyMany": "{n} solat hanya notifikasi",
         "hear.notifySub": "Ia senyap ketika telefon pada senyap. Pilih yang tidak boleh terlepas dan jadikan penggera.",
+        "hear.aSilent": "Telefon anda pada senyap atau getar",
+        "hear.aSilentS1": "Tekan butang naikkan kelantangan sehingga bar bunyi muncul.",
+        "hear.aSilentS2": "Pilih ikon loceng atau bunyi, bukan ikon getar atau senyap.",
+        "hear.aDnd": "Jangan Ganggu sedang aktif",
+        "hear.aDndS1": "Leret ke bawah dari atas skrin.",
+        "hear.aDndS2": "Jika Jangan Ganggu menyala, ketik untuk mematikannya.",
+        "hear.aChannelS2": "Buka notifikasi azan dan hidupkan Bunyi.",
+        "hear.aBattery": "Penjimat bateri mungkin menghentikan notifikasi",
+        "hear.aBatteryS1": "Buka Tetapan, kemudian Bateri, kemudian Prayer Times Asia.",
+        "hear.aBatteryS2": "Pilih Tanpa had.",
     ]
 
     static let idLines: [String: String] = [
@@ -6155,5 +6175,15 @@ extension AppWords {
         "hear.notifyOne": "1 salat hanya notifikasi",
         "hear.notifyMany": "{n} salat hanya notifikasi",
         "hear.notifySub": "Notifikasi senyap saat ponsel dalam mode senyap. Pilih yang tidak boleh terlewat dan jadikan alarm.",
+        "hear.aSilent": "Ponsel Anda dalam mode senyap atau getar",
+        "hear.aSilentS1": "Tekan tombol volume naik sampai bilah suara muncul.",
+        "hear.aSilentS2": "Pilih ikon lonceng atau suara, bukan ikon getar atau senyap.",
+        "hear.aDnd": "Jangan Ganggu sedang aktif",
+        "hear.aDndS1": "Geser ke bawah dari bagian atas layar.",
+        "hear.aDndS2": "Jika Jangan Ganggu menyala, ketuk untuk mematikannya.",
+        "hear.aChannelS2": "Buka notifikasi azan dan aktifkan Suara.",
+        "hear.aBattery": "Penghemat baterai mungkin menghentikan notifikasi",
+        "hear.aBatteryS1": "Buka Pengaturan, lalu Baterai, lalu Prayer Times Asia.",
+        "hear.aBatteryS2": "Pilih Tanpa batasan.",
     ]
 }
