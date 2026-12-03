@@ -62,8 +62,10 @@ class MoveSettingsTest {
         assertEquals(WakeUpTiming.SUNRISE_MINUS_30, prefs.wakeUp)
         assertEquals(setOf(Prayer.FAJR, Prayer.MAGHRIB, Prayer.ISHA), prefs.notifyPrayers)
         val back = MovedSettings.from(prefs)
-        assertEquals(moved, back)
-        assertEquals(moved, MovedSettings.fromCode(back.code))
+        // The tracker is on by default now, so an "on" choice is the default and is not sent.
+        val sent = moved.copy(trackerEnabled = null)
+        assertEquals(sent, back)
+        assertEquals(sent, MovedSettings.fromCode(back.code))
     }
 
     @Test fun sahurAlarmMoves() {

@@ -332,7 +332,7 @@ final class PrayerEngineTests: XCTestCase {
         XCTAssertTrue(prefs.hasOnboarded)
         XCTAssertTrue(prefs.use24Hour)
         XCTAssertEqual(prefs.musafirThresholdKm, 89)
-        XCTAssertFalse(prefs.trackerEnabled)
+        XCTAssertTrue(prefs.trackerEnabled)
         XCTAssertNil(prefs.wakeUp)
         XCTAssertNil(prefs.sahurAlarm)
         XCTAssertEqual(prefs.sahurDays, [.ramadan, .monThu])

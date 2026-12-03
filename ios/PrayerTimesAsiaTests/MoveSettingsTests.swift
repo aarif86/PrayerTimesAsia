@@ -47,8 +47,11 @@ final class MoveSettingsTests: XCTestCase {
         XCTAssertEqual(prefs.wakeUp, .sunriseMinus30)
         XCTAssertEqual(prefs.notifyPrayers, [.fajr, .maghrib, .isha])
         let back = MovedSettings(prefs)
-        XCTAssertEqual(back, moved)
-        XCTAssertEqual(MovedSettings(code: back.code), moved)
+        // The tracker is on by default now, so an "on" choice is the default and is not sent.
+        var sent = moved
+        sent.trackerEnabled = nil
+        XCTAssertEqual(back, sent)
+        XCTAssertEqual(MovedSettings(code: back.code), sent)
     }
 
     func testPrayerAlarmsMove() {

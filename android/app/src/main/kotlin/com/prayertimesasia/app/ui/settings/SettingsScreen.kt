@@ -521,6 +521,9 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
     }
+    Section(null, tr(R.string.settings_showSunnahSub)) {
+        SwitchRow(tr(R.string.settings_showSunnah), state.prefs.showSunnah) { on -> state.update { it.copy(showSunnah = on) } }
+    }
     Section(null) {
         LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
     }
@@ -642,9 +645,6 @@ private fun TrackerPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
-    }
-    Section(null, null) {
-        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
     }
 }
 

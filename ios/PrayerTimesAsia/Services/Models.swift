@@ -344,7 +344,7 @@ struct Preferences: Codable, Equatable, Sendable {
     var travelAsked = false
 
     // Prayer tracker (opt-in)
-    var trackerEnabled = false
+    var trackerEnabled = true
     /// "yyyy-MM-dd" (local date) → prayers marked as prayed.
     var prayedLog: [String: Set<Prayer>] = [:]
     /// Days excused (haid, illness, ...): they keep the streak alive.
