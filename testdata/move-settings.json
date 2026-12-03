@@ -114,6 +114,31 @@
         ]
       },
       "code": "PTA1.bc9BDoIwEIXhu7x1m7SjVpwzeAPDYhKqkBiRUiCGcHcjmxZ1-2Vm8s-MEWwVrtLHc3sDzyBDThvStgCv7iuopKd_Sgcwnj407Ubdr-60-czGIKO_Z0oERv-SSZLutTVgdFLVgkUhSpCpqdfOSyo65nlFdtM6lArdEOTxvVNsXyqXNw"
+    },
+    {
+      "name": "Sunnah switch and ticks, kept apart from the five prayers",
+      "settings": {
+        "v": 1,
+        "trackerEnabled": true,
+        "prayedLog": {
+          "2026-12-01": [
+            "fajr",
+            "dhuhr"
+          ]
+        },
+        "showSunnah": false,
+        "sunnahLog": {
+          "2026-12-01": [
+            "fajr-before",
+            "isha-after"
+          ],
+          "2026-12-02": [
+            "dhuhr-before",
+            "dhuhr-after"
+          ]
+        }
+      },
+      "code": "PTA1.dc2xCsIwFIXhdznzDTQZHLK7uTlKh1t7Y9SSyE1TkdJ3F6vQyfGH73BmTPCWMCqf76L7xN0gPfyoVQgP5Zf0h3yBn-EatzPWmcbCnxD4piD0sUZFuxBKzM9jTYkjfOChCKGs-XduOglZBYRriWw4jKJoaZPuI9eHjX7zZ5flDQ"
     }
   ]
 }
