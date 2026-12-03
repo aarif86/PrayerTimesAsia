@@ -185,6 +185,28 @@ final class PrayerEngineTests: XCTestCase {
         }
     }
 
+    func testMatchesFianzTimetables() {
+        let method = AsiaRegions.profile(for: "NZ")!.method
+        XCTAssertEqual(method.id, "fianz")
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Pacific/Auckland")!
+        let auckland = Coordinates(latitude: -36.8485, longitude: 174.7633)
+        let wellington = Coordinates(latitude: -41.2865, longitude: 174.7762)
+        let rows: [(Coordinates, Int, String)] = [
+            (auckland, 3, "05:51 21:08"), (auckland, 6, "05:59 18:44"), (auckland, 12, "04:04 22:28"),
+            (wellington, 3, "05:55 20:59"), (wellington, 6, "06:16 18:21"), (wellington, 12, "03:52 22:31"),
+        ]
+        for (at, month, row) in rows {
+            let day = PrayerEngine.compute(year: 2026, month: month, day: 15, at: at, method: method, asr: .standard)
+            for (prayer, hm) in zip([Prayer.fajr, Prayer.isha], row.split(separator: " ")) {
+                let parts = hm.split(separator: ":").map { Int($0)! }
+                let c = cal.dateComponents([.hour, .minute], from: day.times[prayer]!)
+                let diff = c.hour! * 60 + c.minute! - (parts[0] * 60 + parts[1])
+                XCTAssertTrue((-1...1).contains(diff), "\(at) \(month) \(prayer) \(diff)")
+            }
+        }
+    }
+
     func testMusafirStatus() {
         let rules = Musafir.Rules(school: .standard, thresholdKm: 81)
         let hanoi = Coordinates(latitude: 21.0278, longitude: 105.8342)

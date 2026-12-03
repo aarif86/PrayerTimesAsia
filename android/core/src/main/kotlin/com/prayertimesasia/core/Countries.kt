@@ -143,7 +143,7 @@ object Countries {
         CountryProfile("GY", "Guyana", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, null, null),
         CountryProfile("SR", "Suriname", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, null, null),
         CountryProfile("AU", "Australia", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, "Australian masjids publish their own timetables. The app uses the Muslim World League method.", HighLatitudeRule.ANGLE),
-        CountryProfile("NZ", "New Zealand", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, null, HighLatitudeRule.ANGLE),
+        CountryProfile("NZ", "New Zealand", "fianz", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.AUTHORITY, "FIANZ, the Federation of Islamic Associations of New Zealand", "FIANZ publishes timetables for 20 cities and uses different angles across the country. The app uses the angles of the FIANZ city nearest to you.", null),
         CountryProfile("FJ", "Fiji", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, null, null),
         CountryProfile("PG", "Papua New Guinea", "mwl", AsrSchool.STANDARD, NamingStyle.INTERNATIONAL, TimesSource.STANDARD, null, null, null),
     )

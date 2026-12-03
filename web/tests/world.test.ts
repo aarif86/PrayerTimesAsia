@@ -3,6 +3,7 @@ import { compute } from '../src/core/engine'
 import { METHODS, methodWithId, withHighLatitude } from '../src/core/methods'
 import { countryForTimeZone, methodHere, PROFILES, profileFor, profileMethod, sourceSummary, timeZoneForPlace } from '../src/core/regions'
 import { searchCities } from '../src/services/cities'
+import fianz from '../../testdata/fianz-2026.json'
 import { bruneiFeed, officialSourceFor, officialSummary, parseLondon } from '../src/core/official'
 
 /** The worldwide country table (data/countries.json): authority first, standard method only as a fallback. */
@@ -101,6 +102,34 @@ describe('Countries worldwide', () => {
       })
     }
     expect(profileFor('FR')).toMatchObject({ methodID: 'gmp', source: 'authority', asr: 'standard' })
+  })
+
+  it('matches the FIANZ timetables across New Zealand with each city\'s own angles', () => {
+    // fianz.com/prayer-times, read 3 Dec 2026, February to December 2026 (testdata/fianz-2026.json).
+    const method = profileMethod(profileFor('NZ')!)
+    expect(method.id).toBe('fianz')
+    const where: Record<string, [number, number]> = {
+      Auckland: [-36.8485, 174.7633], Hamilton: [-37.787, 175.279], Napier: [-39.4928, 176.912],
+      'Palmerston North': [-40.3523, 175.6082], Nelson: [-41.2706, 173.284], Wellington: [-41.2865, 174.7762],
+      Christchurch: [-43.5321, 172.6362], Dunedin: [-45.8788, 170.5028], Invercargill: [-46.4132, 168.3538],
+    }
+    const close = ['Auckland', 'Hamilton', 'Napier', 'Palmerston North', 'Nelson', 'Wellington']
+    const minutesIn = (ms: number) => {
+      const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms))
+      return Number(p[0].value) * 60 + Number(p[2].value)
+    }
+    const cities = (fianz as { cities: Record<string, Record<string, string[]>> }).cities
+    for (const [city, [latitude, longitude]] of Object.entries(where)) {
+      const limit = close.includes(city) ? 1 : 4
+      for (const [date, row] of Object.entries(cities[city])) {
+        const [y, m, d] = date.split('-').map(Number)
+        const day = compute(y, m, d, { latitude, longitude }, method, 'standard')
+        for (const [i, k] of (['fajr', 'isha'] as const).entries()) {
+          const [h, mm] = row[i === 0 ? 0 : 5].split(':').map(Number)
+          expect(Math.abs(minutesIn(day.times[k]) - (h * 60 + mm)), `${city} ${date} ${k}`).toBeLessThanOrEqual(limit)
+        }
+      }
+    }
   })
 
   it('matches the Kazakhstan board formula in Almaty and, with its northern minutes, in Astana', () => {

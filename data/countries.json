@@ -3035,11 +3035,12 @@
   {
    "code": "NZ",
    "name": "New Zealand",
-   "method": "mwl",
+   "method": "fianz",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "highLatitude": "angle",
+   "source": "authority",
+   "authority": "FIANZ, the Federation of Islamic Associations of New Zealand",
+   "note": "FIANZ publishes timetables for 20 cities and uses different angles across the country. The app uses the angles of the FIANZ city nearest to you.",
    "zones": [
     "Pacific/Auckland"
    ],
@@ -3062,7 +3063,8 @@
      -43.5321,
      172.6362
     ]
-   ]
+   ],
+   "authorityUrl": "https://fianz.com/prayer-times/"
   },
   {
    "code": "FJ",

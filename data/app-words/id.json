@@ -1307,6 +1307,7 @@
   "method.note.moonsighting": "Dibuat untuk negara di utara. Subuh dan Isya mengikuti musim sehingga malam musim panas tetap dapat dijalani. Umum dipakai di Inggris, Irlandia dan Amerika Utara.",
   "method.note.uoif": "Sudut 12° yang dipakai Musulmans de France (dahulu UOIF). Subuh lebih lambat dan Isya lebih awal dibanding kebanyakan metode.",
   "method.note.gmp": "Metode Grande Mosquée de Paris, dicocokkan dengan jadwal waktu Paris 2026 yang diterbitkannya. Subuh mengikuti musim dan tidak pernah lebih awal dari 18°, Isya 90 menit setelah matahari terbenam, 5 menit ditambahkan pada tengah hari dan 3 menit setelah matahari terbenam, dan Asar pada satu panjang bayangan.",
+  "method.note.fianz": "Metode FIANZ, Federasi Asosiasi Islam Selandia Baru, dicocokkan dengan jadwal waktu 2026 yang diterbitkannya. Subuh dan Isya memakai sudut kota FIANZ yang terdekat, 18° di sekitar Auckland dan Hamilton, 17° di sebagian besar bagian tengah Pulau Utara, dan sekitar 16° dan 15° dari Wellington ke selatan. Zuhur pada tengah hari dan Asar pada satu panjang bayangan.",
   "method.note.russia": "Dewan Rohani Muslim Rusia.",
   "method.note.algeria": "Metode Kementerian Urusan Agama dan Wakaf Aljazair.",
   "method.note.tunisia": "Metode Kementerian Urusan Agama Tunisia.",

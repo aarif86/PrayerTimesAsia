@@ -154,6 +154,6 @@ A nearby masjid's own timetable (data/mosques.json) still comes before all of th
 | Guyana | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Suriname | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Australia | Standard method | Muslim World League | Shafi'i | angle | Australian masjids publish their own timetables. The app uses the Muslim World League method. |
-| New Zealand | Standard method | Muslim World League | Shafi'i | angle |  |
+| New Zealand | FIANZ, the Federation of Islamic Associations of New Zealand (authority's own method) | FIANZ New Zealand | Shafi'i | method's own | FIANZ publishes timetables for 20 cities and uses different angles across the country. The app uses the angles of the FIANZ city nearest to you. |
 | Fiji | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Papua New Guinea | Standard method | Muslim World League | Shafi'i | method's own |  |

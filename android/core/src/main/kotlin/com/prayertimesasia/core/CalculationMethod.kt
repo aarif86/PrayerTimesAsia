@@ -44,7 +44,20 @@ data class CalculationMethod(
     val highLatitude: HighLatitudeRule = HighLatitudeRule.FALLBACK,
     /** Replaces [offsets] for these prayers at or north of [NORTH_FROM_LATITUDE] (the Kazakhstan board's own rule). */
     val northOffsets: Map<Prayer, Double> = emptyMap(),
+    /**
+     * Fajr and Isha angles that change with place: [latitude, longitude, fajr, isha] for each city of the
+     * authority's timetable. The nearest one replaces fajrAngle and ishaAngle (FIANZ uses different angles across New Zealand).
+     */
+    val nearestAngles: List<List<Double>> = emptyList(),
 ) {
+    /** The method with the angles of the nearest city in [nearestAngles]. Same as localAngles() in the web engine. */
+    fun localAngles(lat: Double, lng: Double): CalculationMethod {
+        if (nearestAngles.isEmpty()) return this
+        val k = kotlin.math.cos(lat * Math.PI / 180)
+        val best = nearestAngles.minByOrNull { r -> (r[0] - lat) * (r[0] - lat) + (r[1] - lng) * k * (r[1] - lng) * k }!!
+        return copy(fajrAngle = best[2], ishaAngle = best[3])
+    }
+
     /** The same method with another high-latitude rule (a country's own, see Countries.kt). */
     fun withHighLatitude(rule: HighLatitudeRule?): CalculationMethod =
         if (rule == null || rule == highLatitude) this else copy(highLatitude = rule)
@@ -146,6 +159,32 @@ data class CalculationMethod(
             "The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.",
             HighLatitudeRule.MOONSIGHTING)
 
+        val FIANZ = CalculationMethod(
+            "fianz", "FIANZ · New Zealand", "FIANZ", 18.0, 18.0, null, null, null, emptyMap(), false,
+            "The method of FIANZ, the Federation of Islamic Associations of New Zealand, fitted on its published 2026 timetables. Fajr and Isha use the angles of the nearest FIANZ city, 18° around Auckland and Hamilton, 17° in much of the central North Island, and about 16° and 15° from Wellington south. Dhuhr at noon and Asr at one shadow length.",
+            nearestAngles = listOf(
+                listOf(-35.7251, 174.3237, 18.0, 18.0), // Whangarei
+                listOf(-36.8485, 174.7633, 18.0, 18.0), // Auckland
+                listOf(-37.6878, 176.1651, 17.0, 16.5), // Tauranga
+                listOf(-37.787, 175.279, 18.0, 18.0), // Hamilton
+                listOf(-38.1368, 176.2497, 17.0, 17.0), // Rotorua
+                listOf(-38.6857, 176.0702, 17.0, 17.0), // Taupo
+                listOf(-39.0556, 174.0752, 17.0, 17.0), // New Plymouth
+                listOf(-39.4928, 176.912, 16.0, 15.0), // Napier
+                listOf(-39.5917, 174.2833, 17.0, 17.0), // Hawera
+                listOf(-39.6764, 175.7975, 17.0, 17.0), // Taihape
+                listOf(-40.3523, 175.6082, 17.0, 17.0), // Palmerston North
+                listOf(-40.9597, 175.6575, 17.0, 17.0), // Masterton
+                listOf(-41.2706, 173.284, 16.0, 15.0), // Nelson
+                listOf(-41.2865, 174.7762, 16.0, 15.0), // Wellington
+                listOf(-41.5134, 173.9612, 15.5, 15.0), // Blenheim
+                listOf(-43.5321, 172.6362, 16.0, 15.0), // Christchurch
+                listOf(-45.0312, 168.6626, 16.0, 15.0), // Queenstown
+                listOf(-45.8788, 170.5028, 16.0, 15.0), // Dunedin
+                listOf(-46.0988, 168.9456, 16.0, 15.0), // Gore
+                listOf(-46.4132, 168.3538, 16.0, 15.0), // Invercargill
+            ))
+
         val RUSSIA = CalculationMethod(
             "russia", "Muslims of Russia", "Russia", 16.0, 15.0, null, null, null, emptyMap(), false,
             "The Spiritual Administration of Muslims of Russia.", HighLatitudeRule.ANGLE)
@@ -198,7 +237,7 @@ data class CalculationMethod(
 
         val all: List<CalculationMethod> = listOf(
             MUIS, JAKIM, KEMENAG, SOUTHEAST_ASIA, MWL, KARACHI, UMM_AL_QURA, DUBAI, QATAR, KUWAIT, TURKEY, TEHRAN, EGYPTIAN,
-            ISNA, MOONSIGHTING, UOIF, GRANDE_MOSQUEE_PARIS, RUSSIA, ALGERIA, TUNISIA, MOROCCO, JORDAN, IC_BIH, KMSH, QMDB, MUFTIYAT_KG,
+            ISNA, MOONSIGHTING, UOIF, GRANDE_MOSQUEE_PARIS, FIANZ, RUSSIA, ALGERIA, TUNISIA, MOROCCO, JORDAN, IC_BIH, KMSH, QMDB, MUFTIYAT_KG,
         )
 
         fun withId(id: String?): CalculationMethod? = all.firstOrNull { it.id == id } ?: custom(id)

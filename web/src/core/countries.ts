@@ -157,7 +157,7 @@ export const COUNTRY_ROWS: CountryRow[] = [
   { code: "GY", name: "Guyana", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard" },
   { code: "SR", name: "Suriname", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard" },
   { code: "AU", name: "Australia", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard", note: "Australian masjids publish their own timetables. The app uses the Muslim World League method.", highLatitude: "angle" },
-  { code: "NZ", name: "New Zealand", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard", highLatitude: "angle" },
+  { code: "NZ", name: "New Zealand", methodID: "fianz", asr: "standard", naming: "arabic", source: "authority", authority: "FIANZ, the Federation of Islamic Associations of New Zealand", note: "FIANZ publishes timetables for 20 cities and uses different angles across the country. The app uses the angles of the FIANZ city nearest to you." },
   { code: "FJ", name: "Fiji", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard" },
   { code: "PG", name: "Papua New Guinea", methodID: "mwl", asr: "standard", naming: "arabic", source: "standard" },
 ]

@@ -32,6 +32,12 @@ export interface CalculationMethod {
    * 'moonsighting' is the Moonsighting Committee's seasonal rule.
    */
   highLatitude: HighLatitudeRule
+  /**
+   * Fajr and Isha angles that change with place: [latitude, longitude, fajr, isha]
+   * for each city of the authority's timetable. The nearest one replaces
+   * fajrAngle and ishaAngle (FIANZ uses different angles across New Zealand).
+   */
+  nearestAngles?: [number, number, number, number][]
 }
 
 /** Latitude from which a method's northOffsets apply. */
@@ -145,6 +151,33 @@ export const METHODS = {
     offsets: { sunrise: -1, dhuhr: 5, maghrib: 3 }, matchesOfficialTable: false, highLatitude: 'moonsighting',
     note: "The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.",
   }),
+  fianz: M({
+    id: 'fianz', name: 'FIANZ · New Zealand', shortName: 'FIANZ', fajrAngle: 18, ishaAngle: 18,
+    offsets: {}, matchesOfficialTable: false,
+    nearestAngles: [
+      [-35.7251, 174.3237, 18, 18], // Whangarei
+      [-36.8485, 174.7633, 18, 18], // Auckland
+      [-37.6878, 176.1651, 17, 16.5], // Tauranga
+      [-37.787, 175.279, 18, 18], // Hamilton
+      [-38.1368, 176.2497, 17, 17], // Rotorua
+      [-38.6857, 176.0702, 17, 17], // Taupo
+      [-39.0556, 174.0752, 17, 17], // New Plymouth
+      [-39.4928, 176.912, 16, 15], // Napier
+      [-39.5917, 174.2833, 17, 17], // Hawera
+      [-39.6764, 175.7975, 17, 17], // Taihape
+      [-40.3523, 175.6082, 17, 17], // Palmerston North
+      [-40.9597, 175.6575, 17, 17], // Masterton
+      [-41.2706, 173.284, 16, 15], // Nelson
+      [-41.2865, 174.7762, 16, 15], // Wellington
+      [-41.5134, 173.9612, 15.5, 15], // Blenheim
+      [-43.5321, 172.6362, 16, 15], // Christchurch
+      [-45.0312, 168.6626, 16, 15], // Queenstown
+      [-45.8788, 170.5028, 16, 15], // Dunedin
+      [-46.0988, 168.9456, 16, 15], // Gore
+      [-46.4132, 168.3538, 16, 15], // Invercargill
+    ],
+    note: "The method of FIANZ, the Federation of Islamic Associations of New Zealand, fitted on its published 2026 timetables. Fajr and Isha use the angles of the nearest FIANZ city, 18° around Auckland and Hamilton, 17° in much of the central North Island, and about 16° and 15° from Wellington south. Dhuhr at noon and Asr at one shadow length.",
+  }),
   russia: M({
     id: 'russia', name: 'Muslims of Russia', shortName: 'Russia', fajrAngle: 16, ishaAngle: 15,
     offsets: {}, matchesOfficialTable: false, highLatitude: 'angle',
@@ -196,7 +229,7 @@ export const METHODS = {
 export const ALL_METHODS: CalculationMethod[] = [
   METHODS.muis, METHODS.jakim, METHODS.kemenag, METHODS.sea, METHODS.mwl, METHODS.karachi,
   METHODS.ummalqura, METHODS.dubai, METHODS.qatar, METHODS.kuwait, METHODS.diyanet, METHODS.tehran, METHODS.egyptian,
-  METHODS.isna, METHODS.moonsighting, METHODS.uoif, METHODS.gmp, METHODS.russia, METHODS.algeria, METHODS.tunisia, METHODS.morocco,
+  METHODS.isna, METHODS.moonsighting, METHODS.uoif, METHODS.gmp, METHODS.fianz, METHODS.russia, METHODS.algeria, METHODS.tunisia, METHODS.morocco,
   METHODS.jordan, METHODS.icbih, METHODS.kmsh, METHODS.qmdb, METHODS.muftiyatkg,
 ]
 

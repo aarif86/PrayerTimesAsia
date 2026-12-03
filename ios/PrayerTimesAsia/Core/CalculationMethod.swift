@@ -25,9 +25,9 @@ struct CalculationMethod: Identifiable, Hashable, Sendable {
     let name: String
     /// Short label for chips, e.g. "MUIS".
     let shortName: String
-    let fajrAngle: Double
+    var fajrAngle: Double
     /// Sun depression for Isha. Nil when Isha is a fixed interval after Maghrib.
-    let ishaAngle: Double?
+    var ishaAngle: Double?
     /// Minutes after Maghrib, used instead of `ishaAngle` (Umm al-Qura, Qatar).
     let ishaInterval: Double?
     /// Ramadan override for `ishaInterval` (Umm al-Qura uses 120).
@@ -45,6 +45,25 @@ struct CalculationMethod: Identifiable, Hashable, Sendable {
     var highLatitude: HighLatitudeRule = .fallback
     /// Replaces `offsets` for these prayers at or north of `northFromLatitude` (the Kazakhstan board's own rule).
     var northOffsets: [Prayer: Double] = [:]
+    /// Fajr and Isha angles that change with place: [latitude, longitude, fajr, isha] for each city of the
+    /// authority's timetable. The nearest one replaces fajrAngle and ishaAngle (FIANZ uses different angles across New Zealand).
+    var nearestAngles: [[Double]] = []
+
+    /// The method with the angles of the nearest city in nearestAngles. Same as localAngles() in the web engine.
+    func localAngles(latitude lat: Double, longitude lng: Double) -> CalculationMethod {
+        guard !nearestAngles.isEmpty else { return self }
+        let k = cos(lat * .pi / 180)
+        var best = nearestAngles[0]
+        var bestD = Double.infinity
+        for row in nearestAngles {
+            let d = (row[0] - lat) * (row[0] - lat) + (row[1] - lng) * k * (row[1] - lng) * k
+            if d < bestD { bestD = d; best = row }
+        }
+        var copy = self
+        copy.fajrAngle = best[2]
+        copy.ishaAngle = best[3]
+        return copy
+    }
     static let northFromLatitude = 48.0
 
     /// The same method with another high-latitude rule.
@@ -175,6 +194,34 @@ extension CalculationMethod {
         note: W("method.note.gmp"),
         highLatitude: .moonsighting)
 
+    static let fianz = CalculationMethod(
+        id: "fianz", name: "FIANZ · New Zealand", shortName: "FIANZ",
+        fajrAngle: 18, ishaAngle: 18, ishaInterval: nil, ramadanIshaInterval: nil, maghribAngle: nil,
+        offsets: [:], matchesOfficialTable: false,
+        note: W("method.note.fianz"),
+        nearestAngles: [
+            [-35.7251, 174.3237, 18.0, 18.0], // Whangarei
+            [-36.8485, 174.7633, 18.0, 18.0], // Auckland
+            [-37.6878, 176.1651, 17.0, 16.5], // Tauranga
+            [-37.787, 175.279, 18.0, 18.0], // Hamilton
+            [-38.1368, 176.2497, 17.0, 17.0], // Rotorua
+            [-38.6857, 176.0702, 17.0, 17.0], // Taupo
+            [-39.0556, 174.0752, 17.0, 17.0], // New Plymouth
+            [-39.4928, 176.912, 16.0, 15.0], // Napier
+            [-39.5917, 174.2833, 17.0, 17.0], // Hawera
+            [-39.6764, 175.7975, 17.0, 17.0], // Taihape
+            [-40.3523, 175.6082, 17.0, 17.0], // Palmerston North
+            [-40.9597, 175.6575, 17.0, 17.0], // Masterton
+            [-41.2706, 173.284, 16.0, 15.0], // Nelson
+            [-41.2865, 174.7762, 16.0, 15.0], // Wellington
+            [-41.5134, 173.9612, 15.5, 15.0], // Blenheim
+            [-43.5321, 172.6362, 16.0, 15.0], // Christchurch
+            [-45.0312, 168.6626, 16.0, 15.0], // Queenstown
+            [-45.8788, 170.5028, 16.0, 15.0], // Dunedin
+            [-46.0988, 168.9456, 16.0, 15.0], // Gore
+            [-46.4132, 168.3538, 16.0, 15.0], // Invercargill
+        ])
+
     static let russia = CalculationMethod(
         id: "russia", name: "Muslims of Russia", shortName: "Russia",
         fajrAngle: 16, ishaAngle: 15, ishaInterval: nil, ramadanIshaInterval: nil, maghribAngle: nil,
@@ -235,7 +282,7 @@ extension CalculationMethod {
     static let all: [CalculationMethod] = [
         .muis, .jakim, .kemenag, .southeastAsia, .mwl, .karachi,
         .ummAlQura, .dubai, .qatar, .kuwait, .turkey, .tehran, .egyptian,
-        .isna, .moonsighting, .uoif, .grandeMosqueeParis, .russia, .algeria, .tunisia, .morocco, .jordan, .icBih, .kmsh, .qmdb, .muftiyatKg,
+        .isna, .moonsighting, .uoif, .grandeMosqueeParis, .fianz, .russia, .algeria, .tunisia, .morocco, .jordan, .icBih, .kmsh, .qmdb, .muftiyatKg,
     ]
 
     static func with(id: String) -> CalculationMethod? { all.first { $0.id == id } ?? custom(id: id) }

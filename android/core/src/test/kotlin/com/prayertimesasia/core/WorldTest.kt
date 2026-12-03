@@ -78,6 +78,30 @@ class WorldTest {
         }
     }
 
+    /** fianz.com/prayer-times, 2026 timetables. Fajr and Isha use the angles of the nearest FIANZ city. */
+    @Test fun matchesFianzTimetables() {
+        val profile = AsiaRegions.profile("NZ")!!
+        assertEquals("fianz", profile.method.id)
+        val nz = ZoneId.of("Pacific/Auckland")
+        val rows = listOf(
+            Triple(Coordinates(-36.8485, 174.7633), Triple(2026, 3, 15), "05:51 21:08"),
+            Triple(Coordinates(-36.8485, 174.7633), Triple(2026, 6, 15), "05:59 18:44"),
+            Triple(Coordinates(-36.8485, 174.7633), Triple(2026, 12, 15), "04:04 22:28"),
+            Triple(Coordinates(-41.2865, 174.7762), Triple(2026, 3, 15), "05:55 20:59"),
+            Triple(Coordinates(-41.2865, 174.7762), Triple(2026, 6, 15), "06:16 18:21"),
+            Triple(Coordinates(-41.2865, 174.7762), Triple(2026, 12, 15), "03:52 22:31"),
+        )
+        for ((at, date, row) in rows) {
+            val day = PrayerEngine.compute(date.first, date.second, date.third, at, profile.method, AsrSchool.STANDARD)
+            for ((prayer, hm) in listOf(Prayer.FAJR, Prayer.ISHA).zip(row.split(" "))) {
+                val z = day.time(prayer).atZone(nz)
+                val (h, m) = hm.split(":").map { it.toInt() }
+                val diff = z.hour * 60 + z.minute - (h * 60 + m)
+                assertTrue("$at $date $prayer: $diff min off", diff in -1..1)
+            }
+        }
+    }
+
     @Test fun sourceLinesHaveNoColonsOrDashes() {
         for (p in AsiaRegions.profiles) for (pinned in listOf(false, true)) for (short in listOf(false, true)) {
             val text = p.sourceSummary(p.method, pinned, short)
