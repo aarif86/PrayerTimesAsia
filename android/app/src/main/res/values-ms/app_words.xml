@@ -1853,6 +1853,21 @@
     <string name="rug_woven" formatted="false">{n} peratus ditenun</string>
     <string name="rug_progressLabel" formatted="false">Kemajuan permaidani</string>
     <string name="rug_help" formatted="false">Setiap solat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Solat yang tertinggal tidak merungkai tenunan.</string>
+    <string name="rug_tapToSee" formatted="false">Ketik permaidani untuk melihatnya besar</string>
+    <string name="rug_previewShare" formatted="false">Pratonton dan kongsi</string>
+    <string name="rug_viewSwitch" formatted="false">Apa yang dipaparkan</string>
+    <string name="rug_viewWoven" formatted="false">Setakat ini</string>
+    <string name="rug_viewFinished" formatted="false">Permaidani siap</string>
+    <string name="rug_previewTag" formatted="false">Pratonton</string>
+    <string name="rug_previewNote" formatted="false">Beginilah rupa permaidani anda apabila siap.</string>
+    <string name="rug_wovenNote" formatted="false">Inilah yang telah anda tenun setakat ini.</string>
+    <string name="share_previewButton" formatted="false">Kongsi pratonton</string>
+    <string name="shareCard_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="shareCard_prevHead1" formatted="false">Saya sedang menenun yang ini</string>
+    <string name="shareCard_prevHead2" formatted="false">Satu solat demi satu solat</string>
+    <string name="shareCard_prevHead3" formatted="false">Tidak lama lagi di rak saya</string>
+    <string name="shareCard_captionPreview" formatted="false">Saya sedang menenun permaidani ini. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_titlePreview" formatted="false">Kongsi pratonton</string>
     <string name="rug_collection" formatted="false">Koleksi anda</string>
     <string name="rug_firstOne" formatted="false">Siapkan permaidani pertama anda dan ia disimpan di sini, peribadi dalam peranti ini.</string>
     <string name="rug_locked" formatted="false">Akan datang</string>

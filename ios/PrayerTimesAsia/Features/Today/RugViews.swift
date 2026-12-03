@@ -7,6 +7,8 @@ struct RugImage: View {
     let rug: RugInfo
     var fraction: Double = 1
     var locked = false
+    /// A thin gold glow where the weaving has reached, so you can see what you are earning.
+    var edge = false
 
     private var picture: UIImage? {
         guard let path = Bundle.main.path(forResource: rug.resource, ofType: "webp") else { return nil }
@@ -19,12 +21,22 @@ struct RugImage: View {
             if let picture {
                 let base = Image(uiImage: picture).resizable().aspectRatio(660.0 / 1004.0, contentMode: .fit)
                 ZStack {
-                    base.saturation(0).opacity(locked ? 0.35 : 0.5)
+                    // The unwoven part is a dim ghost you can still read. Locked rugs stay a quiet grey.
+                    base.saturation(locked ? 0 : 0.2).brightness(locked ? 0 : -0.3).opacity(locked ? 0.35 : 0.9)
                     if !locked && f > 0 {
                         base.mask(alignment: .bottom) {
                             GeometryReader { geo in
                                 Rectangle().frame(height: geo.size.height * f).frame(maxHeight: .infinity, alignment: .bottom)
                             }
+                        }
+                    }
+                    if edge && !locked && f > 0 && f < 1 {
+                        GeometryReader { geo in
+                            Rectangle()
+                                .fill(Color(red: 1.0, green: 0.91, blue: 0.66))
+                                .frame(width: geo.size.width, height: 3)
+                                .shadow(color: Color(red: 0.9, green: 0.72, blue: 0.35), radius: 6)
+                                .position(x: geo.size.width / 2, y: geo.size.height * (1 - f))
                         }
                     }
                 }
@@ -41,19 +53,45 @@ struct RugImage: View {
 struct RugViewer: View {
     let rug: RugInfo
     var year: String?
+    /// How much is woven. Under 1 means the rug is still in progress: the viewer shows the finished rug as a
+    /// preview, with a switch to see what is woven so far.
+    var fraction: Double = 1
     @Environment(\.dismiss) private var dismiss
     @State private var sharing = false
+    @State private var showWoven = false
+
+    private var inProgress: Bool { fraction < 1 }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Color.black.opacity(0.92).ignoresSafeArea()
             VStack(spacing: 14) {
-                RugImage(rug: rug).frame(maxWidth: 360)
+                RugImage(rug: rug, fraction: inProgress && showWoven ? fraction : 1, edge: inProgress && showWoven)
+                    .frame(maxWidth: 360)
+                    .overlay(alignment: .topLeading) {
+                        if inProgress && !showWoven {
+                            Text(W("rug.previewTag").uppercased())
+                                .font(.caption2.weight(.heavy)).foregroundStyle(.black)
+                                .padding(.horizontal, 9).padding(.vertical, 3)
+                                .background(Theme.accent, in: Capsule())
+                                .padding(10)
+                        }
+                    }
                 Text(rug.name).font(.title3.bold()).foregroundStyle(.white)
+                if inProgress {
+                    Text(W(showWoven ? "rug.wovenNote" : "rug.previewNote")).font(.subheadline).foregroundStyle(.white.opacity(0.7))
+                        .multilineTextAlignment(.center)
+                    Picker(W("rug.viewSwitch"), selection: $showWoven) {
+                        Text(W("rug.viewWoven")).tag(true)
+                        Text(W("rug.viewFinished")).tag(false)
+                    }
+                    .pickerStyle(.segmented).frame(maxWidth: 320)
+                    .environment(\.colorScheme, .dark)
+                }
                 if let year { Text(W("rug.ramadanYear", ["year": year])).font(.subheadline).foregroundStyle(.white.opacity(0.7)) }
                 // Share my rug is always there on a finished everyday rug. The Ramadan sanctuary rugs have no card yet.
                 if year == nil, ShareCardData.info(for: rug.id) != nil {
-                    Button { sharing = true } label: { Label(W("share.button"), systemImage: "square.and.arrow.up") }
+                    Button { sharing = true } label: { Label(W(inProgress ? "share.previewButton" : "share.button"), systemImage: "square.and.arrow.up") }
                         .buttonStyle(.borderedProminent).tint(Theme.accent)
                         .padding(.top, 4)
                 }
@@ -68,7 +106,7 @@ struct RugViewer: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { dismiss() }
-        .sheet(isPresented: $sharing) { ShareRugSheet(rug: rug) }
+        .sheet(isPresented: $sharing) { ShareRugSheet(rug: rug, preview: inProgress) }
     }
 }
 
@@ -81,7 +119,7 @@ struct EarnedRug: Identifiable {
 
 struct RugSections: View {
     @Environment(AppModel.self) private var model
-    @State private var viewing: (rug: RugInfo, year: String?)?
+    @State private var viewing: (rug: RugInfo, year: String?, fraction: Double)?
 
     private var order: [RugInfo] { Rugs.order(RugCatalog.all, country: model.rugCountry) }
 
@@ -100,19 +138,28 @@ struct RugSections: View {
             }
             if let current {
                 Section {
-                    HStack(alignment: .top, spacing: 14) {
-                        RugImage(rug: current, fraction: progress.fraction).frame(width: 104)
-                        VStack(alignment: .leading, spacing: 5) {
+                    VStack(spacing: 10) {
+                        Button { viewing = (current, nil, progress.fraction) } label: {
+                            RugImage(rug: current, fraction: progress.fraction, edge: true).frame(width: 200)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(W("rug.tapToSee"))
+                        VStack(spacing: 5) {
                             Text(W("rug.yours")).font(.headline)
                             Text(current.name).font(.title3.bold())
                             Text(W("rug.woven", ["n": Int((progress.fraction * 100).rounded())])).font(.caption).foregroundStyle(.secondary)
                             ProgressView(value: progress.fraction).tint(Theme.accent)
                                 .accessibilityLabel(W("rug.progressLabel"))
-                            Text(W("rug.help")).font(.caption).foregroundStyle(.secondary)
+                            Text(W("rug.help")).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         }
+                        .accessibilityElement(children: .combine)
+                        Button { viewing = (current, nil, progress.fraction) } label: {
+                            Text(W("rug.previewShare")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered).tint(Theme.accent)
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
-                    .accessibilityElement(children: .combine)
                 }
                 Section {
                     if progress.finished == 0 && won.isEmpty {
@@ -138,14 +185,14 @@ struct RugSections: View {
             }
         }
         .fullScreenCover(isPresented: Binding(get: { viewing != nil }, set: { if !$0 { viewing = nil } })) {
-            if let v = viewing { RugViewer(rug: v.rug, year: v.year) }
+            if let v = viewing { RugViewer(rug: v.rug, year: v.year, fraction: v.fraction) }
         }
         // On the last day of Ramadan the rug is unlocked as the tracker opens, and again when a tick makes it count.
         .task(id: model.ramadanRug) { model.settleRamadanRug() }
     }
 
     private func shelfItem(_ r: RugInfo, label: String?, year: String? = nil) -> some View {
-        Button { viewing = (r, year) } label: {
+        Button { viewing = (r, year, 1) } label: {
             VStack(spacing: 4) {
                 RugImage(rug: r)
                 Text(r.name).font(.caption2).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
@@ -164,7 +211,7 @@ struct RugSections: View {
             Text(W("rug.ramadanTitle")).font(.headline)
             if let earned {
                 HStack(alignment: .top, spacing: 14) {
-                    Button { viewing = (earned, s.year) } label: { RugImage(rug: earned).frame(width: 104) }.buttonStyle(.plain)
+                    Button { viewing = (earned, s.year, 1) } label: { RugImage(rug: earned).frame(width: 104) }.buttonStyle(.plain)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(earned.name).font(.title3.bold())
                         Text(W("rug.ramadanEarned")).font(.caption).foregroundStyle(.secondary)
