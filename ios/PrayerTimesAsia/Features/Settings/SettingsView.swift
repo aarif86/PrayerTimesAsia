@@ -663,12 +663,19 @@ private struct LanguagePage: View {
 private struct LockScreenPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    /// Plain notice shown before iOS asks for "Always" location.
+    @State private var showTravelNotice = false
 
     var body: some View {
         @Bindable var model = model
+        let followBinding = Binding<Bool>(
+            get: { model.prefs.followTravel },
+            set: { on in
+                if on && !model.location.hasAlways { showTravelNotice = true } else { model.prefs.followTravel = on }
+            })
         Form {
             Section {
-                Toggle(isOn: $model.prefs.followTravel) {
+                Toggle(isOn: followBinding) {
                     Text(W("travel.followTitle"))
                     Text(W("travel.followSub"))
                 }
@@ -680,6 +687,12 @@ private struct LockScreenPage: View {
                 }
             } footer: {
                 Text(W("travel.followRecommend"))
+            }
+            .alert(W("travel.followTitle"), isPresented: $showTravelNotice) {
+                Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
+                Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
+            } message: {
+                Text(W("travel.iphoneDisclosure"))
             }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {

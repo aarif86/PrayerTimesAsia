@@ -1906,10 +1906,13 @@
     <string name="feedback_replySub" formatted="false">Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.</string>
     <string name="feedback_goesToForm" formatted="false">The next page asks for your email so we can thank you. Every note is read by a real person.</string>
     <string name="travel_followTitle" formatted="false">Follow me when I travel</string>
-    <string name="travel_followSub" formatted="false">Updates your widgets, alarms and city when you cross a border or move to a new town, even if the app is closed. Your location stays on your phone and is never sent anywhere.</string>
+    <string name="travel_followSub" formatted="false">Your exact location stays on your phone. Only the city and country may be counted anonymously, and you can switch that off in Settings.</string>
     <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
     <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
     <string name="travel_openSettings" formatted="false">Open Settings</string>
+    <string name="travel_iphoneDisclosure" formatted="false">Prayer Times Asia uses your location in the background, even when the app is closed, to notice when you move to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your exact location stays on your phone and is not sent to us. Next, your iPhone will ask about location. Please choose Always Allow. You can switch this off at any time.</string>
+    <string name="travel_iphoneDisclosureYes" formatted="false">Turn on</string>
+    <string name="travel_iphoneDisclosureNo" formatted="false">Not now</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
     <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
     <string name="sunnah_before" formatted="false">Before {n}</string>

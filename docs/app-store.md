@@ -161,7 +161,7 @@ Moved to [store-listings/en.md](store-listings/en.md),
 - Only if someone submits: *User Content → Photos* and *Other User Content* (a
   mosque timetable photo and what they type), purpose App Functionality.
 
-Precise location is used on-device only. Network requests: official timetables (year,
+Precise location is used on-device only, including the optional "Follow me when I travel" switch (off by default), which asks for Always location so iOS can wake the app on a big move (significant-change monitoring, no background location mode). Nothing about it changes the App Privacy answers above because the coordinates never leave the phone and no trail is stored; Apple counts data as collected only when it leaves the device. The Coarse Location row (city and country, with the anonymous counts) stays as it is. Network requests: official timetables (year,
 JAKIM zone code or Kemenag regency name), data/mosques.json, config/analytics.json,
 Apple Maps search, the anonymous counts, and voluntary submissions. No analytics or
 crash SDKs (the counts are a plain HTTPS request). Privacy policy URL:
@@ -191,6 +191,8 @@ Notes (paste as is):
 Prayer Times Asia shows the five daily Muslim prayer times and the qibla (direction of Makkah) for Asia. It is free, has no account, no ads and no in-app purchases.
 
 Location: the app asks for location while in use, to pick the official timetable for the user's country and zone (MUIS in Singapore, JAKIM in Malaysia) and to point the qibla compass. Times are worked out or looked up on the device; exact coordinates are never sent anywhere. If location is declined, the user can pick a city from the list.
+
+Optional Always location: in Settings, Home and Lock Screen, the switch "Follow me when I travel" is off by default. Only when the user turns it on, a plain notice explains the use and iOS then asks for Always. The app uses significant-change monitoring so that, after a big move (about 500 m or a new town), the widgets, alarms and city are updated and a quiet notice says Welcome to the new country. It does not track a route, keeps no trail and sends no coordinates anywhere. To test: Settings, Home and Lock Screen, turn on Follow me when I travel, read the notice, tap Turn on, choose Always Allow.
 
 To see travel mode without travelling: Prayer tab → tap the place name → pick a city in Vietnam or Japan. A welcome card explains how the times changed, and the Journey tab shows the traveller (musafir) rules.
 
