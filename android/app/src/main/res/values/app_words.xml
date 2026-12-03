@@ -2062,4 +2062,18 @@
     <string name="hear_aBattery" formatted="false">Battery saver may stop alerts</string>
     <string name="hear_aBatteryS1" formatted="false">Open Settings, then Battery, then Prayer Times Asia.</string>
     <string name="hear_aBatteryS2" formatted="false">Choose Unrestricted.</string>
+    <string name="phone_settings_countdownTitle" formatted="false">Prayer countdown</string>
+    <string name="phone_settings_countdownSub" formatted="false">See how long until the next prayer, without opening the app.</string>
+    <string name="phone_settings_countdownWhere" formatted="false">On your Lock Screen and at the top of your screen</string>
+    <string name="widget_sectionHome" formatted="false">Home Screen</string>
+    <string name="widget_sectionLock" formatted="false">Lock Screen</string>
+    <string name="widget_sizeSmall" formatted="false">Small</string>
+    <string name="widget_sizeMedium" formatted="false">Medium</string>
+    <string name="widget_sizeLarge" formatted="false">Large</string>
+    <string name="widget_lockBox" formatted="false">Box</string>
+    <string name="widget_lockCircle" formatted="false">Circle</string>
+    <string name="widget_lockLine" formatted="false">One line</string>
+    <string name="widget_liveCardName" formatted="false">Lock Screen card</string>
+    <string name="widget_islandName" formatted="false">Top of the screen</string>
+    <string name="widget_galleryTitle" formatted="false">Widgets</string>
 </resources>

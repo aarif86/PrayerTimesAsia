@@ -2062,4 +2062,18 @@
     <string name="hear_aBattery" formatted="false">Penjimat bateri mungkin menghentikan notifikasi</string>
     <string name="hear_aBatteryS1" formatted="false">Buka Tetapan, kemudian Bateri, kemudian Prayer Times Asia.</string>
     <string name="hear_aBatteryS2" formatted="false">Pilih Tanpa had.</string>
+    <string name="phone_settings_countdownTitle" formatted="false">Kiraan detik solat</string>
+    <string name="phone_settings_countdownSub" formatted="false">Lihat berapa lama lagi solat seterusnya, tanpa membuka aplikasi.</string>
+    <string name="phone_settings_countdownWhere" formatted="false">Pada Skrin Kunci dan di bahagian atas skrin anda</string>
+    <string name="widget_sectionHome" formatted="false">Skrin Utama</string>
+    <string name="widget_sectionLock" formatted="false">Skrin Kunci</string>
+    <string name="widget_sizeSmall" formatted="false">Kecil</string>
+    <string name="widget_sizeMedium" formatted="false">Sederhana</string>
+    <string name="widget_sizeLarge" formatted="false">Besar</string>
+    <string name="widget_lockBox" formatted="false">Kotak</string>
+    <string name="widget_lockCircle" formatted="false">Bulatan</string>
+    <string name="widget_lockLine" formatted="false">Satu baris</string>
+    <string name="widget_liveCardName" formatted="false">Kad Skrin Kunci</string>
+    <string name="widget_islandName" formatted="false">Bahagian atas skrin</string>
+    <string name="widget_galleryTitle" formatted="false">Widget</string>
 </resources>
