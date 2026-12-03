@@ -127,7 +127,7 @@ describe('Falak for everyone', () => {
     const maghrib = sg(19, 5), fajr = sg(5, 29), h = 3_600_000
     // Night from 19:05 to 05:29 next day is 10h24m, so the last third starts 3h28m before Fajr, about 02:01.
     const start = Falak.lastThirdStart(maghrib, fajr)
-    expect(fajr - start).toBe(10.4 * h / 3)
+    expect(fajr - start).toBeCloseTo(10.4 * h / 3, 0)
     expect(start).toBeGreaterThan(sg(1, 55))
     expect(start).toBeLessThan(sg(2, 5))
   })

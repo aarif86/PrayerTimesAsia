@@ -50,7 +50,7 @@ struct SkySliderCard: View {
                 Text(lastThird ? W("falak.lastThirdSay") : atNoon ? W("falak.noonSay", ["name": name(.dhuhr)]) : say(stage))
                     .lookFont(15).foregroundStyle(look.palette.tx2)
                     .fixedSize(horizontal: false, vertical: true)
-                if lastThird { HadithView(id: .lastThird, style: .line) }
+                if lastThird && picked != nil { HadithView(id: .lastThird, style: .line) }
                 Slider(value: Binding(get: { picked ?? clock }, set: { picked = $0 }), in: 0...span)
                     .tint(look.palette.actx)
                     .accessibilityLabel(W("falak.slideSun"))

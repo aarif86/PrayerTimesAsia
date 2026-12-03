@@ -198,7 +198,7 @@ function SkySlider({ place, now }: { place: Place; now: number }) {
         <div class="sky-time">{store.formatted(t)}</div>
         <div class="sky-name">{title}</div>
         <p class="secondary">{sayText}</p>
-        {lastThird && <Hadith id="lastThird" variant="line" />}
+        {lastThird && picked !== null && <Hadith id="lastThird" variant="line" />}
         <input type="range" min="0" max={minutes} step="1" value={Math.round((t - t0) / 60_000)} aria-label={tr('falak.slideSun')}
           onInput={(e) => setPicked(t0 + Number((e.target as HTMLInputElement).value) * 60_000)} />
         {picked !== null && <button type="button" class="sky-now" onClick={() => setPicked(null)}>{tr('common.now')}</button>}

@@ -133,7 +133,7 @@ fun SkySliderCard(state: AppState, place: Place, now: Instant) {
             Text(r.formatted(t), style = lookText(13.sp, FontWeight.Medium), color = look.c.tx2)
             Text(title, style = display(if (look.simple) 34.sp else 28.sp, FontWeight.Bold), color = look.c.tx)
             Text(sayText, style = lookText(15.sp), color = look.c.tx2, modifier = Modifier.padding(top = 2.dp))
-            if (lastThird) HadithView(state, HadithId.LAST_THIRD, line = true)
+            if (lastThird && picked != null) HadithView(state, HadithId.LAST_THIRD, line = true)
             val label = tr(R.string.falak_slideSun)
             Slider(
                 value = picked ?: clock, onValueChange = { picked = it }, valueRange = 0f..span,
