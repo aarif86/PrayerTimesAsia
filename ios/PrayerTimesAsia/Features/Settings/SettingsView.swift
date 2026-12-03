@@ -748,6 +748,11 @@ private struct TrackerPage: View {
             } footer: {
                 Text(W("shareCard.settingSub"))
             }
+            Section {
+                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
+            } footer: {
+                Text(W("settings.showSunnahSub"))
+            }
         }
         .settingsPage(W("settings.trackerOn"))
     }

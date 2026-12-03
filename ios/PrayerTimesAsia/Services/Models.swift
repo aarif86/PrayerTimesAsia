@@ -352,8 +352,14 @@ struct Preferences: Codable, Equatable, Sendable {
     var trackerPausedSince: String?
     /// Days and prayers that were made up (qada) rather than prayed on time. Always a subset of `prayedLog`.
     var madeUpLog: [String: Set<Prayer>] = [:]
+    /// Sunnah rawatib ticked, by day (Core/Sunnah.swift). Kept apart from `prayedLog` so the streak, Log my
+    /// prayers and the Ramadan count only ever see the five prayers. A missed sunnah is never recorded.
+    var sunnahLog: [String: Set<Sunnah.ID>] = [:]
+    /// The quiet sunnah line under each prayer when Show more is open.
+    var showSunnah = true
     /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
-    var rugArchived = 0
+    /// Half threads come from sunnah ticks.
+    var rugArchived = 0.0
     /// Ramadan rug picked to earn, by Hijri year ("1448" gives a rug id).
     var ramadanPicks: [String: String] = [:]
     /// Ramadan rugs earned, by Hijri year.
@@ -576,6 +582,8 @@ struct Preferences: Codable, Equatable, Sendable {
         excusedDays = v(.excusedDays, d.excusedDays)
         trackerPausedSince = v(.trackerPausedSince, d.trackerPausedSince)
         madeUpLog = v(.madeUpLog, d.madeUpLog)
+        sunnahLog = v(.sunnahLog, d.sunnahLog)
+        showSunnah = v(.showSunnah, d.showSunnah)
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)

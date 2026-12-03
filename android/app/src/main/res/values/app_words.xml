@@ -255,6 +255,8 @@
     <string name="falak_stageAsrSay" formatted="false">The shadow has grown one length longer than at noon.</string>
     <string name="falak_stageMaghribSay" formatted="false">The sun has fully set. A red glow stays in the west.</string>
     <string name="falak_stageIshaSay" formatted="false">The red glow is gone. The sky is dark.</string>
+    <string name="falak_lastThirdSay" formatted="false">The last third of the night. The stars are at their brightest. A good time to ask.</string>
+    <string name="falak_noonSay" formatted="false">The sun is at its highest and the shadow is at its shortest. This is why {name} waits.</string>
     <string name="falak_stepsTitle" formatted="false">Shadow steps</string>
     <string name="falak_stepsSub" formatted="false">Find {name} with your own shadow</string>
     <string name="falak_cameraTitle" formatted="false">Shadow camera</string>
@@ -1260,7 +1262,7 @@
     <string name="source_summary_table" formatted="false">Official timetable from {authority}. When it can\'t be downloaded, the app works it out with the same method.</string>
     <string name="source_summary_authority" formatted="false">Follows {authority}, worked out on your phone with their method so it works offline.</string>
     <string name="source_summary_standardNone" formatted="false">No official timetable here yet, so the app uses {method}, a widely used international method.</string>
-    <string name="source_summary_standardEnd" formatted="false">Your local masjid may differ by a few minutes. Always follow your local religious authority.</string>
+    <string name="source_summary_standardEnd" formatted="false">Your local masjid may differ by a few minutes. You can also set your own angles in Settings. Always follow your local religious authority.</string>
     <string name="source_summary_londonShort" formatted="false">London Unified Prayer Timetable from East London Mosque, followed by many London masjids.</string>
     <string name="source_summary_london" formatted="false">London Unified Prayer Timetable from East London Mosque, followed by many London masjids. When it can\'t be downloaded, the app uses the Moonsighting Committee method. Your local masjid may differ by a few minutes.</string>
     <string name="source_methodName" formatted="false">{method} method</string>
