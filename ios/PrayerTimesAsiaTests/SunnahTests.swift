@@ -22,6 +22,7 @@ final class SunnahTests: XCTestCase {
     func testHalfThreadsStillGiveWholeThreadsOnTheRug() {
         XCTAssertEqual(Rugs.progress(totalThreads: 149.5).woven, 149)
         XCTAssertEqual(Rugs.progress(totalThreads: 149.5).finished, 0)
+        XCTAssertEqual(Rugs.progress(totalThreads: 149.5).fraction, 149.0 / 150.0, accuracy: 0.0001)
         XCTAssertEqual(Rugs.progress(totalThreads: 150.5).finished, 1)
         XCTAssertEqual(Rugs.progress(totalThreads: 150.5).woven, 0)
     }

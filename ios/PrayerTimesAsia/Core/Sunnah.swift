@@ -17,7 +17,7 @@ enum Sunnah {
     }
 
     struct Group: Identifiable, Hashable, Sendable {
-        let id: ID
+        let id: Sunnah.ID
         let prayer: Prayer
         let isBefore: Bool
         let rakaat: Int

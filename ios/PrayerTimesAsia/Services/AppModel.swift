@@ -767,6 +767,7 @@ final class AppModel {
         a.madeUpLog = [:]; b.madeUpLog = [:]
         a.rugArchived = 0; b.rugArchived = 0
         a.sunnahLog = [:]; b.sunnahLog = [:]
+        a.showSunnah = true; b.showSunnah = true
         a.ramadanPicks = [:]; b.ramadanPicks = [:]
         a.ramadanEarned = [:]; b.ramadanEarned = [:]
         a.hiddenHadith = []; b.hiddenHadith = []
