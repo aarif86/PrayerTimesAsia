@@ -25,8 +25,10 @@ describe('Move my settings', () => {
     expect(prefs.todayStyle).toBe('bands')
     expect(prefs.notifyPrayers).toEqual(['fajr', 'maghrib', 'isha'])
     const back = movedFrom(prefs)
-    expect(back).toEqual(m)
-    expect(await decodeMove(await encodeMove(back))).toEqual(m)
+    // The tracker is on by default now, so an "on" choice is the default and is not sent.
+    const sent = { ...m, trackerEnabled: undefined }
+    expect(back).toEqual(sent)
+    expect(await decodeMove(await encodeMove(back))).toEqual(sent)
   })
 
   it('alerts Off travel with the code, and a code without the choice leaves this device as it is', () => {
