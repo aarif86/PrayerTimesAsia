@@ -41,6 +41,9 @@
     <string name="common_showMore" formatted="false">Show more</string>
     <string name="common_showLess" formatted="false">Show less</string>
     <string name="common_km" formatted="false">{n} km</string>
+    <string name="common_unitHour" formatted="false">h</string>
+    <string name="common_unitMin" formatted="false">m</string>
+    <string name="common_unitSec" formatted="false">s</string>
     <string name="common_minBefore" formatted="false">{n} min before</string>
     <string name="common_automatic" formatted="false">Automatic</string>
     <string name="common_and" formatted="false">and</string>
@@ -1038,7 +1041,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} min after azan</string>
     <string name="feedback_title" formatted="false">A note to the makers</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif and the Nasar Digital team read every note. Good or bad, it helps us make the app better for everyone.</string>
-    <string name="feedback_about" formatted="false">What is your note about?</string>
+    <string name="feedback_about" formatted="false">How may we help you?</string>
     <string name="feedback_kind" formatted="false">A kind word</string>
     <string name="feedback_kindHint" formatted="false">What has the app helped you with?</string>
     <string name="feedback_idea" formatted="false">An idea</string>
@@ -1663,6 +1666,7 @@
     <string name="allset_place" formatted="false">Place</string>
     <string name="allset_next" formatted="false">Next prayer</string>
     <string name="allset_inTime" formatted="false">in {time}</string>
+    <string name="allset_tour" formatted="false">Take the quick tour</string>
     <string name="allset_go" formatted="false">Show my prayer times</string>
     <string name="allset_change" formatted="false">You can change any of this in Settings.</string>
     <string name="qibla_whyCompass" formatted="false">We use the compass only to turn the dial toward Qibla. Nothing is sent anywhere.</string>
@@ -1879,7 +1883,30 @@
     <string name="tracker_madeUpHint" formatted="false">Tap a prayer to tick it. Press and hold to mark it as made up.</string>
     <string name="tracker_markMadeUp" formatted="false">Mark as made up</string>
     <string name="tracker_madeUpCount" formatted="false">{n} made up this month</string>
-    <string name="rug_pitchTick" formatted="false">Tick off your five prayers each day.</string>
-    <string name="rug_pitchEarn" formatted="false">Each prayer weaves a thread. Keep going and collect rugs, even rare Ramadan ones.</string>
-    <string name="rug_pitchPrivate" formatted="false">Private, kept on this device.</string>
+    <string name="rug_pitchTitle" formatted="false">Weave a prayer rug</string>
+    <string name="rug_pitchBody" formatted="false">Every prayer you tick weaves one thread. About 30 days finishes a rug, and it joins your collection. A missed prayer never unweaves anything.</string>
+    <string name="rug_pitchTry" formatted="false">Try it for a day, and watch the first thread appear.</string>
+    <string name="rug_pitchRamadan" formatted="false">Ramadan has special rugs to earn too.</string>
+    <string name="rug_pitchPrivate" formatted="false">Private, kept only on this device. No points, no levels.</string>
+    <string name="feedback_deviceTitle" formatted="false">Send device details to the developer for troubleshooting</string>
+    <string name="feedback_deviceSub" formatted="false">Helps us find the problem faster. Tap below to see exactly what is sent.</string>
+    <string name="feedback_deviceCity" formatted="false">Include my city</string>
+    <string name="feedback_deviceCitySub" formatted="false">Only the city name, never your exact location.</string>
+    <string name="feedback_deviceSee" formatted="false">See exactly what is sent</string>
+    <string name="feedback_deviceNever" formatted="false">No name, no email, no exact location and no advertising ID.</string>
+    <string name="feedback_deviceOff" formatted="false">Nothing is sent until you switch on the details above.</string>
+    <string name="settings_reportProblem" formatted="false">Report a problem</string>
+    <string name="settings_timeWrong" formatted="false">A time looks wrong? Tell us</string>
+    <string name="alertsHelp_report" formatted="false">Still not working? Report a problem</string>
+    <string name="feedback_sendNote" formatted="false">Send my note</string>
+    <string name="feedback_replyTitle" formatted="false">Please reply to me</string>
+    <string name="feedback_replySub" formatted="false">Switch on only if you would like an answer. Otherwise we simply read it and send you a thank you.</string>
+    <string name="feedback_goesToForm" formatted="false">The next page asks for your email so we can thank you. Every note is read by a real person.</string>
+    <string name="travel_followTitle" formatted="false">Follow me when I travel</string>
+    <string name="travel_followSub" formatted="false">Updates your widgets, alarms and city when you cross a border or move to a new town, even if the app is closed. Your location stays on your phone and is never sent anywhere.</string>
+    <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
+    <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
+    <string name="travel_openSettings" formatted="false">Open Settings</string>
+    <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
 </resources>

@@ -9,6 +9,7 @@ struct PrayerTimesAsiaApp: App {
     init() {
         let model = AppModel()
         _model = State(initialValue: model)
+        CrashNote.shared.start()
         #if !targetEnvironment(macCatalyst)
         // The card's refresh button runs in the app.
         LiveCardHooks.refresh = { [model] in LiveCountdown.refresh(model, force: true) }

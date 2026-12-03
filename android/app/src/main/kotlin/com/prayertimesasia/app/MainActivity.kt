@@ -2,7 +2,9 @@ package com.prayertimesasia.app
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
+import androidx.core.content.ContextCompat
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -112,6 +114,13 @@ class MainActivity : ComponentActivity(), Permissions {
 
     override suspend fun location(): Boolean =
         ask { multiple.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) }
+
+    override suspend fun backgroundLocation(): Boolean {
+        if (Build.VERSION.SDK_INT < 29) return true
+        // From Android 11 the phone sends the user to the app's location settings to pick "Allow all the time".
+        ask { single.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION) }
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
+    }
 
     override suspend fun camera(): Boolean = ask { single.launch(Manifest.permission.CAMERA) }
 

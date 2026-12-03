@@ -193,7 +193,7 @@ private struct AlertWordsPage: View {
             Section(W("alerts.threeWordsSub")) {
                 ForEach([AlertChoice.azan, .notification, .alarm]) { c in
                     HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: c.symbol).frame(width: 24).foregroundStyle(Color.accentColor)
+                        Image(systemName: c.symbol).frame(width: 24).foregroundStyle(look.palette.actx)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(c.word).font(.headline)
                             Text(c.help).font(.footnote).foregroundStyle(.secondary)
@@ -296,13 +296,13 @@ private struct AlertsMainList: View {
         .safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
-                    Image(systemName: "alarm.fill").foregroundStyle(Color.accentColor)
+                    Image(systemName: "alarm.fill").foregroundStyle(look.palette.actx)
                     Text(W("alerts.alarmSet", ["name": prayer.name(model.naming), "time": model.formatted(at)]))
                         .font(.subheadline.weight(.semibold))
                     Spacer(minLength: 4)
                     Button(W("alerts.changeTime")) { justSet = nil; path.append(.prayer(prayer)) }
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(look.palette.actx)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -365,7 +365,7 @@ private struct GuideEntrySection: View {
             }
             Button { path.append(.plan) } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "checklist").foregroundStyle(Color.accentColor)
+                    Image(systemName: "checklist").foregroundStyle(look.palette.actx)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("guide.planTitle")).font(.headline).foregroundStyle(.primary)
                         Text(W("guide.planRowSub")).font(.footnote).foregroundStyle(.secondary)
@@ -444,7 +444,7 @@ private struct AllFivePage: View {
                                 Text(detail(l)).font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer(minLength: 0)
-                            if level == l { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+                            if level == l { Image(systemName: "checkmark").foregroundStyle(look.palette.actx) }
                         }
                         .contentShape(Rectangle())
                     }
@@ -542,7 +542,7 @@ private struct EachPrayerSection: View {
         Section {
             Button { path.append(.all) } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "bell.badge.fill").foregroundStyle(Color.accentColor)
+                    Image(systemName: "bell.badge.fill").foregroundStyle(look.palette.actx)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("all.row")).font(.headline).foregroundStyle(.primary)
                         Text(W("all.rowSub")).font(.footnote).foregroundStyle(.secondary)
@@ -587,7 +587,7 @@ private struct EachPrayerSection: View {
             HeadsUpPicker()
             Button { path.append(.words) } label: {
                 HStack {
-                    Label(W("alerts.threeWords"), systemImage: "questionmark.circle").foregroundStyle(Color.accentColor)
+                    Label(W("alerts.threeWords"), systemImage: "questionmark.circle").foregroundStyle(look.palette.actx)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                 }
@@ -631,7 +631,7 @@ private struct EachPrayerSection: View {
                 Button(action: open) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: mode.symbol)
-                            .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
+                            .foregroundStyle(mode == .alarm ? look.palette.actx : Color.primary)
                             .font(.footnote)
                         (Text(lead).fontWeight(.semibold) + Text(rest.isEmpty ? "" : ", \(rest)"))
                             .font(.footnote)
@@ -639,10 +639,10 @@ private struct EachPrayerSection: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Text(W("alerts.change"))
                             .font(.footnote.weight(.bold))
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(look.palette.actx)
                         Image(systemName: "chevron.right")
                             .font(.caption2.weight(.bold))
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(look.palette.actx)
                     }
                     .padding(.horizontal, 10).padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.15)))
@@ -1044,6 +1044,7 @@ private struct SoundSection: View {
 }
 
 private struct AlarmSoundSection: View {
+    @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     var body: some View {
         Section {
@@ -1058,7 +1059,7 @@ private struct AlarmSoundSection: View {
                         Text(sound.label).foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "checkmark").font(.body.weight(.semibold))
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(look.palette.actx)
                             .opacity(on ? 1 : 0)
                     }
                     .contentShape(Rectangle())
@@ -1125,6 +1126,7 @@ struct AlarmChoiceRow: View {
 
 /// The big Off, Notify, Alarm cards on a prayer's page.
 private struct ModeCards: View {
+    @Environment(\.look) private var look
     let modes: [AlertMode]
     let value: AlertMode
     var alarmHelp: String? = nil
@@ -1136,7 +1138,7 @@ private struct ModeCards: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: mode.symbol)
                         .frame(width: 22)
-                        .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
+                        .foregroundStyle(mode == .alarm ? look.palette.actx : Color.primary)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(mode.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
                         Text(mode == .alarm ? (alarmHelp ?? mode.help) : mode.help)
@@ -1145,7 +1147,7 @@ private struct ModeCards: View {
                     }
                     Spacer()
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(look.palette.actx)
                         .opacity(value == mode ? 1 : 0)
                 }
                 .contentShape(Rectangle())
@@ -1173,7 +1175,7 @@ private struct PrayerAlertPage: View {
                     HStack(spacing: 14) {
                         Image(systemName: mode.symbol)
                             .font(.title)
-                            .foregroundStyle(mode == .alarm ? Color.accentColor : Color.primary)
+                            .foregroundStyle(mode == .alarm ? look.palette.actx : Color.primary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(model.formatted(at)).font(.title.weight(.semibold)).monospacedDigit()
                             Text(W("phone.alerts.yourAt", ["a": name, "b": mode == .alarm ? W("phone.alerts.alarmRingsWord") : W("phone.alerts.notifComesWord"), "c": dayWord(at)]))
@@ -1190,7 +1192,7 @@ private struct PrayerAlertPage: View {
                     Button { applyAlertChoice(choice, prayer, model: model) } label: {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: choice.symbol).frame(width: 22)
-                                .foregroundStyle(choice == .alarm ? Color.accentColor : Color.primary)
+                                .foregroundStyle(choice == .alarm ? look.palette.actx : Color.primary)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
                                 Text(choice == .alarm && prayer == .fajr ? W("phone.alerts.helpAlarmFajr", ["name": name]) : choice.help)
@@ -1198,7 +1200,7 @@ private struct PrayerAlertPage: View {
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer()
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor).opacity(on ? 1 : 0)
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(look.palette.actx).opacity(on ? 1 : 0)
                         }
                         .contentShape(Rectangle())
                     }

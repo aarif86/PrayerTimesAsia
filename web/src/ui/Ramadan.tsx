@@ -8,7 +8,7 @@ import { fastMarkLabel, fastMarkLetter, RAMADAN_LOCALE, wordsFor } from '../core
 import { addDays, civilKey, daysApart, type CivilDay } from '../core/season'
 import { TARAWIH_RAKAAT, tarawihSets, tarawihTap, tarawihUndo } from '../core/tarawih'
 import { store, useNow, useStore } from '../services/store'
-import { openSheet, Sheet, short, TimeText, ToggleItem } from './common'
+import { openSheet, Sheet, shortCoarse, TimeText, ToggleItem } from './common'
 import { Hadith } from './Hadith'
 import { rayaCard, sharePicture, weekCard } from './shareCard'
 
@@ -101,7 +101,7 @@ export function SeasonCard({ now }: { now: number }) {
           {moment ? (
             <span class="season-count">
               <span class="caps">{moment.kind === 'imsak' ? t('imsakIn') : t('berbukaIn')}</span>
-              <span class="mono count" role="timer">{short(moment.time - now)}</span>
+              <span class="mono count" role="timer">{shortCoarse(moment.time - now)}</span>
               <span class="secondary at">{moment.kind === 'imsak' ? t('finishSahurBy') : t('maghribAt')} <TimeText ms={moment.time} size={15} weight={600} /></span>
             </span>
           ) : (
@@ -231,7 +231,7 @@ function RamadanToday({ now }: { now: number }) {
         <div><span class="caps secondary">{t('subuh')}</span><TimeText ms={shownDay.times.fajr} size={34} weight={700} /><span class="caption secondary">{t('fastBegins')}</span></div>
         <div class="gold"><span class="caps">{t('berbuka')}</span><TimeText ms={shownDay.times.maghrib} size={34} weight={700} /><span class="caption secondary">{t('maghrib')}</span></div>
       </div>
-      {inRamadan && moment && <p class="rt-count mono" role="timer"><span aria-hidden="true">{t('countIn', { w: moment.kind === 'imsak' ? t('imsak') : t('berbuka'), l: short(moment.time - now) })}</span><span class="sr-only">{t('countIn', { w: moment.kind === 'imsak' ? t('imsak') : t('berbuka'), l: spokenIn(moment.time - now, t) })}</span></p>}
+      {inRamadan && moment && <p class="rt-count mono" role="timer"><span aria-hidden="true">{t('countIn', { w: moment.kind === 'imsak' ? t('imsak') : t('berbuka'), l: shortCoarse(moment.time - now) })}</span><span class="sr-only">{t('countIn', { w: moment.kind === 'imsak' ? t('imsak') : t('berbuka'), l: spokenIn(moment.time - now, t) })}</span></p>}
       {inRamadan && <FastToday now={now} />}
     </div>
     {inRamadan && <Hadith id="iftar" tag={moment?.kind === 'berbuka' ? t('beforeBerbuka') : undefined} />}

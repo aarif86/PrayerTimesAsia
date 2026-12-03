@@ -7,7 +7,9 @@ import './ui/screens.css'
 import { App } from './ui/App'
 import { registerServiceWorker } from './ui/pwa'
 import { startDesktop } from './services/desktop'
+import { rememberProblems } from './core/deviceDetails'
 
+rememberProblems()
 render(<App />, document.getElementById('app')!)
 registerServiceWorker()
 startDesktop()

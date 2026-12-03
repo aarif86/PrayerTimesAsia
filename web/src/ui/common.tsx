@@ -21,13 +21,25 @@ export function TimeText({ ms, size = 28, weight = 600, class: cls, style }: { m
   )
 }
 
-/** "9h 22m", "22m", "45s". */
+/** "9h 22m", "22m"; in the last 5 minutes a live "4:59", "0:45" (m:ss) so nobody misses the prayer. Malay "9j 22min", Indonesian "9j 22mnt". */
 export function short(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
-  if (s < 60) return `${s}s`
+  if (s <= 300) return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+  return units(s)
+}
+
+/** The coarse wording ("22m", "45s") for lines that refresh only every 30 seconds (Ramadan). */
+export function shortCoarse(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  if (s < 60) return `${s}${tr('common.unitSec')}`
+  return units(s)
+}
+
+function units(s: number): string {
+  const uh = tr('common.unitHour'), um = tr('common.unitMin')
   const minutes = Math.floor((s + 59) / 60)
   const h = Math.floor(minutes / 60), m = minutes % 60
-  return h > 0 ? `${h}h ${m}m` : `${m}m`
+  return h > 0 ? `${h}${uh} ${m}${um}` : `${m}${um}`
 }
 
 /** short() for screen readers: "3 hours 8 minutes", read once when focused rather than every second. */
@@ -51,7 +63,7 @@ export type SheetKind =
   | { kind: 'places'; forHome?: boolean } | { kind: 'sanad'; day: PrayerDay } | { kind: 'calendar' } | { kind: 'makers'; placement: string }
   | { kind: 'journey' } | { kind: 'level' } | { kind: 'ar' } | { kind: 'falak-expert' } | { kind: 'shadow-steps' } | { kind: 'shadow-camera' } | { kind: 'alerts-help' } | { kind: 'credits' } | { kind: 'install' }
   | { kind: 'move-out' } | { kind: 'move-in'; code?: string } | { kind: 'tracker' } | { kind: 'log-prayer'; prayer: Prayer; t: number } | { kind: 'log-catchup' } | { kind: 'ramadan' } | { kind: 'wakeup'; prayer?: Prayer | 'friday'; view?: 'check' }
-  | { kind: 'guide' } | { kind: 'feedback' } | { kind: 'review' } | { kind: 'suggest-room'; near?: Coordinates }
+  | { kind: 'guide' } | { kind: 'feedback'; about?: 'kind' | 'idea' | 'time' | 'broke' } | { kind: 'review' } | { kind: 'suggest-room'; near?: Coordinates }
 
 let current: SheetKind | null = null
 const listeners = new Set<() => void>()

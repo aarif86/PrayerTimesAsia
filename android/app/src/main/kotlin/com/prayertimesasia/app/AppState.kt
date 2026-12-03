@@ -38,6 +38,8 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
+import com.prayertimesasia.app.ui.components.word
+import com.prayertimesasia.app.alarms.Notifications
 
 enum class Tab { PRAYER, QIBLA, FALAK, MASJID, SETTINGS }
 
@@ -46,6 +48,8 @@ interface Permissions {
     suspend fun notifications(): Boolean
     suspend fun location(): Boolean
     suspend fun camera(): Boolean
+    /** "Allow all the time" location, for Follow me when I travel. */
+    suspend fun backgroundLocation(): Boolean
 }
 
 /**
@@ -206,6 +210,45 @@ class AppState(
 
     /** The sky right now, shared by every tab. */
     val skyNow: SkyColors get() = resolver.day(now)?.let { SkyColors.at(now, it) } ?: SkyColors.night
+
+    // MARK: Follow me when I travel
+
+    init { if (sideEffects) applyFollowing() }
+
+    /** Watches for big moves when the switch is on and the phone allows it; stops otherwise. */
+    fun applyFollowing() {
+        if (prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
+        else location.stopFollowing()
+    }
+
+    /** The Settings switch. Turning on asks for location, then for "Allow all the time". */
+    fun setFollowTravel(on: Boolean) {
+        scope.launch {
+            if (on) {
+                if (!location.hasPermission && permissions?.location() != true) return@launch
+                if (!location.hasBackgroundPermission) permissions?.backgroundLocation()
+            }
+            update { it.copy(followTravel = on) }
+            applyFollowing()
+        }
+    }
+
+    /** A big move while the app is closed: work out the place, move alarms and widgets, say hello in a new country. */
+    suspend fun onBackgroundLocation(fix: Location) {
+        if (!prefs.followTravel || !prefs.useGPS) return
+        val countryBefore = prefs.lastCountryCode
+        val place = location.place(fix)
+        hasFreshFix = true
+        val previous = gpsPlace
+        if (previous == null || !previous.isNear(place) || previous.name != place.name) adoptGps(place)
+        rescheduleAlerts()
+        val code = place.countryCode
+        if (code != null && countryBefore != null && code != countryBefore && place.name != "Current location") {
+            val name = place.countryName ?: place.name
+            Notifications.post(context, "travel-welcome", context.word(R.string.travel_welcomeTitle, "place" to name),
+                context.word(R.string.travel_welcomeBody, "place" to name), AlarmScheduler.Kind.EARLY)
+        }
+    }
 
     // MARK: Places
 

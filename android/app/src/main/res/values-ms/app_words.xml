@@ -41,6 +41,9 @@
     <string name="common_showMore" formatted="false">Lihat lagi</string>
     <string name="common_showLess" formatted="false">Lihat sedikit</string>
     <string name="common_km" formatted="false">{n} km</string>
+    <string name="common_unitHour" formatted="false">j</string>
+    <string name="common_unitMin" formatted="false">min</string>
+    <string name="common_unitSec" formatted="false">s</string>
     <string name="common_minBefore" formatted="false">{n} minit sebelum</string>
     <string name="common_automatic" formatted="false">Automatik</string>
     <string name="common_and" formatted="false">dan</string>
@@ -1038,7 +1041,7 @@
     <string name="myMasjid_afterAzan" formatted="false">{n} minit selepas azan</string>
     <string name="feedback_title" formatted="false">Nota kepada pembuat aplikasi</string>
     <string name="feedback_intro" formatted="false">Ustaz Aarif dan pasukan Nasar Digital membaca setiap nota. Baik atau buruk, ia membantu kami menjadikan aplikasi ini lebih baik untuk semua.</string>
-    <string name="feedback_about" formatted="false">Nota anda tentang apa?</string>
+    <string name="feedback_about" formatted="false">Bagaimana kami boleh membantu anda?</string>
     <string name="feedback_kind" formatted="false">Kata yang baik</string>
     <string name="feedback_kindHint" formatted="false">Apakah yang telah dibantu oleh aplikasi ini?</string>
     <string name="feedback_idea" formatted="false">Cadangan</string>
@@ -1663,6 +1666,7 @@
     <string name="allset_place" formatted="false">Tempat</string>
     <string name="allset_next" formatted="false">Solat seterusnya</string>
     <string name="allset_inTime" formatted="false">dalam {time}</string>
+    <string name="allset_tour" formatted="false">Lihat panduan ringkas</string>
     <string name="allset_go" formatted="false">Tunjukkan waktu solat saya</string>
     <string name="allset_change" formatted="false">Anda boleh ubah semua ini di Tetapan.</string>
     <string name="qibla_whyCompass" formatted="false">Kami guna kompas hanya untuk memutar dail ke arah kiblat. Tiada apa dihantar ke mana-mana.</string>
@@ -1879,7 +1883,30 @@
     <string name="tracker_madeUpHint" formatted="false">Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.</string>
     <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
-    <string name="rug_pitchTick" formatted="false">Tandakan lima waktu solat anda setiap hari.</string>
-    <string name="rug_pitchEarn" formatted="false">Setiap solat menenun satu benang. Teruskan dan kumpul sejadah, termasuk sejadah Ramadan yang jarang ada.</string>
-    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini.</string>
+    <string name="rug_pitchTitle" formatted="false">Tenun sejadah anda</string>
+    <string name="rug_pitchBody" formatted="false">Setiap solat yang anda tanda menenun satu benang. Kira-kira 30 hari menyiapkan satu sejadah, dan ia masuk ke koleksi anda. Solat yang tertinggal tidak pernah menguraikan tenunan.</string>
+    <string name="rug_pitchTry" formatted="false">Cuba sehari, dan lihat benang pertama muncul.</string>
+    <string name="rug_pitchRamadan" formatted="false">Ramadan juga ada sejadah istimewa untuk diraih.</string>
+    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini sahaja. Tiada mata, tiada tahap.</string>
+    <string name="feedback_deviceTitle" formatted="false">Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah</string>
+    <string name="feedback_deviceSub" formatted="false">Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.</string>
+    <string name="feedback_deviceCity" formatted="false">Sertakan bandar saya</string>
+    <string name="feedback_deviceCitySub" formatted="false">Nama bandar sahaja, tidak pernah lokasi tepat anda.</string>
+    <string name="feedback_deviceSee" formatted="false">Lihat apa yang dihantar</string>
+    <string name="feedback_deviceNever" formatted="false">Tiada nama, tiada e-mel, tiada lokasi tepat dan tiada ID pengiklanan.</string>
+    <string name="feedback_deviceOff" formatted="false">Tiada apa dihantar sehingga anda hidupkan butiran di atas.</string>
+    <string name="settings_reportProblem" formatted="false">Laporkan masalah</string>
+    <string name="settings_timeWrong" formatted="false">Waktu nampak salah? Beritahu kami</string>
+    <string name="alertsHelp_report" formatted="false">Masih tidak berfungsi? Laporkan masalah</string>
+    <string name="feedback_sendNote" formatted="false">Hantar nota saya</string>
+    <string name="feedback_replyTitle" formatted="false">Sila balas kepada saya</string>
+    <string name="feedback_replySub" formatted="false">Hidupkan hanya jika anda mahu jawapan. Jika tidak, kami hanya membacanya dan menghantar ucapan terima kasih.</string>
+    <string name="feedback_goesToForm" formatted="false">Halaman seterusnya meminta e-mel anda supaya kami dapat berterima kasih. Setiap nota dibaca oleh orang sebenar.</string>
+    <string name="travel_followTitle" formatted="false">Ikut saya semasa bermusafir</string>
+    <string name="travel_followSub" formatted="false">Mengemas kini widget, penggera dan bandar anda apabila anda merentas sempadan atau berpindah ke bandar baharu, walaupun aplikasi ditutup. Lokasi anda kekal dalam telefon anda dan tidak dihantar ke mana-mana.</string>
+    <string name="travel_followRecommend" formatted="false">Jika anda kerap merentas sempadan atau bermusafir, kami syorkan anda menghidupkannya, supaya waktu solat anda betul sebaik sahaja anda tiba.</string>
+    <string name="travel_followNeedsAlways" formatted="false">Supaya ini berfungsi apabila aplikasi ditutup, pilih Sentiasa dalam tetapan Lokasi telefon anda.</string>
+    <string name="travel_openSettings" formatted="false">Buka Tetapan</string>
+    <string name="travel_welcomeTitle" formatted="false">Selamat datang ke {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya.</string>
 </resources>

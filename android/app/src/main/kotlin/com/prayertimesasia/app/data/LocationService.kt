@@ -9,6 +9,9 @@ import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.app.PendingIntent
+import android.content.Intent
+import com.prayertimesasia.app.alarms.TravelReceiver
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
@@ -35,6 +38,29 @@ class LocationService(private val context: Context) {
     val hasPermission: Boolean
         get() = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /** "Allow all the time" is given (Android 10 and later; earlier versions have no separate switch). */
+    val hasBackgroundPermission: Boolean
+        get() = Build.VERSION.SDK_INT < 29 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun travelIntent() = PendingIntent.getBroadcast(context, 7,
+        Intent(context, TravelReceiver::class.java),
+        // The system adds the location to this intent, so it must be mutable.
+        PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0))
+
+    /** Follow me when I travel: ask for a note only after a big move (about 2 km, at most every 10 minutes), which uses almost no battery. */
+    @SuppressLint("MissingPermission")
+    fun startFollowing() {
+        val lm = manager ?: return
+        if (!hasPermission || !hasBackgroundPermission) return
+        val provider = if (LocationManager.NETWORK_PROVIDER in lm.getProviders(true)) LocationManager.NETWORK_PROVIDER else LocationManager.PASSIVE_PROVIDER
+        runCatching { lm.requestLocationUpdates(provider, 10 * 60_000L, 2000f, travelIntent()) }
+    }
+
+    fun stopFollowing() {
+        runCatching { manager?.removeUpdates(travelIntent()) }
+    }
 
     /** Starts listening (if allowed) and reports the last known fix straight away. */
     @SuppressLint("MissingPermission")

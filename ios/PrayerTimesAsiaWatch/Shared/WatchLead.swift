@@ -37,11 +37,11 @@ struct WatchLead {
         return (W("today.nextPrayer"), count, W("today.untilName", ["name": nextName]))
     }
 
-    /// "1h 9m", "9m" or "42s", the same as the phone's Prayer screen.
+    /// "1h 9m", "9m"; the last 5 minutes "4:59", the same as the phone's Prayer screen.
     static func short(_ seconds: TimeInterval) -> String {
         let s = max(0, Int(seconds.rounded(.up)))
-        let uh = W("phone.unit.h"), um = W("phone.unit.m"), us = W("phone.unit.s")
-        if s < 60 { return "\(s)\(us)" }
+        let uh = W("phone.unit.h"), um = W("phone.unit.m")
+        if s <= 300 { return String(format: "%d:%02d", s / 60, s % 60) }
         let minutes = (s + 59) / 60
         let h = minutes / 60, m = minutes % 60
         return h > 0 ? "\(h)\(uh) \(m)\(um)" : "\(m)\(um)"

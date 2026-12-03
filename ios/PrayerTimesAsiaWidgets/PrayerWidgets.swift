@@ -58,6 +58,10 @@ extension WidgetSnapshot {
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             dates.insert(item.time)
         }
+        // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
+        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
+            for lead in [300.0, 60.0] where item.time.addingTimeInterval(-lead) > now { dates.insert(item.time.addingTimeInterval(-lead)) }
+        }
         // In Ramadan, Imsak too, so the countdown turns to Berbuka right on time.
         for fast in snapshot?.fasts ?? [] where fast.imsak > now && fast.imsak < now.addingTimeInterval(43_200) {
             dates.insert(fast.imsak)
@@ -233,7 +237,7 @@ struct LockScreenView: View {
                             .minimumScaleFactor(0.6)
                             // The circle drops AM and PM to fit; VoiceOver says the name and the full time.
                             .accessibilityLabel("\(name), \(s.format(next.time))")
-                        Text(WidgetText.short(entry.date, next.time))
+                        WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                             .font(.system(size: 10, weight: .medium, design: .rounded)).monospacedDigit()
                             .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.6)
@@ -244,7 +248,7 @@ struct LockScreenView: View {
                 }
             case .accessoryInline:
                 Label {
-                    Text("\(name) \(shortTime) · ") + Text(WidgetText.short(entry.date, next.time))
+                    Text("\(name) \(shortTime) · ") + WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                 } icon: {
                     Image(systemName: next.symbol)
                 }
@@ -252,7 +256,7 @@ struct LockScreenView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Label(name, systemImage: next.symbol).font(.headline)
                     Text(s.format(next.time)).font(.system(.body, design: .rounded).weight(.semibold))
-                    Text(WidgetText.short(entry.date, next.time))
+                    WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                         .font(.caption.monospacedDigit())
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

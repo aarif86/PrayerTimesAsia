@@ -1,13 +1,13 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Palette, Printer, Share2, Smartphone, Star, TabletSmartphone } from 'lucide-preact'
+import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
 import { NAMING_LABEL, NAMING_LANGUAGE, NAMING_STYLES, PRAYERS, type NamingStyle } from '../core/prayer'
 import { flag, profileMethod } from '../core/regions'
 import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
-import { APPEARANCES, APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
+import { APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
 import { browserLocales, store, useStore } from '../services/store'
 import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
 import { ourCards } from '../core/communityCards'
@@ -19,7 +19,7 @@ import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { daysToRamadan } from './Ramadan'
 
 import { VERSION } from './version'
-import { APP_LANGUAGE_LABEL, appearanceLabel, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
+import { APP_LANGUAGE_LABEL, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
 import { cleanNudges, NUDGE_MAX, NUDGE_PRAYERS } from '../core/nudge'
 export { VERSION }
 
@@ -78,7 +78,7 @@ export function SettingsScreen() {
   if (!page) return <SettingsMain go={go} />
   const back = page === 'accuracy' ? () => go('times') : () => go(null)
   const titles: Record<Page, string> = {
-    location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.lookFeel'),
+    location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.textTime'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'),
     move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
@@ -178,13 +178,17 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       <AppCard onClick={() => go('about')} />
 
       <Group>
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
+      </Group>
+
+      <Group>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
         <NavItem icon={<Clock size={17} />} color="#2f9e8f" label={tr('settings.prayerTimes')} value={s.method.shortName} onClick={() => go('times')} />
         <NavItem icon={<AlarmClock size={17} />} color="#ff453a" label={tr('settings.alertsAlarms')} value={alertsSummary} onClick={() => openSheet({ kind: 'wakeup' })} />
       </Group>
 
       <Group>
-        <NavItem icon={<Palette size={17} />} color="#bf5af2" label={tr('settings.lookFeel')} value={styleLabel(p.todayStyle)} onClick={() => go('look')} />
+        <NavItem icon={<Type size={17} />} color="#bf5af2" label={tr('settings.textTime')} value={p.largeText ? tr('settings.biggerText') : ''} onClick={() => go('look')} />
         <NavItem icon={<Globe size={17} />} color="#0a84ff" label={tr('settings.language')} value={language} onClick={() => go('language')} />
         {appOffer && (
           <a class="item nav-item" href={appOffer.href} target={appOffer.kind === 'ask' ? undefined : '_blank'} rel="noopener">
@@ -210,6 +214,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
         <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacy')} onClick={() => go('privacy')} />
         <NavItem icon={<CircleHelp size={17} />} color="#ff9f0a" label={tr('settings.help')} onClick={() => go('help')} />
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
       </Group>
 
       <Group id="makers">
@@ -337,6 +342,10 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
         </div>
       </Group>
 
+      <Group>
+        <NavItem icon={<Clock size={17} />} color="#ff453a" label={tr('settings.timeWrong')} onClick={() => openSheet({ kind: 'feedback', about: 'time' })} />
+      </Group>
+
       <Group title={tr('settings.addToCalendar')}>
         {feed && (
           <a class="item" href={`webcal://${FEEDS_BASE.replace('https://', '')}${feed}.ics`}>
@@ -364,18 +373,7 @@ function LookPage() {
   const p = useStore().prefs
   return (
     <>
-      <Group title={tr('settings.prayerScreen')}>
-        {TODAY_STYLES.map((t) => (
-          <button class="item" role="radio" aria-checked={p.todayStyle === t} onClick={() => store.update((x) => { x.todayStyle = t as TodayStyle })}>
-            <span class="label">{styleLabel(t)}</span>{p.todayStyle === t && <Check size={18} class="accent" />}
-          </button>
-        ))}
-      </Group>
-      <Group title={tr('settings.appearance')} foot={tr('settings.appearanceFoot')}>
-        <SelectItem label={tr('settings.appearance')} value={p.appearance} options={APPEARANCES.map((a) => ({ value: a, label: appearanceLabel(a) }))}
-          onChange={(v) => store.update((x) => { x.appearance = v as Appearance })} />
-      </Group>
-      <Group title={tr('settings.textTime')} foot={tr('settings.lookTip')}>
+      <Group foot={tr('settings.lookTip')}>
         <ToggleItem label={tr('settings.biggerText')} on={p.largeText} onChange={(v) => store.update((x) => { x.largeText = v })}
           sub={tr('settings.biggerTextSub')} />
         <ToggleItem label={tr('settings.hour24')} on={p.use24Hour} onChange={(v) => store.update((x) => { x.use24Hour = v })} />
