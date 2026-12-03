@@ -199,8 +199,13 @@ export const ALL_METHODS: CalculationMethod[] = [
 export const CUSTOM_PREFIX = 'custom-'
 export const CUSTOM_ANGLES = Array.from({ length: 21 }, (_, i) => 10 + i / 2)
 
+/** Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id. */
+function snap(d: number): number {
+  return Math.min(20, Math.max(10, Math.round(d * 2) / 2))
+}
+
 export function customMethodID(fajr: number, isha: number): string {
-  return `${CUSTOM_PREFIX}${fmt(fajr)}-${fmt(isha)}`
+  return `${CUSTOM_PREFIX}${fmt(snap(fajr))}-${fmt(snap(isha))}`
 }
 
 export function isCustomMethodID(id: string | null | undefined): boolean {

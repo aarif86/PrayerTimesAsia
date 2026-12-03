@@ -200,7 +200,10 @@ data class CalculationMethod(
         // My own angles: kept as a method id like "custom-15-15" (Fajr degrees, then Isha degrees).
         val customAngleChoices: List<Double> = (0..20).map { 10.0 + it / 2.0 }
 
-        fun customId(fajr: Double, isha: Double): String = "custom-${format(fajr)}-${format(isha)}"
+        /** Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id. */
+        private fun snap(d: Double): Double = (Math.round(d * 2) / 2.0).coerceIn(10.0, 20.0)
+
+        fun customId(fajr: Double, isha: Double): String = "custom-${format(snap(fajr))}-${format(snap(isha))}"
 
         /** Fajr and Isha degrees from a custom id, or null when it is not one or the numbers are out of range. */
         fun customAngles(id: String?): Pair<Double, Double>? {

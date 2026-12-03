@@ -480,7 +480,7 @@
   "settings.customFajr": "Sudut Subuh",
   "settings.customIsha": "Sudut Isyak",
   "settings.customDegrees": "{n} darjah",
-  "settings.customFoot": "Guna ini hanya jika masjid atau pihak berkuasa agama tempatan anda menggunakan sudut lain. Ikut pihak berkuasa agama tempatan anda.",
+  "settings.customFoot": "Guna ini hanya jika masjid atau pihak berkuasa agama tempatan anda menggunakan sudut lain. Waktu mungkin berubah sedikit pada kali pertama anda menukar, kerana minit tambahan daripada kaedah biasa tidak dikekalkan. Ikut pihak berkuasa agama tempatan anda.",
   "settings.asr": "Asar",
   "settings.hanafi": "Hanafi",
   "settings.shafii": "Syafie",

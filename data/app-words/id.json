@@ -480,7 +480,7 @@
   "settings.customFajr": "Sudut Subuh",
   "settings.customIsha": "Sudut Isya",
   "settings.customDegrees": "{n} derajat",
-  "settings.customFoot": "Gunakan ini hanya jika masjid atau otoritas agama setempat Anda memakai sudut lain. Ikuti otoritas agama setempat Anda.",
+  "settings.customFoot": "Gunakan ini hanya jika masjid atau otoritas agama setempat Anda memakai sudut lain. Waktu bisa bergeser sedikit saat pertama kali Anda beralih, karena menit tambahan dari metode biasa tidak dipertahankan. Ikuti otoritas agama setempat Anda.",
   "settings.asr": "Ashar",
   "settings.hanafi": "Hanafi",
   "settings.shafii": "Syafii",

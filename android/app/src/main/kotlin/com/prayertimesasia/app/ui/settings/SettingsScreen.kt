@@ -472,7 +472,7 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
         PickerRow(tr(R.string.settings_method), if (p.methodOverrideId == null) autoMethod else if (customAngles != null) customWord else r.method.name,
             listOf<Pair<String, String?>>(autoMethod to null) + CalculationMethod.all.map { it.name to it.id } + (customWord to "custom"),
             if (customAngles != null) "custom" else p.methodOverrideId) { id ->
-            // Start from the angles the person is using now, so nothing jumps.
+            // Start from the angles the person uses now (snapped to half degrees).
             val picked = if (id == "custom") CalculationMethod.customId(r.method.fajrAngle, r.method.ishaAngle ?: 17.0) else id
             state.update { it.copy(methodOverrideId = picked) }
         }

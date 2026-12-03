@@ -300,7 +300,7 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
           options={[{ value: 'auto', label: tr('common.automaticWith', { name: profileMethod(s.profile).shortName }) }, ...ALL_METHODS.map((m) => ({ value: m.id, label: m.name })), { value: 'custom', label: tr('settings.methodCustom') }]}
           onChange={(v) => store.update((x) => {
             if (v === 'custom') {
-              // Start from the angles the person is using now, so nothing jumps.
+              // Start from the angles the person uses now (snapped to half degrees).
               const m = s.method
               x.methodOverrideID = customMethodID(m.fajrAngle, m.ishaAngle ?? 17)
             } else x.methodOverrideID = v === 'auto' ? null : v

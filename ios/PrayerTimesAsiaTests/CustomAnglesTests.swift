@@ -13,6 +13,12 @@ final class CustomAnglesTests: XCTestCase {
         XCTAssertEqual(m?.ishaAngle, 14)
     }
 
+    func testOddStartingAnglesSnapToHalfDegrees() {
+        XCTAssertEqual(CalculationMethod.customID(fajr: 18.2, isha: 18.2), "custom-18-18")
+        XCTAssertEqual(CalculationMethod.customID(fajr: 17.7, isha: 14), "custom-17.5-14")
+        XCTAssertNotNil(CalculationMethod.customAngles(id: CalculationMethod.customID(fajr: 18.2, isha: 18.2)))
+    }
+
     func testRefusesNonsense() {
         XCTAssertNil(CalculationMethod.customAngles(id: "custom-5-17"))
         XCTAssertNil(CalculationMethod.customAngles(id: "custom-18-99"))

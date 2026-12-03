@@ -9,6 +9,12 @@ describe('my own angles', () => {
     expect(m?.fajrAngle).toBe(15)
     expect(m?.ishaAngle).toBe(14)
   })
+  it('snaps odd starting angles to the nearest half degree', () => {
+    expect(customMethodID(18.2, 18.2)).toBe('custom-18-18')
+    expect(customMethodID(17.7, 14)).toBe('custom-17.5-14')
+    expect(customAngles(customMethodID(18.2, 18.2))).toEqual([18, 18])
+    expect(customAngles(customMethodID(3, 40))).toEqual([10, 20])
+  })
   it('refuses nonsense', () => {
     expect(customAngles('custom-5-17')).toBeNull()
     expect(customAngles('custom-18-99')).toBeNull()

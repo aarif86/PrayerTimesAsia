@@ -480,7 +480,7 @@
   "settings.customFajr": "Fajr angle",
   "settings.customIsha": "Isha angle",
   "settings.customDegrees": "{n} degrees",
-  "settings.customFoot": "Use this only when your masjid or local authority works with other angles. Follow your local religious authority.",
+  "settings.customFoot": "Use this only when your masjid or local authority works with other angles. Times may shift a little the first time you switch, because extra minutes from the usual method are not kept. Follow your local religious authority.",
   "settings.asr": "Asr",
   "settings.hanafi": "Hanafi",
   "settings.shafii": "Shafi'i",

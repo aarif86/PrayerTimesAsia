@@ -237,7 +237,10 @@ extension CalculationMethod {
     // The person's own angles are kept as a method id like "custom-15-15" (Fajr degrees, then Isha degrees).
     static let customAngleChoices: [Double] = stride(from: 10.0, through: 20.0, by: 0.5).map { $0 }
 
-    static func customID(fajr: Double, isha: Double) -> String { "custom-\(format(fajr))-\(format(isha))" }
+    /// Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id.
+    private static func snap(_ d: Double) -> Double { min(20, max(10, (d * 2).rounded() / 2)) }
+
+    static func customID(fajr: Double, isha: Double) -> String { "custom-\(format(snap(fajr)))-\(format(snap(isha)))" }
 
     /// Fajr and Isha degrees from a custom id, or nil when it is not one or the numbers are out of range.
     static func customAngles(id: String?) -> (fajr: Double, isha: Double)? {

@@ -447,7 +447,7 @@ private struct PrayerTimesPage: View {
                     get: { CalculationMethod.customAngles(id: model.prefs.methodOverrideID) != nil ? "custom" : model.prefs.methodOverrideID },
                     set: { picked in
                         if picked == "custom" {
-                            // Start from the angles the person is using now, so nothing jumps.
+                            // Start from the angles the person uses now (snapped to half degrees).
                             let m = model.method
                             model.prefs.methodOverrideID = CalculationMethod.customID(fajr: m.fajrAngle, isha: m.ishaAngle ?? 17)
                         } else {
