@@ -78,3 +78,39 @@ class RugsTest {
         assertEquals(false, r.isMadeUp(Prayer.FAJR, Instant.parse("2026-11-01T05:00:00Z")))
     }
 }
+
+class SunnahTest {
+    @Test fun isOnlyTheTenStressedRakaat() {
+        assertEquals(listOf("fajr-before", "dhuhr-before", "dhuhr-after", "maghrib-after", "isha-after"), Sunnah.ALL.map { it.key })
+        assertEquals(10, Sunnah.ALL.sumOf { it.rakaat })
+        assertTrue(Sunnah.forPrayer(Prayer.ASR).isEmpty())
+        assertEquals(listOf(true, false), Sunnah.forPrayer(Prayer.DHUHR).map { it.before })
+    }
+    @Test fun halfAThreadEachDoubledInRamadan() {
+        assertEquals(0.0, Sunnah.dayThreads(0, false), 0.0)
+        assertEquals(2.5, Sunnah.dayThreads(5, false), 0.0)
+        assertEquals(5.0, Sunnah.dayThreads(5, true), 0.0)
+        assertEquals(2.5, Sunnah.dayThreads(9, false), 0.0)
+        assertEquals(0.0, Sunnah.dayThreads(-1, true), 0.0)
+    }
+    @Test fun usesCheckedSources() {
+        assertEquals("Sahih Muslim 725a", Sunnah.hadithFor(Prayer.FAJR).ref)
+        for (p in listOf(Prayer.DHUHR, Prayer.MAGHRIB, Prayer.ISHA)) assertTrue(Sunnah.hadithFor(p).ref.startsWith("Sahih al-Bukhari 1180"))
+    }
+
+    private val pasirRis = Place(name = "Pasir Ris", countryCode = "SG", countryName = "Singapore",
+        timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.3721, 103.9474))
+
+    @Test fun sunnahWeavesButNeverTouchesStreakOrTheFive() {
+        val five = Prayer.obligatory.toSet()
+        val prefs = Preferences(useGPS = false, manualPlace = pasirRis, trackerEnabled = true,
+            prayedLog = mapOf("2026-11-05" to five),
+            sunnahLog = mapOf("2026-11-05" to setOf("fajr-before", "dhuhr-before", "dhuhr-after", "maghrib-after")))
+        val r = Resolver(prefs)
+        val now = Instant.parse("2026-11-05T05:00:00Z")
+        // 5 prayers + 4 x half a thread = 7 whole threads. A missed sunnah (isha-after) is simply absent.
+        assertEquals(7, r.rugThreads(now))
+        assertEquals(1, r.streak(now))
+        assertEquals(5, r.trackerDay("2026-11-05", "2026-11-05").first)
+    }
+}

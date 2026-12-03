@@ -315,6 +315,12 @@ data class Preferences(
     val madeUpLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Rug threads from days older than the kept history, so the collection never shrinks. See [Rugs]. */
     val rugArchived: Int = 0,
+    /** Sunnah rawatib ticked, by day ("fajr-before", see [Sunnah]). Kept apart from [prayedLog] so the streak and the Ramadan count only ever see the five. */
+    val sunnahLog: Map<String, Set<String>> = emptyMap(),
+    /** Threads from sunnah days older than the kept history (half a thread each). */
+    val sunnahArchived: Double = 0.0,
+    /** The quiet sunnah line under each prayer when Show more is open. */
+    val showSunnah: Boolean = true,
     /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
