@@ -102,6 +102,15 @@ class WorldTest {
         }
     }
 
+    @Test fun fianzTimetableForTheNearestCity() {
+        val method = AsiaRegions.profile("NZ")!!.method
+        fun nz(lat: Double, lng: Double) = Place(name = "x", countryCode = "NZ", timeZoneId = "Pacific/Auckland", coordinates = Coordinates(lat, lng))
+        assertEquals(OfficialSource.Fianz("Auckland"), Official.source(nz(-36.85, 174.76), method, null))
+        assertEquals(OfficialSource.Fianz("Palmerston North"), Official.source(nz(-40.36, 175.61), method, null))
+        assertEquals(null, Official.source(nz(-36.85, 174.76), CalculationMethod.MWL, null))
+        assertTrue(Official.fianzFeed("Palmerston North").endsWith("/feeds/nz-palmerston-north.json"))
+    }
+
     @Test fun sourceLinesHaveNoColonsOrDashes() {
         for (p in AsiaRegions.profiles) for (pinned in listOf(false, true)) for (short in listOf(false, true)) {
             val text = p.sourceSummary(p.method, pinned, short)

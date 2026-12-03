@@ -3040,7 +3040,7 @@
    "naming": "international",
    "source": "authority",
    "authority": "FIANZ, the Federation of Islamic Associations of New Zealand",
-   "note": "FIANZ publishes timetables for 20 cities and uses different angles across the country. The app uses the angles of the FIANZ city nearest to you.",
+   "note": "FIANZ publishes timetables for 20 cities. The app uses the timetable of the FIANZ city nearest to you, and that city's own angles on any day without one.",
    "zones": [
     "Pacific/Auckland"
    ],

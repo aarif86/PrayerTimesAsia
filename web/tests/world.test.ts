@@ -3,8 +3,8 @@ import { compute } from '../src/core/engine'
 import { METHODS, methodWithId, withHighLatitude } from '../src/core/methods'
 import { countryForTimeZone, methodHere, PROFILES, profileFor, profileMethod, sourceSummary, timeZoneForPlace } from '../src/core/regions'
 import { searchCities } from '../src/services/cities'
-import fianz from '../../testdata/fianz-2026.json'
-import { bruneiFeed, officialSourceFor, officialSummary, parseLondon } from '../src/core/official'
+import fianz from '../../data/fianz/2026.json'
+import { bruneiFeed, fianzFeed, officialSourceFor, officialSummary, parseLondon } from '../src/core/official'
 
 /** The worldwide country table (data/countries.json): authority first, standard method only as a fallback. */
 describe('Countries worldwide', () => {
@@ -105,7 +105,7 @@ describe('Countries worldwide', () => {
   })
 
   it('matches the FIANZ timetables across New Zealand with each city\'s own angles', () => {
-    // fianz.com/prayer-times, read 3 Dec 2026, February to December 2026 (testdata/fianz-2026.json).
+    // fianz.com/prayer-times, read 3 Dec 2026, February to December 2026 (data/fianz/2026.json).
     const method = profileMethod(profileFor('NZ')!)
     expect(method.id).toBe('fianz')
     const where: Record<string, [number, number]> = {
@@ -244,5 +244,15 @@ describe('Countries worldwide', () => {
     expect(officialSourceFor(place(4.9031, 114.9398), METHODS.mwl, null)).toBeNull()                       // a method chosen in Settings
     expect(bruneiFeed('BRN03')).toMatch(/\/feeds\/bn-brn03\.json$/)
     expect(sourceSummary(profileFor('BN')!, bn, false, true)).toBe('Official timetable from the Ministry of Religious Affairs, Brunei.')
+  })
+
+  it("uses FIANZ's timetable for the nearest FIANZ city in New Zealand", () => {
+    const nz = profileMethod(profileFor('NZ')!)
+    const place = (latitude: number, longitude: number) => ({ id: 'x', name: 'x', countryCode: 'NZ', timeZoneID: 'Pacific/Auckland', coordinates: { latitude, longitude } })
+    expect(officialSourceFor(place(-36.85, 174.76), nz, null)).toEqual({ kind: 'fianz', city: 'Auckland' })
+    expect(officialSourceFor(place(-40.36, 175.61), nz, null)).toEqual({ kind: 'fianz', city: 'Palmerston North' })
+    expect(officialSourceFor(place(-43.53, 172.64), nz, null)).toEqual({ kind: 'fianz', city: 'Christchurch' })
+    expect(officialSourceFor(place(-36.85, 174.76), METHODS.mwl, null)).toBeNull() // a method chosen in Settings
+    expect(fianzFeed('Palmerston North')).toMatch(/\/feeds\/nz-palmerston-north\.json$/)
   })
 })

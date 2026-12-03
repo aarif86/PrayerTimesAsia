@@ -78,6 +78,18 @@ final class OfficialTimetablesTests: XCTestCase {
         XCTAssertEqual(OfficialTimetables.source(for: bn(4.5836, 114.2312), method: sea, zoneOverride: nil), .brunei(zone: "BRN03"))
         XCTAssertNil(OfficialTimetables.source(for: bn(4.9031, 114.9398), method: .mwl, zoneOverride: nil))
     }
+
+    func testFianzTimetableForTheNearestCity() {
+        let method = AsiaRegions.profile(for: "NZ")!.method
+        func nz(_ lat: Double, _ lng: Double) -> Place {
+            Place(name: "x", countryCode: "NZ", countryName: "New Zealand", timeZoneID: "Pacific/Auckland",
+                  coordinates: Coordinates(latitude: lat, longitude: lng))
+        }
+        XCTAssertEqual(OfficialTimetables.source(for: nz(-36.85, 174.76), method: method, zoneOverride: nil), .fianz(city: "Auckland"))
+        XCTAssertEqual(OfficialTimetables.source(for: nz(-40.36, 175.61), method: method, zoneOverride: nil), .fianz(city: "Palmerston North"))
+        XCTAssertNil(OfficialTimetables.source(for: nz(-36.85, 174.76), method: .mwl, zoneOverride: nil))
+        XCTAssertTrue(OfficialTimetables.fianzFeed(city: "Palmerston North").absoluteString.hasSuffix("/feeds/nz-palmerston-north.json"))
+    }
 }
 
 @MainActor

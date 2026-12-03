@@ -21,6 +21,7 @@ export type OfficialSource =
   | { kind: 'kemenag'; regency: string }
   | { kind: 'london' }
   | { kind: 'brunei'; zone: string }
+  | { kind: 'fianz'; city: string }
 
 /** "yyyy-MM-dd" → prayer → "HH:mm" */
 export type Table = Record<string, Partial<Record<Prayer, string>>>
@@ -32,11 +33,12 @@ export function sourceLabel(s: OfficialSource): string {
     case 'kemenag': return `Kemenag · ${s.regency}`
     case 'london': return 'London Unified Prayer Timetable'
     case 'brunei': return `Ministry of Religious Affairs, Brunei · zone ${s.zone}`
+    case 'fianz': return `FIANZ timetable · ${s.city}`
   }
 }
 
 export function sourceAuthority(s: OfficialSource): string {
-  return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? 'JAKIM' : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : 'Kemenag'
+  return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? 'JAKIM' : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : s.kind === 'fianz' ? 'FIANZ' : 'Kemenag'
 }
 
 export const FEEDS_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/'
@@ -49,6 +51,7 @@ export function feedName(s: OfficialSource): string | null {
     case 'kemenag': return null
     case 'london': return null
     case 'brunei': return null
+    case 'fianz': return null
   }
 }
 
@@ -83,6 +86,33 @@ export function nearestBruneiZone(c: Coordinates): string {
   return best
 }
 
+/**
+ * New Zealand's FIANZ city timetables, kept in data/fianz/ and published by the
+ * feeds workflow (tools/publish_fianz.py) in the same format as gb-london.json.
+ * The app uses the city nearest to you, the same city whose angles the fianz
+ * method uses, so a day without a table still follows that city.
+ */
+export const FIANZ_CITIES: [string, number, number][] = [
+  ['Whangarei', -35.7251, 174.3237], ['Auckland', -36.8485, 174.7633], ['Tauranga', -37.6878, 176.1651],
+  ['Hamilton', -37.787, 175.279], ['Rotorua', -38.1368, 176.2497], ['Taupo', -38.6857, 176.0702],
+  ['New Plymouth', -39.0556, 174.0752], ['Napier', -39.4928, 176.912], ['Hawera', -39.5917, 174.2833],
+  ['Taihape', -39.6764, 175.7975], ['Palmerston North', -40.3523, 175.6082], ['Masterton', -40.9597, 175.6575],
+  ['Nelson', -41.2706, 173.284], ['Wellington', -41.2865, 174.7762], ['Blenheim', -41.5134, 173.9612],
+  ['Christchurch', -43.5321, 172.6362], ['Queenstown', -45.0312, 168.6626], ['Dunedin', -45.8788, 170.5028],
+  ['Gore', -46.0988, 168.9456], ['Invercargill', -46.4132, 168.3538],
+]
+export const fianzSlug = (city: string): string => city.toLowerCase().replace(/ /g, '-')
+export const fianzFeed = (city: string): string => `${FEEDS_BASE}nz-${fianzSlug(city)}.json`
+
+export function nearestFianzCity(c: Coordinates): string {
+  let best = 'Auckland', bestKm = Number.MAX_VALUE
+  for (const [city, lat, lng] of FIANZ_CITIES) {
+    const d = distanceKm(c, { latitude: lat, longitude: lng })
+    if (d < bestKm) { best = city; bestKm = d }
+  }
+  return best
+}
+
 /** Plain words for the source line when a table other than the country's own applies. */
 export function officialSummary(s: OfficialSource | null, short = false, lang: Lang3 = appLang()): string | null {
   if (s?.kind !== 'london') return null
@@ -110,6 +140,7 @@ export function cacheKey(s: OfficialSource, year: number): string {
     case 'kemenag': return `kemenag-${kemenagCore(s.regency).core}-${year}`
     case 'london': return `london-${year}`
     case 'brunei': return `brunei-${s.zone}-${year}`
+    case 'fianz': return `fianz-${fianzSlug(s.city)}-${year}`
   }
 }
 
@@ -127,6 +158,7 @@ export function officialSourceFor(place: Place, method: CalculationMethod, zoneO
     return name ? { kind: 'kemenag', regency: name } : null
   }
   if (code === 'BN' && method.id === 'sea') return { kind: 'brunei', zone: nearestBruneiZone(place.coordinates) }
+  if (code === 'NZ' && method.id === 'fianz') return { kind: 'fianz', city: nearestFianzCity(place.coordinates) }
   if (code === 'GB' && method.id === 'moonsighting' && distanceKm(place.coordinates, LONDON_CENTRE) <= LONDON_RADIUS_KM) return { kind: 'london' }
   return null
 }
