@@ -1904,9 +1904,6 @@
     <string name="travel_followSub" formatted="false">Updates your widgets, alarms and city when you cross a border or move to a new town, even if the app is closed. Your location stays on your phone and is never sent anywhere.</string>
     <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
     <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
-    <string name="travel_disclosure" formatted="false">Prayer Times Asia collects your location in the background, even when the app is closed or not in use, to notice when you travel to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your location stays on your phone and is not sent to us. Next, your phone will ask for location access. Please choose Allow all the time. You can switch this off at any time.</string>
-    <string name="travel_disclosureYes" formatted="false">Turn on</string>
-    <string name="travel_disclosureNo" formatted="false">Not now</string>
     <string name="travel_openSettings" formatted="false">Open Settings</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
     <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
@@ -1930,4 +1927,7 @@
     <string name="sunnah_note" formatted="false">Counts follow the Shafi’i school. Please follow your local religious authority.</string>
     <string name="settings_showSunnah" formatted="false">Show sunnah prayers</string>
     <string name="settings_showSunnahSub" formatted="false">A quiet line under each prayer when Show more is open.</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia collects your location in the background, even when the app is closed or not in use, to notice when you travel to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your location stays on your phone and is not sent to us. Next, your phone will ask for location access. Please choose Allow all the time. You can switch this off at any time.</string>
+    <string name="travel_disclosureYes" formatted="false">Turn on</string>
+    <string name="travel_disclosureNo" formatted="false">Not now</string>
 </resources>

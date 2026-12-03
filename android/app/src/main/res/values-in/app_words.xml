@@ -1904,9 +1904,6 @@
     <string name="travel_followSub" formatted="false">Memperbarui widget, alarm, dan kota Anda saat Anda melintasi perbatasan atau pindah ke kota baru, walaupun aplikasi ditutup. Lokasi Anda tetap di ponsel Anda dan tidak dikirim ke mana pun.</string>
     <string name="travel_followRecommend" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan Anda menyalakannya, agar jadwal salat Anda tepat begitu Anda tiba.</string>
     <string name="travel_followNeedsAlways" formatted="false">Agar ini berfungsi saat aplikasi ditutup, pilih Selalu di pengaturan Lokasi ponsel Anda.</string>
-    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
-    <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
-    <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
     <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
     <string name="travel_welcomeBody" formatted="false">Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.</string>
@@ -1930,4 +1927,7 @@
     <string name="sunnah_note" formatted="false">Jumlah mengikuti mazhab Syafi’i. Silakan ikuti otoritas agama setempat.</string>
     <string name="settings_showSunnah" formatted="false">Tampilkan shalat sunnah rawatib</string>
     <string name="settings_showSunnahSub" formatted="false">Satu baris halus di bawah setiap shalat saat Lihat lainnya dibuka.</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
+    <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
+    <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
 </resources>

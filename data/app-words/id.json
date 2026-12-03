@@ -1924,5 +1924,8 @@
   "sunnah.weavesRamadan": "Pada Ramadan, tenunannya dua kali lipat.",
   "sunnah.note": "Jumlah mengikuti mazhab Syafi’i. Silakan ikuti otoritas agama setempat.",
   "settings.showSunnah": "Tampilkan shalat sunnah rawatib",
-  "settings.showSunnahSub": "Satu baris halus di bawah setiap shalat saat Lihat lainnya dibuka."
+  "settings.showSunnahSub": "Satu baris halus di bawah setiap shalat saat Lihat lainnya dibuka.",
+  "travel.disclosure": "Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.",
+  "travel.disclosureYes": "Nyalakan",
+  "travel.disclosureNo": "Nanti saja"
 }
