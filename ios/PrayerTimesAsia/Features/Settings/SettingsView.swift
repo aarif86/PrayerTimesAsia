@@ -443,10 +443,37 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
-                Picker(W("settings.method"), selection: $model.prefs.methodOverrideID) {
+                Picker(W("settings.method"), selection: Binding<String?>(
+                    get: { CalculationMethod.customAngles(id: model.prefs.methodOverrideID) != nil ? "custom" : model.prefs.methodOverrideID },
+                    set: { picked in
+                        if picked == "custom" {
+                            // Start from the angles the person is using now, so nothing jumps.
+                            let m = model.method
+                            model.prefs.methodOverrideID = CalculationMethod.customID(fajr: m.fajrAngle, isha: m.ishaAngle ?? 17)
+                        } else {
+                            model.prefs.methodOverrideID = picked
+                        }
+                    })) {
                     Text(W("common.automaticWith", ["name": model.profile.method.shortName])).tag(String?.none)
                     ForEach(CalculationMethod.all) { m in
                         Text(m.name).tag(String?.some(m.id))
+                    }
+                    Text(W("settings.methodCustom")).tag(String?.some("custom"))
+                }
+                if let angles = CalculationMethod.customAngles(id: model.prefs.methodOverrideID) {
+                    Picker(W("settings.customFajr"), selection: Binding(
+                        get: { angles.fajr },
+                        set: { model.prefs.methodOverrideID = CalculationMethod.customID(fajr: $0, isha: angles.isha) })) {
+                        ForEach(CalculationMethod.customAngleChoices, id: \.self) { d in
+                            Text(W("settings.customDegrees", ["n": d.rounded() == d ? String(Int(d)) : String(d)])).tag(d)
+                        }
+                    }
+                    Picker(W("settings.customIsha"), selection: Binding(
+                        get: { angles.isha },
+                        set: { model.prefs.methodOverrideID = CalculationMethod.customID(fajr: angles.fajr, isha: $0) })) {
+                        ForEach(CalculationMethod.customAngleChoices, id: \.self) { d in
+                            Text(W("settings.customDegrees", ["n": d.rounded() == d ? String(Int(d)) : String(d)])).tag(d)
+                        }
                     }
                 }
                 Picker(W("settings.asr"), selection: $model.prefs.asrOverride) {
@@ -464,7 +491,7 @@ private struct PrayerTimesPage: View {
             } header: {
                 Text(W("settings.calculation"))
             } footer: {
-                Text(W("settings.calcFootShort"))
+                Text(CalculationMethod.customAngles(id: model.prefs.methodOverrideID) != nil ? W("settings.customFoot") : W("settings.calcFootShort"))
             }
 
             if model.nudgeAvailable {
