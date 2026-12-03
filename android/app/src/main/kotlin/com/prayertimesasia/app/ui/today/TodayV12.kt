@@ -304,9 +304,10 @@ private fun StreakButtonV12(f: TodayFrame) {
     if (!state.prefs.trackerEnabled) {
         // Tracker is off: a faint dashed ring that still opens the tracker, so a new user can find it and turn it on.
         val faint = col.fg.copy(alpha = 0.5f)
+        val offLabel = tr(R.string.settings_trackerOn)
         Box(
             Modifier.size(44.dp).clip(shape).clickable(onClickLabel = tr(R.string.settings_trackerOn), role = Role.Button) { state.showTracker = true }
-                .semantics { contentDescription = tr(R.string.settings_trackerOn) },
+                .semantics { contentDescription = offLabel },
             contentAlignment = Alignment.Center,
         ) {
             Canvas(Modifier.fillMaxSize()) {

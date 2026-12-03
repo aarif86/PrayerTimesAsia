@@ -174,9 +174,10 @@ fun StreakChip(state: AppState, background: Color = Palette.primary.copy(alpha =
     if (!state.prefs.trackerEnabled) {
         // Tracker is off: a faint dashed circle that still opens the tracker, so a new user can find it and turn it on.
         val faint = Palette.primary.copy(alpha = 0.5f)
+        val offLabel = tr(R.string.settings_trackerOn)
         Box(
             Modifier.minTouch().clip(CircleShape).clickable { state.showTracker = true }
-                .semantics(mergeDescendants = true) { contentDescription = tr(R.string.settings_trackerOn) },
+                .semantics(mergeDescendants = true) { contentDescription = offLabel },
             contentAlignment = Alignment.Center,
         ) {
             androidx.compose.foundation.Canvas(Modifier.size(34.dp)) {
