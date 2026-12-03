@@ -71,7 +71,7 @@ private fun chipWord(g: Sunnah.Id): String =
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SunnahLine(state: AppState, prayer: Prayer, time: Instant, fg: Color, accent: Color, modifier: Modifier = Modifier) {
+fun SunnahLine(state: AppState, prayer: Prayer, time: Instant, fg: Color, accent: Color, onAccent: Color, modifier: Modifier = Modifier) {
     val groups = Sunnah.forPrayer(prayer)
     if (groups.isEmpty()) return
     val ticks = state.prefs.trackerEnabled
@@ -86,15 +86,16 @@ fun SunnahLine(state: AppState, prayer: Prayer, time: Instant, fg: Color, accent
     ) {
         for (g in groups) {
             val done = ticks && r.isSunnahDone(g, time)
+            // Soft outline until it is prayed, then full colour with a tick. A missed one looks the same as one not yet due.
             Row(
                 Modifier.clearAndSetSemantics {}.clip(CircleShape)
-                    .background(if (done) accent.copy(alpha = 0.16f) else fg.copy(alpha = 0.07f))
-                    .padding(horizontal = 9.dp, vertical = 3.dp),
+                    .then(if (done) Modifier.background(accent) else Modifier.border(1.5.dp, accent, CircleShape))
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                if (done) Icon(Icons.Filled.Check, null, Modifier.size(11.dp), tint = accent)
-                Text(chipWord(g), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (done) accent else fg.copy(alpha = 0.7f), maxLines = 1)
+                if (done) Icon(Icons.Filled.Check, null, Modifier.size(11.dp), tint = onAccent)
+                Text(chipWord(g), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (done) onAccent else accent, maxLines = 1)
             }
         }
     }
