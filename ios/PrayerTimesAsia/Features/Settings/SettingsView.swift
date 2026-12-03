@@ -529,6 +529,12 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
+                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
+            } footer: {
+                Text(W("settings.showSunnahSub"))
+            }
+
+            Section {
                 Button { showTimeNote = true } label: {
                     Label(W("settings.timeWrong"), systemImage: "clock")
                 }
@@ -760,11 +766,6 @@ private struct TrackerPage: View {
                 Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
             } footer: {
                 Text(W("shareCard.settingSub"))
-            }
-            Section {
-                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
-            } footer: {
-                Text(W("settings.showSunnahSub"))
             }
         }
         .settingsPage(W("settings.trackerOn"))
