@@ -1938,4 +1938,5 @@
     <string name="share_cardFoot" formatted="false">Prayer Times Asia · percuma, tanpa iklan · prayertimes.asia</string>
     <string name="share_settingSwitch" formatted="false">Cadangan berkongsi</string>
     <string name="share_settingSub" formatted="false">Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.</string>
+    <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
 </resources>

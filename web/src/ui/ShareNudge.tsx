@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { X } from 'lucide-preact'
 import { tr, type AppWordKey } from '../core/appWords'
 import { rugAt, rugOrder, rugProgress, THREADS_PER_RUG, type RugInfo } from '../core/rugs'
-import { afterShown, dueNudge, finished, isReminder, newMilestones, newNudge, QUIET_BEFORE_PRAYER_MS, quietNudge, DAY_MILESTONES, type ShareNudge } from '../core/shareNudge'
+import { afterShown, dueNudge, finished, isReminder, MAX_SHOWS, newMilestones, newNudge, QUIET_BEFORE_PRAYER_MS, quietNudge, DAY_MILESTONES, type ShareNudge } from '../core/shareNudge'
 import { store } from '../services/store'
 import { ALL_RUGS, pictureOf, Rug } from './Rugs'
 import { rugShareCard, sharePicture, type RugCardInput } from './shareCard'
@@ -95,6 +95,8 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
   const body = tr(`share.${kind}${reminder ? 'Remind' : 'Body'}` as AppWordKey, { n: n.days ?? 0 })
   const buttonKey = BUTTON_KEYS[n.kind]
   const close = () => setActiveId(null)
+  /** Not now ends this moment for good. Remind me later keeps the soft reminders coming. */
+  const stop = () => { store.update((x) => { x.shareNudges[n.id] = finished(x.shareNudges[n.id] ?? n) }); close() }
   const share = async () => {
     const r = await shareMoment(input)
     if (r === 'cancelled') return
@@ -110,7 +112,8 @@ export function ShareNudgeCard({ now, offset, nextAt }: { now: number; offset: n
         {!note && (
           <div class="share-nudge-actions">
             <button class="primary-btn" onClick={() => void share()}>{tr(buttonKey)}</button>
-            <button class="ghost-btn" onClick={close}>{tr('common.notNow')}</button>
+            {n.shown < MAX_SHOWS && <button class="ghost-btn" onClick={close}>{tr('share.remindLater')}</button>}
+            <button class="ghost-btn" onClick={stop}>{tr('common.notNow')}</button>
           </div>
         )}
       </div>

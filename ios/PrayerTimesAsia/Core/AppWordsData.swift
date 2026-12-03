@@ -1939,6 +1939,7 @@ extension AppWords {
         "share.cardFoot": "Prayer Times Asia · free, no ads · prayertimes.asia",
         "share.settingSwitch": "Share suggestions",
         "share.settingSub": "A card when you finish a rug or reach a milestone, then at most two gentle reminders. Never close to a prayer.",
+        "share.remindLater": "Remind me later",
     ]
 
     static let msLines: [String: String] = [
@@ -3879,6 +3880,7 @@ extension AppWords {
         "share.cardFoot": "Prayer Times Asia · percuma, tanpa iklan · prayertimes.asia",
         "share.settingSwitch": "Cadangan berkongsi",
         "share.settingSub": "Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.",
+        "share.remindLater": "Ingatkan saya nanti",
     ]
 
     static let idLines: [String: String] = [
@@ -5819,5 +5821,6 @@ extension AppWords {
         "share.cardFoot": "Prayer Times Asia · gratis, tanpa iklan · prayertimes.asia",
         "share.settingSwitch": "Saran berbagi",
         "share.settingSub": "Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.",
+        "share.remindLater": "Ingatkan saya nanti",
     ]
 }

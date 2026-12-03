@@ -1938,4 +1938,5 @@
     <string name="share_cardFoot" formatted="false">Prayer Times Asia · free, no ads · prayertimes.asia</string>
     <string name="share_settingSwitch" formatted="false">Share suggestions</string>
     <string name="share_settingSub" formatted="false">A card when you finish a rug or reach a milestone, then at most two gentle reminders. Never close to a prayer.</string>
+    <string name="share_remindLater" formatted="false">Remind me later</string>
 </resources>

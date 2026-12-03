@@ -1938,4 +1938,5 @@
     <string name="share_cardFoot" formatted="false">Prayer Times Asia · gratis, tanpa iklan · prayertimes.asia</string>
     <string name="share_settingSwitch" formatted="false">Saran berbagi</string>
     <string name="share_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
+    <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
 </resources>
