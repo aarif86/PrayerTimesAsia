@@ -425,6 +425,14 @@ input, select, textarea { font: inherit; color: inherit; }
 .test-ask-row { display: flex; gap: 8px; margin-top: 6px; }
 .test-ask .pill-btn { flex: 1; justify-content: center; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
 .test-ask .pill-btn.quiet.on { background: var(--accent); color: var(--on-accent); }
+.test-card .test-ask-row { display: flex; gap: 8px; margin-top: 6px; }
+.test-card .test-ask-row .pill-btn { flex: 1; justify-content: center; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
+.test-card .pill-btn.quiet.on { background: var(--accent); color: var(--on-accent); }
+.test-card > .pill-btn { min-height: 44px; border: 0; cursor: pointer; font-family: inherit; justify-content: center; margin-top: 6px; }
+.hear-reason-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.hear-reason-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.hear-reason-body { padding-left: 38px; display: flex; flex-direction: column; gap: 6px; }
+.hear-reason-body ol { margin: 0; padding-left: 18px; }
 
 /* "You are all set" after first setup */
 .allset { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 30, 0.72); }

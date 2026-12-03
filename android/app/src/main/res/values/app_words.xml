@@ -2000,4 +2000,66 @@
     <string name="shareCard_share" formatted="false">Share</string>
     <string name="shareCard_note" formatted="false">The picture is made on your phone. Nothing is sent until you tap Share.</string>
     <string name="shareCard_settingSub" formatted="false">A card when you finish a rug, then at most two gentle reminders. Never close to a prayer.</string>
+    <string name="hear_stepN" formatted="false">Step {n} of 3</string>
+    <string name="hear_sendTitle" formatted="false">Send yourself a test</string>
+    <string name="hear_sendSub" formatted="false">Lock your phone, then tap the button. A test alert comes in a few seconds, the same way a real prayer comes.</string>
+    <string name="hear_comingTitle" formatted="false">Test coming in {n}</string>
+    <string name="hear_comingSub" formatted="false">Lock your phone now. Keep it near you and listen.</string>
+    <string name="hear_sawTitle" formatted="false">Did you see the alert?</string>
+    <string name="hear_sawSub" formatted="false">A box at the top of the screen, or on the lock screen, that says Prayer Times Asia.</string>
+    <string name="hear_heardTitle" formatted="false">Did you hear the sound?</string>
+    <string name="hear_heardSub" formatted="false">The azan or a beep when the alert came.</string>
+    <string name="hear_yesSaw" formatted="false">Yes, I saw it</string>
+    <string name="hear_yesHeard" formatted="false">Yes, I heard it</string>
+    <string name="hear_allGood" formatted="false">All good, alhamdulillah. Your alerts will arrive just like this one.</string>
+    <string name="hear_testAgain" formatted="false">Test again</string>
+    <string name="hear_restart" formatted="false">Restart the test</string>
+    <string name="hear_didThis" formatted="false">I did this. Test again</string>
+    <string name="hear_noSoundTitle" formatted="false">No sound? Check these, one by one</string>
+    <string name="hear_noSoundSub" formatted="false">The alert came but was silent. Most people find it in the first two. Tap a reason to see what to do.</string>
+    <string name="hear_noAlertTitle" formatted="false">No alert? Check these, one by one</string>
+    <string name="hear_noAlertSub" formatted="false">Nothing showed up. Start at the top. Tap a reason to see what to do.</string>
+    <string name="hear_rSilent" formatted="false">The side switch is on silent</string>
+    <string name="hear_rSilentS1" formatted="false">Look at the small switch on the left side of your iPhone.</string>
+    <string name="hear_rSilentS2" formatted="false">If you can see orange, it is on silent. Flip it toward the screen.</string>
+    <string name="hear_rSilentTip" formatted="false">On silent, notifications make no sound. Alarms still ring.</string>
+    <string name="hear_rVolume" formatted="false">The volume is low</string>
+    <string name="hear_rVolumeS1" formatted="false">Press the volume up button on the left side.</string>
+    <string name="hear_rVolumeS2" formatted="false">Watch the bar on screen. Make it at least half.</string>
+    <string name="hear_rFocus" formatted="false">A Focus or Do Not Disturb is on</string>
+    <string name="hear_rFocusS1" formatted="false">Swipe down from the top right corner of the screen.</string>
+    <string name="hear_rFocusS2" formatted="false">If a Focus tile such as Sleep or Work is lit, tap it to turn it off.</string>
+    <string name="hear_rFocusTip" formatted="false">A Focus can silence the sound even when the alert still shows.</string>
+    <string name="hear_rSound" formatted="false">Sound is off for this app</string>
+    <string name="hear_rSoundS1" formatted="false">Open Settings, then Notifications, then Prayer Times Asia.</string>
+    <string name="hear_rSoundS2" formatted="false">Turn Sounds on.</string>
+    <string name="hear_rAlarm" formatted="false">Still nothing? Use an alarm</string>
+    <string name="hear_rAlarmS1" formatted="false">An alarm rings even on silent and in a Focus.</string>
+    <string name="hear_rAlarmS2" formatted="false">Tap below and we make {name} an alarm. You can change it later.</string>
+    <string name="hear_rOff" formatted="false">Notifications are off for this app</string>
+    <string name="hear_rOffS2" formatted="false">Turn Allow Notifications on.</string>
+    <string name="hear_rLock" formatted="false">Was the phone locked?</string>
+    <string name="hear_rLockS1" formatted="false">Lock the phone first, then tap the test button.</string>
+    <string name="hear_rLockS2" formatted="false">The alert should light up the lock screen in a few seconds.</string>
+    <string name="hear_rLow" formatted="false">Low Power Mode is on</string>
+    <string name="hear_rLowS1" formatted="false">Open Settings, then Battery.</string>
+    <string name="hear_rLowS2" formatted="false">Turn Low Power Mode off, or keep it on and use an alarm for the prayers you must not miss.</string>
+    <string name="hear_glanceTitle" formatted="false">Your phone at a glance</string>
+    <string name="hear_glanceSub" formatted="false">Anything that can make you miss a prayer is first, each with one button.</string>
+    <string name="hear_glanceClear" formatted="false">Nothing to fix. Your phone is ready.</string>
+    <string name="hear_glanceFine" formatted="false">Everything else is fine ({n})</string>
+    <string name="hear_chooseAlarms" formatted="false">Choose which become alarms</string>
+    <string name="hear_notifyOne" formatted="false">1 prayer is only a notification</string>
+    <string name="hear_notifyMany" formatted="false">{n} prayers are only notifications</string>
+    <string name="hear_notifySub" formatted="false">They stay quiet on silent. Pick the ones you must never miss and make them alarms.</string>
+    <string name="hear_aSilent" formatted="false">Your phone is on silent or vibrate</string>
+    <string name="hear_aSilentS1" formatted="false">Press the volume up button until you see the sound bar.</string>
+    <string name="hear_aSilentS2" formatted="false">Choose the bell or sound icon, not the vibrate or mute icon.</string>
+    <string name="hear_aDnd" formatted="false">Do Not Disturb is on</string>
+    <string name="hear_aDndS1" formatted="false">Swipe down from the top of the screen.</string>
+    <string name="hear_aDndS2" formatted="false">If Do Not Disturb is lit, tap it to turn it off.</string>
+    <string name="hear_aChannelS2" formatted="false">Open the azan alerts and turn Sound on.</string>
+    <string name="hear_aBattery" formatted="false">Battery saver may stop alerts</string>
+    <string name="hear_aBatteryS1" formatted="false">Open Settings, then Battery, then Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Choose Unrestricted.</string>
 </resources>

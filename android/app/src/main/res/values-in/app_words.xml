@@ -2000,4 +2000,66 @@
     <string name="shareCard_share" formatted="false">Bagikan</string>
     <string name="shareCard_note" formatted="false">Gambar dibuat di ponsel Anda. Tidak ada yang dikirim sampai Anda mengetuk Bagikan.</string>
     <string name="shareCard_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
+    <string name="hear_stepN" formatted="false">Langkah {n} dari 3</string>
+    <string name="hear_sendTitle" formatted="false">Kirim uji ke diri Anda</string>
+    <string name="hear_sendSub" formatted="false">Kunci ponsel Anda, lalu ketuk tombol. Notifikasi uji tiba dalam beberapa detik, sama seperti saat waktu salat tiba.</string>
+    <string name="hear_comingTitle" formatted="false">Uji tiba dalam {n}</string>
+    <string name="hear_comingSub" formatted="false">Kunci ponsel Anda sekarang. Taruh di dekat Anda dan dengarkan.</string>
+    <string name="hear_sawTitle" formatted="false">Apakah Anda melihat notifikasinya?</string>
+    <string name="hear_sawSub" formatted="false">Kotak di bagian atas layar, atau di layar kunci, yang bertuliskan Prayer Times Asia.</string>
+    <string name="hear_heardTitle" formatted="false">Apakah Anda mendengar suaranya?</string>
+    <string name="hear_heardSub" formatted="false">Azan atau bunyi bip saat notifikasi tiba.</string>
+    <string name="hear_yesSaw" formatted="false">Ya, saya melihatnya</string>
+    <string name="hear_yesHeard" formatted="false">Ya, saya mendengarnya</string>
+    <string name="hear_allGood" formatted="false">Alhamdulillah, semuanya baik. Notifikasi Anda akan tiba seperti ini.</string>
+    <string name="hear_testAgain" formatted="false">Uji lagi</string>
+    <string name="hear_restart" formatted="false">Mulai ulang uji</string>
+    <string name="hear_didThis" formatted="false">Sudah, uji lagi</string>
+    <string name="hear_noSoundTitle" formatted="false">Tidak ada suara? Periksa satu per satu</string>
+    <string name="hear_noSoundSub" formatted="false">Notifikasi tiba tetapi senyap. Kebanyakan orang menemukannya di dua yang pertama. Ketuk satu penyebab untuk melihat apa yang harus dilakukan.</string>
+    <string name="hear_noAlertTitle" formatted="false">Tidak ada notifikasi? Periksa satu per satu</string>
+    <string name="hear_noAlertSub" formatted="false">Tidak ada yang muncul. Mulai dari atas. Ketuk satu penyebab untuk melihat apa yang harus dilakukan.</string>
+    <string name="hear_rSilent" formatted="false">Tombol samping dalam mode senyap</string>
+    <string name="hear_rSilentS1" formatted="false">Lihat tombol kecil di sisi kiri iPhone Anda.</string>
+    <string name="hear_rSilentS2" formatted="false">Jika terlihat warna oranye, berarti senyap. Geser ke arah layar.</string>
+    <string name="hear_rSilentTip" formatted="false">Saat senyap, notifikasi tidak bersuara. Alarm tetap berbunyi.</string>
+    <string name="hear_rVolume" formatted="false">Volume rendah</string>
+    <string name="hear_rVolumeS1" formatted="false">Tekan tombol volume naik di sisi kiri.</string>
+    <string name="hear_rVolumeS2" formatted="false">Perhatikan bilah di layar. Naikkan setidaknya setengah.</string>
+    <string name="hear_rFocus" formatted="false">Fokus atau Jangan Ganggu sedang aktif</string>
+    <string name="hear_rFocusS1" formatted="false">Geser ke bawah dari pojok kanan atas layar.</string>
+    <string name="hear_rFocusS2" formatted="false">Jika kotak Fokus seperti Tidur atau Kerja menyala, ketuk untuk mematikannya.</string>
+    <string name="hear_rFocusTip" formatted="false">Fokus dapat menyenyapkan suara walaupun notifikasi tetap muncul.</string>
+    <string name="hear_rSound" formatted="false">Suara dimatikan untuk aplikasi ini</string>
+    <string name="hear_rSoundS1" formatted="false">Buka Pengaturan, lalu Notifikasi, lalu Prayer Times Asia.</string>
+    <string name="hear_rSoundS2" formatted="false">Aktifkan Suara.</string>
+    <string name="hear_rAlarm" formatted="false">Masih tidak ada? Gunakan alarm</string>
+    <string name="hear_rAlarmS1" formatted="false">Alarm berbunyi walaupun senyap dan dalam Fokus.</string>
+    <string name="hear_rAlarmS2" formatted="false">Ketuk di bawah dan kami jadikan {name} alarm. Anda dapat mengubahnya nanti.</string>
+    <string name="hear_rOff" formatted="false">Notifikasi dimatikan untuk aplikasi ini</string>
+    <string name="hear_rOffS2" formatted="false">Aktifkan Izinkan Notifikasi.</string>
+    <string name="hear_rLock" formatted="false">Apakah ponsel terkunci?</string>
+    <string name="hear_rLockS1" formatted="false">Kunci ponsel dulu, lalu ketuk tombol uji.</string>
+    <string name="hear_rLockS2" formatted="false">Notifikasi akan menyalakan layar kunci dalam beberapa detik.</string>
+    <string name="hear_rLow" formatted="false">Mode Daya Rendah sedang aktif</string>
+    <string name="hear_rLowS1" formatted="false">Buka Pengaturan, lalu Baterai.</string>
+    <string name="hear_rLowS2" formatted="false">Matikan Mode Daya Rendah, atau biarkan aktif dan gunakan alarm untuk salat yang tidak boleh terlewat.</string>
+    <string name="hear_glanceTitle" formatted="false">Ponsel Anda sekilas</string>
+    <string name="hear_glanceSub" formatted="false">Hal yang bisa membuat Anda melewatkan salat ada di atas, masing-masing dengan satu tombol.</string>
+    <string name="hear_glanceClear" formatted="false">Tidak ada yang perlu diperbaiki. Ponsel Anda siap.</string>
+    <string name="hear_glanceFine" formatted="false">Selebihnya baik ({n})</string>
+    <string name="hear_chooseAlarms" formatted="false">Pilih yang menjadi alarm</string>
+    <string name="hear_notifyOne" formatted="false">1 salat hanya notifikasi</string>
+    <string name="hear_notifyMany" formatted="false">{n} salat hanya notifikasi</string>
+    <string name="hear_notifySub" formatted="false">Notifikasi senyap saat ponsel dalam mode senyap. Pilih yang tidak boleh terlewat dan jadikan alarm.</string>
+    <string name="hear_aSilent" formatted="false">Ponsel Anda dalam mode senyap atau getar</string>
+    <string name="hear_aSilentS1" formatted="false">Tekan tombol volume naik sampai bilah suara muncul.</string>
+    <string name="hear_aSilentS2" formatted="false">Pilih ikon lonceng atau suara, bukan ikon getar atau senyap.</string>
+    <string name="hear_aDnd" formatted="false">Jangan Ganggu sedang aktif</string>
+    <string name="hear_aDndS1" formatted="false">Geser ke bawah dari bagian atas layar.</string>
+    <string name="hear_aDndS2" formatted="false">Jika Jangan Ganggu menyala, ketuk untuk mematikannya.</string>
+    <string name="hear_aChannelS2" formatted="false">Buka notifikasi azan dan aktifkan Suara.</string>
+    <string name="hear_aBattery" formatted="false">Penghemat baterai mungkin menghentikan notifikasi</string>
+    <string name="hear_aBatteryS1" formatted="false">Buka Pengaturan, lalu Baterai, lalu Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Pilih Tanpa batasan.</string>
 </resources>
