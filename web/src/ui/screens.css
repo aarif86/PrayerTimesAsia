@@ -1490,3 +1490,20 @@ html[data-large-text] .pname { font-size: 20px; }
 .share-nudge-actions .primary-btn { padding: 8px 13px; font-size: 15px; }
 .share-nudge-actions .ghost-btn { padding: 8px 12px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); font-weight: 600; font-size: 15px; }
 .share-nudge .x { align-self: flex-start; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; opacity: 0.6; flex: none; }
+/* Tracker switched off: a faint dashed ring that still opens the tracker, so a new user can find it and turn it on. */
+.streak-btn.off .ring path { stroke-dasharray: 3 5 !important; stroke-dashoffset: 0 !important; opacity: 0.55; }
+.streak-btn.off svg.tick { opacity: 0.45; }
+.tracker-off { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 18px; }
+.tracker-off p { margin: 0; line-height: 1.45; }
+/* The quiet way back to the website, under the card of the day (browser only). */
+.site-line { display: block; text-align: center; margin: 10px 0 4px; font-size: 14px; font-weight: 600; color: var(--fg); opacity: 0.6; text-decoration: none; }
+.site-line:hover { opacity: 0.9; }
+.rug-pitch { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rug-pitch p { margin: 0; line-height: 1.45; }
+.rug-pitch-title { font-size: 22px; }
+.rug-pitch-stage { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.rug-pitch-next { display: flex; flex-direction: column; gap: 8px; }
+.rug-sample .rug-woven { transition: clip-path 2.4s cubic-bezier(.3,.6,.2,1); }
+.rug-sample .rug-weft { transition: bottom 2.4s cubic-bezier(.3,.6,.2,1); }
+@media (prefers-reduced-motion: reduce) { .rug-sample .rug-woven, .rug-sample .rug-weft { transition: none; } }
+.tracker-off .pill-btn { justify-content: center; }

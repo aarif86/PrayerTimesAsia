@@ -243,6 +243,7 @@ private fun refresh(context: Context, pending: BroadcastReceiver.PendingResult) 
     CoroutineScope(Dispatchers.Main).launch {
         try {
             AlarmScheduler.reschedule(context, app.state.resolver)
+            app.state.applyFollowing()
             WidgetUpdater.updateAll(context)
         } finally {
             pending.finish()

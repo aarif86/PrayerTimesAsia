@@ -128,3 +128,32 @@ function RamadanCard({ state, rugs, onPick, onOpen }: { state: RamadanRugState; 
     </div>
   )
 }
+
+
+/**
+ * The invitation shown while the tracker is off: a sample rug weaving itself, the rugs waiting after it,
+ * and what the game is. Pictures carry no words; nothing here is saved.
+ */
+export function RugPitch({ country }: { country: string | null }) {
+  const order = rugOrder(ALL_RUGS, country)
+  const [f, setF] = useState(0.06)
+  useEffect(() => { const t = setTimeout(() => setF(0.62), 350); return () => clearTimeout(t) }, [])
+  const first = order[0]
+  if (!first) return null
+  const next = order.filter((r) => r !== first).slice(0, 3)
+  const ramadan = ramadanRugs(ALL_RUGS)[0]
+  return (
+    <div class="rug-pitch">
+      <div class="rug-pitch-stage rug-sample">
+        <Rug rug={first} fraction={f} width={132} />
+        <div class="rug-pitch-next" aria-hidden="true">
+          {next.map((r) => <Rug rug={r} width={56} />)}
+          {ramadan && <Rug rug={ramadan} width={56} />}
+        </div>
+      </div>
+      <b class="rug-pitch-title">{tr('rug.pitchTitle')}</b>
+      <p>{tr('rug.pitchBody')}</p>
+      {ramadan && <p class="caption secondary">{tr('rug.pitchRamadan')}</p>}
+    </div>
+  )
+}

@@ -18,17 +18,17 @@ const SQUARE = 'M22 3H30A11 11 0 0 1 41 14V30A11 11 0 0 1 30 41H14A11 11 0 0 1 3
  * or the day is a rest day, the ring is whole and the tick lights up. Nothing here counts days or shows a miss.
  */
 export function StreakButton({ now }: { now: number }) {
-  if (!store.prefs.trackerEnabled) return null
+  const on = store.prefs.trackerEnabled
   const key = store.dayKey(now)
   const ticked = new Set(store.prefs.prayedLog[key] ?? [])
   const rest = store.isExcusedKey(key)
-  const done = OBLIGATORY.map((p) => rest || ticked.has(p))
+  const done = OBLIGATORY.map((p) => on && (rest || ticked.has(p)))
   const count = done.filter(Boolean).length
-  const all = count === OBLIGATORY.length
+  const all = on && count === OBLIGATORY.length
   const square = store.prefs.todayStyle === 'bands'
-  const state = store.trackerPaused ? tr('today.trackerPaused').replace(/^,\s*/, '') : rest ? tr('today.trackerExcused').replace(/^,\s*/, '') : tr('tracker.tickedOf', { n: count, total: OBLIGATORY.length })
+  const state = !on ? tr('common.off') : store.trackerPaused ? tr('today.trackerPaused').replace(/^,\s*/, '') : rest ? tr('today.trackerExcused').replace(/^,\s*/, '') : tr('tracker.tickedOf', { n: count, total: OBLIGATORY.length })
   return (
-    <button class={`round-btn streak-btn${all ? ' done' : ''}`} onClick={() => openSheet({ kind: 'tracker' })}
+    <button class={`round-btn streak-btn${all ? ' done' : ''}${on ? '' : ' off'}`} onClick={() => openSheet({ kind: 'tracker' })}
       aria-label={`${tr('settings.trackerOn')}, ${state}`}>
       <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
         {OBLIGATORY.map((_, i) => (

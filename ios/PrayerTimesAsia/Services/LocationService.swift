@@ -17,6 +17,11 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     var isAuthorized: Bool { authorization == .authorizedWhenInUse || authorization == .authorizedAlways }
     var isDenied: Bool { authorization == .denied || authorization == .restricted }
 
+    /// Called with each good fix, also when iOS woke the app in the background (Follow me when I travel).
+    @ObservationIgnored var onFix: (@MainActor (CLLocation) -> Void)?
+    /// Follow me when I travel is on: watch for big moves, which needs "Always" location.
+    private(set) var following = false
+    var hasAlways: Bool { authorization == .authorizedAlways }
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var headingClients = 0
 
@@ -31,6 +36,21 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     func requestPermission() {
         manager.requestWhenInUseAuthorization()
+    }
+
+    /// Switches "Follow me when I travel" on or off. iOS only watches for big moves (about 500 m
+    /// or a new cell tower area) and wakes the app for a moment, so battery use is tiny.
+    func setFollowing(_ on: Bool) {
+        following = on
+        #if !targetEnvironment(macCatalyst)
+        guard on else { manager.stopMonitoringSignificantLocationChanges(); return }
+        switch manager.authorizationStatus {
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse: manager.requestAlwaysAuthorization()
+        case .authorizedAlways: manager.startMonitoringSignificantLocationChanges()
+        default: break
+        }
+        #endif
     }
 
     func refresh() {
@@ -59,6 +79,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         authorization = manager.authorizationStatus
         if isAuthorized { manager.startUpdatingLocation() }
+        if following { setFollowing(true) }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
@@ -71,6 +92,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         // Johor). Wait for a better one, unless the user chose approximate location.
         if latest.horizontalAccuracy > 3000 && manager.accuracyAuthorization == .fullAccuracy { return }
         location = latest
+        if let onFix { Task { @MainActor in onFix(latest) } }
         // One good fix is enough for prayer times; stop to save battery.
         if latest.horizontalAccuracy < 1000 { manager.stopUpdatingLocation() }
     }

@@ -41,6 +41,9 @@
     <string name="common_showMore" formatted="false">Lihat lainnya</string>
     <string name="common_showLess" formatted="false">Lihat lebih sedikit</string>
     <string name="common_km" formatted="false">{n} km</string>
+    <string name="common_unitHour" formatted="false">j</string>
+    <string name="common_unitMin" formatted="false">mnt</string>
+    <string name="common_unitSec" formatted="false">dtk</string>
     <string name="common_minBefore" formatted="false">{n} menit sebelum</string>
     <string name="common_automatic" formatted="false">Otomatis</string>
     <string name="common_and" formatted="false">dan</string>
@@ -1663,6 +1666,7 @@
     <string name="allset_place" formatted="false">Tempat</string>
     <string name="allset_next" formatted="false">Salat berikutnya</string>
     <string name="allset_inTime" formatted="false">dalam {time}</string>
+    <string name="allset_tour" formatted="false">Lihat panduan singkat</string>
     <string name="allset_go" formatted="false">Tampilkan waktu salat saya</string>
     <string name="allset_change" formatted="false">Anda dapat mengubah semua ini di Pengaturan.</string>
     <string name="qibla_whyCompass" formatted="false">Kami memakai kompas hanya untuk memutar dial ke arah kiblat. Tidak ada yang dikirim ke mana pun.</string>
@@ -1879,6 +1883,11 @@
     <string name="tracker_madeUpHint" formatted="false">Ketuk salat untuk mencentangnya. Tekan dan tahan untuk menandainya sebagai qada.</string>
     <string name="tracker_markMadeUp" formatted="false">Tandai sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
+    <string name="rug_pitchTitle" formatted="false">Tenun sajadah Anda</string>
+    <string name="rug_pitchBody" formatted="false">Setiap salat yang Anda centang menenun satu benang. Sekitar 30 hari menyelesaikan satu sajadah, lalu masuk ke koleksi Anda. Salat yang terlewat tidak pernah mengurai tenunan.</string>
+    <string name="rug_pitchTry" formatted="false">Coba sehari, dan lihat benang pertama muncul.</string>
+    <string name="rug_pitchRamadan" formatted="false">Ramadan juga punya sajadah istimewa untuk diraih.</string>
+    <string name="rug_pitchPrivate" formatted="false">Pribadi, disimpan di perangkat ini saja. Tanpa poin, tanpa level.</string>
     <string name="feedback_deviceTitle" formatted="false">Kirim detail perangkat kepada pengembang untuk mengatasi masalah</string>
     <string name="feedback_deviceSub" formatted="false">Membantu kami menemukan masalah lebih cepat. Ketuk di bawah untuk melihat apa yang dikirim.</string>
     <string name="feedback_deviceCity" formatted="false">Sertakan kota saya</string>
@@ -1893,4 +1902,11 @@
     <string name="feedback_replyTitle" formatted="false">Mohon balas kepada saya</string>
     <string name="feedback_replySub" formatted="false">Nyalakan hanya jika Anda ingin jawaban. Jika tidak, kami hanya membacanya dan mengirim ucapan terima kasih.</string>
     <string name="feedback_goesToForm" formatted="false">Halaman berikutnya meminta email Anda agar kami dapat berterima kasih. Setiap catatan dibaca oleh orang sungguhan.</string>
+    <string name="travel_followTitle" formatted="false">Ikuti saya saat bepergian</string>
+    <string name="travel_followSub" formatted="false">Memperbarui widget, alarm, dan kota Anda saat Anda melintasi perbatasan atau pindah ke kota baru, walaupun aplikasi ditutup. Lokasi Anda tetap di ponsel Anda dan tidak dikirim ke mana pun.</string>
+    <string name="travel_followRecommend" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan Anda menyalakannya, agar jadwal salat Anda tepat begitu Anda tiba.</string>
+    <string name="travel_followNeedsAlways" formatted="false">Agar ini berfungsi saat aplikasi ditutup, pilih Selalu di pengaturan Lokasi ponsel Anda.</string>
+    <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
+    <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
+    <string name="travel_welcomeBody" formatted="false">Jadwal salat dan pengingat Anda kini mengikuti {place}. Ketuk untuk memeriksanya.</string>
 </resources>

@@ -261,7 +261,9 @@ class PrayerEngineTest {
     @Test fun formats() {
         assertEquals("9h 22m", TimeFormat.short(9 * 3600 + 21 * 60 + 5.0))
         assertEquals("22m", TimeFormat.short(21 * 60 + 1.0))
-        assertEquals("45s", TimeFormat.short(45.0))
+        assertEquals("0:45", TimeFormat.short(45.0))
+        assertEquals("4:59", TimeFormat.short(299.0))
+        assertEquals("6m", TimeFormat.short(301.0))
         assertEquals("1:05:09", TimeFormat.countdown(3909.0))
         val t = ZonedDateTime.of(2026, 10, 21, 17, 5, 0, 0, sgt).toInstant()
         assertEquals("5:05" to "PM", TimeFormat.parts(t, sgt, false))

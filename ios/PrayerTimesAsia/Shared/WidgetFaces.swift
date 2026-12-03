@@ -11,6 +11,20 @@ enum WidgetText {
         return h > 0 ? "\(h)\(W("phone.unit.h")) \(m)\(W("phone.unit.m"))" : "\(m)\(W("phone.unit.m"))"
     }
 
+    /// Where the number ticks live in seconds ("4:59", "0:23"): the last 5 minutes on widgets with room,
+    /// the last minute on tight ones (small widgets, Lock Screen). Outside it the minutes read "19m".
+    /// A live timer cannot show a stale number, even when iPhone delays a widget refresh.
+    static let roomyWindow: TimeInterval = 300
+    static let tightWindow: TimeInterval = 60
+
+    static func countdown(_ from: Date, _ until: Date, window: TimeInterval = roomyWindow) -> Text {
+        let left = until.timeIntervalSince(from)
+        if left > 0 && left <= window {
+            return Text(timerInterval: from...until, pauseTime: nil, countsDown: true, showsHours: false).monospacedDigit()
+        }
+        return Text(short(from, until))
+    }
+
     /// "25 Nov · 15 Jumada al-Akhirah 1448".
     static func dateLine(_ s: WidgetSnapshot, date: Date, day: PrayerDay) -> String {
         let f = DateFormatter()
@@ -42,7 +56,7 @@ enum WidgetText {
 
     /// Ticks by itself between timeline entries.
     static func countdown(_ label: String, _ date: Date, _ until: Date) -> Text {
-        Text("\(label) ") + Text(WidgetText.short(date, until)).monospacedDigit()
+        Text("\(label) ") + WidgetText.countdown(date, until, window: WidgetText.tightWindow).monospacedDigit()
     }
 }
 
@@ -156,7 +170,7 @@ struct WidgetDialFace: View {
             if let until = target ?? next?.time, let lead {
                 let isNext = title != nil || lead.isNext
                 let name = title ?? snapshot.name(lead.prayer, at: lead.time)
-                let timer = Text(WidgetText.short(date, until))
+                let timer = WidgetText.countdown(date, until, window: size >= 140 ? WidgetText.roomyWindow : WidgetText.tightWindow)
                 VStack(spacing: 0) {
                     Text(isNext ? "Next prayer" : "Now \(name)")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
@@ -233,7 +247,9 @@ struct WidgetSimpleHero: View {
                 let label = title != nil || lead?.isNext == true ? "in" : "\(snapshot.name(next?.prayer ?? .fajr, at: until)) in"
                 WidgetText.countdown(label, date, until)
                     .font(.system(size: countSize, weight: .bold, design: .rounded))
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                    // A live timer would otherwise stretch the pill across the whole widget.
+                    .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 14).padding(.vertical, 3)
                     .background(pal.cur, in: Capsule())
             }
@@ -278,7 +294,7 @@ struct WidgetHeadlineFace: View {
                 Spacer(minLength: 0)
                 Text(head.title).font(.system(size: medium ? 22 : 26, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
                 Text(time).font(.system(size: medium ? 26 : 30, weight: .light, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
-                Text(WidgetText.short(date, head.target))
+                WidgetText.countdown(date, head.target, window: medium ? WidgetText.roomyWindow : WidgetText.tightWindow)
                     .font(.system(size: 14, weight: .bold).monospacedDigit()).opacity(0.98)
             }
             .foregroundStyle(.white)
@@ -289,7 +305,7 @@ struct WidgetHeadlineFace: View {
                 Text(W("widget.nextPrayer")).font(.system(size: 12, weight: .medium)).foregroundStyle(pal.fg2)
                 Text(head.title).font(.system(size: medium ? 28 : 32, weight: .bold, design: .rounded)).foregroundStyle(pal.hero)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(WidgetText.short(date, head.target))
+                WidgetText.countdown(date, head.target, window: medium ? WidgetText.roomyWindow : WidgetText.tightWindow)
                     .font(.system(size: medium ? 18 : 21, weight: .bold, design: .rounded).monospacedDigit())
                     .lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.horizontal, 14).padding(.vertical, 3)

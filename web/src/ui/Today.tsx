@@ -27,7 +27,7 @@ import { DayDial, GoldDial, SunPath, tint } from './Dials'
 import { cardOfTheDay } from '../core/communityCards'
 import { MakersCard } from './Makers'
 import { StreakButton } from './StreakButton'
-import { appBannerShownByBrowser, phoneAppOffer } from './pwa'
+import { appBannerShownByBrowser, isStandalone, phoneAppOffer } from './pwa'
 import { TabJourney } from './icons'
 import { SeasonCard } from './Ramadan'
 import { Hadith } from './Hadith'
@@ -213,13 +213,18 @@ function ShowMoreLink({ c }: { c: Ctx }) {
   )
 }
 
+const SITE_NAME = 'prayertimes.asia \u2197'
+
 /** Today's one community card, below the times and only with Show more open (docs/community-cards.md). */
 function Offer({ c }: { c: Ctx }) {
-  if (!store.prefs.showOffers || !c.showMore) return null
-  // Never in the half hour before Berbuka in Ramadan.
-  if (c.next?.prayer === 'maghrib' && c.next.time - c.now < 30 * 60_000 && store.season(c.now).phase === 'ramadan') return null
+  if (!c.showMore) return null
+  // A quiet way back to the website, in a browser only (the installed app has no website around it).
+  const site = !isStandalone() && <a class="site-line" href="../" aria-label={tr('app.backToWebsite')}>{SITE_NAME}</a>
+  if (!store.prefs.showOffers) return site || null
+  // Never a card in the half hour before Berbuka in Ramadan.
+  if (c.next?.prayer === 'maghrib' && c.next.time - c.now < 30 * 60_000 && store.season(c.now).phase === 'ramadan') return site || null
   const card = cardOfTheDay(store.offerCountry, new Date(c.now))
-  return card && <MakersCard card={card} placement="prayer" compact />
+  return <>{card && <MakersCard card={card} placement="prayer" compact />}{site}</>
 }
 
 /** One prompt at a time: the phone app first, since its alerts ring even when it's closed. */
@@ -485,7 +490,7 @@ function AllFiveLine() {
 function jamaahText(day: PrayerDay, p: Prayer, now: number): string | null {
   const j = day.jamaah[p]
   if (j == null) return null
-  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · in ${short(j - now)}` : `Jamaah ${store.formatted(j)}`
+  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · ${tr('today.inTime', { time: short(j - now) })}` : `Jamaah ${store.formatted(j)}`
 }
 
 function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit }: { p: Prayer; t: number; now: number; day: PrayerDay; isCurrent: boolean; next: Moment; onTap?: () => void; slim?: boolean; lit?: boolean }) {
