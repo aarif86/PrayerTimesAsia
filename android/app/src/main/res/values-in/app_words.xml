@@ -1851,6 +1851,21 @@
     <string name="rug_woven" formatted="false">{n} persen ditenun</string>
     <string name="rug_progressLabel" formatted="false">Kemajuan sajadah</string>
     <string name="rug_help" formatted="false">Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.</string>
+    <string name="rug_tapToSee" formatted="false">Ketuk sajadah untuk melihatnya besar</string>
+    <string name="rug_previewShare" formatted="false">Pratinjau dan bagikan</string>
+    <string name="rug_viewSwitch" formatted="false">Yang ditampilkan</string>
+    <string name="rug_viewWoven" formatted="false">Sejauh ini</string>
+    <string name="rug_viewFinished" formatted="false">Sajadah jadi</string>
+    <string name="rug_previewTag" formatted="false">Pratinjau</string>
+    <string name="rug_previewNote" formatted="false">Seperti inilah sajadah Anda saat selesai.</string>
+    <string name="rug_wovenNote" formatted="false">Inilah yang sudah Anda tenun sejauh ini.</string>
+    <string name="share_previewButton" formatted="false">Bagikan pratinjau</string>
+    <string name="shareCard_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="shareCard_prevHead1" formatted="false">Saya sedang menenun yang ini</string>
+    <string name="shareCard_prevHead2" formatted="false">Satu salat demi satu salat</string>
+    <string name="shareCard_prevHead3" formatted="false">Sebentar lagi di rak saya</string>
+    <string name="shareCard_captionPreview" formatted="false">Saya sedang menenun sajadah ini. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_titlePreview" formatted="false">Bagikan pratinjau</string>
     <string name="rug_collection" formatted="false">Koleksi Anda</string>
     <string name="rug_firstOne" formatted="false">Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.</string>
     <string name="rug_locked" formatted="false">Akan datang</string>

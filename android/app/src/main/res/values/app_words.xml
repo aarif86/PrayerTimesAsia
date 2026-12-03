@@ -1851,6 +1851,21 @@
     <string name="rug_woven" formatted="false">{n} percent woven</string>
     <string name="rug_progressLabel" formatted="false">Rug progress</string>
     <string name="rug_help" formatted="false">Each prayer weaves a thread, on time or made up. A day of rest weaves a soft gold thread. A missed prayer never unweaves it.</string>
+    <string name="rug_tapToSee" formatted="false">Tap the rug to see it large</string>
+    <string name="rug_previewShare" formatted="false">Preview and share</string>
+    <string name="rug_viewSwitch" formatted="false">What to show</string>
+    <string name="rug_viewWoven" formatted="false">Woven so far</string>
+    <string name="rug_viewFinished" formatted="false">Finished rug</string>
+    <string name="rug_previewTag" formatted="false">Preview</string>
+    <string name="rug_previewNote" formatted="false">This is how your rug will look when it is finished.</string>
+    <string name="rug_wovenNote" formatted="false">This is what you have woven so far.</string>
+    <string name="share_previewButton" formatted="false">Share a preview</string>
+    <string name="shareCard_weavingNow" formatted="false">Weaving now</string>
+    <string name="shareCard_prevHead1" formatted="false">I am weaving this one</string>
+    <string name="shareCard_prevHead2" formatted="false">One prayer at a time</string>
+    <string name="shareCard_prevHead3" formatted="false">Coming to my shelf soon</string>
+    <string name="shareCard_captionPreview" formatted="false">I am weaving this rug. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_titlePreview" formatted="false">Share a preview</string>
     <string name="rug_collection" formatted="false">Your collection</string>
     <string name="rug_firstOne" formatted="false">Finish your first rug and it is kept here, private on this device.</string>
     <string name="rug_locked" formatted="false">Coming</string>
