@@ -28,7 +28,7 @@ targets:
         # The name in the Mac menu bar (iPhone shows the display name above).
         CFBundleName: "Prayer Times Asia"
         NSCameraUsageDescription: "Falak uses the camera to show your own shadow and where it reaches at Asr, and to draw the qibla line on the floor in front of you, and Bring in settings uses it to scan the QR code from your other phone. Nothing is recorded or sent."
-        NSLocationAlwaysAndWhenInUseUsageDescription: "Only if you turn on Follow me when I travel. Your phone tells the app when you move to a new town or country, so your widgets and alarms follow you even when the app is closed. Your location stays on your phone and is never sent anywhere."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Only if you turn on Follow me when I travel. Your phone tells the app when you move to a new town or country, so your widgets and alarms follow you even when the app is closed. Your exact location stays on your phone and is never sent anywhere."
         NSLocationWhenInUseUsageDescription: "Your location is used on your phone to calculate prayer times and the qibla direction where you are. It is never sent anywhere."
         UILaunchScreen:
           UIColorName: LaunchBackground
