@@ -1909,7 +1909,6 @@
     <string name="travel_openSettings" formatted="false">Buka Tetapan</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang ke {place}</string>
     <string name="travel_welcomeBody" formatted="false">Waktu solat dan amaran anda kini mengikut {place}. Ketik untuk menyemaknya.</string>
-    <string name="sunnah_tag" formatted="false">Sunat</string>
     <string name="sunnah_before" formatted="false">Qabliyah {n}</string>
     <string name="sunnah_after" formatted="false">Ba’diyah {n}</string>
     <string name="sunnah_aria" formatted="false">Solat sunat rawatib {name}. Ketik untuk baca lagi.</string>

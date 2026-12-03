@@ -16,7 +16,7 @@ export function sunnahShown(showMore: boolean): boolean {
   return showMore && store.prefs.showSunnah
 }
 
-/** The quiet line under a prayer: "Sunnah  Before 2  After 2". Tap for the card. A tick shows once it is prayed. */
+/** The quiet line under a prayer: "Before 2  After 2". Tap for the card. A tick shows once it is prayed. */
 export function SunnahLine({ p, t, band }: { p: Prayer; t: number; band?: boolean }) {
   const s = useStore()
   const groups = sunnahFor(p)
@@ -25,7 +25,6 @@ export function SunnahLine({ p, t, band }: { p: Prayer; t: number; band?: boolea
   return (
     <button class={`sunnah-line ${band ? 'band-sunnah' : ''}`} aria-label={tr('sunnah.aria', { name: s.name(p, t) })}
       onClick={(e) => { e.stopPropagation(); openSheet({ kind: 'sunnah', prayer: p, t }) }}>
-      <span class="sn-tag">{tr('sunnah.tag')}</span>
       {groups.map((g) => {
         const done = ticks && s.isSunnahDone(g.id, t)
         return <span class={`sn-chip ${done ? 'done' : ''}`}>{done && <Check size={11} strokeWidth={3.4} />}{chipWord(g)}</span>

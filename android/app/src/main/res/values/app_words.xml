@@ -1909,7 +1909,6 @@
     <string name="travel_openSettings" formatted="false">Open Settings</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
     <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
-    <string name="sunnah_tag" formatted="false">Sunnah</string>
     <string name="sunnah_before" formatted="false">Before {n}</string>
     <string name="sunnah_after" formatted="false">After {n}</string>
     <string name="sunnah_aria" formatted="false">Sunnah prayers around {name}. Tap to read more.</string>
