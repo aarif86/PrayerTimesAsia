@@ -1510,7 +1510,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .sn-chip.done { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); opacity: 1; }
 .simple-page .sunnah-line { font-size: 13.5px; gap: 6px; }
 .band-sunnah-wrap { color: #fff; padding: 0 var(--gutter) 8px; margin-top: -10px; flex: none; }
-.band-sunnah-wrap .sunnah-line { font-size: 12px; flex-wrap: nowrap; }
+.band-sunnah-wrap .sunnah-line { font-size: 12px; flex-wrap: wrap; row-gap: 5px; min-width: 0; max-width: 100%; }
 .band-sunnah-wrap .sn-chip { background: rgba(255, 255, 255, 0.2); }
 .band-sunnah-wrap .sn-chip.done { background: rgba(255, 255, 255, 0.35); color: #fff; }
 .prayer-row:has(.sunnah-line) { padding-top: 9px; padding-bottom: 9px; }
