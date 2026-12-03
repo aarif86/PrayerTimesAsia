@@ -15,6 +15,7 @@ import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
+import { sunnahDayThreads, type SunnahId } from '../core/sunnah'
 import { countRamadanDays, dayThreads, RAMADAN_REQUIRED_DAYS, ramadanGrant, ramadanPickLocked, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
@@ -700,6 +701,25 @@ class AppStore {
     })
   }
 
+  isSunnahDone(id: SunnahId, ms: number): boolean {
+    return this.prefs.sunnahLog[this.dayKey(ms)]?.includes(id) ?? false
+  }
+
+  /** Tick or untick a sunnah. Only used while the tracker is on. Kept apart from prayedLog so streaks and the Ramadan count never see it. */
+  setSunnah(id: SunnahId, ms: number, done: boolean): void {
+    const key = this.dayKey(ms)
+    this.update((prefs) => {
+      const set = new Set(prefs.sunnahLog[key] ?? [])
+      if (done) set.add(id); else set.delete(id)
+      if (set.size) prefs.sunnahLog[key] = [...set]; else delete prefs.sunnahLog[key]
+      const keys = Object.keys(prefs.sunnahLog).sort()
+      if (keys.length > 400) {
+        prefs.rugArchived += sunnahDayThreads(prefs.sunnahLog[keys[0]].length, this.isRamadanKey(keys[0]))
+        delete prefs.sunnahLog[keys[0]]
+      }
+    })
+  }
+
   /** The instant of "hh:mm" on the same local day as `ms`, in the shown place's time zone. */
   timeOnDayOf(ms: number, hhmm: string): number | null {
     const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm)
@@ -723,7 +743,7 @@ class AppStore {
 
   get trackerPaused(): boolean { return !!this.prefs.trackerPausedSince }
 
-  /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+  /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah (doubled in Ramadan). */
   rugThreads(now = this.now()): number {
     const today = this.dayKey(now)
     const days = new Set<string>([...Object.keys(this.prefs.prayedLog), ...this.prefs.excusedDays])
@@ -731,6 +751,7 @@ class AppStore {
     if (since && since <= today) for (const k of daysFrom(since, today)) days.add(k)
     let total = this.prefs.rugArchived
     for (const k of days) { const d = this.trackerDay(k); total += dayThreads(d.prayed, d.excused) }
+    for (const [k, ids] of Object.entries(this.prefs.sunnahLog)) total += sunnahDayThreads(ids.length, this.isRamadanKey(k))
     return total
   }
 
@@ -1055,6 +1076,9 @@ function demoPreferences(demo: Demo): Preferences {
   p.manualPlace = PASIR_RIS
   p.lastCountryCode = 'SG'
   p.trackerEnabled = true
+  // ?sunnah=done shows one sunnah already ticked today (screenshots).
+  if (q.get('sunnah') === 'done') p.sunnahLog[dayKey(now, 'Asia/Singapore')] = ['fajr-before']
+  if (q.get('sunnah') === 'off') p.showSunnah = false
   // Screenshots skip the quick guide unless they ask for it (?guide=1).
   p.guideShown = q.get('guide') !== '1'
   for (let back = 1; back <= 3; back++) {

@@ -1909,4 +1909,24 @@
     <string name="travel_openSettings" formatted="false">Open Settings</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
     <string name="travel_welcomeBody" formatted="false">Your prayer times and alerts now follow {place}. Tap to check them.</string>
+    <string name="sunnah_before" formatted="false">Before {n}</string>
+    <string name="sunnah_after" formatted="false">After {n}</string>
+    <string name="sunnah_aria" formatted="false">Sunnah prayers around {name}. Tap to read more.</string>
+    <string name="sunnah_title" formatted="false">Sunnah around {name}</string>
+    <string name="sunnah_optional" formatted="false">Optional prayer. Not obligatory.</string>
+    <string name="sunnah_fajrBefore" formatted="false">Two short rakaat before the Fajr prayer.</string>
+    <string name="sunnah_dhuhrBefore" formatted="false">Two rakaat before the Dhuhr prayer.</string>
+    <string name="sunnah_dhuhrAfter" formatted="false">Two rakaat after the Dhuhr prayer.</string>
+    <string name="sunnah_maghribAfter" formatted="false">Two rakaat after the Maghrib prayer, often prayed at home.</string>
+    <string name="sunnah_ishaAfter" formatted="false">Two rakaat after the Isha prayer, often prayed at home.</string>
+    <string name="sunnah_rakaat" formatted="false">{n} rakaat</string>
+    <string name="sunnah_fromProphet" formatted="false">From the Prophet</string>
+    <string name="sunnah_prayedIt" formatted="false">I prayed it</string>
+    <string name="sunnah_prayed" formatted="false">Prayed</string>
+    <string name="sunnah_takeAway" formatted="false">Take the tick away</string>
+    <string name="sunnah_weaves" formatted="false">Weaves a little more of your rug.</string>
+    <string name="sunnah_weavesRamadan" formatted="false">In Ramadan it weaves twice as much.</string>
+    <string name="sunnah_note" formatted="false">Counts follow the Shafi’i school. Please follow your local religious authority.</string>
+    <string name="settings_showSunnah" formatted="false">Show sunnah prayers</string>
+    <string name="settings_showSunnahSub" formatted="false">A quiet line under each prayer when Show more is open.</string>
 </resources>
