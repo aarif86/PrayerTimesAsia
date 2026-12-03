@@ -1086,6 +1086,7 @@ function demoPreferences(demo: Demo): Preferences {
   }
   // ?tracker=month (a month of history) or ?tracker=paused (the same, paused two days ago).
   const tracker = q.get('tracker')
+  if (tracker === 'off') p.trackerEnabled = false
   if (tracker === 'month' || tracker === 'paused' || tracker === 'long') {
     const pattern = [5, 5, 4, 5, 5, 3, 5, 5, 5, 2, 5, 5, 4, 5, 5, 5, 5, 4, 5, 5, 5, 3, 5, 5, 5, 5]
     for (let back = 1; back <= 30; back++) {

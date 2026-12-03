@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
@@ -297,10 +298,26 @@ private fun WakeChipV12(state: AppState) {
 @Composable
 private fun StreakButtonV12(f: TodayFrame) {
     val state = f.state
-    if (!state.prefs.trackerEnabled) return
     val r = state.resolver
     val col = pageColors()
     val shape = buttonShape()
+    if (!state.prefs.trackerEnabled) {
+        // Tracker is off: a faint dashed ring that still opens the tracker, so a new user can find it and turn it on.
+        val faint = col.fg.copy(alpha = 0.5f)
+        val offLabel = tr(R.string.settings_trackerOn)
+        Box(
+            Modifier.size(44.dp).clip(shape).clickable(onClickLabel = tr(R.string.settings_trackerOn), role = Role.Button) { state.showTracker = true }
+                .semantics { contentDescription = offLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                val u = 1.dp.toPx()
+                drawCircle(faint, radius = 19 * u, style = Stroke(width = 2 * u, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * u, 5 * u), 0f)))
+            }
+            Icon(Lucide.check(2.6f), null, Modifier.size(18.dp), tint = faint)
+        }
+        return
+    }
     val square = LocalLook.current.bands
     val ticked = state.prefs.prayedLog[r.dayKey(f.now)].orEmpty().filter { it in Prayer.obligatory }.toSet()
     val rest = r.isExcused(f.now)

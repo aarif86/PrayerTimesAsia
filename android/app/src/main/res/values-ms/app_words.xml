@@ -1883,11 +1883,9 @@
     <string name="tracker_madeUpHint" formatted="false">Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.</string>
     <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
-    <string name="rug_pitchTitle" formatted="false">Tenun sejadah anda</string>
-    <string name="rug_pitchBody" formatted="false">Setiap solat yang anda tanda menenun satu benang. Kira-kira 30 hari menyiapkan satu sejadah, dan ia masuk ke koleksi anda. Solat yang tertinggal tidak pernah menguraikan tenunan.</string>
-    <string name="rug_pitchTry" formatted="false">Cuba sehari, dan lihat benang pertama muncul.</string>
-    <string name="rug_pitchRamadan" formatted="false">Ramadan juga ada sejadah istimewa untuk diraih.</string>
-    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini sahaja. Tiada mata, tiada tahap.</string>
+    <string name="rug_pitchTick" formatted="false">Tandakan lima waktu solat anda setiap hari.</string>
+    <string name="rug_pitchEarn" formatted="false">Setiap solat menenun satu benang. Teruskan dan kumpul sejadah, termasuk sejadah Ramadan yang jarang ada.</string>
+    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini.</string>
     <string name="feedback_deviceTitle" formatted="false">Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah</string>
     <string name="feedback_deviceSub" formatted="false">Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.</string>
     <string name="feedback_deviceCity" formatted="false">Sertakan bandar saya</string>
@@ -1929,4 +1927,34 @@
     <string name="sunnah_note" formatted="false">Bilangan mengikut mazhab Syafie. Sila ikut pihak berkuasa agama tempatan.</string>
     <string name="settings_showSunnah" formatted="false">Tunjuk solat sunat rawatib</string>
     <string name="settings_showSunnahSub" formatted="false">Satu baris halus di bawah setiap solat apabila Lihat lagi dibuka.</string>
+    <string name="share_rugTitle" formatted="false">Permaidani anda siap ditenun</string>
+    <string name="share_rugBody" formatted="false">Anda menenunnya solat demi solat. Mahu kongsikannya? Ia percuma dan tanpa iklan.</string>
+    <string name="share_rugRemind" formatted="false">Permaidani anda yang siap masih menunggu. Kongsikannya dengan rakan bila-bila masa.</string>
+    <string name="share_ramadanTitle" formatted="false">Permaidani Ramadan anda siap ditenun</string>
+    <string name="share_ramadanBody" formatted="false">Ramadan Mubarak. Mahu kongsikannya dengan keluarga dan rakan?</string>
+    <string name="share_ramadanRemind" formatted="false">Permaidani Ramadan anda masih menunggu untuk dikongsi. Kongsikannya bila-bila masa.</string>
+    <string name="share_daysTitle" formatted="false">{n} hari solat</string>
+    <string name="share_daysBody" formatted="false">Anda sudah bersolat bersama kami selama {n} hari. Kongsikannya jika ia membuat anda tersenyum.</string>
+    <string name="share_daysRemind" formatted="false">{n} hari anda masih layak dikongsi. Kongsikannya bila-bila masa.</string>
+    <string name="share_button" formatted="false">Kongsi permaidani saya</string>
+    <string name="share_buttonDays" formatted="false">Kongsi</string>
+    <string name="share_saved" formatted="false">Disimpan. Kata-kata anda telah disalin, tampalkan bersama gambar anda.</string>
+    <string name="share_postRug" formatted="false">Permaidani saya siap ditenun, satu benang bagi setiap solat. Percuma, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postRamadan" formatted="false">Permaidani Ramadan saya siap ditenun. Ramadan Mubarak. Percuma, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postDays" formatted="false">{n} hari solat, satu benang pada satu masa. Percuma, tanpa iklan. #prayertimesasia @prayertimesasia</string>
+    <string name="share_cardKickerRug" formatted="false">Permaidani saya siap ditenun</string>
+    <string name="share_cardHeadRug" formatted="false">Satu benang bagi setiap solat</string>
+    <string name="share_cardThreads" formatted="false">{n} daripada {t} benang</string>
+    <string name="share_cardKickerDays" formatted="false">Hari solat</string>
+    <string name="share_cardHeadDays" formatted="false">{n} hari, satu benang pada satu masa</string>
+    <string name="share_cardSubDays" formatted="false">Menenun permaidani {name} saya</string>
+    <string name="share_cardRest" formatted="false">Hari rehat turut dikira</string>
+    <string name="share_cardKickerRamadan" formatted="false">Ramadan {year}</string>
+    <string name="share_cardHeadRamadan" formatted="false">Permaidani Ramadan saya siap ditenun</string>
+    <string name="share_cardSubRamadan" formatted="false">Diraih solat demi solat, dengan limpah kurnia Allah</string>
+    <string name="share_cardMubarak" formatted="false">Ramadan Mubarak</string>
+    <string name="share_cardFoot" formatted="false">Prayer Times Asia · percuma, tanpa iklan · prayertimes.asia</string>
+    <string name="share_settingSwitch" formatted="false">Cadangan berkongsi</string>
+    <string name="share_settingSub" formatted="false">Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.</string>
+    <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
 </resources>
