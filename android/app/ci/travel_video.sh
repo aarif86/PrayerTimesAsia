@@ -12,7 +12,16 @@ adb emu geo fix 103.9447 1.3731 >/dev/null 2>&1
 adb shell am start -W -n $PKG/.MainActivity >/dev/null
 sleep 8
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
-for i in 1 2 3; do $H "Skip|Not now|Close|Got it|Maybe later" 1 noscroll >/dev/null 2>&1; done
+# Get through the first-launch screens (place, guide) without recording.
+$H "Use my location" 4 noscroll || true
+$H "While using the app|Only this time|Allow" 4 noscroll || true
+for i in 1 2 3 4 5 6; do
+  adb exec-out screencap -p > "$OUT/onboarding-$i.png"
+  $H "Continue|Next|Done|Get started|Start|Skip|Got it|Close|Not now" 2 noscroll >/dev/null 2>&1 || true
+done
+adb shell input keyevent KEYCODE_HOME; sleep 1
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
+adb exec-out screencap -p > "$OUT/0-home.png"
 adb shell screenrecord --time-limit 60 --size 720x1280 /sdcard/travel.mp4 &
 REC=$!
 sleep 2
