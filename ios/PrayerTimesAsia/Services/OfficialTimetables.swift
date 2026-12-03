@@ -131,7 +131,7 @@ final class OfficialTimetables {
         ("Christchurch", -43.5321, 172.6362), ("Queenstown", -45.0312, 168.6626), ("Dunedin", -45.8788, 170.5028),
         ("Gore", -46.0988, 168.9456), ("Invercargill", -46.4132, 168.3538),
     ]
-    static func fianzSlug(_ city: String) -> String { city.lowercased().replacingOccurrences(of: " ", with: "-") }
+    nonisolated static func fianzSlug(_ city: String) -> String { city.lowercased().replacingOccurrences(of: " ", with: "-") }
     static func fianzFeed(city: String) -> URL {
         URL(string: "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/nz-\(fianzSlug(city)).json")!
     }
