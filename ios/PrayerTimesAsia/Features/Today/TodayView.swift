@@ -2159,6 +2159,12 @@ extension TodayView {
                             isCurrent: dayOffset == 0 && prayer == PrayerLead.open(current)?.prayer,
                             next: dayOffset == 0 && prayer == next?.prayer ? next : nil,
                             fill: fill)
+                    if SunnahLine.shown(model, showMore: showMore, prayer: prayer) {
+                        SunnahLine(prayer: prayer, time: shown.time(prayer), showMore: showMore, style: .band)
+                            .padding(.leading, 24).padding(.trailing, 20)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(v12BandColour(prayer))
+                    }
                 }
                 ForEach(blessedTimes(shown), id: \.0) { item in
                     V12BlessedBand(blessed: item.0, time: item.1, now: now)
@@ -2635,6 +2641,7 @@ private struct V12List: View {
                         .foregroundStyle(SourceGrade.masjid.tint)
                         .accessibilityLabel(W("phone.a11y.gives", ["a": name, "b": model.formatted(other)]))
                 }
+                SunnahLine(prayer: prayer, time: time, showMore: showMore, style: .list(pal.tx2))
             }
             .layoutPriority(-1)
             Spacer(minLength: 6)

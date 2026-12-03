@@ -203,6 +203,12 @@ final class AppModel {
         p.trackerEnabled = true
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "Asia/Singapore")!
+        // -sunnah-done: one sunnah already ticked today. -sunnah-off: the setting off.
+        if args.contains("-sunnah-done") {
+            let c = cal.dateComponents([.year, .month, .day], from: .now)
+            p.sunnahLog[String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)] = [.fajrBefore]
+        }
+        if args.contains("-sunnah-off") { p.showSunnah = false }
         for back in 1...3 {
             let c = cal.dateComponents([.year, .month, .day], from: Date.now.addingTimeInterval(Double(-back) * 86_400))
             p.prayedLog[String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)] = Set(Prayer.obligatory)
@@ -583,7 +589,7 @@ final class AppModel {
         if prefs.prayedLog.count > 400, let oldest = prefs.prayedLog.keys.min() {
             if !prefs.excusedDays.contains(oldest) {
                 let n = (prefs.prayedLog[oldest] ?? []).intersection(Prayer.obligatory).count
-                prefs.rugArchived += Rugs.dayThreads(prayed: n, excused: false)
+                prefs.rugArchived += Double(Rugs.dayThreads(prayed: n, excused: false))
             }
             prefs.prayedLog[oldest] = nil
             prefs.madeUpLog[oldest] = nil
@@ -616,13 +622,32 @@ final class AppModel {
     /// The country rugs follow: home if it is set, otherwise where the app is now.
     var rugCountry: String? { prefs.home?.countryCode ?? activePlace?.countryCode }
 
-    /// Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day.
-    var rugThreads: Int {
+    func isSunnahDone(_ id: Sunnah.ID, on date: Date) -> Bool {
+        prefs.sunnahLog[dayKey(date)]?.contains(id) ?? false
+    }
+
+    /// Tick or untick a sunnah. Only offered while the tracker is on. Never touches `prayedLog`.
+    func setSunnah(_ id: Sunnah.ID, on date: Date, done: Bool) {
+        let key = dayKey(date)
+        var set = prefs.sunnahLog[key] ?? []
+        if done { set.insert(id) } else { set.remove(id) }
+        prefs.sunnahLog[key] = set.isEmpty ? nil : set
+        // Same year of history as the five prayers. The half threads of the day that drops off stay woven.
+        if prefs.sunnahLog.count > 400, let oldest = prefs.sunnahLog.keys.min() {
+            prefs.rugArchived += Sunnah.dayThreads(done: prefs.sunnahLog[oldest]?.count ?? 0, ramadan: isRamadanKey(oldest))
+            prefs.sunnahLog[oldest] = nil
+        }
+    }
+
+    /// Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day,
+    /// half a thread per sunnah (doubled in Ramadan).
+    var rugThreads: Double {
         let today = dayKey(.now)
         var days = Set(prefs.prayedLog.keys).union(prefs.excusedDays)
         if let since = prefs.trackerPausedSince, since <= today { days.formUnion(Self.days(from: since, to: today)) }
         var total = prefs.rugArchived
-        for k in days { let d = trackerDay(k); total += Rugs.dayThreads(prayed: d.prayed, excused: d.excused) }
+        for k in days { let d = trackerDay(k); total += Double(Rugs.dayThreads(prayed: d.prayed, excused: d.excused)) }
+        for (k, ids) in prefs.sunnahLog { total += Sunnah.dayThreads(done: ids.count, ramadan: isRamadanKey(k)) }
         return total
     }
 
@@ -741,6 +766,7 @@ final class AppModel {
         a.trackerPausedSince = nil; b.trackerPausedSince = nil
         a.madeUpLog = [:]; b.madeUpLog = [:]
         a.rugArchived = 0; b.rugArchived = 0
+        a.sunnahLog = [:]; b.sunnahLog = [:]
         a.ramadanPicks = [:]; b.ramadanPicks = [:]
         a.ramadanEarned = [:]; b.ramadanEarned = [:]
         a.hiddenHadith = []; b.hiddenHadith = []

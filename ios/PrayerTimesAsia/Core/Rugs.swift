@@ -50,10 +50,12 @@ enum Rugs {
         var fraction: Double
     }
 
-    static func progress(totalThreads: Int) -> Progress {
+    /// Half threads (sunnah) count toward the next whole thread: 149.5 is still 149 woven.
+    static func progress(totalThreads: Double) -> Progress {
         let t = max(0, totalThreads)
-        let woven = t % threadsPerRug
-        return Progress(finished: t / threadsPerRug, woven: woven, fraction: Double(woven) / Double(threadsPerRug))
+        let per = Double(threadsPerRug)
+        let into = t.truncatingRemainder(dividingBy: per)
+        return Progress(finished: Int(t / per), woven: Int(into), fraction: into / per)
     }
 
     /// Which rug sits at a position in the order. After the last one the collection starts over, so it never runs dry.
