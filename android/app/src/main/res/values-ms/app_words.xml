@@ -478,6 +478,11 @@
     <string name="settings_calculation" formatted="false">Kiraan</string>
     <string name="settings_calculationFoot" formatted="false">Automatik mengikut negara tempat anda berada, jadi apabila tiba di negara baharu ia bertukar sendiri.</string>
     <string name="settings_method" formatted="false">Kaedah</string>
+    <string name="settings_methodCustom" formatted="false">Sudut saya sendiri</string>
+    <string name="settings_customFajr" formatted="false">Sudut Subuh</string>
+    <string name="settings_customIsha" formatted="false">Sudut Isyak</string>
+    <string name="settings_customDegrees" formatted="false">{n} darjah</string>
+    <string name="settings_customFoot" formatted="false">Guna ini hanya jika masjid atau pihak berkuasa agama tempatan anda menggunakan sudut lain. Waktu mungkin berubah sedikit pada kali pertama anda menukar, kerana minit tambahan daripada kaedah biasa tidak dikekalkan. Ikut pihak berkuasa agama tempatan anda.</string>
     <string name="settings_asr" formatted="false">Asar</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Syafie</string>

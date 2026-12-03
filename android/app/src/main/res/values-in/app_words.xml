@@ -478,6 +478,11 @@
     <string name="settings_calculation" formatted="false">Perhitungan</string>
     <string name="settings_calculationFoot" formatted="false">Otomatis mengikuti negara tempat Anda berada, jadi saat tiba di negara baru metodenya berganti sendiri.</string>
     <string name="settings_method" formatted="false">Metode</string>
+    <string name="settings_methodCustom" formatted="false">Sudut saya sendiri</string>
+    <string name="settings_customFajr" formatted="false">Sudut Subuh</string>
+    <string name="settings_customIsha" formatted="false">Sudut Isya</string>
+    <string name="settings_customDegrees" formatted="false">{n} derajat</string>
+    <string name="settings_customFoot" formatted="false">Gunakan ini hanya jika masjid atau otoritas agama setempat Anda memakai sudut lain. Waktu bisa bergeser sedikit saat pertama kali Anda beralih, karena menit tambahan dari metode biasa tidak dipertahankan. Ikuti otoritas agama setempat Anda.</string>
     <string name="settings_asr" formatted="false">Ashar</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Syafii</string>

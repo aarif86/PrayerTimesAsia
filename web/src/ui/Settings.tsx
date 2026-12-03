@@ -2,7 +2,7 @@ import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
-import { ALL_METHODS } from '../core/methods'
+import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
 import { NAMING_LABEL, NAMING_LANGUAGE, NAMING_STYLES, PRAYERS, type NamingStyle } from '../core/prayer'
 import { flag, profileMethod } from '../core/regions'
@@ -295,10 +295,26 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
         <button class="item" onClick={openAccuracy}><span class="label">{tr('settings.howAccurate')}</span><ChevronRight size={16} class="secondary" /></button>
       </Group>
 
-      <Group title={tr('settings.calculation')} foot={<>{tr('settings.calcFootShort')} {methodNote(s.method)}</>}>
-        <SelectItem label={tr('settings.method')} value={p.methodOverrideID ?? 'auto'}
-          options={[{ value: 'auto', label: tr('common.automaticWith', { name: profileMethod(s.profile).shortName }) }, ...ALL_METHODS.map((m) => ({ value: m.id, label: m.name }))]}
-          onChange={(v) => store.update((x) => { x.methodOverrideID = v === 'auto' ? null : v })} />
+      <Group title={tr('settings.calculation')} foot={<>{tr('settings.calcFootShort')} {customAngles(p.methodOverrideID) ? tr('settings.customFoot') : methodNote(s.method)}</>}>
+        <SelectItem label={tr('settings.method')} value={customAngles(p.methodOverrideID) ? 'custom' : p.methodOverrideID ?? 'auto'}
+          options={[{ value: 'auto', label: tr('common.automaticWith', { name: profileMethod(s.profile).shortName }) }, ...ALL_METHODS.map((m) => ({ value: m.id, label: m.name })), { value: 'custom', label: tr('settings.methodCustom') }]}
+          onChange={(v) => store.update((x) => {
+            if (v === 'custom') {
+              // Start from the angles the person uses now (snapped to half degrees).
+              const m = s.method
+              x.methodOverrideID = customMethodID(m.fajrAngle, m.ishaAngle ?? 17)
+            } else x.methodOverrideID = v === 'auto' ? null : v
+          })} />
+        {customAngles(p.methodOverrideID) && (() => {
+          const [fa, ia] = customAngles(p.methodOverrideID)!
+          const degrees = CUSTOM_ANGLES.map((d) => ({ value: String(d), label: tr('settings.customDegrees', { n: d }) }))
+          return <>
+            <SelectItem label={tr('settings.customFajr')} value={String(fa)} options={degrees}
+              onChange={(v) => store.update((x) => { x.methodOverrideID = customMethodID(Number(v), ia) })} />
+            <SelectItem label={tr('settings.customIsha')} value={String(ia)} options={degrees}
+              onChange={(v) => store.update((x) => { x.methodOverrideID = customMethodID(fa, Number(v)) })} />
+          </>
+        })()}
         <SelectItem label={tr('settings.asr')} value={p.asrOverride ?? 'auto'}
           options={[{ value: 'auto', label: tr('common.automaticWith', { name: s.profile.asr === 'hanafi' ? tr('settings.hanafi') : tr('settings.shafii') }) }, { value: 'standard', label: tr('settings.shafiiStandard') }, { value: 'hanafi', label: tr('settings.hanafi') }]}
           onChange={(v) => store.update((x) => { x.asrOverride = v === 'auto' ? null : (v as 'standard' | 'hanafi') })} />
