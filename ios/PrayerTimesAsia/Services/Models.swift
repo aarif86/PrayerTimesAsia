@@ -364,6 +364,18 @@ struct Preferences: Codable, Equatable, Sendable {
     var ramadanPicks: [String: String] = [:]
     /// Ramadan rugs earned, by Hijri year.
     var ramadanEarned: [String: String] = [:]
+    /// "Share your rug" cards: the moments seen so far (Core/ShareNudge.swift). Stays on this phone.
+    var shareNudges: [String: ShareNudge] = [:]
+    /// The first run has set every earlier finished rug aside, so an old rug is never offered.
+    var shareBaselined = false
+    /// When the last card was shown (seconds since 1970), for the gap between cards.
+    var shareLastPromptAt: TimeInterval = 0
+    /// "Share suggestions" in Settings. Off stops the card, the Share my rug button stays.
+    var shareSuggestions = true
+    /// The headline and question used on the last share, so the next one differs ("2-3").
+    var shareLastPair: String?
+    /// The share card on the Prayer screen right now, so it stays until the person answers it.
+    var shareActiveID: String?
 
     /// Subuh wake-up alarm; nil = off.
     var wakeUp: WakeUpTiming?
@@ -575,6 +587,12 @@ struct Preferences: Codable, Equatable, Sendable {
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
+        shareNudges = v(.shareNudges, d.shareNudges)
+        shareBaselined = v(.shareBaselined, d.shareBaselined)
+        shareLastPromptAt = v(.shareLastPromptAt, d.shareLastPromptAt)
+        shareSuggestions = v(.shareSuggestions, d.shareSuggestions)
+        shareLastPair = v(.shareLastPair, d.shareLastPair)
+        shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)
         sahurAlarm = v(.sahurAlarm, d.sahurAlarm)
         tahajjudAlarm = v(.tahajjudAlarm, d.tahajjudAlarm)

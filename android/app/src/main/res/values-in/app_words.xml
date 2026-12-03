@@ -1970,4 +1970,29 @@
     <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
     <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
     <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
+    <string name="shareCard_head1" formatted="false">Sudah saya buka</string>
+    <string name="shareCard_head2" formatted="false">Satu lagi untuk koleksi saya</string>
+    <string name="shareCard_head3" formatted="false">Ditenun satu salat demi satu salat</string>
+    <string name="shareCard_head4" formatted="false">Sajadah saya sudah siap</string>
+    <string name="shareCard_head5" formatted="false">Alhamdulillah, sajadah saya selesai ditenun</string>
+    <string name="shareCard_head6" formatted="false">Sajadah baru untuk rak saya</string>
+    <string name="shareCard_ask1" formatted="false">Kapan giliran Anda?</string>
+    <string name="shareCard_ask2" formatted="false">Yang mana akan Anda tenun?</string>
+    <string name="shareCard_ask3" formatted="false">Apa sajadah pertama Anda?</string>
+    <string name="shareCard_ask4" formatted="false">Mau menenun satu juga?</string>
+    <string name="shareCard_setSg" formatted="false">Set Singapura</string>
+    <string name="shareCard_setMy" formatted="false">Set Malaysia</string>
+    <string name="shareCard_setId" formatted="false">Set Indonesia</string>
+    <string name="shareCard_setBn" formatted="false">Set Brunei</string>
+    <string name="shareCard_number" formatted="false">{n} dari {t}</string>
+    <string name="shareCard_button" formatted="false">Mari salat tepat waktu, bersama</string>
+    <string name="shareCard_legal" formatted="false">Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.</string>
+    <string name="shareCard_alt" formatted="false">Kartu sajadah, sajadah {name}, {set}</string>
+    <string name="shareCard_caption" formatted="false">Sajadah saya selesai ditenun. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_title" formatted="false">Bagikan sajadah saya</string>
+    <string name="shareCard_sizeFeed" formatted="false">Beranda 4 kali 5</string>
+    <string name="shareCard_sizeStory" formatted="false">Cerita 9 kali 16</string>
+    <string name="shareCard_share" formatted="false">Bagikan</string>
+    <string name="shareCard_note" formatted="false">Gambar dibuat di ponsel Anda. Tidak ada yang dikirim sampai Anda mengetuk Bagikan.</string>
+    <string name="shareCard_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
 </resources>

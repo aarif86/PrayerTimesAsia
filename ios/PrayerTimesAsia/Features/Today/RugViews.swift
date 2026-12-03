@@ -42,6 +42,7 @@ struct RugViewer: View {
     let rug: RugInfo
     var year: String?
     @Environment(\.dismiss) private var dismiss
+    @State private var sharing = false
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -50,6 +51,12 @@ struct RugViewer: View {
                 RugImage(rug: rug).frame(maxWidth: 360)
                 Text(rug.name).font(.title3.bold()).foregroundStyle(.white)
                 if let year { Text(W("rug.ramadanYear", ["year": year])).font(.subheadline).foregroundStyle(.white.opacity(0.7)) }
+                // Share my rug is always there on a finished everyday rug. The Ramadan sanctuary rugs have no card yet.
+                if year == nil, ShareCardData.info(for: rug.id) != nil {
+                    Button { sharing = true } label: { Label(W("share.button"), systemImage: "square.and.arrow.up") }
+                        .buttonStyle(.borderedProminent).tint(Theme.accent)
+                        .padding(.top, 4)
+                }
             }
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -61,6 +68,7 @@ struct RugViewer: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { dismiss() }
+        .sheet(isPresented: $sharing) { ShareRugSheet(rug: rug) }
     }
 }
 

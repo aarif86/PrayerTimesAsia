@@ -1970,4 +1970,29 @@
     <string name="travel_disclosure" formatted="false">Prayer Times Asia collects your location in the background, even when the app is closed or not in use, to notice when you travel to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your location stays on your phone and is not sent to us. Next, your phone will ask for location access. Please choose Allow all the time. You can switch this off at any time.</string>
     <string name="travel_disclosureYes" formatted="false">Turn on</string>
     <string name="travel_disclosureNo" formatted="false">Not now</string>
+    <string name="shareCard_head1" formatted="false">I’ve unlocked it</string>
+    <string name="shareCard_head2" formatted="false">Another one for my collection</string>
+    <string name="shareCard_head3" formatted="false">Woven one prayer at a time</string>
+    <string name="shareCard_head4" formatted="false">My rug is ready</string>
+    <string name="shareCard_head5" formatted="false">Alhamdulillah, my rug is woven</string>
+    <string name="shareCard_head6" formatted="false">A new rug for my shelf</string>
+    <string name="shareCard_ask1" formatted="false">When is yours?</string>
+    <string name="shareCard_ask2" formatted="false">Which one will you weave?</string>
+    <string name="shareCard_ask3" formatted="false">What will your first rug be?</string>
+    <string name="shareCard_ask4" formatted="false">Care to weave one too?</string>
+    <string name="shareCard_setSg" formatted="false">Singapore set</string>
+    <string name="shareCard_setMy" formatted="false">Malaysia set</string>
+    <string name="shareCard_setId" formatted="false">Indonesia set</string>
+    <string name="shareCard_setBn" formatted="false">Brunei set</string>
+    <string name="shareCard_number" formatted="false">{n} of {t}</string>
+    <string name="shareCard_button" formatted="false">Let us pray on time, together</string>
+    <string name="shareCard_legal" formatted="false">Our own drawing. Not affiliated with or endorsed by the places shown.</string>
+    <string name="shareCard_alt" formatted="false">Prayer rug card, {name} rug, {set}</string>
+    <string name="shareCard_caption" formatted="false">My rug is woven. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_title" formatted="false">Share my rug</string>
+    <string name="shareCard_sizeFeed" formatted="false">Feed 4 by 5</string>
+    <string name="shareCard_sizeStory" formatted="false">Story 9 by 16</string>
+    <string name="shareCard_share" formatted="false">Share</string>
+    <string name="shareCard_note" formatted="false">The picture is made on your phone. Nothing is sent until you tap Share.</string>
+    <string name="shareCard_settingSub" formatted="false">A card when you finish a rug, then at most two gentle reminders. Never close to a prayer.</string>
 </resources>
