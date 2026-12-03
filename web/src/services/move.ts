@@ -1,6 +1,7 @@
 import { newPlaceId, type Place } from '../core/place'
 import { PRAYERS, type Prayer } from '../core/prayer'
 import type { FastMark } from '../core/ramadanContent'
+import { SUNNAH } from '../core/sunnah'
 import { SAHUR_DAYS } from '../core/wakeup'
 import { decodePreferences, DEFAULT_PREFS, type Preferences } from './prefs'
 
@@ -59,6 +60,9 @@ export interface MovedSettings {
   showLocalNames?: boolean
   trackerEnabled?: boolean
   prayedLog?: Record<string, Prayer[]>
+  /** The quiet sunnah line under each prayer, and the sunnah ticks by day. Kept apart from prayedLog on purpose. */
+  showSunnah?: boolean
+  sunnahLog?: Record<string, string[]>
   excusedDays?: string[]
   trackerPausedSince?: string | null
   windowNudge?: boolean
@@ -99,8 +103,22 @@ const SIMPLE_KEYS = [
   'showOffers', 'showLocalNames', 'trackerEnabled', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
   'dhuhrAlarm', 'asrAlarm', 'maghribAlarm', 'ishaAlarm', 'alarmSound',
   'windowNudge', 'quietHours', 'quietFrom', 'quietTo', 'buzzOnly', 'largeText', 'jumuahReminderMinutes',
-  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm',
+  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm', 'showSunnah',
 ] as const satisfies readonly (keyof Preferences & keyof MovedSettings)[]
+
+const SUNNAH_IDS: readonly string[] = SUNNAH.map((g) => g.id)
+
+/** Sunnah ticks by day: only known ids, only real days, days with none left out, sorted. */
+function sunnahClean(log: unknown): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  if (!log || typeof log !== 'object' || Array.isArray(log)) return out
+  for (const [day, ids] of Object.entries(log as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!DAY.test(day) || !Array.isArray(ids)) continue
+    const keep = SUNNAH_IDS.filter((id) => ids.includes(id))
+    if (keep.length) out[day] = keep
+  }
+  return out
+}
 
 function movedPlace(p: Place): MovedPlace {
   const out: MovedPlace = { name: p.name, timeZoneID: p.timeZoneID, lat: p.coordinates.latitude, lon: p.coordinates.longitude }
@@ -133,6 +151,8 @@ export function movedFrom(p: Preferences): MovedSettings {
   if (notify.join() !== PRAYERS.filter((x) => DEFAULT_PREFS.notifyPrayers.includes(x)).join()) out.notifyPrayers = notify
   const log = Object.fromEntries(Object.entries(p.prayedLog).filter(([, v]) => v.length).sort(([a], [b]) => a.localeCompare(b)))
   if (Object.keys(log).length) out.prayedLog = log
+  const sunnah = sunnahClean(p.sunnahLog)
+  if (Object.keys(sunnah).length) out.sunnahLog = sunnah
   if (p.excusedDays.length) out.excusedDays = [...p.excusedDays].sort()
   const sahurDays = SAHUR_DAYS.filter((d) => p.sahurDays.includes(d))
   if (sahurDays.join() !== SAHUR_DAYS.filter((d) => DEFAULT_PREFS.sahurDays.includes(d)).join()) out.sahurDays = sahurDays
@@ -171,6 +191,10 @@ export function applyMoved(p: Preferences, m: MovedSettings): Preferences {
     }
   }
   raw.prayedLog = log
+  // Sunnah ticks are added to this device's, like the tracker history, and never touch prayedLog.
+  const sunnah = sunnahClean(p.sunnahLog)
+  for (const [day, ids] of Object.entries(sunnahClean(m.sunnahLog))) sunnah[day] = SUNNAH_IDS.filter((id) => ids.includes(id) || (sunnah[day] ?? []).includes(id))
+  raw.sunnahLog = sunnah
   const excused = Array.isArray(m.excusedDays) ? m.excusedDays.filter((d) => typeof d === 'string') : []
   raw.excusedDays = [...new Set([...p.excusedDays, ...excused])].sort()
   const fasts: Record<string, FastMark> = structuredClone(p.fastLog)
@@ -288,6 +312,7 @@ export function describeMoved(m: MovedSettings): string[] {
   if (m.notifyPrayers || m.reminderMinutesBefore || m.quietHours || m.buzzOnly || m.jumuahReminderMinutes) lines.push('Which prayers to alert, and how')
   if (m.wakeUp || m.sahurAlarm) lines.push('Your wake-up alarms')
   if (Object.keys(m.fastLog ?? {}).length || m.tarawihLog?.length || m.quranLog?.length) lines.push('Your Ramadan record of fasts, Tarawih and juz')
+  if (Object.keys(m.sunnahLog ?? {}).length) lines.push('Your sunnah ticks')
   if (m.largeText) lines.push('Bigger text')
   if (m.musafirEnabled) lines.push('Musafir features')
   return lines.length ? lines : ['The standard settings']

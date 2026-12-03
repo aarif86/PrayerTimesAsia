@@ -151,4 +151,35 @@ describe('Move my settings', () => {
     expect(Object.keys(kept.fastLog!).some((d) => d.startsWith('2025-'))).toBe(false)
     expect(kept.tarawihLog).toHaveLength(30)
   })
+
+  it('carries the sunnah switch and ticks there and back, kept apart from the five prayers', async () => {
+    const here = structuredClone(DEFAULT_PREFS)
+    here.showSunnah = false
+    here.sunnahLog = { '2026-12-01': ['isha-after', 'fajr-before'], '2026-12-02': [] }
+    here.prayedLog = { '2026-12-01': ['fajr'] }
+    const code = movedFrom(here)
+    expect(code.showSunnah).toBe(false)
+    expect(code.sunnahLog).toEqual({ '2026-12-01': ['fajr-before', 'isha-after'] })
+    expect(code.prayedLog).toEqual({ '2026-12-01': ['fajr'] })
+    const back = await decodeMove(await encodeMove(code))
+    const there = structuredClone(DEFAULT_PREFS)
+    there.sunnahLog = { '2026-12-01': ['dhuhr-after'] }
+    const prefs = applyMoved(there, back!)
+    expect(prefs.showSunnah).toBe(false)
+    expect(prefs.sunnahLog).toEqual({ '2026-12-01': ['fajr-before', 'dhuhr-after', 'isha-after'] })
+    // The five prayers never see a sunnah.
+    expect(prefs.prayedLog).toEqual({ '2026-12-01': ['fajr'] })
+    expect(describeMoved(code)).toContain('Your sunnah ticks')
+  })
+
+  it('drops unknown sunnah ids and bad days, and a code without them leaves the ticks here', () => {
+    const here = structuredClone(DEFAULT_PREFS)
+    here.sunnahLog = { '2026-12-01': ['fajr-before'] }
+    const prefs = applyMoved(here, { v: 1, sunnahLog: { 'x': ['fajr-before'], '2026-12-03': ['witir', 'maghrib-after'] } })
+    expect(prefs.sunnahLog).toEqual({ '2026-12-01': ['fajr-before'], '2026-12-03': ['maghrib-after'] })
+    expect(applyMoved(here, { v: 1 }).sunnahLog).toEqual({ '2026-12-01': ['fajr-before'] })
+    // Switch on is the default, so a plain code turns it back on.
+    const off = structuredClone(DEFAULT_PREFS); off.showSunnah = false
+    expect(applyMoved(off, { v: 1 }).showSunnah).toBe(true)
+  })
 })
