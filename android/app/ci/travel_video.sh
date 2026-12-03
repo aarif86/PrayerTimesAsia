@@ -17,21 +17,24 @@ $H "Use my location" 4 noscroll || true
 $H "While using the app" 4 noscroll || true
 for i in 1 2 3 4 5 6; do
   adb exec-out screencap -p > "$OUT/onboarding-$i.png"
-  $H "Continue|Next|Done|Get started|Start|Skip|Got it|Close|Not now" 2 noscroll >/dev/null 2>&1 || true
+  $H "Continue|Next|Done|Get started|Start|Skip|Got it" 2 noscroll >/dev/null 2>&1 || true
 done
 adb shell input keyevent KEYCODE_HOME; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4
 adb exec-out screencap -p > "$OUT/0-home.png"
 adb shell screenrecord --time-limit 40 --size 720x1280 /sdcard/travel.mp4 &
 REC=$!
-sleep 2
-$H "Settings"
-$H "Home and Lock Screen|Home screen"
-sleep 3
-$H "Follow me when I travel"
-sleep 5   # the explanation box stays on screen
+sleep 12   # the one-time question appears by itself a few seconds after setup
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/q.xml >/dev/null 2>&1
+if ! grep -q "Turn on" /tmp/q.xml; then
+  $H "Settings"
+  $H "Home and Lock Screen|Home screen"
+  sleep 3
+  $H "Follow me when I travel"
+  sleep 5   # the explanation box stays on screen
+fi
 adb exec-out screencap -p > "$OUT/1-disclosure.png"
-$H "Turn on"
+$H "Turn on" || true
 sleep 3
 adb exec-out screencap -p > "$OUT/2-permission.png"
 $H "While using the app" || true

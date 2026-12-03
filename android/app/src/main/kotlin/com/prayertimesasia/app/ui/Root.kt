@@ -187,6 +187,16 @@ private fun RootContent(state: AppState) {
         }
     }
     var overlay by remember { mutableStateOf<Overlay?>(null) }
+    LaunchedEffect(state.prefs.hasOnboarded) {
+        if (state.prefs.hasOnboarded && state.fixedNow == null) { delay(8000); state.askTravelOnce() }
+    }
+    if (state.showTravelAsk) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { state.showTravelAsk = false },
+        title = { Text(tr(R.string.travel_followTitle)) },
+        text = { Text(tr(R.string.travel_disclosure)) },
+        confirmButton = { androidx.compose.material3.TextButton({ state.showTravelAsk = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
+        dismissButton = { androidx.compose.material3.TextButton({ state.showTravelAsk = false }) { Text(tr(R.string.travel_disclosureNo)) } },
+    )
     if (!state.prefs.hasOnboarded) {
         SkyTheme(state, forceDark = true) {
             Box(Modifier.fillMaxSize()) {
