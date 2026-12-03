@@ -1927,4 +1927,34 @@
     <string name="sunnah_note" formatted="false">Counts follow the Shafi’i school. Please follow your local religious authority.</string>
     <string name="settings_showSunnah" formatted="false">Show sunnah prayers</string>
     <string name="settings_showSunnahSub" formatted="false">A quiet line under each prayer when Show more is open.</string>
+    <string name="share_rugTitle" formatted="false">Your rug is woven</string>
+    <string name="share_rugBody" formatted="false">You wove this one prayer by prayer. Would you like to share it? It is free, with no ads.</string>
+    <string name="share_rugRemind" formatted="false">Your woven rug is still waiting. Share it with a friend whenever you like.</string>
+    <string name="share_ramadanTitle" formatted="false">Your Ramadan rug is woven</string>
+    <string name="share_ramadanBody" formatted="false">Ramadan Mubarak. Would you like to share it with your family and friends?</string>
+    <string name="share_ramadanRemind" formatted="false">Your Ramadan rug is still waiting to be shared. Share it whenever you like.</string>
+    <string name="share_daysTitle" formatted="false">{n} days of prayers</string>
+    <string name="share_daysBody" formatted="false">You have been praying with us for {n} days. Share it if it makes you smile.</string>
+    <string name="share_daysRemind" formatted="false">Your {n} days are still worth sharing. Share them whenever you like.</string>
+    <string name="share_button" formatted="false">Share my rug</string>
+    <string name="share_buttonDays" formatted="false">Share</string>
+    <string name="share_saved" formatted="false">Saved. Your words are copied, paste them with your picture.</string>
+    <string name="share_postRug" formatted="false">My rug is woven, one thread for every prayer. Free, no ads. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postRamadan" formatted="false">My Ramadan rug is woven. Ramadan Mubarak. Free, no ads. #prayertimesasia @prayertimesasia</string>
+    <string name="share_postDays" formatted="false">{n} days of prayers, one thread at a time. Free, no ads. #prayertimesasia @prayertimesasia</string>
+    <string name="share_cardKickerRug" formatted="false">My rug is woven</string>
+    <string name="share_cardHeadRug" formatted="false">One thread for every prayer</string>
+    <string name="share_cardThreads" formatted="false">{n} of {t} threads</string>
+    <string name="share_cardKickerDays" formatted="false">Days of prayers</string>
+    <string name="share_cardHeadDays" formatted="false">{n} days, one thread at a time</string>
+    <string name="share_cardSubDays" formatted="false">Weaving my {name} rug</string>
+    <string name="share_cardRest" formatted="false">Rest days count too</string>
+    <string name="share_cardKickerRamadan" formatted="false">Ramadan {year}</string>
+    <string name="share_cardHeadRamadan" formatted="false">My Ramadan rug is woven</string>
+    <string name="share_cardSubRamadan" formatted="false">Earned prayer by prayer, by the grace of Allah</string>
+    <string name="share_cardMubarak" formatted="false">Ramadan Mubarak</string>
+    <string name="share_cardFoot" formatted="false">Prayer Times Asia · free, no ads · prayertimes.asia</string>
+    <string name="share_settingSwitch" formatted="false">Share suggestions</string>
+    <string name="share_settingSub" formatted="false">A card when you finish a rug or reach a milestone, then at most two gentle reminders. Never close to a prayer.</string>
+    <string name="share_remindLater" formatted="false">Remind me later</string>
 </resources>

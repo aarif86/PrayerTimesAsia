@@ -1,6 +1,6 @@
 import { store } from '../services/store'
 import { addDays, type CivilDay } from '../core/season'
-import { appLocale } from '../core/appWords'
+import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { wordsFor } from '../core/ramadanWords'
 
 /**
@@ -143,14 +143,14 @@ export function rayaCard(fromName: string): HTMLCanvasElement {
 }
 
 /** Shares the picture where the browser can, otherwise saves it. */
-export async function sharePicture(canvas: HTMLCanvasElement, name: string, text: string): Promise<void> {
+export async function sharePicture(canvas: HTMLCanvasElement, name: string, text: string): Promise<'shared' | 'saved' | 'cancelled'> {
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'))
-  if (!blob) return
+  if (!blob) return 'cancelled'
   const file = new File([blob], `${name}.png`, { type: 'image/png' })
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean }
   try {
-    if (nav.share && nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], text }); return }
-  } catch { /* cancelled, or not allowed: save instead */ return }
+    if (nav.share && nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], text }); return 'shared' }
+  } catch { /* cancelled, or not allowed: save instead */ return 'cancelled' }
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
   a.download = file.name
@@ -158,4 +158,128 @@ export async function sharePicture(canvas: HTMLCanvasElement, name: string, text
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  return 'saved'
+}
+
+// MARK: Share your rug
+//
+// The card for a happy moment: a finished rug, an earned Ramadan rug, or 30 or 100 days. Navy and
+// gold, the rug large, no name, no city, no dates, no points. Drawn on the phone from the rug picture
+// and a few fixed lines, and it only leaves when the person taps Share.
+
+const NAVY = '#151a45'
+const GOLD = '#e2b65a'
+
+export interface RugCardInput {
+  kind: 'rug' | 'ramadan' | 'days'
+  /** Address of the rug picture. */
+  rugUrl: string
+  rugName: string
+  /** 30 or 100 for the days card. */
+  days?: number
+  /** Hijri year for the Ramadan card. */
+  year?: string
+  /** Threads in one rug, for the finished card. */
+  threads?: number
+}
+
+function loadImage(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('rug picture'))
+    img.src = url
+  })
+}
+
+/** Centred text that wraps to the width; returns the next y. */
+function wrapped(g: CanvasRenderingContext2D, text: string, y: number, lineHeight: number, maxWidth: number): number {
+  const words = text.split(' ')
+  let line = ''
+  const lines: string[] = []
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w
+    if (line && g.measureText(test).width > maxWidth) { lines.push(line); line = w } else line = test
+  }
+  if (line) lines.push(line)
+  lines.forEach((l, i) => g.fillText(l, W / 2, y + i * lineHeight))
+  return y + lines.length * lineHeight
+}
+
+function kicker(g: CanvasRenderingContext2D, text: string, y: number) {
+  g.fillStyle = GOLD
+  g.font = '700 26px Inter, system-ui, sans-serif'
+  ;(g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = '5px'
+  g.fillText(text.toUpperCase(), W / 2, y)
+  ;(g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = '0px'
+}
+
+function rugPicture(g: CanvasRenderingContext2D, img: HTMLImageElement, cx: number, top: number, height: number) {
+  const w = Math.round(height * (img.naturalWidth / img.naturalHeight))
+  const x = Math.round(cx - w / 2)
+  g.save()
+  g.shadowColor = 'rgba(0,0,0,0.55)'
+  g.shadowBlur = 60
+  g.shadowOffsetY = 26
+  g.fillStyle = NAVY
+  g.fillRect(x, top, w, height)
+  g.restore()
+  g.strokeStyle = 'rgba(226,182,90,0.35)'
+  g.lineWidth = 3
+  g.strokeRect(x - 6, top - 6, w + 12, height + 12)
+  g.drawImage(img, x, top, w, height)
+}
+
+/** The picture to share. Wording comes from the app's language. */
+export async function rugShareCard(i: RugCardInput): Promise<HTMLCanvasElement> {
+  const t = (key: string, args?: Record<string, string | number>) => tr(key as AppWordKey, args)
+  const img = await loadImage(i.rugUrl)
+  const h = 1350
+  const { canvas, g } = base(h, '#262b5e', '#0d1030')
+  const grad = g.createRadialGradient(W / 2, 420, 60, W / 2, 420, 900)
+  grad.addColorStop(0, '#262b5e'); grad.addColorStop(0.6, NAVY); grad.addColorStop(1, '#0d1030')
+  g.fillStyle = grad; g.fillRect(0, 0, W, h)
+  g.textAlign = 'center'
+  const kick = i.kind === 'rug' ? t('share.cardKickerRug') : i.kind === 'ramadan' ? t('share.cardKickerRamadan', { year: i.year ?? '' }) : t('share.cardKickerDays')
+  const head = i.kind === 'rug' ? t('share.cardHeadRug') : i.kind === 'ramadan' ? t('share.cardHeadRamadan') : t('share.cardHeadDays', { n: i.days ?? 30 })
+  const sub = i.kind === 'rug' ? i.rugName : i.kind === 'ramadan' ? t('share.cardSubRamadan') : t('share.cardSubDays', { name: i.rugName })
+  kicker(g, kick, 116)
+  g.fillStyle = '#fff'
+  g.font = `800 ${head.length > 26 ? 58 : 66}px Inter, system-ui, sans-serif`
+  let y = wrapped(g, head, 196, 74, W - 140)
+  g.fillStyle = '#cfd2ee'
+  g.font = '400 34px Inter, system-ui, sans-serif'
+  y = wrapped(g, sub, y + 6, 44, W - 160)
+  const rugTop = Math.max(y + 36, 390)
+  const rugH = 640
+  if (i.kind === 'days') {
+    rugPicture(g, img, W / 2 + 170, rugTop, rugH - 70)
+    const cx = 250, cy = rugTop + (rugH - 70) / 2
+    g.lineWidth = 16; g.lineCap = 'round'
+    g.strokeStyle = '#2d3266'; g.beginPath(); g.arc(cx, cy, 98, 0, Math.PI * 2); g.stroke()
+    g.strokeStyle = GOLD; g.beginPath(); g.arc(cx, cy, 98, -Math.PI / 2, Math.PI * 0.7); g.stroke()
+    g.fillStyle = '#fff'; g.font = '800 88px Inter, system-ui, sans-serif'; g.fillText(String(i.days ?? 30), cx, cy + 30)
+    g.fillStyle = '#cfd2ee'
+    g.font = '400 28px Inter, system-ui, sans-serif'
+    g.fillText(t('share.cardRest'), W / 2, rugTop + rugH - 70 + 64)
+  } else {
+    rugPicture(g, img, W / 2, rugTop, rugH)
+    if (i.kind === 'rug') {
+      const bw = 560, bx = (W - bw) / 2, by = rugTop + rugH + 38
+      g.fillStyle = '#2d3266'; g.beginPath(); g.roundRect(bx, by, bw, 16, 8); g.fill()
+      g.fillStyle = GOLD; g.beginPath(); g.roundRect(bx, by, bw, 16, 8); g.fill()
+      g.fillStyle = '#cfd2ee'; g.font = '400 28px Inter, system-ui, sans-serif'
+      g.fillText(t('share.cardThreads', { n: i.threads ?? 150, t: i.threads ?? 150 }), W / 2, by + 62)
+    } else {
+      g.fillStyle = GOLD; g.font = '500 30px Inter, system-ui, sans-serif'
+      g.fillText(t('share.cardMubarak'), W / 2, rugTop + rugH + 60)
+    }
+  }
+  g.fillStyle = GOLD
+  g.font = '700 36px Inter, system-ui, sans-serif'
+  g.fillText('#prayertimesasia', W / 2, h - 112)
+  g.fillStyle = '#aab0dc'
+  g.font = '400 26px Inter, system-ui, sans-serif'
+  g.fillText(t('share.cardFoot'), W / 2, h - 66)
+  return canvas
 }

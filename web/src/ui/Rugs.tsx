@@ -5,12 +5,13 @@ import { tint } from './Dials'
 import { TimeText } from './common'
 import { buildRugs, ramadanRugs, rugAt, rugOrder, rugProgress, THREADS_PER_RUG, type RamadanRugState, type RugInfo } from '../core/rugs'
 import { tr, trWith } from '../core/appWords'
+import { shareMoment } from './ShareNudge'
 
 const LISTS = Object.values(import.meta.glob('../assets/rugs/*/rugs.json', { eager: true, import: 'default' })) as Parameters<typeof buildRugs>[0]
 const PICTURES = import.meta.glob('../assets/rugs/*/*.webp', { eager: true, import: 'default', query: '?url' }) as Record<string, string>
-const ALL = buildRugs(LISTS).filter((r) => PICTURES[`../assets/rugs/${r.id}.webp`])
+export const ALL_RUGS = buildRugs(LISTS).filter((r) => PICTURES[`../assets/rugs/${r.id}.webp`])
 
-const pictureOf = (r: RugInfo) => PICTURES[`../assets/rugs/${r.id}.webp`]
+export const pictureOf = (r: RugInfo) => PICTURES[`../assets/rugs/${r.id}.webp`]
 
 /** One rug. `fraction` weaves it from the bottom up: woven part in colour, the rest a quiet grey. Pictures carry no words. */
 export function Rug({ rug, fraction = 1, locked = false, width }: { rug: RugInfo; fraction?: number; locked?: boolean; width?: number }) {
@@ -39,14 +40,14 @@ export function RugCollection({ threads, country, ramadan, earned, onPick, onSet
   // On the last day of Ramadan the rug is unlocked as the tracker opens.
   useEffect(() => { if (ramadan?.ended) onSettle() }, [ramadan?.ended, ramadan?.counted, ramadan?.pick])
   const [open, setOpen] = useState<RugInfo | null>(null)
-  const order = rugOrder(ALL, country)
+  const order = rugOrder(ALL_RUGS, country)
   const { finished, woven, fraction } = rugProgress(threads)
   const current = rugAt(order, finished)
   if (!current) return null
   const done = order.slice(0, Math.min(finished, order.length))
   const next = order.length > 1 ? order.filter((r) => !done.includes(r) && r !== current).slice(0, 4) : []
   const pct = Math.round(fraction * 100)
-  const specials = ramadanRugs(ALL)
+  const specials = ramadanRugs(ALL_RUGS)
   const wonRamadan = Object.entries(earned).sort(([a], [b]) => a.localeCompare(b))
     .map(([year, id]) => ({ year, rug: specials.find((r) => r.id === id) })).filter((x): x is { year: string; rug: RugInfo } => !!x.rug)
   return (
@@ -85,6 +86,8 @@ export function RugCollection({ threads, country, ramadan, earned, onPick, onSet
           <button class="round-btn rug-close" aria-label={tr('rug.close')} onClick={() => setOpen(null)}><X size={20} /></button>
           <Rug rug={open} width={Math.min(360, Math.round(window.innerWidth * 0.82))} />
           <b>{open.name}</b>
+          <button class="primary-btn" onClick={(e) => { e.stopPropagation(); const year = Object.entries(earned).find(([, id]) => id === open.id)?.[0]
+            void shareMoment({ kind: open.ramadan ? 'ramadan' : 'rug', rugUrl: pictureOf(open), rugName: open.name, year, threads: THREADS_PER_RUG }) }}>{tr('share.button')}</button>
         </div>
       )}
     </>
@@ -135,7 +138,7 @@ function RamadanCard({ state, rugs, onPick, onOpen }: { state: RamadanRugState; 
  * shows the reward for staying consistent. Short on purpose. Nothing here is saved.
  */
 export function RugPitch({ country, fajr, fajrAt }: { country: string | null; fajr: string; fajrAt: number | null }) {
-  const order = rugOrder(ALL, country)
+  const order = rugOrder(ALL_RUGS, country)
   const [f, setF] = useState(0.06)
   const [ticked, setTicked] = useState(false)
   useEffect(() => {
