@@ -140,6 +140,11 @@ export const METHODS = {
     offsets: {}, matchesOfficialTable: false, highLatitude: 'angle',
     note: 'The 12° angle used by Musulmans de France (formerly UOIF). Fajr is later and Isha earlier than most methods.',
   }),
+  gmp: M({
+    id: 'gmp', name: 'Grande Mosquée de Paris', shortName: 'Mosquée de Paris', fajrAngle: 18, ishaAngle: null, ishaInterval: 90,
+    offsets: { sunrise: -1, dhuhr: 5, maghrib: 3 }, matchesOfficialTable: false, highLatitude: 'moonsighting',
+    note: "The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.",
+  }),
   russia: M({
     id: 'russia', name: 'Muslims of Russia', shortName: 'Russia', fajrAngle: 16, ishaAngle: 15,
     offsets: {}, matchesOfficialTable: false, highLatitude: 'angle',
@@ -191,7 +196,7 @@ export const METHODS = {
 export const ALL_METHODS: CalculationMethod[] = [
   METHODS.muis, METHODS.jakim, METHODS.kemenag, METHODS.sea, METHODS.mwl, METHODS.karachi,
   METHODS.ummalqura, METHODS.dubai, METHODS.qatar, METHODS.kuwait, METHODS.diyanet, METHODS.tehran, METHODS.egyptian,
-  METHODS.isna, METHODS.moonsighting, METHODS.uoif, METHODS.russia, METHODS.algeria, METHODS.tunisia, METHODS.morocco,
+  METHODS.isna, METHODS.moonsighting, METHODS.uoif, METHODS.gmp, METHODS.russia, METHODS.algeria, METHODS.tunisia, METHODS.morocco,
   METHODS.jordan, METHODS.icbih, METHODS.kmsh, METHODS.qmdb, METHODS.muftiyatkg,
 ]
 

@@ -131,6 +131,58 @@ final class PrayerEngineTests: XCTestCase {
         XCTAssertEqual(AsiaRegions.profile(for: "MY")!.method.highLatitude, .fallback)
     }
 
+    /// grandemosqueedeparis.fr, "Heures des Prières de Paris et ses Banlieues", December 2026. Never earlier, sunrise never later.
+    func testMatchesTheGrandeMosqueeDeParisTable() {
+        let table: [(Int, String)] = [
+            (1, "06:44 08:22 12:45 14:37 16:59 18:26"),
+            (2, "06:45 08:24 12:45 14:37 16:59 18:26"),
+            (3, "06:46 08:25 12:45 14:37 16:58 18:25"),
+            (4, "06:47 08:26 12:46 14:36 16:58 18:25"),
+            (5, "06:48 08:27 12:46 14:36 16:58 18:25"),
+            (6, "06:49 08:28 12:47 14:36 16:57 18:24"),
+            (7, "06:50 08:30 12:47 14:36 16:57 18:24"),
+            (8, "06:51 08:31 12:47 14:36 16:57 18:24"),
+            (9, "06:52 08:32 12:48 14:36 16:57 18:24"),
+            (10, "06:53 08:33 12:48 14:36 16:57 18:24"),
+            (11, "06:54 08:34 12:49 14:36 16:57 18:24"),
+            (12, "06:55 08:35 12:49 14:36 16:57 18:24"),
+            (13, "06:56 08:36 12:50 14:36 16:57 18:24"),
+            (14, "06:57 08:36 12:50 14:37 16:57 18:24"),
+            (15, "06:57 08:37 12:51 14:37 16:57 18:24"),
+            (16, "06:58 08:38 12:51 14:37 16:57 18:24"),
+            (17, "06:59 08:39 12:52 14:38 16:58 18:25"),
+            (18, "06:59 08:39 12:52 14:38 16:58 18:25"),
+            (19, "07:00 08:40 12:53 14:38 16:58 18:25"),
+            (20, "07:00 08:41 12:53 14:39 16:59 18:26"),
+            (21, "07:01 08:41 12:54 14:39 16:59 18:26"),
+            (22, "07:01 08:42 12:54 14:40 17:00 18:27"),
+            (23, "07:02 08:42 12:55 14:40 17:00 18:27"),
+            (24, "07:02 08:43 12:55 14:41 17:01 18:28"),
+            (25, "07:03 08:43 12:56 14:42 17:01 18:28"),
+            (26, "07:03 08:43 12:56 14:42 17:02 18:29"),
+            (27, "07:04 08:43 12:57 14:43 17:03 18:30"),
+            (28, "07:04 08:44 12:57 14:44 17:04 18:31"),
+            (29, "07:04 08:44 12:58 14:45 17:05 18:32"),
+            (30, "07:04 08:44 12:58 14:46 17:05 18:32"),
+            (31, "07:04 08:44 12:59 14:46 17:06 18:33"),
+        ]
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Paris")!
+        let method = AsiaRegions.profile(for: "FR")!.method
+        XCTAssertEqual(method.id, "gmp")
+        for (d, row) in table {
+            let day = PrayerEngine.compute(year: 2026, month: 12, day: d, at: Coordinates(latitude: 48.8566, longitude: 2.3522),
+                                           method: method, asr: .standard)
+            for (prayer, hm) in zip(Prayer.allCases, row.split(separator: " ")) {
+                let parts = hm.split(separator: ":").map { Int($0)! }
+                let c = cal.dateComponents([.hour, .minute], from: day.times[prayer]!)
+                let diff = c.hour! * 60 + c.minute! - (parts[0] * 60 + parts[1])
+                if prayer == .sunrise { XCTAssertTrue((-1...0).contains(diff), "\(d) \(prayer) \(diff)") }
+                else { XCTAssertTrue((0...1).contains(diff), "\(d) \(prayer) \(diff)") }
+            }
+        }
+    }
+
     func testMusafirStatus() {
         let rules = Musafir.Rules(school: .standard, thresholdKm: 81)
         let hanoi = Coordinates(latitude: 21.0278, longitude: 105.8342)

@@ -140,6 +140,12 @@ data class CalculationMethod(
             "The 12° angle used by Musulmans de France (formerly UOIF). Fajr is later and Isha earlier than most methods.",
             HighLatitudeRule.ANGLE)
 
+        val GRANDE_MOSQUEE_PARIS = CalculationMethod(
+            "gmp", "Grande Mosquée de Paris", "Mosquée de Paris", 18.0, null, 90.0, null, null,
+            mapOf(Prayer.SUNRISE to -1.0, Prayer.DHUHR to 5.0, Prayer.MAGHRIB to 3.0), false,
+            "The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.",
+            HighLatitudeRule.MOONSIGHTING)
+
         val RUSSIA = CalculationMethod(
             "russia", "Muslims of Russia", "Russia", 16.0, 15.0, null, null, null, emptyMap(), false,
             "The Spiritual Administration of Muslims of Russia.", HighLatitudeRule.ANGLE)
@@ -192,7 +198,7 @@ data class CalculationMethod(
 
         val all: List<CalculationMethod> = listOf(
             MUIS, JAKIM, KEMENAG, SOUTHEAST_ASIA, MWL, KARACHI, UMM_AL_QURA, DUBAI, QATAR, KUWAIT, TURKEY, TEHRAN, EGYPTIAN,
-            ISNA, MOONSIGHTING, UOIF, RUSSIA, ALGERIA, TUNISIA, MOROCCO, JORDAN, IC_BIH, KMSH, QMDB, MUFTIYAT_KG,
+            ISNA, MOONSIGHTING, UOIF, GRANDE_MOSQUEE_PARIS, RUSSIA, ALGERIA, TUNISIA, MOROCCO, JORDAN, IC_BIH, KMSH, QMDB, MUFTIYAT_KG,
         )
 
         fun withId(id: String?): CalculationMethod? = all.firstOrNull { it.id == id } ?: custom(id)

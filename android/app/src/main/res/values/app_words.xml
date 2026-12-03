@@ -1308,6 +1308,7 @@
     <string name="method_note_isna" formatted="false">The Islamic Society of North America. Followed by many masjids in the United States and Canada.</string>
     <string name="method_note_moonsighting" formatted="false">Made for northern countries. Fajr and Isha follow the seasons so summer nights stay workable. Common in the UK, Ireland and North America.</string>
     <string name="method_note_uoif" formatted="false">The 12° angle used by Musulmans de France (formerly UOIF). Fajr is later and Isha earlier than most methods.</string>
+    <string name="method_note_gmp" formatted="false">The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.</string>
     <string name="method_note_russia" formatted="false">The Spiritual Administration of Muslims of Russia.</string>
     <string name="method_note_algeria" formatted="false">The method of Algeria\'s Ministry of Religious Affairs and Endowments.</string>
     <string name="method_note_tunisia" formatted="false">The method of Tunisia\'s Ministry of Religious Affairs.</string>

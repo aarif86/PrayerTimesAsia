@@ -1308,6 +1308,7 @@
     <string name="method_note_isna" formatted="false">Islamic Society of North America. Diikuti banyak masjid di Amerika Serikat dan Kanada.</string>
     <string name="method_note_moonsighting" formatted="false">Dibuat untuk negara di utara. Subuh dan Isya mengikuti musim sehingga malam musim panas tetap dapat dijalani. Umum dipakai di Inggris, Irlandia dan Amerika Utara.</string>
     <string name="method_note_uoif" formatted="false">Sudut 12° yang dipakai Musulmans de France (dahulu UOIF). Subuh lebih lambat dan Isya lebih awal dibanding kebanyakan metode.</string>
+    <string name="method_note_gmp" formatted="false">Metode Grande Mosquée de Paris, dicocokkan dengan jadwal waktu Paris 2026 yang diterbitkannya. Subuh mengikuti musim dan tidak pernah lebih awal dari 18°, Isya 90 menit setelah matahari terbenam, 5 menit ditambahkan pada tengah hari dan 3 menit setelah matahari terbenam, dan Asar pada satu panjang bayangan.</string>
     <string name="method_note_russia" formatted="false">Dewan Rohani Muslim Rusia.</string>
     <string name="method_note_algeria" formatted="false">Metode Kementerian Urusan Agama dan Wakaf Aljazair.</string>
     <string name="method_note_tunisia" formatted="false">Metode Kementerian Urusan Agama Tunisia.</string>

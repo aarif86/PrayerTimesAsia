@@ -799,12 +799,12 @@
   {
    "code": "FR",
    "name": "France",
-   "method": "mwl",
+   "method": "gmp",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "note": "France has no single body for prayer times. The Grande Mosquée de Paris uses 18°, Musulmans de France uses 12°. The app uses the Muslim World League method, which is close to 18°.",
-   "highLatitude": "angle",
+   "source": "authority",
+   "authority": "the Grande Mosquée de Paris",
+   "note": "France has no single body for prayer times. The app follows the method of the Grande Mosquée de Paris, fitted on its published Paris timetable. Musulmans de France uses 12°, which you can choose in Settings.",
    "zones": [
     "Europe/Paris"
    ],
@@ -851,7 +851,8 @@
      43.7102,
      7.262
     ]
-   ]
+   ],
+   "authorityUrl": "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"
   },
   {
    "code": "DE",

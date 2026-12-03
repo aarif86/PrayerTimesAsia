@@ -168,6 +168,13 @@ extension CalculationMethod {
         note: W("method.note.uoif"),
         highLatitude: .angle)
 
+    static let grandeMosqueeParis = CalculationMethod(
+        id: "gmp", name: "Grande Mosquée de Paris", shortName: "Mosquée de Paris",
+        fajrAngle: 18, ishaAngle: nil, ishaInterval: 90, ramadanIshaInterval: nil, maghribAngle: nil,
+        offsets: [.sunrise: -1, .dhuhr: 5, .maghrib: 3], matchesOfficialTable: false,
+        note: W("method.note.gmp"),
+        highLatitude: .moonsighting)
+
     static let russia = CalculationMethod(
         id: "russia", name: "Muslims of Russia", shortName: "Russia",
         fajrAngle: 16, ishaAngle: 15, ishaInterval: nil, ramadanIshaInterval: nil, maghribAngle: nil,
@@ -228,7 +235,7 @@ extension CalculationMethod {
     static let all: [CalculationMethod] = [
         .muis, .jakim, .kemenag, .southeastAsia, .mwl, .karachi,
         .ummAlQura, .dubai, .qatar, .kuwait, .turkey, .tehran, .egyptian,
-        .isna, .moonsighting, .uoif, .russia, .algeria, .tunisia, .morocco, .jordan, .icBih, .kmsh, .qmdb, .muftiyatKg,
+        .isna, .moonsighting, .uoif, .grandeMosqueeParis, .russia, .algeria, .tunisia, .morocco, .jordan, .icBih, .kmsh, .qmdb, .muftiyatKg,
     ]
 
     static func with(id: String) -> CalculationMethod? { all.first { $0.id == id } ?? custom(id: id) }

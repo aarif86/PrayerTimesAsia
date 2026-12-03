@@ -20,7 +20,7 @@ METHOD_NAMES = {'muis': 'MUIS timetable', 'jakim': 'JAKIM timetable', 'kemenag':
                 'karachi': 'University of Islamic Sciences, Karachi', 'ummalqura': 'Umm al‑Qura',
                 'dubai': 'UAE General Authority', 'qatar': 'Qatar Ministry of Awqaf', 'kuwait': 'Kuwait Ministry of Awqaf',
                 'diyanet': 'Diyanet', 'tehran': 'University of Tehran', 'egyptian': 'Egyptian General Authority of Survey',
-                'isna': 'ISNA', 'moonsighting': 'Moonsighting Committee', 'uoif': 'France 12°',
+                'isna': 'ISNA', 'moonsighting': 'Moonsighting Committee', 'uoif': 'France 12°', 'gmp': 'Grande Mosquée de Paris',
                 'russia': 'Spiritual Administration of Muslims of Russia', 'algeria': 'Algeria Ministry of Religious Affairs',
                 'tunisia': 'Tunisia Ministry of Religious Affairs', 'morocco': 'Morocco Ministry of Habous',
                 'jordan': 'Jordan Ministry of Awqaf', 'icbih': 'Islamic Community of Bosnia and Herzegovina',
