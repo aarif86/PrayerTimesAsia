@@ -76,5 +76,6 @@ dependencies {
     implementation(libs.wear.tiles)
     implementation(libs.wear.protolayout)
     implementation(libs.guava)
+    implementation(libs.androidx.fragment.ktx) // newer fragment than the old one other libraries pull in (Play SDK notice)
     testImplementation(libs.junit)
 }
