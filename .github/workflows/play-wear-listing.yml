@@ -4,6 +4,9 @@ name: Play Wear OS listing screenshots
 # screenshots. Changes only the store listing (Play reviews it); does not release the app.
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/wear-store-shots]
+    paths: ['.github/workflows/play-wear-listing.yml']
 
 jobs:
   upload:
