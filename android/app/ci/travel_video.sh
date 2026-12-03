@@ -14,7 +14,7 @@ sleep 8
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
 # Get through the first-launch screens (place, guide) without recording.
 $H "Use my location" 4 noscroll || true
-$H "While using the app|Only this time|Allow" 4 noscroll || true
+$H "While using the app" 4 noscroll || true
 for i in 1 2 3 4 5 6; do
   adb exec-out screencap -p > "$OUT/onboarding-$i.png"
   $H "Continue|Next|Done|Get started|Start|Skip|Got it|Close|Not now" 2 noscroll >/dev/null 2>&1 || true
@@ -34,7 +34,7 @@ adb exec-out screencap -p > "$OUT/1-disclosure.png"
 $H "Turn on"
 sleep 3
 adb exec-out screencap -p > "$OUT/2-permission.png"
-$H "While using the app|Only this time|Allow" || true
+$H "While using the app" || true
 sleep 3
 adb exec-out screencap -p > "$OUT/3-after.png"
 $H "Allow all the time" || true
