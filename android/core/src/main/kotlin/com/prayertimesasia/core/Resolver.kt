@@ -267,7 +267,7 @@ class Resolver(
     /** Was this prayer made up (qada) rather than prayed on time. */
     fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
 
-    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day. */
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. */
     fun rugThreads(now: Instant): Int {
         val today = dayKey(now)
         val days = HashSet<String>(prefs.prayedLog.keys)
@@ -275,8 +275,13 @@ class Resolver(
         prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
         var total = prefs.rugArchived
         for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
-        return total
+        // Half a thread per sunnah (doubled in Ramadan). Whole threads only show on the rug, as on the web.
+        var half = prefs.sunnahArchived
+        for ((k, ids) in prefs.sunnahLog) half += Sunnah.dayThreads(ids.size, isRamadanKey(k))
+        return total + half.toInt()
     }
+
+    fun isSunnahDone(id: Sunnah.Id, on: Instant): Boolean = prefs.sunnahLog[dayKey(on)]?.contains(id.key) ?: false
 
     /**
      * This Ramadan's rug: how many days count, whether the pick can still change, and what is picked or earned.

@@ -467,9 +467,24 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
     val automatic = @Composable { name: String -> tr(R.string.common_automaticWith, "name" to name) }
     Section(tr(R.string.settings_calculation), tr(R.string.settings_calcFootShort)) {
         val autoMethod = automatic(r.profile.method.shortName)
-        PickerRow(tr(R.string.settings_method), if (p.methodOverrideId == null) autoMethod else r.method.name,
-            listOf<Pair<String, String?>>(autoMethod to null) + CalculationMethod.all.map { it.name to it.id },
-            p.methodOverrideId) { id -> state.update { it.copy(methodOverrideId = id) } }
+        val customAngles = CalculationMethod.customAngles(p.methodOverrideId)
+        val customWord = tr(R.string.settings_methodCustom)
+        PickerRow(tr(R.string.settings_method), if (p.methodOverrideId == null) autoMethod else if (customAngles != null) customWord else r.method.name,
+            listOf<Pair<String, String?>>(autoMethod to null) + CalculationMethod.all.map { it.name to it.id } + (customWord to "custom"),
+            if (customAngles != null) "custom" else p.methodOverrideId) { id ->
+            // Start from the angles the person uses now (snapped to half degrees).
+            val picked = if (id == "custom") CalculationMethod.customId(r.method.fajrAngle, r.method.ishaAngle ?: 17.0) else id
+            state.update { it.copy(methodOverrideId = picked) }
+        }
+        if (customAngles != null) {
+            val degrees = CalculationMethod.customAngleChoices.map { d -> tr(R.string.settings_customDegrees, "n" to (if (d % 1.0 == 0.0) d.toInt().toString() else d.toString())) to d }
+            PickerRow(tr(R.string.settings_customFajr), degrees.first { it.second == customAngles.first }.first, degrees, customAngles.first) { d ->
+                state.update { it.copy(methodOverrideId = CalculationMethod.customId(d, customAngles.second)) }
+            }
+            PickerRow(tr(R.string.settings_customIsha), degrees.first { it.second == customAngles.second }.first, degrees, customAngles.second) { d ->
+                state.update { it.copy(methodOverrideId = CalculationMethod.customId(customAngles.first, d)) }
+            }
+        }
         val school = if (r.profile.asr == AsrSchool.HANAFI) tr(R.string.settings_hanafi) else tr(R.string.settings_shafii)
         val autoAsr = automatic(school)
         val asrName = @Composable { a: AsrSchool -> if (a == AsrSchool.HANAFI) tr(R.string.settings_hanafi) else tr(R.string.settings_shafiiStandard) }
@@ -578,7 +593,18 @@ private fun LanguagePage(state: AppState) {
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
     Section(null, tr(R.string.travel_followRecommend)) {
-        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { state.setFollowTravel(it) }
+        var disclose by remember { mutableStateOf(false) }
+        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
+            // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
+            if (on && !state.location.hasBackgroundPermission) disclose = true else state.setFollowTravel(on)
+        }
+        if (disclose) AlertDialog(
+            onDismissRequest = { disclose = false },
+            title = { Text(tr(R.string.travel_followTitle)) },
+            text = { Text(tr(R.string.travel_disclosure)) },
+            confirmButton = { TextButton({ disclose = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
+            dismissButton = { TextButton({ disclose = false }) { Text(tr(R.string.travel_disclosureNo)) } },
+        )
         if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
             val context = androidx.compose.ui.platform.LocalContext.current
             LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
@@ -624,6 +650,9 @@ private fun TrackerPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
+    }
+    Section(null, null) {
+        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
     }
 }
 

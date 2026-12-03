@@ -255,6 +255,8 @@
     <string name="falak_stageAsrSay" formatted="false">The shadow has grown one length longer than at noon.</string>
     <string name="falak_stageMaghribSay" formatted="false">The sun has fully set. A red glow stays in the west.</string>
     <string name="falak_stageIshaSay" formatted="false">The red glow is gone. The sky is dark.</string>
+    <string name="falak_lastThirdSay" formatted="false">The last third of the night. The stars are at their brightest. A good time to ask.</string>
+    <string name="falak_noonSay" formatted="false">The sun is at its highest and the shadow is at its shortest. This is why {name} waits.</string>
     <string name="falak_stepsTitle" formatted="false">Shadow steps</string>
     <string name="falak_stepsSub" formatted="false">Find {name} with your own shadow</string>
     <string name="falak_cameraTitle" formatted="false">Shadow camera</string>
@@ -478,6 +480,11 @@
     <string name="settings_calculation" formatted="false">Calculation</string>
     <string name="settings_calculationFoot" formatted="false">Automatic follows the country you\'re in, so landing in a new country switches it for you.</string>
     <string name="settings_method" formatted="false">Method</string>
+    <string name="settings_methodCustom" formatted="false">My own angles</string>
+    <string name="settings_customFajr" formatted="false">Fajr angle</string>
+    <string name="settings_customIsha" formatted="false">Isha angle</string>
+    <string name="settings_customDegrees" formatted="false">{n} degrees</string>
+    <string name="settings_customFoot" formatted="false">Use this only when your masjid or local authority works with other angles. Times may shift a little the first time you switch, because extra minutes from the usual method are not kept. Follow your local religious authority.</string>
     <string name="settings_asr" formatted="false">Asr</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Shafi\'i</string>
@@ -1255,7 +1262,7 @@
     <string name="source_summary_table" formatted="false">Official timetable from {authority}. When it can\'t be downloaded, the app works it out with the same method.</string>
     <string name="source_summary_authority" formatted="false">Follows {authority}, worked out on your phone with their method so it works offline.</string>
     <string name="source_summary_standardNone" formatted="false">No official timetable here yet, so the app uses {method}, a widely used international method.</string>
-    <string name="source_summary_standardEnd" formatted="false">Your local masjid may differ by a few minutes. Always follow your local religious authority.</string>
+    <string name="source_summary_standardEnd" formatted="false">Your local masjid may differ by a few minutes. You can also set your own angles in Settings. Always follow your local religious authority.</string>
     <string name="source_summary_londonShort" formatted="false">London Unified Prayer Timetable from East London Mosque, followed by many London masjids.</string>
     <string name="source_summary_london" formatted="false">London Unified Prayer Timetable from East London Mosque, followed by many London masjids. When it can\'t be downloaded, the app uses the Moonsighting Committee method. Your local masjid may differ by a few minutes.</string>
     <string name="source_methodName" formatted="false">{method} method</string>
@@ -1957,4 +1964,7 @@
     <string name="share_settingSwitch" formatted="false">Share suggestions</string>
     <string name="share_settingSub" formatted="false">A card when you finish a rug or reach a milestone, then at most two gentle reminders. Never close to a prayer.</string>
     <string name="share_remindLater" formatted="false">Remind me later</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia collects your location in the background, even when the app is closed or not in use, to notice when you travel to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your location stays on your phone and is not sent to us. Next, your phone will ask for location access. Please choose Allow all the time. You can switch this off at any time.</string>
+    <string name="travel_disclosureYes" formatted="false">Turn on</string>
+    <string name="travel_disclosureNo" formatted="false">Not now</string>
 </resources>

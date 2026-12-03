@@ -195,6 +195,29 @@ data class CalculationMethod(
             ISNA, MOONSIGHTING, UOIF, RUSSIA, ALGERIA, TUNISIA, MOROCCO, JORDAN, IC_BIH, KMSH, QMDB, MUFTIYAT_KG,
         )
 
-        fun withId(id: String?): CalculationMethod? = all.firstOrNull { it.id == id }
+        fun withId(id: String?): CalculationMethod? = all.firstOrNull { it.id == id } ?: custom(id)
+
+        // My own angles: kept as a method id like "custom-15-15" (Fajr degrees, then Isha degrees).
+        val customAngleChoices: List<Double> = (0..20).map { 10.0 + it / 2.0 }
+
+        /** Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id. */
+        private fun snap(d: Double): Double = (Math.round(d * 2) / 2.0).coerceIn(10.0, 20.0)
+
+        fun customId(fajr: Double, isha: Double): String = "custom-${format(snap(fajr))}-${format(snap(isha))}"
+
+        /** Fajr and Isha degrees from a custom id, or null when it is not one or the numbers are out of range. */
+        fun customAngles(id: String?): Pair<Double, Double>? {
+            val m = id?.let { Regex("^custom-(\\d+(?:\\.5)?)-(\\d+(?:\\.5)?)$").matchEntire(it) } ?: return null
+            val f = m.groupValues[1].toDouble()
+            val i = m.groupValues[2].toDouble()
+            return if (f in 10.0..20.0 && i in 10.0..20.0) f to i else null
+        }
+
+        private fun custom(id: String?): CalculationMethod? {
+            val (f, i) = customAngles(id) ?: return null
+            return CalculationMethod(id!!, "My own angles", "My angles", f, i, null, null, null, emptyMap(), false,
+                "The Fajr and Isha angles you chose yourself, for a masjid or authority that uses different ones. Follow your local religious authority.",
+                HighLatitudeRule.ANGLE)
+        }
     }
 }

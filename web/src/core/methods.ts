@@ -195,6 +195,41 @@ export const ALL_METHODS: CalculationMethod[] = [
   METHODS.jordan, METHODS.icbih, METHODS.kmsh, METHODS.qmdb, METHODS.muftiyatkg,
 ]
 
+/** The person's own angles are kept as a method id like "custom-15-15" (Fajr degrees, then Isha degrees). */
+export const CUSTOM_PREFIX = 'custom-'
+export const CUSTOM_ANGLES = Array.from({ length: 21 }, (_, i) => 10 + i / 2)
+
+/** Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id. */
+function snap(d: number): number {
+  return Math.min(20, Math.max(10, Math.round(d * 2) / 2))
+}
+
+export function customMethodID(fajr: number, isha: number): string {
+  return `${CUSTOM_PREFIX}${fmt(snap(fajr))}-${fmt(snap(isha))}`
+}
+
+export function isCustomMethodID(id: string | null | undefined): boolean {
+  return !!id && id.startsWith(CUSTOM_PREFIX)
+}
+
+/** [Fajr, Isha] degrees from a custom id, or null when it is not one (or the numbers are out of range). */
+export function customAngles(id: string | null | undefined): [number, number] | null {
+  const m = id ? /^custom-(\d+(?:\.5)?)-(\d+(?:\.5)?)$/.exec(id) : null
+  if (!m) return null
+  const fajr = Number(m[1]), isha = Number(m[2])
+  return fajr >= 10 && fajr <= 20 && isha >= 10 && isha <= 20 ? [fajr, isha] : null
+}
+
+function customMethod(id: string): CalculationMethod | undefined {
+  const a = customAngles(id)
+  if (!a) return undefined
+  return M({
+    id, name: 'My own angles', shortName: 'My angles', fajrAngle: a[0], ishaAngle: a[1], offsets: {},
+    matchesOfficialTable: false, highLatitude: 'angle',
+    note: 'The Fajr and Isha angles you chose yourself, for a masjid or authority that uses different ones. Follow your local religious authority.',
+  })
+}
+
 export function methodWithId(id: string | null | undefined): CalculationMethod | undefined {
-  return id ? ALL_METHODS.find((m) => m.id === id) : undefined
+  return id ? ALL_METHODS.find((m) => m.id === id) ?? customMethod(id) : undefined
 }

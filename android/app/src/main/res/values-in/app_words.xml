@@ -255,6 +255,8 @@
     <string name="falak_stageAsrSay" formatted="false">Bayangan sudah bertambah sepanjang tubuh dibanding tengah hari.</string>
     <string name="falak_stageMaghribSay" formatted="false">Matahari sudah terbenam sepenuhnya. Cahaya merah masih ada di barat.</string>
     <string name="falak_stageIshaSay" formatted="false">Cahaya merah sudah hilang. Langit sudah gelap.</string>
+    <string name="falak_lastThirdSay" formatted="false">Sepertiga malam terakhir. Bintang paling terang. Waktu yang baik untuk memohon.</string>
+    <string name="falak_noonSay" formatted="false">Matahari di puncaknya dan bayangan paling pendek. Itulah sebabnya {name} menunggu.</string>
     <string name="falak_stepsTitle" formatted="false">Langkah bayangan</string>
     <string name="falak_stepsSub" formatted="false">Cari waktu {name} dengan bayangan sendiri</string>
     <string name="falak_cameraTitle" formatted="false">Kamera bayangan</string>
@@ -478,6 +480,11 @@
     <string name="settings_calculation" formatted="false">Perhitungan</string>
     <string name="settings_calculationFoot" formatted="false">Otomatis mengikuti negara tempat Anda berada, jadi saat tiba di negara baru metodenya berganti sendiri.</string>
     <string name="settings_method" formatted="false">Metode</string>
+    <string name="settings_methodCustom" formatted="false">Sudut saya sendiri</string>
+    <string name="settings_customFajr" formatted="false">Sudut Subuh</string>
+    <string name="settings_customIsha" formatted="false">Sudut Isya</string>
+    <string name="settings_customDegrees" formatted="false">{n} derajat</string>
+    <string name="settings_customFoot" formatted="false">Gunakan ini hanya jika masjid atau otoritas agama setempat Anda memakai sudut lain. Waktu bisa bergeser sedikit saat pertama kali Anda beralih, karena menit tambahan dari metode biasa tidak dipertahankan. Ikuti otoritas agama setempat Anda.</string>
     <string name="settings_asr" formatted="false">Ashar</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Syafii</string>
@@ -1255,7 +1262,7 @@
     <string name="source_summary_table" formatted="false">Jadwal resmi dari {authority}. Jika jadwal tidak dapat diunduh, aplikasi menghitungnya dengan metode yang sama.</string>
     <string name="source_summary_authority" formatted="false">Mengikuti {authority}, dihitung di ponsel Anda dengan metode mereka sehingga tetap jalan tanpa internet.</string>
     <string name="source_summary_standardNone" formatted="false">Belum ada jadwal resmi di sini, jadi aplikasi memakai {method}, yaitu metode internasional yang banyak dipakai.</string>
-    <string name="source_summary_standardEnd" formatted="false">Masjid setempat Anda mungkin berbeda beberapa menit. Selalu ikuti otoritas agama setempat Anda.</string>
+    <string name="source_summary_standardEnd" formatted="false">Masjid setempat Anda mungkin berbeda beberapa menit. Anda juga bisa mengatur sudut sendiri di Pengaturan. Selalu ikuti otoritas agama setempat Anda.</string>
     <string name="source_summary_londonShort" formatted="false">London Unified Prayer Timetable dari East London Mosque, diikuti banyak masjid di London.</string>
     <string name="source_summary_london" formatted="false">London Unified Prayer Timetable dari East London Mosque, diikuti banyak masjid di London. Jika jadwal tidak dapat diunduh, aplikasi memakai metode Moonsighting Committee. Masjid setempat Anda mungkin berbeda beberapa menit.</string>
     <string name="source_methodName" formatted="false">Metode {method}</string>
@@ -1957,4 +1964,7 @@
     <string name="share_settingSwitch" formatted="false">Saran berbagi</string>
     <string name="share_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
+    <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
+    <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
 </resources>

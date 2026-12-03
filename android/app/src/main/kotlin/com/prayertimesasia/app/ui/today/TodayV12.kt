@@ -667,7 +667,8 @@ private fun PrayerRowV12(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (noBar && lit && f.isToday) Box(Modifier.offset(x = 2.dp).size(8.dp).background(dotColor, CircleShape))
-        Column(Modifier.weight(1f).clearAndSetSemantics {}.padding(vertical = 6.dp)) {
+        Column(Modifier.weight(1f)) {
+        Column(Modifier.clearAndSetSemantics {}.padding(vertical = 6.dp)) {
             FlowLine {
                 Text(r.prayerName(prayer, time), fontFamily = Body, fontSize = cappedSp(if (simple) 23f else 19f, if (simple) 1.1f else 1.25f),
                     fontWeight = if (lit) FontWeight.Bold else FontWeight.Medium, color = if (passed) col.fg2 else col.fg, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically))
@@ -685,6 +686,8 @@ private fun PrayerRowV12(
             val other = day(f).alternate[prayer]
             val src = day(f).alternateSource
             if (other != null && src != null) Text("$src ${r.formatted(other)}", fontFamily = Body, fontSize = 13.sp, color = col.fg2)
+        }
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, dotColor)
         }
         TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, 1.2f), cappedSp(if (simple) 15f else 13f, 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})
@@ -958,7 +961,8 @@ private fun BandV12(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(Modifier.weight(1f).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f)) {
+        Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FlowLine {
                 Text(name, fontFamily = Body, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically))
                 r.localName(prayer, time)?.let { Text(it, fontFamily = Body, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.align(Alignment.CenterVertically)) }
@@ -976,6 +980,8 @@ private fun BandV12(
                 Text(tr(R.string.today_jamaahIn, "time" to TimeFormat.short(j.secondsSince(now))), fontFamily = Body, fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.85f))
             }
+        }
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White)
         }
         TimeV12(parts, 32.sp, 15.sp, FontWeight.Medium, Color.White, Color.White.copy(alpha = 0.9f), gap = 5.dp)
         Box(Modifier.padding(start = 10.dp).size(22.dp).clearAndSetSemantics {}) {

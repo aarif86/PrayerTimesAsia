@@ -1415,6 +1415,10 @@ html[data-large-text] .pname { font-size: 20px; }
 .item.azan-length .segmented button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); }
 .azan-foot { margin: 0; padding: 4px 16px 10px; }
 .azan-foot.azan-free { padding-bottom: 14px; font-size: 12px; opacity: .85; }
+/* Falak sky: a shooting star in the deepest night */
+.falak-meteor { stroke-dasharray: 40; animation: falak-meteor 1.2s ease-out 1 forwards; }
+@keyframes falak-meteor { from { stroke-dashoffset: 40; opacity: 1; } to { stroke-dashoffset: -40; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .falak-meteor { animation: none; opacity: 0; } }
 
 /* ---------- Little surprises (Settings, "Little surprises", can switch them all off) ---------- */
 /* Qibla found: the dial gives one soft gold pulse and one quiet line fades in. */
@@ -1519,7 +1523,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .sn-chip.done { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); opacity: 1; }
 .simple-page .sunnah-line { font-size: 13.5px; gap: 6px; }
 .band-sunnah-wrap { color: #fff; padding: 0 var(--gutter) 8px; margin-top: -10px; flex: none; }
-.band-sunnah-wrap .sunnah-line { font-size: 12px; flex-wrap: nowrap; }
+.band-sunnah-wrap .sunnah-line { font-size: 12px; flex-wrap: wrap; row-gap: 5px; min-width: 0; max-width: 100%; }
 .band-sunnah-wrap .sn-chip { background: rgba(255, 255, 255, 0.2); }
 .band-sunnah-wrap .sn-chip.done { background: rgba(255, 255, 255, 0.35); color: #fff; }
 .prayer-row:has(.sunnah-line) { padding-top: 9px; padding-bottom: 9px; }
