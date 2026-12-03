@@ -756,10 +756,12 @@ private struct TrackerPage: View {
                 Text(W("settings.trackerFootPhone")
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
-            Section {
-                Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
-            } footer: {
-                Text(W("shareCard.settingSub"))
+            if model.prefs.trackerEnabled {
+                Section {
+                    Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
+                } footer: {
+                    Text(W("shareCard.settingSub"))
+                }
             }
             Section {
                 Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
