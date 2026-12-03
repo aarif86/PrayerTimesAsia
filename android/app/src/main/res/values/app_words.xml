@@ -1917,7 +1917,7 @@
     <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
     <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
     <string name="travel_openSettings" formatted="false">Open Settings</string>
-    <string name="travel_iphoneDisclosure" formatted="false">If you travel a lot or change cities, please turn this on, so your prayer times are right the moment you arrive. It uses very little battery. Prayer Times Asia uses your location in the background, even when the app is closed, to notice when you move to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your exact location stays on your phone and is not sent to us. Next, your iPhone will ask about location. Please choose Always Allow. You can switch this off at any time.</string>
+    <string name="travel_iphoneDisclosure" formatted="false">If you cross borders or travel often, we recommend this, so your prayer times are right the moment you arrive.\n\nTo do this, the app uses your location in the background, even when it is closed.\n\nYour exact location stays on your phone. Only the city and country may be counted anonymously. You can switch this off any time.\n\nNext, your iPhone will ask about location. Please choose Always Allow.</string>
     <string name="travel_iphoneDisclosureYes" formatted="false">Turn on</string>
     <string name="travel_iphoneDisclosureNo" formatted="false">Not now</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
