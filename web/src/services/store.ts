@@ -1078,6 +1078,8 @@ function demoPreferences(demo: Demo): Preferences {
   p.trackerEnabled = true
   // ?sunnah=done shows one sunnah already ticked today (screenshots).
   if (q.get('sunnah') === 'done') p.sunnahLog[dayKey(now, 'Asia/Singapore')] = ['fajr-before']
+  // ?sunnah=all ticks all five (the widest the chips get).
+  if (q.get('sunnah') === 'all') p.sunnahLog[dayKey(now, 'Asia/Singapore')] = ['fajr-before', 'dhuhr-before', 'dhuhr-after', 'maghrib-after', 'isha-after']
   if (q.get('sunnah') === 'off') p.showSunnah = false
   // Screenshots skip the quick guide unless they ask for it (?guide=1).
   p.guideShown = q.get('guide') !== '1'

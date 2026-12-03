@@ -478,6 +478,11 @@
     <string name="settings_calculation" formatted="false">Perhitungan</string>
     <string name="settings_calculationFoot" formatted="false">Otomatis mengikuti negara tempat Anda berada, jadi saat tiba di negara baru metodenya berganti sendiri.</string>
     <string name="settings_method" formatted="false">Metode</string>
+    <string name="settings_methodCustom" formatted="false">Sudut saya sendiri</string>
+    <string name="settings_customFajr" formatted="false">Sudut Subuh</string>
+    <string name="settings_customIsha" formatted="false">Sudut Isya</string>
+    <string name="settings_customDegrees" formatted="false">{n} derajat</string>
+    <string name="settings_customFoot" formatted="false">Gunakan ini hanya jika masjid atau otoritas agama setempat Anda memakai sudut lain. Waktu bisa bergeser sedikit saat pertama kali Anda beralih, karena menit tambahan dari metode biasa tidak dipertahankan. Ikuti otoritas agama setempat Anda.</string>
     <string name="settings_asr" formatted="false">Ashar</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Syafii</string>
@@ -1957,6 +1962,9 @@
     <string name="share_settingSwitch" formatted="false">Saran berbagi</string>
     <string name="share_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
+    <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
+    <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
     <string name="shareCard_head1" formatted="false">Sudah saya buka</string>
     <string name="shareCard_head2" formatted="false">Satu lagi untuk koleksi saya</string>
     <string name="shareCard_head3" formatted="false">Ditenun satu salat demi satu salat</string>

@@ -77,6 +77,9 @@ data class MovedSettings(
     val quranLog: List<String>? = null,
     /** The Tarawih counter's 8 or 20 rakaat. */
     val tarawihRakaat: Int? = null,
+    /** The quiet sunnah line under each prayer, and the sunnah ticks by day (ids as in [Sunnah.Id.key]). Kept apart from [prayedLog] on purpose. */
+    val showSunnah: Boolean? = null,
+    val sunnahLog: Map<String, List<String>>? = null,
 ) {
     @Serializable
     data class MovedPlace(
@@ -116,6 +119,14 @@ data class MovedSettings(
         }
         val fasts = p.fastLog.toMutableMap()
         fastLog?.forEach { (day, raw) -> if (DAY.matches(day)) fastMark(raw)?.let { fasts[day] = it } }
+        // Sunnah ticks are added to this phone's, like the tracker history, and never touch prayedLog.
+        val sunnah = p.sunnahLog.toMutableMap()
+        sunnahLog?.forEach { (day, ids) ->
+            if (DAY.matches(day)) {
+                val known = Sunnah.Id.entries.map { it.key }.filter { it in ids }
+                if (known.isNotEmpty()) sunnah[day] = sunnah[day].orEmpty() + known
+            }
+        }
         return p.copy(
             hasOnboarded = true,
             useGPS = useGPS ?: d.useGPS,
@@ -167,6 +178,8 @@ data class MovedSettings(
             tarawihLog = p.tarawihLog + tarawihLog.orEmpty().filter { DAY.matches(it) },
             quranLog = p.quranLog + quranLog.orEmpty().filter { DAY.matches(it) },
             tarawihRakaat = tarawihRakaat?.takeIf { it in Tarawih.CHOICES },
+            showSunnah = showSunnah ?: d.showSunnah,
+            sunnahLog = sunnah,
         )
     }
 
@@ -219,7 +232,10 @@ data class MovedSettings(
         while (true) {
             keep /= 2
             val recent = days.takeLast(keep).toSet()
-            val trimmed = base.copy(prayedLog = if (keep == 0) null else base.prayedLog!!.filterKeys { it in recent })
+            val trimmed = base.copy(
+                prayedLog = if (keep == 0) null else base.prayedLog!!.filterKeys { it in recent },
+                sunnahLog = if (keep == 0) null else base.sunnahLog?.filterKeys { it in recent },
+            )
             val t = trimmed.link()
             if (t.length <= maxCharacters || keep == 0) return QrLink(t, keep, ramadanTrimmed)
         }
@@ -327,6 +343,9 @@ data class MovedSettings(
                 tarawihLog = p.tarawihLog.takeIf { it.isNotEmpty() }?.sorted(),
                 quranLog = p.quranLog.takeIf { it.isNotEmpty() }?.sorted(),
                 tarawihRakaat = p.tarawihRakaat,
+                showSunnah = changed(p.showSunnah, d.showSunnah),
+                sunnahLog = p.sunnahLog.mapValues { (_, set) -> Sunnah.Id.entries.map { it.key }.filter { it in set } }
+                    .filterValues { it.isNotEmpty() }.takeIf { it.isNotEmpty() }?.toSortedMap(),
             )
         }
 

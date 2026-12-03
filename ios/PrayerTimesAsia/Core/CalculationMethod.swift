@@ -231,5 +231,33 @@ extension CalculationMethod {
         .isna, .moonsighting, .uoif, .russia, .algeria, .tunisia, .morocco, .jordan, .icBih, .kmsh, .qmdb, .muftiyatKg,
     ]
 
-    static func with(id: String) -> CalculationMethod? { all.first { $0.id == id } }
+    static func with(id: String) -> CalculationMethod? { all.first { $0.id == id } ?? custom(id: id) }
+
+    // MARK: - My own angles
+    // The person's own angles are kept as a method id like "custom-15-15" (Fajr degrees, then Isha degrees).
+    static let customAngleChoices: [Double] = stride(from: 10.0, through: 20.0, by: 0.5).map { $0 }
+
+    /// Whole and half degrees only, kept between 10 and 20, so an odd start (Dubai 18.2, Tehran 17.7) still gives a usable id.
+    private static func snap(_ d: Double) -> Double { min(20, max(10, (d * 2).rounded() / 2)) }
+
+    static func customID(fajr: Double, isha: Double) -> String { "custom-\(format(snap(fajr)))-\(format(snap(isha)))" }
+
+    /// Fajr and Isha degrees from a custom id, or nil when it is not one or the numbers are out of range.
+    static func customAngles(id: String?) -> (fajr: Double, isha: Double)? {
+        guard let id, id.hasPrefix("custom-") else { return nil }
+        let parts = id.dropFirst("custom-".count).split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 2, let f = Double(parts[0]), let i = Double(parts[1]),
+              (10.0...20.0).contains(f), (10.0...20.0).contains(i), f * 2 == (f * 2).rounded(), i * 2 == (i * 2).rounded() else { return nil }
+        return (f, i)
+    }
+
+    private static func custom(id: String) -> CalculationMethod? {
+        guard let a = customAngles(id: id) else { return nil }
+        return CalculationMethod(
+            id: id, name: W("settings.methodCustom"), shortName: W("settings.methodCustom"),
+            fajrAngle: a.fajr, ishaAngle: a.isha, ishaInterval: nil, ramadanIshaInterval: nil, maghribAngle: nil,
+            offsets: [:], matchesOfficialTable: false,
+            note: W("settings.customFoot"),
+            highLatitude: .angle)
+    }
 }

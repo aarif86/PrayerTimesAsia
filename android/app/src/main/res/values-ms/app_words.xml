@@ -478,6 +478,11 @@
     <string name="settings_calculation" formatted="false">Kiraan</string>
     <string name="settings_calculationFoot" formatted="false">Automatik mengikut negara tempat anda berada, jadi apabila tiba di negara baharu ia bertukar sendiri.</string>
     <string name="settings_method" formatted="false">Kaedah</string>
+    <string name="settings_methodCustom" formatted="false">Sudut saya sendiri</string>
+    <string name="settings_customFajr" formatted="false">Sudut Subuh</string>
+    <string name="settings_customIsha" formatted="false">Sudut Isyak</string>
+    <string name="settings_customDegrees" formatted="false">{n} darjah</string>
+    <string name="settings_customFoot" formatted="false">Guna ini hanya jika masjid atau pihak berkuasa agama tempatan anda menggunakan sudut lain. Waktu mungkin berubah sedikit pada kali pertama anda menukar, kerana minit tambahan daripada kaedah biasa tidak dikekalkan. Ikut pihak berkuasa agama tempatan anda.</string>
     <string name="settings_asr" formatted="false">Asar</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Syafie</string>
@@ -1957,6 +1962,9 @@
     <string name="share_settingSwitch" formatted="false">Cadangan berkongsi</string>
     <string name="share_settingSub" formatted="false">Satu kad apabila anda menyiapkan permaidani atau mencapai pencapaian, kemudian paling banyak dua peringatan lembut. Tidak pernah hampir waktu solat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
+    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpul lokasi anda di latar belakang, walaupun aplikasi ditutup atau tidak digunakan, untuk mengesan apabila anda bermusafir ke bandar atau negara baharu. Ia kemudian mengemas kini waktu solat, penggera dan widget anda, dan memberitahu anda apabila anda tiba di negara baharu. Lokasi anda kekal dalam telefon anda dan tidak dihantar kepada kami. Seterusnya, telefon anda akan meminta akses lokasi. Sila pilih Benarkan sepanjang masa. Anda boleh mematikannya pada bila-bila masa.</string>
+    <string name="travel_disclosureYes" formatted="false">Hidupkan</string>
+    <string name="travel_disclosureNo" formatted="false">Bukan sekarang</string>
     <string name="shareCard_head1" formatted="false">Saya sudah membukanya</string>
     <string name="shareCard_head2" formatted="false">Satu lagi untuk koleksi saya</string>
     <string name="shareCard_head3" formatted="false">Ditenun satu solat demi satu solat</string>
