@@ -193,7 +193,7 @@ struct TodayView: View {
                 .accessibilityLabel(W("today.musafirButton"))
             }
             wakeChip(now)
-            if model.prefs.trackerEnabled { streakChip(now) }
+            streakChip(now)
             appearanceButton
             styleButton
         }
@@ -319,7 +319,7 @@ struct TodayView: View {
                 .accessibilityLabel(W("today.musafirButton"))
             }
             wakeChip(now)
-                    if model.prefs.trackerEnabled { streakChip(now) }
+                    streakChip(now)
             appearanceButton
             styleButton
         }
@@ -478,7 +478,7 @@ struct TodayView: View {
                         .accessibilityLabel(W("today.musafirButton"))
                     }
                     wakeChip(now)
-                    if model.prefs.trackerEnabled { streakChip(now) }
+                    streakChip(now)
                     appearanceButton
                     styleButton
                 }
@@ -589,7 +589,7 @@ struct TodayView: View {
                     styleButton
                     appearanceButton
                     wakeChip(now)
-                    if model.prefs.trackerEnabled { streakChip(now) }
+                    streakChip(now)
                 }
                 .padding(.top, 4)
             }
@@ -680,7 +680,7 @@ struct TodayView: View {
             Spacer(minLength: 0)
             sunJourneyButton
             wakeChip(now)
-                    if model.prefs.trackerEnabled { streakChip(now) }
+                    streakChip(now)
             appearanceButton
             styleButton
         }
@@ -936,10 +936,24 @@ struct TodayView: View {
         .accessibilityHint(W("phone.a11y.alertsHint", ["name": fajr]))
     }
 
+    @ViewBuilder
     private func streakChip(_ now: Date) -> some View {
         let excused = model.isExcused(now)
         let paused = model.trackerPaused
-        return Button { showTracker = true } label: {
+        if !model.prefs.trackerEnabled {
+            // Tracker is off: a faint dashed circle that still opens the tracker, so a new user can find it and turn it on.
+            Button { showTracker = true } label: {
+                Image(systemName: "checkmark")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    .frame(width: 34, height: 34)
+                    .overlay(Circle().strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [3, 4])).foregroundStyle(.secondary))
+                    .opacity(0.7)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(W("settings.trackerOn"))
+            .accessibilityHint(W("phone.a11y.trackerHint"))
+        } else {
+            Button { showTracker = true } label: {
             HStack(spacing: 4) {
                 Image(systemName: paused ? "pause.fill" : excused ? "drop.fill" : "checkmark.circle")
                 Text("\(model.streak)").monospacedDigit()
@@ -951,6 +965,7 @@ struct TodayView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(W("today.trackerButton", ["n": model.streak, "extra": paused ? W("today.trackerPaused") : excused ? W("today.trackerExcused") : ""]))
         .accessibilityHint(W("phone.a11y.trackerHint"))
+        }
     }
 
     // MARK: Day

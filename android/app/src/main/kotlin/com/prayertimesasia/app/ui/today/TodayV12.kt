@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
@@ -297,10 +298,26 @@ private fun WakeChipV12(state: AppState) {
 @Composable
 private fun StreakButtonV12(f: TodayFrame) {
     val state = f.state
-    if (!state.prefs.trackerEnabled) return
     val r = state.resolver
     val col = pageColors()
     val shape = buttonShape()
+    if (!state.prefs.trackerEnabled) {
+        // Tracker is off: a faint dashed ring that still opens the tracker, so a new user can find it and turn it on.
+        val faint = col.fg.copy(alpha = 0.5f)
+        val offLabel = tr(R.string.settings_trackerOn)
+        Box(
+            Modifier.size(44.dp).clip(shape).clickable(onClickLabel = tr(R.string.settings_trackerOn), role = Role.Button) { state.showTracker = true }
+                .semantics { contentDescription = offLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                val u = 1.dp.toPx()
+                drawCircle(faint, radius = 19 * u, style = Stroke(width = 2 * u, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * u, 5 * u), 0f)))
+            }
+            Icon(Lucide.check(2.6f), null, Modifier.size(18.dp), tint = faint)
+        }
+        return
+    }
     val square = LocalLook.current.bands
     val ticked = state.prefs.prayedLog[r.dayKey(f.now)].orEmpty().filter { it in Prayer.obligatory }.toSet()
     val rest = r.isExcused(f.now)
@@ -650,7 +667,8 @@ private fun PrayerRowV12(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (noBar && lit && f.isToday) Box(Modifier.offset(x = 2.dp).size(8.dp).background(dotColor, CircleShape))
-        Column(Modifier.weight(1f).clearAndSetSemantics {}.padding(vertical = 6.dp)) {
+        Column(Modifier.weight(1f)) {
+        Column(Modifier.clearAndSetSemantics {}.padding(vertical = 6.dp)) {
             FlowLine {
                 Text(r.prayerName(prayer, time), fontFamily = Body, fontSize = cappedSp(if (simple) 23f else 19f, if (simple) 1.1f else 1.25f),
                     fontWeight = if (lit) FontWeight.Bold else FontWeight.Medium, color = if (passed) col.fg2 else col.fg, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically))
@@ -668,6 +686,8 @@ private fun PrayerRowV12(
             val other = day(f).alternate[prayer]
             val src = day(f).alternateSource
             if (other != null && src != null) Text("$src ${r.formatted(other)}", fontFamily = Body, fontSize = 13.sp, color = col.fg2)
+        }
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, dotColor)
         }
         TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, 1.2f), cappedSp(if (simple) 15f else 13f, 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})
@@ -941,7 +961,8 @@ private fun BandV12(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(Modifier.weight(1f).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f)) {
+        Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FlowLine {
                 Text(name, fontFamily = Body, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically))
                 r.localName(prayer, time)?.let { Text(it, fontFamily = Body, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.align(Alignment.CenterVertically)) }
@@ -959,6 +980,8 @@ private fun BandV12(
                 Text(tr(R.string.today_jamaahIn, "time" to TimeFormat.short(j.secondsSince(now))), fontFamily = Body, fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.85f))
             }
+        }
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White)
         }
         TimeV12(parts, 32.sp, 15.sp, FontWeight.Medium, Color.White, Color.White.copy(alpha = 0.9f), gap = 5.dp)
         Box(Modifier.padding(start = 10.dp).size(22.dp).clearAndSetSemantics {}) {

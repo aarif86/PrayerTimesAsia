@@ -32,6 +32,7 @@ import { TabJourney } from './icons'
 import { SeasonCard } from './Ramadan'
 import { Hadith } from './Hadith'
 import { ShareNudgeCard } from './ShareNudge'
+import { SunnahLine, sunnahShown } from './Sunnah'
 import { blessedNote, tr } from '../core/appWords'
 
 type Moment = { prayer: Prayer; time: number } | null
@@ -457,7 +458,7 @@ function PrayerList({ c, fill, slim, footer }: { c: Ctx; fill: boolean; slim?: b
       <div class={`prayer-list glass ${slim ? 'slim' : ''}`} style={fill && !slim ? { maxHeight: `${prayerRows * 92 + (list.length - 1) * 6 + 16 + (list.length - prayerRows) * 66 + (syurukOpen ? 200 : 0)}px` } : slim ? { '--rows': list.length, '--extra': syurukOpen ? '240px' : '0px' } : undefined}>
         {list.map((e) => e.kind === 'prayer'
           ? <>
-              <PrayerRow slim={slim} lit={slim ? e.p === (current ?? next?.prayer) && c.offset === 0 : false} p={e.p} t={e.t} now={c.now} day={day} isCurrent={e.p === current && e.t <= c.now} next={next?.prayer === e.p && next.time === e.t ? next : null}
+              <PrayerRow sunnah={sunnahShown(c.showMore)} slim={slim} lit={slim ? e.p === (current ?? next?.prayer) && c.offset === 0 : false} p={e.p} t={e.t} now={c.now} day={day} isCurrent={e.p === current && e.t <= c.now} next={next?.prayer === e.p && next.time === e.t ? next : null}
                 onTap={e.p === 'sunrise' && store.prefs.showHadith ? () => setSyuruk(!syuruk) : undefined} />
               {e.p === 'sunrise' && syurukOpen && <div class="syuruk-hadith"><Hadith id="syuruk" variant="line" /></div>}
             </>
@@ -493,7 +494,7 @@ function jamaahText(day: PrayerDay, p: Prayer, now: number): string | null {
   return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · ${tr('today.inTime', { time: short(j - now) })}` : `Jamaah ${store.formatted(j)}`
 }
 
-function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit }: { p: Prayer; t: number; now: number; day: PrayerDay; isCurrent: boolean; next: Moment; onTap?: () => void; slim?: boolean; lit?: boolean }) {
+function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit, sunnah }: { p: Prayer; t: number; now: number; day: PrayerDay; isCurrent: boolean; next: Moment; onTap?: () => void; slim?: boolean; lit?: boolean; sunnah?: boolean }) {
   const prefs = store.prefs
   const passed = t <= now && !isCurrent
   const mode = alertChoice(prefs, p, azanAvailable())
@@ -519,6 +520,7 @@ function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit }: { p: P
         {!isCurrent && next && <div class="in-tag mono">{tr('today.inTime', { time: short(next.time - now) })}</div>}
         {jamaah && <div class="extra">{jamaah}</div>}
         {other != null && day.alternateSource && <div class="extra alt">{day.alternateSource} {store.formatted(other)}</div>}
+        {sunnah && <SunnahLine p={p} t={t} />}
       </div>
       <TimeText ms={t} size={slim ? 20 : 29} />
       {hideBell ? <span class="bell bell-none" aria-hidden="true" /> : (
@@ -795,8 +797,11 @@ function BandsPage({ c }: { c: Ctx }) {
         <button aria-label={tr('today.nextDay')} onClick={() => c.setOffset(offset + 1)}><ChevronRight size={20} strokeWidth={2.6} /></button>
       </div>
         <div class="bands" {...swipe}>
-        {PRAYERS.map((p) => <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
-          next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />)}
+        {PRAYERS.map((p) => <>
+          <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
+            next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />
+          {sunnahShown(c.showMore) && <div class="band-sunnah-wrap" style={{ background: BAND[p] }}><SunnahLine p={p} t={shown.times[p]} band /></div>}
+        </>)}
         {blessed.map(([b, t]) => <BlessedBand b={b} t={t} now={now} />)}
       </div>
       <div class="bands-foot page">

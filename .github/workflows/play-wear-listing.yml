@@ -1,0 +1,18 @@
+name: Play Wear OS listing screenshots
+
+# Manual. Uploads design/store/wear/<language>/*.png to the Google Play listing as the Wear OS
+# screenshots. Changes only the store listing (Play reviews it); does not release the app.
+on:
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install google-auth requests
+      - name: Upload
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: python3 tools/play_wear_listing.py
