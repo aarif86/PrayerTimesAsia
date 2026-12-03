@@ -64,7 +64,7 @@ struct PrayerTimesAsiaApp: App {
         #if targetEnvironment(macCatalyst)
         // The Go menu at the top of the screen, with the usual Mac shortcuts.
         .commands {
-            CommandMenu("Go") {
+            CommandMenu(W("phone.mac.goMenu")) {
                 Button(W("tab.prayer")) { model.selectedTab = .today }.keyboardShortcut("1")
                 Button(W("tab.falak")) { model.selectedTab = .falak }.keyboardShortcut("2")
                 Button(W("tab.masjid")) { model.selectedTab = .nearby }.keyboardShortcut("3")

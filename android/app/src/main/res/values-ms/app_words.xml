@@ -1871,6 +1871,7 @@
     <string name="phone_tracker_restDayLabel" formatted="false">hari rehat</string>
     <string name="phone_tracker_thisMonthOnTime" formatted="false">{n} tepat waktu</string>
     <string name="phone_tracker_viewRug" formatted="false">Lihat hamparan</string>
+    <string name="phone_mac_goMenu" formatted="false">Pergi</string>
     <string name="phone_mac_sidebarRight" formatted="false">Bar sisi di sebelah kanan</string>
     <string name="phone_mac_settingsMenu" formatted="false">Tetapan…</string>
     <string name="rug_ramadanTitle" formatted="false">Edisi Ramadan</string>
