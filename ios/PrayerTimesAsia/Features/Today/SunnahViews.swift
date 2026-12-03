@@ -24,21 +24,29 @@ struct SunnahLine: View {
         }
     }
 
+    @ViewBuilder
+    private func chips(_ groups: [Sunnah.Group], ticks: Bool) -> some View {
+        ForEach(groups) { g in
+            let done = ticks && model.isSunnahDone(g.id, on: time)
+            HStack(spacing: 3) {
+                if done { Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)) }
+                Text(W(g.chipKey, ["n": g.rakaat]))
+            }
+            .font(.system(size: 13, weight: done ? .semibold : .medium))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
     var body: some View {
         if Self.shown(model, showMore: showMore, prayer: prayer) {
             let groups = Sunnah.groups(for: prayer)
             let ticks = model.prefs.trackerEnabled
             Button { open = true } label: {
-                HStack(spacing: 10) {
-                    ForEach(groups) { g in
-                        let done = ticks && model.isSunnahDone(g.id, on: time)
-                        HStack(spacing: 3) {
-                            if done { Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)) }
-                            Text(W(g.chipKey, ["n": g.rakaat]))
-                        }
-                        .font(.system(size: 13, weight: done ? .semibold : .medium))
-                        .lineLimit(1)
-                    }
+                // Side by side when they fit; stacked on a very narrow screen so a chip is never pushed off or cut.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { chips(groups, ticks: ticks) }
+                    VStack(alignment: .leading, spacing: 2) { chips(groups, ticks: ticks) }
                 }
                 .foregroundStyle(foreground)
                 // 44 pt to tap, laid out at about 24 so the rows stay as tall as they were.
