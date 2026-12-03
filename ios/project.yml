@@ -35,6 +35,12 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         # The next-prayer countdown Live Activity (drawn by PrayerTimesAsiaWidgets).
         NSSupportsLiveActivities: true
+        # Background top-up of prayer alerts (AlertTopUp.swift): iPhone wakes the app now and then
+        # so alerts keep being planned even if the app is not opened for days.
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.prayertimesasia.app.alerttopup
         # prayertimesasia://masjid?... from a masjid screen's QR code ("your masjid").
         CFBundleURLTypes:
           - CFBundleURLName: com.prayertimesasia.app.masjid

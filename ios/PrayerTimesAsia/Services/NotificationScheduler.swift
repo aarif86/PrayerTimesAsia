@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 /// Local notifications only - nothing is sent from a server. iOS allows 64
-/// pending requests, so we keep 12 days × 5 prayers and top up on every launch.
+/// pending requests, so we keep 10 days × 6 times, extras trimmed first, and top up on every launch and in the background.
 enum NotificationScheduler {
     struct Alert: Sendable {
         let id: String
@@ -12,6 +12,27 @@ enum NotificationScheduler {
         var sound: Azan.Sound = .standard
         /// Buzz only: quiet hours or the "Buzz only" switch.
         var silent = false
+        /// The five prayers on time (and wake-up alarms). When the 60 slots are short, these keep the
+        /// longest stretch; the extras (early reminders, nudges) are trimmed first.
+        var essential = false
+    }
+
+    /// iOS keeps at most 64 pending; we use 60 and keep a few for the top-up reminder and the test.
+    static let slots = 60
+    /// Slots the extras may take at most, so the prayers always last at least about 7 days.
+    static let extrasBudget = 20
+
+    /// Which alerts to plan: the prayers on time first, then the extras that fall inside that stretch.
+    static func choose(_ alerts: [Alert], now: Date, limit: Int = slots, extrasBudget: Int = extrasBudget) -> [Alert] {
+        let future = alerts.filter { $0.fireDate > now }.sorted { $0.fireDate < $1.fireDate }
+        let extras = future.filter { !$0.essential }
+        guard !extras.isEmpty else { return Array(future.prefix(limit)) }
+        let essentials = future.filter { $0.essential }
+        let room = min(extras.count, extrasBudget, max(limit - 1, 0))
+        let kept = Array(essentials.prefix(limit - room))
+        guard let last = kept.last?.fireDate else { return Array(extras.prefix(limit)) }
+        let fit = extras.filter { $0.fireDate <= last }.prefix(limit - kept.count)
+        return (kept + fit).sorted { $0.fireDate < $1.fireDate }
     }
 
     static func requestPermission() async -> Bool {
@@ -50,7 +71,7 @@ enum NotificationScheduler {
         center.removeAllPendingNotificationRequests()
         guard enabled else { UserDefaults.standard.removeObject(forKey: plannedUntilKey); return }
         let now = Date.now
-        let planned = alerts.filter { $0.fireDate > now }.sorted { $0.fireDate < $1.fireDate }.prefix(60)
+        let planned = choose(alerts, now: now)
         if let last = planned.last {
             UserDefaults.standard.set(last.fireDate.timeIntervalSince1970, forKey: plannedUntilKey)
             if let topUp {
