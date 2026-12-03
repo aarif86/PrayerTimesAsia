@@ -65,18 +65,18 @@ struct PrayerTimesAsiaApp: App {
         // The Go menu at the top of the screen, with the usual Mac shortcuts.
         .commands {
             CommandMenu("Go") {
-                Button("Prayer") { model.selectedTab = .today }.keyboardShortcut("1")
-                Button("Falak") { model.selectedTab = .falak }.keyboardShortcut("2")
-                Button("Masjid") { model.selectedTab = .nearby }.keyboardShortcut("3")
+                Button(W("tab.prayer")) { model.selectedTab = .today }.keyboardShortcut("1")
+                Button(W("tab.falak")) { model.selectedTab = .falak }.keyboardShortcut("2")
+                Button(W("tab.masjid")) { model.selectedTab = .nearby }.keyboardShortcut("3")
                 Divider()
-                Button("Alerts and alarms") { model.selectedTab = .today; model.showWakeUp = true }
+                Button(W("settings.alertsAlarms")) { model.selectedTab = .today; model.showWakeUp = true }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
             }
             CommandGroup(after: .sidebar) {
-                Toggle("Side bar on the right", isOn: $sidebarRight)
+                Toggle(W("phone.mac.sidebarRight"), isOn: $sidebarRight)
             }
             CommandGroup(replacing: .appSettings) {
-                Button("Settings…") { model.selectedTab = .settings }.keyboardShortcut(",")
+                Button(W("phone.mac.settingsMenu")) { model.selectedTab = .settings }.keyboardShortcut(",")
             }
         }
         #endif

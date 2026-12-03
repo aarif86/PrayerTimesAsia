@@ -74,7 +74,7 @@ struct SettingsView: View {
                     }
                     #if targetEnvironment(macCatalyst)
                     Toggle(isOn: $sidebarRight) {
-                        SettingsRow("Side bar on the right", icon: "sidebar.right", color: .gray)
+                        SettingsRow(W("phone.mac.sidebarRight"), icon: "sidebar.right", color: .gray)
                     }
                     #endif
                     NavigationLink { LanguagePage() } label: {
