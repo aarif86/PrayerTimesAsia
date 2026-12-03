@@ -338,8 +338,10 @@ struct Preferences: Codable, Equatable, Sendable {
 
     /// "Follow me when I travel": iOS wakes the app quietly when the phone moves to a new
     /// area, so widgets, alarms and the city follow even when the app is closed. Needs
-    /// "Always" location. Off by default. The place stays on the phone.
+    /// "Always" location. Off until the person taps Turn on in the one-time question (travelAsked). The place stays on the phone.
     var followTravel = false
+    /// The one-time question "Follow me when I travel?" was shown (Turn on or Not now). Never asked twice.
+    var travelAsked = false
 
     // Prayer tracker (opt-in)
     var trackerEnabled = false
@@ -577,6 +579,7 @@ struct Preferences: Codable, Equatable, Sendable {
         trip = v(.trip, d.trip)
         liveActivityEnabled = v(.liveActivityEnabled, d.liveActivityEnabled)
         followTravel = v(.followTravel, d.followTravel)
+        travelAsked = v(.travelAsked, d.travelAsked)
         trackerEnabled = v(.trackerEnabled, d.trackerEnabled)
         prayedLog = v(.prayedLog, d.prayedLog)
         excusedDays = v(.excusedDays, d.excusedDays)

@@ -151,6 +151,14 @@ struct RootView: View {
             // (it sets showTourRequest), and Settings, Help opens it too.
             .fullScreenCover(isPresented: $showGuide, onDismiss: { model.prefs.guideShown = true }) { GuideView() }
             .onChange(of: model.showTourRequest) { _, on in if on { showGuide = true; model.showTourRequest = false } }
+            .task { model.askAboutTravelIfNeeded() }
+            .alert(W("travel.followTitle"), isPresented: $model.showTravelAsk) {
+                Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
+                    .keyboardShortcut(.defaultAction)
+                Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
+            } message: {
+                Text(W("travel.iphoneDisclosure"))
+            }
             .alert(W("phone.today.welcomeBack"), isPresented: $model.showWelcomeBack) {
                 Button(W("common.ok")) {}
             } message: {
