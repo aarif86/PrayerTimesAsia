@@ -293,7 +293,8 @@ export async function encodeForQR(m: MovedSettings, max = QR_MAX_CHARS, prefixLe
     keep = Math.floor(keep / 2)
     const recent = new Set(days.slice(days.length - keep))
     const trimmed: MovedSettings = { ...m, prayedLog: Object.fromEntries(Object.entries(m.prayedLog!).filter(([d]) => recent.has(d))) }
-    if (!keep) delete trimmed.prayedLog
+    if (m.sunnahLog) trimmed.sunnahLog = Object.fromEntries(Object.entries(m.sunnahLog).filter(([d]) => recent.has(d)))
+    if (!keep) { delete trimmed.prayedLog; delete trimmed.sunnahLog }
     const c = await encodeMove(trimmed)
     if (fits(c) || !keep) return { code: c, keptDays: keep, ramadanTrimmed }
   }
