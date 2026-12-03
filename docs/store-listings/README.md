@@ -23,7 +23,7 @@ The Galaxy Store uses the Google Play text and pictures
 - Every description ends with "follow your local religious authority" (in each
   language) and the line "Built fisabilillah in Singapore by Ustaz Aarif Raziff
   and Ustazah Nasibah Hamzah, with Nasar Digital (Nasar Pte Ltd)".
-- The promise is **no outside ads** (no Google or Facebook ads, no tracking),
+- The promise is **no ads** (no Google or Facebook ads, no tracking),
   which stays true when Barakah Picks (PR #114) goes live.
 
 `python3 tools/check_store_copy.py` checks every box for length and the rules

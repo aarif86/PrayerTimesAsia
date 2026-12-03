@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "PrayerTimesAsia"
-include(":core", ":app")
+include(":core", ":app", ":wear")

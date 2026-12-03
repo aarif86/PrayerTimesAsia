@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import {
-  BadgeCheck, Building2, Check, Globe, House, Navigation, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
+  BadgeCheck, Building2, Check, Globe, House, Navigation, RefreshCw, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
 } from 'lucide-preact'
 import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
@@ -12,8 +12,9 @@ import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
 import { mosqueMethod, type SourceGrade } from '../core/sources'
 import { isValidTimeZone, noonDaysAfter } from '../core/tz'
-import { searchCities } from '../services/cities'
+import { nearestCities, searchCities } from '../services/cities'
 import { alertSupport } from '../services/notifications'
+import { isDesktopApp } from '../services/desktop'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
 import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet } from './common'
@@ -22,6 +23,7 @@ import { HijriMonthCard } from './HijriCalendar'
 import { MakersAbout } from './Makers'
 import { canInstall, install, isIOS } from './pwa'
 import { appLocale, gradeExplanation, gradeTitle, tr, trWith } from '../core/appWords'
+import { timeKindExplanation, timeKindTitle } from '../core/timeKind'
 
 // ---------- Places ----------
 
@@ -114,6 +116,28 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
               {s.gpsStatus === 'denied' ? <span class="value">{tr('common.off')}</span> : s.prefs.useGPS && <span class="value">{tr('common.on')}</span>}
             </button>
           </div>
+          {s.gpsStatus !== 'denied' && (
+            <div class="group" style={{ marginTop: '10px' }}>
+              <button class="item" onClick={() => store.recheckLocation()} disabled={s.gpsStatus === 'locating'}>
+                <RefreshCw size={18} />
+                <span class="label">{s.gpsStatus === 'locating' ? tr('places.checking') : tr('places.checkAgain')}</span>
+              </button>
+              {s.gpsPlace && nearestCities(s.gpsPlace.coordinates.latitude, s.gpsPlace.coordinates.longitude, 3).map(({ place, km }) => (
+                <button class="item" onClick={() => pick(place)}>
+                  <span style={{ fontSize: '18px' }}>{isInAsia(place) ? flag(placeProfile(place).code) : '🌏'}</span>
+                  <span class="label">{place.name}<span class="sub">{placeSubtitle(place)}</span></span>
+                  <span class="value">{tr('places.kmAway', { km: Math.max(1, Math.round(km)) })}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {!s.prefs.useGPS && (
+            <>
+              <p class="group-foot">{tr('places.autoOff')}</p>
+              <button class="plain-btn" onClick={() => { store.useGPS(); closeSheet() }}>{tr('places.autoOffSwitch')}</button>
+            </>
+          )}
+
           {s.prefs.savedPlaces.length > 0 && (
             <>
               <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('places.saved')}</h3>
@@ -151,6 +175,7 @@ const GRADE_ICON: Record<SourceGrade, typeof BadgeCheck> = { A: BadgeCheck, B: B
 export function SanadSheet({ day }: { day: PrayerDay }) {
   const s = useStore()
   const Icon = GRADE_ICON[day.grade]
+  const kind = s.timeKindOf(day)
   const via = s.tableVia()
   let detail: string
   if (day.grade === 'A' && day.officialSource) {
@@ -175,9 +200,13 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
         <div class="item" style={{ alignItems: 'flex-start' }}>
           <Icon size={28} style={{ color: GRADE_TINT[day.grade], flex: 'none' }} />
           <div>
-            <div class="headline">{tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
+            <div class="headline">{timeKindTitle(kind)}</div>
             <div class="subhead">{day.officialSource ?? s.method.name}</div>
+            <div class="footnote secondary" style={{ marginTop: '4px' }}>{timeKindExplanation(kind)}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{detail}</div>
+            <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
+            <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('settings.followAuthority')}</div>
+            {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>
         </div>
       </div>
@@ -396,7 +425,8 @@ export function AlertsHelpSheet() {
         {support === 'unsupported' && <p class="headline">{tr('alertsHelp.cant')}</p>}
         {support === 'supported' && <p class="headline">{tr('alertsHelp.blocked')}</p>}
         {support === 'supported' && <p class="subhead">{tr('alertsHelp.allow')}</p>}
-        <p class="subhead">{tr('alertsHelp.webOnly')} {tr('alertsHelp.calendarRings')}</p>
+        {!isDesktopApp() && <p class="subhead">{tr('alertsHelp.webOnly')} {tr('alertsHelp.calendarRings')}</p>}
+        <button class="plain-btn" onClick={() => openSheet({ kind: 'feedback', about: 'broke' })}>{tr('alertsHelp.report')}</button>
         <button class="primary-btn" onClick={closeSheet}>{tr('common.ok')}</button>
       </div>
     </Sheet>

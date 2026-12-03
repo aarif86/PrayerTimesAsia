@@ -33,10 +33,14 @@ struct MovedSettings: Codable, Equatable {
     var namingOverride: NamingStyle?
     var use24Hour: Bool?
     var hijriAdjustment: Int?
+    var prayerNudge: [String: Int]?
     /// Written only when alerts are Off. A code without it leaves this phone's choice as it is.
     var notificationsEnabled: Bool?
     var notifyPrayers: [Prayer]?
     var reminderMinutesBefore: Int?
+    /// The azan, prayer by prayer: the azan switch, and the prayers kept to a quiet Notification.
+    var azanSound: Bool?
+    var quietPrayers: [Prayer]?
     var musafirEnabled: Bool?
     var musafirThresholdKm: Double?
     var jakimZoneOverride: String?
@@ -52,6 +56,7 @@ struct MovedSettings: Codable, Equatable {
     var wakeUp: WakeUpTiming?
     var sahurAlarm: SahurTiming?
     var sahurDays: [SahurDay]?
+    var tahajjudAlarm: TahajjudTiming?
     var dhuhrAlarm: PrayerAlarmTiming?
     var asrAlarm: PrayerAlarmTiming?
     var maghribAlarm: PrayerAlarmTiming?
@@ -98,9 +103,12 @@ struct MovedSettings: Codable, Equatable {
         namingOverride = field(.namingOverride)
         use24Hour = field(.use24Hour)
         hijriAdjustment = field(.hijriAdjustment)
+        prayerNudge = field(.prayerNudge)
         notificationsEnabled = field(.notificationsEnabled)
         notifyPrayers = (try? c.decodeIfPresent([Lenient<Prayer>].self, forKey: .notifyPrayers))?.map { $0.compactMap { $0.value } }
         reminderMinutesBefore = field(.reminderMinutesBefore)
+        azanSound = field(.azanSound)
+        quietPrayers = (try? c.decodeIfPresent([Lenient<Prayer>].self, forKey: .quietPrayers))?.map { $0.compactMap { $0.value } }
         musafirEnabled = field(.musafirEnabled)
         musafirThresholdKm = field(.musafirThresholdKm)
         jakimZoneOverride = field(.jakimZoneOverride)
@@ -118,6 +126,7 @@ struct MovedSettings: Codable, Equatable {
         wakeUp = field(.wakeUp)
         sahurAlarm = field(.sahurAlarm)
         sahurDays = (try? c.decodeIfPresent([Lenient<SahurDay>].self, forKey: .sahurDays))?.map { $0.compactMap { $0.value } }
+        tahajjudAlarm = field(.tahajjudAlarm)
         dhuhrAlarm = field(.dhuhrAlarm)
         asrAlarm = field(.asrAlarm)
         maghribAlarm = field(.maghribAlarm)
@@ -173,9 +182,12 @@ extension MovedSettings {
         namingOverride = p.namingOverride
         use24Hour = changed(p.use24Hour, false)  // always against 12 hour, since a fresh iPhone now copies the phone clock
         hijriAdjustment = changed(p.hijriAdjustment, d.hijriAdjustment)
+        prayerNudge = p.prayerNudge.isEmpty ? nil : p.prayerNudge
         notificationsEnabled = p.notificationsEnabled ? nil : false
         notifyPrayers = changed(p.notifyPrayers, d.notifyPrayers).map { set in Prayer.allCases.filter { set.contains($0) } }
         reminderMinutesBefore = changed(p.reminderMinutesBefore, d.reminderMinutesBefore)
+        azanSound = changed(p.azanSound, d.azanSound)
+        quietPrayers = changed(p.quietPrayers, d.quietPrayers).map { set in Prayer.allCases.filter { set.contains($0) } }
         musafirEnabled = changed(p.musafirEnabled, d.musafirEnabled)
         musafirThresholdKm = changed(p.musafirThresholdKm, d.musafirThresholdKm)
         jakimZoneOverride = p.jakimZoneOverride
@@ -192,6 +204,7 @@ extension MovedSettings {
         wakeUp = p.wakeUp
         sahurAlarm = p.sahurAlarm
         sahurDays = p.sahurDays == d.sahurDays ? nil : SahurDay.allCases.filter { p.sahurDays.contains($0) }
+        tahajjudAlarm = p.tahajjudAlarm
         dhuhrAlarm = p.dhuhrAlarm
         asrAlarm = p.asrAlarm
         maghribAlarm = p.maghribAlarm
@@ -230,9 +243,12 @@ extension MovedSettings {
         out.namingOverride = namingOverride
         out.use24Hour = use24Hour ?? d.use24Hour
         out.hijriAdjustment = max(-2, min(2, hijriAdjustment ?? d.hijriAdjustment))
+        out.prayerNudge = Nudge.clean(prayerNudge ?? d.prayerNudge)
         if let on = notificationsEnabled { out.notificationsEnabled = on }
         out.notifyPrayers = notifyPrayers.map(Set.init) ?? d.notifyPrayers
         out.reminderMinutesBefore = reminderMinutesBefore ?? d.reminderMinutesBefore
+        out.azanSound = azanSound ?? d.azanSound
+        out.quietPrayers = quietPrayers.map(Set.init) ?? d.quietPrayers
         out.musafirEnabled = musafirEnabled ?? d.musafirEnabled
         out.musafirThresholdKm = musafirThresholdKm ?? d.musafirThresholdKm
         out.jakimZoneOverride = jakimZoneOverride
@@ -250,6 +266,7 @@ extension MovedSettings {
         out.wakeUp = wakeUp
         out.sahurAlarm = sahurAlarm
         out.sahurDays = sahurDays.map(Set.init) ?? d.sahurDays
+        out.tahajjudAlarm = tahajjudAlarm
         out.dhuhrAlarm = dhuhrAlarm
         out.asrAlarm = asrAlarm
         out.maghribAlarm = maghribAlarm
@@ -363,10 +380,10 @@ extension MovedSettings {
         }
         if methodOverrideID != nil || asrOverride != nil || jakimZoneOverride != nil { lines.append(W("phone.move.sumCalc")) }
         if appearance != nil || todayStyle != nil || use24Hour != nil || namingOverride != nil { lines.append(W("phone.move.sumLook")) }
-        if notifyPrayers != nil || reminderMinutesBefore != nil || quietHours != nil || buzzOnly != nil || jumuahReminderMinutes != nil {
+        if notifyPrayers != nil || azanSound != nil || quietPrayers != nil || reminderMinutesBefore != nil || quietHours != nil || buzzOnly != nil || jumuahReminderMinutes != nil {
             lines.append(W("phone.move.sumAlerts"))
         }
-        if wakeUp != nil || sahurAlarm != nil || dhuhrAlarm != nil || asrAlarm != nil || maghribAlarm != nil || ishaAlarm != nil {
+        if wakeUp != nil || sahurAlarm != nil || tahajjudAlarm != nil || dhuhrAlarm != nil || asrAlarm != nil || maghribAlarm != nil || ishaAlarm != nil {
             lines.append(W("phone.move.sumAlarms"))
         }
         if !(fastLog ?? [:]).isEmpty || !(tarawihLog ?? []).isEmpty || !(quranLog ?? []).isEmpty {

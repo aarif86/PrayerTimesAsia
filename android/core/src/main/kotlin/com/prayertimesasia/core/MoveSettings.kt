@@ -35,6 +35,7 @@ data class MovedSettings(
     val namingOverride: NamingStyle? = null,
     val use24Hour: Boolean? = null,
     val hijriAdjustment: Int? = null,
+    val prayerNudge: Map<String, Int>? = null,
     /** Written only when alerts are Off. A code without it leaves this phone's choice as it is. */
     val notificationsEnabled: Boolean? = null,
     /** Prayer raw values; an unknown one is skipped. */
@@ -127,6 +128,7 @@ data class MovedSettings(
             namingOverride = namingOverride,
             use24Hour = use24Hour ?: d.use24Hour,
             hijriAdjustment = (hijriAdjustment ?: d.hijriAdjustment).coerceIn(-2, 2),
+            prayerNudge = Nudge.clean(prayerNudge ?: d.prayerNudge),
             notificationsEnabled = notificationsEnabled ?: p.notificationsEnabled,
             notifyPrayers = notifyPrayers?.let { prayers(it) } ?: d.notifyPrayers,
             reminderMinutesBefore = reminderMinutesBefore ?: d.reminderMinutesBefore,
@@ -287,6 +289,7 @@ data class MovedSettings(
                 namingOverride = p.namingOverride,
                 use24Hour = changed(p.use24Hour, d.use24Hour),
                 hijriAdjustment = changed(p.hijriAdjustment, d.hijriAdjustment),
+                prayerNudge = p.prayerNudge.takeIf { it.isNotEmpty() },
                 notificationsEnabled = if (p.notificationsEnabled) null else false,
                 notifyPrayers = changed(p.notifyPrayers, d.notifyPrayers)?.let(::ordered),
                 reminderMinutesBefore = changed(p.reminderMinutesBefore, d.reminderMinutesBefore),

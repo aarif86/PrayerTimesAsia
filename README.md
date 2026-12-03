@@ -3,7 +3,7 @@
 Prayer times and qibla on iPhone, Android and the web. Asia first, now worldwide
 (143 countries, each following its local religious authority first). Free, built
 fisabilillah in Singapore.
-No outside ads, no sign up, no tracking, and your exact location stays on your phone.
+No ads, no sign up, no tracking, and your exact location stays on your phone.
 
 ## Where it stands (20 November 2026)
 
@@ -82,6 +82,6 @@ Brunei's times are the official timetable of the Ministry of Religious Affairs, 
 
 ## Licence and promises
 
-Free forever, no outside ads, no selling data, always open source: [docs/stewardship.md](docs/stewardship.md).
+Free forever, no ads, no selling data, always open source: [docs/stewardship.md](docs/stewardship.md).
 Code: GNU AGPL 3.0 with an app store permission ([NOTICE.md](NOTICE.md)). Data in `data/`: CC-BY 4.0.
 The name and icon: [TRADEMARKS.md](TRADEMARKS.md).

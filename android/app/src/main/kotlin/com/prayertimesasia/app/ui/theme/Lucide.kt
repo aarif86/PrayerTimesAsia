@@ -28,6 +28,7 @@ object Lucide {
     fun chevronDown(w: Float = 2f) = icon("chevron-down", w, "m6 9 6 6 6-6")
     fun chevronUp(w: Float = 2f) = icon("chevron-up", w, "m18 15-6-6-6 6")
     fun alarmClock(w: Float = 2f) = icon("alarm-clock", w, c(12f, 13f, 8f), "M12 9v4l2 2", "M5 3 2 6", "m22 6-3-3", "M6.38 18.7 4 21", "M17.64 18.67 20 21")
+    fun alarmClockCheck(w: Float = 2f) = icon("alarm-clock-check", w, c(12f, 13f, 8f), "m9 13 2 2 4-4", "M5 3 2 6", "m22 6-3-3", "M6.38 18.7 4 21", "M17.64 18.67 20 21")
     fun ellipsis(w: Float = 2.4f) = icon("ellipsis", w, c(12f, 12f, 1f), c(19f, 12f, 1f), c(5f, 12f, 1f))
     fun bellRing(w: Float = 2f) = icon("bell-ring", w, "M10.268 21a2 2 0 0 0 3.464 0", "M22 8c0-2.3-.8-4.3-2-6",
         "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
@@ -35,6 +36,9 @@ object Lucide {
     fun bellOff(w: Float = 2f) = icon("bell-off", w, "M10.268 21a2 2 0 0 0 3.464 0",
         "M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742", "m2 2 20 20",
         "M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05")
+    fun volume2(w: Float = 2f) = icon("volume-2", w,
+        "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+        "M16 9a5 5 0 0 1 0 6", "M19.364 18.364a9 9 0 0 0 0-12.728")
     fun navigation(w: Float = 2f) = icon("navigation", w, "M3 11 22 2 13 21 11 13 3 11z")
     /** The GPS arrow, filled (the place chip). */
     val navigationFilled: ImageVector by lazy {

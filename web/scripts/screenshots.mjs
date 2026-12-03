@@ -64,7 +64,8 @@ const shots = [
   ['24-source-sheet', { style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('.source-line')],
   ['25-calendar-sheet', { style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('.day-nav-main')],
   ['26-places-sheet', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => { await p.click('.place-chip'); await p.fill('input[type=search]', 'ku') }],
-  ['27-style-menu', { style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('button[aria-label^="Prayer screen style"]')],
+  ['27-settings-looks', { style: 'centre', appearance: 'dark', now: NIGHT, tab: 'settings' }],
+  ['27b-tracker', { style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('.streak-btn')],
   ['29-your-masjid-link', { style: 'centre', appearance: 'dark', now: NIGHT, masjid: 'link' }],
   ['30-jamaah-countdown', { style: 'centre', appearance: 'system', now: '2026-10-25T12:57:00+08:00', masjid: 'on' }],
   ['31-masjid-yours', { tab: 'masjid', appearance: 'dark', now: NIGHT, masjid: 'on' }],
@@ -131,6 +132,28 @@ const shots = [
   }],
   ['28-journey', { demo: 'travel', style: 'centre', appearance: 'dark', now: NIGHT }, (p) => p.click('button[aria-label^="Musafir"]')],
 ]
+
+// Alerts redesign (slice 3): Azan, Notification, Alarm per prayer in the five looks, light and dark.
+for (const style of ['centre', 'sunPath', 'bands', 'simple', 'gold']) {
+  for (const appearance of ['light', 'dark']) {
+    shots.push([`50-alerts-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-pick[aria-label^="Fajr"]'); await p.waitForTimeout(200)
+      await p.click('.choice-sheet [role=radio]:nth-child(2)'); await p.click('.choice-done'); await p.waitForTimeout(200)
+      await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(200)
+      await p.click('.choice-sheet [role=radio]:nth-child(3)'); await p.click('.choice-done'); await p.waitForTimeout(200)
+      await p.evaluate(() => [...document.querySelectorAll('.sheet h2.group-title')].find((h) => /each prayer|Every prayer|Setiap/i.test(h.textContent ?? ''))?.scrollIntoView())
+    }])
+    shots.push([`52-alerts-sheet-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(500)
+    }])
+    shots.push([`51-alerts-prayer-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
+      await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet .mode-chip, .sheet .mode-row-name'); await p.waitForTimeout(400)
+    }])
+  }
+}
 
 const feed = process.env.FEED_FILE && existsSync(process.env.FEED_FILE) ? readFileSync(process.env.FEED_FILE, 'utf8') : null
 const overpass = readFileSync(join(root, 'scripts/fixtures/overpass-pasir-ris.json'), 'utf8')

@@ -230,6 +230,22 @@ input, select, textarea { font: inherit; color: inherit; }
   .tabbar button:hover { background: var(--fill2); }
   .tabbar button[aria-current="page"]:hover { background: var(--fill); }
 }
+/* Tablets (and small windows): the phone column was left tiny in a big screen. Make it wider and scale what is in it (about 1.4 times), so it looks properly sized for a tablet.
+   The side menu bar only needs room on its own side, so the other side keeps a small margin. */
+@media (min-width: 760px) and (max-width: 1100px) {
+  .shell { --col-w: 672px; --col-pad: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); }
+  .screen > * { zoom: 1.4; }
+  /* Pop-ups drawn inside the page are placed in real screen pixels, so undo the scale for them. */
+  .screen > * .sheet-backdrop { zoom: 0.7143; }
+  :root:is([data-menu="auto"], [data-menu="left"]) .screen { padding-left: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); padding-right: max(24px, calc((100% - var(--col-w)) / 2)); }
+  :root[data-menu="right"] .screen { padding-right: max(var(--rail-room, 0px), calc((100% - var(--col-w)) / 2)); padding-left: max(24px, calc((100% - var(--col-w)) / 2)); }
+}
+/* From 900 px the "back to website" button sits at the top left, so keep the column a little narrower there so the two never touch. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .shell { --col-w: 600px; }
+  .screen > * { zoom: 1.25; }
+  .screen > * .sheet-backdrop { zoom: 0.8; }
+}
 /* The side bar needs the height for its five buttons, so a phone held sideways keeps the bottom bar. */
 @media (min-width: 700px) and (min-height: 500px) {
   :root:is([data-menu="auto"], [data-menu="left"], [data-menu="right"]) { --rail-room: 112px; }
@@ -266,6 +282,8 @@ input, select, textarea { font: inherit; color: inherit; }
   .site-link:hover { border-color: var(--gold); }
   .site-link:hover .site-link-arrow { transform: translateX(-3px); }
 }
+/* Inside the Windows app there is no website around the app. */
+:root[data-desktop] .site-link { display: none !important; }
 /* Prayer tracker sheet */
 .tracker-top { display: flex; flex-direction: column; gap: 10px; }
 .tracker-streak { display: flex; align-items: center; gap: 8px; color: var(--accent); }
@@ -374,7 +392,11 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* Alerts and alarms: the time and Change under each prayer that is on */
 .mode-block { flex-direction: column; align-items: stretch; gap: 8px; padding-right: 10px; }
-.mode-block .mode-row { display: flex; align-items: center; padding: 0; }
+.mode-block .mode-row { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; padding: 0; }
+/* Four choices do not fit beside the name: the choices sit under it, full width. */
+.mode-block .mode-row-name { flex: 1 1 100%; }
+.mode-block .mode-switch { flex: 1 1 100%; display: flex; }
+.mode-block .mode-switch button { flex: 1 1 auto; padding: 7px 4px; white-space: nowrap; }
 .mode-block .mode-row-name { display: block; }
 .mode-chip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--stroke); color: inherit; text-align: left; font-size: 13px; }
 .mode-chip-alarm > svg:first-child { color: var(--gold, #E2B65A); }
@@ -399,3 +421,60 @@ input, select, textarea { font: inherit; color: inherit; }
 .test-card { display: block; padding: 14px 16px; margin-bottom: 18px; }
 .test-card .sub { display: block; font-size: 13px; color: var(--fg2); margin-top: 4px; }
 .test-card-btn { border: 0; cursor: pointer; min-height: 44px; font-family: inherit; }
+.test-ask { margin-top: 12px; }
+.test-ask-row { display: flex; gap: 8px; margin-top: 6px; }
+.test-ask .pill-btn { flex: 1; justify-content: center; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
+.test-ask .pill-btn.quiet.on { background: var(--accent); color: var(--on-accent); }
+
+/* "You are all set" after first setup */
+.allset { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 30, 0.72); }
+.allset-tour { display: block; margin: 10px auto 0; padding: 10px 14px; min-height: 44px; background: none; border: 0; color: #e2b65a; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.allset-card { width: min(100%, 380px); text-align: center; padding: 24px 20px; border-radius: 28px; background: var(--card-bg, #151a45); color: #eef0fa; }
+.allset-card .onb-primary { background: #e2b65a; color: #151100; margin: 14px 0 8px; }
+.allset-check { color: #e2b65a; }
+.allset-rows { text-align: left; margin-top: 12px; }
+.allset-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.allset-rows span { opacity: 0.75; }
+/* Tracker ring and prayer rugs */
+.tracker-ring { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+.tracker-ring svg { width: 100%; height: 100%; }
+.tracker-ring .seg { fill: none; stroke: color-mix(in srgb, currentColor 16%, transparent); stroke-width: 9; stroke-linecap: round; transition: stroke .5s; }
+.tracker-ring .seg.on { stroke: var(--accent); }
+.tracker-ring .mid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; align-content: center; }
+.tracker-ring .mid .num { font-size: 44px; font-weight: 800; line-height: 1; color: var(--accent); }
+.tracker-ring .mid span, .tracker-ring .mid b { display: block; }
+.tracker-ring .mid span { font-size: 12px; line-height: 1.25; }
+.tracker-ring .mid svg { margin: 0 auto 2px; }
+.tracker-ring .mid svg { width: 22px; height: 22px; color: var(--accent); }
+.tracker-ring-note { text-align: center; }
+.rug { position: relative; width: 100%; aspect-ratio: 660 / 1004; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); flex: none; }
+.rug img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rug-base { filter: grayscale(1) brightness(.55); }
+.rug.locked .rug-base { filter: grayscale(1) brightness(.4) blur(.4px); }
+.rug-woven { transition: clip-path .9s ease; }
+.rug-weft { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 6px rgba(255, 255, 255, .8); transition: bottom .9s ease; }
+.rug-now { display: flex; gap: 14px; align-items: center; }
+.rug-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.rug-name { font-size: 17px; font-weight: 600; }
+.rug-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; margin: 2px 0; }
+.rug-bar i { display: block; height: 100%; background: var(--accent); transition: width .9s ease; }
+.rug-shelf-card h3 { margin: 0 0 8px; font-size: 17px; }
+.rug-shelf-card p { margin: 6px 0 0; }
+.rug-shelf { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; }
+.rug-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; flex: none; text-align: center; color: inherit; }
+.rug-item .caption { font-size: 11px; line-height: 1.2; }
+.rug-view { position: fixed; inset: 0; z-index: 60; background: rgba(8, 10, 24, .92); display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; color: #fff; padding: 24px; }
+.rug-view .rug-close { position: absolute; top: calc(var(--safe-top) + 14px); right: 14px; }
+.rug-view .rug { box-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
+@media (prefers-reduced-motion: reduce) { .rug-woven, .rug-weft, .rug-bar i, .tracker-ring .seg { transition: none; } }
+.rug-ramadan h3 { margin: 0 0 6px; font-size: 17px; }
+.rug-ramadan p { margin: 6px 0; }
+.rug-choice { border-radius: 10px; padding: 4px; border: 2px solid transparent; }
+.rug-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.rug-choice:disabled { opacity: .5; }
+
+/* Device details list in the note sheet. */
+.device-see { margin-top: 10px; font-size: 14px; }
+.device-see summary { cursor: pointer; color: var(--accent, #f2c063); padding: 6px 0; }
+.device-lines { list-style: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.12); line-height: 1.7; }
+.device-lines b { margin-right: 6px; }

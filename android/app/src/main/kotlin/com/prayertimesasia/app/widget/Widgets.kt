@@ -64,16 +64,21 @@ object WidgetUpdater {
     suspend fun updateAll(context: Context) {
         runCatching { NextPrayerWidget().updateAll(context) }
         runCatching { TimetableWidget().updateAll(context) }
+        runCatching { NowNextWidget().updateAll(context) }
+        runCatching { CurrentPrayerWidget().updateAll(context) }
+        runCatching { DayBarWidget().updateAll(context) }
+        runCatching { HijriCalendarWidget().updateAll(context) }
+        runCatching { WatchSender.send(context) }
     }
 }
 
-private fun st(size: Int, weight: FontWeight = FontWeight.Normal, color: Color = Color.White) =
+internal fun st(size: Int, weight: FontWeight = FontWeight.Normal, color: Color = Color.White) =
     TextStyle(color = ColorProvider(color), fontSize = size.sp, fontWeight = weight)
 
 /** Tests only: draw the widgets from this demo state (and its fixed clock) instead of the app's. */
 internal var widgetTestState: com.prayertimesasia.app.AppState? = null
 
-private fun model(context: Context, style: TodayStyle? = null): WidgetModel? {
+internal fun model(context: Context, style: TodayStyle? = null): WidgetModel? {
     val state = widgetTestState ?: (context.applicationContext as? PrayerApp)?.state ?: return null
     // widgetResolver() still finds a place when the process was just started (a resize, a reboot)
     // and GPS has not answered yet, so the widget never flashes "set your location" by mistake.
@@ -174,16 +179,28 @@ internal fun sunPathBitmap(m: WidgetModel, w: Int, h: Int): Bitmap {
         dot.color = p.tint.toArgb()
         c.drawCircle((f * w).toFloat(), yAt(f), h * 0.03f, dot)
     }
-    dot.color = Color(0.97f, 0.74f, 0.56f).toArgb()
-    c.drawCircle((nowF * w).toFloat(), yAt(nowF), h * 0.085f, dot)
-    dot.color = android.graphics.Color.WHITE
-    c.drawCircle((nowF * w).toFloat(), yAt(nowF), h * 0.05f, dot)
+    // Little surprise: at night (before sunrise, from Maghrib) the marker is a crescent, not the sun.
+    val night = m.surprises && (m.now < m.day.time(Prayer.SUNRISE) || m.now >= m.day.time(Prayer.MAGHRIB))
+    val nx = (nowF * w).toFloat(); val ny = yAt(nowF)
+    if (night) {
+        val r = h * 0.085f
+        val moon = android.graphics.Path().apply { addCircle(nx, ny, r, android.graphics.Path.Direction.CW) }
+        val bite = android.graphics.Path().apply { addCircle(nx + r * 0.45f, ny - r * 0.2f, r * 0.85f, android.graphics.Path.Direction.CW) }
+        moon.op(bite, android.graphics.Path.Op.DIFFERENCE)
+        dot.color = Color(0.97f, 0.86f, 0.55f).toArgb()
+        c.drawPath(moon, dot)
+    } else {
+        dot.color = Color(0.97f, 0.74f, 0.56f).toArgb()
+        c.drawCircle(nx, ny, h * 0.085f, dot)
+        dot.color = android.graphics.Color.WHITE
+        c.drawCircle(nx, ny, h * 0.05f, dot)
+    }
     return bmp
 }
 
 /** A live countdown the launcher ticks by itself (a RemoteViews Chronometer). */
 @Composable
-private fun Countdown(context: Context, to: Instant, color: Color, big: Boolean = false) {
+internal fun Countdown(context: Context, to: Instant, color: Color, big: Boolean = false) {
     val rv = RemoteViews(context.packageName, if (big) R.layout.widget_countdown_big else R.layout.widget_countdown)
     val millis = (to.toEpochMilli() - System.currentTimeMillis()).coerceAtLeast(0)
     rv.setChronometer(R.id.countdown, SystemClock.elapsedRealtime() + millis, null, true)
@@ -204,7 +221,7 @@ private fun RowCountdown(context: Context, m: WidgetModel, label: String, color:
 
 /** Only when the phone truly knows no place yet. Still a proper card, and a tap opens the app. */
 @Composable
-private fun Empty() {
+internal fun Empty() {
     val night = SkyColors.night.readable
     Box(
         GlanceModifier.fillMaxSize().appWidgetBackground().cornerRadius(22.dp)
@@ -430,6 +447,7 @@ private fun BandsBody(context: Context, m: WidgetModel, pal: WPal, base: GlanceM
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    Tick(m, p, pal); Spacer(GlanceModifier.width(6.dp))
                     Text(m.names.getValue(p), style = st(sz(20), FontWeight.Bold))
                     if (countdown?.first == p) { Spacer(GlanceModifier.width(6.dp)); RowCountdown(context, m, countdown.second.trim() + " ", Color.White) }
                 }
@@ -489,6 +507,7 @@ private fun PrayerRows(
                     .padding(horizontal = if (compact) 8.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (!compact) { Tick(m, p, pal); Spacer(GlanceModifier.width(6.dp)) }
                 if (gold) Box(GlanceModifier.size(7.dp).cornerRadius(4.dp).background(if (hit) pal.acc else Color.Transparent)) {}
                 else Box(GlanceModifier.width(3.dp).height(if (compact) 12.dp else 18.dp).cornerRadius(2.dp).background(p.tint)) {}
                 Spacer(GlanceModifier.width(8.dp))
@@ -500,6 +519,18 @@ private fun PrayerRows(
                 t.second?.let { Text(" $it", style = st(sz(if (compact) 9 else 11), FontWeight.Bold, pal.fg2.copy(alpha = if (passed) 0.6f else 1f))) }
             }
         }
+    }
+}
+
+/** A tick for each prayer whose time has closed, a faint ring for the others, nothing for Syuruk. */
+@Composable
+private fun Tick(m: WidgetModel, p: Prayer, pal: WPal) {
+    when {
+        p == Prayer.SUNRISE -> Spacer(GlanceModifier.size(16.dp))
+        m.isDone(p) -> Box(GlanceModifier.size(16.dp).cornerRadius(8.dp).background(if (m.style == TodayStyle.BANDS) Color.White else pal.acc), contentAlignment = Alignment.Center) {
+            Text("\u2713", style = st(11, FontWeight.Bold, if (m.style == TodayStyle.BANDS) BandsPalette.color(p) else if (m.style == TodayStyle.GOLD && m.dark) Color(0xFF0B0F2A) else Color.White))
+        }
+        else -> Box(GlanceModifier.size(16.dp).cornerRadius(8.dp).background((if (m.style == TodayStyle.BANDS) Color.White else pal.fg2).copy(alpha = 0.2f))) {}
     }
 }
 

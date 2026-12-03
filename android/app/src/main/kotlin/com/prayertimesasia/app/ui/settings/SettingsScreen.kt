@@ -7,6 +7,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -106,6 +109,7 @@ import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.JakimZones
+import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
 import com.prayertimesasia.core.Official
 import com.prayertimesasia.core.Prayer
@@ -143,6 +147,8 @@ fun SettingsScreen(
     openGuide: () -> Unit = {},
     openReview: () -> Unit = {},
     openNote: () -> Unit = {},
+    openProblem: () -> Unit = {},
+    openTimeNote: () -> Unit = {},
 ) {
     // Apple style: a short main page of rows that show the current choice, and every
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
@@ -154,11 +160,11 @@ fun SettingsScreen(
         Box(Modifier.fillMaxSize()) {
             when (page) {
                 "location" -> SettingsPage(tr(R.string.settings_location), settingsWord, { page = null }) { LocationPage(state, openPlaces) }
-                "times" -> SettingsPage(tr(R.string.settings_prayerTimes), settingsWord, { page = null }) { PrayerTimesPage(state) { page = "accuracy" } }
+                "times" -> SettingsPage(tr(R.string.settings_prayerTimes), settingsWord, { page = null }) { PrayerTimesPage(state, openTimeNote) { page = "accuracy" } }
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
-                "look" -> SettingsPage(tr(R.string.settings_lookFeel), settingsWord, { page = null }) { LookPage(state) }
+                "look" -> SettingsPage(tr(R.string.settings_textTime), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
-                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(openWidgetPreview) }
+                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
@@ -168,7 +174,7 @@ fun SettingsScreen(
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
-                else -> SettingsMain(state, listState, { page = it }, openReview, openNote)
+                else -> SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem)
             }
         }
     }
@@ -185,6 +191,7 @@ private object SettingsLinks {
     const val FACEBOOK = "https://www.facebook.com/prayertimesasia"
     const val VERIFY = "https://prayertimes.asia/verify.html?from=android-app"
     const val NEW_LOOK = "https://prayertimes.asia/new-look.html"
+    const val WHATS_NEW = "https://prayertimes.asia/whatsnew.html"
     const val PICKS_RULES = "https://prayertimes.asia/barakah-picks.html"
 }
 
@@ -198,10 +205,58 @@ internal fun lookName(style: TodayStyle): String = when (style.look) {
     else -> tr(R.string.style_centre)
 }
 
+/**
+ * Top of Settings: Auto, Light or Dark, and the five looks as pictures of the top two thirds of the screen.
+ * Settings, then a look: two taps. The full Look and feel page stays below.
+ */
+@Composable
+private fun LookStrip(state: AppState) {
+    val look = LocalLook.current
+    val col = com.prayertimesasia.app.ui.today.pageColors()
+    val p = state.prefs
+    val dark = look.dark
+    val chosen = p.todayStyle.look
+    Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2, maxLines = 1,
+                modifier = Modifier.weight(1f).semantics { heading() })
+            Box(Modifier.width(190.dp)) {
+                com.prayertimesasia.app.ui.today.Segmented(
+                    listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
+                    p.appearance,
+                ) { a -> state.update { it.copy(appearance = a) } }
+            }
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            TodayStyle.looks.forEach { style ->
+                val on = style == chosen
+                val name = lookName(style)
+                val picture = when (style) {
+                    TodayStyle.SUN_PATH -> if (dark) R.drawable.look_sunpath_dark else R.drawable.look_sunpath_light
+                    TodayStyle.BANDS -> if (dark) R.drawable.look_bands_dark else R.drawable.look_bands_light
+                    TodayStyle.SIMPLE -> if (dark) R.drawable.look_simple_dark else R.drawable.look_simple_light
+                    TodayStyle.GOLD -> if (dark) R.drawable.look_gold_dark else R.drawable.look_gold_light
+                    else -> if (dark) R.drawable.look_centre_dark else R.drawable.look_centre_light
+                }
+                val shape = RoundedCornerShape(14.dp)
+                Column(Modifier.width(132.dp).clickable(role = Role.RadioButton) { state.update { it.copy(todayStyle = style) } }
+                    .semantics(mergeDescendants = true) { selected = on; contentDescription = name }) {
+                    Image(painterResource(picture), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(390f / 560f).clip(shape)
+                            .border(3.dp, if (on) col.accent else Color.Transparent, shape))
+                    Text(name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = look.c.tx,
+                        modifier = Modifier.padding(start = 3.dp, top = 5.dp))
+                }
+            }
+        }
+    }
+}
+
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
-private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit) {
+private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -220,6 +275,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
                     modifier = Modifier.padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
             }
+            item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
                 Section(null) {
@@ -232,7 +288,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             }
             item {
                 Section(null) {
-                    NavRow(tr(R.string.settings_lookFeel), "palette", bandIcon(2, 0), lookName(p.todayStyle)) { go("look") }
+                    NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
                     NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
@@ -250,6 +306,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
                     NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
                     NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 3), onClick = openProblem)
                 }
             }
             item {
@@ -391,7 +448,7 @@ private fun LocationPage(state: AppState, openPlaces: () -> Unit) {
 }
 
 @Composable
-private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
+private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccuracy: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -427,6 +484,20 @@ private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
                 p.jakimZoneOverride) { z -> state.update { it.copy(jakimZoneOverride = z) } }
         }
     }
+    if (r.nudgeAvailable) {
+        Section(tr(R.string.nudge_title), tr(R.string.nudge_foot)) {
+            Nudge.prayers.forEach { prayer ->
+                val v = p.prayerNudge[prayer.raw] ?: 0
+                fun set(n: Int) = state.update { it.copy(prayerNudge = Nudge.clean(it.prayerNudge + (prayer.raw to n))) }
+                StepperRow(prayer.name(r.naming), if (v == 0) tr(R.string.nudge_zero) else tr(R.string.nudge_min, "n" to Nudge.label(v)),
+                    canDown = v > -Nudge.MAX_MINUTES, canUp = v < Nudge.MAX_MINUTES,
+                    onDown = { set(v - 1) }, onUp = { set(v + 1) })
+            }
+            if (p.prayerNudge.isNotEmpty()) {
+                LinkRow(tr(R.string.nudge_reset), null) { state.update { it.copy(prayerNudge = emptyMap()) } }
+            }
+        }
+    }
     Section(tr(R.string.settings_dates), tr(R.string.settings_hijriFoot)) {
         val n = p.hijriAdjustment
         val days = trCount(R.string.settings_days, R.string.settings_days_one, kotlin.math.abs(n))
@@ -434,6 +505,9 @@ private fun PrayerTimesPage(state: AppState, openAccuracy: () -> Unit) {
             canDown = n > -2, canUp = n < 2,
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
+    }
+    Section(null) {
+        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
     }
     Section(tr(R.string.settings_addToCalendar)) {
         val feed = source?.calendarFeed
@@ -464,28 +538,14 @@ private fun AccuracyPage() {
 private fun LookPage(state: AppState) {
     val p = state.prefs
     val look = LocalLook.current
-    Section(tr(R.string.settings_prayerScreen)) {
-        TodayStyle.looks.forEach { s ->
-            val on = p.todayStyle.look == s
-            RowShell({ state.update { it.copy(todayStyle = s) } }, modifier = Modifier.semantics { selected = on; role = Role.RadioButton }) {
-                Text(lookName(s), fontSize = rowText(), color = look.c.tx, modifier = Modifier.weight(1f))
-                if (on) Icon(LineIcons.of("check"), null, Modifier.size(18.dp), tint = look.c.accentText)
-            }
-        }
-    }
-    val appearanceName = @Composable { a: Appearance ->
-        when (a) { Appearance.SYSTEM -> tr(R.string.appearance_system); Appearance.LIGHT -> tr(R.string.appearance_light); Appearance.DARK -> tr(R.string.appearance_dark) }
-    }
-    Section(tr(R.string.settings_appearance), tr(R.string.settings_appearanceFoot)) {
-        PickerRow(tr(R.string.settings_appearance), appearanceName(p.appearance), Appearance.entries.map { appearanceName(it) to it }, p.appearance) { a ->
-            state.update { it.copy(appearance = a) }
-        }
-    }
-    Section(tr(R.string.settings_textTime), tr(R.string.settings_lookTip)) {
+    Section(null, tr(R.string.settings_lookTip)) {
         SwitchRow(tr(R.string.settings_biggerText), p.largeText, tr(R.string.settings_biggerTextSub)) { on -> state.update { it.copy(largeText = on) } }
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
+        }
+        SwitchRow(tr(R.string.settings_surprises), p.littleSurprises, tr(R.string.settings_surprisesSub)) { on ->
+            state.update { it.copy(littleSurprises = on) }
         }
     }
 }
@@ -516,7 +576,17 @@ private fun LanguagePage(state: AppState) {
 }
 
 @Composable
-private fun HomeScreenPage(openWidgetPreview: () -> Unit) {
+private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
+    Section(null, tr(R.string.travel_followRecommend)) {
+        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { state.setFollowTravel(it) }
+        if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
+                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.fromParts("package", context.packageName, null)))
+            }
+        }
+    }
     Section(null, tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
     }
@@ -635,9 +705,10 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     val uri = LocalUriHandler.current
     Section(null, tr(R.string.settings_motto)) {
         LinkRow(tr(R.string.settings_sources), null, onClick = openCredits)
+        LinkRow(tr(R.string.settings_whatsNew), null) { runCatching { uri.openUri(SettingsLinks.WHATS_NEW) } }
         LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
     }
-    Section(tr(R.string.settings_community)) {
+    Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
         LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
         LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }

@@ -6,8 +6,9 @@ import type { MasjidLink } from '../core/masjidLink'
 import type { Place } from '../core/place'
 import type { FastMark } from '../core/ramadanContent'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
-import { NAMING_STYLES, OBLIGATORY, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
+import { NAMING_STYLES, OBLIGATORY, PRAYERS, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { cleanAwayMinutes, DEFAULT_AWAY_MINUTES } from '../core/away'
+import { cleanEndMinutes, DEFAULT_END_MINUTES } from '../core/endReminder'
 import {
   ALARM_SOUNDS, DEFAULT_SAHUR_DAYS, PRAYER_ALARM_TIMINGS, SAHUR_DAYS, SAHUR_TIMINGS, WAKE_UP_TIMINGS,
   type AlarmSound, type PrayerAlarmTiming, type SahurDay, type SahurTiming, type WakeUpTiming,
@@ -54,6 +55,8 @@ export interface Preferences {
   appLanguageOverride: AppLanguage | null
   use24Hour: boolean
   hijriAdjustment: number
+  /** "Match my masjid": minutes per prayer, only used where times are calculated on the device. */
+  prayerNudge: Partial<Record<Prayer, number>>
   notificationsEnabled: boolean
   notifyPrayers: Prayer[]
   /** Minutes before each chosen prayer for "Reminder before prayer"; 0 = off. Separate from the alert at the time itself. */
@@ -61,12 +64,18 @@ export interface Preferences {
   /** Early reminder when the phone is away from the confirmed home (core/away.ts). On by default, 1 hour, Fajr off. */
   awayReminder: boolean
   awayMinutes: Record<string, number>
+  /** "Before time ends": minutes before each prayer's time ends for one quiet reminder; 0 = off (core/endReminder.ts). */
+  endMinutes: Record<string, number>
   /** Prayer time alerts play the azan (a Subuh azan at Subuh) when the app has the recordings - see services/azan.ts. */
   azanSound: boolean
+  /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. Empty = the azan plays for every notified prayer. */
+  quietPrayers: Prayer[]
   /** Full azan instead of the short call (opening takbir only). Fajr always uses the short call. */
   azanFull: boolean
-  /** Which azan voice plays (services/azan.ts). Falls back to the first voice in the app. */
+  /** Which azan voice plays (services/azan.ts). Defaults to Al-Aqsa. */
   azanVoice: string
+  /** Set once the one-time move from Asim to Al-Aqsa (30 Nov 2026) has been done. */
+  azanAqsaDefault: boolean
   musafirThresholdKm: number
   jakimZoneOverride: string | null
   lastCountryCode: string | null
@@ -76,6 +85,8 @@ export interface Preferences {
   musafirChipDismissed: boolean
   /** Long summer days notes closed, one per place and summer (core/longDays.ts longDaysKey). Stays on this device. */
   longDaysClosed: string[]
+  /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this device. */
+  sourceAwayClosed: string[]
   trip: TripStop[]
   trackerEnabled: boolean
   prayedLog: Record<string, Prayer[]>
@@ -84,6 +95,12 @@ export interface Preferences {
   trackerPausedSince: string | null
   /** When each prayer was ticked (ms), by day. Only used to show the small "6:15 AM" after the tick. */
   prayedAt: Record<string, Partial<Record<Prayer, number>>>
+  /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
+  rugArchived: number
+  /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
+  ramadanPicks: Record<string, string>
+  /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
+  ramadanEarned: Record<string, string>
   /** Show that time after the tick. Off keeps just the tick. */
   trackerShowTime: boolean
   /** The Subuh alarm; null = off. On the web it rings only while the app is open (or through the calendar file). */
@@ -146,8 +163,12 @@ export interface Preferences {
   menuSide: MenuSide
   /** The moving opening screen. Off goes straight to the app; it still shows the first time. */
   showOpening: boolean
+  /** Small quiet touches (a soft glow when the qibla is found, a warm dial at Iftar). Off means none. */
+  littleSurprises: boolean
   /** The quick guide (seven swipe cards) was seen or skipped. Settings opens it again. */
   guideShown: boolean
+  /** The "You are all set" summary was shown once to a new user. */
+  allSetShown: boolean
   /** Fridays: a reminder this many minutes before Jumaat (0 = off). */
   jumuahReminderMinutes: number
   /** Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM. */
@@ -187,15 +208,19 @@ export const DEFAULT_PREFS: Preferences = {
   appLanguageOverride: null,
   use24Hour: false,
   hijriAdjustment: 0,
+  prayerNudge: {},
   // New installs are told when each prayer begins. Alerts only go out once the browser or phone allows them.
   notificationsEnabled: true,
   notifyPrayers: [...OBLIGATORY],
   reminderMinutesBefore: 0,
   awayReminder: true,
   awayMinutes: { ...DEFAULT_AWAY_MINUTES },
+  endMinutes: { ...DEFAULT_END_MINUTES },
   azanSound: true,
+  quietPrayers: [],
   azanFull: false,
-  azanVoice: 'asim',
+  azanVoice: 'aqsa',
+  azanAqsaDefault: true,
   musafirThresholdKm: 81,
   jakimZoneOverride: null,
   lastCountryCode: null,
@@ -203,12 +228,16 @@ export const DEFAULT_PREFS: Preferences = {
   arrivalBannerDismissed: true,
   musafirChipDismissed: false,
   longDaysClosed: [],
+  sourceAwayClosed: [],
   trip: [],
   trackerEnabled: false,
   prayedLog: {},
   excusedDays: [],
   trackerPausedSince: null,
   prayedAt: {},
+  rugArchived: 0,
+  ramadanPicks: {},
+  ramadanEarned: {},
   trackerShowTime: true,
   wakeUp: null,
   sahurAlarm: null,
@@ -247,7 +276,9 @@ export const DEFAULT_PREFS: Preferences = {
   largeText: false,
   menuSide: 'auto',
   showOpening: true,
+  littleSurprises: true,
   guideShown: false,
+  allSetShown: false,
   jumuahReminderMinutes: 0,
   jumuahSession: 'first',
   jumuahLeaveAlarm: false,
@@ -295,6 +326,8 @@ export function decodePreferences(raw: unknown): Preferences {
   const r = { ...(raw as Record<string, unknown>) }
   // Saved settings without this choice come from before the default changed: keep them Off.
   if (!('notificationsEnabled' in r)) r.notificationsEnabled = false
+  // One time: anyone still on Asim moves to Al-Aqsa, the new default. A pick made later sticks.
+  if (!('azanAqsaDefault' in r) && r.azanVoice === 'asim') r.azanVoice = 'aqsa'
   // Side Dial and Day Dial are retired: anyone on them moves to Centre Dial.
   if (r.todayStyle === 'list' || r.todayStyle === 'dial') r.todayStyle = 'centre'
   for (const key of Object.keys(DEFAULT_PREFS) as (keyof Preferences)[]) {
@@ -318,7 +351,8 @@ export function decodePreferences(raw: unknown): Preferences {
     if (Array.isArray(d)) {
       if (!Array.isArray(v)) continue
       if (key === 'savedPlaces') (out as unknown as Record<string, unknown>)[key] = v.filter(isPlace)
-      else if (key === 'longDaysClosed') (out as unknown as Record<string, unknown>)[key] = v.filter((x) => typeof x === 'string').slice(-30)
+      else if (key === 'longDaysClosed' || key === 'sourceAwayClosed') (out as unknown as Record<string, unknown>)[key] = v.filter((x) => typeof x === 'string').slice(-30)
+      else if (key === 'quietPrayers') (out as unknown as Record<string, unknown>)[key] = v.filter((x) => typeof x === 'string' && PRAYERS.includes(x as Prayer))
       else if (key === 'sahurDays') (out as unknown as Record<string, unknown>)[key] = SAHUR_DAYS.filter((d) => v.includes(d))
       else (out as unknown as Record<string, unknown>)[key] = v
       continue
@@ -335,6 +369,7 @@ export function decodePreferences(raw: unknown): Preferences {
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).
   unifyAlerts(out)
   out.awayMinutes = cleanAwayMinutes(out.awayMinutes)
+  out.endMinutes = cleanEndMinutes(out.endMinutes)
   // Dhuha and night time alerts: keep only the three known times with Notify or Alarm.
   const extra: ExtraAlerts = {}
   for (const b of ['dhuha', 'midnight', 'lastThird'] as const) { const m = out.extraAlerts?.[b]; if (m === 'notify' || m === 'alarm') extra[b] = m }

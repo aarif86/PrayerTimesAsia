@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Brightness2
@@ -58,6 +59,7 @@ import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.TimeText
 import com.prayertimesasia.app.ui.components.quietClick
+import com.prayertimesasia.app.ui.components.tickClick
 import com.prayertimesasia.app.ui.theme.BandsPalette
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Rounded
@@ -67,9 +69,9 @@ import com.prayertimesasia.app.ui.theme.textTint
 import com.prayertimesasia.app.ui.theme.tint
 import com.prayertimesasia.core.BlessedTime
 import com.prayertimesasia.core.Prayer
-import com.prayertimesasia.core.AlertMode
-import com.prayertimesasia.core.alertMode
-import com.prayertimesasia.core.nextAlertMode
+import com.prayertimesasia.core.AlertChoice
+import com.prayertimesasia.core.alertChoice
+import com.prayertimesasia.core.nextAlertChoice
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.semantics.stateDescription
@@ -156,7 +158,7 @@ private fun PrayerRow(
     val isCurrent = prayer == current && time <= now
     val isNext = next != null && prayer == next.first && next.second == time
     val passed = time <= now && !isCurrent
-    val mode = p.alertMode(prayer)
+    val mode = p.alertChoice(prayer, azanAvailable())
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
     val rowShape = RoundedCornerShape(16.dp)
@@ -181,7 +183,7 @@ private fun PrayerRow(
                 if (isCurrent) Modifier.clip(rowShape).background(prayer.tint.copy(alpha = 0.16f), rowShape)
                     .border(1.dp, prayer.tint.copy(alpha = 0.45f), rowShape) else Modifier,
             )
-            .quietClick { if (trackable) state.togglePrayed(prayer, time) else onTap?.invoke() }
+            .then(if (trackable) Modifier.tickClick(tr(R.string.tracker_markMadeUp), { state.toggleMadeUp(prayer, time) }) { state.togglePrayed(prayer, time) } else Modifier.quietClick { onTap?.invoke() })
             .semantics { contentDescription = spoken },
     ) {
         Row(
@@ -263,7 +265,7 @@ fun ColumnScope.PrayerBand(
 ) {
     val r = state.resolver
     val p = state.prefs
-    val mode = p.alertMode(prayer)
+    val mode = p.alertChoice(prayer, azanAvailable())
     val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
     val prayed = trackable && r.isPrayed(prayer, time)
     val parts = r.timeParts(time)
@@ -302,9 +304,9 @@ fun ColumnScope.PrayerBand(
                     Text(it, style = display(22.sp, FontWeight.Bold), color = Color.White, modifier = Modifier.alignByBaseline())
                 }
             }
-            if (mode == AlertMode.ALARM) {
+            if (mode == AlertChoice.ALARM) {
                 Icon(Icons.Filled.Alarm, "Alarm on", Modifier.size(14.dp), tint = Color.White.copy(alpha = 0.85f))
-            } else if (p.notificationsEnabled && mode == AlertMode.OFF && prayer.isObligatory) {
+            } else if (p.notificationsEnabled && mode == AlertChoice.OFF && prayer.isObligatory) {
                 Icon(Icons.Outlined.NotificationsOff, "Alert off", Modifier.size(14.dp), tint = Color.White.copy(alpha = 0.6f))
             }
         }
@@ -314,6 +316,10 @@ fun ColumnScope.PrayerBand(
                 DropdownMenuItem(
                     text = { Text(if (prayed) "Mark as not prayed" else "Mark as prayed") },
                     onClick = { menu = false; state.togglePrayed(prayer, time) },
+                )
+                DropdownMenuItem(
+                    text = { Text(tr(R.string.tracker_markMadeUp)) },
+                    onClick = { menu = false; state.toggleMadeUp(prayer, time) },
                 )
             }
         }
@@ -346,14 +352,14 @@ fun BlessedBand(state: AppState, blessed: BlessedTime, time: Instant, now: Insta
 /** The bell beside a prayer: tap for Off, then Notify, then Alarm. Hold for the prayer's own page. */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-fun BellButton(state: AppState, prayer: Prayer, mode: AlertMode) {
+fun BellButton(state: AppState, prayer: Prayer, mode: AlertChoice) {
     val name = prayer.name(state.resolver.naming)
     Box(
         Modifier.size(34.dp, 40.dp).clip(CircleShape)
             .combinedClickable(
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
-                onClickLabel = "Change to ${state.prefs.nextAlertMode(prayer).word}",
+                onClickLabel = "Change to ${state.prefs.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = "Open $name in Alerts and alarms",
                 onLongClick = { state.openAlerts(prayer.raw) },
                 onClick = { state.cycleAlert(prayer) },
@@ -363,16 +369,17 @@ fun BellButton(state: AppState, prayer: Prayer, mode: AlertMode) {
     ) {
         Icon(
             when (mode) {
-                AlertMode.OFF -> Icons.Outlined.NotificationsOff
-                AlertMode.NOTIFY -> Icons.Filled.Notifications
-                AlertMode.ALARM -> Icons.Filled.Alarm
+                AlertChoice.OFF -> Icons.Outlined.NotificationsOff
+                AlertChoice.NOTIFY -> Icons.Filled.Notifications
+                AlertChoice.AZAN -> Icons.AutoMirrored.Filled.VolumeUp
+                AlertChoice.ALARM -> Icons.Filled.Alarm
             },
             null,
             Modifier.size(18.dp),
             tint = when (mode) {
-                AlertMode.OFF -> Palette.primary.copy(alpha = 0.4f)
-                AlertMode.NOTIFY -> Palette.primary.copy(alpha = 0.95f)
-                AlertMode.ALARM -> Palette.sunArc
+                AlertChoice.OFF -> Palette.primary.copy(alpha = 0.4f)
+                AlertChoice.NOTIFY, AlertChoice.AZAN -> Palette.primary.copy(alpha = 0.95f)
+                AlertChoice.ALARM -> Palette.sunArc
             },
         )
     }
@@ -381,11 +388,12 @@ fun BellButton(state: AppState, prayer: Prayer, mode: AlertMode) {
 /** The choices in a prayer's tap menu: Off, Notify, Alarm, and its page in Alerts and alarms. */
 @Composable
 fun AlertMenuItems(state: AppState, prayer: Prayer, close: () -> Unit) {
-    val now = state.prefs.alertMode(prayer)
-    AlertMode.modes(prayer).forEach { mode ->
+    val azanOn = azanAvailable()
+    val now = state.prefs.alertChoice(prayer, azanOn)
+    AlertChoice.choices(prayer, azanOn).forEach { mode ->
         DropdownMenuItem(
             text = { Text(if (mode == now) "${mode.word} ✓" else mode.word) },
-            onClick = { close(); state.setAlertMode(prayer, mode) },
+            onClick = { close(); state.setAlertChoice(prayer, mode) },
         )
     }
     DropdownMenuItem(

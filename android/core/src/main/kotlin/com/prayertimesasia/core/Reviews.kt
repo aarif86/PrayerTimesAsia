@@ -32,9 +32,10 @@ object Reviews {
     }
 
     /** The email a private note becomes. */
-    fun noteEmail(kind: NoteKind, text: String, details: String?, mayShare: Boolean): Pair<String, String> {
+    fun noteEmail(kind: NoteKind, text: String, details: String?, mayShare: Boolean, reply: Boolean? = null): Pair<String, String> {
         val lines = mutableListOf(text.trim().ifEmpty { "(no words)" }, "")
         if (kind == NoteKind.KIND) lines += if (mayShare) "You may share these words on the website, without my name." else "Please keep these words private."
+        if (reply != null) lines += if (reply) "Please reply to me." else "No reply needed."
         if (details != null) lines += listOf("", details)
         return "${kind.label} | Prayer Times Asia" to lines.joinToString("\n").trim() + "\n"
     }
@@ -43,9 +44,11 @@ object Reviews {
     fun about(kind: NoteKind): String = if (kind == NoteKind.TIME) "A prayer time looks wrong" else kind.label
 
     /** The site's note page with the form already filled in. Sending it there thanks the person and emails a confirmation. */
-    fun noteUrl(about: String, note: String, place: String = ""): String {
+    fun noteUrl(about: String, note: String, place: String = "", fields: Map<String, String> = emptyMap()): String {
         fun enc(v: String) = java.net.URLEncoder.encode(v, "UTF-8")
-        return "$NOTE_PAGE?note_is_about=${enc(about)}&note_to_the_makers=${enc(note.trim())}" + if (place.isNotBlank()) "&note_masjid_or_place=${enc(place.trim())}" else ""
+        return "$NOTE_PAGE?note_is_about=${enc(about)}&note_to_the_makers=${enc(note.trim())}" +
+            (if (place.isNotBlank()) "&note_masjid_or_place=${enc(place.trim())}" else "") +
+            fields.entries.sortedBy { it.key }.joinToString("") { "&${enc(it.key)}=${enc(it.value)}" }
     }
 
     /**

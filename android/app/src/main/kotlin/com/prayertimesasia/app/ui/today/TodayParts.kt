@@ -2,6 +2,7 @@
 
 package com.prayertimesasia.app.ui.today
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -35,11 +36,13 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Undo
 import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
@@ -51,6 +54,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -408,6 +412,96 @@ fun LongDaysNote(state: AppState, now: Instant) {
                 .clickable { state.update { p -> p.copy(longDaysClosed = (p.longDaysClosed - key + key).takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
         }
     }
+}
+
+/** "New here? Take the quick tour": a small nudge on the first 3 days, never forced. */
+@Composable
+fun TourTip(state: AppState) {
+    if (!state.tourTipDue) return
+    LaunchedEffect(Unit) { state.countTourTip() }
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Lightbulb, null, Modifier.size(26.dp), tint = Palette.accent)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(tr(R.string.tour_tipTitle), style = Txt.headline, color = Palette.primary)
+                Text(tr(R.string.tour_tipSub), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+                Box(Modifier.padding(top = 6.dp).heightIn(min = 48.dp).clip(CircleShape).background(Palette.accent)
+                    .clickable { state.showTourRequest = true }.padding(horizontal = 18.dp),
+                    contentAlignment = Alignment.Center) {
+                    Text(tr(R.string.tour_tipGo), style = Txt.subheadlineSemibold, color = Color.Black.copy(alpha = 0.85f))
+                }
+            }
+            Icon(Icons.Filled.Close, tr(R.string.tour_tipClose), Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.closeTourTip() }.padding(16.dp), tint = Palette.primary)
+        }
+    }
+}
+
+/** A method pinned in Settings and used in another country: say whose times these are. */
+@Composable
+fun SourceAwayNote(state: AppState) {
+    val r = state.resolver
+    val key = r.sourceAwayKey() ?: return
+    val away = r.awayFromSourceCountry ?: return
+    val country = away.name
+    val dismiss = tr(R.string.common_dismiss)
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Public, null, Modifier.size(26.dp), tint = Palette.accent)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(tr(R.string.travel_sourceTitle, "country" to country), style = Txt.headline, color = Palette.primary)
+                Text(tr(R.string.travel_sourceBody, "method" to r.method.name, "country" to country), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+                Box(Modifier.padding(top = 6.dp).heightIn(min = 48.dp).clip(CircleShape).background(Palette.accent)
+                    .clickable { state.update { p -> p.copy(methodOverrideId = null) } }.padding(horizontal = 18.dp),
+                    contentAlignment = Alignment.Center) {
+                    Text(tr(R.string.travel_sourceFollow), style = Txt.subheadlineSemibold, color = Color.Black.copy(alpha = 0.85f))
+                }
+            }
+            Icon(Icons.Filled.Close, dismiss, Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.update { p -> p.copy(sourceAwayClosed = (p.sourceAwayClosed - key + key).takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
+        }
+    }
+}
+
+/** Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app. */
+@Composable
+fun SelangorNote(state: AppState, now: Instant) {
+    val r = state.resolver
+    if (!r.selangorNotice(now) || "selangor2027" in state.prefs.sourceAwayClosed) return
+    val dismiss = tr(R.string.common_dismiss)
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Place, null, Modifier.size(26.dp), tint = Palette.accent)
+            Text(tr(R.string.source_selangor2027), Modifier.weight(1f), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+            Icon(Icons.Filled.Close, dismiss, Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.update { p -> p.copy(sourceAwayClosed = (p.sourceAwayClosed - "selangor2027" + "selangor2027").takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
+        }
+    }
+}
+
+/**
+ * The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the Location
+ * card). The "Date looks a day off?" fix lives in the Calendar sheet.
+ */
+@Composable
+fun WrongPlaceLines(state: AppState) {
+    var showPlaces by remember { mutableStateOf(false) }
+    val city = state.cityNotice
+    if (city != null) {
+        androidx.compose.runtime.LaunchedEffect(city) {
+            kotlinx.coroutines.delay(10_000)
+            if (state.cityNotice == city) state.dismissCityNotice()
+        }
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.primary.copy(alpha = 0.07f)).padding(start = 14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(tr(R.string.places_nowIn, "place" to city), style = Txt.footnote, color = Palette.secondary,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).clickable { state.dismissCityNotice(); showPlaces = true }
+                    .padding(vertical = 14.dp))
+            Icon(Icons.Filled.Close, tr(R.string.common_dismiss), Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.dismissCityNotice() }.padding(16.dp), tint = Palette.secondary)
+        }
+    }
+    if (showPlaces) AppSheet(onDismiss = { showPlaces = false }) { PlacesSheetContent(state, onDone = { showPlaces = false }) }
 }
 
 @Composable

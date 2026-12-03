@@ -21,7 +21,7 @@ def changelog() -> str:
     data = json.loads((DIR / "changelog.json").read_text())
     out = ["# Changelog", "", f"What's new in {data['app']}, newest first.", ""]
     for r in data["releases"]:
-        out += [f"## {r['title']}", "", f"*{r['version']} (build {r['build']}) · {nice(r['date'])}*", "", r["summary"], ""]
+        out += [f"## {r['title']}", "", f"*{r['version']}{' (build %s)' % r['build'] if r.get('build') else ''} · {nice(r['date'])}*", "", r["summary"], ""]
         for kind in ("new", "improved", "fixed"):
             items = [c["text"] for c in r["changes"] if c["type"] == kind]
             if items:

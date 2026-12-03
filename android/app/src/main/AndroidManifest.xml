@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Only when the user turns on "Follow me when I travel" in Settings. The place stays on the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -46,8 +48,21 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".widget.WatchCommandListener"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:path="/cycle-alert" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".alarms.AlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarms.TravelReceiver"
             android:exported="false" />
 
         <receiver
@@ -73,7 +88,7 @@
         <receiver
             android:name=".widget.NextPrayerWidgetReceiver"
             android:exported="true"
-            android:label="@string/widget_next_name">
+            android:label="@string/widget_nextName">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -85,13 +100,61 @@
         <receiver
             android:name=".widget.TimetableWidgetReceiver"
             android:exported="true"
-            android:label="@string/widget_timetable_name">
+            android:label="@string/widget_timetableName">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/timetable_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.NowNextWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_nowNextName">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/now_next_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CurrentPrayerWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_currentName">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/current_prayer_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DayBarWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_dayBarName">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/day_bar_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.HijriCalendarWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_hijriName">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hijri_calendar_widget_info" />
         </receiver>
 
         <!-- Shares the prayer calendar (.ics) the app makes in its cache with a calendar app. -->

@@ -1,0 +1,31 @@
+{
+  "country": "RAMADAN",
+  "ramadan": true,
+  "rugs": [
+    {
+      "file": "rawdah-green",
+      "name": "Rawdah Green",
+      "note": "Ramadan edition"
+    },
+    {
+      "file": "rawdah-red",
+      "name": "Rawdah Red",
+      "note": "Ramadan edition"
+    },
+    {
+      "file": "noble-sanctuary",
+      "name": "The Noble Sanctuary",
+      "note": "Makkah, Ramadan edition"
+    },
+    {
+      "file": "sacred-sanctuary",
+      "name": "The Sacred Sanctuary",
+      "note": "Makkah, Ramadan special"
+    },
+    {
+      "file": "city-of-light",
+      "name": "Madinah City of Light",
+      "note": "Madinah, Ramadan edition"
+    }
+  ]
+}

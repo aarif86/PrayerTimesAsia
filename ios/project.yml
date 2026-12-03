@@ -25,7 +25,10 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: "Prayer Times Asia"
+        # The name in the Mac menu bar (iPhone shows the display name above).
+        CFBundleName: "Prayer Times Asia"
         NSCameraUsageDescription: "Falak uses the camera to show your own shadow and where it reaches at Asr, and to draw the qibla line on the floor in front of you, and Bring in settings uses it to scan the QR code from your other phone. Nothing is recorded or sent."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Only if you turn on Follow me when I travel. Your phone tells the app when you move to a new town or country, so your widgets and alarms follow you even when the app is closed. Your location stays on your phone and is never sent anywhere."
         NSLocationWhenInUseUsageDescription: "Your location is used on your phone to calculate prayer times and the qibla direction where you are. It is never sent anywhere."
         UILaunchScreen:
           UIColorName: LaunchBackground
@@ -57,14 +60,21 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.com.prayertimesasia.app
+        # Time Sensitive Notifications: prayer notifications can come through Focus.
+        # The App ID has the capability (28 Nov 2026) and the "Prayer Times Asia" profile was regenerated.
+        com.apple.developer.usernotifications.time-sensitive: true
     dependencies:
       - target: PrayerTimesAsiaWidgets
         embed: true
+      # Apple Watch app rides inside the iPhone app (TestFlight and App Store). iPhone only, not Mac Catalyst.
+      - target: PrayerTimesAsiaWatch
+        embed: true
+        platformFilter: iOS
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app
         TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.2.0"
+        MARKETING_VERSION: "1.2.1"
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Automatic signing here; release.yml switches to manual signing on the
@@ -111,9 +121,94 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.widgets
         TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.2.0"
+        MARKETING_VERSION: "1.2.1"
         CURRENT_PROJECT_VERSION: "1"
         PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Widgets"
+
+  # Apple Watch (Slice 1). Not embedded in the iPhone app yet: the Watch needs its own App IDs
+  # and profiles first, so the iPhone release is untouched. watch.yml builds these two.
+  PrayerTimesAsiaWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: PrayerTimesAsiaWatch
+      - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/TodayStyle.swift
+      - path: PrayerTimesAsia/Shared/DayStep.swift
+      - path: PrayerTimesAsia/Core/Prayer.swift
+      - path: PrayerTimesAsia/Core/CalculationMethod.swift
+      - path: PrayerTimesAsia/Core/PrayerEngine.swift
+      - path: PrayerTimesAsia/Core/Hijri.swift
+      - path: PrayerTimesAsia/Core/Sources.swift
+      - path: PrayerTimesAsia/Core/AppWords.swift
+      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: PrayerTimesAsia/Core/RamadanContent.swift
+      - path: PrayerTimesAsia/Core/Geo.swift
+    info:
+      path: Generated/PrayerTimesAsiaWatch.Info.plist
+      properties:
+        CFBundleDisplayName: "Prayer Times Asia"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.prayertimesasia.app
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    entitlements:
+      path: Generated/PrayerTimesAsiaWatch.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.prayertimesasia.app
+    dependencies:
+      - target: PrayerTimesAsiaWatchWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp
+        PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch"
+        MARKETING_VERSION: "1.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  PrayerTimesAsiaWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: PrayerTimesAsiaWatchWidgets
+      - path: PrayerTimesAsiaWatch/Shared
+      - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/TodayStyle.swift
+      - path: PrayerTimesAsia/Shared/DayStep.swift
+      - path: PrayerTimesAsia/Core/Prayer.swift
+      - path: PrayerTimesAsia/Core/CalculationMethod.swift
+      - path: PrayerTimesAsia/Core/PrayerEngine.swift
+      - path: PrayerTimesAsia/Core/Hijri.swift
+      - path: PrayerTimesAsia/Core/Sources.swift
+      - path: PrayerTimesAsia/Core/AppWords.swift
+      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: PrayerTimesAsia/Core/RamadanContent.swift
+      - path: PrayerTimesAsia/Core/Geo.swift
+    info:
+      path: Generated/PrayerTimesAsiaWatchWidgets.Info.plist
+      properties:
+        CFBundleDisplayName: "Prayer Times Asia"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/PrayerTimesAsiaWatchWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.prayertimesasia.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp.widgets
+        PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch Widgets"
+        MARKETING_VERSION: "1.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "4"
 
   PrayerTimesAsiaTests:
     type: bundle.unit-test

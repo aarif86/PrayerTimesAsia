@@ -68,9 +68,9 @@ SHOTS = [
 ]
 LANGS = ("en", "ms", "id")
 FEATURE = {  # Play feature graphic: line 1, line 2, small line
-    "en": ("Prayer times & qibla,", "wherever you land", "Asia first, works worldwide. No outside ads."),
-    "ms": ("Waktu solat & kiblat,", "di mana sahaja anda berada", "Bermula di Asia, untuk seluruh dunia. Tiada iklan luar."),
-    "id": ("Jadwal sholat & kiblat,", "di mana pun Anda berada", "Berawal dari Asia, untuk seluruh dunia. Tanpa iklan luar."),
+    "en": ("Prayer times & qibla,", "wherever you land", "Asia first, works worldwide. No ads."),
+    "ms": ("Waktu solat & kiblat,", "di mana sahaja anda berada", "Bermula di Asia, untuk seluruh dunia. Tiada iklan."),
+    "id": ("Jadwal sholat & kiblat,", "di mana pun Anda berada", "Berawal dari Asia, untuk seluruh dunia. Tanpa iklan."),
 }
 SIZES = {"iphone": (1320, 2868), "ipad": (2064, 2752), "play": (1080, 2160)}
 

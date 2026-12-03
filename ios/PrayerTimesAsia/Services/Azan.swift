@@ -22,16 +22,18 @@ enum Azan {
     }
     enum Kind: String, CaseIterable, Sendable { case short = "-short", full = "", fajr = "-fajr" }
 
+    static let defaultVoice = "aqsa"
+
     /// Every voice slot, in the order shown. The last four wait for permission.
     static let allVoices = ["asim", "makkah", "khalaf", "sudais", "aqsa", "egypt", "madinah"]
 
     /// The voices whose recordings are in the app.
     static var voices: [String] { allVoices.filter { has($0, .short) || has($0, .full) } }
 
-    /// The chosen voice, or the first one there if it is missing.
+    /// The chosen voice, or the default (Al-Aqsa) if it is missing, or the first one there.
     static func voiceOrDefault(_ voice: String?) -> String? {
         let all = voices
-        return all.first { $0 == voice } ?? all.first
+        return all.first { $0 == voice } ?? all.first { $0 == defaultVoice } ?? all.first
     }
 
     /// True when the app has its own recording, or the person picked their own (see OwnAzan).

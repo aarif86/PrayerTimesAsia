@@ -1,11 +1,20 @@
 import { useState } from 'preact/hooks'
-import { ChevronLeft, ChevronRight, CircleCheck, Droplet, Flame, Pause, Play } from 'lucide-preact'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, Droplet, Pause, Play } from 'lucide-preact'
 import { OBLIGATORY } from '../core/prayer'
 import { ymdKey } from '../core/tz'
 import { useNow, useStore } from '../services/store'
-import { openSheet, Sheet } from './common'
+import { closeSheet, openSheet, Sheet } from './common'
 import { Hadith } from './Hadith'
 import { appLocale, tr, trWith } from '../core/appWords'
+import { RugCollection, RugPitch } from './Rugs'
+
+/** The five arcs of today's ring, one for each prayer. */
+function arc(i: number): string {
+  const a0 = ((-90 + i * 72 + 7) * Math.PI) / 180
+  const a1 = ((-90 + (i + 1) * 72 - 7) * Math.PI) / 180
+  const r = 62, c = 75
+  return `M${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)}A${r} ${r} 0 0 1 ${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)}`
+}
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -26,20 +35,43 @@ export function TrackerSheet() {
   const excused = past.filter((k) => s.trackerDay(k).excused).length
   const counted = past.length - excused
   const move = (d: number) => setShown(({ y, m }) => { const t = new Date(Date.UTC(y, m - 1 + d, 1)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1 } })
+  const todayPrayed = s.trackerDay(today).prayed
   const isThisMonth = shown.y === ty && shown.m === tm
   const since = s.prefs.trackerPausedSince
   const sinceLabel = since ? new Date(`${since}T12:00:00Z`).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''
+
+  if (!s.prefs.trackerEnabled) {
+    return (
+      <Sheet title={tr('settings.trackerOn')}>
+        <div class="glass card tracker-off">
+          <RugPitch country={s.rugCountry} />
+          <p class="caption secondary">{tr('rug.pitchPrivate')}</p>
+          <button class="pill-btn tracker-on-btn" onClick={() => s.update((x) => { x.trackerEnabled = true })}>{tr('common.turnOn')}</button>
+          <button class="pill-btn quiet" onClick={() => closeSheet()}>{tr('common.notNow')}</button>
+        </div>
+      </Sheet>
+    )
+  }
 
   return (
     <Sheet title={tr('settings.trackerOn')} full>
       <div style={{ marginTop: '10px' }} />
       <Hadith id="river" />
       <div class="glass card tracker-top">
-        <div class="tracker-streak">
-          {s.trackerPaused ? <Pause size={22} /> : <Flame size={22} fill="currentColor" />}
-          <span class="mono big">{s.streak(now)}</span>
-          <span class="secondary">{tr('tracker.streakLabel')}</span>
+        <div class="tracker-ring" role="img" aria-label={`${s.streak(now)} ${tr('tracker.streakLabel')}. ${tr('tracker.todayOfFive', { n: todayPrayed })}`}>
+          <svg viewBox="0 0 150 150" aria-hidden="true">
+            {OBLIGATORY.map((_, i) => <path class={`seg ${i < todayPrayed ? 'on' : ''}`} d={arc(i)} />)}
+          </svg>
+          <div class="mid" aria-hidden="true">
+            <div>
+              {s.trackerPaused ? <Pause size={22} /> : todayPrayed >= OBLIGATORY.length ? <Check size={22} /> : null}
+              <b class="num mono">{s.streak(now)}</b>
+              <span class="secondary">{tr('tracker.streakLabel')}</span>
+              <span class="secondary">{tr('tracker.todayOfFive', { n: todayPrayed })}</span>
+            </div>
+          </div>
         </div>
+        {todayPrayed >= OBLIGATORY.length && <p class="caption tracker-ring-note">{tr('tracker.allFiveToday')}</p>}
         {s.trackerPaused ? (
           <>
             <p class="caption secondary">{tr('tracker.pausedSince', { date: sinceLabel })}</p>
@@ -58,6 +90,9 @@ export function TrackerSheet() {
           </>
         )}
       </div>
+
+      <RugCollection threads={s.rugThreads(now)} country={s.rugCountry} ramadan={s.ramadanRug(now)} earned={s.prefs.ramadanEarned}
+        onPick={(id) => s.pickRamadanRug(id)} onSettle={() => s.settleRamadanRug()} />
 
       <button class="glass card log-open" onClick={() => openSheet({ kind: 'log-catchup' })}>
         <CircleCheck size={20} class="accent" /><span>{tr('log.catchTitle')}</span><ChevronRight size={18} />

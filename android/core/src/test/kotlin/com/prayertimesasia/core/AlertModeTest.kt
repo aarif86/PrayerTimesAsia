@@ -130,4 +130,35 @@ class AlertModeTest {
         assertEquals(30, p.withAllFive(AllLevel.NOTIFY, 30).reminderMinutesBefore)
         assertEquals(0, p.withAllFive(AllLevel.NOTIFY, 0).reminderMinutesBefore)
     }
+
+    @Test fun azanNotificationAlarmPerPrayer() {
+        var p = Preferences()
+        for (x in Prayer.obligatory) assertEquals(AlertChoice.AZAN, p.alertChoice(x))
+        assertEquals(AlertChoice.OFF, p.alertChoice(Prayer.SUNRISE))
+        // Quiet Subuh only: the others keep the azan.
+        p = p.withAlertChoice(AlertChoice.NOTIFY, Prayer.FAJR)
+        assertEquals(AlertChoice.NOTIFY, p.alertChoice(Prayer.FAJR))
+        assertEquals(AlertChoice.AZAN, p.alertChoice(Prayer.DHUHR))
+        assertEquals(AlertMode.NOTIFY, p.alertMode(Prayer.FAJR))
+        assertFalse(p.azanPlays(Prayer.FAJR))
+        p = p.withAlertChoice(AlertChoice.AZAN, Prayer.FAJR)
+        assertEquals(AlertChoice.AZAN, p.alertChoice(Prayer.FAJR))
+        // Azan off for the app: choosing Azan for one prayer must not switch it on for the rest.
+        val q = Preferences(azanSound = false).withAlertChoice(AlertChoice.AZAN, Prayer.ASR)
+        assertEquals(AlertChoice.AZAN, q.alertChoice(Prayer.ASR))
+        assertEquals(AlertChoice.NOTIFY, q.alertChoice(Prayer.DHUHR))
+        // Syuruk never plays the azan, and alarm and off still work.
+        assertEquals(listOf(AlertChoice.NOTIFY, AlertChoice.OFF), AlertChoice.choices(Prayer.SUNRISE))
+        assertEquals(AlertChoice.ALARM, q.withAlertChoice(AlertChoice.ALARM, Prayer.ISHA).alertChoice(Prayer.ISHA))
+        assertEquals(AlertChoice.OFF, q.withAlertChoice(AlertChoice.OFF, Prayer.ISHA).alertChoice(Prayer.ISHA))
+        // Bell: Off, Azan, Notification, Alarm, Off.
+        var b = Preferences().withAlertChoice(AlertChoice.OFF, Prayer.ASR)
+        val seen = mutableListOf<AlertChoice>()
+        repeat(4) { val n = b.nextAlertChoice(Prayer.ASR); seen += n; b = b.withAlertChoice(n, Prayer.ASR) }
+        assertEquals(listOf(AlertChoice.AZAN, AlertChoice.NOTIFY, AlertChoice.ALARM, AlertChoice.OFF), seen)
+        // Set for all, Short azan clears the quiet prayers except a Fajr left alone.
+        val quiet = Preferences(quietPrayers = setOf(Prayer.FAJR, Prayer.ASR))
+        assertEquals(setOf(Prayer.FAJR), quiet.withAllFive(AllLevel.AZAN, null, includeFajr = false).quietPrayers)
+        assertEquals(emptySet<Prayer>(), quiet.withAllFive(AllLevel.AZAN, null, includeFajr = true).quietPrayers)
+    }
 }

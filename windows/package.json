@@ -1,0 +1,15 @@
+{
+  "name": "prayer-times-asia-windows",
+  "private": true,
+  "version": "1.0.1",
+  "description": "Prayer Times Asia for Windows: the web app in a small Tauri shell. See README.md.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "web": "node -e \"process.chdir('../web'); require('child_process').execSync('npm ci && npm run build', { stdio: 'inherit', env: { ...process.env, BASE_PATH: './' } })\"",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact'
-import { useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
-  AlarmClock, BellOff, BellRing, Calendar, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Ellipsis,
-  CloudMoon, Globe, Heart, Palette, Star, MapPin, Navigation, Smartphone, Sparkles, Sun, Undo2, Utensils, X,
+  AlarmClock, BellOff, BellRing, Calendar, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
+  CloudMoon, Globe, Star, MapPin, Navigation, Smartphone, Sparkles, Sun, Undo2, Utensils, Volume2, X,
 } from 'lucide-preact'
 import { BLESSED_NAME, type BlessedTime } from '../core/blessed'
 import { extraMode, isExtra, nextExtraMode, type ExtraTime } from '../core/extraAlerts'
@@ -16,21 +16,22 @@ import { flag } from '../core/regions'
 import { noonDaysAfter } from '../core/tz'
 import { nudgeAt } from '../core/window'
 import { alertSupport, permission, requestPermission } from '../services/notifications'
-import { TODAY_STYLES } from '../services/prefs'
 import { readString, writeString } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
 import { cycleAlert, ModeIcon, modeWord, WakeChip } from './WakeUp'
-import { alertMode, allFiveNotify } from '../core/alertMode'
-import { fmtDate, openSheet, Segmented, useDayRequests, short, SourceLine, Switch, TimeText } from './common'
+import { alertChoice, alertMode, allFiveNotify } from '../core/alertMode'
+import { azanAvailable } from '../services/azan'
+import { fmtDate, openSheet, useDayRequests, short, SourceLine, Switch, TimeText } from './common'
 import { HomeQuestion } from './Sheets'
 import { DayDial, GoldDial, SunPath, tint } from './Dials'
-import { cardOfTheDay, cardURL } from '../core/communityCards'
-import { MakersCard, PICKS_NAME } from './Makers'
+import { cardOfTheDay } from '../core/communityCards'
+import { MakersCard } from './Makers'
+import { StreakButton } from './StreakButton'
 import { appBannerShownByBrowser, isStandalone, phoneAppOffer } from './pwa'
 import { TabJourney } from './icons'
 import { SeasonCard } from './Ramadan'
 import { Hadith } from './Hadith'
-import { blessedNote, styleLabel, tr } from '../core/appWords'
+import { blessedNote, tr } from '../core/appWords'
 
 type Moment = { prayer: Prayer; time: number } | null
 
@@ -60,6 +61,10 @@ async function turnOnAlerts(only?: Prayer) {
 function toggleNotify(prayer: Prayer) {
   if (!store.prefs.notificationsEnabled && alertMode(store.prefs, prayer) === 'off' && alertSupport() !== 'supported') { openSheet({ kind: 'alerts-help' }); return }
   announce(cycleAlert(prayer))
+  // Little surprise: a warm word when the Fajr alert is switched on.
+  if (prayer === 'fajr' && store.prefs.littleSurprises && alertMode(store.prefs, prayer) !== 'off') {
+    window.dispatchEvent(new CustomEvent('pta-toast', { detail: tr('alerts.fajrSet', { name: store.name(prayer) }) }))
+  }
 }
 
 /** The bell on Dhuha, the middle of the night and the last third: Off, Notify, Alarm. */
@@ -88,13 +93,42 @@ function announce(text: string) {
   if (el) el.textContent = text
 }
 
+/** Pull down on the Prayer screen to look for your location again. */
+function usePullToRecheck() {
+  useEffect(() => {
+    const el = document.querySelector('.screen') as HTMLElement | null
+    if (!el) return
+    let y0: number | null = null
+    const down = (e: TouchEvent) => { y0 = el.scrollTop <= 0 ? e.touches[0].clientY : null }
+    const move = (e: TouchEvent) => {
+      if (y0 != null && e.touches[0].clientY - y0 > 90) { y0 = null; store.recheckLocation() }
+    }
+    const up = () => { y0 = null }
+    el.addEventListener('touchstart', down, { passive: true })
+    el.addEventListener('touchmove', move, { passive: true })
+    el.addEventListener('touchend', up, { passive: true })
+    return () => { el.removeEventListener('touchstart', down); el.removeEventListener('touchmove', move); el.removeEventListener('touchend', up) }
+  }, [])
+}
+
 export function TodayScreen() {
   const s = useStore()
   const now = useNow()
   const [offset, setOffset] = useState(0)
   useDayRequests(setOffset)
+  usePullToRecheck()
   const [showMore, setShowMoreState] = useState(() => s.demo ? s.demo.more : readString('today.showMore') === '1')
   const [toast, showToast] = useToast()
+  useEffect(() => {
+    const on = (e: Event) => showToast(String((e as CustomEvent).detail))
+    window.addEventListener('pta-toast', on)
+    return () => window.removeEventListener('pta-toast', on)
+  }, [])
+  // Little surprise: on the odd nights of the last ten of Ramadan, a quiet reminder to seek Laylat al-Qadr.
+  const qadr = s.prefs.littleSurprises && offset === 0 && s.season(now).oddNight
+  // Little surprise: a quiet line on Fridays.
+  const friday = s.prefs.littleSurprises && offset === 0
+    && new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: s.timeZone }).format(now) === 'Fri'
   const setShowMore = (v: boolean) => { setShowMoreState(v); if (!s.demo) writeString('today.showMore', v ? '1' : '0') }
   const day = s.day(now)
   if (!day) return <NoPlace />
@@ -108,6 +142,8 @@ export function TodayScreen() {
     <div class={`today style-${style}`} data-theme-local={style === 'bands' ? 'dark' : undefined}>
       <h1 class="sr-only">{s.activePlace ? tr('today.titleIn', { place: s.activePlace.name }) : tr('today.title')}</h1>
       <p id="bell-status" class="sr-only" aria-live="polite" />
+      {friday && <p class="egg-jumuah">{tr('today.jumuahLine')}</p>}
+      {qadr && <p class="egg-jumuah">{tr('today.qadrLine')}</p>}
       {style === 'centre' && <CentrePage c={ctx} />}
       {style === 'sunPath' && <SunPathPage c={ctx} />}
       {style === 'bands' && <BandsPage c={ctx} />}
@@ -126,70 +162,6 @@ interface Ctx {
 
 // ---------- Buttons ----------
 
-/** The menu: pick a look, change light or dark, go to the website. */
-function MenuButton({ c }: { c: Ctx }) {
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
-  const [looks, setLooks] = useState(false)
-  const card = store.prefs.showOffers ? cardOfTheDay(store.offerCountry, new Date(c.now)) : null
-  const ref = useRef<HTMLButtonElement>(null)
-  const a = store.prefs.appearance
-  const open = () => {
-    const r = ref.current!.getBoundingClientRect()
-    setMenu({ x: Math.max(12, Math.min(r.right - 262, window.innerWidth - 274)), y: r.bottom + 8 })
-  }
-  const pick = (style: (typeof TODAY_STYLES)[number]) => {
-    store.update((p) => { p.todayStyle = style })
-    c.showToast(styleLabel(style))
-  }
-  return (
-    <>
-      <button ref={ref} class="round-btn" aria-haspopup="menu" aria-expanded={!!menu} aria-label={tr('today.styleButton', { name: styleLabel(store.prefs.todayStyle) })} onClick={open}>
-        <Ellipsis size={18} strokeWidth={2.4} />
-      </button>
-      {menu && (
-        <div class="sheet-backdrop" style={{ background: 'rgba(0,0,0,0.28)' }} onClick={() => { setMenu(null); setLooks(false) }}>
-          <div class="menu" style={{ left: `${menu.x}px`, top: `${menu.y}px` }} role="menu" onClick={(e) => e.stopPropagation()}>
-            {looks ? (
-              <>
-                <button role="menuitem" class="mi" onClick={() => setLooks(false)}><ChevronLeft size={20} /><span>{tr('menu.back')}</span></button>
-                {TODAY_STYLES.map((st) => (
-                  <button role="menuitemradio" aria-checked={st === store.prefs.todayStyle} class="mi" onClick={() => { setMenu(null); setLooks(false); pick(st) }}>
-                    <span class="mi-tick">{st === store.prefs.todayStyle && <CircleCheck size={20} />}</span>
-                    <span>{styleLabel(st)}</span>
-                  </button>
-                ))}
-              </>
-            ) : (
-              <>
-                <div class="mi mi-block">
-                  <div class="mi-cap">{tr('menu.appearance').toLocaleUpperCase()}</div>
-                  <Segmented value={a} onChange={(v) => store.update((p) => { p.appearance = v })}
-                    options={[{ value: 'system', label: tr('menu.auto') }, { value: 'light', label: tr('menu.light') }, { value: 'dark', label: tr('menu.dark') }]} />
-                </div>
-                <button role="menuitem" class="mi" onClick={() => setLooks(true)}>
-                  <Palette size={20} /><span>{tr('menu.lookAndFeel')}</span><em>{styleLabel(store.prefs.todayStyle)}</em>
-                </button>
-                <button role="menuitem" class="mi" onClick={() => { setMenu(null); openSheet({ kind: 'tracker' }) }}>
-                  <CircleCheck size={20} /><span>{tr('menu.streak')}</span><em>{!store.prefs.trackerEnabled ? tr('common.off') : store.trackerPaused ? tr('today.trackerPaused').replace(/^,\s*/, '') : store.isExcused(c.now) ? tr('today.trackerExcused').replace(/^,\s*/, '') : tr('menu.days', { n: store.streak(c.now) })}</em>
-                </button>
-                {!isStandalone() && (
-                  <a role="menuitem" class="mi" href="../"><Globe size={20} /><span>prayertimes.asia</span><em>↗</em></a>
-                )}
-                {card && (
-                  <a role="menuitem" class="mi mi-pick" href={cardURL(card, 'menu')} target="_blank" rel="noopener noreferrer sponsored"
-                    onClick={() => store.countCard('Card.tapped', { id: card.id, kind: card.kind, placement: 'menu' })}>
-                    <Heart size={20} /><span><small>{(card.kind === 'sponsor' ? `${PICKS_NAME} · ${tr('makers.sponsored')}` : PICKS_NAME).toLocaleUpperCase()}</small>{card.title}</span><em>↗</em>
-                  </a>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
 /** The luggage button. On pages with the big Musafir line it only shows once that line is closed. */
 function JourneyButton({ now, withChip = false }: { now: number; withChip?: boolean }) {
   if (!store.prefs.musafirEnabled || store.musafirStatus(now)?.kind !== 'traveller') return null
@@ -202,13 +174,13 @@ function JourneyButton({ now, withChip = false }: { now: number; withChip?: bool
   )
 }
 
-/** Top right of every look: the trip button when travelling, streak, the alarm, and the menu. */
+/** Top right of every look: the trip button when travelling, the alarm, and the prayer tracker. */
 function Controls({ c }: { c: Ctx }) {
   return (
     <>
       <JourneyButton now={c.now} />
       <WakeChip now={c.now} open={() => openSheet({ kind: 'wakeup' })} />
-      <MenuButton c={c} />
+      <StreakButton now={c.now} />
     </>
   )
 }
@@ -240,13 +212,18 @@ function ShowMoreLink({ c }: { c: Ctx }) {
   )
 }
 
+const SITE_NAME = 'prayertimes.asia \u2197'
+
 /** Today's one community card, below the times and only with Show more open (docs/community-cards.md). */
 function Offer({ c }: { c: Ctx }) {
-  if (!store.prefs.showOffers || !c.showMore) return null
-  // Never in the half hour before Berbuka in Ramadan.
-  if (c.next?.prayer === 'maghrib' && c.next.time - c.now < 30 * 60_000 && store.season(c.now).phase === 'ramadan') return null
+  if (!c.showMore) return null
+  // A quiet way back to the website, in a browser only (the installed app has no website around it).
+  const site = !isStandalone() && <a class="site-line" href="../" aria-label={tr('app.backToWebsite')}>{SITE_NAME}</a>
+  if (!store.prefs.showOffers) return site || null
+  // Never a card in the half hour before Berbuka in Ramadan.
+  if (c.next?.prayer === 'maghrib' && c.next.time - c.now < 30 * 60_000 && store.season(c.now).phase === 'ramadan') return site || null
   const card = cardOfTheDay(store.offerCountry, new Date(c.now))
-  return card && <MakersCard card={card} placement="prayer" compact />
+  return <>{card && <MakersCard card={card} placement="prayer" compact />}{site}</>
 }
 
 /** One prompt at a time: the phone app first, since its alerts ring even when it's closed. */
@@ -309,6 +286,39 @@ function AlertsPrompt() {
   )
 }
 
+/** Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app. */
+function SelangorNote({ now }: { now: number }) {
+  if (!store.selangorNotice(now) || store.prefs.sourceAwayClosed.includes('selangor2027')) return null
+  return (
+    <div class="glass card arrival long-days" role="note">
+      <div class="row" style={{ alignItems: 'flex-start', gap: '12px' }}>
+        <MapPin size={26} class="accent" style={{ flex: 'none', marginTop: '2px' }} />
+        <div style={{ flex: 1 }}><div class="subhead" style={{ opacity: 0.85 }}>{tr('source.selangor2027')}</div></div>
+        <button aria-label={tr('common.dismiss')} onClick={() => store.closeSourceAwayNote('selangor2027')} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
+      </div>
+    </div>
+  )
+}
+
+/** A method pinned in Settings and used in another country: say whose times these are. */
+function SourceAwayNote() {
+  const n = store.sourceAwayNote()
+  if (!n) return null
+  return (
+    <div class="glass card arrival long-days" role="note">
+      <div class="row" style={{ alignItems: 'flex-start', gap: '12px' }}>
+        <Globe size={26} class="accent" style={{ flex: 'none', marginTop: '2px' }} />
+        <div style={{ flex: 1 }}>
+          <div class="headline">{tr('travel.sourceTitle', { country: n.country })}</div>
+          <div class="subhead" style={{ opacity: 0.85, marginTop: '4px' }}>{tr('travel.sourceBody', { method: n.method, country: n.country })}</div>
+          <button class="primary-btn" style={{ marginTop: '10px' }} onClick={() => store.update((p) => { p.methodOverrideID = null })}>{tr('travel.sourceFollow')}</button>
+        </div>
+        <button aria-label={tr('common.dismiss')} onClick={() => store.closeSourceAwayNote(n.key)} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
+      </div>
+    </div>
+  )
+}
+
 /** Far from the equator in summer: why Fajr and Isha look unusual. Once per place and summer, closable. */
 function LongDaysNote({ now }: { now: number }) {
   const key = store.longDaysNote(now)
@@ -324,6 +334,23 @@ function LongDaysNote({ now }: { now: number }) {
         </div>
         <button aria-label={w.close} onClick={() => store.closeLongDaysNote(key)} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
       </div>
+    </div>
+  )
+}
+
+/** One quiet line when the city changes. Fades after about 10 seconds. Tapping it opens the Location card. */
+function CityNotice() {
+  const n = store.cityNotice
+  useEffect(() => {
+    if (!n) return
+    const t = setTimeout(() => store.dismissCityNotice(), 10_000)
+    return () => clearTimeout(t)
+  }, [n?.at])
+  if (!n) return null
+  return (
+    <div class="city-notice" role="status">
+      <button class="text" onClick={() => { store.dismissCityNotice(); openSheet({ kind: 'places' }) }}>{tr('places.nowIn', { place: n.name })}</button>
+      <button class="x" aria-label={tr('common.dismiss')} onClick={() => store.dismissCityNotice()}><X size={16} strokeWidth={3} /></button>
     </div>
   )
 }
@@ -462,13 +489,13 @@ function AllFiveLine() {
 function jamaahText(day: PrayerDay, p: Prayer, now: number): string | null {
   const j = day.jamaah[p]
   if (j == null) return null
-  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · in ${short(j - now)}` : `Jamaah ${store.formatted(j)}`
+  return day.times[p] <= now && now < j ? `Jamaah ${store.formatted(j)} · ${tr('today.inTime', { time: short(j - now) })}` : `Jamaah ${store.formatted(j)}`
 }
 
 function PrayerRow({ p, t, now, day, isCurrent, next, onTap, slim, lit }: { p: Prayer; t: number; now: number; day: PrayerDay; isCurrent: boolean; next: Moment; onTap?: () => void; slim?: boolean; lit?: boolean }) {
   const prefs = store.prefs
   const passed = t <= now && !isCurrent
-  const mode = alertMode(prefs, p)
+  const mode = alertChoice(prefs, p, azanAvailable())
   // All five on Notify: no repeating bells, one line under the list says so.
   const hideBell = isObligatory(p) && allFiveOn()
   const trackable = prefs.trackerEnabled && isObligatory(p) && t <= now
@@ -548,11 +575,15 @@ function SmallDial({ c, size, gold }: { c: Ctx; size: number; gold?: boolean }) 
   const kicker = inPrayer ? name : tr('today.nextPrayer')
   const count = inPrayer ? t.count : t.bare
   const label = inPrayer ? t.label : tr('today.untilName', { name: next ? store.name(next.prayer, next.time) : name })
-  return (
+  // Little surprise: for twenty minutes after Maghrib in Ramadan the dial glows warm, the moment to break the fast.
+  const iftar = store.prefs.littleSurprises && current?.prayer === 'maghrib' && now - current.time < 20 * 60_000
+    && store.season(now).phase === 'ramadan'
+  const dial = (
     <Dial size={size} now={now} day={day} nextFajr={tomorrow.times.fajr} tz={store.timeZone}
       kicker={kicker} countdown={count} label={label} urgent={t.urgent}
       ariaLabel={inPrayer ? `${tr('common.now')} ${name}. ${count} ${label}.` : tr('today.nextAria', { name: next ? store.name(next.prayer, next.time) : name, time: count })} />
   )
+  return iftar ? <div class="egg-iftar">{dial}</div> : dial
 }
 
 // ---------- Time left to pray ----------
@@ -604,7 +635,10 @@ function SimplePage({ c }: { c: Ctx }) {
       )}
       <TopPrompt />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <SourceAwayNote />}
+      {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
@@ -620,6 +654,7 @@ function SimplePage({ c }: { c: Ctx }) {
 function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
   const date = c.shown.times.dhuhr
   return (
+    <>
     <div class="day-nav">
       <button class="chev" aria-label={tr('today.prevDay')} onClick={() => c.setOffset(c.offset - 1)}><ChevronLeft size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
       <button class="day-nav-main" onClick={() => dateTap(c)} aria-label={c.offset === 0 ? tr('today.datesSources') : tr('today.backToToday')}>
@@ -628,6 +663,7 @@ function DayNavigator({ c, slim }: { c: Ctx; slim?: boolean }) {
       </button>
       <button class="chev" aria-label={tr('today.nextDay')} onClick={() => c.setOffset(c.offset + 1)}><ChevronRight size={slim ? 26 : 22} strokeWidth={slim ? 2 : 2.4} /></button>
     </div>
+    </>
   )
 }
 
@@ -656,7 +692,10 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <SourceAwayNote />}
+      {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
@@ -699,7 +738,10 @@ function SunPathPage({ c }: { c: Ctx }) {
       <TopPrompt />
       <PrayerHadith c={c} />
       <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <SourceAwayNote />}
+      {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
       <MusafirChip now={now} />
       <DayNavigator c={c} slim />
@@ -734,7 +776,10 @@ function BandsPage({ c }: { c: Ctx }) {
         )}
         <TopPrompt />
         <ArrivalCard />
+      <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <SourceAwayNote />}
+      {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
       </div>
       <div class="bands-date">
@@ -744,7 +789,7 @@ function BandsPage({ c }: { c: Ctx }) {
         </button>
         <button aria-label={tr('today.nextDay')} onClick={() => c.setOffset(offset + 1)}><ChevronRight size={20} strokeWidth={2.6} /></button>
       </div>
-      <div class="bands" {...swipe}>
+        <div class="bands" {...swipe}>
         {PRAYERS.map((p) => <PrayerBand p={p} t={shown.times[p]} jamaah={shown.jamaah[p]} now={now} isCurrent={offset === 0 && p === current?.prayer}
           next={offset === 0 && p === next?.prayer && next.time === shown.times[p] ? next : null} />)}
         {blessed.map(([b, t]) => <BlessedBand b={b} t={t} now={now} />)}
@@ -762,7 +807,7 @@ function BandsPage({ c }: { c: Ctx }) {
 
 function PrayerBand({ p, t, jamaah, now, isCurrent, next }: { p: Prayer; t: number; jamaah?: number; now: number; isCurrent: boolean; next: Moment }) {
   const prefs = store.prefs
-  const mode = alertMode(prefs, p)
+  const mode = alertChoice(prefs, p, azanAvailable())
   const hideBell = isObligatory(p) && allFiveOn()
   const trackable = prefs.trackerEnabled && isObligatory(p) && t <= now
   const prayed = trackable && store.isPrayed(p, t)
@@ -785,7 +830,7 @@ function PrayerBand({ p, t, jamaah, now, isCurrent, next }: { p: Prayer; t: numb
       </span>
       <span class="spacer" />
       <span class="band-time"><span>{parts.time}</span>{parts.suffix && <span class="sfx">{parts.suffix}</span>}</span>
-      <span class={`band-bell band-bell-${mode}`} aria-hidden="true" style={hideBell ? { visibility: 'hidden' } : undefined}>{mode === 'alarm' ? <AlarmClock size={22} /> : mode === 'notify' ? <BellRing size={22} /> : <BellOff size={22} />}</span>
+      <span class={`band-bell band-bell-${mode}`} aria-hidden="true" style={hideBell ? { visibility: 'hidden' } : undefined}>{mode === 'alarm' ? <AlarmClock size={22} /> : mode === 'azan' ? <Volume2 size={22} /> : mode === 'notify' ? <BellRing size={22} /> : <BellOff size={22} />}</span>
     </button>
   )
 }

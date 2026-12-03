@@ -21,7 +21,9 @@ import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
-import com.prayertimesasia.core.nextAlertMode
+import com.prayertimesasia.core.Rugs
+import com.prayertimesasia.core.nextAlertChoice
+import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.withAlertMode
 import com.prayertimesasia.core.withFridayMode
 import com.prayertimesasia.core.PrayerDay
@@ -36,6 +38,8 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
+import com.prayertimesasia.app.ui.components.word
+import com.prayertimesasia.app.alarms.Notifications
 
 enum class Tab { PRAYER, QIBLA, FALAK, MASJID, SETTINGS }
 
@@ -44,6 +48,8 @@ interface Permissions {
     suspend fun notifications(): Boolean
     suspend fun location(): Boolean
     suspend fun camera(): Boolean
+    /** "Allow all the time" location, for Follow me when I travel. */
+    suspend fun backgroundLocation(): Boolean
 }
 
 /**
@@ -73,8 +79,15 @@ class AppState(
      */
     var gpsPlace by mutableStateOf<Place?>(if (sideEffects) store?.lastGpsPlace() else null)
         private set
+    /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
+    var cityNotice by mutableStateOf<String?>(null)
+        private set
+    private var noticeBase: Place? = if (initialPrefs.useGPS) gpsPlace else initialPrefs.manualPlace
     /** A fresh fix has arrived since the app started (until then the place is the last saved one). */
     var hasFreshFix by mutableStateOf(false)
+        private set
+    /** Counts up each time the Fajr alert is switched on, so the Prayer screen can say a warm word (a little surprise). */
+    var fajrSetCount by mutableStateOf(0)
         private set
 
     /** Showing the last known place while the phone checks where it is now. */
@@ -86,6 +99,8 @@ class AppState(
         get() = tab
         set(value) { tab = value; usageScreen(value) }
     var showJourney by mutableStateOf(false)
+    /** The Prayer screen tip asks the root view to open the quick guide. */
+    var showTourRequest by mutableStateOf(false)
     var showTracker by mutableStateOf(false)
     var showRamadan by mutableStateOf(false)
     /** Alerts and alarms (the alarm clock on the Prayer screen, Settings, or holding a bell). */
@@ -148,13 +163,31 @@ class AppState(
         if (!old.hasOnboarded && new.hasOnboarded && !new.useGPS) askNotificationsOnce()
     }
 
+    /** The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today. */
+    val tourTipDue: Boolean get() {
+        val p = prefs
+        if (!p.hasOnboarded || p.guideShown == true) return false
+        val today = LocalDate.now().toString()
+        val days = if (p.tourTipDay == today) p.tourTipDays else p.tourTipDays + 1
+        return days <= 3 && p.tourTipClosedDay != today
+    }
+
+    /** Called when the tip is on screen: counts today once. */
+    fun countTourTip() {
+        val today = LocalDate.now().toString()
+        if (prefs.tourTipDay == today) return
+        update { it.copy(tourTipDays = it.tourTipDays + 1, tourTipDay = today) }
+    }
+
+    fun closeTourTip() = update { it.copy(tourTipClosedDay = LocalDate.now().toString()) }
+
     private fun preferencesChanged(old: Preferences) {
         if (!sideEffects) return
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
-        val a = prefs.copy(prayedLog = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        val b = old.copy(prayedLog = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
         if (a == b) return
         refreshOfficialTimetable()
@@ -177,6 +210,45 @@ class AppState(
 
     /** The sky right now, shared by every tab. */
     val skyNow: SkyColors get() = resolver.day(now)?.let { SkyColors.at(now, it) } ?: SkyColors.night
+
+    // MARK: Follow me when I travel
+
+    init { if (sideEffects) applyFollowing() }
+
+    /** Watches for big moves when the switch is on and the phone allows it; stops otherwise. */
+    fun applyFollowing() {
+        if (prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
+        else location.stopFollowing()
+    }
+
+    /** The Settings switch. Turning on asks for location, then for "Allow all the time". */
+    fun setFollowTravel(on: Boolean) {
+        scope.launch {
+            if (on) {
+                if (!location.hasPermission && permissions?.location() != true) return@launch
+                if (!location.hasBackgroundPermission) permissions?.backgroundLocation()
+            }
+            update { it.copy(followTravel = on) }
+            applyFollowing()
+        }
+    }
+
+    /** A big move while the app is closed: work out the place, move alarms and widgets, say hello in a new country. */
+    suspend fun onBackgroundLocation(fix: Location) {
+        if (!prefs.followTravel || !prefs.useGPS) return
+        val countryBefore = prefs.lastCountryCode
+        val place = location.place(fix)
+        hasFreshFix = true
+        val previous = gpsPlace
+        if (previous == null || !previous.isNear(place) || previous.name != place.name) adoptGps(place)
+        rescheduleAlerts()
+        val code = place.countryCode
+        if (code != null && countryBefore != null && code != countryBefore && place.name != "Current location") {
+            val name = place.countryName ?: place.name
+            Notifications.post(context, "travel-welcome", context.word(R.string.travel_welcomeTitle, "place" to name),
+                context.word(R.string.travel_welcomeBody, "place" to name), AlarmScheduler.Kind.EARLY)
+        }
+    }
 
     // MARK: Places
 
@@ -202,6 +274,8 @@ class AppState(
     }
 
     fun choose(place: Place) {
+        noticeBase = place
+        cityNotice = null
         update { p ->
             p.copy(
                 manualPlace = place, useGPS = false,
@@ -219,6 +293,31 @@ class AppState(
             if (granted) location.refresh { onLocation(it) }
         }
         gpsPlace?.let { arrived(it) }
+    }
+
+    /** "Check my location again" and pull down to refresh: ask afresh, not from a saved answer. */
+    fun recheckLocation() {
+        if (!sideEffects || !location.hasPermission) return
+        location.refresh { onLocation(it) }
+    }
+
+    fun dismissCityNotice() { cityNotice = null }
+
+    /** One quiet line when the city changes, also inside the same country. */
+    private fun noticeCityChange(place: Place) {
+        if (place.name == "Current location") return
+        val before = noticeBase
+        noticeBase = place
+        if (before == null || before.name == "Current location") return
+        if (before.name == place.name && before.isNear(place)) return
+        cityNotice = place.name
+    }
+
+    /** Does the local authority publish today's Hijri date? Then there is nothing to correct by hand. */
+    fun hijriIsPublished(): Boolean {
+        val authority = resolver.communityAuthority ?: return false
+        return com.prayertimesasia.core.Season.publishedHijri(
+            java.time.LocalDate.now(resolver.zone), directories.calendar.monthStarts, authority) != null
     }
 
     fun refreshLocation() {
@@ -258,6 +357,7 @@ class AppState(
 
     /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
     private fun arrived(place: Place) {
+        noticeCityChange(place)
         update { prev ->
             var p = prev
             if (p.home == null && place.countryCode != null && place.name != "Current location") p = p.copy(home = place)
@@ -275,13 +375,45 @@ class AppState(
 
     // MARK: Tracker
 
-    fun togglePrayed(prayer: Prayer, on: Instant) = update { p ->
+    /** A tap ticks a prayer as prayed on time, or takes the tick away (made up or not). */
+    fun togglePrayed(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = false)
+
+    /** Press and hold: ticks a prayer as made up (qada). On a made up prayer it takes the tick away. */
+    fun toggleMadeUp(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = true)
+
+    private fun setPrayed(prayer: Prayer, on: Instant, madeUp: Boolean) = update { p ->
         val key = resolver.dayKey(on)
-        val set = (p.prayedLog[key] ?: emptySet()).let { if (prayer in it) it - prayer else it + prayer }
+        val ticked = (p.prayedLog[key] ?: emptySet())
+        val wasMadeUp = prayer in (p.madeUpLog[key] ?: emptySet())
+        // Tap on a ticked prayer unticks it. Hold on a made up prayer unticks it. Hold on an on time tick turns it into made up.
+        val remove = prayer in ticked && (!madeUp || wasMadeUp)
+        val set = if (remove) ticked - prayer else ticked + prayer
+        val made = (p.madeUpLog[key] ?: emptySet()).let { if (remove || !madeUp) it - prayer else it + prayer }
         var log = if (set.isEmpty()) p.prayedLog - key else p.prayedLog + (key to set)
-        // Keep about a year of history.
-        if (log.size > 400) log = log - log.keys.min()
-        p.copy(prayedLog = log)
+        var madeLog = if (made.isEmpty()) p.madeUpLog - key else p.madeUpLog + (key to made)
+        var archived = p.rugArchived
+        // Keep about a year of history. Threads of days that fall off the end move to the archive, so the collection never shrinks.
+        while (log.size > 400) {
+            val oldest = log.keys.min()
+            if (oldest !in p.excusedDays) archived += Rugs.dayThreads(log[oldest].orEmpty().count { it in Prayer.obligatory }, false)
+            log = log - oldest
+            madeLog = madeLog - oldest
+        }
+        p.copy(prayedLog = log, madeUpLog = madeLog, rugArchived = archived)
+    }
+
+    /** Pick the Ramadan rug to work toward. Locked from the 21st night, and once one is earned. */
+    fun pickRamadanRug(rugId: String) = update { p ->
+        val r = resolver.ramadanRug(now) ?: return@update p
+        if (!r.canPick || r.earned != null) return@update p
+        p.copy(ramadanPicks = p.ramadanPicks + (r.year to rugId))
+    }
+
+    /** On the last day of Ramadan the picked rug is added to the collection if enough days counted. Safe to call any time. */
+    fun settleRamadanRug() = update { p ->
+        val r = resolver.ramadanRug(now) ?: return@update p
+        val grant = Rugs.grant(r) ?: return@update p
+        p.copy(ramadanEarned = p.ramadanEarned + (r.year to grant))
     }
 
     /** Pause for haid, nifas or illness: today and every day until it's ended count as excused, so the streak waits.
@@ -377,6 +509,13 @@ class AppState(
     fun setAwayMinutes(prayer: com.prayertimesasia.core.Prayer, minutes: Int) =
         update { it.copy(awayMinutes = it.awayMinutes + (prayer.raw to minutes)) }
 
+    fun setEndMinutes(prayer: com.prayertimesasia.core.Prayer, minutes: Int) {
+        scope.launch {
+            if (minutes > 0 && permissions?.notifications() == false) return@launch
+            update { it.copy(endMinutes = it.endMinutes + (prayer.raw to minutes)) }
+        }
+    }
+
     /** The Subuh alarm: asks for notification permission first (the alarm rings as one). */
     fun setWakeUp(timing: com.prayertimesasia.core.WakeUpTiming) {
         scope.launch {
@@ -447,8 +586,23 @@ class AppState(
         }
     }
 
+    /** Azan, Notification, Alarm or Off for one prayer (Alerts and alarms). Asks for permission when something turns on. */
+    fun setAlertChoice(prayer: Prayer, choice: com.prayertimesasia.core.AlertChoice) {
+        if (prayer == Prayer.FAJR && choice != com.prayertimesasia.core.AlertChoice.OFF && prefs.littleSurprises) fajrSetCount++
+        if (choice == com.prayertimesasia.core.AlertChoice.OFF) {
+            stopRinging()
+            update { it.withAlertChoice(choice, prayer) }
+            return
+        }
+        scope.launch {
+            permissions?.notifications()
+            update { it.withAlertChoice(choice, prayer) }
+        }
+    }
+
     /** Off, Notify or Alarm for one prayer (Alerts and alarms). Asks for permission when something turns on. */
     fun setAlertMode(prayer: Prayer, mode: com.prayertimesasia.core.AlertMode) {
+        if (prayer == Prayer.FAJR && mode != com.prayertimesasia.core.AlertMode.OFF && prefs.littleSurprises) fajrSetCount++
         if (mode == com.prayertimesasia.core.AlertMode.OFF) {
             stopRinging()
             update { it.withAlertMode(mode, prayer) }
@@ -490,7 +644,7 @@ class AppState(
     }
 
     /** The bell on the Prayer screen: Off, then Notify, then Alarm. */
-    fun cycleAlert(prayer: Prayer) = setAlertMode(prayer, prefs.nextAlertMode(prayer))
+    fun cycleAlert(prayer: Prayer) = setAlertChoice(prayer, prefs.nextAlertChoice(prayer, com.prayertimesasia.app.alarms.Azan.isAvailable(context)))
 
     /** Off, Notify or Alarm for Leave for Jumaat. */
     fun setFridayMode(mode: com.prayertimesasia.core.AlertMode) {

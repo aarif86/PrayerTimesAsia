@@ -529,6 +529,14 @@
 html[data-large-text] #app { zoom: 1.2; }
 /* Big and Simple is already sized for older eyes: Large text adds only a little (net 1.1), so the rows are not squeezed. */
 html[data-large-text] .today.style-simple { zoom: 0.9167; }
+/* Very narrow screens (foldable cover screens, small old phones): big text would push names over times and cut off the menu button, so keep the layout at normal scale and only nudge the names. */
+@media (max-width: 340px) {
+  html[data-large-text] #app { zoom: 1; }
+  html[data-large-text] .today.style-simple { zoom: 1; }
+  html[data-large-text] #app .pname { font-size: 17px; }
+  html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
+}
 
 /* Prayer colours as words: on light skies the pale tints are deepened (same hue)
    so "NOW", the current prayer's name and "in 5m" read at about 5 to 1. */
@@ -917,7 +925,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12 .prayed-time { font-size: 13px; font-weight: 500; opacity: 1; color: var(--fg2); margin-left: 0; }
 .v12 .prayer-list.slim .prayer-row .bell { width: 48px; height: 48px; }
 .v12 .prayer-row .bell svg { width: 22px; height: 22px; opacity: 0.8 !important; }
-.v12 .prayer-row .bell-off, .v12 .prayer-row .bell-notify { color: var(--fg3); }
+.v12 .prayer-row .bell-off, .v12 .prayer-row .bell-notify, .v12 .prayer-row .bell-azan { color: var(--fg3); }
 .v12 .prayer-row .bell-alarm { color: var(--accent); }
 .v12 .prayer-row .bell-alarm svg { opacity: 1 !important; }
 .v12 .prayer-list.slim .blessed-row { min-height: 54px; padding: 4px 4px 4px 28px; border-bottom: 1px solid var(--hair); opacity: 1 !important; color: var(--fg2); }
@@ -927,7 +935,8 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12 .more-link { display: flex; justify-content: center; align-items: center; gap: 4px; width: 100%; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); }
 .v12 .syuruk-hadith { padding: 0 12px 8px; }
 .v12 .source-line { align-self: center; font-size: 15px; color: var(--fg3); text-align: center; min-height: 44px; margin-top: -8px; }
-.v12 .source-line b { color: var(--accent); font-weight: 700; }
+.v12 .source-line { color: var(--fg2); }
+.v12 .source-line .nudge-note { display: block; font-size: 13px; color: var(--accent); font-weight: 600; }
 /* Tab bar: the current tab in the accent colour */
 .tabbar button { color: var(--fg2); }
 .tabbar button[aria-current="page"] { background: none; color: var(--accent); font-weight: 700; }
@@ -1219,7 +1228,7 @@ html[data-large-text] .pname { font-size: 20px; }
 :root[data-theme="light"] .m-sunPath .m-deco { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 390 34%27%3E%3Cpath d=%27M-10 32 Q195 -18 400 32%27 fill=%27none%27 stroke=%27%23C9622A%27 stroke-opacity=%27.6%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%27195%27 cy=%277%27 r=%276%27 fill=%27%23C9622A%27/%3E%3C/svg%3E"); }
 .m-bands .m-deco { height: 8px; margin: 0 calc(-1 * var(--gutter)) 12px; border: 0; border-radius: 0; background-size: auto;
   background-image: linear-gradient(90deg, #3a6f63 0 16.66%, #8a9a52 0 33.33%, #ab8d3a 0 50%, #cd7d38 0 66.66%, #d3705c 0 83.33%, #c9565d 0); }
-.m-simple .m-deco { display: none; }
+.m-simple .m-deco, .m-centre .m-deco { display: none; }
 .m-gold .m-deco { height: 1px; border: 0; border-radius: 0; background: var(--s-ac); background-image: none; opacity: .7; margin: 0 0 12px; }
 .m-bands .masjid-page { background: var(--m-bg); border-radius: 0; margin-top: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .m-bands .m-grab { display: none; }
@@ -1410,3 +1419,86 @@ html[data-large-text] .pname { font-size: 20px; }
 .falak-meteor { stroke-dasharray: 40; animation: falak-meteor 1.2s ease-out 1 forwards; }
 @keyframes falak-meteor { from { stroke-dashoffset: 40; opacity: 1; } to { stroke-dashoffset: -40; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .falak-meteor { animation: none; opacity: 0; } }
+
+/* ---------- Little surprises (Settings, "Little surprises", can switch them all off) ---------- */
+/* Qibla found: the dial gives one soft gold pulse and one quiet line fades in. */
+.q-locked .q-dial { animation: egg-pulse 1.6s ease-out 1; }
+.q-lock-line { text-align: center; margin: 10px 24px 0; font-size: 15px; color: var(--gold-text); opacity: 0; animation: egg-fade 1.2s ease-out .5s forwards; }
+@keyframes egg-pulse { 0% { filter: drop-shadow(0 0 0 rgba(255, 214, 128, 0)); } 40% { filter: drop-shadow(0 0 22px rgba(255, 214, 128, .75)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 214, 128, 0)); } }
+@keyframes egg-fade { to { opacity: 1; } }
+/* Maghrib in Ramadan, the first twenty minutes: the dial turns warm, like the sky at iftar. */
+.egg-iftar { border-radius: 50%; animation: egg-warm 4s ease-in-out infinite alternate; filter: sepia(.35) saturate(1.3) drop-shadow(0 0 18px rgba(255, 170, 90, .45)); }
+@keyframes egg-warm { from { filter: sepia(.25) saturate(1.2) drop-shadow(0 0 10px rgba(255, 170, 90, .3)); } to { filter: sepia(.4) saturate(1.4) drop-shadow(0 0 24px rgba(255, 170, 90, .55)); } }
+@media (prefers-reduced-motion: reduce) {
+  .q-locked .q-dial { animation: none; filter: drop-shadow(0 0 12px rgba(255, 214, 128, .5)); }
+  .q-lock-line { animation: none; opacity: 1; }
+  .egg-iftar { animation: none; }
+}
+.egg-jumuah { text-align: center; margin: 6px 24px 0; font-size: 14px; opacity: .8; color: var(--gold-text); }
+
+/* Alerts list: one button per prayer opens the pick sheet (same as the iPhone) */
+.mode-pick { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--fill); }
+.mode-block .mode-row { flex-wrap: nowrap; }
+.mode-block .mode-row .mode-row-name { flex: 1 1 auto; }
+.choice-backdrop { z-index: 70; }
+.choice-sheet { padding-bottom: calc(var(--safe-bottom) + 16px); }
+.choice-sheet-head { text-align: center; padding: 10px 0 8px; display: flex; flex-direction: column; gap: 2px; }
+.choice-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.choice-radio { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; min-height: 56px; }
+.choice-radio .label { display: flex; flex-direction: column; gap: 2px; }
+.choice-radio .label b { font-weight: 600; }
+.choice-dot { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--fg3); box-sizing: border-box; }
+.choice-radio.on .choice-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
+.choice-done { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; font-size: 17px; font-weight: 600; background: var(--accent); color: var(--on-accent); }
+.m-bands .mode-pick, .m-bands .choice-done { border-radius: 0; }
+
+/* Wrong city and Hijri fix (quiet line and link) */
+.city-notice { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--stroke); font-size: 14px; color: var(--fg2); animation: city-notice-fade 10s ease forwards; }
+.city-notice .text { flex: 1; min-height: 44px; text-align: left; color: inherit; font: inherit; }
+.city-notice .x { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg2); }
+@keyframes city-notice-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .city-notice { animation: none; } }
+
+/* ---------- Looks at the top of Settings: pictures of each look, Light/Dark/Auto beside the title ---------- */
+.look-strip { margin: 6px 0 18px; }
+.look-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.look-strip-head .group-title { margin: 0; padding: 0; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.look-strip-head .segmented { flex: none; }
+.look-strip-head .segmented button { padding: 5px 11px; font-size: 13px; }
+.look-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: -16px; padding: 3px 16px 2px 3px; margin-left: -3px; }
+.look-row::-webkit-scrollbar { display: none; }
+.look-tile { flex: none; width: 132px; scroll-snap-align: start; text-align: left; color: var(--s-tx, var(--fg)); }
+.look-pic { position: relative; display: block; aspect-ratio: 390 / 560; border-radius: 14px; background-size: cover; background-position: top; border: 3px solid transparent; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.look-tile[aria-checked="true"] .look-pic { border-color: var(--accent); }
+.look-name { display: block; margin: 5px 3px 0; font-size: 13px; font-weight: 700; line-height: 1.15; }
+.look-tick { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.look-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+
+/* ---------- Top bar: place chip, alarm and prayer tracker. The chip shrinks (name ends with ...) so both circles always stay. ---------- */
+.top-bar .place-chip { min-width: 0; flex: 0 1 auto; }
+.top-bar .round-btn { flex: none; }
+.top-bar .round-btn.lit, .v12 .top-bar .round-btn.lit { color: var(--accent); border: 2.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); box-sizing: border-box; }
+.streak-btn { position: relative; }
+.top-bar .streak-btn svg.ring, .v12 .top-bar .streak-btn svg.ring { position: absolute; left: -1px; top: -1px; width: 44px; height: 44px; }
+.streak-btn .ring path { stroke: currentColor; opacity: 0.42; }
+.streak-btn .ring path.on { stroke: var(--accent); opacity: 1; }
+.top-bar .streak-btn svg.tick, .v12 .top-bar .streak-btn svg.tick { width: 18px; height: 18px; position: relative; }
+.streak-btn.done svg.tick { color: var(--accent); }
+
+/* Tracker switched off: a faint dashed ring that still opens the tracker, so a new user can find it and turn it on. */
+.streak-btn.off .ring path { stroke-dasharray: 3 5 !important; stroke-dashoffset: 0 !important; opacity: 0.55; }
+.streak-btn.off svg.tick { opacity: 0.45; }
+.tracker-off { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 18px; }
+.tracker-off p { margin: 0; line-height: 1.45; }
+/* The quiet way back to the website, under the card of the day (browser only). */
+.site-line { display: block; text-align: center; margin: 10px 0 4px; font-size: 14px; font-weight: 600; color: var(--fg); opacity: 0.6; text-decoration: none; }
+.site-line:hover { opacity: 0.9; }
+.rug-pitch { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rug-pitch p { margin: 0; line-height: 1.45; }
+.rug-pitch-title { font-size: 22px; }
+.rug-pitch-stage { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.rug-pitch-next { display: flex; flex-direction: column; gap: 8px; }
+.rug-sample .rug-woven { transition: clip-path 2.4s cubic-bezier(.3,.6,.2,1); }
+.rug-sample .rug-weft { transition: bottom 2.4s cubic-bezier(.3,.6,.2,1); }
+@media (prefers-reduced-motion: reduce) { .rug-sample .rug-woven, .rug-sample .rug-weft { transition: none; } }
+.tracker-off .pill-btn { justify-content: center; }

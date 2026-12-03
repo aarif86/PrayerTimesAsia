@@ -21,6 +21,48 @@ enum class AlertMode(val word: String, val help: String) {
     }
 }
 
+/**
+ * The three words people see, plus Off: Azan, Notification, Alarm. Azan and Notification are both
+ * a notification at prayer time, one with the call to prayer and one quiet. Same rules as web
+ * AlertChoice and iPhone AlertChoice. Nothing new is saved except quietPrayers.
+ */
+enum class AlertChoice(val word: String) {
+    AZAN("Azan"), NOTIFY("Notification"), ALARM("Alarm"), OFF("Off");
+
+    companion object {
+        /** Syuruk only says Subuh has ended, so it has no azan and no alarm. Azan is for the five prayers. */
+        fun choices(prayer: Prayer, azanAvailable: Boolean = true): List<AlertChoice> =
+            if (prayer == Prayer.SUNRISE) listOf(NOTIFY, OFF) else (if (azanAvailable) listOf(AZAN) else emptyList()) + listOf(NOTIFY, ALARM, OFF)
+    }
+}
+
+/** Does this prayer's notification play the azan? Needs the azan switch on and the prayer not kept quiet. */
+fun Preferences.azanPlays(prayer: Prayer): Boolean = azanSound && prayer != Prayer.SUNRISE && prayer !in quietPrayers
+
+fun Preferences.alertChoice(prayer: Prayer, azanAvailable: Boolean = true): AlertChoice = when (alertMode(prayer)) {
+    AlertMode.OFF -> AlertChoice.OFF
+    AlertMode.ALARM -> AlertChoice.ALARM
+    AlertMode.NOTIFY -> if (azanPlays(prayer) && azanAvailable) AlertChoice.AZAN else AlertChoice.NOTIFY
+}
+
+/** Azan, Notification, Alarm or Off for one prayer. Azan and Notification change only this prayer. */
+fun Preferences.withAlertChoice(choice: AlertChoice, prayer: Prayer): Preferences = when (choice) {
+    AlertChoice.OFF -> withAlertMode(AlertMode.OFF, prayer)
+    AlertChoice.ALARM -> withAlertMode(AlertMode.ALARM, prayer)
+    AlertChoice.NOTIFY -> withAlertMode(AlertMode.NOTIFY, prayer).let { if (it.azanSound) it.copy(quietPrayers = it.quietPrayers + prayer) else it }
+    AlertChoice.AZAN -> withAlertMode(AlertMode.NOTIFY, prayer).let {
+        // The azan was off for the whole app: turning it on must not switch it on for the other prayers.
+        if (!it.azanSound) it.copy(azanSound = true, quietPrayers = Prayer.entries.toSet() - prayer)
+        else it.copy(quietPrayers = it.quietPrayers - prayer)
+    }
+}
+
+/** The bell on the Prayer screen: Off, then Azan, Notification, Alarm, then Off again. */
+fun Preferences.nextAlertChoice(prayer: Prayer, azanAvailable: Boolean = true): AlertChoice {
+    val order = listOf(AlertChoice.OFF) + AlertChoice.choices(prayer, azanAvailable).filter { it != AlertChoice.OFF }
+    return order[(order.indexOf(alertChoice(prayer, azanAvailable)) + 1) % order.size]
+}
+
 fun Preferences.hasAlarm(prayer: Prayer): Boolean = if (prayer == Prayer.FAJR) wakeUp != null else alarm(prayer) != null
 
 /** A notification when the prayer begins. */
@@ -84,7 +126,8 @@ fun Preferences.withAllFive(level: AllLevel, early: Int?, includeFajr: Boolean =
     var p = this
     for (x in Prayer.obligatory) if (x != Prayer.FAJR || includeFajr) p = p.withAlertMode(mode, x)
     if (level == AllLevel.NOTIFY) p = p.copy(azanSound = false)
-    if (level == AllLevel.AZAN) p = p.copy(azanSound = true)
+    // A Fajr left alone keeps its own quiet choice.
+    if (level == AllLevel.AZAN) p = p.copy(azanSound = true, quietPrayers = if (includeFajr) emptySet() else p.quietPrayers.intersect(setOf(Prayer.FAJR)))
     if (early == null) return p
     // Away from home the app uses its own minutes for each prayer, so they follow the same choice.
     // A Fajr that has an alarm keeps its own (Off), so the two never ring together.

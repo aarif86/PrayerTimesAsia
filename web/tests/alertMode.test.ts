@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alertMode, allFiveNotify, applyToAllFive, notifyAllFive, fridayMode, nextAlertMode, notifies, setAlertMode, setFridayMode, setNotify, unifyAlerts, type AlertPrefs } from '../src/core/alertMode'
+import { alertChoice, azanPlays, choicesFor, nextAlertChoice, setAlertChoice, alertMode, allFiveNotify, applyToAllFive, notifyAllFive, fridayMode, nextAlertMode, notifies, setAlertMode, setFridayMode, setNotify, unifyAlerts, type AlertPrefs } from '../src/core/alertMode'
 import { DEFAULT_PREFS, decodePreferences } from '../src/services/prefs'
 
 /** A person who has not turned alerts on (before the new-install default). */
@@ -201,5 +201,60 @@ describe('Set for all prayers, away from home', () => {
     applyToAllFive(p, 'alarm', 30, true)
     expect(p.awayMinutes?.fajr).toBe(0)
     expect(p.awayMinutes?.dhuhr).toBe(30)
+  })
+})
+
+describe('Azan, Notification, Alarm per prayer', () => {
+  it('a new install plays the azan for every notified prayer', () => {
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    for (const x of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const) expect(alertChoice(p, x)).toBe('azan')
+    expect(alertChoice(p, 'sunrise')).toBe('off')
+  })
+
+  it('a quiet Subuh leaves the others on Azan, and Azan brings it back', () => {
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    setAlertChoice(p, 'fajr', 'notify')
+    expect(alertChoice(p, 'fajr')).toBe('notify')
+    expect(alertChoice(p, 'dhuhr')).toBe('azan')
+    expect(alertMode(p, 'fajr')).toBe('notify')
+    expect(azanPlays(p, 'fajr')).toBe(false)
+    setAlertChoice(p, 'fajr', 'azan')
+    expect(alertChoice(p, 'fajr')).toBe('azan')
+  })
+
+  it('with the azan off for the app, choosing Azan for one prayer does not switch it on for the rest', () => {
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    p.azanSound = false
+    setAlertChoice(p, 'asr', 'azan')
+    expect(alertChoice(p, 'asr')).toBe('azan')
+    expect(alertChoice(p, 'dhuhr')).toBe('notify')
+  })
+
+  it('Syuruk has no azan and no alarm, and Alarm and Off still work', () => {
+    expect(choicesFor('sunrise')).toEqual(['notify', 'off'])
+    expect(choicesFor('asr')).toEqual(['azan', 'notify', 'alarm', 'off'])
+    expect(choicesFor('asr', false)).toEqual(['notify', 'alarm', 'off'])
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    setAlertChoice(p, 'isha', 'alarm')
+    expect(alertChoice(p, 'isha')).toBe('alarm')
+    setAlertChoice(p, 'isha', 'off')
+    expect(alertChoice(p, 'isha')).toBe('off')
+  })
+
+  it('the bell goes Off, Azan, Notification, Alarm, Off', () => {
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    setAlertChoice(p, 'asr', 'off')
+    const seen: string[] = []
+    for (let i = 0; i < 4; i++) { const n = nextAlertChoice(p, 'asr'); seen.push(n); setAlertChoice(p, 'asr', n) }
+    expect(seen).toEqual(['azan', 'notify', 'alarm', 'off'])
+  })
+
+  it('Set for all, Short azan clears the quiet prayers except a Fajr left alone', () => {
+    const p: AlertPrefs = structuredClone(DEFAULT_PREFS)
+    p.quietPrayers = ['fajr', 'asr']
+    applyToAllFive(p, 'azan', null, false)
+    expect(p.quietPrayers).toEqual(['fajr'])
+    applyToAllFive(p, 'azan', null, true)
+    expect(p.quietPrayers).toEqual([])
   })
 })

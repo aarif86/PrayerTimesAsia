@@ -27,8 +27,51 @@ export interface AlertPrefs {
   jumuahReminderMinutes: number
   jumuahLeaveAlarm: boolean
   azanSound?: boolean
+  /** Prayers whose notification stays quiet (a Notification, not the Azan) while the azan is on for the others. */
+  quietPrayers?: Prayer[]
   awayMinutes?: Record<string, number>
 }
+
+/**
+ * The three words people see, plus Off: Azan, Notification, Alarm. Azan and Notification are
+ * both a notification at prayer time, one with the call to prayer and one quiet. Same rules as
+ * ios AlertChoice. Nothing new is saved except quietPrayers (the prayers kept quiet).
+ */
+export type AlertChoice = 'azan' | 'notify' | 'alarm' | 'off'
+
+/** Syuruk only says Subuh has ended, so it has no azan and no alarm. Azan is for the five prayers. */
+export function choicesFor(prayer: Prayer, azanAvailable = true): AlertChoice[] {
+  if (prayer === 'sunrise') return ['notify', 'off']
+  return [...(azanAvailable ? ['azan' as const] : []), 'notify', 'alarm', 'off']
+}
+
+/** Does this prayer's notification play the azan? Needs the azan switch on and the prayer not kept quiet. */
+export function azanPlays(p: AlertPrefs, prayer: Prayer): boolean {
+  return !!p.azanSound && prayer !== 'sunrise' && !(p.quietPrayers ?? []).includes(prayer)
+}
+
+export function alertChoice(p: AlertPrefs, prayer: Prayer, azanAvailable = true): AlertChoice {
+  const m = alertMode(p, prayer)
+  if (m !== 'notify') return m
+  return azanPlays(p, prayer) && azanAvailable ? 'azan' : 'notify'
+}
+
+/** Azan, Notification, Alarm or Off for one prayer. Azan and Notification change only this prayer. */
+export function setAlertChoice(p: AlertPrefs, prayer: Prayer, choice: AlertChoice): void {
+  if (choice === 'off' || choice === 'alarm') { setAlertMode(p, prayer, choice); return }
+  setAlertMode(p, prayer, 'notify')
+  const quiet = new Set(p.quietPrayers ?? [])
+  if (choice === 'notify') {
+    if (p.azanSound) quiet.add(prayer)
+  } else {
+    // The azan was off for the whole app: turning it on must not switch it on for the other prayers.
+    if (!p.azanSound) { for (const x of PRAYER_LIST) quiet.add(x); p.azanSound = true }
+    quiet.delete(prayer)
+  }
+  p.quietPrayers = PRAYER_LIST.filter((x) => quiet.has(x))
+}
+
+const PRAYER_LIST: Prayer[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']
 
 /** Syuruk is only a note that Subuh has ended: no alarm for it. */
 export function modesFor(prayer: Prayer): AlertMode[] {
@@ -122,7 +165,8 @@ export function applyToAllFive(p: AlertPrefs, level: AllLevel, early: number | n
     setAlertMode(p, x, level === 'azan' ? 'notify' : level)
   }
   if (level === 'notify') p.azanSound = false
-  if (level === 'azan') p.azanSound = true
+  // A Fajr left alone keeps its own quiet choice.
+  if (level === 'azan') { p.azanSound = true; p.quietPrayers = includeFajr ? [] : (p.quietPrayers ?? []).filter((x) => x === 'fajr') }
   if (early !== null) {
     p.reminderMinutesBefore = early
     // Away from home the app uses its own minutes for each prayer, so they follow the same choice.
@@ -135,6 +179,12 @@ export function applyToAllFive(p: AlertPrefs, level: AllLevel, early: number | n
     }
     p.awayMinutes = next
   }
+}
+
+/** The bell on the Prayer screen: Off, then Azan, Notification, Alarm, then Off again. */
+export function nextAlertChoice(p: AlertPrefs, prayer: Prayer, azanAvailable = true): AlertChoice {
+  const order: AlertChoice[] = ['off', ...choicesFor(prayer, azanAvailable).filter((c) => c !== 'off')]
+  return order[(order.indexOf(alertChoice(p, prayer, azanAvailable)) + 1) % order.length]
 }
 
 /** The bell on the Prayer screen: Off, then Notify, then Alarm, then Off again. */

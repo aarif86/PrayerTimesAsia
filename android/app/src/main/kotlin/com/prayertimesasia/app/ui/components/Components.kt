@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -173,4 +174,15 @@ fun Modifier.outlinedCapsule(color: Color, fill: Color = Color.Transparent): Mod
 fun Modifier.quietClick(onClick: () -> Unit): Modifier {
     val source = remember { MutableInteractionSource() }
     return this.clickable(interactionSource = source, indication = null, onClick = onClick)
+}
+
+/**
+ * Tap ticks a prayer as prayed on time, press and hold marks it as made up (qada). No ripple. The long press is also
+ * announced to TalkBack and VoiceOver style readers through [longLabel].
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun Modifier.tickClick(longLabel: String, onLongClick: () -> Unit, onClick: () -> Unit): Modifier {
+    val source = remember { MutableInteractionSource() }
+    return this.combinedClickable(interactionSource = source, indication = null, onLongClickLabel = longLabel, onLongClick = onLongClick, onClick = onClick)
 }

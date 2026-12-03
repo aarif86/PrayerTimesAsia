@@ -5,10 +5,16 @@ import WidgetKit
 struct PrayerTimesAsiaWidgets: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
+        NowNextWidget()
+        CurrentPrayerWidget()
+        DayBarWidget()
         TimetableWidget()
+        HijriCalendarWidget()
         LockScreenWidget()
+        #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
-        #if canImport(AlarmKit)
+        #endif
+        #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
             WakeUpAlarmActivity()
         }
@@ -42,12 +48,19 @@ struct PrayerProvider: TimelineProvider {
 }
 
 extension WidgetSnapshot {
-    /// Now, every 15 minutes for 12 hours, and each prayer in between.
+    /// Now, every minute for 3 hours (the countdown is in whole minutes, like the Prayer screen),
+    /// then every 15 minutes up to 12 hours, and each prayer in between.
     static func entryDates(_ snapshot: WidgetSnapshot?, from now: Date = .now) -> [Date] {
         var dates = Set<Date>([now])
-        for i in 1...48 { dates.insert(now.addingTimeInterval(Double(i) * 900)) }
+        let minuteStart = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60)
+        for i in 0..<180 { dates.insert(minuteStart.addingTimeInterval(Double(i) * 60)) }
+        for i in 1...36 { dates.insert(minuteStart.addingTimeInterval(10_800 + Double(i) * 900)) }
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             dates.insert(item.time)
+        }
+        // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
+        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
+            for lead in [300.0, 60.0] where item.time.addingTimeInterval(-lead) > now { dates.insert(item.time.addingTimeInterval(-lead)) }
         }
         // In Ramadan, Imsak too, so the countdown turns to Berbuka right on time.
         for fast in snapshot?.fasts ?? [] where fast.imsak > now && fast.imsak < now.addingTimeInterval(43_200) {
@@ -67,8 +80,13 @@ extension WidgetSnapshot {
             for p in Prayer.allCases { times[p.rawValue] = d.time(p) }
             days.append(Day(year: d.year, month: d.month, day: d.day, times: times))
         }
-        return WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
-                              use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        var preview = WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
+                                     use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
+        // The gallery sample wears the look and Light/Dark the person picked in the app.
+        let saved = load()
+        preview.style = saved?.style
+        preview.appearance = saved?.appearance
+        return preview
     }
 }
 
@@ -80,7 +98,7 @@ struct NextPrayerWidget: Widget {
             NextPrayerView(entry: entry)
         }
         .configurationDisplayName("Next prayer")
-        .description("Countdown to the next prayer, under your Living Sky.")
+        .description("The next prayer and how long to wait.")
         // Large too, so "Large" shows when someone touches and holds this widget to
         // resize it (it opens the full timetable, in the Prayer screen's look).
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
@@ -97,8 +115,9 @@ struct NextPrayerView: View {
             // The big size is the whole day, the same card as "Today's timetable" in the app's own look.
             let style = WidgetStyleChoice.app.resolved(entry.snapshot)
             AnyView(TimetableCard(snapshot: entry.snapshot, date: entry.date, style: style))
+                .widgetScheme(entry.snapshot)
                 .containerBackground(for: .widget) {
-                    TimetableCard.background(entry.snapshot, at: entry.date, style: style)
+                    TimetableCard.background(entry.snapshot, at: entry.date, style: style).widgetScheme(entry.snapshot)
                 }
         } else {
             smallOrMedium
@@ -111,12 +130,16 @@ struct NextPrayerView: View {
                 let style = WidgetStyleChoice.app.resolved(s)
                 let head = Self.headline(s, next: next, date: entry.date)
                 AnyView(content(s, head: head, style: style))
+                    .widgetScheme(s)
                     .containerBackground(for: .widget) {
-                        if style.look == .bands && family == .systemSmall {
-                            BandsPalette.color(head.prayer)
-                        } else {
-                            TimetableCard.background(s, at: entry.date, style: style)
+                        Group {
+                            if style.look == .bands && family == .systemSmall {
+                                BandsPalette.color(head.prayer)
+                            } else {
+                                TimetableCard.background(s, at: entry.date, style: style)
+                            }
                         }
+                        .widgetScheme(s)
                     }
             } else {
                 Text(W("widget.setLocation"))
@@ -186,7 +209,7 @@ struct LockScreenWidget: Widget {
             LockScreenView(entry: entry)
                 .containerBackground(for: .widget) { Color.clear }
         }
-        .configurationDisplayName("Next prayer")
+        .configurationDisplayName("Next prayer on Lock Screen")
         .description("The next prayer on your Lock Screen.")
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
@@ -214,7 +237,7 @@ struct LockScreenView: View {
                             .minimumScaleFactor(0.6)
                             // The circle drops AM and PM to fit; VoiceOver says the name and the full time.
                             .accessibilityLabel("\(name), \(s.format(next.time))")
-                        Text(timerInterval: entry.date...max(entry.date, next.time), countsDown: true)
+                        WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                             .font(.system(size: 10, weight: .medium, design: .rounded)).monospacedDigit()
                             .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.6)
@@ -225,7 +248,7 @@ struct LockScreenView: View {
                 }
             case .accessoryInline:
                 Label {
-                    Text("\(name) \(shortTime) · ") + Text(timerInterval: entry.date...max(entry.date, next.time), countsDown: true)
+                    Text("\(name) \(shortTime) · ") + WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                 } icon: {
                     Image(systemName: next.symbol)
                 }
@@ -233,7 +256,7 @@ struct LockScreenView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Label(name, systemImage: next.symbol).font(.headline)
                     Text(s.format(next.time)).font(.system(.body, design: .rounded).weight(.semibold))
-                    Text(timerInterval: entry.date...max(entry.date, next.time), countsDown: true)
+                    WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
                         .font(.caption.monospacedDigit())
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
