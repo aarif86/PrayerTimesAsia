@@ -49,7 +49,8 @@ final class SunnahTests: XCTestCase {
     func testHadithSources() {
         XCTAssertEqual(Sunnah.hadith(for: .fajr).ref, "Sahih Muslim 725a")
         for p in [Prayer.dhuhr, .maghrib, .isha] { XCTAssertTrue(Sunnah.hadith(for: p).ref.contains("Sahih al-Bukhari 1180")) }
-        XCTAssertNotNil(Sunnah.fajrHadith.arabic.range(of: "[\u{0600}-\u{06FF}]", options: .regularExpression))
+        XCTAssertTrue(Sunnah.fajrHadith.arabic.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) })
+        XCTAssertTrue(Sunnah.tenHadith.arabic.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) })
     }
 
     func testWordsInThreeLanguages() {
