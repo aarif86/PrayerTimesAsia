@@ -743,6 +743,11 @@ private struct TrackerPage: View {
                 Text(W("settings.trackerFootPhone")
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
+            Section {
+                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
+            } footer: {
+                Text(W("settings.showSunnahSub"))
+            }
         }
         .settingsPage(W("settings.trackerOn"))
     }
