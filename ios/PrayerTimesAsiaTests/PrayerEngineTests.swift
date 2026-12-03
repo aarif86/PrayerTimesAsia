@@ -117,6 +117,8 @@ final class PrayerEngineTests: XCTestCase {
         XCTAssertEqual(AsiaRegions.profile(for: "SA")?.source, .authority)
         XCTAssertEqual(AsiaRegions.profile(for: "TR")?.asr, .standard) // Diyanet's Ikindi is one shadow length
         XCTAssertEqual(AsiaRegions.profile(for: "GB")?.method.id, "moonsighting")
+        XCTAssertEqual(AsiaRegions.profile(for: "ZA")?.source, .authority)
+        XCTAssertEqual(AsiaRegions.profile(for: "ZA")?.method.id, "mwl")
         XCTAssertEqual(AsiaRegions.countryCode(forTimeZone: "Europe/Paris"), "FR")
         for profile in AsiaRegions.profiles {
             for (pinned, short) in [(false, false), (true, false), (false, true), (true, true)] {

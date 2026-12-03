@@ -2549,8 +2549,9 @@
    "method": "mwl",
    "asr": "standard",
    "naming": "international",
-   "source": "standard",
-   "note": "South African masjids and the Muslim Judicial Council publish local timetables, which the app cannot read yet, so it uses the Muslim World League method.",
+   "source": "authority",
+   "authority": "the Muslim Judicial Council",
+   "note": "South African masjids follow regional bodies. The Muslim Judicial Council in Cape Town publishes its times with the Muslim World League method, which the app uses. Many masjids in KwaZulu-Natal and Gauteng follow Jamiatul Ulama timetables with Hanafi Asr, which you can choose in Settings.",
    "highLatitude": "angle",
    "zones": [
     "Africa/Johannesburg"
@@ -2574,7 +2575,8 @@
      -29.8587,
      31.0218
     ]
-   ]
+   ],
+   "authorityUrl": "https://mjc.org.za/salaah-times/"
   },
   {
    "code": "US",

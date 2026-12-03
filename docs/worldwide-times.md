@@ -140,7 +140,7 @@ A nearby masjid's own timetable (data/mosques.json) still comes before all of th
 | Mauritius | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Seychelles | Standard method | Muslim World League | Shafi'i | method's own |  |
 | Nigeria | Standard method | Muslim World League | Shafi'i | method's own |  |
-| South Africa | Standard method | Muslim World League | Shafi'i | angle | South African masjids and the Muslim Judicial Council publish local timetables, which the app cannot read yet, so it uses the Muslim World League method. |
+| South Africa | the Muslim Judicial Council (authority's own method) | Muslim World League | Shafi'i | angle | South African masjids follow regional bodies. The Muslim Judicial Council in Cape Town publishes its times with the Muslim World League method, which the app uses. Many masjids in KwaZulu-Natal and Gauteng follow Jamiatul Ulama timetables with Hanafi Asr, which you can choose in Settings. |
 | United States | Standard method | ISNA | Shafi'i | method's own | There is no single national body. The app uses ISNA, which many North American masjids follow, and some follow the Moonsighting Committee instead. |
 | Canada | Standard method | ISNA | Shafi'i | method's own | There is no single national body. The app uses ISNA, which many North American masjids follow, and some follow the Moonsighting Committee instead. |
 | Mexico | Standard method | Muslim World League | Shafi'i | method's own |  |

@@ -17,6 +17,7 @@ describe('Countries worldwide', () => {
     expect(profileFor('TR')).toMatchObject({ methodID: 'diyanet', source: 'authority', asr: 'standard' })
     expect(profileFor('EG')).toMatchObject({ methodID: 'egyptian', source: 'authority' })
     expect(profileFor('MA')).toMatchObject({ methodID: 'morocco', source: 'authority' })
+    expect(profileFor('ZA')).toMatchObject({ methodID: 'mwl', source: 'authority', asr: 'standard' })
     expect(profileFor('SG')).toMatchObject({ methodID: 'muis', source: 'table' })
   })
 
