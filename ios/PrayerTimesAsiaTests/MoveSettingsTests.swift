@@ -108,6 +108,37 @@ final class MoveSettingsTests: XCTestCase {
         XCTAssertTrue(back.summary.contains("Your Ramadan record of fasts, Tarawih and juz"))
     }
 
+    func testSunnahSwitchAndTicksTravelApartFromThePrayers() {
+        var here = Preferences()
+        here.showSunnah = false
+        here.sunnahLog = ["2026-12-01": [.ishaAfter, .fajrBefore], "2026-12-02": []]
+        here.prayedLog = ["2026-12-01": [.fajr]]
+        let code = MovedSettings(here)
+        XCTAssertEqual(code.showSunnah, false)
+        XCTAssertEqual(code.sunnahLog, ["2026-12-01": [.fajrBefore, .ishaAfter]])
+        XCTAssertEqual(code.prayedLog, ["2026-12-01": [.fajr]])
+        var there = Preferences()
+        there.sunnahLog = ["2026-12-01": [.dhuhrAfter]]
+        let prefs = MovedSettings(code: code.code)!.applied(to: there)
+        XCTAssertFalse(prefs.showSunnah)
+        XCTAssertEqual(prefs.sunnahLog, ["2026-12-01": [.fajrBefore, .dhuhrAfter, .ishaAfter]])
+        // The five prayers never see a sunnah.
+        XCTAssertEqual(prefs.prayedLog, ["2026-12-01": [.fajr]])
+    }
+
+    func testUnknownSunnahIdsAndBadDaysAreDropped() {
+        let json = #"{"v":1,"sunnahLog":{"x":["fajr-before"],"2026-12-03":["witir","maghrib-after"]}}"#
+        let moved = try! JSONDecoder().decode(MovedSettings.self, from: Data(json.utf8))
+        var here = Preferences()
+        here.sunnahLog = ["2026-12-01": [.fajrBefore]]
+        XCTAssertEqual(moved.applied(to: here).sunnahLog, ["2026-12-01": [.fajrBefore], "2026-12-03": [.maghribAfter]])
+        // A plain code leaves the ticks here and turns the line back on (its default).
+        here.showSunnah = false
+        let plain = MovedSettings().applied(to: here)
+        XCTAssertEqual(plain.sunnahLog, ["2026-12-01": [.fajrBefore]])
+        XCTAssertTrue(plain.showSunnah)
+    }
+
     func testRamadanRecordIsAdded() {
         var here = Preferences()
         here.fastLog = ["2026-02-18": .sick, "2025-03-01": .fasted]
