@@ -1302,6 +1302,7 @@ private struct CheckPhonePage: View {
     @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @State private var notifications: UNAuthorizationStatus = .notDetermined
     @State private var timeSensitive: UNNotificationSetting = .notSupported
     @State private var alarms: AlarmAccess = .unknown
@@ -1309,58 +1310,27 @@ private struct CheckPhonePage: View {
     enum AlarmAccess { case unknown, allowed, denied, notAsked, oldIOS }
 
     var body: some View {
-        let friday = Prayer.dhuhr.name(model.naming, isFriday: true)
-        let notifyCount = Prayer.obligatory.filter { model.prefs.alertMode($0) == .notify }.count
+        let items = glanceItems()
+        let fixes = items.filter { !$0.ok }
+        let fine = items.filter { $0.ok }
         Form {
             Section {
                 TestStep()
             }.lookRows(look)
-            if NotificationScheduler.plannedUntil != nil {
-                Section { RunwayRow() }.lookRows(look)
-            }
             Section {
-                switch notifications {
-                case .authorized, .provisional, .ephemeral:
-                    CheckRow(ok: true, title: W("alerts.allowed"))
-                case .denied:
-                    CheckRow(ok: false, title: W("phone.alerts.notificationsOff"), detail: W("phone.alerts.turnOnIn"),
-                             button: W("phone.alerts.openSettings")) { openSettings() }
-                default:
-                    CheckRow(ok: false, title: W("alerts.notAllowedYet"), button: W("alerts.allowButton")) {
-                        Task { await askForAlerts(); await refresh() }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(W("hear.glanceTitle")).font(.headline)
+                    Text(W("hear.glanceSub")).font(.subheadline).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if fixes.isEmpty {
+                    CheckRow(ok: true, title: W("hear.glanceClear"))
+                }
+                ForEach(fixes) { glanceRow($0) }
+                if !fine.isEmpty {
+                    DisclosureGroup(W("hear.glanceFine", ["n": fine.count])) {
+                        ForEach(fine) { glanceRow($0) }
                     }
-                }
-                switch alarms {
-                case .allowed:
-                    CheckRow(ok: true, title: W("phone.alerts.alarmsAllowed"), detail: W("phone.alerts.alarmsRing"))
-                case .denied:
-                    CheckRow(ok: false, title: W("phone.alerts.alarmsOff"), detail: W("phone.alerts.withoutThem"),
-                             button: W("phone.alerts.openSettings")) { openSettings() }
-                case .notAsked:
-                    CheckRow(ok: false, title: W("phone.alerts.alarmsNotYet"), button: W("phone.alerts.allowAlarms")) {
-                        Task { await requestAlarms(); await refresh() }
-                    }
-                case .oldIOS:
-                    CheckRow(ok: false, title: W("phone.alerts.alarmsAsNotif"), detail: W("phone.alerts.fromIos26"))
-                case .unknown:
-                    EmptyView()
-                }
-                if timeSensitive == .enabled {
-                    CheckRow(ok: true, title: W("phone.alerts.timeSensitive"), detail: W("phone.alerts.throughFocus"))
-                } else {
-                    CheckRow(ok: false, title: W("phone.alerts.focusHolds"),
-                             detail: W("phone.alerts.focusHow"),
-                             button: W("phone.alerts.openSettings")) { openSettings() }
-                }
-                CheckRow(ok: false, title: W("phone.alerts.silentMutes"),
-                         detail: W("phone.alerts.noAppSilent"))
-                if model.prefs.fridayMode == .notify {
-                    CheckRow(ok: false, title: W("alerts.fridayIsNotify", ["friday": friday]), detail: W("phone.alerts.makeAlarmSilent"),
-                             button: W("alerts.makeAlarm")) { applyFridayMode(.alarm, model: model) }
-                }
-                if notifyCount > 0 {
-                    CheckRow(ok: true, title: notifyCount == 1 ? W("phone.alerts.onePrayerNotify") : W("phone.alerts.nPrayersNotify", ["n": notifyCount]),
-                             detail: W("phone.alerts.quietSilent"))
                 }
             }.lookRows(look)
         }
@@ -1370,6 +1340,74 @@ private struct CheckPhonePage: View {
         .navigationTitle(W("alerts.checkTitle"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await refresh() }
+    }
+
+    private struct GlanceItem: Identifiable {
+        let id: String
+        let ok: Bool
+        let title: String
+        var detail: String? = nil
+        var button: String? = nil
+        var action: (() -> Void)? = nil
+    }
+
+    private func glanceRow(_ i: GlanceItem) -> some View {
+        CheckRow(ok: i.ok, title: i.title, detail: i.detail, button: i.button, action: i.action)
+    }
+
+    /// Everything the phone is checked for. Problems are shown first, the rest fold into one line.
+    private func glanceItems() -> [GlanceItem] {
+        let friday = Prayer.dhuhr.name(model.naming, isFriday: true)
+        let notifyCount = Prayer.obligatory.filter { model.prefs.alertMode($0) == .notify }.count
+        var list: [GlanceItem] = []
+        switch notifications {
+        case .authorized, .provisional, .ephemeral:
+            list.append(GlanceItem(id: "notif", ok: true, title: W("alerts.allowed")))
+        case .denied:
+            list.append(GlanceItem(id: "notif", ok: false, title: W("phone.alerts.notificationsOff"), detail: W("phone.alerts.turnOnIn"),
+                                   button: W("phone.alerts.openSettings"), action: openSettings))
+        default:
+            list.append(GlanceItem(id: "notif", ok: false, title: W("alerts.notAllowedYet"), button: W("alerts.allowButton")) {
+                Task { await askForAlerts(); await refresh() }
+            })
+        }
+        switch alarms {
+        case .allowed:
+            list.append(GlanceItem(id: "alarms", ok: true, title: W("phone.alerts.alarmsAllowed"), detail: W("phone.alerts.alarmsRing")))
+        case .denied:
+            list.append(GlanceItem(id: "alarms", ok: false, title: W("phone.alerts.alarmsOff"), detail: W("phone.alerts.withoutThem"),
+                                   button: W("phone.alerts.openSettings"), action: openSettings))
+        case .notAsked:
+            list.append(GlanceItem(id: "alarms", ok: false, title: W("phone.alerts.alarmsNotYet"), button: W("phone.alerts.allowAlarms")) {
+                Task { await requestAlarms(); await refresh() }
+            })
+        case .oldIOS:
+            list.append(GlanceItem(id: "alarms", ok: false, title: W("phone.alerts.alarmsAsNotif"), detail: W("phone.alerts.fromIos26")))
+        case .unknown:
+            break
+        }
+        if timeSensitive == .enabled {
+            list.append(GlanceItem(id: "ts", ok: true, title: W("phone.alerts.timeSensitive"), detail: W("phone.alerts.throughFocus")))
+        } else {
+            list.append(GlanceItem(id: "ts", ok: false, title: W("phone.alerts.focusHolds"), detail: W("phone.alerts.focusHow"),
+                                   button: W("phone.alerts.openSettings"), action: openSettings))
+        }
+        if model.prefs.fridayMode == .notify {
+            list.append(GlanceItem(id: "friday", ok: false, title: W("alerts.fridayIsNotify", ["friday": friday]), detail: W("phone.alerts.makeAlarmSilent"),
+                                   button: W("alerts.makeAlarm")) { applyFridayMode(.alarm, model: model) })
+        }
+        if notifyCount > 0 {
+            list.append(GlanceItem(id: "notify", ok: false,
+                                   title: notifyCount == 1 ? W("hear.notifyOne") : W("hear.notifyMany", ["n": notifyCount]),
+                                   detail: W("hear.notifySub"), button: W("hear.chooseAlarms")) { dismiss() })
+        }
+        if let until = NotificationScheduler.plannedUntil {
+            let low = until.timeIntervalSinceNow < 2 * 86_400
+            let date = until.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+            list.append(GlanceItem(id: "runway", ok: !low, title: W("alerts.nfRunway", ["date": date]),
+                                   detail: low ? W("alerts.nfRunwayLow") : W("alerts.nfRunwayOk")))
+        }
+        return list
     }
 
     private func openSettings() {
@@ -1576,88 +1614,211 @@ private extension View {
 
 // MARK: - The real test and the runway
 
-/// Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix.
+/// "Make sure you hear it": send a real test, ask what happened one question at a time, and walk
+/// through the usual reasons when there was no banner or no sound. Test again is always one tap away.
 private struct TestStep: View {
     @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
-    /// nil before the test, true once it is on its way, false when the phone does not allow alerts.
-    @State private var sent: Bool?
-    @State private var saw: Bool?
-    @State private var heard: Bool?
+    @Environment(\.openURL) private var openURL
+
+    enum Phase { case start, coming, saw, heard, good, noSound, noBanner, blocked }
+    @State private var phase: Phase = .start
+    @State private var seconds = 4
+    @State private var open: String?
+    @State private var running: Task<Void, Never>?
+
+    private struct Reason: Identifiable {
+        let id: String
+        let title: String
+        let steps: [String]
+        var tip: String? = nil
+        var button: String? = nil
+        var action: (() -> Void)? = nil
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(W("alerts.nfStep1")).font(.subheadline.weight(.semibold))
-            Text(W("alerts.nfStep1Sub")).font(.footnote).foregroundStyle(.secondary)
-            Button {
-                saw = nil; heard = nil
-                Task { sent = await sendSampleAlert(model: model) }
-            } label: {
-                Text(W("settings.testAlert"))
-                    .font(.footnote.weight(.bold))
-                    .padding(.horizontal, 14).padding(.vertical, 12)
-                    .frame(minHeight: 44)
-                    .background(Capsule().fill(look.palette.btn))
-                    .foregroundStyle(look.palette.onBtn)
-            }
-            .buttonStyle(.plain)
-            if sent == false {
+        VStack(alignment: .leading, spacing: 10) {
+            switch phase {
+            case .start:
+                stepLabel(1)
+                heading(W("hear.sendTitle"), W("hear.sendSub"))
+                primary(W("settings.testAlert")) { begin() }
+            case .blocked:
                 CheckRow(ok: false, title: W("phone.alerts.notAllowedIphone"))
+                primary(W("hear.testAgain")) { begin() }
+            case .coming:
+                stepLabel(1)
+                Text(W("hear.comingTitle", ["n": seconds])).font(.title2.weight(.bold)).foregroundStyle(look.palette.actx)
+                Text(W("hear.comingSub")).font(.subheadline).foregroundStyle(.secondary)
+                secondary(W("hear.restart")) { reset() }
+            case .saw:
+                stepLabel(2)
+                heading(W("hear.sawTitle"), W("hear.sawSub"))
+                HStack(spacing: 8) {
+                    choice(W("hear.yesSaw"), on: true) { phase = .heard }
+                    choice(W("alerts.nfNo"), on: false) { open = "off"; phase = .noBanner }
+                }
+                secondary(W("hear.restart")) { begin() }
+            case .heard:
+                stepLabel(3)
+                heading(W("hear.heardTitle"), W("hear.heardSub"))
+                HStack(spacing: 8) {
+                    choice(W("hear.yesHeard"), on: true) { phase = .good }
+                    choice(W("alerts.nfNo"), on: false) { open = "silent"; phase = .noSound }
+                }
+                secondary(W("hear.restart")) { begin() }
+            case .good:
+                CheckRow(ok: true, title: W("hear.allGood"))
+                secondary(W("hear.testAgain")) { begin() }
+            case .noSound:
+                heading(W("hear.noSoundTitle"), W("hear.noSoundSub"))
+                reasons(soundReasons)
+                secondary(W("hear.restart")) { begin() }
+            case .noBanner:
+                heading(W("hear.noAlertTitle"), W("hear.noAlertSub"))
+                reasons(bannerReasons)
+                secondary(W("hear.restart")) { begin() }
             }
-            if sent == true {
-                question(W("alerts.nfDidSee"), answer: $saw)
-                if saw == false {
-                    CheckRow(ok: false, title: W("alerts.nfNoBanner"))
-                }
-                if saw == true {
-                    question(W("alerts.nfDidHear"), answer: $heard)
-                }
-                if heard == true {
-                    CheckRow(ok: true, title: W("alerts.nfAllGood"))
-                }
-                if heard == false {
-                    CheckRow(ok: false, title: W("alerts.nfNoSound"),
-                             button: W("alerts.nfMakeAlarm", ["name": Prayer.fajr.name(model.naming)])) {
-                        applyAlertMode(.alarm, .fajr, model: model)
+        }
+        .animation(.easeInOut(duration: 0.2), value: phase)
+        .onDisappear { running?.cancel() }
+    }
+
+    // MARK: the reasons
+
+    private var soundReasons: [Reason] {
+        [
+            Reason(id: "silent", title: W("hear.rSilent"), steps: [W("hear.rSilentS1"), W("hear.rSilentS2")], tip: W("hear.rSilentTip")),
+            Reason(id: "volume", title: W("hear.rVolume"), steps: [W("hear.rVolumeS1"), W("hear.rVolumeS2")]),
+            Reason(id: "focus", title: W("hear.rFocus"), steps: [W("hear.rFocusS1"), W("hear.rFocusS2")], tip: W("hear.rFocusTip")),
+            Reason(id: "sound", title: W("hear.rSound"), steps: [W("hear.rSoundS1"), W("hear.rSoundS2")],
+                   button: W("phone.alerts.openSettings"), action: openSettings),
+            Reason(id: "alarm", title: W("hear.rAlarm"),
+                   steps: [W("hear.rAlarmS1"), W("hear.rAlarmS2", ["name": Prayer.fajr.name(model.naming)])],
+                   button: W("alerts.nfMakeAlarm", ["name": Prayer.fajr.name(model.naming)])) {
+                applyAlertMode(.alarm, .fajr, model: model)
+            },
+        ]
+    }
+
+    private var bannerReasons: [Reason] {
+        [
+            Reason(id: "off", title: W("hear.rOff"), steps: [W("hear.rSoundS1"), W("hear.rOffS2")],
+                   button: W("phone.alerts.openSettings"), action: openSettings),
+            Reason(id: "focus", title: W("hear.rFocus"), steps: [W("hear.rFocusS1"), W("hear.rFocusS2")], tip: W("hear.rFocusTip")),
+            Reason(id: "lock", title: W("hear.rLock"), steps: [W("hear.rLockS1"), W("hear.rLockS2")]),
+            Reason(id: "low", title: W("hear.rLow"), steps: [W("hear.rLowS1"), W("hear.rLowS2")]),
+        ]
+    }
+
+    private func reasons(_ list: [Reason]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array(list.enumerated()), id: \.element.id) { i, r in
+                let isOpen = open == r.id
+                Button { open = isOpen ? nil : r.id } label: {
+                    HStack(spacing: 10) {
+                        Text("\(i + 1)").font(.footnote.weight(.bold))
+                            .frame(width: 28, height: 28)
+                            .background(Circle().fill(look.palette.actx.opacity(0.18)))
+                            .accessibilityHidden(true)
+                        Text(r.title).font(.body.weight(.semibold)).multilineTextAlignment(.leading)
+                        Spacer(minLength: 4)
+                        Image(systemName: isOpen ? "chevron.up" : "chevron.down").font(.footnote).accessibilityHidden(true)
                     }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isOpen ? .isSelected : [])
+                if isOpen {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(Array(r.steps.enumerated()), id: \.offset) { n, s in
+                            Text("\(n + 1). \(s)").font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let tip = r.tip {
+                            Text(tip).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let button = r.button, let action = r.action {
+                            Button(button, action: action).buttonStyle(.bordered).font(.footnote.weight(.semibold))
+                        }
+                        primary(W("hear.didThis")) { begin() }
+                    }
+                    .padding(.leading, 38)
                 }
             }
         }
     }
 
-    private func question(_ text: String, answer: Binding<Bool?>) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(text).font(.body.weight(.semibold))
-            HStack(spacing: 8) {
-                choice(W("alerts.nfYes"), on: answer.wrappedValue == true) { answer.wrappedValue = true }
-                choice(W("alerts.nfNo"), on: answer.wrappedValue == false) { answer.wrappedValue = false }
-            }
+    // MARK: pieces
+
+    private func stepLabel(_ n: Int) -> some View {
+        Text(W("hear.stepN", ["n": n]).uppercased()).font(.caption.weight(.bold)).foregroundStyle(look.palette.actx)
+    }
+
+    private func heading(_ title: String, _ sub: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.headline)
+            Text(sub).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.top, 6)
+    }
+
+    private func primary(_ title: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.subheadline.weight(.bold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Capsule().fill(look.palette.btn))
+                .foregroundStyle(look.palette.onBtn)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func secondary(_ title: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Capsule().fill(Color.secondary.opacity(0.15)))
+                .foregroundStyle(Color.primary)
+        }
+        .buttonStyle(.plain)
     }
 
     private func choice(_ title: String, on: Bool, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
-                .font(.footnote.weight(.bold))
+            Text(title).font(.subheadline.weight(.bold))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(Capsule().fill(on ? look.palette.btn : Color.secondary.opacity(0.15)))
                 .foregroundStyle(on ? look.palette.onBtn : Color.primary)
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(on ? .isSelected : [])
     }
-}
 
-/// How far ahead the phone has alerts waiting. iPhone holds 64 and has no background refresh, so
-/// this is the honest answer to "will they stop?".
-private struct RunwayRow: View {
-    var body: some View {
-        if let until = NotificationScheduler.plannedUntil {
-            let low = until.timeIntervalSinceNow < 2 * 86_400
-            let date = until.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
-            CheckRow(ok: !low, title: W("alerts.nfRunway", ["date": date]),
-                     detail: low ? W("alerts.nfRunwayLow") : W("alerts.nfRunwayOk"))
+    // MARK: actions
+
+    private func reset() {
+        running?.cancel()
+        phase = .start
+    }
+
+    /// Sends a real test, counts down while it arrives, then asks what happened.
+    private func begin() {
+        running?.cancel()
+        open = nil
+        seconds = 4
+        phase = .coming
+        running = Task { @MainActor in
+            let ok = await sendSampleAlert(model: model)
+            if Task.isCancelled { return }
+            guard ok else { phase = .blocked; return }
+            while seconds > 0 {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                if Task.isCancelled { return }
+                seconds -= 1
+            }
+            phase = .saw
         }
+    }
+
+    private func openSettings() {
+        if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
     }
 }
