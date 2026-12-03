@@ -478,6 +478,11 @@
     <string name="settings_calculation" formatted="false">Calculation</string>
     <string name="settings_calculationFoot" formatted="false">Automatic follows the country you\'re in, so landing in a new country switches it for you.</string>
     <string name="settings_method" formatted="false">Method</string>
+    <string name="settings_methodCustom" formatted="false">My own angles</string>
+    <string name="settings_customFajr" formatted="false">Fajr angle</string>
+    <string name="settings_customIsha" formatted="false">Isha angle</string>
+    <string name="settings_customDegrees" formatted="false">{n} degrees</string>
+    <string name="settings_customFoot" formatted="false">Use this only when your masjid or local authority works with other angles. Times may shift a little the first time you switch, because extra minutes from the usual method are not kept. Follow your local religious authority.</string>
     <string name="settings_asr" formatted="false">Asr</string>
     <string name="settings_hanafi" formatted="false">Hanafi</string>
     <string name="settings_shafii" formatted="false">Shafi\'i</string>
