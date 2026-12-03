@@ -1259,8 +1259,9 @@ final class AppModel {
         }
     }
 
-    func scheduleNotifications() {
-        guard let place = activePlace else { return }
+    /// `done` runs once the alerts are in place (the background top-up tells iOS it has finished).
+    func scheduleNotifications(then done: (@Sendable () -> Void)? = nil) {
+        guard let place = activePlace else { done?(); return }
         var alerts: [NotificationScheduler.Alert] = []
         let atHome = prefs.reminderMinutesBefore
         let away = AwayReminder.isAway(home: prefs.home, homeConfirmed: prefs.homeConfirmed, here: place)
@@ -1275,7 +1276,8 @@ final class AppModel {
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
         let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
-        let days = max(2, min(12, 60 / max(perDay, 1)))
+        // The prayers on time set how many days we plan; the extras are trimmed first (NotificationScheduler.choose).
+        let days = max(2, min(12, 60 / max(onTime ? 6 : perDay, 1)))
         for offset in -1..<days {
             guard let pd = day(containing: noon(.now, plus: offset)) else { continue }
             if nudges || endOn, let next = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400)) {
@@ -1342,18 +1344,18 @@ final class AppModel {
                 if prefs.alarmAtStart(prayer) { continue }
                 if prayer == .sunrise {
                     alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
-                                        body: W("notify.ended", ["name": Prayer.fajr.name(naming)]), fireDate: time, silent: silent))
+                                        body: W("notify.ended", ["name": Prayer.fajr.name(naming)]), fireDate: time, silent: silent, essential: true))
                     continue
                 }
                 if prayer == .maghrib && isRamadanDay(time) {
                     alerts.append(.init(id: id, title: W("notify.iftarName", ["name": name, "time": formatted(time)]),
                                         body: W("notify.breakFast"), fireDate: time,
-                                        sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent))
+                                        sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
                                     body: AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
-                                    sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent))
+                                    sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true))
             }
         }
         // Subuh wake-up: a real alarm (AlarmKit, iOS 26+) where possible,
@@ -1374,11 +1376,12 @@ final class AppModel {
             if !alarmsHandled {
                 all += wakeUps.map {
                     NotificationScheduler.Alert(id: "wake-\(Int($0.0.timeIntervalSince1970))", title: $0.1,
-                                                body: place.name, fireDate: $0.0, sound: .alarm(sound))
+                                                body: place.name, fireDate: $0.0, sound: .alarm(sound), essential: true)
                 }
             }
             NotificationScheduler.reschedule(enabled: !all.isEmpty, alerts: all, timeSensitive: prefs.breakThroughFocus,
                                              topUp: (W("alerts.nfTopupTitle"), W("alerts.nfTopupBody")))
+            done?()
         }
         WidgetBridge.publish(self)
     }
