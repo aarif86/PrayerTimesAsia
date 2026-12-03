@@ -40,7 +40,7 @@ Emails that are not form replies (welcome, done, reminders) follow the same temp
 
 | Page | Form | Form id | Tag | Workflow |
 | --- | --- | --- | --- | --- |
-| `/verify.html` | Prayer Times Asia, Help verify times | `0RZ4zMIPMefuDf8fC66h` | `verify-received` | Help verify times, Received |
-| `/announcement.html` | Prayer Times Asia, Ramadan and Eid announcement | `xh3RhineWThZyPHm9dmr` | `announcement-received` | Ramadan and Eid announcement, Received |
+| `/verify.html` | Prayer Times Asia, Help verify times | `6u6JDB6045WywYzlrczr` | `verify-received` | Help verify times, Received |
+| `/announcement.html` | Prayer Times Asia, Ramadan and Eid announcement | `7ren76Qfi24wJgz2fL3T` | `announcement-received` | Ramadan and Eid announcement, Received |
 
 Watch out for one trap. GHL custom fields are shared between forms, and editing a field's dropdown options changes every form that uses it. The verify form uses its own `verify_*` fields. The announcement form reuses the same fields and has the type dropdown removed, so check the live Notes form after touching any shared field.

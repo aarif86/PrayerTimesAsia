@@ -44,7 +44,7 @@ export function TrackerSheet() {
     return (
       <Sheet title={tr('settings.trackerOn')}>
         <div class="glass card tracker-off">
-          <RugPitch country={s.rugCountry} />
+          <RugPitch country={s.rugCountry} fajr={s.name('fajr', Date.now())} fajrAt={s.day(Date.now())?.times.fajr ?? null} />
           <p class="caption secondary">{tr('rug.pitchPrivate')}</p>
           <button class="pill-btn tracker-on-btn" onClick={() => s.update((x) => { x.trackerEnabled = true })}>{tr('common.turnOn')}</button>
           <button class="pill-btn quiet" onClick={() => closeSheet()}>{tr('common.notNow')}</button>

@@ -1,4 +1,7 @@
 import SwiftUI
+#if !targetEnvironment(macCatalyst)
+import BackgroundTasks
+#endif
 
 @main
 struct PrayerTimesAsiaApp: App {
@@ -11,8 +14,17 @@ struct PrayerTimesAsiaApp: App {
         _model = State(initialValue: model)
         CrashNote.shared.start()
         #if !targetEnvironment(macCatalyst)
+        AlertTopUp.register(model)
+        #endif
+        #if !targetEnvironment(macCatalyst)
         // The card's refresh button runs in the app.
         LiveCardHooks.refresh = { [model] in LiveCountdown.refresh(model, force: true) }
+        #endif
+    }
+
+    private func scheduleTopUp() {
+        #if !targetEnvironment(macCatalyst)
+        AlertTopUp.schedule()
         #endif
     }
 
@@ -36,7 +48,7 @@ struct PrayerTimesAsiaApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { model.appBecameActive(); model.tickSky() }
-                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model) }
+                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
                 }
                 .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
                 .onChange(of: model.location.location) { _, location in

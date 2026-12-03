@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
-import { X } from 'lucide-preact'
+import { CheckCircle2, X } from 'lucide-preact'
+import type { JSX } from 'preact'
+import { tint } from './Dials'
+import { TimeText } from './common'
 import { buildRugs, ramadanRugs, rugAt, rugOrder, rugProgress, THREADS_PER_RUG, type RamadanRugState, type RugInfo } from '../core/rugs'
 import { tr, trWith } from '../core/appWords'
 import { shareMoment } from './ShareNudge'
@@ -131,29 +134,43 @@ function RamadanCard({ state, rugs, onPick, onOpen }: { state: RamadanRugState; 
 
 
 /**
- * The invitation shown while the tracker is off: a sample rug weaving itself, the rugs waiting after it,
- * and what the game is. Pictures carry no words; nothing here is saved.
+ * The invitation shown while the tracker is off: the tracker comes first, and a sample rug weaving itself
+ * shows the reward for staying consistent. Short on purpose. Nothing here is saved.
  */
-export function RugPitch({ country }: { country: string | null }) {
+export function RugPitch({ country, fajr, fajrAt }: { country: string | null; fajr: string; fajrAt: number | null }) {
   const order = rugOrder(ALL_RUGS, country)
   const [f, setF] = useState(0.06)
-  useEffect(() => { const t = setTimeout(() => setF(0.62), 350); return () => clearTimeout(t) }, [])
+  const [ticked, setTicked] = useState(false)
+  useEffect(() => {
+    const a = setTimeout(() => setTicked(true), 900)
+    const b = setTimeout(() => setF(0.62), 1300)
+    return () => { clearTimeout(a); clearTimeout(b) }
+  }, [])
   const first = order[0]
   if (!first) return null
-  const next = order.filter((r) => r !== first).slice(0, 3)
-  const ramadan = ramadanRugs(ALL_RUGS)[0]
   return (
     <div class="rug-pitch">
       <div class="rug-pitch-stage rug-sample">
-        <Rug rug={first} fraction={f} width={132} />
-        <div class="rug-pitch-next" aria-hidden="true">
-          {next.map((r) => <Rug rug={r} width={56} />)}
-          {ramadan && <Rug rug={ramadan} width={56} />}
-        </div>
+        <Rug rug={first} fraction={f} width={104} />
       </div>
-      <b class="rug-pitch-title">{tr('rug.pitchTitle')}</b>
-      <p>{tr('rug.pitchBody')}</p>
-      {ramadan && <p class="caption secondary">{tr('rug.pitchRamadan')}</p>}
+      <div class="rug-pitch-text">
+        <p>{tr('rug.pitchTick')}</p>
+        {fajrAt != null && (
+          <div class="rug-pitch-row" aria-hidden="true" style={{ '--tint': tint('fajr'), '--tint-soft': tint('fajr', 0.16), '--tint-line': tint('fajr', 0.45) } as JSX.CSSProperties}>
+            <div class="prayer-row current">
+              <span class="bar" />
+              <div class="names">
+                <div class="name-line">
+                  <span class="pname">{fajr}</span>
+                  {ticked && <CheckCircle2 size={16} class="check" fill="var(--accent)" color="var(--bg-check, #fff)" />}
+                </div>
+              </div>
+              <TimeText ms={fajrAt} size={20} />
+            </div>
+          </div>
+        )}
+        <p>{tr('rug.pitchEarn')}</p>
+      </div>
     </div>
   )
 }

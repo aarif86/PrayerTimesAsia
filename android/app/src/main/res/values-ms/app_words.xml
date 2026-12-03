@@ -1883,11 +1883,9 @@
     <string name="tracker_madeUpHint" formatted="false">Ketik solat untuk menandanya. Tekan dan tahan untuk menandanya sebagai qada.</string>
     <string name="tracker_markMadeUp" formatted="false">Tandakan sebagai qada</string>
     <string name="tracker_madeUpCount" formatted="false">{n} qada bulan ini</string>
-    <string name="rug_pitchTitle" formatted="false">Tenun sejadah anda</string>
-    <string name="rug_pitchBody" formatted="false">Setiap solat yang anda tanda menenun satu benang. Kira-kira 30 hari menyiapkan satu sejadah, dan ia masuk ke koleksi anda. Solat yang tertinggal tidak pernah menguraikan tenunan.</string>
-    <string name="rug_pitchTry" formatted="false">Cuba sehari, dan lihat benang pertama muncul.</string>
-    <string name="rug_pitchRamadan" formatted="false">Ramadan juga ada sejadah istimewa untuk diraih.</string>
-    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini sahaja. Tiada mata, tiada tahap.</string>
+    <string name="rug_pitchTick" formatted="false">Tandakan lima waktu solat anda setiap hari.</string>
+    <string name="rug_pitchEarn" formatted="false">Setiap solat menenun satu benang. Teruskan dan kumpul sejadah, termasuk sejadah Ramadan yang jarang ada.</string>
+    <string name="rug_pitchPrivate" formatted="false">Peribadi, disimpan pada peranti ini.</string>
     <string name="feedback_deviceTitle" formatted="false">Hantar butiran peranti kepada pembangun untuk menyelesaikan masalah</string>
     <string name="feedback_deviceSub" formatted="false">Membantu kami mencari masalah dengan lebih cepat. Ketik di bawah untuk melihat apa yang dihantar.</string>
     <string name="feedback_deviceCity" formatted="false">Sertakan bandar saya</string>

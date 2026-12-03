@@ -20,4 +20,4 @@ Nothing here could be run in the cloud, so please look on a real phone. Do each 
 ## Website (phone browser)
 10. Home page "Why it is free" band, the four chips, the footer line with Read why, and the Malay and Indonesian home pages (/ms/ and /id/).
 
-Not part of this check, but worth a thought: the store lists still say "no tracking" and the new About text avoids it, because the apps send anonymous counts. Say if you want that wording looked at.
+Store lists now say "No ads. Anonymous usage counts you can switch off in Settings" (3 Dec 2026), matching what the apps do. Native read of the Malay and Indonesian lines still needed.

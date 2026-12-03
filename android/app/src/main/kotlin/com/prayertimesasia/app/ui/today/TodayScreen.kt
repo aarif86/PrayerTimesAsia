@@ -352,7 +352,7 @@ private fun CentrePage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -
                 StyleButton(f.state)
                 AppearanceButton(f.state)
                 WakeChip(f.state)
-                if (f.state.prefs.trackerEnabled) StreakChip(f.state)
+                StreakChip(f.state)
             }
         }
         DayPlaceChip(f.state, f.offset, openPlaces)

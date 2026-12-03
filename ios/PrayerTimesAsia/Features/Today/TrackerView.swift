@@ -11,6 +11,14 @@ struct TrackerView: View {
     private static let pink = Color(red: 0.88, green: 0.42, blue: 0.54)
 
     var body: some View {
+        if !model.prefs.trackerEnabled {
+            TrackerOffCard()
+        } else {
+            trackerBody
+        }
+    }
+
+    private var trackerBody: some View {
         NavigationStack {
             List {
                 Section { HadithView(id: .river).hadithRow() }
@@ -195,5 +203,76 @@ private struct RingArc: Shape {
         p.addArc(center: c, radius: r, startAngle: .degrees(-90 + Double(index) * 72 + 7),
                  endAngle: .degrees(-90 + Double(index + 1) * 72 - 7), clockwise: false)
         return p
+    }
+}
+
+
+/// Shown instead of the tracker while it is switched off: tick the five prayers, and a rug is the reward for
+/// staying consistent. A real-looking Fajr row ticks, then the sample rug weaves itself. Nothing here is saved.
+struct TrackerOffCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var ticked = false
+    @State private var woven = 0.06
+
+    private var rug: RugInfo? { Rugs.order(RugCatalog.all, country: model.rugCountry).first }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                HStack(alignment: .center, spacing: 16) {
+                    if let rug {
+                        RugImage(rug: rug, fraction: woven).frame(width: 104)
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(W("rug.pitchTick")).font(.title3)
+                        fajrRow
+                        Text(W("rug.pitchEarn")).font(.title3.weight(.semibold))
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(W("rug.pitchPrivate")).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                Button { model.prefs.trackerEnabled = true } label: {
+                    Text(W("common.turnOn")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                Button { dismiss() } label: {
+                    Text(W("common.notNow")).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .buttonStyle(.bordered)
+                Spacer(minLength: 0)
+            }
+            .padding(20)
+            .navigationTitle(W("settings.trackerOn"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
+        .task {
+            if reduceMotion { ticked = true; woven = 0.62; return }
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            withAnimation(.spring(duration: 0.35)) { ticked = true }
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            withAnimation(.easeOut(duration: 2.4)) { woven = 0.62 }
+        }
+    }
+
+    /// The same look as a Prayer screen row: the prayer's colour bar, its name, the gold tick and the time.
+    private var fajrRow: some View {
+        let time = model.day(containing: .now)?.time(.fajr)
+        return HStack(spacing: 8) {
+            Capsule().fill(Prayer.fajr.tint).frame(width: 3, height: 26)
+            Text(Prayer.fajr.name(model.naming)).font(.headline)
+            Image(systemName: ticked ? "checkmark.circle.fill" : "circle")
+                .foregroundStyle(ticked ? Theme.accentText : Color.secondary)
+                .symbolEffect(.bounce, value: ticked)
+            Spacer(minLength: 4)
+            if let time { Text(model.formatted(time)).font(.title3.weight(.semibold)).monospacedDigit() }
+        }
+        .padding(.vertical, 8).padding(.horizontal, 10)
+        .background(Prayer.fajr.tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Prayer.fajr.tint.opacity(0.45), lineWidth: 1))
+        .accessibilityHidden(true)
     }
 }
