@@ -1682,6 +1682,8 @@ private struct TestStep: View {
         }
         .animation(.easeInOut(duration: 0.2), value: phase)
         .onDisappear { running?.cancel() }
+        // A countdown that was cut off by leaving the page starts again from the beginning.
+        .onAppear { if phase == .coming { phase = .start } }
     }
 
     // MARK: the reasons
