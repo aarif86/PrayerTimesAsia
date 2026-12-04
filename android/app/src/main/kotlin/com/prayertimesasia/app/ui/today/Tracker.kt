@@ -111,13 +111,13 @@ fun TrackerSheetContent(state: AppState) {
     val today = LocalDate.parse(todayKey)
     var monthsBack by remember { mutableIntStateOf(0) }
     var pickKey by remember { mutableStateOf<String?>(null) }
+    val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
+    val since = state.prefs.trackerPausedSince
     val yesterdayKey = today.minusDays(1).toString()
     val yesterdayTicked = state.prefs.prayedLog[yesterdayKey].orEmpty().count { it in Prayer.obligatory }
     // Yesterday, when it is not complete and not a rest day. Not shown to someone with no history yet.
     val showCatchUp = since == null && !r.isExcused(yesterdayKey, todayKey) && yesterdayTicked < Prayer.obligatory.size &&
         (yesterdayTicked > 0 || state.prefs.prayedLog.keys.any { it < yesterdayKey })
-    val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
-    val since = state.prefs.trackerPausedSince
     val streak = r.streak(state.now)
     val todayTicked = state.prefs.prayedLog[todayKey].orEmpty().filter { it in Prayer.obligatory }.toSet()
     val todayMade = state.prefs.madeUpLog[todayKey].orEmpty()
@@ -251,12 +251,14 @@ private fun DayDialog(state: AppState, key: String, onClose: () -> Unit) {
                     val on = prayer in ticked
                     val label = r.prayerName(prayer, at)
                     val action = tr(if (on) R.string.phone_tracker_markNot else R.string.phone_tracker_mark)
+                    val madeLabel = tr(R.string.phone_tracker_madeUp)
+                    val doneLabel = tr(R.string.tracker_allFive)
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                            .combinedClickable(onClickLabel = action, onLongClickLabel = tr(R.string.phone_tracker_madeUp),
+                            .combinedClickable(onClickLabel = action, onLongClickLabel = madeLabel,
                                 onLongClick = { state.toggleMadeUp(prayer, at) }, onClick = { state.togglePrayed(prayer, at) })
                             .padding(vertical = 8.dp)
-                            .semantics(mergeDescendants = true) { contentDescription = label + if (on) (if (prayer in made) ", " + tr(R.string.phone_tracker_madeUp) else ", " + tr(R.string.tracker_allFive)) else "" },
+                            .semantics(mergeDescendants = true) { contentDescription = label + if (on) (if (prayer in made) ", " + madeLabel else ", " + doneLabel) else "" },
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(label, style = Txt.title3, color = Palette.primary)
