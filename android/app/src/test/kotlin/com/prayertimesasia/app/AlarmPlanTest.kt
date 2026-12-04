@@ -94,6 +94,17 @@ class AlarmPlanTest {
         assertTrue(plan.count { it.kind == AlarmScheduler.Kind.EARLY } >= 10)
     }
 
+    @Test fun runningOutNudgeAndNextPrayerHeadsUpNeverRingTogether() {
+        // "Time ends in 30 min" and "Asar in 30 min" fall on the same minute: only the nudge stays.
+        val prefs = Preferences(useGPS = false, manualPlace = place, home = place, notificationsEnabled = true,
+            reminderMinutesBefore = 30, trackerEnabled = true, windowNudge = true)
+        val plan = AlarmScheduler.plan(Resolver(prefs, locale = Locale("en", "SG")), now)
+        val nudges = plan.filter { it.kind == AlarmScheduler.Kind.NUDGE }
+        assertTrue(nudges.isNotEmpty())
+        assertTrue(plan.filter { it.kind == AlarmScheduler.Kind.EARLY }
+            .none { e -> nudges.any { kotlin.math.abs(it.at.epochSecond - e.at.epochSecond) < 90 } })
+    }
+
     @Test fun azanAtPrayerTimeWithASubuhAzanAtSubuh() {
         val on = Preferences(useGPS = false, manualPlace = place, home = place, notificationsEnabled = true, reminderMinutesBefore = 10)
         val plan = AlarmScheduler.plan(Resolver(on, locale = Locale("en", "SG")), now)

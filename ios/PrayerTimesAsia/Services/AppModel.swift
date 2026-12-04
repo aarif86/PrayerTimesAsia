@@ -1503,7 +1503,13 @@ final class AppModel {
         let soon = Date.now.addingTimeInterval(3 * 86_400)
         let wakeUps = plan.filter { $0.prayer == nil || $0.date < soon }.map { ($0.date, $0.title) }
         let sound = prefs.alarmSound
-        let notificationAlerts = ramadan + alerts
+        // The "time is running out" nudge for one prayer can land at the very minute of the "Asar in 30 min"
+        // heads-up for the next (same 30 minutes). Keep the nudge, which carries the tick-it message, and drop the duplicate.
+        let nudgeTimes = alerts.filter { $0.id.hasSuffix("-nudge") }.map(\.fireDate)
+        let deduped = alerts.filter { a in
+            !(a.id.hasSuffix("-early") && nudgeTimes.contains { abs($0.timeIntervalSince(a.fireDate)) < 90 })
+        }
+        let notificationAlerts = ramadan + deduped
         let notificationsOn = onTime || anyEarly || nudges || (jumuah > 0 && !prefs.jumuahLeaveAlarm) || !ramadan.isEmpty
         // Demo screenshots never ask for alarm permission.
         let isDemo = ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-demo") }
