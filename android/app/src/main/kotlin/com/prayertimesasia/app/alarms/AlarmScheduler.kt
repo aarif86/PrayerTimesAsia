@@ -149,7 +149,11 @@ object AlarmScheduler {
         r.next(now)?.let { (_, t) -> out += Alert("refresh", "", "", t, Kind.REFRESH) }
         // In Ramadan the widget also switches at Imsak and Berbuka, which are not prayer times.
         r.fastingMoment(now)?.let { (_, t) -> out += Alert("refresh-fast", "", "", t, Kind.REFRESH) }
-        return out.filter { it.at > now }.sortedBy { it.at }.take(48)
+        // The "time is running out" nudge for one prayer can land at the very minute of the "Asar in 30 min"
+        // heads-up for the next. Keep the nudge, which carries the tick-it message, and drop the duplicate.
+        val nudgeTimes = out.filter { it.kind == Kind.NUDGE }.map { it.at }
+        val deduped = out.filterNot { a -> a.kind == Kind.EARLY && nudgeTimes.any { kotlin.math.abs(it.epochSecond - a.at.epochSecond) < 90 } }
+        return deduped.filter { it.at > now }.sortedBy { it.at }.take(48)
     }
 
     /** Ramadan's own alerts: Imsak (10 minutes before), Berbuka at Maghrib, qiyam in the last ten nights. */
