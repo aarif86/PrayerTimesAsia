@@ -2104,4 +2104,8 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
+    <string name="tracker_catchupTitle" formatted="false">Kemarin {n} dari 5</string>
+    <string name="tracker_catchupHint" formatted="false">Tambahkan salat yang lupa dicentang</string>
+    <string name="tracker_catchupButton" formatted="false">Centang sekarang</string>
+    <string name="tracker_dayTapHelp" formatted="false">Ketuk satu hari yang lalu untuk mencentang atau membatalkan.</string>
 </resources>

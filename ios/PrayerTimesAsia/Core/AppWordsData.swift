@@ -2105,6 +2105,10 @@ extension AppWords {
         "jumuah.askZohor": "I'll pray Zohor",
         "jumuah.zohorOnly": "I pray Zohor on Fridays",
         "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays.",
+        "tracker.catchupTitle": "Yesterday {n} of 5",
+        "tracker.catchupHint": "Add any prayer you forgot to tick",
+        "tracker.catchupButton": "Tick now",
+        "tracker.dayTapHelp": "Tap a past day to tick or untick it.",
     ]
 
     static let msLines: [String: String] = [
@@ -4211,6 +4215,10 @@ extension AppWords {
         "jumuah.askZohor": "Saya akan solat Zohor",
         "jumuah.zohorOnly": "Saya solat Zohor pada hari Jumaat",
         "jumuah.zohorOnlySub": "Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.",
+        "tracker.catchupTitle": "Semalam {n} daripada 5",
+        "tracker.catchupHint": "Tambah solat yang terlupa ditanda",
+        "tracker.catchupButton": "Tanda sekarang",
+        "tracker.dayTapHelp": "Ketik satu hari yang lalu untuk menanda atau membuang tanda.",
     ]
 
     static let idLines: [String: String] = [
@@ -6317,5 +6325,9 @@ extension AppWords {
         "jumuah.askZohor": "Saya akan salat Zuhur",
         "jumuah.zohorOnly": "Saya salat Zuhur pada hari Jumat",
         "jumuah.zohorOnlySub": "Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.",
+        "tracker.catchupTitle": "Kemarin {n} dari 5",
+        "tracker.catchupHint": "Tambahkan salat yang lupa dicentang",
+        "tracker.catchupButton": "Centang sekarang",
+        "tracker.dayTapHelp": "Ketuk satu hari yang lalu untuk mencentang atau membatalkan.",
     ]
 }

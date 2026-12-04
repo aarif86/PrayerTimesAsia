@@ -2101,5 +2101,9 @@
   "jumuah.askSecond": "I'm going to the second Jumaat",
   "jumuah.askZohor": "I'll pray Zohor",
   "jumuah.zohorOnly": "I pray Zohor on Fridays",
-  "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays."
+  "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays.",
+  "tracker.catchupTitle": "Yesterday {n} of 5",
+  "tracker.catchupHint": "Add any prayer you forgot to tick",
+  "tracker.catchupButton": "Tick now",
+  "tracker.dayTapHelp": "Tap a past day to tick or untick it."
 }

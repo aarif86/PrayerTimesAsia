@@ -2104,4 +2104,8 @@
     <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
     <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
     <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
+    <string name="tracker_catchupTitle" formatted="false">Yesterday {n} of 5</string>
+    <string name="tracker_catchupHint" formatted="false">Add any prayer you forgot to tick</string>
+    <string name="tracker_catchupButton" formatted="false">Tick now</string>
+    <string name="tracker_dayTapHelp" formatted="false">Tap a past day to tick or untick it.</string>
 </resources>

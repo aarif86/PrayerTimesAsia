@@ -5,7 +5,9 @@ import com.prayertimesasia.app.ui.components.HadithView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -25,6 +28,11 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -102,6 +110,12 @@ fun TrackerSheetContent(state: AppState) {
     val todayKey = r.dayKey(state.now)
     val today = LocalDate.parse(todayKey)
     var monthsBack by remember { mutableIntStateOf(0) }
+    var pickKey by remember { mutableStateOf<String?>(null) }
+    val yesterdayKey = today.minusDays(1).toString()
+    val yesterdayTicked = state.prefs.prayedLog[yesterdayKey].orEmpty().count { it in Prayer.obligatory }
+    // Yesterday, when it is not complete and not a rest day. Not shown to someone with no history yet.
+    val showCatchUp = since == null && !r.isExcused(yesterdayKey, todayKey) && yesterdayTicked < Prayer.obligatory.size &&
+        (yesterdayTicked > 0 || state.prefs.prayedLog.keys.any { it < yesterdayKey })
     val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
     val since = state.prefs.trackerPausedSince
     val streak = r.streak(state.now)
@@ -151,6 +165,21 @@ fun TrackerSheetContent(state: AppState) {
             }
         }
 
+        if (showCatchUp) {
+            GlassCard {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(tr(R.string.tracker_catchupTitle, "n" to yesterdayTicked), style = Txt.subheadlineSemibold, color = Palette.primary)
+                        Text(tr(R.string.tracker_catchupHint), style = Txt.caption, color = Palette.secondary)
+                    }
+                    Box(Modifier.clip(CircleShape).background(Palette.accent).clickable { pickKey = yesterdayKey }
+                        .padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+                        Text(tr(R.string.tracker_catchupButton), style = Txt.subheadlineSemibold, color = Color(0xFF1B1410), maxLines = 1)
+                    }
+                }
+            }
+        }
+
         RugSection(state)
 
         // The month
@@ -176,7 +205,7 @@ fun TrackerSheetContent(state: AppState) {
                 Row(Modifier.fillMaxWidth()) {
                     (0 until 7).forEach { i ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            week.getOrNull(i)?.let { DayCell(state, it, todayKey) }
+                            week.getOrNull(i)?.let { DayCell(state, it, todayKey) { pickKey = it } }
                         }
                     }
                 }
@@ -197,14 +226,54 @@ fun TrackerSheetContent(state: AppState) {
                 if (madeCount > 0) " · " + tr(R.string.tracker_madeUpCount, "n" to madeCount) else "",
             style = Txt.subheadline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
+        Text(tr(R.string.tracker_dayTapHelp), style = Txt.footnote, color = Palette.secondary)
         Text(tr(R.string.tracker_madeUpHint), style = Txt.footnote, color = Palette.secondary)
         Text(tr(R.string.phone_tracker_howTo), style = Txt.footnote, color = Palette.secondary)
         Spacer(Modifier.height(24.dp))
     }
+    pickKey?.let { key -> DayDialog(state, key) { pickKey = null } }
+}
+
+/** One past day with its five prayers: tap to tick, press and hold for made up. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun DayDialog(state: AppState, key: String, onClose: () -> Unit) {
+    val r = state.resolver
+    val at = LocalDate.parse(key).atTime(12, 0).atZone(r.zone).toInstant()
+    val ticked = state.prefs.prayedLog[key].orEmpty()
+    val made = state.prefs.madeUpLog[key].orEmpty()
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(LocalDate.parse(key).format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH))) },
+        text = {
+            Column {
+                Prayer.obligatory.forEach { prayer ->
+                    val on = prayer in ticked
+                    val label = r.prayerName(prayer, at)
+                    val action = tr(if (on) R.string.phone_tracker_markNot else R.string.phone_tracker_mark)
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                            .combinedClickable(onClickLabel = action, onLongClickLabel = tr(R.string.phone_tracker_madeUp),
+                                onLongClick = { state.toggleMadeUp(prayer, at) }, onClick = { state.togglePrayed(prayer, at) })
+                            .padding(vertical = 8.dp)
+                            .semantics(mergeDescendants = true) { contentDescription = label + if (on) (if (prayer in made) ", " + tr(R.string.phone_tracker_madeUp) else ", " + tr(R.string.tracker_allFive)) else "" },
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(label, style = Txt.title3, color = Palette.primary)
+                        Icon(if (on) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked, null, Modifier.size(28.dp),
+                            tint = if (on) Palette.success else Palette.secondary)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(tr(R.string.phone_tracker_holdHelp), style = Txt.footnote, color = Palette.secondary)
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text(tr(R.string.common_done)) } },
+    )
 }
 
 @Composable
-private fun DayCell(state: AppState, key: String, todayKey: String) {
+private fun DayCell(state: AppState, key: String, todayKey: String, onPick: () -> Unit) {
     val (prayed, excused) = state.resolver.trackerDay(key, todayKey)
     val n = key.takeLast(2).toInt()
     val future = key > todayKey
@@ -226,7 +295,8 @@ private fun DayCell(state: AppState, key: String, todayKey: String) {
                 full -> success
                 else -> Color.Transparent
             },
-        ).clearAndSetSemantics { contentDescription = description },
+        ).then(if (!future && key < todayKey) Modifier.clickable(onClickLabel = tr(R.string.tracker_catchupButton), onClick = onPick) else Modifier)
+            .clearAndSetSemantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         if (!future && !excused) {

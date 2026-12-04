@@ -2104,4 +2104,8 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan solat Zohor</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya solat Zohor pada hari Jumaat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.</string>
+    <string name="tracker_catchupTitle" formatted="false">Semalam {n} daripada 5</string>
+    <string name="tracker_catchupHint" formatted="false">Tambah solat yang terlupa ditanda</string>
+    <string name="tracker_catchupButton" formatted="false">Tanda sekarang</string>
+    <string name="tracker_dayTapHelp" formatted="false">Ketik satu hari yang lalu untuk menanda atau membuang tanda.</string>
 </resources>

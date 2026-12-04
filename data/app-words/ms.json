@@ -2101,5 +2101,9 @@
   "jumuah.askSecond": "Saya ke Jumaat sesi kedua",
   "jumuah.askZohor": "Saya akan solat Zohor",
   "jumuah.zohorOnly": "Saya solat Zohor pada hari Jumaat",
-  "jumuah.zohorOnlySub": "Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat."
+  "jumuah.zohorOnlySub": "Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.",
+  "tracker.catchupTitle": "Semalam {n} daripada 5",
+  "tracker.catchupHint": "Tambah solat yang terlupa ditanda",
+  "tracker.catchupButton": "Tanda sekarang",
+  "tracker.dayTapHelp": "Ketik satu hari yang lalu untuk menanda atau membuang tanda."
 }

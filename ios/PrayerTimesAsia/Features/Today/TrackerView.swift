@@ -9,6 +9,8 @@ struct TrackerView: View {
     @State private var monthsBack = 0
     /// The rug opened large. One cover for the whole screen, so rows being rebuilt cannot close it.
     @State private var viewing: RugViewing?
+    /// A past day opened to tick prayers (from the yesterday line or a month circle).
+    @State private var dayPick: DayPick?
 
     private static let pink = Color(red: 0.88, green: 0.42, blue: 0.54)
 
@@ -25,6 +27,9 @@ struct TrackerView: View {
             List {
                 Section { HadithView(id: .river).hadithRow() }
                 Section { ring }
+                if let y = catchUp {
+                    Section { catchUpRow(y) }
+                }
                 Section {
                     if model.trackerPaused {
                         Button { model.endTrackerPause() } label: { Label(W("tracker.endPause"), systemImage: "play.fill") }
@@ -51,12 +56,16 @@ struct TrackerView: View {
                 Section {
                     month
                 } footer: {
-                    Text(W("phone.tracker.holdHelp") + "\n\n" + W("phone.tracker.howTo"))
+                    Text(W("tracker.dayTapHelp") + "\n\n" + W("phone.tracker.holdHelp") + "\n\n" + W("phone.tracker.howTo"))
                 }
             }
             .navigationTitle(W("settings.trackerOn"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
+        }
+        .sheet(item: $dayPick) { pick in
+            TrackerDaySheet(key: pick.id).environment(model)
+                .presentationDetents([.medium])
         }
         .fullScreenCover(item: $viewing) { v in
             RugViewer(rug: v.rug, year: v.year, fraction: v.fraction)
@@ -95,6 +104,36 @@ struct TrackerView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
+    }
+
+    // MARK: Yesterday
+
+    private var yesterdayKey: String { model.dayKey(model.noon(.now, plus: -1)) }
+
+    /// Yesterday, when it is not complete and not a rest day. Not shown to someone with no history yet.
+    private var catchUp: (key: String, prayed: Int)? {
+        guard !model.trackerPaused else { return nil }
+        let key = yesterdayKey
+        let d = model.trackerDay(key)
+        guard !d.excused, d.prayed < Prayer.obligatory.count else { return nil }
+        guard d.prayed > 0 || model.prefs.prayedLog.keys.contains(where: { $0 < key }) else { return nil }
+        return (key, d.prayed)
+    }
+
+    private func catchUpRow(_ y: (key: String, prayed: Int)) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(W("tracker.catchupTitle", ["n": y.prayed])).font(.subheadline.weight(.semibold))
+                Text(W("tracker.catchupHint")).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Button(W("tracker.catchupButton")) { dayPick = DayPick(id: y.key) }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.accent)
+                .controlSize(.small)
+                .fixedSize()
+        }
+        .padding(.vertical, 4)
     }
 
     // MARK: Month
@@ -186,6 +225,8 @@ struct TrackerView: View {
         }
         .font(.footnote.monospacedDigit())
         .frame(width: 38, height: 38)
+        .contentShape(Circle())
+        .onTapGesture { if !future && key < today { dayPick = DayPick(id: key) } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(n): \(future ? W("tracker.notYet") : d.excused ? W("phone.tracker.restDayLabel") : made > 0 ? W("phone.tracker.ofFiveToday", ["n": d.prayed, "m": made]) : W("tracker.ofFive", ["n": d.prayed]))")
     }
@@ -279,5 +320,61 @@ struct TrackerOffCard: View {
         .background(Prayer.fajr.tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Prayer.fajr.tint.opacity(0.45), lineWidth: 1))
         .accessibilityHidden(true)
+    }
+}
+
+/// A day picked in the tracker.
+struct DayPick: Identifiable { let id: String }
+
+/// One past day with its five prayers: tap to tick, press and hold for made up.
+struct TrackerDaySheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let key: String
+
+    private var date: Date {
+        let p = key.split(separator: "-").compactMap { Int($0) }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = model.timeZone
+        return cal.date(from: DateComponents(year: p.count == 3 ? p[0] : 2000, month: p.count == 3 ? p[1] : 1, day: p.count == 3 ? p[2] : 1, hour: 12)) ?? .now
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(Prayer.obligatory, id: \.self) { prayer in row(prayer) }
+                } footer: {
+                    Text(W("phone.tracker.holdHelp"))
+                }
+            }
+            .navigationTitle(date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(AppWords.formatLocale)))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
+        }
+    }
+
+    private func row(_ prayer: Prayer) -> some View {
+        let d = date
+        let prayed = model.isPrayed(prayer, on: d)
+        let madeUp = model.isMadeUp(prayer, on: d)
+        return HStack {
+            Text(prayer.name(model.naming, isFriday: model.isFriday(d))).font(.title3)
+            Spacer()
+            Image(systemName: prayed ? "checkmark.circle.fill" : "circle")
+                .font(.title2)
+                .foregroundStyle(prayed ? Color.green : Color.secondary)
+                .overlay { if madeUp { Circle().strokeBorder(Color.white.opacity(0.85), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])).padding(3) } }
+        }
+        .padding(.vertical, 4)
+        .contentShape(Rectangle())
+        .onTapGesture { withAnimation(.snappy) { model.togglePrayed(prayer, on: d) } }
+        .onLongPressGesture { model.toggleMadeUp(prayer, on: d) }
+        .sensoryFeedback(.success, trigger: prayed) { _, new in new }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(prayed ? W("tracker.allFive") : "")
+        .accessibilityAction(named: prayed ? W("phone.tracker.markNot") : W("phone.tracker.mark")) { model.togglePrayed(prayer, on: d) }
+        .accessibilityAction(named: W("phone.tracker.madeUp")) { model.toggleMadeUp(prayer, on: d) }
     }
 }
