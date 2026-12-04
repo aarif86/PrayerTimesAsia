@@ -2074,5 +2074,19 @@
   "hear.aChannelS2": "Buka notifikasi azan dan aktifkan Suara.",
   "hear.aBattery": "Penghemat baterai mungkin menghentikan notifikasi",
   "hear.aBatteryS1": "Buka Pengaturan, lalu Baterai, lalu Prayer Times Asia.",
-  "hear.aBatteryS2": "Pilih Tanpa batasan."
+  "hear.aBatteryS2": "Pilih Tanpa batasan.",
+  "phone.settings.countdownTitle": "Hitung mundur salat",
+  "phone.settings.countdownSub": "Lihat berapa lama lagi salat berikutnya, tanpa membuka aplikasi.",
+  "phone.settings.countdownWhere": "Di Layar Kunci dan di bagian atas layar Anda",
+  "widget.sectionHome": "Layar Utama",
+  "widget.sectionLock": "Layar Kunci",
+  "widget.sizeSmall": "Kecil",
+  "widget.sizeMedium": "Sedang",
+  "widget.sizeLarge": "Besar",
+  "widget.lockBox": "Kotak",
+  "widget.lockCircle": "Lingkaran",
+  "widget.lockLine": "Satu baris",
+  "widget.liveCardName": "Kartu Layar Kunci",
+  "widget.islandName": "Bagian atas layar",
+  "widget.galleryTitle": "Widget"
 }

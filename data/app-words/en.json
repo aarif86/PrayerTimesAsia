@@ -2074,5 +2074,19 @@
   "hear.aChannelS2": "Open the azan alerts and turn Sound on.",
   "hear.aBattery": "Battery saver may stop alerts",
   "hear.aBatteryS1": "Open Settings, then Battery, then Prayer Times Asia.",
-  "hear.aBatteryS2": "Choose Unrestricted."
+  "hear.aBatteryS2": "Choose Unrestricted.",
+  "phone.settings.countdownTitle": "Prayer countdown",
+  "phone.settings.countdownSub": "See how long until the next prayer, without opening the app.",
+  "phone.settings.countdownWhere": "On your Lock Screen and at the top of your screen",
+  "widget.sectionHome": "Home Screen",
+  "widget.sectionLock": "Lock Screen",
+  "widget.sizeSmall": "Small",
+  "widget.sizeMedium": "Medium",
+  "widget.sizeLarge": "Large",
+  "widget.lockBox": "Box",
+  "widget.lockCircle": "Circle",
+  "widget.lockLine": "One line",
+  "widget.liveCardName": "Lock Screen card",
+  "widget.islandName": "Top of the screen",
+  "widget.galleryTitle": "Widgets"
 }

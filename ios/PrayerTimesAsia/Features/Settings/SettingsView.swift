@@ -702,8 +702,8 @@ private struct LockScreenPage: View {
             }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {
-                    Text(W("widget.liveCountdown"))
-                    Text(W("phone.settings.lockDynamic"))
+                    Text(W("phone.settings.countdownTitle"))
+                    Text(W("phone.settings.countdownSub"))
                 }
                 NavigationLink(W("settings.seeWidgets")) { WidgetPreviewView() }
             } footer: {
