@@ -2088,5 +2088,14 @@
   "widget.lockLine": "Satu baris",
   "widget.liveCardName": "Kartu Layar Kunci",
   "widget.islandName": "Bagian atas layar",
-  "widget.galleryTitle": "Widget"
+  "widget.galleryTitle": "Widget",
+  "notify.remind10": "Ingatkan saya 10 menit lagi",
+  "notify.laterTitle": "Siap untuk {name}?",
+  "notify.laterBody": "Waktunya masih berlangsung sampai {time}.",
+  "notify.jumuah30Title": "{name} 30 menit lagi",
+  "notify.jumuah30Body": "Dimulai pukul {time}.",
+  "jumuah.askTitle": "Jumat sesi yang mana hari ini?",
+  "jumuah.askBody": "Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.",
+  "jumuah.askFirst": "Saya ke Jumat sesi pertama",
+  "jumuah.askSecond": "Saya ke Jumat sesi kedua"
 }

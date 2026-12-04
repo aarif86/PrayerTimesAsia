@@ -58,6 +58,8 @@ extension WidgetSnapshot {
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             dates.insert(item.time)
         }
+        // Singapore: the second Jumaat the person chose, so the countdown moves on right at it.
+        if let second = SecondJumuah.at(now: now) { dates.insert(second) }
         // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             for lead in [300.0, 60.0] where item.time.addingTimeInterval(-lead) > now { dates.insert(item.time.addingTimeInterval(-lead)) }

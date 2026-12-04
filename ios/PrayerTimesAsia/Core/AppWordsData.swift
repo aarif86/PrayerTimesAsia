@@ -2092,6 +2092,15 @@ extension AppWords {
         "widget.liveCardName": "Lock Screen card",
         "widget.islandName": "Top of the screen",
         "widget.galleryTitle": "Widgets",
+        "notify.remind10": "Remind me in 10 min",
+        "notify.laterTitle": "Ready for {name}?",
+        "notify.laterBody": "Still open until {time}.",
+        "notify.jumuah30Title": "{name} in 30 min",
+        "notify.jumuah30Body": "Starts at {time}.",
+        "jumuah.askTitle": "Which Jumaat today?",
+        "jumuah.askBody": "We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.",
+        "jumuah.askFirst": "I'm going to the first Jumaat",
+        "jumuah.askSecond": "I'm going to the second Jumaat",
     ]
 
     static let msLines: [String: String] = [
@@ -4185,6 +4194,15 @@ extension AppWords {
         "widget.liveCardName": "Kad Skrin Kunci",
         "widget.islandName": "Bahagian atas skrin",
         "widget.galleryTitle": "Widget",
+        "notify.remind10": "Ingatkan saya dalam 10 minit",
+        "notify.laterTitle": "Sudah bersedia untuk {name}?",
+        "notify.laterBody": "Waktu masih berterusan hingga {time}.",
+        "notify.jumuah30Title": "{name} dalam 30 minit",
+        "notify.jumuah30Body": "Bermula pada {time}.",
+        "jumuah.askTitle": "Jumaat sesi yang mana hari ini?",
+        "jumuah.askBody": "Kami akan mengira detik ke sesi itu. Sesi kedua biasanya pukul 2 petang, tetapi waktunya boleh berbeza di setiap masjid.",
+        "jumuah.askFirst": "Saya ke Jumaat sesi pertama",
+        "jumuah.askSecond": "Saya ke Jumaat sesi kedua",
     ]
 
     static let idLines: [String: String] = [
@@ -6278,5 +6296,14 @@ extension AppWords {
         "widget.liveCardName": "Kartu Layar Kunci",
         "widget.islandName": "Bagian atas layar",
         "widget.galleryTitle": "Widget",
+        "notify.remind10": "Ingatkan saya 10 menit lagi",
+        "notify.laterTitle": "Siap untuk {name}?",
+        "notify.laterBody": "Waktunya masih berlangsung sampai {time}.",
+        "notify.jumuah30Title": "{name} 30 menit lagi",
+        "notify.jumuah30Body": "Dimulai pukul {time}.",
+        "jumuah.askTitle": "Jumat sesi yang mana hari ini?",
+        "jumuah.askBody": "Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.",
+        "jumuah.askFirst": "Saya ke Jumat sesi pertama",
+        "jumuah.askSecond": "Saya ke Jumat sesi kedua",
     ]
 }

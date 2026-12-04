@@ -482,7 +482,9 @@ final class AppModel {
     /// The next obligatory prayer (or sunrise, which ends Subuh) after `now`.
     func next(after now: Date) -> (prayer: Prayer, time: Date)? {
         guard let today = day(containing: now) else { return nil }
-        if let upcoming = today.ordered.first(where: { $0.time > now }) { return upcoming }
+        if let upcoming = today.ordered.first(where: { $0.time > now }) {
+            return SecondJumuah.apply(upcoming, dhuhr: today.time(.dhuhr), now: now)
+        }
         guard let tomorrow = day(containing: noon(now, plus: 1)) else { return nil }
         return (.fajr, tomorrow.time(.fajr))
     }
@@ -1279,6 +1281,36 @@ final class AppModel {
         return (start, false, pd.jamaah[.dhuhr] != nil ? pd.mosqueName : nil)
     }
 
+    /// 2 PM (or what the list says) on this Friday, in the place's time zone.
+    func secondJumuahTime(_ pd: PrayerDay) -> Date? {
+        let p = JumuahLeave.secondSessionFrom.split(separator: ":").compactMap { Int($0) }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        guard p.count == 2 else { return nil }
+        return cal.date(from: DateComponents(year: pd.year, month: pd.month, day: pd.day, hour: p[0], minute: p[1]))
+    }
+
+    /// Whether to ask "Which Jumaat today?": Singapore, a Friday, before the second session, once a day.
+    var jumuahAsk = false
+
+    func checkJumuahAsk(now: Date = .now) {
+        guard let place = activePlace, MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode),
+              let pd = day(containing: now), isFriday(pd.time(.dhuhr)),
+              let second = secondJumuahTime(pd), now < second else { return }
+        let key = Self.dayKey(now)
+        guard SecondJumuah.askedDay != key else { return }
+        SecondJumuah.askedDay = key
+        jumuahAsk = true
+    }
+
+    /// The pop-up's two buttons: the countdown goes to that Jumaat, and the alerts and widgets are planned again.
+    func answerJumuah(second: Bool) {
+        let now = Date.now
+        let pd = day(containing: now)
+        SecondJumuah.set(second: second ? pd.flatMap(secondJumuahTime) : nil, day: Self.dayKey(now))
+        scheduleNotifications()
+    }
+
     /// The coming Friday's reminder (today's while it is still ahead): when it comes and when Jumaat starts.
     func nextJumuahLeave(now: Date = .now) -> (leave: Date, start: Date, second: Bool)? {
         let minutes = prefs.jumuahReminderMinutes
@@ -1330,6 +1362,20 @@ final class AppModel {
         }
     }
 
+    /// Singapore only: what the "Remind me in 10 min" button needs. Isyak has none (open until Subuh), nor does sunrise.
+    func remindInfo(_ prayer: Prayer, name: String, pd: PrayerDay, inSingapore: Bool) -> NotificationScheduler.Remind? {
+        guard inSingapore else { return nil }
+        let end: Date
+        switch prayer {
+        case .fajr: end = pd.time(.sunrise)
+        case .dhuhr: end = pd.time(.asr)
+        case .asr: end = pd.time(.maghrib)
+        case .maghrib: end = pd.time(.isha)
+        default: return nil
+        }
+        return .init(name: name, end: end, endText: formatted(end))
+    }
+
     /// `done` runs once the alerts are in place (the background top-up tells iOS it has finished).
     func scheduleNotifications(then done: (@Sendable () -> Void)? = nil) {
         guard let place = activePlace else { done?(); return }
@@ -1341,6 +1387,7 @@ final class AppModel {
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
         let endOn = prefs.endMinutes.values.contains { $0 > 0 }
         let jumuah = prefs.jumuahReminderMinutes
+        let inSingapore = MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode)
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
@@ -1393,6 +1440,17 @@ final class AppModel {
                 alerts.append(.init(id: "\(pd.year)-\(pd.month)-\(pd.day)-jumuah", title: w.title, body: w.body,
                                     fireDate: at, silent: isSilent(at, prayer: .dhuhr)))
             }
+            // Singapore: a second heads-up 30 minutes before the first Jumaat (the 1 hour "leave" reminder stays),
+            // unless the second Jumaat is chosen, for that day or as the standing choice.
+            if inSingapore && onTime && jumuah != 30 && prefs.jumuahSession == .first && isFriday(pd.time(.dhuhr))
+                && SecondJumuah.secondDay != Self.dayKey(pd.time(.dhuhr)) {
+                let start = pd.jamaah[.dhuhr] ?? pd.time(.dhuhr)
+                let at = start.addingTimeInterval(-30 * 60)
+                alerts.append(.init(id: "\(pd.year)-\(pd.month)-\(pd.day)-jumuah30",
+                                    title: W("notify.jumuah30Title", ["name": Prayer.dhuhr.name(naming, isFriday: true)]),
+                                    body: W("notify.jumuah30Body", ["time": formatted(start)]),
+                                    fireDate: at, silent: isSilent(at, prayer: .dhuhr)))
+            }
             for prayer in Prayer.allCases where prefs.notifyPrayers.contains(prayer) {
                 let time = pd.time(prayer)
                 let name = prayer.name(naming, isFriday: isFriday(time))
@@ -1426,7 +1484,8 @@ final class AppModel {
                 }
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
                                     body: AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
-                                    sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true))
+                                    sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true,
+                                    remind: remindInfo(prayer, name: name, pd: pd, inSingapore: inSingapore)))
             }
         }
         // Subuh wake-up: a real alarm (AlarmKit, iOS 26+) where possible,
