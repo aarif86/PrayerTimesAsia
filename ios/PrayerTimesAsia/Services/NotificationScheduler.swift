@@ -130,8 +130,8 @@ enum NotificationScheduler {
         center.delegate = ForegroundAlerts.shared
         registerCategories()
         center.removeAllPendingNotificationRequests()
-        restoreLater(center)
         guard enabled else { UserDefaults.standard.removeObject(forKey: plannedUntilKey); return }
+        restoreLater(center)
         let now = Date.now
         let planned = choose(alerts, now: now)
         if let last = planned.last {

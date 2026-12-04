@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 #if !targetEnvironment(macCatalyst)
 import BackgroundTasks
 #endif
@@ -13,6 +14,8 @@ struct PrayerTimesAsiaApp: App {
         let model = AppModel()
         _model = State(initialValue: model)
         CrashNote.shared.start()
+        // Set while the app starts, so a tap on "Remind me in 10 min" that opens the app is not lost.
+        UNUserNotificationCenter.current().delegate = ForegroundAlerts.shared
         #if !targetEnvironment(macCatalyst)
         AlertTopUp.register(model)
         #endif

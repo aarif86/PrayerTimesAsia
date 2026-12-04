@@ -1294,7 +1294,9 @@ final class AppModel {
     var jumuahAsk = false
 
     func checkJumuahAsk(now: Date = .now) {
-        guard let place = activePlace, MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode),
+        // Never over the demo screenshots and the automatic screen checks.
+        guard !ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-demo") || $0.hasPrefix("-UITest") || $0.hasPrefix("-uitest") }),
+              let place = activePlace, MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode),
               let pd = day(containing: now), isFriday(pd.time(.dhuhr)),
               let second = secondJumuahTime(pd), now < second else { return }
         let key = Self.dayKey(now)
