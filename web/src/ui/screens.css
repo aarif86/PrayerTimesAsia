@@ -536,6 +536,15 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
   html[data-large-text] #app .pname { font-size: 17px; }
   html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
   html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
+  /* The prayer now has a dot and a wider time ("12:57 PM"), so on a 280 px cover screen its name ran into the time. */
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .time { font-size: 19px !important; padding-left: 8px; flex: none; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 17px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .prayer-row .names { column-gap: 6px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .time .sfx { font-size: 13px !important; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .prayer-row { padding-left: 12px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .prayer-row .bell { width: 34px; }
+  html[data-large-text] .bands-page.v12 .band-name { font-size: 22px; }
+  html[data-large-text] .bands-page.v12 .band-time { font-size: 26px; }
 }
 
 /* Prayer colours as words: on light skies the pale tints are deepened (same hue)
