@@ -233,7 +233,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     if (f.offset == 0) SeasonCard(f.state, f.now)
     // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
     if (f.offset == 0 && p.littleSurprises) {
-        if (f.state.resolver.isFriday(f.now)) QuietLine(tr(R.string.today_jumuahLine))
+        if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))
         if (f.state.resolver.season(f.now).oddNight) QuietLine(tr(R.string.today_qadrLine))
     }
 }
@@ -650,3 +650,15 @@ private fun NoPlace(state: AppState, openPlaces: () -> Unit) {
     }
 }
 
+
+/** The Jumuah line shows only until Jumaat starts: your masjid's time or Zohor, or 2 PM when the second Jumaat is chosen in Singapore. */
+private fun jumuahLineEnds(state: AppState, day: PrayerDay): Instant {
+    val r = state.resolver
+    val sg = r.activePlace?.let { com.prayertimesasia.core.MasjidExtras.inSingapore(it.coordinates, it.countryCode) } == true
+    if (sg && state.prefs.jumuahSession == com.prayertimesasia.core.JumuahSession.SECOND) {
+        val hm = com.prayertimesasia.core.JumuahLeave.SECOND_SESSION_FROM.split(":").mapNotNull { it.toIntOrNull() }
+        if (hm.size == 2) return day.time(Prayer.DHUHR).atZone(r.zone).toLocalDate()
+            .atTime(hm[0], hm[1]).atZone(r.zone).toInstant()
+    }
+    return day.jamaah[Prayer.DHUHR] ?: day.time(Prayer.DHUHR)
+}

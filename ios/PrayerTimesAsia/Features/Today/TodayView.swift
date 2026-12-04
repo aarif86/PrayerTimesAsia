@@ -1483,7 +1483,7 @@ private struct TodayNotes: View {
         SeasonCard(now: now)
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
         if model.prefs.littleSurprises {
-            if model.isFriday(now) { quiet(W("today.jumuahLine")) }
+            if model.showJumuahLine(now) { quiet(W("today.jumuahLine")) }
             if model.season(at: now).oddNight { quiet(W("today.qadrLine")) }
         }
     }

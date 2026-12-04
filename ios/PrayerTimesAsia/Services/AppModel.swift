@@ -1291,6 +1291,15 @@ final class AppModel {
         return cal.date(from: DateComponents(year: pd.year, month: pd.month, day: pd.day, hour: p[0], minute: p[1]))
     }
 
+    /// The quiet "It is Jumuah today. Go early" line: only on a Friday, and only until your Jumaat starts
+    /// (your masjid's time, or Zohor; 2 PM when the second Jumaat is chosen). Never for Zohor-only.
+    func showJumuahLine(_ now: Date) -> Bool {
+        guard isFriday(now), let pd = day(containing: now) else { return false }
+        var end = jumuahStart(pd).at
+        if SecondJumuah.secondDay == Self.dayKey(now), let second = secondJumuahTime(pd) { end = second }
+        return now < end
+    }
+
     /// Whether to ask "Which Jumaat today?": Singapore, a Friday, before the second session, once a day.
     var jumuahAsk = false
 
