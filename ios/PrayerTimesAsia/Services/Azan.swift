@@ -25,7 +25,7 @@ enum Azan {
     static let defaultVoice = "aqsa"
 
     /// Every voice slot, in the order shown. The last four wait for permission.
-    static let allVoices = ["asim", "makkah", "khalaf", "sudais", "aqsa", "egypt", "madinah"]
+    static let allVoices = ["asim", "makkah", "khalaf", "habib", "sudais", "aqsa", "egypt", "madinah"]
 
     /// The voices whose recordings are in the app.
     static var voices: [String] { allVoices.filter { has($0, .short) || has($0, .full) } }

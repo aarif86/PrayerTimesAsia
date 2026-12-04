@@ -17,7 +17,7 @@ const files = import.meta.glob('../assets/azan/*.mp3', { eager: true, query: '?u
 const url = (name: string): string | undefined => files[`../assets/azan/${name}`]
 
 /** Every voice slot, in the order shown. The last four wait for permission. */
-export const AZAN_VOICES = ['asim', 'makkah', 'khalaf', 'sudais', 'aqsa', 'egypt', 'madinah'] as const
+export const AZAN_VOICES = ['asim', 'makkah', 'khalaf', 'habib', 'sudais', 'aqsa', 'egypt', 'madinah'] as const
 export type AzanVoice = (typeof AZAN_VOICES)[number]
 export const DEFAULT_VOICE: AzanVoice = 'aqsa'
 

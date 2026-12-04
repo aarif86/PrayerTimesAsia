@@ -123,6 +123,7 @@ function voiceName(v: AzanVoice): string {
     case 'asim': return tr('voice.asim')
     case 'makkah': return tr('voice.makkah')
     case 'khalaf': return tr('voice.khalaf')
+    case 'habib': return tr('voice.habib')
     case 'sudais': return tr('voice.sudais')
     case 'aqsa': return tr('voice.aqsa')
     case 'egypt': return tr('voice.egypt')
