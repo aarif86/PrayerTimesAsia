@@ -101,32 +101,26 @@ struct TodayView: View {
     @ViewBuilder
     private func page(now: Date, day: PrayerDay, shown: PrayerDay,
                       current: (prayer: Prayer, time: Date)?, next: (prayer: Prayer, time: Date)?, fill: Bool) -> some View {
-        // Every row is wrapped in AnyView on purpose (same reason as header). Together the rows made a
-        // very deep SwiftUI type; looking it up when the Prayer screen opened ran out of the iPhone's
-        // 1 MB main thread stack and closed the app (build 30, and again build 78). The Simulator has a
-        // bigger stack, so CI never sees it.
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: fill ? 12 : 12) {
             header(now: now, day: day, shown: shown, current: current, next: next)
-            if model.showAlertsPrompt { AnyView(alertsPrompt) }
-            AnyView(prayerHadith(next))
-            if !model.prefs.arrivalBannerDismissed { AnyView(ArrivalCard()) }
-            AnyView(WrongPlaceLines())
-            if dayOffset == 0 { AnyView(TodayNotes(now: now)) }
-            AnyView(
-                PrayerList(day: shown, now: now,
-                           current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
-                           next: dayOffset == 0 ? next : nil,
-                           showMore: showMore, fill: fill)
-                    .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
-                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
-                        guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
-                        withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
-                    })
-            )
-            AnyView(showMoreButton)
-            if dayOffset == 0 { AnyView(ReviewLine(now: now)) }
+            if model.showAlertsPrompt { alertsPrompt }
+            prayerHadith(next)
+            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            WrongPlaceLines()
+            if dayOffset == 0 { TodayNotes(now: now) }
+            PrayerList(day: shown, now: now,
+                       current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                       next: dayOffset == 0 ? next : nil,
+                       showMore: showMore, fill: fill)
+                .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
+                .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                    guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
+                    withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
+                })
+            showMoreButton
+            if dayOffset == 0 { ReviewLine(now: now) }
             if model.prefs.showOffers && showMore {
-                AnyView(CommunityCardSlot(now: now, next: next))
+                CommunityCardSlot(now: now, next: next)
             }
         }
         .padding(.horizontal, Theme.gutter)
