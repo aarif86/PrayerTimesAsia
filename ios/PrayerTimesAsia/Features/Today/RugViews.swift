@@ -64,7 +64,11 @@ struct RugViewer: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
+            // Only the dark background closes the viewer. A tap on the whole screen sat above the
+            // Share a preview button and could win over it, closing everything by itself.
             Color.black.opacity(0.92).ignoresSafeArea()
+                .contentShape(Rectangle())
+                .onTapGesture { dismiss() }
             VStack(spacing: 14) {
                 RugImage(rug: rug, fraction: inProgress && showWoven ? fraction : 1, edge: inProgress && showWoven)
                     .frame(maxWidth: 360)
@@ -104,8 +108,6 @@ struct RugViewer: View {
             .padding(16)
             .accessibilityLabel(W("rug.close"))
         }
-        .contentShape(Rectangle())
-        .onTapGesture { dismiss() }
         .sheet(isPresented: $sharing) { ShareRugSheet(rug: rug, preview: inProgress) }
     }
 }
@@ -117,9 +119,17 @@ struct EarnedRug: Identifiable {
     var id: String { rug.id }
 }
 
+/// A rug opened large. The viewer is presented once, by the screen that holds the list, not by each row.
+struct RugViewing: Identifiable {
+    let rug: RugInfo
+    let year: String?
+    let fraction: Double
+    var id: String { rug.id + "|" + (year ?? "") }
+}
+
 struct RugSections: View {
     @Environment(AppModel.self) private var model
-    @State private var viewing: (rug: RugInfo, year: String?, fraction: Double)?
+    @Binding var viewing: RugViewing?
 
     private var order: [RugInfo] { Rugs.order(RugCatalog.all, country: model.rugCountry) }
 
@@ -139,7 +149,7 @@ struct RugSections: View {
             if let current {
                 Section {
                     VStack(spacing: 10) {
-                        Button { viewing = (current, nil, progress.fraction) } label: {
+                        Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
                             RugImage(rug: current, fraction: progress.fraction, edge: true).frame(width: 200)
                         }
                         .buttonStyle(.plain)
@@ -153,7 +163,7 @@ struct RugSections: View {
                             Text(W("rug.help")).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         }
                         .accessibilityElement(children: .combine)
-                        Button { viewing = (current, nil, progress.fraction) } label: {
+                        Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
                             Text(W("rug.previewShare")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered).tint(Theme.accent)
@@ -184,15 +194,12 @@ struct RugSections: View {
                 }
             }
         }
-        .fullScreenCover(isPresented: Binding(get: { viewing != nil }, set: { if !$0 { viewing = nil } })) {
-            if let v = viewing { RugViewer(rug: v.rug, year: v.year, fraction: v.fraction) }
-        }
         // On the last day of Ramadan the rug is unlocked as the tracker opens, and again when a tick makes it count.
         .task(id: model.ramadanRug) { model.settleRamadanRug() }
     }
 
     private func shelfItem(_ r: RugInfo, label: String?, year: String? = nil) -> some View {
-        Button { viewing = (r, year, 1) } label: {
+        Button { viewing = RugViewing(rug: r, year: year, fraction: 1) } label: {
             VStack(spacing: 4) {
                 RugImage(rug: r)
                 Text(r.name).font(.caption2).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
@@ -211,7 +218,7 @@ struct RugSections: View {
             Text(W("rug.ramadanTitle")).font(.headline)
             if let earned {
                 HStack(alignment: .top, spacing: 14) {
-                    Button { viewing = (earned, s.year, 1) } label: { RugImage(rug: earned).frame(width: 104) }.buttonStyle(.plain)
+                    Button { viewing = RugViewing(rug: earned, year: s.year, fraction: 1) } label: { RugImage(rug: earned).frame(width: 104) }.buttonStyle(.plain)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(earned.name).font(.title3.bold())
                         Text(W("rug.ramadanEarned")).font(.caption).foregroundStyle(.secondary)
