@@ -11,6 +11,16 @@ workflows:
       app_store_connect: PrayerTimesAsia   # name of the API key saved in Codemagic
     environment:
       xcode: latest
+      # The existing Apple Distribution certificate (uploaded once in Codemagic
+      # under Settings > Code signing identities) and the 4 profiles fetched there.
+      ios_signing:
+        certificates:
+          - pta_distribution
+        provisioning_profiles:
+          - Prayer Times Asia
+          - Prayer Times Asia Widgets
+          - Prayer Times Asia Watch
+          - Prayer Times Asia Watch Widgets
       vars:
         APP_STORE_APPLE_ID: 6825604927
         BUNDLE_ID: com.prayertimesasia.app
@@ -20,15 +30,6 @@ workflows:
         script: |
           brew install xcodegen
           cd ios && xcodegen generate
-      - name: Sign in to the keychain
-        script: keychain initialize
-      - name: Get signing files from Apple (app, widgets, watch, watch widgets)
-        script: |
-          for id in com.prayertimesasia.app com.prayertimesasia.app.widgets \
-                    com.prayertimesasia.app.watchkitapp com.prayertimesasia.app.watchkitapp.widgets; do
-            app-store-connect fetch-signing-files "$id" --type IOS_APP_STORE --create
-          done
-          keychain add-certificates
       - name: Use the profiles in the project
         script: xcode-project use-profiles --project ios/PrayerTimesAsia.xcodeproj
       - name: Next build number (one above the latest on TestFlight)
