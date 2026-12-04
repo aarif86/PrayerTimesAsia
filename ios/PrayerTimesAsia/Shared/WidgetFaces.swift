@@ -11,11 +11,11 @@ enum WidgetText {
         return h > 0 ? "\(h)\(W("phone.unit.h")) \(m)\(W("phone.unit.m"))" : "\(m)\(W("phone.unit.m"))"
     }
 
-    /// Where the number ticks live in seconds ("4:59", "0:23"): the last 5 minutes on widgets with room,
-    /// the last minute on tight ones (small widgets, Lock Screen). Outside it the minutes read "19m".
-    /// A live timer cannot show a stale number, even when iPhone delays a widget refresh.
-    static let roomyWindow: TimeInterval = 300
-    static let tightWindow: TimeInterval = 60
+    /// Where the number ticks live ("28:12", "4:59"): the last hour, on every widget. A live timer
+    /// cannot show a stale number, even when iPhone delays or skips a widget refresh (a fixed "28m"
+    /// once stayed on screen 11 minutes late). Over an hour the words read "1h 5m".
+    static let roomyWindow: TimeInterval = 3600
+    static let tightWindow: TimeInterval = 3600
 
     static func countdown(_ from: Date, _ until: Date, window: TimeInterval = roomyWindow) -> Text {
         let left = until.timeIntervalSince(from)
