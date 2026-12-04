@@ -7,6 +7,8 @@ struct TrackerView: View {
     @Environment(\.dismiss) private var dismiss
     /// Months back from this one (0 = this month).
     @State private var monthsBack = 0
+    /// The rug opened large. One cover for the whole screen, so rows being rebuilt cannot close it.
+    @State private var viewing: RugViewing?
 
     private static let pink = Color(red: 0.88, green: 0.42, blue: 0.54)
 
@@ -44,7 +46,7 @@ struct TrackerView: View {
                     Section { HadithView(id: .illness, style: .line).hadithRow() }
                 }
 
-                RugSections()
+                RugSections(viewing: $viewing)
 
                 Section {
                     month
@@ -55,6 +57,9 @@ struct TrackerView: View {
             .navigationTitle(W("settings.trackerOn"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
+        }
+        .fullScreenCover(item: $viewing) { v in
+            RugViewer(rug: v.rug, year: v.year, fraction: v.fraction)
         }
     }
 
