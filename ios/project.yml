@@ -140,6 +140,7 @@ targets:
     sources:
       - path: PrayerTimesAsiaWatch
       - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/SecondJumuah.swift
       - path: PrayerTimesAsia/Shared/TodayStyle.swift
       - path: PrayerTimesAsia/Shared/DayStep.swift
       - path: PrayerTimesAsia/Core/Prayer.swift
@@ -184,6 +185,7 @@ targets:
       - path: PrayerTimesAsiaWatchWidgets
       - path: PrayerTimesAsiaWatch/Shared
       - path: PrayerTimesAsia/Shared/WidgetSnapshot.swift
+      - path: PrayerTimesAsia/Shared/SecondJumuah.swift
       - path: PrayerTimesAsia/Shared/TodayStyle.swift
       - path: PrayerTimesAsia/Shared/DayStep.swift
       - path: PrayerTimesAsia/Core/Prayer.swift

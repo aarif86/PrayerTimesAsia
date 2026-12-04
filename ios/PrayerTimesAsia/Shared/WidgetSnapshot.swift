@@ -76,7 +76,8 @@ struct WidgetSnapshot: Codable, Sendable {
     }
 
     func next(after now: Date) -> (prayer: Prayer, time: Date)? {
-        timeline.first { $0.time > now }
+        guard let next = timeline.first(where: { $0.time > now }) else { return nil }
+        return SecondJumuah.apply(next, dhuhr: day(containing: now)?.time(.dhuhr), now: now)
     }
 
     func current(at now: Date) -> (prayer: Prayer, time: Date)? {

@@ -2091,4 +2091,16 @@
     <string name="widget_liveCardName" formatted="false">Lock Screen card</string>
     <string name="widget_islandName" formatted="false">Top of the screen</string>
     <string name="widget_galleryTitle" formatted="false">Widgets</string>
+    <string name="notify_remind10" formatted="false">Remind me in 10 min</string>
+    <string name="notify_laterTitle" formatted="false">Ready for {name}?</string>
+    <string name="notify_laterBody" formatted="false">Still open until {time}.</string>
+    <string name="notify_jumuah30Title" formatted="false">{name} in 30 min</string>
+    <string name="notify_jumuah30Body" formatted="false">Starts at {time}.</string>
+    <string name="jumuah_askTitle" formatted="false">Which Jumaat today?</string>
+    <string name="jumuah_askBody" formatted="false">We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.</string>
+    <string name="jumuah_askFirst" formatted="false">I\'m going to the first Jumaat</string>
+    <string name="jumuah_askSecond" formatted="false">I\'m going to the second Jumaat</string>
+    <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
+    <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
 </resources>

@@ -2088,5 +2088,17 @@
   "widget.lockLine": "One line",
   "widget.liveCardName": "Lock Screen card",
   "widget.islandName": "Top of the screen",
-  "widget.galleryTitle": "Widgets"
+  "widget.galleryTitle": "Widgets",
+  "notify.remind10": "Remind me in 10 min",
+  "notify.laterTitle": "Ready for {name}?",
+  "notify.laterBody": "Still open until {time}.",
+  "notify.jumuah30Title": "{name} in 30 min",
+  "notify.jumuah30Body": "Starts at {time}.",
+  "jumuah.askTitle": "Which Jumaat today?",
+  "jumuah.askBody": "We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.",
+  "jumuah.askFirst": "I'm going to the first Jumaat",
+  "jumuah.askSecond": "I'm going to the second Jumaat",
+  "jumuah.askZohor": "I'll pray Zohor",
+  "jumuah.zohorOnly": "I pray Zohor on Fridays",
+  "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays."
 }
