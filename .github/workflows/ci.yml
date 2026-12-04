@@ -89,24 +89,25 @@ jobs:
           if [ -z "$NAME" ]; then xcrun simctl list devices available; exit 1; fi
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
-      # Draws the main screens' types on a 1 MB stack like a real iPhone (the Simulator's is 8 MB).
-      # Runs first and alone so no other test builds those types on the big stack beforehand.
-      - name: Small stack check (real iPhone stack size)
-        run: |
-          xcodebuild test \
-            -project PrayerTimesAsia.xcodeproj \
-            -scheme PrayerTimesAsia \
-            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }},OS=latest" \
-            -only-testing:PrayerTimesAsiaTests/SmallStackTests \
-            CODE_SIGNING_ALLOWED=NO
-
       - name: Run tests
         run: |
           xcodebuild test \
             -project PrayerTimesAsia.xcodeproj \
             -scheme PrayerTimesAsia \
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }},OS=latest" \
-            -skip-testing:PrayerTimesAsiaTests/SmallStackTests \
+            -skip-testing:PrayerTimesAsiaUITests/SmallStackLaunchTests \
+            CODE_SIGNING_ALLOWED=NO
+
+      # Opens every main screen in an app built with a 1 MB main thread stack, like a real iPhone
+      # (the Simulator gives 8 MB, which hid the crashes in TestFlight builds 30 and 78).
+      - name: Small stack check (real iPhone stack size)
+        run: |
+          xcodebuild test \
+            -project PrayerTimesAsia.xcodeproj \
+            -scheme PrayerTimesAsia \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }},OS=latest" \
+            -only-testing:PrayerTimesAsiaUITests/SmallStackLaunchTests \
+            PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" \
             CODE_SIGNING_ALLOWED=NO
 
 
