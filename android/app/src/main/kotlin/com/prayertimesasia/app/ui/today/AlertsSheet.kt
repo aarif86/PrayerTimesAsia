@@ -664,6 +664,7 @@ private fun voiceName(v: String): String = when (v) {
     "asim" -> tr(R.string.voice_asim)
     "makkah" -> tr(R.string.voice_makkah)
     "khalaf" -> tr(R.string.voice_khalaf)
+    "habib" -> tr(R.string.voice_habib)
     "sudais" -> tr(R.string.voice_sudais)
     "aqsa" -> tr(R.string.voice_aqsa)
     "egypt" -> tr(R.string.voice_egypt)

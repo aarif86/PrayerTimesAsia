@@ -855,6 +855,7 @@
     <string name="alerts_azanVoiceSub" formatted="false">Ketik butang main untuk mendengar suara. Percuma untuk semua, tanpa iklan. Kami hanya menggunakan rakaman yang pemiliknya benarkan untuk dikongsi oleh sesiapa sahaja, jadi rakaman berbayar atau bukan komersial tidak boleh dimasukkan. Suara lain akan ditambah apabila pemiliknya bersetuju.</string>
     <string name="voice_asim" formatted="false">Asim Javed</string>
     <string name="voice_khalaf" formatted="false">Ahmed Khalaf</string>
+    <string name="voice_habib" formatted="false">Moustafa El-Habib Bin Muhammad Aarif, anak Ustaz Aarif Raziff</string>
     <string name="voice_makkah" formatted="false">Makkah, rakaman seorang pengunjung</string>
     <string name="voice_sudais" formatted="false">Makkah, Syeikh Sudais</string>
     <string name="voice_aqsa" formatted="false">Al-Aqsa</string>

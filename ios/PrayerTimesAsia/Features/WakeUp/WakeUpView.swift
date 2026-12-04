@@ -852,6 +852,7 @@ private struct AzanChoiceRows: View {
 
     private static let names = [
         "asim": W("voice.asim"), "makkah": W("voice.makkah"), "khalaf": W("voice.khalaf"),
+        "habib": W("voice.habib"),
         "sudais": W("voice.sudais"), "aqsa": W("voice.aqsa"), "egypt": W("voice.egypt"), "madinah": W("voice.madinah"),
     ]
 
