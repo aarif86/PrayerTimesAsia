@@ -2100,4 +2100,7 @@
     <string name="jumuah_askBody" formatted="false">Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.</string>
     <string name="jumuah_askFirst" formatted="false">Saya ke Jumat sesi pertama</string>
     <string name="jumuah_askSecond" formatted="false">Saya ke Jumat sesi kedua</string>
+    <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
+    <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
 </resources>

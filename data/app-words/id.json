@@ -2097,5 +2097,8 @@
   "jumuah.askTitle": "Jumat sesi yang mana hari ini?",
   "jumuah.askBody": "Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.",
   "jumuah.askFirst": "Saya ke Jumat sesi pertama",
-  "jumuah.askSecond": "Saya ke Jumat sesi kedua"
+  "jumuah.askSecond": "Saya ke Jumat sesi kedua",
+  "jumuah.askZohor": "Saya akan salat Zuhur",
+  "jumuah.zohorOnly": "Saya salat Zuhur pada hari Jumat",
+  "jumuah.zohorOnlySub": "Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat."
 }

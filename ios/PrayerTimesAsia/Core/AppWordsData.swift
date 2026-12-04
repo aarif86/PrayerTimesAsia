@@ -2101,6 +2101,9 @@ extension AppWords {
         "jumuah.askBody": "We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.",
         "jumuah.askFirst": "I'm going to the first Jumaat",
         "jumuah.askSecond": "I'm going to the second Jumaat",
+        "jumuah.askZohor": "I'll pray Zohor",
+        "jumuah.zohorOnly": "I pray Zohor on Fridays",
+        "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays.",
     ]
 
     static let msLines: [String: String] = [
@@ -4203,6 +4206,9 @@ extension AppWords {
         "jumuah.askBody": "Kami akan mengira detik ke sesi itu. Sesi kedua biasanya pukul 2 petang, tetapi waktunya boleh berbeza di setiap masjid.",
         "jumuah.askFirst": "Saya ke Jumaat sesi pertama",
         "jumuah.askSecond": "Saya ke Jumaat sesi kedua",
+        "jumuah.askZohor": "Saya akan solat Zohor",
+        "jumuah.zohorOnly": "Saya solat Zohor pada hari Jumaat",
+        "jumuah.zohorOnlySub": "Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.",
     ]
 
     static let idLines: [String: String] = [
@@ -6305,5 +6311,8 @@ extension AppWords {
         "jumuah.askBody": "Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.",
         "jumuah.askFirst": "Saya ke Jumat sesi pertama",
         "jumuah.askSecond": "Saya ke Jumat sesi kedua",
+        "jumuah.askZohor": "Saya akan salat Zuhur",
+        "jumuah.zohorOnly": "Saya salat Zuhur pada hari Jumat",
+        "jumuah.zohorOnlySub": "Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.",
     ]
 }

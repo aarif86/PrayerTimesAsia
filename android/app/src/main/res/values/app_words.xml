@@ -2100,4 +2100,7 @@
     <string name="jumuah_askBody" formatted="false">We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.</string>
     <string name="jumuah_askFirst" formatted="false">I\'m going to the first Jumaat</string>
     <string name="jumuah_askSecond" formatted="false">I\'m going to the second Jumaat</string>
+    <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
+    <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
 </resources>

@@ -555,7 +555,8 @@ final class AppModel {
     func isFriday(_ date: Date) -> Bool {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = timeZone
-        return cal.component(.weekday, from: date) == 6
+        // "I pray Zohor" (always, or for this Friday): no Jumaat name, reminders, pop-up or line.
+        return cal.component(.weekday, from: date) == 6 && !SecondJumuah.zohorAlways && SecondJumuah.zohorDay != Self.dayKey(date)
     }
 
     // MARK: Prayer tracker
@@ -1305,11 +1306,15 @@ final class AppModel {
         jumuahAsk = true
     }
 
-    /// The pop-up's two buttons: the countdown goes to that Jumaat, and the alerts and widgets are planned again.
-    func answerJumuah(second: Bool) {
+    enum JumuahPick { case first, second, zohor }
+
+    /// The pop-up's three buttons: the countdown goes to that Jumaat (or stays on Zohor), and the alerts and widgets are planned again.
+    func answerJumuah(_ pick: JumuahPick) {
         let now = Date.now
         let pd = day(containing: now)
-        SecondJumuah.set(second: second ? pd.flatMap(secondJumuahTime) : nil, day: Self.dayKey(now))
+        let key = Self.dayKey(now)
+        SecondJumuah.set(second: pick == .second ? pd.flatMap(secondJumuahTime) : nil, day: key)
+        SecondJumuah.zohorDay = pick == .zohor ? key : nil
         scheduleNotifications()
     }
 

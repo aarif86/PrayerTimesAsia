@@ -5,12 +5,24 @@ import SwiftUI
 /// second session. Same as web ui/WakeUp.tsx FridayPage and Android.
 struct JumuahLeaveSection: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("jumuah.zohorAlways", store: UserDefaults(suiteName: "group.com.prayertimesasia.app")) private var zohorAlways = false
 
     var body: some View {
         let friday = Prayer.dhuhr.name(model.naming, isFriday: true)
         let zohor = Prayer.dhuhr.name(model.naming)
         let sg = model.activePlace.map { MasjidExtras.inSingapore($0.coordinates, countryCode: $0.countryCode) } ?? false
         let twoPM = secondClock
+        if sg {
+            Section {
+                Toggle(isOn: $zohorAlways) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("jumuah.zohorOnly"))
+                        Text(W("jumuah.zohorOnlySub")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .onChange(of: zohorAlways) { _, _ in model.scheduleNotifications() }
+            }
+        }
         Section {
             if model.prefs.jumuahReminderMinutes > 0 {
                 Picker(selection: Binding(

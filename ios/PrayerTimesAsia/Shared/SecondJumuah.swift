@@ -29,6 +29,17 @@ enum SecondJumuah {
         }
     }
 
+    /// "I pray Zohor on Fridays" (women who do not pray Jumaat, and anyone else): no Jumaat pop-up, reminders or
+    /// countdown. `zohorDay` is the same for one Friday only (the pop-up's third button).
+    static var zohorAlways: Bool {
+        get { defaults?.bool(forKey: "jumuah.zohorAlways") ?? false }
+        set { defaults?.set(newValue, forKey: "jumuah.zohorAlways") }
+    }
+    static var zohorDay: String? {
+        get { defaults?.string(forKey: "jumuah.zohor.day") }
+        set { defaults?.set(newValue, forKey: "jumuah.zohor.day") }
+    }
+
     static var askedDay: String? {
         get { defaults?.string(forKey: askedKey) }
         set { defaults?.set(newValue, forKey: askedKey) }

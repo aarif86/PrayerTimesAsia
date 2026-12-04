@@ -30,8 +30,9 @@ struct TodayView: View {
         .asksForStarsWhenCalm()
         .task { model.checkJumuahAsk() }
         .alert(W("jumuah.askTitle"), isPresented: Binding(get: { model.jumuahAsk }, set: { model.jumuahAsk = $0 })) {
-            Button(W("jumuah.askFirst")) { model.answerJumuah(second: false) }
-            Button(W("jumuah.askSecond")) { model.answerJumuah(second: true) }
+            Button(W("jumuah.askFirst")) { model.answerJumuah(.first) }
+            Button(W("jumuah.askSecond")) { model.answerJumuah(.second) }
+            Button(W("jumuah.askZohor")) { model.answerJumuah(.zohor) }
         } message: {
             Text(W("jumuah.askBody"))
         }

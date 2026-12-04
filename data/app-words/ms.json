@@ -2097,5 +2097,8 @@
   "jumuah.askTitle": "Jumaat sesi yang mana hari ini?",
   "jumuah.askBody": "Kami akan mengira detik ke sesi itu. Sesi kedua biasanya pukul 2 petang, tetapi waktunya boleh berbeza di setiap masjid.",
   "jumuah.askFirst": "Saya ke Jumaat sesi pertama",
-  "jumuah.askSecond": "Saya ke Jumaat sesi kedua"
+  "jumuah.askSecond": "Saya ke Jumaat sesi kedua",
+  "jumuah.askZohor": "Saya akan solat Zohor",
+  "jumuah.zohorOnly": "Saya solat Zohor pada hari Jumaat",
+  "jumuah.zohorOnlySub": "Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat."
 }

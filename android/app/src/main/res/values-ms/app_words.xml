@@ -2100,4 +2100,7 @@
     <string name="jumuah_askBody" formatted="false">Kami akan mengira detik ke sesi itu. Sesi kedua biasanya pukul 2 petang, tetapi waktunya boleh berbeza di setiap masjid.</string>
     <string name="jumuah_askFirst" formatted="false">Saya ke Jumaat sesi pertama</string>
     <string name="jumuah_askSecond" formatted="false">Saya ke Jumaat sesi kedua</string>
+    <string name="jumuah_askZohor" formatted="false">Saya akan solat Zohor</string>
+    <string name="jumuah_zohorOnly" formatted="false">Saya solat Zohor pada hari Jumaat</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.</string>
 </resources>
