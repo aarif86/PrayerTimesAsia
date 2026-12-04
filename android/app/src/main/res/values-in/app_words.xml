@@ -2091,4 +2091,13 @@
     <string name="widget_liveCardName" formatted="false">Kartu Layar Kunci</string>
     <string name="widget_islandName" formatted="false">Bagian atas layar</string>
     <string name="widget_galleryTitle" formatted="false">Widget</string>
+    <string name="notify_remind10" formatted="false">Ingatkan saya 10 menit lagi</string>
+    <string name="notify_laterTitle" formatted="false">Siap untuk {name}?</string>
+    <string name="notify_laterBody" formatted="false">Waktunya masih berlangsung sampai {time}.</string>
+    <string name="notify_jumuah30Title" formatted="false">{name} 30 menit lagi</string>
+    <string name="notify_jumuah30Body" formatted="false">Dimulai pukul {time}.</string>
+    <string name="jumuah_askTitle" formatted="false">Jumat sesi yang mana hari ini?</string>
+    <string name="jumuah_askBody" formatted="false">Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.</string>
+    <string name="jumuah_askFirst" formatted="false">Saya ke Jumat sesi pertama</string>
+    <string name="jumuah_askSecond" formatted="false">Saya ke Jumat sesi kedua</string>
 </resources>
