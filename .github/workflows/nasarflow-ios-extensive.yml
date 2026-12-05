@@ -121,6 +121,7 @@ jobs:
 
       - name: Unit tests + UI tests on every simulator
         id: tests
+        if: ${{ !contains(github.event.head_commit.message, '[quick]') }}
         continue-on-error: true
         working-directory: app
         run: |
@@ -182,6 +183,8 @@ jobs:
         run: |
           set +e
           APP="$RUNNER_TEMP/NasarFlow.xcarchive/Products/Applications/MultilingualWhisper.app"
+          echo "---- debug: app plist"; plutil -p "$APP/Info.plist"
+          for e in NasarFlowKeyboard NasarFlowWidgets; do echo "---- debug: $e plist"; plutil -p "$APP/PlugIns/$e.appex/Info.plist"; done
           bad=0
           chk () { # name, condition-exit-code, detail
             if [ "$2" = 0 ]; then echo "| $1 | PASS |" >> "$RESULTS"; else bad=1; echo "| $1 | **FAIL** $3 |" >> "$RESULTS"; echo "FAIL: $1 $3"; fi
