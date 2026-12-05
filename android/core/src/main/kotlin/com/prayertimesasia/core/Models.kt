@@ -325,6 +325,16 @@ data class Preferences(
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
     val ramadanEarned: Map<String, String> = emptyMap(),
+    /** Fair calendar: the day the count starts ("yyyy-MM-dd"), set when the tracker is first used. See [Rugs]. */
+    val trackerStart: String? = null,
+    /** The latest day the clock has shown the tracker, so a clock set back cannot reopen closed days. */
+    val trackerLastSeen: String? = null,
+    /** From this day on a day weaves at most 5 threads in all. Earlier days keep what they wove. */
+    val fairFrom: String? = null,
+    /** Earlier prayers made up on a day with "Made up today", by day. */
+    val madeUpToday: Map<String, Int> = emptyMap(),
+    /** Rugs the person picked to weave, in order, by id. Empty until the first pick. */
+    val rugChosen: List<String> = emptyList(),
 
     /** Subuh wake-up alarm; null = off. */
     val wakeUp: WakeUpTiming? = null,
