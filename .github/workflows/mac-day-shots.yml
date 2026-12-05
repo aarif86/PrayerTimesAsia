@@ -1,0 +1,71 @@
+name: Rented Mac store screenshots (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Same shots as the Store screenshots workflow, on the newest simulators.
+# Nothing is published or uploaded to any store.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-shots.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    defaults:
+      run:
+        working-directory: ios
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Capture on iPhone Pro Max and iPad Pro 13 inch
+        run: |
+          set -euo pipefail
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          mkdir -p shots
+          capture() { # $1 = device-name pattern, $2 = file prefix
+            local prefix=$2
+            UDID=$(xcrun simctl list devices available -j | jq -r --arg p "$1" '
+              [.devices | to_entries[] | .value[] | select(.isAvailable and (.name | test($p)))][-1].udid')
+            if [ -z "$UDID" ] || [ "$UDID" = "null" ]; then xcrun simctl list devices available; exit 1; fi
+            xcrun simctl list devices -j | jq -r --arg u "$UDID" '.devices[][] | select(.udid == $u) | "Using \(.name)"'
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+            xcrun simctl install "$UDID" "$APP"
+            shot() { # $1 = file name, rest = launch arguments
+              local name=$1; shift
+              xcrun simctl terminate "$UDID" com.prayertimesasia.app || true
+              xcrun simctl launch "$UDID" com.prayertimesasia.app "$@"
+              sleep "${WAIT:-8}"
+              xcrun simctl io "$UDID" screenshot "shots/$prefix-$name.png"
+            }
+            shot 1-today      -demo -tab today -centre
+            shot 2-landed     -demo-travel -tab today
+            shot 3-journey    -demo-travel -tab journey
+            shot 4-qibla      -demo -tab qibla -aligned
+            shot 5-ramadan    -demo -season ramadan -tab today -centre
+            shot 6-wakeup     -demo -wake -tab wakeup
+            shot 7-masjid     -demo -masjid -tab today -sidedial
+            shot 8-looks      -demo -tab today -dial
+            xcrun simctl shutdown "$UDID" || true
+          }
+          capture 'iPhone.*Pro Max' iphone
+          capture 'iPad Pro.*13' ipad
+          ls -l shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots-raw
+          path: ios/shots/
