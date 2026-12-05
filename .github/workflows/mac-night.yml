@@ -1,0 +1,145 @@
+name: Rented Mac overnight sweep (unsigned, no secrets)
+# TEST ONLY on the rented Mac (macrun-unit-17). Reads the code, builds and tests it, takes pictures.
+# No secrets, no uploads to TestFlight or any store. Results are only a job summary and artifacts.
+on:
+  push:
+    branches: [claude/project-thread-f09k0t]
+    paths: ['.github/workflows/mac-night.yml']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or sha to test"
+        default: main
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  night:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      OUT: /tmp/night
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref || 'main' }}" }
+      - name: Setup
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+          rm -rf "$OUT"; mkdir -p "$OUT/res" "$OUT/shots"
+          echo "# Overnight Mac sweep" > "$OUT/summary.md"
+          echo "Commit $(git rev-parse --short HEAD) on $RUNNER_NAME, $(date -u)" >> "$OUT/summary.md"
+          echo "" >> "$OUT/summary.md"; echo "| Check | Result |" >> "$OUT/summary.md"; echo "|---|---|" >> "$OUT/summary.md"
+          touch "$OUT/start.stamp"
+      - run: xcodegen generate
+      - name: Build for testing
+        id: bft
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$OUT/bft.log" | grep -E "error:|BUILD|TEST BUILD" | head -20
+          echo "| Build for testing | done (see log) |" >> "$OUT/summary.md"
+      - name: Pick simulators
+        run: |
+          xcrun simctl list devices available -j > "$OUT/sims.json"
+          jq -r '.devices | to_entries | map(select(.key|test("iOS"))) | sort_by(.key) | reverse | .[0].value
+            | [ (.[]|select(.name|test("iPhone.*(SE|mini|e$)"))), (.[]|select(.name|test("Pro Max"))), (.[]|select(.name|test("iPad.*(13|12)"))), (.[]|select(.name=="iPhone 17")) ]
+            | unique_by(.udid) | .[] | "\(.udid)|\(.name)"' "$OUT/sims.json" | tee "$OUT/sims.txt"
+          test -s "$OUT/sims.txt"
+      - name: Full tests (unit, UI, accessibility audit) on every simulator, normal and dark and very big text
+        continue-on-error: true
+        run: |
+          while IFS='|' read -r udid name; do
+            for mode in normal dark bigtext; do
+              xcrun simctl shutdown all >/dev/null 2>&1 || true
+              xcrun simctl boot "$udid" >/dev/null 2>&1 || true; xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
+              case $mode in
+                normal) xcrun simctl ui "$udid" appearance light; xcrun simctl ui "$udid" content_size large ;;
+                dark) xcrun simctl ui "$udid" appearance dark; xcrun simctl ui "$udid" content_size large ;;
+                bigtext) xcrun simctl ui "$udid" appearance light; xcrun simctl ui "$udid" content_size accessibility-extra-extra-extra-large ;;
+              esac
+              b="$OUT/res/${name// /_}-$mode.xcresult"
+              set +e
+              xcodebuild test-without-building -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+                -destination "id=$udid" -derivedDataPath build/dd -resultBundlePath "$b" CODE_SIGNING_ALLOWED=NO > "$OUT/t-${name// /_}-$mode.log" 2>&1
+              rc=$?
+              set -e
+              cnt=$(xcrun xcresulttool get test-results summary --path "$b" 2>/dev/null | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped"' 2>/dev/null || echo "no summary")
+              echo "| Tests $name, $mode | $([ $rc = 0 ] && echo PASS || echo FAIL) ($cnt) |" >> "$OUT/summary.md"
+              grep -E "Test Case .*failed|error:" "$OUT/t-${name// /_}-$mode.log" | sort -u | head -15 > "$OUT/fails-${name// /_}-$mode.txt" || true
+            done
+          done < "$OUT/sims.txt"
+      - name: Picture sweep, every screen, light and dark, normal and big text, three languages
+        continue-on-error: true
+        run: |
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          cat > "$OUT/list.txt" <<'LIST'
+          today-centre|-demo -tab today -centre
+          today-sunpath|-demo -tab today -sunpath
+          today-bands|-demo -tab today -bands
+          today-simple|-demo -tab today -simple
+          today-gold|-demo -tab today -gold
+          travel|-demo-travel -tab today
+          journey|-demo-travel -tab journey
+          qibla|-demo -tab qibla -aligned
+          falak|-demo -tab falak
+          alerts|-demo -tab wakeup -wake
+          settings|-demo -tab settings
+          widgets|-demo -widget-preview
+          LIST
+          while IFS='|' read -r udid name; do
+            n=${name// /_}
+            xcrun simctl shutdown all >/dev/null 2>&1 || true
+            xcrun simctl boot "$udid" >/dev/null 2>&1 || true; xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
+            xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl install "$udid" "$APP"
+            for variant in "-light" "" "-largetext" "-light -largetext" "-words-ms" "-words-id -largetext"; do
+              v=$(echo "x$variant" | tr -d ' -' | sed 's/^x$/dark/;s/^x//')
+              while IFS='|' read -r s flags; do
+                [ -z "$s" ] && continue
+                xcrun simctl terminate "$udid" com.prayertimesasia.app 2>/dev/null || true
+                xcrun simctl launch "$udid" com.prayertimesasia.app $flags $variant -still >/dev/null 2>&1; sleep 5
+                xcrun simctl io "$udid" screenshot "$OUT/shots/$n-$v-$s.png" 2>/dev/null || true
+              done < "$OUT/list.txt"
+            done
+          done < "$OUT/sims.txt"
+          echo "| Picture sweep | $(ls "$OUT/shots" | wc -l) pictures in artifact night-shots |" >> "$OUT/summary.md"
+      - name: Soak, open and close the app 150 times, look for crash reports
+        continue-on-error: true
+        run: |
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          udid=$(head -n1 "$OUT/sims.txt" | cut -d'|' -f1)
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          xcrun simctl boot "$udid" >/dev/null 2>&1 || true; xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
+          xcrun simctl ui "$udid" appearance light; xcrun simctl ui "$udid" content_size large
+          xcrun simctl install "$udid" "$APP"
+          tabs=(today qibla falak settings wakeup journey)
+          for i in $(seq 1 150); do
+            t=${tabs[$((i % 6))]}
+            xcrun simctl launch "$udid" com.prayertimesasia.app -demo -tab $t >/dev/null 2>&1; sleep 2
+            xcrun simctl terminate "$udid" com.prayertimesasia.app 2>/dev/null || true
+          done
+          # a normal first run too (no demo flags): real startup path
+          xcrun simctl uninstall "$udid" com.prayertimesasia.app; xcrun simctl install "$udid" "$APP"
+          for i in 1 2 3 4 5; do xcrun simctl launch "$udid" com.prayertimesasia.app >/dev/null 2>&1; sleep 6; xcrun simctl terminate "$udid" com.prayertimesasia.app 2>/dev/null || true; done
+          crashes=$(find ~/Library/Logs/DiagnosticReports -name 'PrayerTimesAsia*' -newer "$OUT/start.stamp" 2>/dev/null | wc -l | tr -d ' ')
+          mkdir -p "$OUT/crashes"; find ~/Library/Logs/DiagnosticReports -name 'PrayerTimesAsia*' -newer "$OUT/start.stamp" -exec cp {} "$OUT/crashes/" \; 2>/dev/null || true
+          echo "| Soak 155 launches | $crashes crash reports |" >> "$OUT/summary.md"
+      - name: Summary
+        if: always()
+        run: cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"; cat "$OUT/summary.md"; cat "$OUT"/fails-*.txt 2>/dev/null | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: night-results, path: "/tmp/night/*.md\n/tmp/night/*.txt\n/tmp/night/crashes\n/tmp/night/t-*.log" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: night-shots, path: /tmp/night/shots }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: night-xcresults, path: /tmp/night/res }
