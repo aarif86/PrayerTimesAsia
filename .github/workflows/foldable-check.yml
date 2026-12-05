@@ -85,8 +85,25 @@ jobs:
             SLUG=$(printf '%s' "$NAME" | tr -c 'A-Za-z0-9' '-')
             echo "== $NAME"
             xcrun simctl boot "$UDID" || true
-            xcrun simctl bootstatus "$UDID" -b || { echo "boot failed for $NAME"; continue; }
+            if ! xcrun simctl bootstatus "$UDID" -b; then
+              echo "First boot failed for $NAME, wiping and trying once more"
+              xcrun simctl shutdown "$UDID" || true
+              xcrun simctl erase "$UDID" || true
+              xcrun simctl boot "$UDID" || true
+              xcrun simctl bootstatus "$UDID" -b || { echo "boot failed for $NAME"; continue; }
+            fi
             xcrun simctl install "$UDID" "$APP" || { echo "install failed for $NAME"; continue; }
+            { echo "## $NAME"; xcrun simctl io "$UDID" enumerate; xcrun simctl help io; } > "out/$SLUG-displays.txt" 2>&1 || true
+            # Devices with two screens (the Duo) list each display; take one picture per display.
+            DISPLAYS=$(xcrun simctl io "$UDID" enumerate 2>&1 | grep -oE 'display[= ]+[0-9]+' | grep -oE '[0-9]+' | sort -un | tr '\n' ' ')
+            case "$NAME" in *Duo*) DISPLAYS="1 3";; esac
+            snap() {
+              if [ "$(echo $DISPLAYS | wc -w)" -gt 1 ]; then
+                for d in $DISPLAYS; do xcrun simctl io "$UDID" screenshot --display=$d "${1%.png}-display$d.png" || true; done
+              else
+                xcrun simctl io "$UDID" screenshot "$1" || true
+              fi
+            }
             shot() {
               xcrun simctl terminate "$UDID" com.prayertimesasia.app || true
               xcrun simctl launch "$UDID" com.prayertimesasia.app "$@" || true
@@ -98,12 +115,12 @@ jobs:
                 for t in today qibla falak nearby settings; do
                   shot -demo -$look $flag -tab $t
                   [ "$t" = nearby ] && sleep 4
-                  xcrun simctl io "$UDID" screenshot "out/$SLUG-$look-$mode-$t.png"
+                  snap "out/$SLUG-$look-$mode-$t.png"
                 done
               done
             done
-            shot -demo -centre -largetext -tab today; xcrun simctl io "$UDID" screenshot "out/$SLUG-centre-bigtext-today.png"
-            shot -demo -centre -largetext -more -tab today; xcrun simctl io "$UDID" screenshot "out/$SLUG-centre-bigtext-more.png"
+            shot -demo -centre -largetext -tab today; snap "out/$SLUG-centre-bigtext-today.png"
+            shot -demo -centre -largetext -more -tab today; snap "out/$SLUG-centre-bigtext-more.png"
             xcrun simctl shutdown "$UDID" || true
           done
           ls out/*.png >/dev/null 2>&1 || { echo "No pictures were taken"; exit 1; }
