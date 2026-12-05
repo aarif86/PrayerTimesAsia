@@ -48,9 +48,9 @@ jobs:
       - name: Pick simulators
         run: |
           xcrun simctl list devices available -j > "$OUT/sims.json"
-          jq -r '.devices | to_entries | map(select((.key|test("iOS")) and (.value|length>0))) | sort_by(.key) | reverse | .[0].value
-            | [ (.[]|select(.name|test("iPhone.*(SE|mini|e$)"))), (.[]|select(.name|test("Pro Max"))), (.[]|select(.name|test("iPad.*(13|12)"))), (.[]|select(.name=="iPhone 17")) ]
-            | unique_by(.udid) | .[] | "\(.udid)|\(.name)"' "$OUT/sims.json" | tee "$OUT/sims.txt"
+          jq -r '.devices | to_entries[] | .key as $k | .value[] | "\($k)|\(.udid)|\(.name)"' "$OUT/sims.json" | sed 's/com.apple.CoreSimulator.SimRuntime.//' | tee "$OUT/allsims.txt"
+          pick() { grep -E "$1" "$OUT/allsims.txt" | sort -t'|' -k1,1 -V | tail -n1; }
+          { pick '\|iPhone[^|]*(SE|e)$'; pick '\|iPhone[^|]*Pro Max$'; pick '\|iPad[^|]*(13|12.9)[^|]*$'; pick '\|iPhone 1[0-9]$'; } | grep . | awk -F'|' '!s[$2]++{print $2"|"$3}' | tee "$OUT/sims.txt"
           test -s "$OUT/sims.txt"
       - name: Full tests (unit, UI, accessibility audit) on every simulator, normal and dark and very big text
         continue-on-error: true
