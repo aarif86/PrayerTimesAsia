@@ -2157,4 +2157,30 @@
     <string name="tracker_dayNote" formatted="false">সময়মতোর জন্য ট্যাপ করুন। কাজার জন্য চেপে ধরুন। আপনার ধারা ও গালিচা সঙ্গে সঙ্গে বদলায়। গালিচার সুতো কখনও সরানো হয় না।</string>
     <string name="tracker_openDayHint" formatted="false">দিনটি খোলে যাতে এর নামাজে টিক দিতে পারেন</string>
     <string name="tracker_pausedShort" formatted="false">বিশ্রাম। আপনার ধারা আপনার অপেক্ষায়।</string>
+    <string name="tracker_catchupTitle" formatted="false">গতকাল 5টির মধ্যে {n}টি</string>
+    <string name="tracker_catchupHint" formatted="false">টিক দিতে ভুলে যাওয়া নামাজ যোগ করুন</string>
+    <string name="tracker_catchupButton" formatted="false">এখন টিক দিন</string>
+    <string name="settings_helpFix" formatted="false">সমস্যা ঠিক করতে আমাদের সাহায্য করুন</string>
+    <string name="helpfix_footer" formatted="false">কিছুই নিজে থেকে পাঠানো হয় না। সঠিক অবস্থান নয়, রেকর্ডিং নয়।</string>
+    <string name="helpfix_report_title" formatted="false">সমস্যার রিপোর্ট শেয়ার করুন</string>
+    <string name="helpfix_report_intro" formatted="false">আমরা ঠিক এটুকুই পাব। পড়ুন, তারপর বেছে নিন।</string>
+    <string name="helpfix_report_events" formatted="false">শেষ ঘটনাগুলো</string>
+    <string name="helpfix_report_noEvents" formatted="false">এখনও কোনো ঘটনা নেই</string>
+    <string name="helpfix_report_never" formatted="false">শহর নয়, স্থানাঙ্ক নয়, নাম নয়।</string>
+    <string name="helpfix_report_send" formatted="false">টিমকে পাঠান</string>
+    <string name="helpfix_report_share" formatted="false">কপি সংরক্ষণ বা শেয়ার করুন</string>
+    <string name="helpfix_stored_title" formatted="false">এই ফোনে কী রাখা আছে</string>
+    <string name="helpfix_stored_settings" formatted="false">আপনার সেটিংস</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">চেহারা, অ্যালার্ট, পদ্ধতি, ভাষা</string>
+    <string name="helpfix_stored_tracker" formatted="false">আপনার ট্র্যাকার ও গালিচা</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} দিন টিক দেওয়া</string>
+    <string name="helpfix_stored_log" formatted="false">ছোট ঘটনার লগ</string>
+    <string name="helpfix_stored_logSub" formatted="false">শেষ {n}টি সাধারণ ঘটনা, 7 দিন রাখা হয়</string>
+    <string name="helpfix_stored_promise" formatted="false">এর সবই আপনার ফোনে থাকে। আপনি রিপোর্ট না পাঠালে আমরা কখনও পাই না।</string>
+    <string name="helpfix_stored_save" formatted="false">আমার ডেটার একটি কপি রাখুন</string>
+    <string name="helpfix_stored_clear" formatted="false">আমার ডেটা মুছুন</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">আপনার সব ডেটা মুছবেন?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">এটি এই ফোন থেকে আপনার সেটিংস, ট্র্যাকার ও গালিচা সরিয়ে দেয়। এটি ফেরানো যায় না।</string>
+    <string name="helpfix_stored_clearYes" formatted="false">সব মুছুন</string>
+    <string name="helpfix_stored_keep" formatted="false">আমার ডেটা রাখুন</string>
 </resources>

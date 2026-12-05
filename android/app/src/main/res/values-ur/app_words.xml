@@ -2157,4 +2157,30 @@
     <string name="tracker_dayNote" formatted="false">وقت پر کے لیے دبائیں۔ قضا کے لیے دبائے رکھیں۔ آپ کا سلسلہ اور قالین فوراً بدلتے ہیں۔ قالین کا دھاگہ کبھی واپس نہیں لیا جاتا۔</string>
     <string name="tracker_openDayHint" formatted="false">یہ دن کھولتا ہے تاکہ آپ اس کی نمازوں پر نشان لگا سکیں</string>
     <string name="tracker_pausedShort" formatted="false">آرام۔ آپ کا سلسلہ آپ کا انتظار کر رہا ہے۔</string>
+    <string name="tracker_catchupTitle" formatted="false">کل 5 میں سے {n}</string>
+    <string name="tracker_catchupHint" formatted="false">جو نماز نشان لگانا بھول گئے، شامل کریں</string>
+    <string name="tracker_catchupButton" formatted="false">ابھی نشان لگائیں</string>
+    <string name="settings_helpFix" formatted="false">مسائل ٹھیک کرنے میں ہماری مدد کریں</string>
+    <string name="helpfix_footer" formatted="false">کچھ بھی خود سے نہیں بھیجا جاتا۔ نہ درست مقام، نہ ریکارڈنگ۔</string>
+    <string name="helpfix_report_title" formatted="false">مسئلے کی رپورٹ شیئر کریں</string>
+    <string name="helpfix_report_intro" formatted="false">ہمیں یہی سب ملے گا۔ پڑھیں، پھر چنیں۔</string>
+    <string name="helpfix_report_events" formatted="false">آخری واقعات</string>
+    <string name="helpfix_report_noEvents" formatted="false">ابھی کوئی واقعہ نہیں</string>
+    <string name="helpfix_report_never" formatted="false">نہ شہر، نہ نقاط، نہ نام۔</string>
+    <string name="helpfix_report_send" formatted="false">ٹیم کو بھیجیں</string>
+    <string name="helpfix_report_share" formatted="false">کاپی محفوظ کریں یا شیئر کریں</string>
+    <string name="helpfix_stored_title" formatted="false">اس فون پر کیا محفوظ ہے</string>
+    <string name="helpfix_stored_settings" formatted="false">آپ کی ترتیبات</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">شکل، الرٹس، طریقہ، زبان</string>
+    <string name="helpfix_stored_tracker" formatted="false">آپ کا ٹریکر اور قالین</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} دن نشان زدہ</string>
+    <string name="helpfix_stored_log" formatted="false">مختصر واقعات کا لاگ</string>
+    <string name="helpfix_stored_logSub" formatted="false">آخری {n} سادہ واقعات، 7 دن رکھے جاتے ہیں</string>
+    <string name="helpfix_stored_promise" formatted="false">یہ سب آپ کے فون پر رہتا ہے۔ جب تک آپ رپورٹ نہ بھیجیں، ہمیں کبھی نہیں ملتا۔</string>
+    <string name="helpfix_stored_save" formatted="false">میرے ڈیٹا کی کاپی محفوظ کریں</string>
+    <string name="helpfix_stored_clear" formatted="false">میرا ڈیٹا مٹائیں</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">اپنا سارا ڈیٹا مٹا دیں؟</string>
+    <string name="helpfix_stored_clearBody" formatted="false">یہ اس فون سے آپ کی ترتیبات، ٹریکر اور قالین ہٹا دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="helpfix_stored_clearYes" formatted="false">سب کچھ مٹائیں</string>
+    <string name="helpfix_stored_keep" formatted="false">میرا ڈیٹا رکھیں</string>
 </resources>

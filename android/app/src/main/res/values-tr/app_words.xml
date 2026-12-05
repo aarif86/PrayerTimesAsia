@@ -2157,4 +2157,30 @@
     <string name="tracker_dayNote" formatted="false">Vaktinde için dokun. Kaza için basılı tut. Serin ve halın hemen güncellenir. Halıdan bir ilmek asla geri alınmaz.</string>
     <string name="tracker_openDayHint" formatted="false">Bu günü açar, namazlarını işaretleyebilirsin</string>
     <string name="tracker_pausedShort" formatted="false">Dinleniyorsun. Serin seni bekliyor.</string>
+    <string name="tracker_catchupTitle" formatted="false">Dün 5 vakitten {n}</string>
+    <string name="tracker_catchupHint" formatted="false">İşaretlemeyi unuttuğun namazı ekle</string>
+    <string name="tracker_catchupButton" formatted="false">Şimdi işaretle</string>
+    <string name="settings_helpFix" formatted="false">Sorunları düzeltmemize yardım et</string>
+    <string name="helpfix_footer" formatted="false">Hiçbir şey kendiliğinden gönderilmez. Kesin konum yok, kayıt yok.</string>
+    <string name="helpfix_report_title" formatted="false">Sorun raporu paylaş</string>
+    <string name="helpfix_report_intro" formatted="false">Bize ulaşacak olan tam olarak bu. Oku, sonra seç.</string>
+    <string name="helpfix_report_events" formatted="false">Son olaylar</string>
+    <string name="helpfix_report_noEvents" formatted="false">Henüz olay yok</string>
+    <string name="helpfix_report_never" formatted="false">Şehir yok, koordinat yok, isim yok.</string>
+    <string name="helpfix_report_send" formatted="false">Ekibe gönder</string>
+    <string name="helpfix_report_share" formatted="false">Bir kopyasını kaydet ya da paylaş</string>
+    <string name="helpfix_stored_title" formatted="false">Bu telefonda ne saklanıyor</string>
+    <string name="helpfix_stored_settings" formatted="false">Ayarların</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Görünüm, bildirimler, yöntem, dil</string>
+    <string name="helpfix_stored_tracker" formatted="false">Takipçin ve halıların</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} gün işaretli</string>
+    <string name="helpfix_stored_log" formatted="false">Kısa olay kaydı</string>
+    <string name="helpfix_stored_logSub" formatted="false">Son {n} sade olay, 7 gün saklanır</string>
+    <string name="helpfix_stored_promise" formatted="false">Bunların hepsi telefonunda kalır. Sen rapor göndermedikçe bize asla ulaşmaz.</string>
+    <string name="helpfix_stored_save" formatted="false">Verilerimin bir kopyasını kaydet</string>
+    <string name="helpfix_stored_clear" formatted="false">Verilerimi sil</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Tüm verilerin silinsin mi?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">Bu, ayarlarını, takipçini ve halılarını bu telefondan kaldırır. Geri alınamaz.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Her şeyi sil</string>
+    <string name="helpfix_stored_keep" formatted="false">Verilerimi tut</string>
 </resources>

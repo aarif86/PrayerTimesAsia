@@ -2157,4 +2157,30 @@
     <string name="tracker_dayNote" formatted="false">Touchez pour à l\'heure. Maintenez pour rattrapée. Votre série et votre tapis se mettent à jour aussitôt. Un fil n\'est jamais retiré du tapis.</string>
     <string name="tracker_openDayHint" formatted="false">Ouvre ce jour pour cocher ses prières</string>
     <string name="tracker_pausedShort" formatted="false">Au repos. Votre série vous attend.</string>
+    <string name="tracker_catchupTitle" formatted="false">Hier {n} sur 5</string>
+    <string name="tracker_catchupHint" formatted="false">Ajoutez une prière que vous avez oublié de cocher</string>
+    <string name="tracker_catchupButton" formatted="false">Cocher maintenant</string>
+    <string name="settings_helpFix" formatted="false">Aidez nous à corriger les problèmes</string>
+    <string name="helpfix_footer" formatted="false">Rien n\'est envoyé tout seul. Pas de position exacte, pas d\'enregistrement.</string>
+    <string name="helpfix_report_title" formatted="false">Partager un rapport de problème</string>
+    <string name="helpfix_report_intro" formatted="false">Voici tout ce que nous recevrions. Lisez le, puis choisissez.</string>
+    <string name="helpfix_report_events" formatted="false">Derniers événements</string>
+    <string name="helpfix_report_noEvents" formatted="false">Aucun événement pour l\'instant</string>
+    <string name="helpfix_report_never" formatted="false">Pas de ville, pas de coordonnées, pas de noms.</string>
+    <string name="helpfix_report_send" formatted="false">Envoyer à l\'équipe</string>
+    <string name="helpfix_report_share" formatted="false">Enregistrer ou partager une copie</string>
+    <string name="helpfix_stored_title" formatted="false">Ce qui est gardé sur ce téléphone</string>
+    <string name="helpfix_stored_settings" formatted="false">Vos réglages</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Apparence, alertes, méthode, langue</string>
+    <string name="helpfix_stored_tracker" formatted="false">Votre suivi et vos tapis</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} jours cochés</string>
+    <string name="helpfix_stored_log" formatted="false">Court journal d\'événements</string>
+    <string name="helpfix_stored_logSub" formatted="false">Les {n} derniers événements simples, gardés 7 jours</string>
+    <string name="helpfix_stored_promise" formatted="false">Tout ceci reste sur votre téléphone. Nous ne le recevons jamais sauf si vous envoyez un rapport.</string>
+    <string name="helpfix_stored_save" formatted="false">Enregistrer une copie de mes données</string>
+    <string name="helpfix_stored_clear" formatted="false">Effacer mes données</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Effacer toutes vos données ?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">Cela retire vos réglages, votre suivi et vos tapis de ce téléphone. C\'est définitif.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Tout effacer</string>
+    <string name="helpfix_stored_keep" formatted="false">Garder mes données</string>
 </resources>
