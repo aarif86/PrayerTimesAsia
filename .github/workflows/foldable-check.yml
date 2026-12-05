@@ -1,0 +1,109 @@
+name: Foldable iPhone check (unsigned, no upload)
+
+# Manual-only TEST on a Mac. Builds the iPhone app UNSIGNED for the Simulator and takes pictures
+# on the iPhone Duo simulator (if this Xcode has one) plus the nearest ordinary sizes.
+# Uploads nothing to Apple, uses no secrets, no Apple keys. Pictures come out as a run artifact.
+#
+# Step 1 "discover" only lists which simulators exist (about a minute, no build).
+# Step 2 "shoot" builds and takes the pictures.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label (for example macrun-unit-17 or macos-26)"
+        required: true
+        default: "macos-26"
+      mode:
+        description: "discover (list simulators only) or shoot (build and take pictures)"
+        required: true
+        default: "discover"
+
+concurrency:
+  group: foldable-check-${{ inputs.runner }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Discover simulators
+        run: |
+          mkdir -p out
+          {
+            echo "## Xcode"; xcodebuild -version
+            echo; echo "## Device types"; xcrun simctl list devicetypes
+            echo; echo "## Runtimes"; xcrun simctl list runtimes
+            echo; echo "## Devices"; xcrun simctl list devices available
+            echo; echo "## simctl commands"; xcrun simctl help 2>&1 | head -80
+          } > out/simulators.txt 2>&1 || true
+          cat out/simulators.txt
+          { echo '```'; grep -i -E "duo|fold|iPhone .*(Pro Max|Air)|iPad" out/simulators.txt | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install XcodeGen
+        if: inputs.mode == 'shoot'
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Build for Simulator
+        if: inputs.mode == 'shoot'
+        run: |
+          xcodegen generate
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO
+
+      - name: Pictures
+        if: inputs.mode == 'shoot'
+        continue-on-error: true
+        run: |
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          for pat in 'Duo' 'iPhone.*Pro Max' 'iPhone SE' 'iPad Pro.*13' 'iPad mini'; do
+            LINE=$(xcrun simctl list devices available -j | jq -r --arg p "$pat" '[.devices[][] | select(.isAvailable == true and (.name | test($p)))][0] | "\(.udid)|\(.name)"')
+            UDID=${LINE%%|*}; NAME=${LINE#*|}
+            if [ -z "$UDID" ] || [ "$UDID" = null ]; then echo "No simulator for $pat"; continue; fi
+            SLUG=$(echo "$NAME" | tr -c 'A-Za-z0-9' '-')
+            echo "== $NAME"
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl install "$UDID" "$APP"
+            shot() {
+              xcrun simctl terminate "$UDID" com.prayertimesasia.app || true
+              xcrun simctl launch "$UDID" com.prayertimesasia.app "$@"
+              sleep 5
+            }
+            for look in centre sunpath bands simple gold; do
+              for mode in dark light; do
+                flag=""; [ "$mode" = light ] && flag="-light"
+                for t in today qibla falak nearby settings; do
+                  shot -demo -$look $flag -tab $t
+                  xcrun simctl io "$UDID" screenshot "out/$SLUG-$look-$mode-$t.png"
+                done
+              done
+            done
+            shot -demo -centre -largetext -tab today; xcrun simctl io "$UDID" screenshot "out/$SLUG-centre-bigtext-today.png"
+            shot -demo -centre -largetext -more -tab today; xcrun simctl io "$UDID" screenshot "out/$SLUG-centre-bigtext-more.png"
+            xcrun simctl shutdown "$UDID" || true
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foldable-check
+          path: ios/out
