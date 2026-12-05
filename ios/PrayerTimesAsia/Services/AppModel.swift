@@ -1496,12 +1496,15 @@ final class AppModel {
                 }
                 if prayer == .maghrib && isRamadanDay(time) {
                     alerts.append(.init(id: id, title: W("notify.iftarName", ["name": name, "time": formatted(time)]),
-                                        body: W("notify.breakFast"), fireDate: time,
+                                        body: FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: false, ramadan: true, hijriDay: hijri(of: time).day,
+                                                            year: pd.year, month: pd.month, day: pd.day, name: name) ?? W("notify.breakFast"), fireDate: time,
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
-                                    body: AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
+                                    body: FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanDay(time), hijriDay: hijri(of: time).day,
+                                                        year: pd.year, month: pd.month, day: pd.day, name: name)
+                                        ?? AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
                                     sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true,
                                     remind: remindInfo(prayer, name: name, pd: pd, inSingapore: inSingapore)))
             }

@@ -108,6 +108,7 @@ import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
+import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.JakimZones
 import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
@@ -168,6 +169,7 @@ fun SettingsScreen(
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
+                "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
                 "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
                 "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
@@ -314,6 +316,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                         if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
+                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(3, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
@@ -660,6 +663,24 @@ private fun TrackerPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
+    }
+}
+
+@Composable
+private fun funLabel(mode: FunMode): String = tr(when (mode) {
+    FunMode.SURPRISE -> R.string.settings_funSurprise
+    FunMode.PLAIN -> R.string.settings_funPlain
+    FunMode.RHYME -> R.string.settings_funRhyme
+    FunMode.BULLETIN -> R.string.settings_funBulletin
+    FunMode.SUN -> R.string.settings_funSun
+})
+
+@Composable
+private fun FunPage(state: AppState) {
+    val p = state.prefs
+    Section(null, tr(R.string.settings_funFoot)) {
+        PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
+            FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
     }
 }
 

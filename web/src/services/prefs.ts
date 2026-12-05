@@ -1,4 +1,5 @@
 import { unifyAlerts } from '../core/alertMode'
+import { FUN_MODES, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
 import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../core/jumuahLeave'
 import { TARAWIH_RAKAAT } from '../core/tarawih'
@@ -192,6 +193,8 @@ export interface Preferences {
   showHadith: boolean
   /** One hadith line under prayer alerts and the Subuh alarm. */
   hadithInAlerts: boolean
+  /** Fun reminder lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme. */
+  funReminders: FunMode
   /** Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back. */
   hiddenHadith: string[]
   /** Separate days the app was opened, for the one gentle "note to the makers" card. */
@@ -303,6 +306,7 @@ export const DEFAULT_PREFS: Preferences = {
   jumuahLeaveAlarm: false,
   showHadith: true,
   hadithInAlerts: true,
+  funReminders: 'surprise',
   hiddenHadith: [],
   openDayCount: 0,
   lastOpenDay: '',
@@ -383,6 +387,7 @@ export function decodePreferences(raw: unknown): Preferences {
   for (const k of ['quietFrom', 'quietTo'] as const) if (!Number.isInteger(out[k]) || out[k] < 0 || out[k] >= 1440) out[k] = DEFAULT_PREFS[k]
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
+  if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).
