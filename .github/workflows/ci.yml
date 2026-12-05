@@ -16,6 +16,9 @@ on:
       quick:
         description: 'Skip the 150 picture set (true) to get the pictures sooner'
         default: 'false'
+      runner:
+        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
+        default: 'macrun-unit-17'
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -36,10 +39,13 @@ jobs:
       - id: diff
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The 150 pictures run only by hand (Actions > CI > Run workflow) or on a pull request with
+          # the label "pictures". Pushes to main skip them: they ran about 45 minutes each time.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "app=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           # The 150 pictures use about an hour of paid Mac time, so a pull request only gets them
           # when it carries the label "pictures". Add the label (or run CI by hand, Actions > CI >
-          # Run workflow) when you want to look at them. Pushes to main and manual runs always get them.
+          # Run workflow) when you want to look at them. Manual runs always get them; pushes to main do not.
           if [ "${{ contains(github.event.pull_request.labels.*.name, 'pictures') }}" != "true" ]; then echo "app=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           # Adding some other label later must not take the pictures again.
           if [ "${{ github.event.action }}" = "labeled" ] && [ "${{ github.event.label.name }}" != "pictures" ]; then echo "app=false" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -52,7 +58,8 @@ jobs:
   build-and-test:
     # Adding a label must not start a second Mac test run. Only the pictures job cares about labels.
     if: github.event.action != 'labeled'
-    runs-on: macos-26
+    # Rented Mac by default. GitHub's own Mac costs money, so it is only used when picked by hand.
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     defaults:
       run:
         working-directory: ios
@@ -108,7 +115,8 @@ jobs:
   screenshots:
     needs: changes
     if: needs.changes.outputs.app == 'true'
-    runs-on: macos-26
+    # Rented Mac by default. GitHub's own Mac costs money, so it is only used when picked by hand.
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     defaults:
       run:
         working-directory: ios
