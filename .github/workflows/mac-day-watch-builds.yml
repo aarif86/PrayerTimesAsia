@@ -1,0 +1,83 @@
+name: Rented Mac watch and builds (unsigned, no secrets)
+# TEST ONLY on the rented Mac. No secrets, no Apple keys, no uploads.
+on:
+  push:
+    branches: [claude/project-thread-ewsgdc]
+    paths: ['.github/workflows/mac-day-watch-builds.yml']
+  workflow_dispatch:
+
+jobs:
+  watch:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Get the Watch simulator (downloads Apple's own runtime)
+        continue-on-error: true
+        run: |
+          xcrun simctl list runtimes | grep -i watch || xcodebuild -downloadPlatform watchOS 2>&1 | tail -5
+          xcrun simctl list runtimes
+      - name: Build the Watch app
+        run: |
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsiaWatch \
+            -destination 'generic/platform=watchOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD (SUCCEEDED|FAILED)" | head -30
+      - name: Run it in the Watch simulator (five looks)
+        continue-on-error: true
+        run: |
+          set -eo pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | .value[] | select(.isAvailable == true and (.name | test("Apple Watch")))][0].udid // empty')
+          if [ -z "$UDID" ]; then echo "NO WATCH SIMULATOR"; exit 1; fi
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -maxdepth 2 -name 'PrayerTimesAsiaWatch.app' | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          for look in centre sunpath bands simple gold; do
+            xcrun simctl terminate "$UDID" com.prayertimesasia.app.watchkitapp 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.prayertimesasia.app.watchkitapp -demo -$look
+            sleep 6
+            xcrun simctl spawn "$UDID" launchctl list | grep -c watchkitapp || true
+            xcrun simctl io "$UDID" screenshot /tmp/W-$look.png
+          done
+          mkdir -p /tmp/shots && cp /tmp/W-*.png /tmp/shots/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: watch-shots, path: /tmp/shots, if-no-files-found: ignore }
+
+  builds:
+    if: always() && github.repository == 'aarif86/PrayerTimesAsia'
+    needs: watch
+    runs-on: macrun-unit-17
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - name: iPhone Release (Xcode 27.2) with widgets and watch, warnings counted
+        run: |
+          xcodegen generate
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO > /tmp/ios.log 2>&1 || true
+          grep -E "BUILD (SUCCEEDED|FAILED)" /tmp/ios.log; echo "warnings: $(grep -c 'warning:' /tmp/ios.log)"; grep -E "error:" /tmp/ios.log | sort -u | head -20
+          grep "warning:" /tmp/ios.log | sed -E 's#.*/ios/##' | sort -u | head -40
+      - name: Mac app (Catalyst) Release
+        run: |
+          xcodegen generate --spec project-mac.yml
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' -derivedDataPath build/mac CODE_SIGNING_ALLOWED=NO > /tmp/mac.log 2>&1 || true
+          grep -E "BUILD (SUCCEEDED|FAILED)" /tmp/mac.log; echo "warnings: $(grep -c 'warning:' /tmp/mac.log)"; grep -E "error:" /tmp/mac.log | sort -u | head -20
