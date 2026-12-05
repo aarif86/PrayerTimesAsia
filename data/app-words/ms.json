@@ -2154,5 +2154,8 @@
   "tracker.seeShareRug": "Lihat dan kongsi sejadah saya",
   "tracker.dayNote": "Ketik untuk tepat waktu. Tekan lama untuk qada. Streak dan sejadah dikemas kini serta-merta. Benang sejadah tidak akan diambil semula.",
   "tracker.openDayHint": "Membuka hari ini supaya anda boleh menanda solatnya",
-  "tracker.pausedShort": "Berehat. Streak anda menunggu."
+  "tracker.pausedShort": "Berehat. Streak anda menunggu.",
+  "tracker.catchupTitle": "Semalam {n} daripada 5",
+  "tracker.catchupHint": "Tambah solat yang terlupa ditanda",
+  "tracker.catchupButton": "Tanda sekarang"
 }

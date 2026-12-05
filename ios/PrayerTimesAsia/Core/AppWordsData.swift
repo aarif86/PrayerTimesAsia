@@ -2158,6 +2158,9 @@ extension AppWords {
         "tracker.dayNote": "Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.",
         "tracker.openDayHint": "Opens this day so you can tick its prayers",
         "tracker.pausedShort": "Resting. Your streak waits for you.",
+        "tracker.catchupTitle": "Yesterday {n} of 5",
+        "tracker.catchupHint": "Add any prayer you forgot to tick",
+        "tracker.catchupButton": "Tick now",
     ]
 
     static let msLines: [String: String] = [
@@ -4317,6 +4320,9 @@ extension AppWords {
         "tracker.dayNote": "Ketik untuk tepat waktu. Tekan lama untuk qada. Streak dan sejadah dikemas kini serta-merta. Benang sejadah tidak akan diambil semula.",
         "tracker.openDayHint": "Membuka hari ini supaya anda boleh menanda solatnya",
         "tracker.pausedShort": "Berehat. Streak anda menunggu.",
+        "tracker.catchupTitle": "Semalam {n} daripada 5",
+        "tracker.catchupHint": "Tambah solat yang terlupa ditanda",
+        "tracker.catchupButton": "Tanda sekarang",
     ]
 
     static let idLines: [String: String] = [
@@ -6476,5 +6482,8 @@ extension AppWords {
         "tracker.dayNote": "Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.",
         "tracker.openDayHint": "Membuka hari ini agar Anda bisa mencentang salatnya",
         "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu.",
+        "tracker.catchupTitle": "Kemarin {n} dari 5",
+        "tracker.catchupHint": "Tambahkan salat yang lupa dicentang",
+        "tracker.catchupButton": "Centang sekarang",
     ]
 }

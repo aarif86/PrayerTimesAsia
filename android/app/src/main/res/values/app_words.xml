@@ -2157,4 +2157,7 @@
     <string name="tracker_dayNote" formatted="false">Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.</string>
     <string name="tracker_openDayHint" formatted="false">Opens this day so you can tick its prayers</string>
     <string name="tracker_pausedShort" formatted="false">Resting. Your streak waits for you.</string>
+    <string name="tracker_catchupTitle" formatted="false">Yesterday {n} of 5</string>
+    <string name="tracker_catchupHint" formatted="false">Add any prayer you forgot to tick</string>
+    <string name="tracker_catchupButton" formatted="false">Tick now</string>
 </resources>

@@ -2157,4 +2157,7 @@
     <string name="tracker_dayNote" formatted="false">Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.</string>
     <string name="tracker_openDayHint" formatted="false">Membuka hari ini agar Anda bisa mencentang salatnya</string>
     <string name="tracker_pausedShort" formatted="false">Sedang istirahat. Streak Anda menunggu.</string>
+    <string name="tracker_catchupTitle" formatted="false">Kemarin {n} dari 5</string>
+    <string name="tracker_catchupHint" formatted="false">Tambahkan salat yang lupa dicentang</string>
+    <string name="tracker_catchupButton" formatted="false">Centang sekarang</string>
 </resources>
