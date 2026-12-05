@@ -2104,4 +2104,34 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan solat Zohor</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya solat Zohor pada hari Jumaat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tiada pop timbul, peringatan atau kiraan detik Jumaat pada hari Jumaat.</string>
+    <string name="cal_startNote" formatted="false">Kiraan anda bermula pada {date}, hari anda memasang aplikasi. Anda masih boleh membetulkan 3 hari terakhir. Hari yang lebih lama kekal seperti sedia ada.</string>
+    <string name="cal_beforeStart" formatted="false">Sebelum anda bermula</string>
+    <string name="cal_canFix" formatted="false">Masih boleh dibetulkan</string>
+    <string name="cal_onTime" formatted="false">Pada waktunya</string>
+    <string name="cal_tapHint" formatted="false">Ketik untuk tanda, ketik lagi untuk ganti</string>
+    <string name="cal_closedNote" formatted="false">Hari ini sudah ditutup. Tanda anda disimpan. Mengqada solat yang tertinggal? Gunakan Qada hari ini di bawah.</string>
+    <string name="cal_madeUpTitle" formatted="false">Mengqada solat dari hari yang lebih lama?</string>
+    <string name="cal_madeUpButton" formatted="false">Qada hari ini</string>
+    <string name="cal_madeUpHelp" formatted="false">Ditambah sebagai solat qada hari ini. Ia masih dikira untuk sajadah hari ini, dan satu hari menenun paling banyak 5 benang. Tiada apa ditunjukkan sebagai tertinggal.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} qada hari ini</string>
+    <string name="cal_restLimit" formatted="false">Hari rehat boleh ditetapkan untuk 3 hari terakhir atau dari hari ini.</string>
+    <string name="rug_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="rug_tapSeeFinished" formatted="false">Ketik untuk lihat yang siap</string>
+    <string name="rug_threadsOf" formatted="false">{n} daripada 150 benang</string>
+    <string name="rug_chooseNext" formatted="false">Pilih yang seterusnya</string>
+    <string name="rug_chooseHelp" formatted="false">Siapkan satu sajadah dari negara asal anda dan semua negara terbuka. Kemudian pilih sendiri, atau biar kami beri kejutan.</string>
+    <string name="rug_chooseLater" formatted="false">Anda boleh memilih sajadah seterusnya selepas yang ini siap.</string>
+    <string name="rug_homeCountry" formatted="false">Negara asal anda</string>
+    <string name="rug_finishToOpen" formatted="false">Siapkan sajadah {country} untuk membuka</string>
+    <string name="rug_readyToWeave" formatted="false">Sedia ditenun</string>
+    <string name="rug_weaveNext" formatted="false">Tenun ini seterusnya</string>
+    <string name="rug_nextChosen" formatted="false">Ditenun seterusnya</string>
+    <string name="rug_surprise" formatted="false">Beri saya kejutan sajadah seterusnya</string>
+    <string name="rug_lockedNote" formatted="false">Sajadah ini terbuka apabila anda menyiapkan satu sajadah dari negara asal. Beginilah rupanya nanti.</string>
+    <string name="rug_lockedLabel" formatted="false">Terkunci</string>
+    <string name="rug_collectionEmpty" formatted="false">Sajadah pertama anda yang siap akan berada di sini</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Sajadah Ramadan</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Lukisan kami sendiri. Ketik satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Lukisan kami sendiri. Tiada kaitan dengan atau sokongan daripada tempat yang ditunjukkan.</string>
+    <string name="rug_privateNote" formatted="false">Tiada apa keluar dari telefon anda melainkan anda ketik Kongsi.</string>
 </resources>

@@ -366,6 +366,16 @@ struct Preferences: Codable, Equatable, Sendable {
     var ramadanPicks: [String: String] = [:]
     /// Ramadan rugs earned, by Hijri year.
     var ramadanEarned: [String: String] = [:]
+    /// Fair calendar: the day the count starts ("yyyy-MM-dd"), the first use of the tracker. Nothing before it can be ticked.
+    var trackerStart: String?
+    /// The latest day the phone clock has shown the tracker, so setting the clock back cannot reopen closed days.
+    var trackerLastSeen: String?
+    /// From this day on a day weaves at most 5 threads in total. Earlier days keep what they wove.
+    var fairFrom: String?
+    /// Earlier prayers made up on a day with "Made up today", by day. Never shown as missed.
+    var madeUpToday: [String: Int] = [:]
+    /// Rugs picked to weave, in order, by id. Empty until the person first chooses; then the choices come first.
+    var rugChosen: [String] = []
     /// "Share your rug" cards: the moments seen so far (Core/ShareNudge.swift). Stays on this phone.
     var shareNudges: [String: ShareNudge] = [:]
     /// The first run has set every earlier finished rug aside, so an old rug is never offered.
@@ -590,6 +600,11 @@ struct Preferences: Codable, Equatable, Sendable {
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
+        trackerStart = v(.trackerStart, d.trackerStart)
+        trackerLastSeen = v(.trackerLastSeen, d.trackerLastSeen)
+        fairFrom = v(.fairFrom, d.fairFrom)
+        madeUpToday = v(.madeUpToday, d.madeUpToday)
+        rugChosen = v(.rugChosen, d.rugChosen)
         shareNudges = v(.shareNudges, d.shareNudges)
         shareBaselined = v(.shareBaselined, d.shareBaselined)
         shareLastPromptAt = v(.shareLastPromptAt, d.shareLastPromptAt)
