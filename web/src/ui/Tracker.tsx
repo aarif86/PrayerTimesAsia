@@ -95,6 +95,7 @@ export function TrackerSheet() {
       </div>
 
       <RugCollection threads={s.rugThreads(now)} country={s.rugCountry} ramadan={s.ramadanRug(now)} earned={s.prefs.ramadanEarned}
+        chosen={s.prefs.rugChosen} onChoose={(next) => s.update((x) => { x.rugChosen = next })}
         onPick={(id) => s.pickRamadanRug(id)} onSettle={() => s.settleRamadanRug()} />
 
       <button class="glass card log-open" onClick={() => openSheet({ kind: 'log-catchup' })}>
@@ -117,11 +118,13 @@ export function TrackerSheet() {
             const state = s.fairState(k)
             const before = state === 'beforeStart'
             const label = `${Number(k.slice(8))} ${MONTHS[shown.m - 1]}: ${future || before ? tr('tracker.notYet') : d.excused ? 'excused' : tr('tracker.ofFive', { n: d.prayed })}`
+            const tappable = !future && !before
+            const Cell = tappable ? 'button' : 'span'
             return (
-              <span class={`tracker-day ${k === today ? 'is-today' : ''} ${state === 'open' && k !== today ? 'can-fix' : ''} ${before ? 'before-start' : ''} ${future ? 'future' : ''} ${full ? 'full' : ''} ${d.excused ? 'excused' : ''}`}
-                style={{ '--fill': `${(d.prayed / OBLIGATORY.length) * 360}deg` }} role="img" aria-label={label}>
+              <Cell type={tappable ? 'button' : undefined} onClick={tappable ? () => openSheet({ kind: 'tracker-day', key: k }) : undefined} class={`tracker-day ${k === today ? 'is-today' : ''} ${state === 'open' && k !== today ? 'can-fix' : ''} ${before ? 'before-start' : ''} ${future ? 'future' : ''} ${full ? 'full' : ''} ${d.excused ? 'excused' : ''}`}
+                style={{ '--fill': `${(d.prayed / OBLIGATORY.length) * 360}deg` }} role={tappable ? undefined : 'img'} aria-label={label}>
                 {d.excused && !full ? <Droplet size={12} fill="currentColor" /> : <span class="mono">{Number(k.slice(8))}</span>}
-              </span>
+              </Cell>
             )
           })}
         </div>
@@ -153,6 +156,42 @@ export function TrackerSheet() {
       <p class="caption secondary" style={{ padding: '0 20px 24px' }}>
         {tr('tracker.help')}
       </p>
+    </Sheet>
+  )
+}
+
+
+/**
+ * One day of the month: its five prayers. Days inside the window (today and the 2 before) can be ticked and fixed.
+ * Older days are closed: the ticks are kept and nothing new can be added. Never red, never "missed".
+ */
+export function TrackerDaySheet({ dayKey }: { dayKey: string }) {
+  const s = useStore()
+  useNow(60_000)
+  const state = s.fairState(dayKey)
+  const open = state === 'open'
+  const excused = s.trackerDay(dayKey).excused
+  const label = new Date(`${dayKey}T12:00:00Z`).toLocaleDateString(appLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+  return (
+    <Sheet title={label} back={tr('settings.trackerOn')}>
+      <div class="glass card log-list">
+        {OBLIGATORY.map((p) => {
+          const on = s.prefs.prayedLog[dayKey]?.includes(p) ?? false
+          return (
+            <button type="button" class="log-item tracker-day-row" disabled={!open || excused} aria-pressed={on} onClick={() => s.setPrayedKey(p, dayKey, !on)}>
+              <b>{s.name(p, Date.now())}</b>
+              <span class="spacer" />
+              {on ? <CircleCheck size={20} class="accent" /> : <span class="tracker-empty-tick" aria-hidden="true" />}
+            </button>
+          )
+        })}
+      </div>
+      {state === 'closed' && <p class="caption secondary" style={{ padding: '0 20px' }}>{tr('cal.closedNote')}</p>}
+      {open && !s.trackerPaused && (
+        <div style={{ padding: '14px 20px 24px' }}>
+          <button class="pill-btn quiet" onClick={() => s.setRestKey(dayKey, !excused)}><Droplet size={16} />{excused ? tr('tracker.excusedToday') : tr('tracker.justToday')}</button>
+        </div>
+      )}
     </Sheet>
   )
 }

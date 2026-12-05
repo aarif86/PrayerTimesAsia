@@ -729,6 +729,24 @@ class AppStore {
     })
   }
 
+  /** Tick or untick a prayer on a day inside the window (the month page's day sheet). */
+  setPrayedKey(p: Prayer, key: string, on: boolean): void {
+    if (!this.canEditDay(key)) return
+    this.update((prefs) => {
+      const set = new Set(prefs.prayedLog[key] ?? [])
+      const at = (prefs.prayedAt[key] ??= {})
+      if (on) { set.add(p); at[p] = this.now() } else { set.delete(p); delete at[p] }
+      if (!Object.keys(at).length) delete prefs.prayedAt[key]
+      if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
+    })
+  }
+
+  /** Set or clear a rest day on a day inside the window. */
+  setRestKey(key: string, rest: boolean): void {
+    if (!canSetRest(this.fairState(key)) || this.prefs.excusedDays.includes(key) === rest) return
+    this.update((p) => { toggleExcusedLinked(p, key, this.isRamadanKey) })
+  }
+
   /**
    * Log a prayer from the tap-circle sheet or the catch-up page. `at` is when it was prayed,
    * and we only note the time (no early or late). null takes the tick away.
