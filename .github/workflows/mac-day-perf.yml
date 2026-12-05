@@ -1,0 +1,72 @@
+name: Rented Mac performance check (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Release build in the simulator: memory and idle CPU per screen and look,
+# plus an Instruments Time Profiler trace of the Prayer page. Simulator cannot measure battery.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-perf.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  perf:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Measure
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/perf
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl install "$UDID" "$APP"
+          B=com.prayertimesasia.app
+          echo "screen,launch_to_pid_ms,memory_MB_after_10s,cpu_pct_avg_20s" > /tmp/perf/summary.csv
+          measure() { # $1 name, rest args
+            local name=$1; shift
+            xcrun simctl terminate "$UDID" $B 2>/dev/null || true; sleep 1
+            local t0=$(python3 -c 'import time;print(int(time.time()*1000))')
+            xcrun simctl launch "$UDID" $B "$@" >/dev/null
+            local t1=$(python3 -c 'import time;print(int(time.time()*1000))')
+            sleep 10
+            local PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:$B" | awk '{print $1}')
+            local MEM=$(footprint -p "$PID" 2>/dev/null | grep -i "phys_footprint:" | head -1 | awk '{print $2,$3}')
+            local CPU=$(for i in $(seq 1 10); do ps -o %cpu= -p "$PID"; sleep 2; done | awk '{s+=$1} END {printf "%.1f", s/NR}')
+            echo "$name,$((t1-t0)),$MEM,$CPU" | tee -a /tmp/perf/summary.csv
+          }
+          for look in centre sunpath bands simple gold; do measure "today-$look" -demo -$look -tab today; done
+          measure "today-centre-live-sky" -demo -centre -tab today
+          for t in qibla falak nearby settings; do measure "$t" -demo -tab $t; done
+          measure "today-bigtext" -demo -centre -tab today -largetext
+          measure "widget-preview" -widget-preview
+          # Instruments Time Profiler on the Prayer page, 20 seconds
+          xcrun simctl terminate "$UDID" $B 2>/dev/null || true
+          xcrun xctrace record --template 'Time Profiler' --device "$UDID" --time-limit 20s --output /tmp/perf/prayer-page.trace --launch -- "$APP" -demo -centre -tab today > /tmp/perf/xctrace.log 2>&1 || echo "xctrace failed, see log"
+          tail -5 /tmp/perf/xctrace.log
+          # Launch time with Instruments App Launch template
+          xcrun simctl terminate "$UDID" $B 2>/dev/null || true
+          xcrun xctrace record --template 'App Launch' --device "$UDID" --time-limit 10s --output /tmp/perf/app-launch.trace --launch -- "$APP" -demo -centre -tab today > /tmp/perf/xctrace-launch.log 2>&1 || echo "app launch trace failed"
+          tail -3 /tmp/perf/xctrace-launch.log
+          xcrun xctrace export --input /tmp/perf/app-launch.trace --toc > /tmp/perf/app-launch-toc.xml 2>&1 || true
+          cat /tmp/perf/summary.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf, path: /tmp/perf }
