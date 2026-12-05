@@ -997,7 +997,7 @@ struct TodayView: View {
         HStack(spacing: 10) {
             Image(systemName: "bell.badge.fill").foregroundStyle(Theme.accentText).accessibilityHidden(true)
             Text(W("today.alertPrompt")).font(.subheadline.weight(.semibold))
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.85)
+                .lineLimit(typeSize.isAccessibilitySize || typeSize >= .xLarge || model.prefs.largeText ? nil : 2).minimumScaleFactor(0.85)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             Button(W("common.turnOn")) {

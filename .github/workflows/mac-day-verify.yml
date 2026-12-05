@@ -1,0 +1,63 @@
+name: Rented Mac verify banner and Tarawih fix (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Pictures the rarely seen screens (seasons, Friday, travel, alerts sheets, guide,
+# welcome, tracker) light and dark, normal and biggest text. No secrets, no uploads to Apple.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-verify.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Picture the special screens
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/verify
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl install "$UDID" "$APP"
+          B=com.prayertimesasia.app; N=0; C=0
+          cat > /tmp/verify-list.txt <<'LIST'
+          today|-demo -tab today
+          ramadan|-demo -tab today -season ramadan
+          lastten|-demo -tab today -season lastTen
+          sighting|-demo -tab today -season sighting
+          LIST
+          while IFS='|' read -r name flags; do
+            [ -z "$name" ] && continue
+            for size in normal big; do for mode in dark light; do
+              f="$flags -still"; [ "$mode" = light ] && f="$f -light"; [ "$size" = big ] && f="$f -largetext"
+              xcrun simctl terminate "$UDID" $B 2>/dev/null || true
+              xcrun simctl launch "$UDID" $B $f >/dev/null; sleep 4
+              PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:$B" | awk '{print $1}')
+              N=$((N+1)); if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $name $size $mode"; C=$((C+1)); fi
+              xcrun simctl io "$UDID" screenshot /tmp/verify/$name-$size-$mode.png 2>/dev/null
+            done; done
+          done < /tmp/verify-list.txt
+          echo "SPECIAL SWEEP screens=$N closed=$C"
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i prayertimes || echo "no crash reports"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verify, path: /tmp/verify }
