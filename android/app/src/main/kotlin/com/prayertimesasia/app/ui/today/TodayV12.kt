@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -531,7 +532,8 @@ private fun SunPathV12(f: TodayFrame, col: PageColors, modifier: Modifier) {
         }
         if (!isDay) {
             val d = LocalDensity.current
-            Icon(Lucide.moon(), null, Modifier.offset(x = with(d) { sunAt.x.toDp() } - 7.dp, y = with(d) { sunAt.y.toDp() } - 7.dp).size(14.dp), tint = accent)
+            // absoluteOffset: the path is drawn on a canvas, which does not mirror in right to left.
+            Icon(Lucide.moon(), null, Modifier.absoluteOffset(x = with(d) { sunAt.x.toDp() } - 7.dp, y = with(d) { sunAt.y.toDp() } - 7.dp).size(14.dp), tint = accent)
         }
     }
 }

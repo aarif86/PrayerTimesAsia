@@ -7,7 +7,8 @@ name: App languages check (rented Mac, unsigned)
 # the run's artifact.
 #
 # Unsigned build, no secrets, nothing uploaded to Apple, so no Apple keys ever
-# reach the rented Mac. Runs on pushes to the app languages branch, or by hand.
+# reach the rented Mac. The Mac only gets a read-only token; the pictures are
+# published by a second job on GitHub's own Linux machine. Runs on pushes to the app languages branch, or by hand.
 
 on:
   workflow_dispatch:
@@ -31,7 +32,7 @@ jobs:
       run:
         working-directory: ios
     permissions:
-      contents: write   # only to publish pictures to the `screenshots-app-languages` branch
+      contents: read    # the rented Mac gets a read-only token; publishing happens on GitHub below
     timeout-minutes: 120
     steps:
       - name: Note start time
@@ -40,6 +41,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Select Xcode (GitHub Mac)
         if: runner.environment == 'github-hosted'
@@ -172,19 +175,6 @@ jobs:
           path: ios/shots
           if-no-files-found: ignore
 
-      - name: Publish the screenshots-app-languages branch
-        if: always()
-        run: |
-          set -euo pipefail
-          [ -d shots ] || exit 0
-          cd shots
-          git init -q -b screenshots-app-languages
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          git commit -q -m "App language pictures for ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" screenshots-app-languages
-
       - name: Tidy the rented Mac
         if: always() && runner.environment != 'github-hosted'
         run: rm -rf build shots
@@ -195,3 +185,31 @@ jobs:
         run: |
           secs=$(( $(date +%s) - STARTED_AT ))
           echo "Runner: ${{ inputs.runner || 'macrun-unit-17' }}. Started to finished: $((secs/60)) min $((secs%60)) s" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: languages
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only to publish pictures to the `screenshots-app-languages` branch
+    steps:
+      - name: Get the pictures
+        id: get
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: app-languages-pictures
+          path: shots
+
+      - name: Publish the screenshots-app-languages branch
+        if: steps.get.outcome == 'success'
+        run: |
+          set -euo pipefail
+          [ -d shots ] || exit 0
+          cd shots
+          git init -q -b screenshots-app-languages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "App language pictures for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" screenshots-app-languages

@@ -28,7 +28,7 @@ import { dayKey, daysBetween, deviceTimeZone, noonDaysAfter, ymdKey, zoned, zone
 export { parseCivil, civilKey }
 import { CITIES, nearestCity } from './cities'
 import { ensureTable, rowFor, tableFor } from './officialTables'
-import { appLang, contentLang, resolveAppLang, setAppLang, type AppLang } from '../core/appWords'
+import { appLang, contentLang, onAppWordsLoaded, resolveAppLang, setAppLang, type AppLang } from '../core/appWords'
 import type { Lang3 } from '../core/ramadanContent'
 import { APP_LANGUAGES, DEFAULT_PREFS, loadPreferences, savePreferences, TODAY_STYLES, type AppLanguage, type Preferences, type TodayStyle } from './prefs'
 import { fetchOK, readJSON, readString, writeJSON, writeString } from './storage'
@@ -79,6 +79,7 @@ class AppStore {
   constructor() {
     this.demo = parseDemo()
     this.prefs = this.demo ? demoPreferences(this.demo) : loadPreferences()
+    onAppWordsLoaded(() => this.emit())
     setAppLang(this.appWordsLang)
     if (this.demo?.tab) this.tab = this.demo.tab
     const m = readJSON<MosqueDataset>('ptasia.mosques')

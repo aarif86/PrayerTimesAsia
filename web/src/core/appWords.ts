@@ -1,11 +1,6 @@
 import en from '../../../data/app-words/en.json'
 import ms from '../../../data/app-words/ms.json'
 import id from '../../../data/app-words/id.json'
-import ar from '../../../data/app-words/ar.json'
-import ur from '../../../data/app-words/ur.json'
-import bn from '../../../data/app-words/bn.json'
-import tr_ from '../../../data/app-words/tr.json'
-import fr from '../../../data/app-words/fr.json'
 import type { Lang3 } from './ramadanContent'
 
 /**
@@ -22,7 +17,33 @@ export type AppWordArgs = Record<string, string | number>
 export type AppLang = 'en' | 'ms' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
 export const APP_LANGS: readonly AppLang[] = ['en', 'ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
 
-const WORDS: Record<AppLang, Record<string, string>> = { en, ms, id, ar, ur, bn, tr: tr_, fr }
+// English, Malay and Indonesian ship with the page. The other lists are fetched only when someone
+// picks one (or their browser asks for it), so English visitors do not download them. Until a list
+// arrives its lines show in English.
+const WORDS: Partial<Record<AppLang, Record<string, string>>> = { en, ms, id }
+const LATER: Partial<Record<AppLang, () => Promise<{ default: Record<string, string> }>>> = {
+  ar: () => import('../../../data/app-words/ar.json'),
+  ur: () => import('../../../data/app-words/ur.json'),
+  bn: () => import('../../../data/app-words/bn.json'),
+  tr: () => import('../../../data/app-words/tr.json'),
+  fr: () => import('../../../data/app-words/fr.json'),
+}
+const loading = new Map<AppLang, Promise<void>>()
+
+/** Fetches a language's words if they are not in the page yet. Resolves when they can be used. */
+export function loadAppWords(lang: AppLang): Promise<void> {
+  if (WORDS[lang]) return Promise.resolve()
+  let p = loading.get(lang)
+  if (!p) {
+    p = LATER[lang]!().then((m) => { WORDS[lang] = m.default; whenLoaded?.() }, () => { loading.delete(lang) })
+    loading.set(lang, p)
+  }
+  return p
+}
+
+let whenLoaded: (() => void) | null = null
+/** The store's redraw, run when a fetched word list arrives. */
+export function onAppWordsLoaded(fn: () => void): void { whenLoaded = fn }
 
 /** Locale for dates and numbers in each app language (Latin digits everywhere, like the times). */
 export const APP_LOCALE: Record<AppLang, string> = {
@@ -37,8 +58,8 @@ export function isRightToLeft(lang: AppLang): boolean { return lang === 'ar' || 
 
 /** The line for this key in this language, with its {holes} filled in. `n` of exactly 1 uses the `_one` line when there is one. */
 export function appWord(lang: AppLang, key: AppWordKey, args: AppWordArgs = {}): string {
-  const words = WORDS[lang]
-  const line = (args.n === 1 && words[`${key}_one`]) || words[key] || WORDS.en[key] || key
+  const words = WORDS[lang] ?? (void loadAppWords(lang), WORDS.en!)
+  const line = (args.n === 1 && words[`${key}_one`]) || words[key] || WORDS.en![key] || key
   return line.replace(/\{([a-z]+)\}/g, (all, name: string) => (name in args ? String(args[name]) : all))
 }
 
@@ -72,7 +93,7 @@ export const APP_LANGUAGE_LABEL: Record<AppLang, string> = {
 let current: AppLang = 'en'
 
 /** Set by the store whenever the app language changes. */
-export function setAppLang(lang: AppLang): void { current = lang }
+export function setAppLang(lang: AppLang): void { current = lang; void loadAppWords(lang) }
 export function appLang(): AppLang { return current }
 export function appLocale(): string { return APP_LOCALE[current] }
 
@@ -113,7 +134,7 @@ export function gradeExplanation(g: 'A' | 'B' | 'C' | 'D' | 'F'): string { retur
 /** A calculation method's note in the current app language (its English note when the list has no line for it). */
 export function methodNote(m: { id: string; note: string }): string {
   const key = `method.note.${m.id}`
-  return key in WORDS.en ? tr(key as AppWordKey) : m.note
+  return key in en ? tr(key as AppWordKey) : m.note
 }
 
 /** "MUIS method" in the current app language, for a day worked out with a method. */

@@ -196,8 +196,8 @@ class Resolver(
     /** A time of day given as minutes past midnight, "11:00 PM" or "23:00". */
     fun clock(minutes: Int): String {
         val h = (minutes / 60) % 24
-        val m = "%02d".format(minutes % 60)
-        if (prefs.use24Hour) return "%02d:%s".format(h, m)
+        val m = fmt("%02d", minutes % 60)
+        if (prefs.use24Hour) return fmt("%02d:%s", h, m)
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
     }
 

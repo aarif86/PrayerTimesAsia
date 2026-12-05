@@ -55,7 +55,12 @@ describe('shared app words in every app language', () => {
 })
 
 describe('app language choice', async () => {
-  const { appLangFromLocales, appWord, contentLang, isRightToLeft, APP_LANGS } = await import('../src/core/appWords')
+  const { appLangFromLocales, appWord, contentLang, isRightToLeft, loadAppWords, APP_LANGS } = await import('../src/core/appWords')
+  it('fetches the five drafted lists only when asked, English until then', async () => {
+    expect(appWord('tr', 'settings.alerts')).toBe(appWord('en', 'settings.alerts'))
+    await Promise.all((['ar', 'ur', 'bn', 'tr', 'fr'] as const).map(loadAppWords))
+    expect(appWord('tr', 'settings.alerts')).not.toBe(appWord('en', 'settings.alerts'))
+  })
 
   it('follows the first browser language the app has words in', () => {
     expect(appLangFromLocales(['fr-FR', 'en'])).toBe('fr')
