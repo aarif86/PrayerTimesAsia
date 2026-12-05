@@ -30,10 +30,15 @@ final class SmallStackLaunchTests: XCTestCase {
         var problems: [String] = []
         for screen in screens {
             let app = XCUIApplication()
-            app.launchArguments = ["-still"] + screen.arguments
+            app.launchArguments = ["-still", "-stack-probe"] + screen.arguments
             app.launch()
             let opened = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             sleep(2)
+            // Make sure the app really got a phone-sized stack, or the check proves nothing.
+            let probe = app.staticTexts["stack-probe"]
+            let label = probe.waitForExistence(timeout: 10) ? probe.label : "missing"
+            print("STACK-PROBE \(screen.name): \(label)")
+            if label != "stack-kb-1024" { problems.append("\(screen.name): stack is not 1 MB (\(label))") }
             if !opened || app.state != .runningForeground {
                 problems.append("\(screen.name): the app crashed or never opened")
             }

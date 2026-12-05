@@ -97,6 +97,13 @@ struct RootView: View {
     var body: some View {
         ZStack {
             content
+            // Only for CI's small-stack check: tells the test how big the main thread stack really is.
+            if ProcessInfo.processInfo.arguments.contains("-stack-probe") {
+                Text("stack-kb-\(pthread_get_stacksize_np(pthread_self()) / 1024)")
+                    .font(.system(size: 8)).foregroundStyle(.clear)
+                    .accessibilityIdentifier("stack-probe")
+                    .allowsHitTesting(false)
+            }
             if opening ?? Self.showOpening(model.prefs) {
                 OpeningView(isShowing: Binding(get: { opening ?? true }, set: { opening = $0 }))
                     .transition(.opacity).zIndex(1)
