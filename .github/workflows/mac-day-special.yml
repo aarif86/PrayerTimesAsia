@@ -1,0 +1,87 @@
+name: Rented Mac special screens sweep (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Pictures the rarely seen screens (seasons, Friday, travel, alerts sheets, guide,
+# welcome, tracker) light and dark, normal and biggest text. No secrets, no uploads to Apple.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  special:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Picture the special screens
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/special
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl install "$UDID" "$APP"
+          B=com.prayertimesasia.app; N=0; C=0
+          cat > /tmp/special-list.txt <<'LIST'
+          ramadan|-demo -tab today -season ramadan
+          sighting|-demo -tab today -season sighting
+          lastten|-demo -tab today -season lastTen
+          raya|-demo -tab today -season raya
+          syawal|-demo -tab today -season syawal
+          eid|-demo -tab today -eid-sample
+          friday|-demo -tab today -friday
+          fajr|-demo -tab today -fajr
+          imsak|-demo -tab today -season ramadan -imsak
+          berbuka|-demo -tab today -season ramadan -berbuka
+          travel-today|-demo-travel -tab today
+          travel-journey|-demo-travel -tab journey
+          makkah|-demo-makkah -tab today
+          visitor|-demo-visitor -tab today
+          more|-demo -tab today -more
+          sunnah-done|-demo -tab today -sunnah-done
+          sunnah-off|-demo -tab today -sunnah-off
+          arrival|-demo -tab today -arrival
+          guide|-demo -tab today -guide
+          review|-demo -tab today -review
+          masjid-home|-demo -masjid -tab today
+          masjid-tab|-demo -masjid -tab nearby
+          wake|-demo -tab wakeup -wake
+          wake-subuh|-demo -tab wakeup -wake-subuh
+          alerts-sheet|-demo -tab today -alerts-sheet
+          alerts-guide|-demo -tab today -alerts-guide
+          alerts-plan|-demo -tab today -alerts-plan
+          alerts-friday|-demo -tab today -alerts-friday-row
+          settings-end|-demo -tab settings -settings-end
+          qibla-aligned|-demo -tab qibla -aligned
+          widgets|-demo -widget-preview
+          LIST
+          while IFS='|' read -r name flags; do
+            [ -z "$name" ] && continue
+            for size in normal big; do for mode in dark light; do
+              f="$flags -still"; [ "$mode" = light ] && f="$f -light"; [ "$size" = big ] && f="$f -largetext"
+              xcrun simctl terminate "$UDID" $B 2>/dev/null || true
+              xcrun simctl launch "$UDID" $B $f >/dev/null; sleep 4
+              PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:$B" | awk '{print $1}')
+              N=$((N+1)); if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $name $size $mode"; C=$((C+1)); fi
+              xcrun simctl io "$UDID" screenshot /tmp/special/$name-$size-$mode.png 2>/dev/null
+            done; done
+          done < /tmp/special-list.txt
+          echo "SPECIAL SWEEP screens=$N closed=$C"
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i prayertimes || echo "no crash reports"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: special, path: /tmp/special }
