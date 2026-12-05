@@ -2,16 +2,21 @@ import { describe, expect, it } from 'vitest'
 import en from '../../data/app-words/en.json'
 import ms from '../../data/app-words/ms.json'
 import id from '../../data/app-words/id.json'
+import ar from '../../data/app-words/ar.json'
+import ur from '../../data/app-words/ur.json'
+import bn from '../../data/app-words/bn.json'
+import tr from '../../data/app-words/tr.json'
+import fr from '../../data/app-words/fr.json'
 import ramadan from '../../data/ramadan-words.json'
 
 // The shared word list for every screen (data/app-words). The same rules run in
 // tools/check_app_words.py. The apps switch over to it screen by screen.
-const WORDS: Record<string, Record<string, string>> = { en, ms, id }
+const WORDS: Record<string, Record<string, string>> = { en, ms, id, ar, ur, bn, tr, fr }
 const holes = (s: string) => [...s.matchAll(/\{([a-z]+)\}/g)].map((m) => m[1]).sort()
 
-describe('shared app words in English, Malay and Indonesian', () => {
+describe('shared app words in every app language', () => {
   it('every key is in every language, and no language has extra keys', () => {
-    for (const lang of ['ms', 'id']) expect(Object.keys(WORDS[lang]).sort(), lang).toEqual(Object.keys(en).sort())
+    for (const lang of ['ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']) expect(Object.keys(WORDS[lang]).sort(), lang).toEqual(Object.keys(en).sort())
   })
 
   it('keys look like screen.name, and every _one has its plural', () => {
@@ -46,5 +51,31 @@ describe('shared app words in English, Malay and Indonesian', () => {
   it('does not repeat the Ramadan words, which stay in data/ramadan-words.json for now', () => {
     expect(Object.keys(en).filter((k) => k.startsWith('ramadan.'))).toEqual([])
     expect(Object.keys(ramadan.en).length).toBeGreaterThan(100)
+  })
+})
+
+describe('app language choice', async () => {
+  const { appLangFromLocales, appWord, contentLang, isRightToLeft, APP_LANGS } = await import('../src/core/appWords')
+
+  it('follows the first browser language the app has words in', () => {
+    expect(appLangFromLocales(['fr-FR', 'en'])).toBe('fr')
+    expect(appLangFromLocales(['de-DE', 'ar-SA'])).toBe('ar')
+    expect(appLangFromLocales(['in-ID'])).toBe('id')
+    expect(appLangFromLocales(['ur-PK'])).toBe('ur')
+    expect(appLangFromLocales(['bn-BD'])).toBe('bn')
+    expect(appLangFromLocales(['tr-TR'])).toBe('tr')
+    expect(appLangFromLocales(['de-DE', 'ja'])).toBe('en')
+  })
+
+  it('reads Arabic and Urdu right to left, and keeps longer content in English for the new languages', () => {
+    expect(APP_LANGS.filter(isRightToLeft)).toEqual(['ar', 'ur'])
+    expect(contentLang('ms')).toBe('ms')
+    expect(contentLang('id')).toBe('id')
+    for (const l of ['ar', 'ur', 'bn', 'tr', 'fr'] as const) expect(contentLang(l)).toBe('en')
+  })
+
+  it('fills holes in the new languages', () => {
+    expect(appWord('fr', 'phone.today.nextIn', { name: 'Asr', left: '5 min' })).toBe('Prochaine Asr, dans 5 min.')
+    expect(appWord('ar', 'menu.days', { n: 1 })).toBe('1 يوم')
   })
 })

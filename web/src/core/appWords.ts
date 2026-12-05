@@ -1,39 +1,57 @@
 import en from '../../../data/app-words/en.json'
 import ms from '../../../data/app-words/ms.json'
 import id from '../../../data/app-words/id.json'
+import ar from '../../../data/app-words/ar.json'
+import ur from '../../../data/app-words/ur.json'
+import bn from '../../../data/app-words/bn.json'
+import tr_ from '../../../data/app-words/tr.json'
+import fr from '../../../data/app-words/fr.json'
 import type { Lang3 } from './ramadanContent'
 
 /**
- * Every word on the app's screens, in English, Malay and Indonesian, from the
- * shared list in data/app-words (the same list the iPhone and Android apps use).
+ * Every word on the app's screens, from the shared list in data/app-words (the
+ * same list the iPhone and Android apps use). English, Malay and Indonesian have
+ * been read by people who speak them; Arabic, Urdu, Bangla, Turkish and French
+ * are machine drafts until a native speaker reads them.
  * Lines only the phone apps show start with `phone.` or `widget.`.
  */
 export type AppWordKey = Exclude<keyof typeof en, `${string}_one`>
 export type AppWordArgs = Record<string, string | number>
 
-const WORDS: Record<Lang3, Record<string, string>> = { en, ms, id }
+/** The languages the app's own words come in. */
+export type AppLang = 'en' | 'ms' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
+export const APP_LANGS: readonly AppLang[] = ['en', 'ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
 
-/** Locale for dates and numbers in each app language. */
-export const APP_LOCALE: Record<Lang3, string> = { en: 'en-GB', ms: 'ms-MY', id: 'id-ID' }
+const WORDS: Record<AppLang, Record<string, string>> = { en, ms, id, ar, ur, bn, tr: tr_, fr }
+
+/** Locale for dates and numbers in each app language (Latin digits everywhere, like the times). */
+export const APP_LOCALE: Record<AppLang, string> = {
+  en: 'en-GB', ms: 'ms-MY', id: 'id-ID', ar: 'ar-u-nu-latn', ur: 'ur-PK-u-nu-latn', bn: 'bn-BD-u-nu-latn', tr: 'tr-TR', fr: 'fr-FR',
+}
+
+/** The language for the longer content that is only in English, Malay and Indonesian so far (Ramadan page, hadith, alert lines, guide). */
+export function contentLang(lang: AppLang): Lang3 { return lang === 'ms' || lang === 'id' ? lang : 'en' }
+
+/** Arabic and Urdu read right to left, so the page is mirrored. */
+export function isRightToLeft(lang: AppLang): boolean { return lang === 'ar' || lang === 'ur' }
 
 /** The line for this key in this language, with its {holes} filled in. `n` of exactly 1 uses the `_one` line when there is one. */
-export function appWord(lang: Lang3, key: AppWordKey, args: AppWordArgs = {}): string {
+export function appWord(lang: AppLang, key: AppWordKey, args: AppWordArgs = {}): string {
   const words = WORDS[lang]
   const line = (args.n === 1 && words[`${key}_one`]) || words[key] || WORDS.en[key] || key
   return line.replace(/\{([a-z]+)\}/g, (all, name: string) => (name in args ? String(args[name]) : all))
 }
 
 /**
- * The app language from the browser's languages, in order: the first one that
- * is Malay, Indonesian or English wins. Anything else gives English.
+ * The app language from the browser's languages, in order: the first one the
+ * app has words in wins. Anything else gives English.
  * (From the device only, never from where you are.)
  */
-export function appLangFromLocales(locales: readonly string[]): Lang3 {
+export function appLangFromLocales(locales: readonly string[]): AppLang {
   for (const raw of locales) {
-    const l = raw.toLowerCase()
-    if (l === 'ms' || l.startsWith('ms-')) return 'ms'
-    if (l === 'id' || l.startsWith('id-') || l === 'in' || l.startsWith('in-')) return 'id'
-    if (l === 'en' || l.startsWith('en-')) return 'en'
+    const two = raw.toLowerCase().split(/[-_]/)[0]
+    const lang = two === 'in' ? 'id' : two
+    if ((APP_LANGS as readonly string[]).includes(lang)) return lang as AppLang
   }
   return 'en'
 }
@@ -42,18 +60,20 @@ export function appLangFromLocales(locales: readonly string[]): Lang3 {
  * The language of the app's words: the pick in Settings, else the browser's language. The prayer
  * names setting is never part of it, so Subuh and Zohor can sit on an English Ramadan page.
  */
-export function resolveAppLang(pick: Lang3 | null, locales: readonly string[]): Lang3 {
+export function resolveAppLang(pick: AppLang | null, locales: readonly string[]): AppLang {
   return pick ?? appLangFromLocales(locales)
 }
 
 /** Each language in its own words, the same in every app language. */
-export const APP_LANGUAGE_LABEL: Record<Lang3, string> = { en: 'English', ms: 'Bahasa Melayu', id: 'Bahasa Indonesia' }
+export const APP_LANGUAGE_LABEL: Record<AppLang, string> = {
+  en: 'English', ms: 'Bahasa Melayu', id: 'Bahasa Indonesia', ar: 'العربية', ur: 'اردو', bn: 'বাংলা', tr: 'Türkçe', fr: 'Français',
+}
 
-let current: Lang3 = 'en'
+let current: AppLang = 'en'
 
 /** Set by the store whenever the app language changes. */
-export function setAppLang(lang: Lang3): void { current = lang }
-export function appLang(): Lang3 { return current }
+export function setAppLang(lang: AppLang): void { current = lang }
+export function appLang(): AppLang { return current }
 export function appLocale(): string { return APP_LOCALE[current] }
 
 /** A line in the current app language: `tr('settings.alerts')`, `tr('today.leftToPray', { n: 19 })`. */

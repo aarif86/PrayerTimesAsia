@@ -6,7 +6,7 @@ import Foundation
 /// Wording is in English, Malay and Indonesian (follows the App words choice).
 enum PrayerSpeech {
     static func lang(_ s: WidgetSnapshot) -> RamadanContent.Lang {
-        s.appLang.flatMap { AppLanguageChoice(rawValue: $0)?.lang } ?? AppWords.deviceLang()
+        (s.appLang.flatMap { AppLanguageChoice(rawValue: $0)?.lang } ?? AppWords.deviceLang()).content
     }
 
     /// "5 minutes", "1 hour 5 minutes", never seconds.
@@ -39,7 +39,7 @@ enum PrayerSpeech {
 
     /// "Zohor is in 53 minutes, at 1:02 PM."
     static func nextLine(_ s: WidgetSnapshot?, now: Date = .now) -> String {
-        guard let s else { return missing(AppWords.deviceLang()) }
+        guard let s else { return missing(AppWords.deviceLang().content) }
         let l = lang(s)
         guard let n = next(s, now: now) else { return missing(l) }
         let name = s.name(n.prayer, at: n.time), span = span(n.time.timeIntervalSince(now), l), at = s.format(n.time)
@@ -52,7 +52,7 @@ enum PrayerSpeech {
 
     /// The time of one prayer today, said as past, now or still to come.
     static func timeLine(_ prayer: Prayer, _ s: WidgetSnapshot?, now: Date = .now) -> String {
-        guard let s else { return missing(AppWords.deviceLang()) }
+        guard let s else { return missing(AppWords.deviceLang().content) }
         let l = lang(s)
         guard let day = s.day(containing: now) else { return missing(l) }
         let t = day.time(prayer), name = s.name(prayer, at: t), at = s.format(t)
@@ -66,7 +66,7 @@ enum PrayerSpeech {
 
     /// All five times for today, one after another.
     static func todayLine(_ s: WidgetSnapshot?, now: Date = .now) -> String {
-        guard let s else { return missing(AppWords.deviceLang()) }
+        guard let s else { return missing(AppWords.deviceLang().content) }
         let l = lang(s)
         guard let day = s.day(containing: now) else { return missing(l) }
         let parts = Prayer.obligatory.map { "\(s.name($0, at: day.time($0))) \(s.format(day.time($0)))" }

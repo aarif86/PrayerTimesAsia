@@ -28,9 +28,9 @@ import { dayKey, daysBetween, deviceTimeZone, noonDaysAfter, ymdKey, zoned, zone
 export { parseCivil, civilKey }
 import { CITIES, nearestCity } from './cities'
 import { ensureTable, rowFor, tableFor } from './officialTables'
-import { appLang, resolveAppLang, setAppLang } from '../core/appWords'
+import { appLang, contentLang, resolveAppLang, setAppLang, type AppLang } from '../core/appWords'
 import type { Lang3 } from '../core/ramadanContent'
-import { DEFAULT_PREFS, loadPreferences, savePreferences, TODAY_STYLES, type Preferences, type TodayStyle } from './prefs'
+import { APP_LANGUAGES, DEFAULT_PREFS, loadPreferences, savePreferences, TODAY_STYLES, type AppLanguage, type Preferences, type TodayStyle } from './prefs'
 import { fetchOK, readJSON, readString, writeJSON, writeString } from './storage'
 import { countAppOpen, countCard, tallyAction, tallyScreen, tallyStart, tallyStop, type CardFacts, type SettingsFacts } from './usage'
 import { VERSION } from '../ui/version'
@@ -79,7 +79,7 @@ class AppStore {
   constructor() {
     this.demo = parseDemo()
     this.prefs = this.demo ? demoPreferences(this.demo) : loadPreferences()
-    setAppLang(this.appLang)
+    setAppLang(this.appWordsLang)
     if (this.demo?.tab) this.tab = this.demo.tab
     const m = readJSON<MosqueDataset>('ptasia.mosques')
     if (m?.mosques) this.mosques = m
@@ -151,7 +151,7 @@ class AppStore {
   }
 
   emit(): void {
-    setAppLang(this.appLang)
+    setAppLang(this.appWordsLang)
     this.revision++
     this.dayCache.clear()
     for (const fn of this.listeners) fn()
@@ -260,12 +260,14 @@ class AppStore {
   /** The same in one sentence or two, for the welcome card. */
   get sourceShort(): string { return this.sourceShortIn(appLang()) }
   /** The short source line in one language (Feedback always sends it in English). */
-  sourceShortIn(lang: Lang3): string { return officialSummary(this.officialSource, true, lang) ?? sourceSummary(this.profile, this.method, !this.isMethodAutomatic, true, lang) }
+  sourceShortIn(lang: AppLang): string { return officialSummary(this.officialSource, true, lang) ?? sourceSummary(this.profile, this.method, !this.isMethodAutomatic, true, lang) }
   get asrSchool(): AsrSchool { return this.prefs.asrOverride ?? this.profile.asr }
   /** The language of the app's words: the user's pick in Settings, else the browser's language, never the prayer names (English unless Malay or Indonesian). */
-  get appLang(): Lang3 {
+  get appWordsLang(): AppLang {
     return resolveAppLang(this.prefs.appLanguageOverride, browserLocales())
   }
+  /** The language for the longer content (Ramadan page, hadith, alert lines), which is only in English, Malay and Indonesian so far. */
+  get appLang(): Lang3 { return contentLang(this.appWordsLang) }
   get personalNaming(): NamingStyle { return personalNaming(navigatorLocale()) }
   /** Your names, from your browser's language (English unless it has names in it), not from where you are. */
   get naming(): NamingStyle { return this.prefs.namingOverride ?? this.personalNaming }
@@ -1129,9 +1131,9 @@ function demoPreferences(demo: Demo): Preferences {
   p.appPromptDismissed = q.get('appprompt') !== 'on'
   if (q.get('masjid') === 'on') p.myMasjid = DEMO_MASJID
   if (q.get('large') === '1') p.largeText = true
-  // ?lang=ms or ?lang=id: the app's words in Malay or Indonesian (screenshots stay English otherwise).
-  const lang = q.get('lang')
-  p.appLanguageOverride = lang === 'ms' || lang === 'id' ? lang : 'en'
+  // ?lang=ms, ?lang=ar and so on: the app's words in that language (screenshots stay English otherwise).
+  const lang = q.get('lang') as AppLanguage | null
+  p.appLanguageOverride = lang && APP_LANGUAGES.includes(lang) ? lang : 'en'
   // ?note=on: ten days of use, so the one gentle "note to the makers" line shows (screenshots).
   if (q.get('note') === 'on') p.openDayCount = 10
   const naming = q.get('naming') as NamingStyle | null

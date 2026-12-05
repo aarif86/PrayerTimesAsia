@@ -1,9 +1,9 @@
 import XCTest
 @testable import PrayerTimesAsia
 
-/// The shared word list is written into the iPhone app in all three languages.
+/// The shared word list is written into the iPhone app in every language.
 final class AppWordsTests: XCTestCase {
-    private let langs: [RamadanContent.Lang] = [.en, .ms, .id]
+    private let langs: [AppLang] = AppLang.allCases
 
     func testEveryLineInEveryLanguage() {
         XCTAssertFalse(AppWords.enLines.isEmpty)
@@ -43,8 +43,13 @@ final class AppWordsTests: XCTestCase {
         XCTAssertEqual(AppWords.deviceLang(["ms-MY", "en-GB"]), .ms)
         XCTAssertEqual(AppWords.deviceLang(["id-ID"]), .id)
         XCTAssertEqual(AppWords.deviceLang(["in-ID"]), .id)
-        XCTAssertEqual(AppWords.deviceLang(["fr-FR", "ms-MY"]), .ms)
-        XCTAssertEqual(AppWords.deviceLang(["ar-SA"]), .en)
+        XCTAssertEqual(AppWords.deviceLang(["fr-FR", "ms-MY"]), .fr)
+        XCTAssertEqual(AppWords.deviceLang(["de-DE", "ms-MY"]), .ms)
+        XCTAssertEqual(AppWords.deviceLang(["ar-SA"]), .ar)
+        XCTAssertEqual(AppWords.deviceLang(["ur-PK"]), .ur)
+        XCTAssertEqual(AppWords.deviceLang(["bn-BD"]), .bn)
+        XCTAssertEqual(AppWords.deviceLang(["tr-TR"]), .tr)
+        XCTAssertEqual(AppWords.deviceLang(["ja-JP"]), .en)
         XCTAssertEqual(AppWords.deviceLang([]), .en)
     }
 
@@ -58,7 +63,7 @@ final class AppWordsTests: XCTestCase {
         XCTAssertEqual(Prayer.fajr.name(.malay, isFriday: false), "Subuh")
         XCTAssertEqual(Prayer.fajr.name(.international, isFriday: false), "Fajr")
         // The Ramadan page is built from the app language, so it reads English.
-        let t = RamadanWords.In(AppWords.appLanguage(choice: nil, preferred: ["en-GB"]))
+        let t = RamadanWords.In(AppWords.appLanguage(choice: nil, preferred: ["en-GB"]).content)
         XCTAssertEqual(t(.tonight), "Tonight")
         XCTAssertEqual(t(.doaAndNiat), "Duas and intention")
     }
@@ -72,7 +77,20 @@ final class AppWordsTests: XCTestCase {
     func testAutomaticFollowsThePhoneLanguage() {
         XCTAssertEqual(AppWords.appLanguage(choice: nil, preferred: ["ms-SG"]), .ms)
         XCTAssertEqual(AppWords.appLanguage(choice: nil, preferred: ["id-ID"]), .id)
-        XCTAssertEqual(AppWords.appLanguage(choice: nil, preferred: ["ar-SA"]), .en)
+        XCTAssertEqual(AppWords.appLanguage(choice: nil, preferred: ["ar-SA"]), .ar)
+        XCTAssertEqual(AppWords.appLanguage(choice: nil, preferred: ["ja-JP"]), .en)
+    }
+
+    /// Arabic and Urdu mirror the screens. The longer content (Ramadan page,
+    /// hadith) stays English in the new languages until it is translated.
+    func testNewLanguagesReadRightToLeftAndFallBackForContent() {
+        XCTAssertTrue(AppLang.ar.isRightToLeft)
+        XCTAssertTrue(AppLang.ur.isRightToLeft)
+        XCTAssertFalse(AppLang.bn.isRightToLeft)
+        XCTAssertEqual(AppLang.fr.content, .en)
+        XCTAssertEqual(AppLang.ms.content, .ms)
+        XCTAssertEqual(AppLanguageChoice.allCases.count, AppLang.allCases.count)
+        XCTAssertEqual(AppLanguageChoice(rawValue: "tr")?.lang, .tr)
     }
 
     func testTheChoiceIsSavedAndOldSettingsStillLoad() throws {
@@ -88,7 +106,7 @@ final class AppWordsTests: XCTestCase {
 
     /// The Hijri calendar writes its day names in the app language, not the prayer names.
     func testCalendarFollowsTheAppLanguage() {
-        let lang = AppWords.appLanguage(choice: nil, preferred: ["en-GB"])
+        let lang = AppWords.appLanguage(choice: nil, preferred: ["en-GB"]).content
         XCTAssertEqual(IslamicDays.name(.aidilfitri, lang: lang), "Eid al-Fitr")
         XCTAssertEqual(IslamicDays.words(lang: lang).today, "Today")
         XCTAssertEqual(HijriEvent.syawal.title(lang: lang), "Eid al-Fitr")
@@ -129,7 +147,7 @@ final class AppWordsTests: XCTestCase {
         let sameOK: Set<String> = ["common.ok", "tab.masjid", "tab.falak", "settings.hanafi", "phone.ramadan.taqabbal"]
         for key in keys.sorted() {
             XCTAssertNotNil(AppWords.enLines[key], "\(key) is not in the word list")
-            for lang in [RamadanContent.Lang.ms, .id] {
+            for lang in AppLang.allCases where lang != .en {
                 let line = AppWords.lines(lang)[key] ?? ""
                 XCTAssertFalse(line.isEmpty, "\(lang) \(key) is missing")
                 if !sameOK.contains(key), AppWords.enLines[key]!.count > 24 {

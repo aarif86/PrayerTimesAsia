@@ -486,3 +486,10 @@ input, select, textarea { font: inherit; color: inherit; }
 .device-see summary { cursor: pointer; color: var(--accent, #f2c063); padding: 6px 0; }
 .device-lines { list-style: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.12); line-height: 1.7; }
 .device-lines b { margin-right: 6px; }
+
+/* Right to left (Arabic, Urdu app words). Clock times always read 5:31 AM, and lines that are still
+   in English (hadith, Hijri dates, place names) take their own direction from their first letter. */
+[dir="rtl"] .time { direction: ltr; }
+[dir="rtl"] :is(.hadith-card .quote, .hadith-card .caption, .day-nav-hijri) { unicode-bidi: plaintext; }
+/* Arrows that mean back and forward point the other way when the screen is mirrored. */
+[dir="rtl"] :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-chevrons-left, .lucide-chevrons-right, .lucide-arrow-left, .lucide-arrow-right) { transform: scaleX(-1); }

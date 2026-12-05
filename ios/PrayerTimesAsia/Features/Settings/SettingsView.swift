@@ -78,7 +78,7 @@ struct SettingsView: View {
                     }
                     #endif
                     NavigationLink { LanguagePage() } label: {
-                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appLang))
+                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appWordsLang))
                     }
                     NavigationLink { LockScreenPage() } label: {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
