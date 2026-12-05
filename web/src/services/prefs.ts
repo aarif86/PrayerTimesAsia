@@ -106,6 +106,16 @@ export interface Preferences {
   ramadanPicks: Record<string, string>
   /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
   ramadanEarned: Record<string, string>
+  /** Fair calendar: the day the count starts ("yyyy-MM-dd"), "" until the tracker is first used. See core/rugs.ts. */
+  trackerStart: string
+  /** The latest day the clock has shown the tracker, so a clock set back cannot reopen closed days. "" until set. */
+  trackerLastSeen: string
+  /** From this day on a day weaves at most 5 threads in all. Earlier days keep what they wove. "" until set. */
+  fairFrom: string
+  /** Earlier prayers made up on a day with "Made up today", by day. */
+  madeUpToday: Record<string, number>
+  /** Rugs the person picked to weave, in order, by id. Empty until the first pick. */
+  rugChosen: string[]
   /** Share cards for happy moments (rug finished, Ramadan rug, 30 and 100 days), by moment. See core/shareNudge.ts. */
   shareNudges: Record<string, ShareNudge>
   /** When a share card was last put in front of the person (ms). */
@@ -253,6 +263,11 @@ export const DEFAULT_PREFS: Preferences = {
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
+  trackerStart: '',
+  trackerLastSeen: '',
+  fairFrom: '',
+  madeUpToday: {},
+  rugChosen: [],
   shareNudges: {},
   shareLastPromptAt: 0,
   shareSuggestions: true,

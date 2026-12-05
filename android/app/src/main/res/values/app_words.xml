@@ -2134,4 +2134,5 @@
     <string name="rug_ramadanPreviewNote" formatted="false">Our own drawings. Tap one to see it. Earning them opens closer to Ramadan.</string>
     <string name="rug_ownDrawing" formatted="false">Our own drawing. Not affiliated with or endorsed by the places shown.</string>
     <string name="rug_privateNote" formatted="false">Nothing leaves your phone unless you tap Share.</string>
+    <string name="cal_undo" formatted="false">Take one back</string>
 </resources>

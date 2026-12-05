@@ -2134,4 +2134,5 @@
     <string name="rug_ramadanPreviewNote" formatted="false">Gambar kami sendiri. Ketuk satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.</string>
     <string name="rug_ownDrawing" formatted="false">Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.</string>
     <string name="rug_privateNote" formatted="false">Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.</string>
+    <string name="cal_undo" formatted="false">Batalkan satu</string>
 </resources>

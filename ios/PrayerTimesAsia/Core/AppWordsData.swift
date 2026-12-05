@@ -2135,6 +2135,7 @@ extension AppWords {
         "rug.ramadanPreviewNote": "Our own drawings. Tap one to see it. Earning them opens closer to Ramadan.",
         "rug.ownDrawing": "Our own drawing. Not affiliated with or endorsed by the places shown.",
         "rug.privateNote": "Nothing leaves your phone unless you tap Share.",
+        "cal.undo": "Take one back",
     ]
 
     static let msLines: [String: String] = [
@@ -4271,6 +4272,7 @@ extension AppWords {
         "rug.ramadanPreviewNote": "Lukisan kami sendiri. Ketik satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.",
         "rug.ownDrawing": "Lukisan kami sendiri. Tiada kaitan dengan atau sokongan daripada tempat yang ditunjukkan.",
         "rug.privateNote": "Tiada apa keluar dari telefon anda melainkan anda ketik Kongsi.",
+        "cal.undo": "Batalkan satu",
     ]
 
     static let idLines: [String: String] = [
@@ -6407,5 +6409,6 @@ extension AppWords {
         "rug.ramadanPreviewNote": "Gambar kami sendiri. Ketuk satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.",
         "rug.ownDrawing": "Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.",
         "rug.privateNote": "Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.",
+        "cal.undo": "Batalkan satu",
     ]
 }

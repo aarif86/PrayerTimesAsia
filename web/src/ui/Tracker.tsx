@@ -30,7 +30,8 @@ export function TrackerSheet() {
   const daysInMonth = new Date(Date.UTC(shown.y, shown.m, 0)).getUTCDate()
   const lead = (first.getUTCDay() + 6) % 7 // Monday first
   const cells: (string | null)[] = [...Array(lead).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => ymdKey(shown.y, shown.m, i + 1))]
-  const past = cells.filter((k): k is string => !!k && k <= today)
+  // Days before the count started are not counted at all, so nothing reads as unticked.
+  const past = cells.filter((k): k is string => !!k && k <= today && s.fairState(k) !== 'beforeStart')
   const prayed = past.reduce((n, k) => { const d = s.trackerDay(k); return d.excused ? n : n + d.prayed }, 0)
   const excused = past.filter((k) => s.trackerDay(k).excused).length
   const counted = past.length - excused
@@ -39,6 +40,8 @@ export function TrackerSheet() {
   const isThisMonth = shown.y === ty && shown.m === tm
   const since = s.prefs.trackerPausedSince
   const sinceLabel = since ? new Date(`${since}T12:00:00Z`).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''
+
+  const startLabel = s.prefs.trackerStart ? new Date(`${s.prefs.trackerStart}T12:00:00Z`).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''
 
   if (!s.prefs.trackerEnabled) {
     return (
@@ -111,9 +114,11 @@ export function TrackerSheet() {
             const d = s.trackerDay(k)
             const future = k > today
             const full = d.prayed >= OBLIGATORY.length
-            const label = `${Number(k.slice(8))} ${MONTHS[shown.m - 1]}: ${future ? tr('tracker.notYet') : d.excused ? 'excused' : tr('tracker.ofFive', { n: d.prayed })}`
+            const state = s.fairState(k)
+            const before = state === 'beforeStart'
+            const label = `${Number(k.slice(8))} ${MONTHS[shown.m - 1]}: ${future || before ? tr('tracker.notYet') : d.excused ? 'excused' : tr('tracker.ofFive', { n: d.prayed })}`
             return (
-              <span class={`tracker-day ${k === today ? 'is-today' : ''} ${future ? 'future' : ''} ${full ? 'full' : ''} ${d.excused ? 'excused' : ''}`}
+              <span class={`tracker-day ${k === today ? 'is-today' : ''} ${state === 'open' && k !== today ? 'can-fix' : ''} ${before ? 'before-start' : ''} ${future ? 'future' : ''} ${full ? 'full' : ''} ${d.excused ? 'excused' : ''}`}
                 style={{ '--fill': `${(d.prayed / OBLIGATORY.length) * 360}deg` }} role="img" aria-label={label}>
                 {d.excused && !full ? <Droplet size={12} fill="currentColor" /> : <span class="mono">{Number(k.slice(8))}</span>}
               </span>
@@ -124,12 +129,27 @@ export function TrackerSheet() {
           <span><i class="tracker-key full" />{tr('tracker.allFive')}</span>
           <span><i class="tracker-key part" />{tr('tracker.some')}</span>
           <span><Droplet size={11} fill="#e06c8a" color="#e06c8a" />{tr('tracker.excused')}</span>
+          <span><i class="tracker-key fix" />{tr('cal.canFix')}</span>
+          <span><i class="tracker-key before" />{tr('cal.beforeStart')}</span>
         </div>
+        {s.prefs.trackerStart && (
+          <p class="tracker-start-note">{tr('cal.startNote', { date: startLabel })}</p>
+        )}
         <p class="tracker-sum">
           {counted > 0 ? <>{trWith('tracker.tickedOf', { n: <b class="mono">{prayed}</b>, total: counted * OBLIGATORY.length })}</> : tr('tracker.nothing')}
           {excused > 0 && <span class="secondary"> · {tr('tracker.excusedDays', { n: excused })}</span>}
         </p>
       </div>
+      {!s.trackerPaused && (
+        <div class="glass card tracker-madeup">
+          <h3>{tr('cal.madeUpTitle')}</h3>
+          <button class="pill-btn" disabled={s.madeUpTodayCount(s.trackerToday(now)) >= OBLIGATORY.length} onClick={() => s.addMadeUpToday()}>{tr('cal.madeUpButton')}</button>
+          {s.madeUpTodayCount(s.trackerToday(now)) > 0 && (
+            <p class="caption secondary">{tr('cal.madeUpCount', { n: s.madeUpTodayCount(s.trackerToday(now)) })} · <button class="link-btn" onClick={() => s.removeMadeUpToday()}>{tr('cal.undo')}</button></p>
+          )}
+          <p class="caption secondary">{tr('cal.madeUpHelp')}</p>
+        </div>
+      )}
       <p class="caption secondary" style={{ padding: '0 20px 24px' }}>
         {tr('tracker.help')}
       </p>
