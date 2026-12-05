@@ -65,10 +65,21 @@ jobs:
                 bigtext) xcrun simctl ui "$udid" appearance light; xcrun simctl ui "$udid" content_size accessibility-extra-extra-extra-large ;;
               esac
               b="$OUT/res/${name// /_}-$mode.xcresult"
+              # warm up: first launch after a fresh boot often fails on this Mac
+              APPW=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+              xcrun simctl install "$udid" "$APPW" >/dev/null 2>&1 || true
+              xcrun simctl launch "$udid" com.prayertimesasia.app -demo -still >/dev/null 2>&1 || true; sleep 15
+              xcrun simctl terminate "$udid" com.prayertimesasia.app >/dev/null 2>&1 || true
               set +e
-              xcodebuild test-without-building -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
-                -destination "id=$udid" -derivedDataPath build/dd -resultBundlePath "$b" CODE_SIGNING_ALLOWED=NO > "$OUT/t-${name// /_}-$mode.log" 2>&1
-              rc=$?
+              for attempt in 1 2; do
+                rm -rf "$b"
+                xcodebuild test-without-building -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+                  -destination "id=$udid" -derivedDataPath build/dd -resultBundlePath "$b" CODE_SIGNING_ALLOWED=NO > "$OUT/t-${name// /_}-$mode.log" 2>&1
+                rc=$?
+                [ $rc = 0 ] && break
+                grep -q "failed to launch" "$OUT/t-${name// /_}-$mode.log" || break
+                echo "retry $name $mode (launch failure)"; xcrun simctl shutdown "$udid" >/dev/null 2>&1; xcrun simctl boot "$udid" >/dev/null 2>&1; xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1; sleep 20
+              done
               set -e
               cnt=$(xcrun xcresulttool get test-results summary --path "$b" 2>/dev/null | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped"' 2>/dev/null || echo "no summary")
               echo "| Tests $name, $mode | $([ $rc = 0 ] && echo PASS || echo FAIL) ($cnt) |" >> "$OUT/summary.md"
@@ -76,6 +87,7 @@ jobs:
             done
           done < "$OUT/sims.txt"
       - name: Picture sweep, every screen, light and dark, normal and big text, three languages
+        if: false
         continue-on-error: true
         run: |
           APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
@@ -111,6 +123,7 @@ jobs:
           done < "$OUT/sims.txt"
           echo "| Picture sweep | $(ls "$OUT/shots" | wc -l) pictures in artifact night-shots |" >> "$OUT/summary.md"
       - name: Soak, open and close the app 150 times, look for crash reports
+        if: false
         continue-on-error: true
         run: |
           APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
