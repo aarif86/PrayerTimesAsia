@@ -1,0 +1,49 @@
+name: Rented Mac iPad look at normal text (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Pictures of the iPad Journey and Wake up sheets at normal text size. Nothing uploaded anywhere.
+on:
+  push:
+    branches: [claude/project-thread-f09k0t]
+    paths: ['.github/workflows/mac-ipad-look.yml']
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  look:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Pictures at normal size
+        run: |
+          mkdir -p /tmp/ipad
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name|test("iPad Pro.*13"))][-1].udid')
+          xcrun simctl shutdown all || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" content_size large; xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time 9:41 || true
+          xcrun simctl install "$UDID" "$APP"
+          for v in "-demo-travel -tab journey|journey" "-demo -tab wakeup -wake|alerts" "-demo -tab today -centre|today"; do
+            flags=${v%%|*}; n=${v##*|}
+            xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.prayertimesasia.app $flags -still >/dev/null; sleep 8
+            xcrun simctl io "$UDID" screenshot "/tmp/ipad/ipad-normal-$n.png"
+          done
+          xcrun simctl ui "$UDID" content_size
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ipad-normal, path: /tmp/ipad }
