@@ -217,15 +217,30 @@ private fun LookStrip(state: AppState) {
     val dark = look.dark
     val chosen = p.todayStyle.look
     Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2, maxLines = 1,
-                modifier = Modifier.weight(1f).semantics { heading() })
-            Box(Modifier.width(190.dp)) {
+        // Big text: stack the title above the switch, so neither is squeezed or cut.
+        val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
+        val title: @Composable (Modifier) -> Unit = { m ->
+            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
+                modifier = m.semantics { heading() })
+        }
+        val switch: @Composable (Modifier) -> Unit = { m ->
+            Box(m) {
                 com.prayertimesasia.app.ui.today.Segmented(
                     listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
                     p.appearance,
                 ) { a -> state.update { it.copy(appearance = a) } }
+            }
+        }
+        if (big) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                title(Modifier.fillMaxWidth())
+                switch(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                title(Modifier.weight(1f))
+                switch(Modifier.width(190.dp))
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
