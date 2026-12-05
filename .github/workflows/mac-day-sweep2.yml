@@ -1,0 +1,62 @@
+name: Rented Mac look sweep (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Opens every tab in every look, light and dark, normal and biggest text,
+# in a Release build with a real iPhone 1 MB stack. Fails if the app closes. No secrets, no uploads to Apple.
+on:
+  push:
+    branches: [claude/fix-bigtext-mac-test]
+    paths: ['.github/workflows/mac-day-sweep2.yml']
+  workflow_dispatch:
+
+jobs:
+  sweep:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/fix-bigtext-prayer-name }
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for Simulator with a 1 MB stack
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
+            PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Open every screen and picture it
+        run: |
+          set -uo pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p /tmp/sweep; FAIL=0; N=0
+          for size in big; do
+            for look in centre sunpath bands simple gold; do
+              for mode in dark light; do
+                for t in today; do
+                  flags="-demo -$look -tab $t -still"
+                  [ "$mode" = light ] && flags="$flags -light"
+                  [ "$size" = big ] && flags="$flags -largetext"
+                  xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+                  xcrun simctl launch "$UDID" com.prayertimesasia.app $flags >/dev/null
+                  sleep 3; [ "$t" = nearby ] && sleep 3
+                  PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:com.prayertimesasia.app" | awk '{print $1}')
+                  N=$((N+1))
+                  if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $size $look $mode $t"; FAIL=$((FAIL+1)); fi
+                  xcrun simctl io "$UDID" screenshot /tmp/sweep/$size-$look-$mode-$t.png 2>/dev/null
+                done
+              done
+            done
+          done
+          echo "SWEEP screens=$N closed=$FAIL"
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i prayertimes || echo "no crash reports on the Mac"
+          [ "$FAIL" = 0 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sweep, path: /tmp/sweep }
