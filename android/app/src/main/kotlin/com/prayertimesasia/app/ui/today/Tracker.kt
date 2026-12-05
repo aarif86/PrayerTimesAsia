@@ -25,7 +25,11 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import com.prayertimesasia.core.Rugs
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -99,8 +103,11 @@ private fun SegmentRing(ticked: Set<Prayer>, madeUp: Set<Prayer>, color: Color, 
 fun TrackerSheetContent(state: AppState) {
     if (!state.prefs.trackerEnabled) { TrackerOffCard(state); return }
     val r = state.resolver
-    val todayKey = r.dayKey(state.now)
+    // The fair calendar's today: the clock's day, never earlier than a day already seen.
+    val todayKey = r.trackerToday(state.now)
     val today = LocalDate.parse(todayKey)
+    LaunchedEffect(todayKey) { state.ensureTrackerStart() }
+    var openDay by remember { mutableStateOf<String?>(null) }
     var monthsBack by remember { mutableIntStateOf(0) }
     val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
     val since = state.prefs.trackerPausedSince
@@ -176,7 +183,7 @@ fun TrackerSheetContent(state: AppState) {
                 Row(Modifier.fillMaxWidth()) {
                     (0 until 7).forEach { i ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            week.getOrNull(i)?.let { DayCell(state, it, todayKey) }
+                            week.getOrNull(i)?.let { DayCell(state, it, todayKey) { k -> openDay = k } }
                         }
                     }
                 }
@@ -186,8 +193,16 @@ fun TrackerSheetContent(state: AppState) {
             Legend(Palette.success, tr(R.string.tracker_allFive))
             Legend(Palette.success.copy(alpha = 0.5f), tr(R.string.tracker_some))
             Legend(Palette.gold, tr(R.string.tracker_rest))
+            Legend(Palette.accent, tr(R.string.cal_canFix))
         }
-        val past = keys.filterNotNull().filter { it <= todayKey }
+        // The start of the count, so a late install never reads as days unticked.
+        state.prefs.trackerStart?.let { start ->
+            Text(tr(R.string.cal_startNote, "date" to LocalDate.parse(start).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH))),
+                style = Txt.footnote, color = Palette.primary,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.accent.copy(alpha = 0.14f)).padding(12.dp))
+        }
+        // Days before the count started are not counted at all, so nothing reads as unticked.
+        val past = keys.filterNotNull().filter { it <= todayKey && r.fairState(it, state.now) != Rugs.DayState.BEFORE_START }
         val rows = past.map { it to r.trackerDay(it, todayKey) }
         val prayed = rows.filter { !it.second.second }.sumOf { it.second.first }
         val counted = rows.count { !it.second.second } * Prayer.obligatory.size
@@ -198,21 +213,105 @@ fun TrackerSheetContent(state: AppState) {
             style = Txt.subheadline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         Text(tr(R.string.tracker_madeUpHint), style = Txt.footnote, color = Palette.secondary)
+        if (since == null) MadeUpToday(state, todayKey)
         Text(tr(R.string.phone_tracker_howTo), style = Txt.footnote, color = Palette.secondary)
         Spacer(Modifier.height(24.dp))
     }
+    openDay?.let { k -> DaySheet(state, k) { openDay = null } }
+}
+
+/** "Made up today": an earlier prayer prayed today. Weaves a thread only while today has room. Never shown as missed. */
+@Composable
+private fun MadeUpToday(state: AppState, todayKey: String) {
+    val n = state.prefs.madeUpToday[todayKey] ?: 0
+    GlassCard {
+        Text(tr(R.string.cal_madeUpTitle), style = Txt.headline, color = Palette.primary)
+        Spacer(Modifier.height(8.dp))
+        Pill(tr(R.string.cal_madeUpButton), null, Palette.accent, Color(0xFF1B1410)) { if (n < Prayer.obligatory.size) state.addMadeUpToday() }
+        if (n > 0) {
+            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr(R.string.cal_madeUpCount, "n" to n), style = Txt.subheadline, color = Palette.secondary)
+                Text(tr(R.string.cal_undo), style = Txt.subheadlineSemibold, color = Palette.accent,
+                    modifier = Modifier.clickable(onClickLabel = tr(R.string.cal_undo)) { state.removeMadeUpToday() }.padding(vertical = 12.dp))
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(tr(R.string.cal_madeUpHelp), style = Txt.caption, color = Palette.secondary)
+    }
+}
+
+/**
+ * One day of the month: its five prayers. Days inside the window (today and the 2 before) can be ticked and fixed.
+ * Older days are closed: the ticks are kept and nothing new can be added. Never red, never "missed".
+ */
+@Composable
+private fun DaySheet(state: AppState, key: String, onClose: () -> Unit) {
+    val r = state.resolver
+    val dayState = r.fairState(key, state.now)
+    val open = dayState == Rugs.DayState.OPEN
+    val excused = r.trackerDay(key, r.trackerToday(state.now)).second
+    val ticked = state.prefs.prayedLog[key].orEmpty()
+    val made = state.prefs.madeUpLog[key].orEmpty()
+    AlertDialog(
+        onDismissRequest = onClose,
+        confirmButton = { TextButton(onClick = onClose) { Text(tr(R.string.common_done)) } },
+        title = { Text(LocalDate.parse(key).format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)), style = Txt.headline) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Prayer.obligatory.forEach { prayer ->
+                    val on = prayer in ticked
+                    val isMade = prayer in made
+                    val status = if (on) tr(if (isMade) R.string.tracker_madeUp else R.string.cal_onTime) else if (open) tr(R.string.cal_tapHint) else ""
+                    Row(
+                        Modifier.fillMaxWidth().clickable(enabled = open && !excused, onClickLabel = prayer.name(r.naming)) {
+                            // Not ticked, then on time, then made up, then off again.
+                            when {
+                                !on -> state.setPrayerOnDay(prayer, key, prayed = true, madeUp = false)
+                                !isMade -> state.setPrayerOnDay(prayer, key, prayed = true, madeUp = true)
+                                else -> state.setPrayerOnDay(prayer, key, prayed = false, madeUp = false)
+                            }
+                        }.padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(prayer.name(r.naming), style = Txt.headline, color = Palette.primary)
+                            if (status.isNotEmpty()) Text(status, style = Txt.caption, color = Palette.secondary)
+                        }
+                        Box(Modifier.size(22.dp).clip(CircleShape).background(if (on) Palette.accent else Color.Transparent)
+                            .border(2.dp, if (on) Palette.accent else Palette.secondary, CircleShape), contentAlignment = Alignment.Center) {
+                            if (on) Icon(Icons.Filled.Check, null, Modifier.size(14.dp), tint = Color(0xFF1B1410))
+                        }
+                    }
+                }
+                if (dayState == Rugs.DayState.CLOSED) Text(tr(R.string.cal_closedNote), style = Txt.footnote, color = Palette.secondary)
+                if (open && state.prefs.trackerPausedSince == null) {
+                    Pill(tr(if (excused) R.string.tracker_restUndo else R.string.tracker_restToday), null,
+                        if (excused) Palette.gold.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.setRestOnDay(key, !excused) }
+                }
+            }
+        },
+    )
 }
 
 @Composable
-private fun DayCell(state: AppState, key: String, todayKey: String) {
+private fun DayCell(state: AppState, key: String, todayKey: String, onOpen: (String) -> Unit) {
+    val fair = state.resolver.fairState(key, state.now)
+    val before = fair == Rugs.DayState.BEFORE_START
     val (prayed, excused) = state.resolver.trackerDay(key, todayKey)
     val n = key.takeLast(2).toInt()
-    val future = key > todayKey
+    val future = key > todayKey || before
     val full = prayed >= Prayer.obligatory.size
     val ticked = state.prefs.prayedLog[key].orEmpty().filter { it in Prayer.obligatory }.toSet()
     val made = state.prefs.madeUpLog[key].orEmpty()
     val success = Palette.success
-    val ring = if (key == todayKey) Modifier.border(2.dp, Palette.accent, CircleShape).padding(3.dp) else Modifier
+    // A gold ring marks the days that can still be fixed. Today has a stronger one.
+    val ring = when {
+        key == todayKey -> Modifier.border(3.dp, Palette.accent, CircleShape).padding(3.dp)
+        fair == Rugs.DayState.OPEN -> Modifier.border(1.5.dp, Palette.accent, CircleShape).padding(3.dp)
+        else -> Modifier
+    }
+    val tappable = !future
     val description = "$n: " + when {
         future -> tr(R.string.tracker_notYet)
         excused -> tr(R.string.tracker_rest)
@@ -226,7 +325,8 @@ private fun DayCell(state: AppState, key: String, todayKey: String) {
                 full -> success
                 else -> Color.Transparent
             },
-        ).clearAndSetSemantics { contentDescription = description },
+        ).then(if (tappable) Modifier.clickable(onClickLabel = description) { onOpen(key) } else Modifier)
+            .clearAndSetSemantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         if (!future && !excused) {

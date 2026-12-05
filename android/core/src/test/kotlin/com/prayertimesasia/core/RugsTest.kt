@@ -113,4 +113,56 @@ class SunnahTest {
         assertEquals(1, r.streak(now))
         assertEquals(5, r.trackerDay("2026-11-05", "2026-11-05").first)
     }
+
+    // Fair calendar and choosing the next rug
+
+    @Test fun dayStates() {
+        val start = "2026-11-28"; val today = "2026-12-05"
+        assertEquals(Rugs.DayState.FUTURE, Rugs.dayState("2026-12-06", today, start))
+        listOf("2026-12-05", "2026-12-04", "2026-12-03").forEach { assertEquals(Rugs.DayState.OPEN, Rugs.dayState(it, today, start)) }
+        assertEquals(Rugs.DayState.CLOSED, Rugs.dayState("2026-12-02", today, start))
+        assertEquals(Rugs.DayState.CLOSED, Rugs.dayState("2026-11-28", today, start))
+        assertEquals(Rugs.DayState.BEFORE_START, Rugs.dayState("2026-11-27", today, start))
+        assertEquals(Rugs.DayState.BEFORE_START, Rugs.dayState("2026-12-04", today, today))
+        assertEquals(Rugs.DayState.OPEN, Rugs.dayState("2026-11-29", "2026-12-01", "2026-11-01"))
+        assertEquals(Rugs.DayState.CLOSED, Rugs.dayState("2026-11-28", "2026-12-01", "2026-11-01"))
+    }
+
+    @Test fun oneWrongClockCannotLockRealDays() {
+        assertEquals("2026-12-05", Rugs.effectiveToday("2026-12-04", "2026-12-05"))
+        assertEquals("2026-12-05", Rugs.effectiveToday("2026-12-05", "2027-01-05"))
+        assertEquals("2027-01-05", Rugs.nextLastSeen("2027-01-05", "2026-12-05"))
+    }
+
+    @Test fun startAndCap() {
+        assertEquals("2026-11-20", Rugs.startDay(listOf("2026-11-25", "2026-11-20"), "2026-12-05"))
+        assertEquals("2026-12-05", Rugs.startDay(emptyList(), "2026-12-05"))
+        assertEquals(5.0, Rugs.cappedThreads(7.5, "2026-12-05", "2026-12-05"), 0.0)
+        assertEquals(7.5, Rugs.cappedThreads(7.5, "2026-12-01", "2026-12-05"), 0.0)
+        assertEquals(7.5, Rugs.cappedThreads(7.5, "2026-12-06", null), 0.0)
+    }
+
+    @Test fun choosingFreezesWhatWasWoven() {
+        val order = Rugs.order("SG")
+        val chosen = Rugs.choosing("bn/abode-of-peace", 1, order, emptyList())
+        assertEquals(listOf("sg/heritage", "bn/abode-of-peace"), chosen)
+        assertEquals("bn/abode-of-peace", Rugs.atChosen(1, order, chosen)?.id)
+        assertEquals("sg/marina-bay", Rugs.atChosen(2, order, chosen)?.id)
+        assertEquals(order[3 % order.size].id, Rugs.atChosen(3, order, emptyList())?.id)
+    }
+
+    @Test fun everyCountryOpensAfterAHomeRug() {
+        val order = Rugs.order("SG")
+        val brunei = Rugs.byId("bn/abode-of-peace")!!
+        val heritage = Rugs.byId("sg/heritage")!!
+        assertEquals(false, Rugs.isOpen(brunei, "SG", emptyList(), order))
+        assertEquals(true, Rugs.isOpen(brunei, "SG", listOf(heritage), order))
+        assertEquals(true, Rugs.isOpen(brunei, "JP", emptyList(), order))
+    }
+
+    @Test fun surpriseSkipsFinishedAndCurrent() {
+        val open = Rugs.order("SG").take(3)
+        assertEquals(open[2].id, Rugs.surprise(open, listOf(open[0]), open[1]) { 0 }?.id)
+        assertNull(Rugs.surprise(open.take(2), listOf(open[0]), open[1]) { 0 })
+    }
 }

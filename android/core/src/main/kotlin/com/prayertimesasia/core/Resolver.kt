@@ -267,19 +267,44 @@ class Resolver(
     /** Was this prayer made up (qada) rather than prayed on time. */
     fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
 
-    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. */
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. A day weaves 5 at most from the fair day. */
     fun rugThreads(now: Instant): Int {
         val today = dayKey(now)
         val days = HashSet<String>(prefs.prayedLog.keys)
         days += prefs.excusedDays
+        days += prefs.madeUpToday.keys
         prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
-        var total = prefs.rugArchived
-        for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
+        val perDay = HashMap<String, Double>()
+        for (k in days) {
+            val (n, ex) = trackerDay(k, today)
+            perDay[k] = Rugs.dayThreads(n + if (ex) 0 else (prefs.madeUpToday[k] ?: 0), ex).toDouble()
+        }
         // Half a thread per sunnah (doubled in Ramadan). Whole threads only show on the rug, as on the web.
-        var half = prefs.sunnahArchived
-        for ((k, ids) in prefs.sunnahLog) half += Sunnah.dayThreads(ids.size, isRamadanKey(k))
-        return total + half.toInt()
+        for ((k, ids) in prefs.sunnahLog) perDay[k] = (perDay[k] ?: 0.0) + Sunnah.dayThreads(ids.size, isRamadanKey(k))
+        var total = prefs.rugArchived.toDouble() + prefs.sunnahArchived
+        for ((k, v) in perDay) total += Rugs.cappedThreads(v, k, prefs.fairFrom)
+        return total.toInt()
     }
+
+    // Fair calendar
+
+    /** Today for the tracker: the clock's day, never earlier than a day already seen. */
+    fun trackerToday(now: Instant): String = Rugs.effectiveToday(dayKey(now), prefs.trackerLastSeen)
+
+    /** Where a day sits: before the count, open (today and the 2 before), closed, or in the future. */
+    fun fairState(key: String, now: Instant): Rugs.DayState {
+        val today = trackerToday(now)
+        return Rugs.dayState(key, today, prefs.trackerStart?.let { minOf(it, today) })
+    }
+
+    // Choosing the next rug
+
+    fun rugOrder(): List<Rugs.Rug> = Rugs.order(prefs.home?.countryCode ?: activePlace?.countryCode)
+
+    fun rugAt(index: Int): Rugs.Rug? = Rugs.atChosen(index, rugOrder(), prefs.rugChosen)
+
+    fun finishedRugs(now: Instant): List<Rugs.Rug> =
+        (0 until Rugs.progress(rugThreads(now)).finished.coerceAtMost(500)).mapNotNull { rugAt(it) }
 
     fun isSunnahDone(id: Sunnah.Id, on: Instant): Boolean = prefs.sunnahLog[dayKey(on)]?.contains(id.key) ?: false
 
