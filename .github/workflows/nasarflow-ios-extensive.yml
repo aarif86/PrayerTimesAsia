@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: aarif86/MultilingualWhisper
-          ref: ${{ inputs.app_ref || 'main' }}
+          ref: ${{ inputs.app_ref || 'claude/project-thread-t2jnsa' }}
           submodules: recursive
           path: app
 
@@ -192,6 +192,7 @@ jobs:
           test -d "$APP"; chk "Archive produced .app" $? ""
           PB=/usr/libexec/PlistBuddy
           for k in CFBundleIconName CFBundleDisplayName NSMicrophoneUsageDescription NSSupportsLiveActivities UIBackgroundModes CFBundleURLTypes ITSAppUsesNonExemptEncryption; do
+            if [ "$k" = CFBundleIconName ]; then k=CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName; fi
             $PB -c "Print :$k" "$APP/Info.plist" >/dev/null 2>&1; chk "App Info.plist has $k" $? ""
           done
           [ "$($PB -c 'Print :MinimumOSVersion' "$APP/Info.plist")" = "17.0" ]; chk "App MinimumOSVersion 17.0" $? ""
