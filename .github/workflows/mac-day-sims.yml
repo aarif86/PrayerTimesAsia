@@ -1,0 +1,66 @@
+name: Rented Mac older iOS simulators (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Downloads iOS 26 and 17 simulators from Apple, then runs the unit tests and the
+# Prayer page sweep on each. No secrets, no uploads to Apple.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-sims.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  sims:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Disk and runtimes before
+        run: df -h / | tail -1; xcrun simctl runtime list || true
+      - name: Download iOS 26 and 17 simulators
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/sims
+          for v in 26.6 26.4 26.2 26.0 26.1; do
+            if xcodebuild -downloadPlatform iOS -buildVersion $v > /tmp/sims/dl-$v.log 2>&1; then echo "got iOS $v"; break; else tail -2 /tmp/sims/dl-$v.log; fi
+          done
+          for v in 17.5 17.0; do
+            if xcodebuild -downloadPlatform iOS -buildVersion $v > /tmp/sims/dl-$v.log 2>&1; then echo "got iOS $v"; break; else tail -2 /tmp/sims/dl-$v.log; fi
+          done
+          xcrun simctl list runtimes; df -h / | tail -1
+      - name: Tests and sweep on each older runtime
+        continue-on-error: true
+        run: |
+          for RT in $(xcrun simctl list runtimes -j | jq -r '.runtimes[]|select(.isAvailable and .platform=="iOS" and (.version|test("^(26|17)\\.")))|.identifier'); do
+            V=$(echo $RT | sed 's/.*iOS-//')
+            DEV=$(xcrun simctl create "pta-$V" "iPhone 16" "$RT" 2>/dev/null || xcrun simctl create "pta-$V" "com.apple.CoreSimulator.SimDeviceType.iPhone-16" "$RT")
+            echo "== $V device $DEV"
+            xcodebuild test -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination "id=$DEV" \
+              -only-testing:PrayerTimesAsiaTests -derivedDataPath build/dd-$V CODE_SIGNING_ALLOWED=NO > /tmp/sims/test-$V.log 2>&1
+            grep -E "Executed [0-9]+ tests|TEST (SUCCEEDED|FAILED)" /tmp/sims/test-$V.log | tail -3
+            xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+            APP=$(find build/dd-$V/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+            xcrun simctl install "$DEV" "$APP"; N=0; C=0
+            for look in centre sunpath bands simple gold; do for t in today settings; do for sz in "" "-largetext"; do
+              xcrun simctl terminate "$DEV" com.prayertimesasia.app 2>/dev/null || true
+              xcrun simctl launch "$DEV" com.prayertimesasia.app -demo -$look -tab $t -still $sz >/dev/null; sleep 4
+              PID=$(xcrun simctl spawn "$DEV" launchctl list | grep "UIKitApplication:com.prayertimesasia.app" | awk '{print $1}')
+              N=$((N+1)); if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED $V $look $t $sz"; C=$((C+1)); fi
+              xcrun simctl io "$DEV" screenshot /tmp/sims/$V-$look-$t${sz:+-big}.png 2>/dev/null
+            done; done; done
+            echo "SWEEP iOS $V screens=$N closed=$C"
+            xcrun simctl shutdown "$DEV" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sims, path: /tmp/sims }
