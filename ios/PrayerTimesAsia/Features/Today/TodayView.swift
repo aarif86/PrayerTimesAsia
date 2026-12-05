@@ -1163,9 +1163,10 @@ private struct PrayerList: View {
                         .accessibilityLabel(W("phone.a11y.gives", ["a": name, "b": model.formatted(other)]))
                 }
             }
-            .layoutPriority(-1)
+            // The name keeps its room at the biggest text size (it showed as "..."); the time and bells keep theirs too.
             Spacer(minLength: 6)
             TimeText(parts: model.timeParts(time), size: 27)
+                .layoutPriority(1)
             // All five on Notify: no repeating bells, one line under the list says so.
             if prayer.isObligatory && model.allFiveOnAndAllowed {
                 Color.clear.frame(width: 30, height: 34).accessibilityHidden(true)
