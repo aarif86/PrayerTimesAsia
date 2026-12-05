@@ -4,4 +4,9 @@
     <locale android:name="en" />
     <locale android:name="ms" />
     <locale android:name="id" />
+    <locale android:name="ar" />
+    <locale android:name="ur" />
+    <locale android:name="bn" />
+    <locale android:name="tr" />
+    <locale android:name="fr" />
 </locale-config>

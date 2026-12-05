@@ -231,7 +231,7 @@ final class AppModel {
             p.prayedLog[String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)] = Set(Prayer.obligatory)
         }
         // `-words-ms` and `-words-id` shoot the screens in Malay and Indonesian.
-        p.appLanguageOverride = args.contains("-words-ms") ? .ms : args.contains("-words-id") ? .id : nil
+        p.appLanguageOverride = AppLanguageChoice.allCases.first { args.contains("-words-\($0.rawValue)") }
         // `-naming <style>` (test only): shoot prayer names in any language, for example french or urdu.
         if let i = args.firstIndex(of: "-naming"), i + 1 < args.count, let n = NamingStyle(rawValue: args[i + 1]) { p.namingOverride = n }
         p.appearance = args.contains("-light") ? .light : args.contains("-auto") ? .system : .dark
@@ -350,10 +350,13 @@ final class AppModel {
     /// names in it), not from where you are, so they stay the same as you travel.
     var naming: NamingStyle { prefs.namingOverride ?? personalNaming }
     /// The language of the app's words. Not the prayer names: those follow `naming`.
-    var appLang: RamadanContent.Lang { AppWords.appLanguage(choice: prefs.appLanguageOverride) }
+    var appWordsLang: AppLang { AppWords.appLanguage(choice: prefs.appLanguageOverride) }
+    /// The language of the longer content (Ramadan page, hadith, alert lines),
+    /// which is in English, Malay and Indonesian so far.
+    var appLang: RamadanContent.Lang { appWordsLang.content }
     /// Hands the app language to the words every screen reads (AppLanguage.shared).
     func syncAppLanguage() {
-        if AppLanguage.shared.lang != appLang { AppLanguage.shared.lang = appLang }
+        if AppLanguage.shared.lang != appWordsLang { AppLanguage.shared.lang = appWordsLang }
     }
     var personalNaming: NamingStyle { NamingStyle.personal() }
     /// The words used where you are (the masjid's signs, the azan app locals use).

@@ -1,5 +1,4 @@
-import { appLang, appWord } from './appWords'
-import type { Lang3 } from './ramadanContent'
+import { appLang, appWord, type AppLang } from './appWords'
 import type { Coordinates } from './engine'
 import { distanceKm } from './geo'
 import { JAKIM_POINTS } from './jakimZones'
@@ -114,7 +113,7 @@ export function nearestFianzCity(c: Coordinates): string {
 }
 
 /** Plain words for the source line when a table other than the country's own applies. */
-export function officialSummary(s: OfficialSource | null, short = false, lang: Lang3 = appLang()): string | null {
+export function officialSummary(s: OfficialSource | null, short = false, lang: AppLang = appLang()): string | null {
   if (s?.kind !== 'london') return null
   return appWord(lang, short ? 'source.summary.londonShort' : 'source.summary.london')
 }

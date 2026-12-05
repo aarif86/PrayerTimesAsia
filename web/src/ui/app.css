@@ -497,7 +497,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .device-lines b { margin-right: 6px; }
 
 button.tracker-day { border: 0; font: inherit; color: inherit; cursor: pointer; }
-.tracker-day-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 6px; background: none; border: 0; border-bottom: 1px solid var(--hairline, rgba(128,128,128,.2)); font: inherit; color: inherit; text-align: left; }
+.tracker-day-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 6px; background: none; border: 0; border-bottom: 1px solid var(--hairline, rgba(128,128,128,.2)); font: inherit; color: inherit; text-align: start; }
 .tracker-day-row:disabled { opacity: 0.7; }
 .tracker-empty-tick { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; opacity: 0.35; }
 
@@ -512,3 +512,10 @@ button.tracker-day { border: 0; font: inherit; color: inherit; cursor: pointer; 
 .rug-item.rug-big { width: 150px; }
 .rug-lockwrap { position: relative; display: block; width: 100%; }
 .rug-lockbadge { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #000; display: grid; place-items: center; }
+
+/* Right to left (Arabic, Urdu app words). Clock times always read 5:31 AM, and lines that are still
+   in English (hadith, Hijri dates, place names) take their own direction from their first letter. */
+[dir="rtl"] .time { direction: ltr; }
+[dir="rtl"] :is(.hadith-card .quote, .hadith-card .caption, .day-nav-hijri) { unicode-bidi: plaintext; }
+/* Arrows that mean back and forward point the other way when the screen is mirrored. */
+[dir="rtl"] :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-chevrons-left, .lucide-chevrons-right, .lucide-arrow-left, .lucide-arrow-right) { transform: scaleX(-1); }

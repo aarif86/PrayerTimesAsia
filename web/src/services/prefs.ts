@@ -16,8 +16,8 @@ import {
   type AlarmSound, type PrayerAlarmTiming, type SahurDay, type SahurTiming, type WakeUpTiming,
 } from '../core/wakeup'
 
-export type AppLanguage = 'en' | 'ms' | 'id'
-export const APP_LANGUAGES: readonly AppLanguage[] = ['en', 'ms', 'id']
+export type AppLanguage = 'en' | 'ms' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
+export const APP_LANGUAGES: readonly AppLanguage[] = ['en', 'ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
 
 export type Appearance = 'system' | 'light' | 'dark'
 export const APPEARANCES: Appearance[] = ['system', 'light', 'dark']
