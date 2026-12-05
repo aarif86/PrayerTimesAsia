@@ -138,7 +138,8 @@ jobs:
                   -derivedDataPath "$RUNNER_TEMP/dd" \
                   -destination "id=$udid" -resultBundlePath "$bundle" \
                   "$@" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/t.log" 2>&1; then
-                echo "| Tests: $name ($rt) $label | PASS |" >> "$RESULTS"
+                cnt=$(xcrun xcresulttool get test-results summary --path "$bundle" 2>/dev/null | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped"' 2>/dev/null)
+                echo "| Tests: $name ($rt) $label | PASS ($cnt) |" >> "$RESULTS"
               else
                 fail=1
                 echo "| Tests: $name ($rt) $label | **FAIL** |" >> "$RESULTS"
@@ -179,6 +180,7 @@ jobs:
         continue-on-error: true
         working-directory: app
         run: |
+          set +e
           APP="$RUNNER_TEMP/NasarFlow.xcarchive/Products/Applications/MultilingualWhisper.app"
           bad=0
           chk () { # name, condition-exit-code, detail
