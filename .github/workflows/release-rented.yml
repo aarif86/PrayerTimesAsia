@@ -134,6 +134,13 @@ jobs:
           echo "Mac date: $(date)"
           security find-certificate -a -c "Apple Worldwide" "$KEYCHAIN_PATH" | grep -E "labl|alis" | head -6
           rm -f "$RUNNER_TEMP/c.pem"
+          echo "Effective list (no domain):"; security list-keychains
+          for d in "" "-d common" "-d dynamic"; do
+            security list-keychains $d -s "$KEYCHAIN_PATH" $LOGIN /Library/Keychains/System.keychain 2>&1 | head -2 || true
+            echo "after set [$d]: $(security find-identity -p codesigning | grep -c 'Apple Distribution') found with default search"
+          done
+          security default-keychain -s "$KEYCHAIN_PATH" 2>&1 | head -2 || true
+          echo "after default-keychain: $(security find-identity -p codesigning | grep -c 'Apple Distribution') found; whoami=$(whoami) HOME=$HOME session=$(launchctl managername 2>/dev/null)"
           echo "All identities (names only):"; security find-identity -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           echo "Identities found (names only):"; security find-identity -v -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           security list-keychains -d user
