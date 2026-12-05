@@ -47,6 +47,19 @@ struct SkyColors: Equatable {
     /// Accent used for the "now" highlight and the sun.
     var glow: RGB
 
+    /// The colours rounded to 1/32 steps. The sky drifts a little every second, and animating
+    /// each tiny step kept the screen redrawing all the time (about 10 to 17% of a CPU core idle).
+    /// Animating only when this changes keeps the soft fade between real colour changes.
+    var settled: [Int] {
+        var steps: [Int] = []
+        for c in [top, bottom, glow] {
+            steps.append(Int((c.r * 32).rounded()))
+            steps.append(Int((c.g * 32).rounded()))
+            steps.append(Int((c.b * 32).rounded()))
+        }
+        return steps
+    }
+
     /// Light appearance: the same sky, washed bright so dark text reads on it.
     var daylight: SkyColors {
         let white = RGB(0xFFFFFF)
@@ -170,7 +183,7 @@ struct LivingSkyBackground: View {
                            center: UnitPoint(x: 0.5, y: 1.05), startRadius: 10, endRadius: 420)
         }
         .ignoresSafeArea()
-        .animation(.easeInOut(duration: 1.2), value: colors)
+        .animation(.easeInOut(duration: 1.2), value: colors.settled)
     }
 }
 
@@ -184,7 +197,8 @@ struct BrightSkyLayer: View {
     private static let still = ProcessInfo.processInfo.arguments.contains("-still")
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion || Self.still)) { context in
+        // 15 frames a second is plenty for slow clouds and a breathing sun, and halves the work.
+        TimelineView(.animation(minimumInterval: 1 / 15, paused: reduceMotion || Self.still)) { context in
             let t = reduceMotion || Self.still ? 0 : context.date.timeIntervalSinceReferenceDate
             GeometryReader { geo in
                 let w = geo.size.width
