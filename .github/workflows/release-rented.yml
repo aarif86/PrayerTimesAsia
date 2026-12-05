@@ -107,6 +107,23 @@ jobs:
           for c in AppleWWDRCAG3 AppleWWDRCAG6 AppleIncRootCertificate; do
             curl -fsSL "https://www.apple.com/certificateauthority/$c.cer" -o "$RUNNER_TEMP/$c.cer" && security import "$RUNNER_TEMP/$c.cer" -k "$KEYCHAIN_PATH" -A || echo "could not add $c"
           done
+          # Fallback: if the Mac pairs no identity, repack the p12 the old way (3DES) and import again.
+          if ! security find-identity -p codesigning "$KEYCHAIN_PATH" | grep -q "1 identities found\|[1-9] identities found"; then
+            echo "No identity paired, repacking the p12"
+            openssl version
+            openssl pkcs12 -in "$CERTIFICATE_PATH" -passin env:P12_PASSWORD -nodes -out "$RUNNER_TEMP/all.pem" 2>&1 | head -3 || true
+            openssl pkcs12 -export -in "$RUNNER_TEMP/all.pem" -passout env:P12_PASSWORD -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 -out "$RUNNER_TEMP/legacy.p12" 2>&1 | head -3 || true
+            security delete-keychain "$KEYCHAIN_PATH" || true
+            security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+            security import "$RUNNER_TEMP/legacy.p12" -P "$P12_PASSWORD" -A -f pkcs12 -k "$KEYCHAIN_PATH" 2>&1 | sed -E "s/[0-9A-F]{40}/<hash>/" || true
+            for c in AppleWWDRCAG3 AppleWWDRCAG6; do security import "$RUNNER_TEMP/$c.cer" -k "$KEYCHAIN_PATH" -A >/dev/null 2>&1 || true; done
+            security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" >/dev/null 2>&1 || true
+            security list-keychain -d user -s "$KEYCHAIN_PATH"
+            security default-keychain -d user -s "$KEYCHAIN_PATH"
+            rm -f "$RUNNER_TEMP/all.pem" "$RUNNER_TEMP/legacy.p12"
+          fi
           echo "All identities (names only):"; security find-identity -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           echo "Identities found (names only):"; security find-identity -v -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           security list-keychains -d user
