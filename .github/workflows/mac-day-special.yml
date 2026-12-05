@@ -2,6 +2,9 @@ name: Rented Mac special screens sweep (unsigned, no secrets)
 # TEST ONLY on the rented Mac. Pictures the rarely seen screens (seasons, Friday, travel, alerts sheets, guide,
 # welcome, tracker) light and dark, normal and biggest text. No secrets, no uploads to Apple.
 on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-special.yml']
   workflow_dispatch:
 
 concurrency:
