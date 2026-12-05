@@ -231,6 +231,8 @@ final class AppModel {
         }
         // `-words-ms` and `-words-id` shoot the screens in Malay and Indonesian.
         p.appLanguageOverride = args.contains("-words-ms") ? .ms : args.contains("-words-id") ? .id : nil
+        // `-naming <style>` (test only): shoot prayer names in any language, for example french or urdu.
+        if let i = args.firstIndex(of: "-naming"), i + 1 < args.count, let n = NamingStyle(rawValue: args[i + 1]) { p.namingOverride = n }
         p.appearance = args.contains("-light") ? .light : args.contains("-auto") ? .system : .dark
         p.todayStyle = args.contains("-sunpath") ? .sunPath : args.contains("-bands") ? .bands : args.contains("-simple") ? .simple : args.contains("-gold") ? .gold : .centre
         if args.contains("-masjid") { p.myMasjid = demoMasjid }

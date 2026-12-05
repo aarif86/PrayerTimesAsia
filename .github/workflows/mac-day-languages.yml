@@ -1,0 +1,75 @@
+name: Rented Mac language sweep (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Pictures every tab in ms, id, fr, tr, ar, ur, bn, light and dark,
+# normal and biggest text. Arabic and Urdu use right to left layout. No secrets, no uploads to Apple.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-languages.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  languages:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
+            PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Picture every screen in every language
+        run: |
+          set -uo pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p /tmp/lang; FAIL=0; N=0
+          # code | extra launch flags
+          for spec in "ms|-words-ms -naming malay" "id|-words-id -naming indonesian" "fr|-naming french -AppleLanguages (fr)" \
+                      "tr|-naming turkish -AppleLanguages (tr)" "ar|-naming arabicScript -AppleLanguages (ar) -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES" \
+                      "ur|-naming urdu -AppleLanguages (ur) -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES" "bn|-naming bengali -AppleLanguages (bn)"; do
+            code=${spec%%|*}; lflags=${spec#*|}
+            for size in normal big; do
+              for mode in dark light; do
+                for t in today qibla falak nearby settings; do
+                  flags="-demo -centre -tab $t -still $lflags"
+                  [ "$mode" = light ] && flags="$flags -light"
+                  [ "$size" = big ] && flags="$flags -largetext"
+                  xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+                  xcrun simctl launch "$UDID" com.prayertimesasia.app $flags >/dev/null
+                  sleep 3; [ "$t" = nearby ] && sleep 3
+                  PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:com.prayertimesasia.app" | awk '{print $1}')
+                  N=$((N+1))
+                  if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $code $size $mode $t"; FAIL=$((FAIL+1)); fi
+                  xcrun simctl io "$UDID" screenshot /tmp/lang/$code-$size-$mode-$t.png 2>/dev/null
+                done
+              done
+              # Prayer page in the other four looks, dark
+              for look in sunpath bands simple gold; do
+                flags="-demo -$look -tab today -still $lflags"; [ "$size" = big ] && flags="$flags -largetext"
+                xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+                xcrun simctl launch "$UDID" com.prayertimesasia.app $flags >/dev/null; sleep 3
+                N=$((N+1)); xcrun simctl io "$UDID" screenshot /tmp/lang/$code-$size-dark-today-$look.png 2>/dev/null
+              done
+            done
+          done
+          echo "LANG SWEEP screens=$N closed=$FAIL"
+          [ "$FAIL" = 0 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: languages, path: /tmp/lang }
