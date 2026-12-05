@@ -1,0 +1,76 @@
+name: Rented Mac store picture set 2 (unsigned, no secrets)
+# TEST ONLY on the rented Mac. A fuller picture set for iPhone and iPad: five looks, light, widgets page, Ramadan, travel,
+# alerts, big text. Files only, nothing is uploaded anywhere.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-store-set2.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  shots:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build for Simulator
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | head
+      - name: Take the pictures
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/set2
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          cat > /tmp/set2-list.txt <<'LIST'
+          01-today-centre|-demo -tab today -centre
+          02-today-sunpath|-demo -tab today -sunpath
+          03-today-bands|-demo -tab today -bands
+          04-today-simple|-demo -tab today -simple
+          05-today-gold|-demo -tab today -gold
+          06-today-light|-demo -tab today -centre -light
+          07-qibla|-demo -tab qibla -aligned
+          08-falak|-demo -tab falak
+          09-masjid|-demo -masjid -tab nearby
+          10-landed|-demo-travel -tab today
+          11-journey|-demo-travel -tab journey
+          12-ramadan|-demo -season ramadan -tab today -centre
+          13-alerts|-demo -tab wakeup -wake
+          14-alerts-plan|-demo -tab wakeup -wake -alerts-plan
+          15-widgets|-demo -widget-preview
+          16-settings|-demo -tab settings
+          17-bigtext-simple|-demo -tab today -simple -largetext
+          18-more|-demo -tab today -centre -more
+          LIST
+          capture() { # $1 device-name pattern, $2 prefix
+            UDID=$(xcrun simctl list devices available -j | jq -r --arg p "$1" '[.devices | to_entries[] | .value[] | select(.isAvailable and (.name | test($p)))][-1].udid')
+            xcrun simctl list devices -j | jq -r --arg u "$UDID" '.devices[][] | select(.udid == $u) | "Using \(.name)"'
+            xcrun simctl shutdown all || true
+            xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+            xcrun simctl install "$UDID" "$APP"
+            while IFS='|' read -r name flags; do
+              [ -z "$name" ] && continue
+              xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+              xcrun simctl launch "$UDID" com.prayertimesasia.app $flags -still >/dev/null; sleep 7
+              xcrun simctl io "$UDID" screenshot "/tmp/set2/$2-$name.png" 2>/dev/null
+            done < /tmp/set2-list.txt
+          }
+          capture 'iPhone.*Pro Max' iphone
+          capture 'iPad Pro.*13' ipad
+          ls /tmp/set2 | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: set2, path: /tmp/set2 }
