@@ -96,7 +96,9 @@ jobs:
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security import "$CERTIFICATE_PATH" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security import "$CERTIFICATE_PATH" -P "$P12_PASSWORD" -A -f pkcs12 -k "$KEYCHAIN_PATH" 2>&1 | sed -E "s/[0-9A-F]{40}/<hash>/" || true
+          echo "Keychain contents (labels only):"; security dump-keychain "$KEYCHAIN_PATH" | grep -E "class:|\"labl\"" | head -12
+          ls -la "$CERTIFICATE_PATH" | awk '{print "p12 bytes:", $5}'
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | sed 's/"//g')
           security default-keychain -d user -s "$KEYCHAIN_PATH"
