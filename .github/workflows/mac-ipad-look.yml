@@ -47,15 +47,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ipad-normal, path: /tmp/ipad }
-      - name: Reset every simulator to normal text and light appearance
+      - name: Reset the four test simulators to normal text and light appearance, one at a time
         if: always()
         run: |
-          for u in $(xcrun simctl list devices available -j | jq -r '.devices[][].udid'); do
-            xcrun simctl boot "$u" >/dev/null 2>&1 || true
+          xcrun simctl shutdown all || true
+          for u in $(xcrun simctl list devices available -j | jq -r '.devices[][]|select(.name|test("iPhone 17e|iPhone 17$|Pro Max|iPad Pro.*13"))|.udid'); do
+            xcrun simctl boot "$u" >/dev/null 2>&1 || true; xcrun simctl bootstatus "$u" -b >/dev/null 2>&1 || true
             xcrun simctl ui "$u" content_size large || true
             xcrun simctl ui "$u" appearance light || true
+            echo "$(xcrun simctl list devices -j | jq -r --arg u "$u" '.devices[][]|select(.udid==$u)|.name') text size: $(xcrun simctl ui "$u" content_size 2>&1 | tail -1)"
+            xcrun simctl shutdown "$u" || true
           done
-          for u in $(xcrun simctl list devices available -j | jq -r '.devices[][].udid'); do
-            echo "$u $(xcrun simctl ui "$u" content_size 2>&1 | tail -1)"
-          done | awk '{print $2}' | sort | uniq -c
           xcrun simctl shutdown all || true
