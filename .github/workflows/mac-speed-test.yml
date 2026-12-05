@@ -1,0 +1,87 @@
+name: Mac speed test (unsigned, no upload)
+
+# Manual-only TEST. Archives the iPhone app UNSIGNED (compile time is what we
+# measure). Uploads nothing, touches no Apple account, uses no secrets.
+# Used to compare how fast different Mac runners are.
+#
+# How to run: Actions, "Mac speed test (unsigned, no upload)", Run workflow, and type the
+# runner label:
+#   macos-26                         GitHub's own Mac (the baseline)
+#   macrun-unit-01                   A MacRun rented Mac (label set when the
+#                                    runner is registered, see MacRun docs)
+# Then read "Started to finished" at the end of the job summary.
+#
+# Uses NO secrets. The build is unsigned so no Apple keys ever reach a rented Mac.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label to test (for example macos-26 or a WarpBuild label)"
+        required: true
+        default: "macos-26"
+
+concurrency:
+  group: mac-speed-test-${{ inputs.runner }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        working-directory: ios
+    timeout-minutes: 60
+    steps:
+      - name: Note start time
+        working-directory: .
+        run: echo "STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # GitHub's own Macs: pick the newest stable Xcode.
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      # Rented or own Macs: no sudo needed, point at the newest Xcode installed.
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "Using $XC"
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive
+        run: |
+          xcodebuild archive \
+            -project PrayerTimesAsia.xcodeproj \
+            -scheme PrayerTimesAsia \
+            -configuration Release \
+            -archivePath build/PrayerTimesAsia.xcarchive \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: Show how long it took
+        if: always()
+        working-directory: .
+        run: |
+          secs=$(( $(date +%s) - STARTED_AT ))
+          echo "Runner: ${{ inputs.runner }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Started to finished (from first step, queue not counted): $((secs/60)) min $((secs%60)) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "Total time since pressing Run is shown at the top of the run page." >> "$GITHUB_STEP_SUMMARY"
