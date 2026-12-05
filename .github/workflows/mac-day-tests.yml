@@ -1,0 +1,43 @@
+name: Rented Mac tests (unsigned, no secrets)
+
+# TEST ONLY. Runs on the rented MacRun Mac (label macrun-unit-17), on pushes to this branch or by hand.
+# No secrets, no Apple keys, no uploads.
+on:
+  push:
+    branches: [claude/project-thread-ewsgdc]
+    paths: ['.github/workflows/mac-day-tests.yml']
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job: stack, tests, watch, builds, all"
+        default: "stack"
+
+jobs:
+  stack:
+    if: github.repository == 'aarif86/PrayerTimesAsia' && (github.event_name == 'push' || inputs.job == 'stack' || inputs.job == 'all')
+    runs-on: macrun-unit-17
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Generate project
+        run: xcodegen generate
+      - name: Small stack check, Release like TestFlight
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcodebuild test \
+            -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination "id=$UDID" \
+            -only-testing:PrayerTimesAsiaUITests/SmallStackLaunchTests \
+            -configuration Release ENABLE_TESTABILITY=YES \
+            PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" ENABLE_DEBUG_DYLIB=NO \
+            -resultBundlePath build/stack.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/stack.log | grep -E "STACK-PROBE|error:|Test Case|TEST (SUCCEEDED|FAILED)|\*\* " | head -80
