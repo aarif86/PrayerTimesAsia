@@ -677,7 +677,7 @@
   ],
   "next": {
     "note": "Drafted daily from merged pull requests. Moved into releases with a version and date at release prep. Not shown on the website.",
-    "covered_through": "2026-11-30",
+    "covered_through": "2026-12-01",
     "changes": [
       {
         "type": "new",
@@ -734,6 +734,54 @@
       {
         "type": "fixed",
         "text": "Labels on the mosque screen are easier to read on the light looks."
+      },
+      {
+        "type": "new",
+        "text": "A prayer tracker where each day you pray weaves a thread into a collectible prayer rug, with special Ramadan rugs. It stays off until you switch it on in Settings."
+      },
+      {
+        "type": "new",
+        "text": "A Lock Screen prayer card on iPhone that follows the look you picked."
+      },
+      {
+        "type": "new",
+        "text": "An optional quiet reminder before each prayer's time ends."
+      },
+      {
+        "type": "new",
+        "text": "An Alerts check card that tests your alerts for real and warns you when they are planned to run out."
+      },
+      {
+        "type": "new",
+        "text": "The free Prayer Times Asia app for Windows, in the Microsoft Store."
+      },
+      {
+        "type": "improved",
+        "text": "The apps now say plainly that they are free with no ads, with a Read why link."
+      },
+      {
+        "type": "improved",
+        "text": "First setup is quicker, with no forced tour."
+      },
+      {
+        "type": "improved",
+        "text": "The short Al-Aqsa azan is now the default azan, and everyone who used the old default is moved over once."
+      },
+      {
+        "type": "improved",
+        "text": "Widgets show minutes only, the same as the Prayer screen."
+      },
+      {
+        "type": "fixed",
+        "text": "A wrong city in the Location card is easier to fix, and Date looks a day off now sits in the Calendar."
+      },
+      {
+        "type": "fixed",
+        "text": "The Timekeepers row in Settings no longer stays highlighted or reacts slowly."
+      },
+      {
+        "type": "fixed",
+        "text": "Big text no longer overlaps on very narrow phones."
       }
     ]
   }
