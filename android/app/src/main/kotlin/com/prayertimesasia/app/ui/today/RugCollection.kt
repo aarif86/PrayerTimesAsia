@@ -138,6 +138,7 @@ fun RugSection(state: AppState) {
     val home = country?.uppercase().orEmpty()
     val countryName = { cc: String -> java.util.Locale("", cc).getDisplayCountry(java.util.Locale.getDefault()).ifEmpty { cc } }
     val ownDrawing = tr(R.string.rug_ownDrawing)
+    val lockedNote = tr(R.string.rug_lockedNote)
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (Rugs.RAMADAN_EARNING_ENABLED && ramadan != null) RamadanCard(state, ramadan, specials) { open = Viewing(it) }
@@ -187,7 +188,7 @@ fun RugSection(state: AppState) {
                             val mark = isCurrent || rug.id == nextId
                             Column(
                                 Modifier.width(88.dp).clickable(onClickLabel = rug.name) {
-                                    open = Viewing(rug, if (openRug) null else tr(R.string.rug_lockedNote), openRug && !isCurrent)
+                                    open = Viewing(rug, if (openRug) null else lockedNote, openRug && !isCurrent)
                                 }.semantics(mergeDescendants = true) { contentDescription = "${rug.name}, $status" },
                                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
