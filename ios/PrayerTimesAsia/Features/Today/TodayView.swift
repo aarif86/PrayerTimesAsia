@@ -2646,6 +2646,7 @@ private struct V12List: View {
                     Text(prayer.name(model.naming, isFriday: model.isFriday(time)))
                         .font(vf(simple ? 23 : 19, lit ? .bold : .medium))
                         .lineLimit(1).minimumScaleFactor(0.8)
+                        .layoutPriority(1)
                     if let local = model.localName(prayer, at: time) {
                         Text(local).font(vf(13, .medium)).foregroundStyle(pal.tx2)
                             .lineLimit(1).layoutPriority(-1)
@@ -2663,7 +2664,7 @@ private struct V12List: View {
                         Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
                             .font(vf(simple ? 15 : 13, .semibold)).monospacedDigit()
                             .foregroundStyle(pal.accent)
-                            .lineLimit(1).fixedSize()
+                            .lineLimit(1).minimumScaleFactor(0.6)
                     }
                 }
                 if let jamaah = day.jamaah[prayer] {
@@ -2927,6 +2928,7 @@ private struct V12Band: View {
         return HStack(alignment: .center, spacing: 4) {
             HStack(alignment: .center, spacing: 8) {
                 Text(prayer.name(model.naming, isFriday: model.isFriday(time))).font(vf(26, .bold))
+                    .layoutPriority(1)
                 if let local = model.localName(prayer, at: time) {
                     Text(local).font(vf(12, .semibold)).opacity(0.8)
                 }
@@ -2943,7 +2945,7 @@ private struct V12Band: View {
                 }
                 if let next {
                     Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
-                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).fixedSize()
+                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).minimumScaleFactor(0.6)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.75)
