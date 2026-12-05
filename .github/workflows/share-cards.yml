@@ -7,6 +7,10 @@ on:
   pull_request:
     paths: ['ios/PrayerTimesAsia/Features/Today/ShareCard*.swift', 'ios/PrayerTimesAsia/Core/ShareNudge.swift', '.github/workflows/share-cards.yml']
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Optional: force a Mac label for this run (for example macos-26). Empty follows the MAC_RUNNER setting. Only use a label whose Mac is online.'
+        default: ''
 
 permissions:
   contents: write
@@ -16,19 +20,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Chooses which Mac runs the iPhone check. Costs nothing (Linux, a few seconds).
+  # Repo settings > Secrets and variables > Actions > Variables:
+  #   MAC_RUNNER        label of the rented or own Mac, for example macrun-unit-17
+  #   MAC_RUNNER_UNTIL  when that Mac stops, for example 2026-12-06T02:00:00Z (UTC)
+  # The own Mac is used ONLY while both are set and the time has not passed. After that, or if either is
+  # empty, GitHub's own Mac (macos-26) is used, so an expired day pass cannot leave a job queued. A wrong label
+  # or a Mac that crashed before its end time can still leave a job waiting: cancel it and clear MAC_RUNNER.
+  # SECURITY: the fork check below is NOT a security boundary (a fork can edit this file). Only register a
+  # throwaway Mac with no signing keys or personal logins, in a runner group limited to this repo, and keep
+  # Settings > Actions > 'Require approval for all outside collaborators' on.
+  # Unsigned simulator tests only. Signed builds (release.yml, TestFlight) never use this and stay on GitHub's Macs.
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      mac: ${{ steps.p.outputs.mac }}
+    steps:
+      - id: p
+        env:
+          FORCE: ${{ github.event.inputs.runner }}
+          OWN: ${{ vars.MAC_RUNNER }}
+          UNTIL: ${{ vars.MAC_RUNNER_UNTIL }}
+          # A fork pull request must never reach the own Mac.
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          set -eu
+          MAC=macos-26
+          if [ "$FORK" != "true" ]; then
+            if [ -n "$FORCE" ]; then MAC="$FORCE"
+            elif [ -n "$OWN" ] && [ -n "$UNTIL" ]; then
+              NOW=$(date -u +%s); END=$(date -u -d "$UNTIL" +%s 2>/dev/null || echo 0)
+              # Stop 65 minutes early: jobs can run up to 60 minutes, so none should start on a Mac about to go.
+              if [ "$END" -gt $((NOW + 3900)) ]; then MAC="$OWN"; fi
+            fi
+          fi
+          echo "Mac for this run: $MAC"
+          echo "mac=$MAC" >> "$GITHUB_OUTPUT"
+
   cards:
-    runs-on: macos-26
+    needs: pick
+    runs-on: ${{ needs.pick.outputs.mac }}
     timeout-minutes: 45
     defaults:
       run:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
-      - uses: maxim-lobanov/setup-xcode@v1
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+
+      # Rented or own Macs: no sudo, point at the newest stable Xcode installed.
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -n1)
+          [ -d "$XC" ] || { echo "No stable Xcode found on this Mac"; exit 1; }
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Find an available iOS Simulator
