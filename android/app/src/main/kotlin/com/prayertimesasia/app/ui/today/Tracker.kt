@@ -158,6 +158,25 @@ fun TrackerSheetContent(state: AppState) {
             }
         }
 
+        // Yesterday, when it can still be fixed, is not complete and is not a rest day. Never shown before the count started.
+        val yesterdayKey = today.minusDays(1).toString()
+        val yesterdayTicked = state.prefs.prayedLog[yesterdayKey].orEmpty().count { it in Prayer.obligatory }
+        if (since == null && r.fairState(yesterdayKey, state.now) == Rugs.DayState.OPEN && !r.isExcused(yesterdayKey, todayKey) &&
+            yesterdayTicked < Prayer.obligatory.size) {
+            GlassCard {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(tr(R.string.tracker_catchupTitle, "n" to yesterdayTicked), style = Txt.subheadlineSemibold, color = Palette.primary)
+                        Text(tr(R.string.tracker_catchupHint), style = Txt.caption, color = Palette.secondary)
+                    }
+                    Box(Modifier.clip(CircleShape).background(Palette.accent).clickable { openDay = yesterdayKey }
+                        .padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+                        Text(tr(R.string.tracker_catchupButton), style = Txt.subheadlineSemibold, color = Color(0xFF1B1410), maxLines = 1)
+                    }
+                }
+            }
+        }
+
         RugSection(state)
 
         // The month

@@ -2154,5 +2154,8 @@
   "tracker.seeShareRug": "Lihat dan bagikan sajadah saya",
   "tracker.dayNote": "Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.",
   "tracker.openDayHint": "Membuka hari ini agar Anda bisa mencentang salatnya",
-  "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu."
+  "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu.",
+  "tracker.catchupTitle": "Kemarin {n} dari 5",
+  "tracker.catchupHint": "Tambahkan salat yang lupa dicentang",
+  "tracker.catchupButton": "Centang sekarang"
 }

@@ -2157,4 +2157,7 @@
     <string name="tracker_dayNote" formatted="false">Ketik untuk tepat waktu. Tekan lama untuk qada. Streak dan sejadah dikemas kini serta-merta. Benang sejadah tidak akan diambil semula.</string>
     <string name="tracker_openDayHint" formatted="false">Membuka hari ini supaya anda boleh menanda solatnya</string>
     <string name="tracker_pausedShort" formatted="false">Berehat. Streak anda menunggu.</string>
+    <string name="tracker_catchupTitle" formatted="false">Semalam {n} daripada 5</string>
+    <string name="tracker_catchupHint" formatted="false">Tambah solat yang terlupa ditanda</string>
+    <string name="tracker_catchupButton" formatted="false">Tanda sekarang</string>
 </resources>

@@ -2154,5 +2154,8 @@
   "tracker.seeShareRug": "See and share my rug",
   "tracker.dayNote": "Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.",
   "tracker.openDayHint": "Opens this day so you can tick its prayers",
-  "tracker.pausedShort": "Resting. Your streak waits for you."
+  "tracker.pausedShort": "Resting. Your streak waits for you.",
+  "tracker.catchupTitle": "Yesterday {n} of 5",
+  "tracker.catchupHint": "Add any prayer you forgot to tick",
+  "tracker.catchupButton": "Tick now"
 }
