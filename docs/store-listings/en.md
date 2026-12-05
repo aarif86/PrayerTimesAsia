@@ -36,7 +36,7 @@ waktu solat,azan,adhan,kiblat,qiblat,muis,jakim,salah,solat,namaz,masjid,musolla
 ### Description (limit 4000)
 
 ```text
-Know when to pray and which way to face, at home or wherever you land. Asia first, and now in 143 countries.
+Know when to pray and which way to face, at home or wherever you land. Asia first, and now worldwide.
 
 Ustaz Aarif Raziff once landed in Vietnam and could not find a proper prayer app. So he came home and built one that does one thing well. Prayer.
 
@@ -115,7 +115,7 @@ Prayer times & qibla. Official MUIS, JAKIM & Kemenag times, no ads
 ### Full description (limit 4000)
 
 ```text
-Know when to pray and which way to face, at home or wherever you land. Asia first, and now in 143 countries.
+Know when to pray and which way to face, at home or wherever you land. Asia first, and now worldwide.
 
 Ustaz Aarif Raziff once landed in Vietnam and could not find a proper prayer app. So he came home and built one that does one thing well. Prayer.
 
