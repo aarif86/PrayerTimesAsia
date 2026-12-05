@@ -128,6 +128,12 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN_PATH" $LOGIN /Library/Keychains/System.keychain
           echo "Search list now:"; security list-keychains -d user
           echo "In our keychain:"; security find-identity -p codesigning "$KEYCHAIN_PATH" | sed -E 's/[0-9A-F]{40}/<hash>/' | head -4
+          security find-certificate -c "Apple Distribution" -p "$KEYCHAIN_PATH" > "$RUNNER_TEMP/c.pem" 2>/dev/null
+          openssl x509 -in "$RUNNER_TEMP/c.pem" -noout -issuer -enddate 2>&1 | sed -E 's/\(([A-Z0-9]{10})\)/(<id>)/g' | head -4
+          security verify-cert -c "$RUNNER_TEMP/c.pem" -p codeSign -k "$KEYCHAIN_PATH" 2>&1 | head -6
+          echo "Mac date: $(date)"
+          security find-certificate -a -c "Apple Worldwide" "$KEYCHAIN_PATH" | grep -E "labl|alis" | head -6
+          rm -f "$RUNNER_TEMP/c.pem"
           echo "All identities (names only):"; security find-identity -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           echo "Identities found (names only):"; security find-identity -v -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           security list-keychains -d user
