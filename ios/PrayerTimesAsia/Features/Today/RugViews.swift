@@ -128,8 +128,11 @@ struct RugViewing: Identifiable {
 }
 
 struct RugSections: View {
+    /// The tracker home shows one small card; the collection and Ramadan pick live on their own page.
+    enum Mode { case card, collection }
     @Environment(AppModel.self) private var model
     @Binding var viewing: RugViewing?
+    var mode: Mode = .card
 
     private var order: [RugInfo] { Rugs.order(RugCatalog.all, country: model.rugCountry) }
 
@@ -143,10 +146,33 @@ struct RugSections: View {
             specials.first { $0.id == entry.value }.map { EarnedRug(year: entry.key, rug: $0) }
         }
         Group {
-            if let ramadan = model.ramadanRug, !specials.isEmpty {
+            if mode == .collection, let ramadan = model.ramadanRug, !specials.isEmpty {
                 Section { ramadanCard(ramadan, specials) }
             }
-            if let current {
+            if mode == .card, let current {
+                Section {
+                    HStack(spacing: 14) {
+                        Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
+                            RugImage(rug: current, fraction: progress.fraction, edge: true).frame(width: 56)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(W("rug.tapToSee"))
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(current.name).font(.headline)
+                            Text(W("tracker.rugThreads", ["done": Int((progress.fraction * Double(Rugs.threadsPerRug)).rounded()), "total": Rugs.threadsPerRug]))
+                                .font(.caption).foregroundStyle(.secondary)
+                            ProgressView(value: progress.fraction).tint(Theme.accent)
+                                .accessibilityLabel(W("rug.progressLabel"))
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
+                        Text(W("tracker.seeShareRug")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered).tint(Theme.accent)
+                }
+            }
+            if mode == .collection, let current {
                 Section {
                     VStack(spacing: 10) {
                         Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {

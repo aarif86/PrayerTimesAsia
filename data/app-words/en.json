@@ -2101,5 +2101,18 @@
   "jumuah.askSecond": "I'm going to the second Jumaat",
   "jumuah.askZohor": "I'll pray Zohor",
   "jumuah.zohorOnly": "I pray Zohor on Fridays",
-  "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays."
+  "jumuah.zohorOnlySub": "No Jumaat pop-up, reminders or countdown on Fridays.",
+  "tracker.tickHint": "Tap to tick. Hold for made up.",
+  "tracker.forgot": "Forgot to tick? Tap any day.",
+  "tracker.myRugs": "My rugs",
+  "tracker.restDays": "Rest days (haid, nifas)",
+  "tracker.howItWorks": "How it works",
+  "tracker.rugThreads": "{done} of {total} threads",
+  "tracker.rugsOf": "{n} of {total}",
+  "tracker.restThisDay": "Mark as a rest day",
+  "tracker.restThisDayUndo": "Take off the rest day",
+  "tracker.seeShareRug": "See and share my rug",
+  "tracker.dayNote": "Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.",
+  "tracker.openDayHint": "Opens this day so you can tick its prayers",
+  "tracker.pausedShort": "Resting. Your streak waits for you."
 }

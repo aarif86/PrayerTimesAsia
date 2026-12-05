@@ -2101,5 +2101,18 @@
   "jumuah.askSecond": "Saya ke Jumat sesi kedua",
   "jumuah.askZohor": "Saya akan salat Zuhur",
   "jumuah.zohorOnly": "Saya salat Zuhur pada hari Jumat",
-  "jumuah.zohorOnlySub": "Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat."
+  "jumuah.zohorOnlySub": "Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.",
+  "tracker.tickHint": "Ketuk untuk centang. Tahan untuk qadha.",
+  "tracker.forgot": "Lupa mencentang? Ketuk hari mana saja.",
+  "tracker.myRugs": "Sajadah saya",
+  "tracker.restDays": "Hari uzur (haid, nifas)",
+  "tracker.howItWorks": "Cara kerjanya",
+  "tracker.rugThreads": "{done} dari {total} benang",
+  "tracker.rugsOf": "{n} dari {total}",
+  "tracker.restThisDay": "Tandai sebagai hari uzur",
+  "tracker.restThisDayUndo": "Batalkan hari uzur",
+  "tracker.seeShareRug": "Lihat dan bagikan sajadah saya",
+  "tracker.dayNote": "Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.",
+  "tracker.openDayHint": "Membuka hari ini agar Anda bisa mencentang salatnya",
+  "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu."
 }

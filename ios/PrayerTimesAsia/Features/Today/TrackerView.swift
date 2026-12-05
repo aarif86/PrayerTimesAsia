@@ -9,8 +9,11 @@ struct TrackerView: View {
     @State private var monthsBack = 0
     /// The rug opened large. One cover for the whole screen, so rows being rebuilt cannot close it.
     @State private var viewing: RugViewing?
+    /// The day opened from the calendar to tick prayers on it.
+    @State private var picked: DayPick?
 
     private static let pink = Color(red: 0.88, green: 0.42, blue: 0.54)
+    private static let amber = Color(red: 0.76, green: 0.46, blue: 0.10)
 
     var body: some View {
         if !model.prefs.trackerEnabled {
@@ -23,35 +26,26 @@ struct TrackerView: View {
     private var trackerBody: some View {
         NavigationStack {
             List {
-                Section { HadithView(id: .river).hadithRow() }
-                Section { ring }
-                Section {
-                    if model.trackerPaused {
-                        Button { model.endTrackerPause() } label: { Label(W("tracker.endPause"), systemImage: "play.fill") }
-                    } else {
-                        Button { model.pauseTracker() } label: { Label(W("phone.tracker.pauseHaid"), systemImage: "pause.fill") }
-                        Button { model.toggleExcused(.now) } label: {
-                            Label(model.isExcused(.now) ? W("phone.tracker.restUndo") : W("phone.tracker.restToday"), systemImage: "moon.zzz.fill")
-                        }
-                        .tint(Self.pink)
-                    }
-                } footer: {
-                    if let since = model.prefs.trackerPausedSince {
-                        Text(W("tracker.pausedSince", ["date": Self.label(since)]))
-                    } else {
-                        Text(W("phone.tracker.pauseHaidHelp") + "\n\n" + W("phone.tracker.illness"))
-                    }
-                }
-                if model.trackerPaused {
-                    Section { HadithView(id: .illness, style: .line).hadithRow() }
-                }
-
+                Section { today }
                 RugSections(viewing: $viewing)
-
                 Section {
                     month
                 } footer: {
-                    Text(W("phone.tracker.holdHelp") + "\n\n" + W("phone.tracker.howTo"))
+                    Text(W("tracker.forgot")).frame(maxWidth: .infinity)
+                }
+                Section {
+                    NavigationLink {
+                        TrackerRugsPage(viewing: $viewing)
+                    } label: {
+                        HStack {
+                            Text(W("tracker.myRugs"))
+                            Spacer()
+                            Text(W("tracker.rugsOf", ["n": model.finishedRugCount, "total": Rugs.order(RugCatalog.all, country: model.rugCountry).count]))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    NavigationLink { TrackerRestPage() } label: { Text(W("tracker.restDays")) }
+                    NavigationLink { TrackerHowPage() } label: { Text(W("tracker.howItWorks")) }
                 }
             }
             .navigationTitle(W("settings.trackerOn"))
@@ -61,40 +55,47 @@ struct TrackerView: View {
         .fullScreenCover(item: $viewing) { v in
             RugViewer(rug: v.rug, year: v.year, fraction: v.fraction)
         }
+        .sheet(item: $picked) { p in
+            TrackerDaySheet(key: p.id)
+                .presentationDetents([.medium, .large])
+        }
     }
 
-    // MARK: Ring
+    // MARK: Today
 
     private var todayPrayed: Int { model.trackerDay(model.dayKey(.now)).prayed }
 
-    /// Today as five arcs, one for each prayer, with the streak as the big number.
-    private var ring: some View {
+    /// The streak ring with today's five prayers beside it, ticked right here.
+    private var today: some View {
         let n = todayPrayed
         let five = Prayer.obligatory.count
-        return VStack(spacing: 8) {
+        let day = model.day(containing: .now)
+        return HStack(alignment: .center, spacing: 16) {
             ZStack {
                 ForEach(0..<five, id: \.self) { i in
                     RingArc(index: i)
-                        .stroke(i < n ? Theme.accent : Color.primary.opacity(0.14), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                        .stroke(i < n ? Theme.accent : Color.primary.opacity(0.14), style: StrokeStyle(lineWidth: 7, lineCap: .round))
                 }
-                VStack(spacing: 2) {
-                    if model.trackerPaused {
-                        Image(systemName: "pause.fill").font(.title3).foregroundStyle(Theme.accent)
-                    } else if n >= five {
-                        Image(systemName: "checkmark").font(.title3.bold()).foregroundStyle(Theme.accent)
-                    }
-                    Text("\(model.streak)").font(.system(size: 52, weight: .bold, design: .rounded)).monospacedDigit()
-                    Text(W("tracker.streakLabel")).font(.subheadline).foregroundStyle(.secondary)
-                    Text(W("tracker.todayOfFive", ["n": n])).font(.caption).foregroundStyle(.secondary)
+                VStack(spacing: 0) {
+                    Text("\(model.streak)").font(.system(size: 32, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(W("tracker.streakLabel")).font(.caption2).foregroundStyle(.secondary)
                 }
             }
-            .frame(width: 190, height: 190)
+            .frame(width: 96, height: 96)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(model.streak) \(W("tracker.streakLabel")). \(W("tracker.todayOfFive", ["n": n]))")
-            if n >= five { Text(W("tracker.allFiveToday")).font(.caption).foregroundStyle(Theme.accent) }
+            .accessibilityLabel("\(model.streak) \(W("tracker.streakLabel"))")
+            VStack(alignment: .leading, spacing: 8) {
+                Text(model.trackerPaused ? W("tracker.pausedShort") : W("tracker.todayOfFive", ["n": n])).font(.subheadline.weight(.semibold))
+                HStack(spacing: 6) {
+                    ForEach(Prayer.obligatory, id: \.self) { p in
+                        let time = day?.time(p) ?? .distantFuture
+                        TrackerTick(prayer: p, date: time, enabled: time <= Date.now)
+                    }
+                }
+                Text(W("tracker.tickHint")).font(.caption2).foregroundStyle(.secondary)
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 4)
     }
 
     // MARK: Month
@@ -140,20 +141,16 @@ struct TrackerView: View {
                 }
             }
             HStack(spacing: 14) {
-                Label(W("tracker.allFive"), systemImage: "circle.fill").foregroundStyle(.green)
-                Label(W("tracker.some"), systemImage: "circle.lefthalf.filled").foregroundStyle(.green)
-                Label(W("phone.tracker.legendMadeUp"), systemImage: "circle.dashed").foregroundStyle(.green)
+                Label(W("tracker.allFive"), systemImage: "circle.fill").foregroundStyle(Theme.accent)
+                Label(W("tracker.some"), systemImage: "circle.dashed").foregroundStyle(Self.amber)
                 Label(W("phone.tracker.legendRest"), systemImage: "moon.zzz.fill").foregroundStyle(Self.pink)
             }
             .font(.caption)
-            Group {
-                if counted > 0 {
-                    Text(W("tracker.tickedOf", ["n": prayed, "total": counted])) + Text(excused > 0 ? " · " + W("tracker.excusedDays", ["n": excused]) : "").foregroundColor(.secondary)
-                } else {
-                    Text(W("tracker.nothing"))
-                }
+            .lineLimit(1).minimumScaleFactor(0.8)
+            if counted > 0 {
+                Text(W("tracker.tickedOf", ["n": prayed, "total": counted]) + (excused > 0 ? " · " + W("tracker.excusedDays", ["n": excused]) : ""))
+                    .font(.caption).foregroundStyle(.secondary)
             }
-            .font(.subheadline)
         }
         .padding(.vertical, 6)
     }
@@ -164,33 +161,43 @@ struct TrackerView: View {
         let future = key > today
         let full = d.prayed >= Prayer.obligatory.count
         let made = model.madeUpCount(key)
-        return ZStack {
+        let partial = !full && !d.excused && d.prayed > 0 && key != today
+        let face = ZStack {
             if future {
                 Text("\(n)").foregroundStyle(.tertiary)
             } else if full {
-                Circle().fill(.green)
-                Text("\(n)").fontWeight(.semibold).foregroundStyle(.white)
+                Circle().fill(made > 0 ? Theme.accent.opacity(0.35) : Theme.accent)
+                Text("\(n)").fontWeight(.semibold).foregroundStyle(made > 0 ? Color.primary : Color.white)
             } else if d.excused {
                 Circle().fill(Self.pink.opacity(0.28))
                 Image(systemName: "moon.zzz.fill").font(.caption).foregroundStyle(Self.pink)
+            } else if partial {
+                Circle().strokeBorder(Self.amber, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                Text("\(n)").fontWeight(.semibold).foregroundStyle(Self.amber)
             } else {
-                Circle().stroke(Color.primary.opacity(0.14), lineWidth: 3)
-                Circle().trim(from: 0, to: CGFloat(d.prayed) / CGFloat(Prayer.obligatory.count))
-                    .stroke(.green, style: StrokeStyle(lineWidth: 3, lineCap: .round)).rotationEffect(.degrees(-90))
+                Circle().fill(Color.primary.opacity(0.06))
                 Text("\(n)")
             }
-            if !future && !d.excused && made > 0 {
-                Circle().strokeBorder(full ? Color.white.opacity(0.85) : Color.green, style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])).padding(4)
-            }
-            if key == today { Circle().stroke(.orange, lineWidth: 2).padding(-3) }
+            if key == today { Circle().stroke(Color.primary, lineWidth: 2).padding(-3) }
         }
         .font(.footnote.monospacedDigit())
-        .frame(width: 38, height: 38)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(n): \(future ? W("tracker.notYet") : d.excused ? W("phone.tracker.restDayLabel") : made > 0 ? W("phone.tracker.ofFiveToday", ["n": d.prayed, "m": made]) : W("tracker.ofFive", ["n": d.prayed]))")
+        .frame(width: 34, height: 34)
+        let label = "\(n): \(future ? W("tracker.notYet") : d.excused ? W("phone.tracker.restDayLabel") : made > 0 ? W("phone.tracker.ofFiveToday", ["n": d.prayed, "m": made]) : W("tracker.ofFive", ["n": d.prayed]))"
+        return Group {
+            if future {
+                face.accessibilityElement(children: .ignore).accessibilityLabel(label)
+            } else {
+                Button { picked = DayPick(id: key) } label: { face.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(label)
+                    .accessibilityHint(W("tracker.openDayHint"))
+                    .accessibilityAddTraits(.isButton)
+            }
+        }
     }
 
-    private static func label(_ key: String) -> String {
+    static func label(_ key: String) -> String {
         let p = key.split(separator: "-").compactMap { Int($0) }
         guard p.count == 3 else { return key }
         let months = { () -> [String] in let f = DateFormatter(); f.locale = AppWords.formatLocale; return f.shortMonthSymbols }()
@@ -279,5 +286,147 @@ struct TrackerOffCard: View {
         .background(Prayer.fajr.tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Prayer.fajr.tint.opacity(0.45), lineWidth: 1))
         .accessibilityHidden(true)
+    }
+}
+
+
+struct DayPick: Identifiable { let id: String }
+
+/// One prayer circle: tap for on time, press and hold for made up.
+struct TrackerTick: View {
+    @Environment(AppModel.self) private var model
+    let prayer: Prayer
+    let date: Date
+    let enabled: Bool
+
+    var body: some View {
+        let on = enabled && model.isPrayed(prayer, on: date)
+        let made = on && model.isMadeUp(prayer, on: date)
+        VStack(spacing: 3) {
+            ZStack {
+                if on && !made { Circle().fill(Theme.accent) }
+                Circle().strokeBorder(on ? Theme.accent : Color.primary.opacity(0.2), style: StrokeStyle(lineWidth: 2, dash: made ? [3, 3] : []))
+                if on { Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(made ? Theme.accent : Color.white) }
+            }
+            .frame(width: 30, height: 30)
+            Text(prayer.name(model.naming)).font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(.secondary)
+        }
+        .frame(minWidth: 40, minHeight: 44)
+        .contentShape(Rectangle())
+        .opacity(enabled ? 1 : 0.45)
+        .onTapGesture { if enabled { withAnimation(.snappy) { model.togglePrayed(prayer, on: date) } } }
+        .madeUpMenu(prayer, date, enabled: enabled, model: model)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(prayer.name(model.naming)), \(on ? (made ? W("phone.tracker.madeUpUndo") : W("tracker.allFive")) : "")")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// A past day opened from the calendar, to tick the prayers that were forgotten.
+struct TrackerDaySheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let key: String
+
+    private var date: Date {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = model.timeZone
+        let p = key.split(separator: "-").compactMap { Int($0) }
+        return cal.date(from: DateComponents(year: p.first, month: p.count > 1 ? p[1] : 1, day: p.count > 2 ? p[2] : 1, hour: 12)) ?? .now
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(Prayer.obligatory, id: \.self) { p in
+                        HStack {
+                            Text(p.name(model.naming)).font(.body)
+                            Spacer()
+                            let on = model.isPrayed(p, on: date)
+                            let made = model.isMadeUp(p, on: date)
+                            Image(systemName: on ? (made ? "checkmark.circle" : "checkmark.circle.fill") : "circle")
+                                .font(.title2)
+                                .foregroundStyle(on ? Theme.accent : Color.secondary)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                        .onTapGesture { withAnimation(.snappy) { model.togglePrayed(p, on: date) } }
+                        .madeUpMenu(p, date, enabled: true, model: model)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(p.name(model.naming)), \(model.isPrayed(p, on: date) ? W("tracker.allFive") : "")")
+                        .accessibilityAddTraits(.isButton)
+                    }
+                } footer: {
+                    Text(W("tracker.dayNote"))
+                }
+                Section {
+                    Button { model.toggleExcused(date) } label: {
+                        Label(model.isExcused(date) ? W("tracker.restThisDayUndo") : W("tracker.restThisDay"), systemImage: "moon.zzz.fill")
+                    }
+                    .tint(Color(red: 0.88, green: 0.42, blue: 0.54))
+                }
+            }
+            .navigationTitle(date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(AppWords.formatLocale)))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
+        }
+    }
+}
+
+/// The rug collection and, near Ramadan, the Ramadan rug pick.
+struct TrackerRugsPage: View {
+    @Binding var viewing: RugViewing?
+    var body: some View {
+        List { RugSections(viewing: $viewing, mode: .collection) }
+            .navigationTitle(W("tracker.myRugs"))
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Pause for haid or nifas, a rest day today, and the note on illness.
+struct TrackerRestPage: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        List {
+            Section {
+                if model.trackerPaused {
+                    Button { model.endTrackerPause() } label: { Label(W("tracker.endPause"), systemImage: "play.fill") }
+                } else {
+                    Button { model.pauseTracker() } label: { Label(W("phone.tracker.pauseHaid"), systemImage: "pause.fill") }
+                    Button { model.toggleExcused(.now) } label: {
+                        Label(model.isExcused(.now) ? W("phone.tracker.restUndo") : W("phone.tracker.restToday"), systemImage: "moon.zzz.fill")
+                    }
+                    .tint(Color(red: 0.88, green: 0.42, blue: 0.54))
+                }
+            } footer: {
+                if let since = model.prefs.trackerPausedSince {
+                    Text(W("tracker.pausedSince", ["date": TrackerView.label(since)]))
+                } else {
+                    Text(W("phone.tracker.pauseHaidHelp") + "\n\n" + W("phone.tracker.illness"))
+                }
+            }
+            if model.trackerPaused {
+                Section { HadithView(id: .illness, style: .line).hadithRow() }
+            }
+        }
+        .navigationTitle(W("tracker.restDays"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// The long explanations and the hadith, kept off the main page.
+struct TrackerHowPage: View {
+    var body: some View {
+        List {
+            Section { HadithView(id: .river).hadithRow() }
+            Section {
+                Text(W("phone.tracker.holdHelp"))
+                Text(W("phone.tracker.howTo"))
+                Text(W("rug.help"))
+            }
+        }
+        .navigationTitle(W("tracker.howItWorks"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

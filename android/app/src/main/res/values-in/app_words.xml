@@ -2104,4 +2104,17 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
+    <string name="tracker_tickHint" formatted="false">Ketuk untuk centang. Tahan untuk qadha.</string>
+    <string name="tracker_forgot" formatted="false">Lupa mencentang? Ketuk hari mana saja.</string>
+    <string name="tracker_myRugs" formatted="false">Sajadah saya</string>
+    <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
+    <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
+    <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Tandai sebagai hari uzur</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
+    <string name="tracker_seeShareRug" formatted="false">Lihat dan bagikan sajadah saya</string>
+    <string name="tracker_dayNote" formatted="false">Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.</string>
+    <string name="tracker_openDayHint" formatted="false">Membuka hari ini agar Anda bisa mencentang salatnya</string>
+    <string name="tracker_pausedShort" formatted="false">Sedang istirahat. Streak Anda menunggu.</string>
 </resources>
