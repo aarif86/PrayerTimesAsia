@@ -2161,7 +2161,7 @@
     <string name="tracker_catchupHint" formatted="false">Tambahkan salat yang lupa dicentang</string>
     <string name="tracker_catchupButton" formatted="false">Centang sekarang</string>
     <string name="settings_helpFix" formatted="false">Bantu kami memperbaiki masalah</string>
-    <string name="helpfix_footer" formatted="false">Tidak ada yang dikirim sendiri. Tanpa lokasi, tanpa rekaman.</string>
+    <string name="helpfix_footer" formatted="false">Tidak ada yang dikirim sendiri. Tanpa lokasi tepat, tanpa rekaman.</string>
     <string name="helpfix_report_title" formatted="false">Bagikan laporan masalah</string>
     <string name="helpfix_report_intro" formatted="false">Inilah semua yang akan kami terima. Baca dulu, lalu pilih.</string>
     <string name="helpfix_report_events" formatted="false">Kejadian terakhir</string>

@@ -2161,7 +2161,7 @@
     <string name="tracker_catchupHint" formatted="false">Add any prayer you forgot to tick</string>
     <string name="tracker_catchupButton" formatted="false">Tick now</string>
     <string name="settings_helpFix" formatted="false">Help us fix things</string>
-    <string name="helpfix_footer" formatted="false">Nothing is sent by itself. No location, no recordings.</string>
+    <string name="helpfix_footer" formatted="false">Nothing is sent by itself. No exact location, no recordings.</string>
     <string name="helpfix_report_title" formatted="false">Share a problem report</string>
     <string name="helpfix_report_intro" formatted="false">This is everything we would receive. Read it, then choose.</string>
     <string name="helpfix_report_events" formatted="false">Last events</string>

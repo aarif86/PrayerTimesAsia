@@ -1553,6 +1553,16 @@ final class AppModel {
     }
 
     /// `done` runs once the alerts are in place (the background top-up tells iOS it has finished).
+    /// Settings, Help us fix things, Clear my data: back to a fresh install on this phone.
+    func clearAllData() {
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        EventLog.clear()
+        SettingsBackup.clear()
+        if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
+        gpsPlace = nil
+        prefs = Preferences()
+    }
+
     func scheduleNotifications(then done: (@Sendable () -> Void)? = nil) {
         guard let place = activePlace else { done?(); return }
         var alerts: [NotificationScheduler.Alert] = []

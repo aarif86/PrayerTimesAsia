@@ -199,6 +199,7 @@ class AppState(
     /** Settings, Help us fix things, Clear my data: back to a fresh install on this phone. */
     fun clearAllData() {
         store?.clearExtras()
+        gpsPlace = null
         update { Preferences() }
     }
 

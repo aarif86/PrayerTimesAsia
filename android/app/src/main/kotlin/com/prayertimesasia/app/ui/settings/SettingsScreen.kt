@@ -1005,7 +1005,7 @@ private fun ProblemReportPage(state: AppState) {
     androidx.compose.runtime.LaunchedEffect(Unit) {
         com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.REPORT_OPENED)
     }
-    val lines = com.prayertimesasia.app.ui.makers.deviceLines(state, false)
+    val lines = remember(state.prefs) { com.prayertimesasia.app.ui.makers.deviceLines(state, false) }
     val events = com.prayertimesasia.app.data.EventLog.lines(context)
     val report = (listOf(com.prayertimesasia.core.DeviceDetails.text(lines), "", tr(R.string.helpfix_report_events)) +
         events.ifEmpty { listOf(tr(R.string.helpfix_report_noEvents)) }).joinToString("\n")

@@ -1,5 +1,4 @@
 import SwiftUI
-import UserNotifications
 
 /// Settings › Help us fix things. Two pages, nothing sent by itself:
 /// a problem report the person reads first, and what is stored on this phone.
@@ -101,11 +100,5 @@ private struct StoredDataPage: View {
         return (try? data.write(to: url, options: .atomic)) == nil ? nil : url
     }
 
-    private func clearAll() {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-        EventLog.clear()
-        SettingsBackup.clear()
-        if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
-        model.prefs = Preferences()
-    }
+    private func clearAll() { model.clearAllData() }
 }

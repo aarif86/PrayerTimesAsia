@@ -2159,7 +2159,7 @@
   "tracker.catchupHint": "Add any prayer you forgot to tick",
   "tracker.catchupButton": "Tick now",
   "settings.helpFix": "Help us fix things",
-  "helpfix.footer": "Nothing is sent by itself. No location, no recordings.",
+  "helpfix.footer": "Nothing is sent by itself. No exact location, no recordings.",
   "helpfix.report.title": "Share a problem report",
   "helpfix.report.intro": "This is everything we would receive. Read it, then choose.",
   "helpfix.report.events": "Last events",

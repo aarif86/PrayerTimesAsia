@@ -2161,7 +2161,7 @@
     <string name="tracker_catchupHint" formatted="false">Tambah solat yang terlupa ditanda</string>
     <string name="tracker_catchupButton" formatted="false">Tanda sekarang</string>
     <string name="settings_helpFix" formatted="false">Bantu kami membaiki masalah</string>
-    <string name="helpfix_footer" formatted="false">Tiada apa dihantar sendiri. Tiada lokasi, tiada rakaman.</string>
+    <string name="helpfix_footer" formatted="false">Tiada apa dihantar sendiri. Tiada lokasi tepat, tiada rakaman.</string>
     <string name="helpfix_report_title" formatted="false">Kongsi laporan masalah</string>
     <string name="helpfix_report_intro" formatted="false">Inilah semua yang akan kami terima. Baca dahulu, kemudian pilih.</string>
     <string name="helpfix_report_events" formatted="false">Kejadian terakhir</string>
