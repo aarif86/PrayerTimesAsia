@@ -202,6 +202,18 @@ jobs:
             test -f "$APP/PlugIns/$e.appex/PrivacyInfo.xcprivacy"; chk "$e privacy manifest in bundle" $? ""
             plutil -lint "$APP/PlugIns/$e.appex/PrivacyInfo.xcprivacy" >/dev/null; chk "$e privacy manifest valid" $? ""
           done
+          # Apple Watch companion: embedded in the iPhone app, paired by bundle ID, same version
+          W=$(find "$APP" -maxdepth 2 -name 'NasarFlowWatch.app' -type d | head -1)
+          echo "---- debug: watch app at: ${W:-none}"
+          [ -n "$W" ]; chk "Watch app embedded (NasarFlowWatch.app)" $? ""
+          if [ -n "$W" ]; then
+            [ "$($PB -c 'Print :WKCompanionAppBundleIdentifier' "$W/Info.plist")" = "com.multilingualwhisper.app" ]; chk "Watch app companion bundle ID is the iPhone app" $? ""
+            [ "$($PB -c 'Print :CFBundleIdentifier' "$W/Info.plist")" = "com.multilingualwhisper.app.watchkitapp" ]; chk "Watch app bundle ID is ...watchkitapp" $? ""
+            $PB -c "Print :NSMicrophoneUsageDescription" "$W/Info.plist" >/dev/null 2>&1; chk "Watch app has NSMicrophoneUsageDescription" $? ""
+            [ "$($PB -c 'Print :CFBundleVersion' "$W/Info.plist")" = "$($PB -c 'Print :CFBundleVersion' "$APP/Info.plist")" ]; chk "Watch app CFBundleVersion matches app" $? ""
+            [ "$($PB -c 'Print :CFBundleShortVersionString' "$W/Info.plist")" = "$($PB -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" ]; chk "Watch app short version matches app" $? ""
+            test -f "$W/PrivacyInfo.xcprivacy"; chk "Watch app privacy manifest in bundle" $? ""
+          fi
           test -f "$APP/PrivacyInfo.xcprivacy"; chk "App privacy manifest in bundle" $? ""
           plutil -lint "$APP/PrivacyInfo.xcprivacy" >/dev/null; chk "App privacy manifest valid" $? ""
           test -d "$APP/Frameworks/whisper.framework"; chk "whisper.framework embedded (launch-crash guard)" $? ""
