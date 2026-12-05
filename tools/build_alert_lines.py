@@ -67,7 +67,7 @@ kt += ["    )", "}"]
 FUN = json.loads((ROOT / "data/fun-reminder-lines.json").read_text(encoding="utf-8"))
 THEMES = ["rhyme", "bulletin", "sun"]          # order matters: the date rotation uses it
 PRAYER_KEYS = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
-LONGEST_NAME = {"fajr": 5, "dhuhr": 5, "asr": 4, "maghrib": 7, "isha": 5, "friday": 6}  # Subuh, Zohor, Asar, Maghrib, Isyak, Jumaat
+LONGEST_NAME = {"fajr": 5, "dhuhr": 5, "asr": 5, "maghrib": 7, "isha": 5, "friday": 6}  # Subuh, Zohor, Asar or Ashar, Maghrib, Isyak, Jumaat
 BANNED = re.compile(r"allah|bismillah|alhamdulillah|masha|insha|\blord\b|lazy|missed|forgot|hayya|hadith|\bdua\b", re.I)
 
 def check_fun(pool, key, lines, minimum):
@@ -87,7 +87,7 @@ for t in THEMES:
         check_fun(t, k, FUN["themes"][t][k], 24)
 assert list(FUN["ramadan"]) == PRAYER_KEYS
 for k in PRAYER_KEYS:
-    check_fun("ramadan", k, FUN["ramadan"][k], 10)
+    check_fun("ramadan", k, FUN["ramadan"][k], 30)  # one line for each day of the month
 check_fun("friday", "friday", FUN["friday"], 24)
 
 def fun_ts():

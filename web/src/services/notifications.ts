@@ -216,7 +216,7 @@ export function upcomingAlerts(now: number): Alert[] {
         continue
       }
       if (prayer === 'maghrib' && store.isRamadanDay(time)) {
-        const fun = funLine(prefs.funReminders, store.appLang, prayer, false, true, store.hijriOf(time).day, day.year, day.month, day.day, name)
+        const fun = prefs.funReminders !== 'surprise' ? null : funLine(prefs.funReminders, store.appLang, prayer, false, true, store.hijriOf(time).day, day.year, day.month, day.day, name)
         out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body: fun ?? tr('notify.breakFast'), at: time, prayer, silent })
         continue
       }

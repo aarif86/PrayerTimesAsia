@@ -47,6 +47,16 @@ final class FunLinesTests: XCTestCase {
         }
     }
 
+    func testEveryRamadanDayHasItsOwnLine() {
+        for p in prayers {
+            var seen = Set<String>()
+            for h in 1...30 {
+                seen.insert(FunLines.line(.surprise, lang: .en, prayer: p, friday: false, ramadan: true, hijriDay: h, year: 2027, month: 2, day: 7 + h, name: "{p}")!)
+            }
+            XCTAssertEqual(seen.count, 30)
+        }
+    }
+
     func testShortAndPlain() {
         for i in 0..<120 {
             let (y, m, d) = civil(i)

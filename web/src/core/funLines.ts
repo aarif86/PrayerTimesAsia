@@ -7,7 +7,7 @@
  * and every platform agrees. In Surprise me the day rotates Rhyme, Daily bulletin
  * and Sun talks, never the same theme two days running, and a line comes back
  * only after about 80 days. Fridays use the Friday set at Jumaat, and Ramadan
- * uses the Ramadan rhyme set, one line per day of the month. A chosen favourite
+ * uses the Ramadan rhyme set, one line for each day of the month. A chosen favourite
  * theme is used every day. Plain classic gives back the older lines.
  * Same rule in ios Core/FunLines.swift and android core FunLines.kt.
  */

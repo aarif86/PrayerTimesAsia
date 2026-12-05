@@ -53,6 +53,15 @@ class FunLinesTest {
     }
 
     @Test
+    fun everyRamadanDayHasItsOwnLine() {
+        for (p in prayers) {
+            val seen = HashSet<String>()
+            for (h in 1..30) seen.add(line(FunMode.SURPRISE, p, false, true, h, 2027, 2, 7 + h, "{p}")!!)
+            assertEquals(30, seen.size)
+        }
+    }
+
+    @Test
     fun shortAndPlain() {
         for (i in 0 until 120) {
             val c = civil(i)
