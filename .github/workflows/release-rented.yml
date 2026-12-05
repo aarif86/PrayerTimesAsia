@@ -101,6 +101,11 @@ jobs:
           security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | sed 's/"//g')
           security default-keychain -d user -s "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          # This rented Mac may lack Apple's certificate chain (GitHub's Macs have it), so fetch it from Apple.
+          for c in AppleWWDRCAG3 AppleWWDRCAG6 AppleIncRootCertificate; do
+            curl -fsSL "https://www.apple.com/certificateauthority/$c.cer" -o "$RUNNER_TEMP/$c.cer" && security import "$RUNNER_TEMP/$c.cer" -k "$KEYCHAIN_PATH" -A || echo "could not add $c"
+          done
+          echo "All identities (names only):"; security find-identity -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           echo "Identities found (names only):"; security find-identity -v -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           security list-keychains -d user
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
