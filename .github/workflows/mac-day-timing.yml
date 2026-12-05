@@ -1,0 +1,41 @@
+name: Rented Mac timed clean builds (unsigned, no secrets)
+# TEST ONLY on the rented Mac. Three clean Release builds of the iPhone app, timed, for the rent or buy decision.
+on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-timing.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: macrun-unit-17
+  cancel-in-progress: false
+
+jobs:
+  timing:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Three clean builds
+        run: |
+          mkdir -p /tmp/timing
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize | tee /tmp/timing/machine.txt
+          for i in 1 2 3; do
+            rm -rf build/dd-$i ~/Library/Developer/Xcode/DerivedData/PrayerTimesAsia-* 2>/dev/null
+            S=$(date +%s)
+            xcodebuild archive -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+              -destination 'generic/platform=iOS' -archivePath build/t$i.xcarchive -derivedDataPath build/dd-$i \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY= > /tmp/timing/build-$i.log 2>&1
+            E=$(date +%s); echo "run $i: $((E-S)) seconds, $(grep -E 'ARCHIVE (SUCCEEDED|FAILED)' /tmp/timing/build-$i.log)" | tee -a /tmp/timing/results.txt
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: timing, path: /tmp/timing }
