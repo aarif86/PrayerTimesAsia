@@ -229,14 +229,20 @@
     .hd-browser .url { flex: 1; height: 26px; border-radius: 13px; background: #eef1f5; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 13px; color: #1f2330; }
     .hd-browser .url b { font-weight: 700; } .hd-browser .url span { color: #6b7080; }
     .hd-browser .shot { width: 100%; height: auto; aspect-ratio: 1366 / 700; object-fit: cover; object-position: 50% 0; }
-    /* TV: a flat screen on a stand, showing the real masjid screen. */
-    .hd-tv { width: 660px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px #0009); }
-    .hd-tv .frame { width: 100%; padding: 7px; border-radius: 10px; background: #0a0a0d; box-shadow: 0 0 0 1.5px #4b4e5c, 0 0 0 3px #1c1d24; }
-    .hd-tv .scr { position: relative; aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; background: #070b1f; }
+    /* TV: a big 50 inch flat screen hung on a masjid wall, thin bezel, no stand, showing the real masjid screen. */
+    .hd-tv { width: 900px; }
+    .hd-tv .wall { position: relative; height: 560px; display: flex; justify-content: center; padding-top: 50px; overflow: hidden;
+      background: repeating-linear-gradient(90deg, #ffffff06 0 1px, #0000 1px 150px), linear-gradient(#2b305a, #1b1f40 86%, #12152e 86%);
+      -webkit-mask-image: linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000), linear-gradient(#0000, #000 10%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000), linear-gradient(#0000, #000 10%); mask-composite: intersect; }
+    .hd-tv .set { position: relative; width: 640px; height: 360px; }
+    .hd-tv .frame { width: 100%; height: 100%; padding: 3px; border-radius: 3px; background: #040405; box-shadow: 0 0 0 1px #3a3c47, 3px 4px 0 1px #17181d, 14px 20px 22px -4px #0009, 30px 46px 50px -24px #000b; }
+    .hd-tv .scr { position: relative; height: 100%; border-radius: 1px; overflow: hidden; background: #070b1f; }
     .hd-tv .scr img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .hd-tv .scr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #ffffff14 0%, #ffffff00 38%); pointer-events: none; }
-    .hd-tv .neck { width: 54px; height: 44px; background: linear-gradient(90deg, #26272e, #4a4c57 50%, #26272e); }
-    .hd-tv .foot { width: 250px; height: 10px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#55575f, #2a2b31); }
+    .hd-tv .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: linear-gradient(#0f1229, #0a0c1d); border-top: 6px solid #ffffff14; }
+    [data-theme="light"] .hd-tv .wall { background: repeating-linear-gradient(90deg, #00000007 0 1px, #0000 1px 150px), linear-gradient(#f4ece1, #e8dece 86%, #d2c4ad 86%); }
+    [data-theme="light"] .hd-tv .frame { box-shadow: 0 0 0 1px #2c2d36, 3px 4px 0 1px #17181d, 14px 20px 22px -4px #5a4a3a66, 30px 46px 50px -24px #4a3a2a77; }
+    [data-theme="light"] .hd-tv .floor { background: linear-gradient(#c9bba4, #bdad94); border-top-color: #ffffff90; }
     .hd-tv .tag { margin-top: 14px; padding: 5px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--card-line); color: var(--muted); font-size: 0.82rem; font-weight: 600; letter-spacing: .01em; }
     /* Mac: a MacBook with the notch, the menu bar and a silver base. */
     .hd-mac { width: 680px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px #0009); }
@@ -814,7 +820,7 @@
             <div class="addr"><span aria-hidden="true">&#8249;&#8195;&#8250;&#8195;&#8635;</span><span class="url">&#128274; <b>prayertimes.asia</b><span>/app</span></span></div><!--/notr-->
             <img class="shot" src="img/windows-app.webp" srcset="img/windows-app-800.webp 800w, img/windows-app.webp 1366w" sizes="(max-width: 900px) 340px, 640px" alt="" width="1366" height="768" loading="lazy" />
           </div></div></div>
-          <div class="hd-slide"><div class="fit wide"><div class="hd-tv"><div class="frame"><div class="scr"><img src="img/masjid-screen-calm-gold-dark.webp" alt="The masjid screen on a TV, showing the prayer times and the time left to the next prayer" width="960" height="540" loading="lazy" /></div></div><div class="neck"></div><div class="foot"></div></div></div></div>
+          <div class="hd-slide"><div class="fit wide"><div class="hd-tv"><div class="wall"><div class="set"><div class="frame"><div class="scr"><img src="img/masjid-screen-calm-gold-dark.webp" alt="The masjid screen on a TV, showing the prayer times and the time left to the next prayer" width="960" height="540" loading="lazy" /></div></div></div><div class="floor"></div></div></div></div></div>
           <div class="hd-slide"><div class="fit wide"><div class="hd-mac"><div class="lid"><div class="scr">
             <!--notr--><div class="menu"><svg viewBox="0 0 14 17" fill="#fff" aria-hidden="true"><path d="M11.6 9c0-2 1.7-3 1.8-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7C3 4.4 1.7 5.2 1 6.5c-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.7zM9.6 3c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/></svg>Prayer Times Asia<span>File</span><span>View</span><span>Window</span></div><!--/notr-->
             <div class="appw"><img src="img/mac-app.webp" alt="" width="1012" height="670" loading="lazy" /></div>
