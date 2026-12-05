@@ -1,0 +1,35 @@
+name: Pick Mac (shared)
+
+# Used by the unsigned Mac workflows. Same rule as the pick job in ci.yml: use the rented or own Mac
+# (repo variable MAC_RUNNER) only while MAC_RUNNER_UNTIL is more than 65 minutes away, else GitHub's macos-26.
+# Never use it for signed builds (release.yml, mac-release.yml). Fork pull requests get macos-26, but that
+# check is NOT a security boundary (a fork can edit workflow files): keep the own Mac a throwaway with no keys.
+
+on:
+  workflow_call:
+    outputs:
+      mac:
+        description: "Runner label to use"
+        value: ${{ jobs.pick.outputs.mac }}
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      mac: ${{ steps.p.outputs.mac }}
+    steps:
+      - id: p
+        env:
+          OWN: ${{ vars.MAC_RUNNER }}
+          UNTIL: ${{ vars.MAC_RUNNER_UNTIL }}
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          set -eu
+          MAC=macos-26
+          if [ "$FORK" != "true" ] && [ -n "$OWN" ] && [ -n "$UNTIL" ]; then
+            NOW=$(date -u +%s); END=$(date -u -d "$UNTIL" +%s 2>/dev/null || echo 0)
+            if [ "$END" -gt $((NOW + 3900)) ]; then MAC="$OWN"; fi
+          fi
+          echo "Mac for this run: $MAC"
+          echo "mac=$MAC" >> "$GITHUB_OUTPUT"

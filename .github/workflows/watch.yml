@@ -14,8 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pick:
+    uses: ./.github/workflows/pick-mac.yml
+
   watch:
-    runs-on: macos-26
+    needs: pick
+    runs-on: ${{ needs.pick.outputs.mac }}
     permissions:
       contents: write   # only to publish pictures to the `watch-screenshots` branch
     defaults:
@@ -25,11 +29,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: maxim-lobanov/setup-xcode@v1
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
 
-      - run: brew install xcodegen && xcodegen generate
+      # Rented or own Macs: no sudo, point at the newest stable Xcode installed.
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -n1)
+          [ -d "$XC" ] || { echo "No stable Xcode found on this Mac"; exit 1; }
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - run: command -v xcodegen >/dev/null || brew install xcodegen; xcodegen generate
 
       - name: Build the Watch app for the Watch Simulator
         run: |

@@ -16,19 +16,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pick:
+    uses: ./.github/workflows/pick-mac.yml
+
   cards:
-    runs-on: macos-26
+    needs: pick
+    runs-on: ${{ needs.pick.outputs.mac }}
     timeout-minutes: 45
     defaults:
       run:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
-      - uses: maxim-lobanov/setup-xcode@v1
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+
+      # Rented or own Macs: no sudo, point at the newest stable Xcode installed.
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -n1)
+          [ -d "$XC" ] || { echo "No stable Xcode found on this Mac"; exit 1; }
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Find an available iOS Simulator
