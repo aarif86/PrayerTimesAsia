@@ -9,9 +9,6 @@ name: Release to TestFlight from the rented Mac (one time exception)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-ewsgdc]
-    paths: ['.github/workflows/release-rented.yml']
 
 concurrency:
   group: release
