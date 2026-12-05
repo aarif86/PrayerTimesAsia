@@ -20,6 +20,10 @@ on:
         description: "Runner label to test (for example macos-26 or a WarpBuild label)"
         required: true
         default: "macos-26"
+      jobs:
+        description: "Optional: limit parallel build jobs (for example 3 to imitate GitHub's 3-core Mac). Empty means use all cores."
+        required: false
+        default: ""
 
 concurrency:
   group: mac-speed-test-${{ inputs.runner }}
@@ -72,6 +76,7 @@ jobs:
             -configuration Release \
             -archivePath build/PrayerTimesAsia.xcarchive \
             -destination 'generic/platform=iOS' \
+            ${{ inputs.jobs != '' && format('-jobs {0}', inputs.jobs) || '' }} \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -82,6 +87,6 @@ jobs:
         working-directory: .
         run: |
           secs=$(( $(date +%s) - STARTED_AT ))
-          echo "Runner: ${{ inputs.runner }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Runner: ${{ inputs.runner }} (jobs limit: ${{ inputs.jobs || 'none' }})" >> "$GITHUB_STEP_SUMMARY"
           echo "Started to finished (from first step, queue not counted): $((secs/60)) min $((secs%60)) s" >> "$GITHUB_STEP_SUMMARY"
           echo "Total time since pressing Run is shown at the top of the run page." >> "$GITHUB_STEP_SUMMARY"
