@@ -51,7 +51,13 @@ struct SkyColors: Equatable {
     /// each tiny step kept the screen redrawing all the time (about 10 to 17% of a CPU core idle).
     /// Animating only when this changes keeps the soft fade between real colour changes.
     var settled: [Int] {
-        [top, bottom, glow].flatMap { [Int(($0.r * 32).rounded()), Int(($0.g * 32).rounded()), Int(($0.b * 32).rounded())] }
+        var steps: [Int] = []
+        for c in [top, bottom, glow] {
+            steps.append(Int((c.r * 32).rounded()))
+            steps.append(Int((c.g * 32).rounded()))
+            steps.append(Int((c.b * 32).rounded()))
+        }
+        return steps
     }
 
     /// Light appearance: the same sky, washed bright so dark text reads on it.
