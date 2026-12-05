@@ -7,8 +7,8 @@ name: Mac speed test (no upload)
 # How to run: Actions, "Mac speed test (no upload)", Run workflow, and type the
 # runner label:
 #   macos-26                         GitHub's own Mac (the baseline)
-#   warp-macos-26-arm64-6x           WarpBuild Mac (check exact label in the
-#                                    WarpBuild dashboard, it may differ)
+#   macrun-unit-01                   A MacRun rented Mac (label set when the
+#                                    runner is registered, see MacRun docs)
 # Then read "Started to finished" at the end of the job summary.
 #
 # Needs the same signing secrets as release.yml (already set).
@@ -40,13 +40,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode
+      # GitHub's own Macs: pick the newest stable Xcode.
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
         uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
 
+      # Rented or own Macs: no sudo needed, point at the newest Xcode installed.
+      - name: Select Xcode (own Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "Using $XC"
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
 
       - name: Generate Xcode project
         run: xcodegen generate
