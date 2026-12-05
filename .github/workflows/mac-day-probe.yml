@@ -1,27 +1,16 @@
 name: Rented Mac probe (unsigned, no secrets)
-
-# TEST ONLY. Runs on the rented MacRun Mac (label macrun-unit-17). Pushes to this branch or a manual run only.
-# No secrets, no Apple keys, no uploads.
 on:
   push:
     branches: [claude/project-thread-ewsgdc]
     paths: ['.github/workflows/mac-day-probe.yml']
   workflow_dispatch:
-
 jobs:
   probe:
-    if: github.repository == 'aarif86/PrayerTimesAsia' || github.repository == 'aarif86/prayertimesasia'
+    if: github.repository == 'aarif86/PrayerTimesAsia'
     runs-on: macrun-unit-17
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: Look around
-        run: |
-          sw_vers; uname -m; sysctl -n hw.memsize; df -h / | tail -1
-          ls -d /Applications/Xcode*.app
-          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
-          export DEVELOPER_DIR=$XC/Contents/Developer
-          xcodebuild -version
-          xcrun simctl list runtimes
-          xcrun simctl list devices available | head -60
-          command -v xcodegen brew jq git || true
-          xcodebuild -showsdks | head -30
+      - run: |
+          echo "session: $(launchctl managername)"
+          pgrep -fl "Runner.Listener|Terminal" | head
+          security find-identity -p codesigning | tail -1
