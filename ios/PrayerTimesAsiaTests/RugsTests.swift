@@ -63,9 +63,18 @@ final class RugsTests: XCTestCase {
     }
 
     func testClockSetBackwardsDoesNotReopenDays() {
-        XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-01", lastSeen: "2026-12-05"), "2026-12-05")
+        XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-04", lastSeen: "2026-12-05"), "2026-12-05")
         XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-06", lastSeen: "2026-12-05"), "2026-12-06")
         XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-06", lastSeen: nil), "2026-12-06")
+    }
+
+    func testOneWrongClockCannotLockRealDays() {
+        // A clock a month ahead for a day: the day seen is not kept.
+        XCTAssertEqual(Rugs.nextLastSeen(clock: "2027-01-05", lastSeen: "2026-12-05"), "2027-01-05")
+        XCTAssertEqual(Rugs.nextLastSeen(clock: "2026-12-05", lastSeen: "2027-01-05"), "2026-12-05")
+        XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-05", lastSeen: "2027-01-05"), "2026-12-05")
+        // A day ahead (time zone gap) is still kept.
+        XCTAssertEqual(Rugs.effectiveToday(clock: "2026-12-05", lastSeen: "2026-12-06"), "2026-12-06")
     }
 
     func testExistingPeopleStartFromTheirFirstTick() {

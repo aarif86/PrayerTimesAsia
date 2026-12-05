@@ -2104,7 +2104,7 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
-    <string name="cal_startNote" formatted="false">Hitungan Anda dimulai pada {date}, hari Anda memasang aplikasi. Anda masih bisa memperbaiki 3 hari terakhir. Hari yang lebih lama tetap seperti semula.</string>
+    <string name="cal_startNote" formatted="false">Hitungan Anda dimulai pada {date}. Anda masih bisa memperbaiki 3 hari terakhir. Hari yang lebih lama tetap seperti semula.</string>
     <string name="cal_beforeStart" formatted="false">Sebelum Anda mulai</string>
     <string name="cal_canFix" formatted="false">Masih bisa diperbaiki</string>
     <string name="cal_onTime" formatted="false">Tepat waktu</string>
@@ -2120,7 +2120,7 @@
     <string name="rug_threadsOf" formatted="false">{n} dari 150 benang</string>
     <string name="rug_chooseNext" formatted="false">Pilih yang berikutnya</string>
     <string name="rug_chooseHelp" formatted="false">Selesaikan satu sajadah dari negara asal Anda dan semua negara terbuka. Lalu pilih sendiri, atau biarkan kami memberi kejutan.</string>
-    <string name="rug_chooseLater" formatted="false">Anda bisa memilih sajadah berikutnya setelah yang ini selesai.</string>
+    <string name="rug_chooseLater" formatted="false">Pilih satu sajadah dan ia datang setelah yang sedang ditenun.</string>
     <string name="rug_homeCountry" formatted="false">Negara asal Anda</string>
     <string name="rug_finishToOpen" formatted="false">Selesaikan sajadah {country} untuk membuka</string>
     <string name="rug_readyToWeave" formatted="false">Siap ditenun</string>

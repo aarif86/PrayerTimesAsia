@@ -648,6 +648,12 @@ final class AppModel {
     /// cannot reopen closed days.
     var trackerToday: String { Rugs.effectiveToday(clock: dayKey(.now), lastSeen: prefs.trackerLastSeen) }
 
+    /// The phone's own calendar day, for the start of the count (the place may not be known yet at launch).
+    private var phoneDayKey: String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: .now)
+        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    }
+
     /// Sets the first day of the count (install day for a new person, the first tick already made for an existing one),
     /// the day the 5 threads a day cap starts, and remembers the latest day seen. Safe to call any time.
     func ensureTrackerStart() {
@@ -655,17 +661,21 @@ final class AppModel {
         var changed = false
         if prefs.trackerStart == nil {
             let keys = Array(prefs.prayedLog.keys) + Array(prefs.excusedDays) + Array(prefs.sunnahLog.keys)
-            prefs.trackerStart = Rugs.startDay(existingKeys: keys, today: today)
+            prefs.trackerStart = Rugs.startDay(existingKeys: keys, today: min(today, phoneDayKey))
             changed = true
         }
-        if prefs.fairFrom == nil { prefs.fairFrom = today; changed = true }
-        if (prefs.trackerLastSeen ?? "") < today { prefs.trackerLastSeen = today; changed = true }
+        if prefs.fairFrom == nil { prefs.fairFrom = min(today, phoneDayKey); changed = true }
+        // Remember the latest day seen, but only a day ahead of the clock at most, so one wrong clock cannot lock
+        // real days for good. A value far ahead of the clock is dropped.
+        let seen = Rugs.nextLastSeen(clock: today, lastSeen: prefs.trackerLastSeen)
+        if seen != prefs.trackerLastSeen { prefs.trackerLastSeen = seen; changed = true }
         if changed { prefs.save() }
     }
 
     /// Where a day sits: before the count, open (today and the 2 before), closed, or in the future.
     func fairState(_ key: String) -> Rugs.DayState {
-        Rugs.dayState(key, today: trackerToday, start: prefs.trackerStart)
+        let today = trackerToday
+        return Rugs.dayState(key, today: today, start: prefs.trackerStart.map { min($0, today) })
     }
 
     func canEditDay(_ key: String) -> Bool { fairState(key) == .open }
@@ -692,6 +702,13 @@ final class AppModel {
         let key = trackerToday
         guard prefs.trackerEnabled, canEditDay(key) else { return }
         prefs.madeUpToday[key] = min(Prayer.obligatory.count, (prefs.madeUpToday[key] ?? 0) + 1)
+    }
+
+    /// Takes one back, for a tap by mistake.
+    func removeMadeUpToday() {
+        let key = trackerToday
+        guard let n = prefs.madeUpToday[key], n > 0 else { return }
+        prefs.madeUpToday[key] = n > 1 ? n - 1 : nil
     }
 
     func madeUpTodayCount(_ key: String) -> Int { prefs.madeUpToday[key] ?? 0 }
@@ -773,18 +790,25 @@ final class AppModel {
         return rugOrder.filter { !done.contains($0.id) && $0.id != currentRug?.id && isRugOpen($0) }
     }
 
-    /// Pick the rug to weave next. Only possible while the rug weaving now has not been started, so threads already woven
-    /// are never moved to another rug.
-    var canChooseRug: Bool { Rugs.progress(totalThreads: rugThreads).woven == 0 }
+    /// The rug picked to come after the one weaving now, if any.
+    var nextChosenRug: RugInfo? {
+        let i = finishedRugCount + 1
+        guard prefs.rugChosen.count > i else { return nil }
+        return rugAt(i)
+    }
+
+    /// Pick the rug that comes after the one weaving now. The rug weaving now never changes, so threads woven stay put.
+    var canChooseRug: Bool { true }
 
     func chooseRug(_ id: String) {
-        guard canChooseRug, let r = RugCatalog.all.first(where: { $0.id == id && !$0.ramadan }), isRugOpen(r) else { return }
-        prefs.rugChosen = Rugs.choosing(id, at: finishedRugCount, order: rugOrder, chosen: prefs.rugChosen, all: RugCatalog.all)
+        guard let r = RugCatalog.all.first(where: { $0.id == id && !$0.ramadan }), isRugOpen(r),
+              r.id != currentRug?.id, !finishedRugs.contains(r) else { return }
+        prefs.rugChosen = Rugs.choosing(id, at: finishedRugCount + 1, order: rugOrder, chosen: prefs.rugChosen, all: RugCatalog.all)
     }
 
     func surpriseRug() {
         guard canChooseRug,
-              let r = Rugs.surprise(open: rugOrder.filter { isRugOpen($0) }, finished: finishedRugs, current: nil, pick: { Int.random(in: 0..<$0) })
+              let r = Rugs.surprise(open: rugOrder.filter { isRugOpen($0) }, finished: finishedRugs, current: currentRug, pick: { Int.random(in: 0..<$0) })
         else { return }
         chooseRug(r.id)
     }

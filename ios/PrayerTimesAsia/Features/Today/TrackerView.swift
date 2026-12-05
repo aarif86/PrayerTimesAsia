@@ -120,7 +120,8 @@ struct TrackerView: View {
         let count = cal.range(of: .day, in: .month, for: first)!.count
         let lead = (cal.component(.weekday, from: first) + 5) % 7 // Monday first
         let keys: [String?] = Array(repeating: nil, count: lead) + (1...count).map { String(format: "%04d-%02d-%02d", y, m, $0) }
-        let past = keys.compactMap { $0 }.filter { $0 <= today }
+        // Days before the count started are not counted at all, so nothing reads as unticked.
+        let past = keys.compactMap { $0 }.filter { $0 <= today && model.fairState($0) != .beforeStart }
         let days = past.map { model.trackerDay($0) }
         let excused = days.filter { $0.excused }.count
         let prayed = days.filter { !$0.excused }.reduce(0) { $0 + $1.prayed }
@@ -235,7 +236,14 @@ struct TrackerView: View {
                 .buttonStyle(.bordered).tint(Theme.accent)
                 .disabled(model.madeUpTodayCount(model.trackerToday) >= Prayer.obligatory.count)
                 let n = model.madeUpTodayCount(model.trackerToday)
-                if n > 0 { Text(W("cal.madeUpCount", ["n": n])).font(.subheadline).foregroundStyle(.secondary) }
+                if n > 0 {
+                    HStack {
+                        Text(W("cal.madeUpCount", ["n": n])).font(.subheadline).foregroundStyle(.secondary)
+                        Spacer()
+                        Button { withAnimation(.snappy) { model.removeMadeUpToday() } } label: { Text(W("phone.tracker.madeUpUndo")) }
+                            .font(.subheadline).buttonStyle(.borderless)
+                    }
+                }
             } header: {
                 Text(W("cal.madeUpTitle"))
             } footer: {

@@ -210,7 +210,7 @@ struct RugSections: View {
         let home = (model.rugCountry ?? "").uppercased()
         let doneIDs = Set(done.map(\.id))
         let canChoose = model.canChooseRug
-        let chosenNext: String? = nil
+        let chosenNext: String? = model.nextChosenRug?.id
         return Section {
             Text(canChoose ? W("rug.chooseHelp") : W("rug.chooseLater")).font(.caption).foregroundStyle(.secondary)
             if canChoose && !model.pickableRugs.isEmpty {
@@ -249,7 +249,7 @@ struct RugSections: View {
             viewing = RugViewing(rug: r, year: nil, fraction: 1,
                                  note: open ? nil : W("rug.lockedNote"),
                                  allowShare: false,
-                                 canWeave: open && !isCurrent && canChoose)
+                                 canWeave: open && !isCurrent)
         } label: {
             VStack(spacing: 4) {
                 ZStack {

@@ -93,7 +93,17 @@ enum Rugs {
 
     /// The day the phone's clock says, but never earlier than a day already seen: a clock set backwards cannot reopen days.
     static func effectiveToday(clock: String, lastSeen: String?) -> String {
-        max(clock, lastSeen ?? clock)
+        guard let seen = lastSeen, let c = CivilDay(clock), seen <= c.adding(1).key else { return clock }
+        return max(clock, seen)
+    }
+
+    /// The latest day seen, kept to stop a clock set back from reopening days. It is never more than a day ahead of the
+    /// clock, so one wrong clock cannot lock real days: a value further ahead is dropped.
+    static func nextLastSeen(clock: String, lastSeen: String?) -> String {
+        guard let seen = lastSeen, let c = CivilDay(clock) else { return clock }
+        let limit = c.adding(1).key
+        if seen > limit { return clock }
+        return max(seen, clock)
     }
 
     /// First day of the count: the first tick already made, or today for a new person.

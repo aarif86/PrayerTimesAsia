@@ -2104,7 +2104,7 @@
     <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
     <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
     <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
-    <string name="cal_startNote" formatted="false">Your count starts on {date}, the day you installed. You can still fix the last 3 days. Older days stay as they are.</string>
+    <string name="cal_startNote" formatted="false">Your count starts on {date}. You can still fix the last 3 days. Older days stay as they are.</string>
     <string name="cal_beforeStart" formatted="false">Before you started</string>
     <string name="cal_canFix" formatted="false">You can still fix</string>
     <string name="cal_onTime" formatted="false">On time</string>
@@ -2120,7 +2120,7 @@
     <string name="rug_threadsOf" formatted="false">{n} of 150 threads</string>
     <string name="rug_chooseNext" formatted="false">Choose what comes next</string>
     <string name="rug_chooseHelp" formatted="false">Finish a rug from your home country and every country opens. Then pick your own, or let us surprise you.</string>
-    <string name="rug_chooseLater" formatted="false">You can choose your next rug once this one is finished.</string>
+    <string name="rug_chooseLater" formatted="false">Pick a rug and it comes after the one you are weaving now.</string>
     <string name="rug_homeCountry" formatted="false">Your home country</string>
     <string name="rug_finishToOpen" formatted="false">Finish a {country} rug to open</string>
     <string name="rug_readyToWeave" formatted="false">Ready to weave</string>
