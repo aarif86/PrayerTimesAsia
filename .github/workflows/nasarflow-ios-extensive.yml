@@ -19,9 +19,6 @@ name: NasarFlow iOS extensive tests (MacRun)
 # step fails the run if anything failed and prints the table in the job summary.
 
 on:
-  push:
-    branches: [claude/project-thread-t2jnsa]
-    paths: [".github/workflows/nasarflow-ios-extensive.yml"]
   workflow_dispatch:
     inputs:
       runner:
@@ -46,7 +43,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: aarif86/MultilingualWhisper
-          ref: ${{ inputs.app_ref || 'claude/project-thread-t2jnsa' }}
+          ref: ${{ inputs.app_ref || 'main' }}
           submodules: recursive
           path: app
 
