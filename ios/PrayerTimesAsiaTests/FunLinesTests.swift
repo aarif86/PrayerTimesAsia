@@ -5,6 +5,8 @@ import XCTest
 final class FunLinesTests: XCTestCase {
     private let prayers: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
 
+    private let names: [Prayer: String] = [.fajr: "Subuh", .dhuhr: "Zohor", .asr: "Ashar", .maghrib: "Maghrib", .isha: "Isyak"]
+
     private func civil(_ offset: Int) -> (Int, Int, Int) {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "UTC")!
@@ -63,7 +65,7 @@ final class FunLinesTests: XCTestCase {
             for p in prayers {
                 for mode in [FunMode.surprise, .rhyme, .bulletin, .sun] {
                     let line = FunLines.line(mode, lang: .en, prayer: p, friday: i % 7 == 4, ramadan: i > 60 && i % 40 < 30, hijriDay: (i % 30) + 1,
-                                             year: y, month: m, day: d, name: "Maghrib")!
+                                             year: y, month: m, day: d, name: names[p]!)!
                     XCTAssertFalse(line.contains("{p}"))
                     XCTAssertFalse(line.contains(":") || line.contains("—") || line.contains("–"), line)
                     XCTAssertLessThanOrEqual(line.count, 70, line)

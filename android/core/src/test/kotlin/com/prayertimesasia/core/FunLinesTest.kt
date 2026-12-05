@@ -10,6 +10,7 @@ import org.junit.Test
 /** Fun prayer reminders: one theme a day, the same on every platform, short and plain. */
 class FunLinesTest {
     private val prayers = listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)
+    private val names = mapOf(Prayer.FAJR to "Subuh", Prayer.DHUHR to "Zohor", Prayer.ASR to "Ashar", Prayer.MAGHRIB to "Maghrib", Prayer.ISHA to "Isyak")
     private fun civil(offset: Int): LocalDate = LocalDate.of(2026, 12, 1).plusDays(offset.toLong())
     private fun line(mode: FunMode, p: Prayer, fri: Boolean, ram: Boolean, hd: Int, y: Int, m: Int, d: Int, n: String, lang: RamadanContent.Lang = RamadanContent.Lang.EN) =
         FunLines.line(mode, lang, p, fri, ram, hd, y, m, d, n)
@@ -66,7 +67,7 @@ class FunLinesTest {
         for (i in 0 until 120) {
             val c = civil(i)
             for (p in prayers) for (mode in listOf(FunMode.SURPRISE, FunMode.RHYME, FunMode.BULLETIN, FunMode.SUN)) {
-                val text = line(mode, p, i % 7 == 4, i > 60 && i % 40 < 30, (i % 30) + 1, c.year, c.monthValue, c.dayOfMonth, "Maghrib")!!
+                val text = line(mode, p, i % 7 == 4, i > 60 && i % 40 < 30, (i % 30) + 1, c.year, c.monthValue, c.dayOfMonth, names.getValue(p))!!
                 assertTrue(!text.contains("{p}"))
                 assertTrue(text, !text.contains(":") && !text.contains("—") && !text.contains("–"))
                 assertTrue(text, text.length <= 70)
