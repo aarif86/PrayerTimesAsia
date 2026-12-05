@@ -510,6 +510,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var showHadith = true
     /// One hadith line under prayer alerts and the Subuh alarm.
     var hadithInAlerts = true
+    /// Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (Core/FunLines.swift).
+    var funReminders: FunMode = .surprise
     /// Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back.
     var hiddenHadith: [String] = []
     /// Separate days the app was opened, for the one gentle review line and Apple's star box.
@@ -651,6 +653,7 @@ struct Preferences: Codable, Equatable, Sendable {
         jumuahLeaveAlarm = v(.jumuahLeaveAlarm, d.jumuahLeaveAlarm)
         showHadith = v(.showHadith, d.showHadith)
         hadithInAlerts = v(.hadithInAlerts, d.hadithInAlerts)
+        funReminders = v(.funReminders, d.funReminders)
         hiddenHadith = v(.hiddenHadith, d.hiddenHadith)
         openDayCount = v(.openDayCount, d.openDayCount)
         lastOpenDay = v(.lastOpenDay, d.lastOpenDay)

@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">Hadis atau ayat pendek di beberapa layar</string>
     <string name="settings_wakeHadith" formatted="false">Tambahkan hadis ke pemberitahuan bangun</string>
     <string name="settings_wakeHadithSub" formatted="false">Satu baris pendek di bawah pemberitahuan Subuh dan tahajud</string>
+    <string name="settings_funReminders" formatted="false">Pengingat ceria</string>
+    <string name="settings_funSurprise" formatted="false">Beri saya kejutan</string>
+    <string name="settings_funPlain" formatted="false">Klasik biasa</string>
+    <string name="settings_funRhyme" formatted="false">Berima</string>
+    <string name="settings_funBulletin" formatted="false">Buletin harian</string>
+    <string name="settings_funSun" formatted="false">Matahari berbicara</string>
+    <string name="settings_funBarakah" formatted="false">Hari berkah</string>
+    <string name="settings_funArabic" formatted="false">Arab dan Inggris</string>
+    <string name="settings_funFoot" formatted="false">Satu tema untuk sepanjang hari, dipilih menurut tanggal tanpa internet. Hari Jumat dan Ramadan punya set sendiri. Kalimat ceria ini berbahasa Inggris untuk sementara, jadi bahasa lain tetap memakai kalimat klasik.</string>
     <string name="settings_tracker" formatted="false">Pencatat</string>
     <string name="settings_trackerFoot" formatted="false">Ketuk salat di layar Salat setelah waktunya lewat untuk mencentangnya, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur (haid, sakit) agar tetap berlanjut. Hanya disimpan di peramban ini.</string>
     <string name="settings_trackerOn" formatted="false">Pencatat salat</string>

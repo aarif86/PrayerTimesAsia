@@ -3,7 +3,7 @@
 iPhone and Android code. Run after editing the JSON:
     python3 tools/build_alert_lines.py
 """
-import json, pathlib
+import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data/alert-lines.json").read_text(encoding="utf-8"))
@@ -62,4 +62,94 @@ for lang in LANGS:
     kt.append("        ),")
 kt += ["    )", "}"]
 (ROOT / "android/core/src/main/kotlin/com/prayertimesasia/core/AlertLinesData.kt").write_text("\n".join(kt) + "\n", encoding="utf-8")
+
+# ---- Fun reminder lines (English only for now): data/fun-reminder-lines.json ----
+FUN = json.loads((ROOT / "data/fun-reminder-lines.json").read_text(encoding="utf-8"))
+THEMES = ["rhyme", "bulletin", "sun", "barakah", "arabic"]          # order matters: the date rotation uses it
+PRAYER_KEYS = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
+LONGEST_NAME = {"fajr": 5, "dhuhr": 5, "asr": 5, "maghrib": 7, "isha": 5, "friday": 6}  # Subuh, Zohor, Asar or Ashar, Maghrib, Isyak, Jumaat
+BANNED = re.compile(r"allah|bismillah|alhamdulillah|masha|insha|\blord\b|lazy|missed|forgot|hayya|hadith|\bdua\b", re.I)
+
+# Arabic words and greetings that are safe in a notification (no names of Allah). Still waiting for a native Arabic read.
+ARABIC_OK = {"صباح الخير", "صباح النور", "مساء الخير", "مساء النور", "سلام", "مبارك", "سكينة", "راحة", "نور", "ليلة سعيدة",
+             "هدوء", "خير", "شكرا", "أهلا", "يوم سعيد", "يوم مبارك"}
+
+def check_fun(pool, key, lines, minimum):
+    assert len(lines) >= minimum, f"fun {pool}.{key} has only {len(lines)} lines"
+    assert len(set(lines)) == len(lines), f"fun {pool}.{key} has a repeated line"
+    for l in lines:
+        assert len(l.replace("{p}", "X" * LONGEST_NAME[key])) <= 70, f"fun line over 70 characters: {l}"
+        assert not re.search(r"[:–—-]", l), f"no colons or dashes: {l}"
+        assert not BANNED.search(l), f"banned word in: {l}"
+        assert l == l.strip() and l, f"bad spacing: {l!r}"
+        for run in re.findall(r"[\u0600-\u06FF][\u0600-\u06FF ]*[\u0600-\u06FF]", l):
+            assert run in ARABIC_OK, f"Arabic words must be from the safe list (native read still needed): {run} in {l}"
+
+assert list(FUN["themes"]) == THEMES
+for t in THEMES:
+    assert list(FUN["themes"][t]) == PRAYER_KEYS
+    for k in PRAYER_KEYS:
+        check_fun(t, k, FUN["themes"][t][k], 24)
+assert list(FUN["ramadan"]) == PRAYER_KEYS
+for k in PRAYER_KEYS:
+    check_fun("ramadan", k, FUN["ramadan"][k], 30)  # one line for each day of the month
+check_fun("friday", "friday", FUN["friday"], 24)
+
+def fun_ts():
+    out = [f"// {HEADER}", "", "export const FUN_LINES = {", "  themes: {"]
+    for t in THEMES:
+        out.append(f"    {t}: {{")
+        for k in PRAYER_KEYS:
+            out.append(f"      {k}: [")
+            out += [f"        {q(l, chr(39))}," for l in FUN['themes'][t][k]]
+            out.append("      ],")
+        out.append("    },")
+    out += ["  },", "  friday: ["] + [f"    {q(l, chr(39))}," for l in FUN["friday"]] + ["  ],", "  ramadan: {"]
+    for k in PRAYER_KEYS:
+        out.append(f"    {k}: [")
+        out += [f"      {q(l, chr(39))}," for l in FUN["ramadan"][k]]
+        out.append("    ],")
+    out += ["  },", "} as const"]
+    return "\n".join(out) + "\n"
+
+def fun_swift():
+    out = [f"// {HEADER}", "", "extension FunLines {", "    static let themes: [String: [String: [String]]] = ["]
+    for t in THEMES:
+        out.append(f"        {q(t)}: [")
+        for k in PRAYER_KEYS:
+            out.append(f"            {q(k)}: [")
+            out += [f"                {q(l)}," for l in FUN["themes"][t][k]]
+            out.append("            ],")
+        out.append("        ],")
+    out += ["    ]", "    static let friday: [String] = ["] + [f"        {q(l)}," for l in FUN["friday"]] + ["    ]", "    static let ramadan: [String: [String]] = ["]
+    for k in PRAYER_KEYS:
+        out.append(f"        {q(k)}: [")
+        out += [f"            {q(l)}," for l in FUN["ramadan"][k]]
+        out.append("        ],")
+    out += ["    ]", "}"]
+    return "\n".join(out) + "\n"
+
+def fun_kt():
+    def k(l): return q(l).replace("$", '${"$"}')
+    out = ["package com.prayertimesasia.core", "", f"// {HEADER}", "", "internal object FunLinesData {",
+           "    val themes: Map<String, Map<String, List<String>>> = mapOf("]
+    for t in THEMES:
+        out.append(f"        {q(t)} to mapOf(")
+        for pk in PRAYER_KEYS:
+            out.append(f"            {q(pk)} to listOf(")
+            out += [f"                {k(l)}," for l in FUN["themes"][t][pk]]
+            out.append("            ),")
+        out.append("        ),")
+    out += ["    )", "    val friday: List<String> = listOf("] + [f"        {k(l)}," for l in FUN["friday"]] + ["    )", "    val ramadan: Map<String, List<String>> = mapOf("]
+    for pk in PRAYER_KEYS:
+        out.append(f"        {q(pk)} to listOf(")
+        out += [f"            {k(l)}," for l in FUN["ramadan"][pk]]
+        out.append("        ),")
+    out += ["    )", "}"]
+    return "\n".join(out) + "\n"
+
+(ROOT / "web/src/core/funLinesData.ts").write_text(fun_ts(), encoding="utf-8")
+(ROOT / "ios/PrayerTimesAsia/Core/FunLinesData.swift").write_text(fun_swift(), encoding="utf-8")
+(ROOT / "android/core/src/main/kotlin/com/prayertimesasia/core/FunLinesData.kt").write_text(fun_kt(), encoding="utf-8")
+print("Wrote fun reminder lines")
 print("Wrote alert lines for", ", ".join(LANGS))
