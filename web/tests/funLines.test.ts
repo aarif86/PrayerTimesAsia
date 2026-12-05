@@ -54,7 +54,7 @@ describe('fun prayer reminders', () => {
   it('gives a different Ramadan line on each day of the month', () => {
     for (const p of PRAYERS) {
       const seen = new Set<string>()
-      for (let h = 1; h <= 30; h++) seen.add(funLine('surprise', 'en', p, false, true, h, 2027, 2, 7 + h, '{p}')!)
+      for (let h = 1; h <= 30; h++) seen.add(funLine('surprise', 'en', p, false, true, h, 2027, 3, h, '{p}')!)
       expect(seen.size).toBe(30)
     }
   })

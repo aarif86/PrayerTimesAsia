@@ -53,7 +53,7 @@ final class FunLinesTests: XCTestCase {
         for p in prayers {
             var seen = Set<String>()
             for h in 1...30 {
-                seen.insert(FunLines.line(.surprise, lang: .en, prayer: p, friday: false, ramadan: true, hijriDay: h, year: 2027, month: 2, day: 7 + h, name: "{p}")!)
+                seen.insert(FunLines.line(.surprise, lang: .en, prayer: p, friday: false, ramadan: true, hijriDay: h, year: 2027, month: 3, day: h, name: "{p}")!)
             }
             XCTAssertEqual(seen.count, 30)
         }
