@@ -45,6 +45,14 @@ describe('Move my settings', () => {
     expect(applyMoved(structuredClone(DEFAULT_PREFS), { v: 1 }).notificationsEnabled).toBe(true)
   })
 
+  it('the Fun reminders choice travels, and the default is not sent', () => {
+    const p = structuredClone(DEFAULT_PREFS)
+    p.funReminders = 'rhyme'
+    expect(movedFrom(p).funReminders).toBe('rhyme')
+    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).funReminders).toBe('rhyme')
+    expect(movedFrom(DEFAULT_PREFS).funReminders).toBeUndefined()
+  })
+
   it('a fresh install moves as an empty code', () => {
     expect(movedFrom(DEFAULT_PREFS)).toEqual({ v: 1 })
   })

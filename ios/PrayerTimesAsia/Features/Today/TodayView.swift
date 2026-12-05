@@ -101,26 +101,32 @@ struct TodayView: View {
     @ViewBuilder
     private func page(now: Date, day: PrayerDay, shown: PrayerDay,
                       current: (prayer: Prayer, time: Date)?, next: (prayer: Prayer, time: Date)?, fill: Bool) -> some View {
-        VStack(alignment: .leading, spacing: fill ? 12 : 12) {
+        // Every row is wrapped in AnyView on purpose (same reason as header). Together the rows made a
+        // very deep SwiftUI type; looking it up when the Prayer screen opened ran out of the iPhone's
+        // 1 MB main thread stack and closed the app (build 30, and again build 78). The Simulator has a
+        // bigger stack, so CI never sees it.
+        VStack(alignment: .leading, spacing: 12) {
             header(now: now, day: day, shown: shown, current: current, next: next)
-            if model.showAlertsPrompt { alertsPrompt }
-            prayerHadith(next)
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines()
-            if dayOffset == 0 { TodayNotes(now: now) }
-            PrayerList(day: shown, now: now,
-                       current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
-                       next: dayOffset == 0 ? next : nil,
-                       showMore: showMore, fill: fill)
-                .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
-                .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
-                    guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
-                    withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
-                })
-            showMoreButton
-            if dayOffset == 0 { ReviewLine(now: now) }
+            if model.showAlertsPrompt { AnyView(alertsPrompt) }
+            AnyView(prayerHadith(next))
+            if !model.prefs.arrivalBannerDismissed { AnyView(ArrivalCard()) }
+            AnyView(WrongPlaceLines())
+            if dayOffset == 0 { AnyView(TodayNotes(now: now)) }
+            AnyView(
+                PrayerList(day: shown, now: now,
+                           current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                           next: dayOffset == 0 ? next : nil,
+                           showMore: showMore, fill: fill)
+                    .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
+                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                        guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
+                        withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
+                    })
+            )
+            AnyView(showMoreButton)
+            if dayOffset == 0 { AnyView(ReviewLine(now: now)) }
             if model.prefs.showOffers && showMore {
-                CommunityCardSlot(now: now, next: next)
+                AnyView(CommunityCardSlot(now: now, next: next))
             }
         }
         .padding(.horizontal, Theme.gutter)
@@ -991,7 +997,7 @@ struct TodayView: View {
         HStack(spacing: 10) {
             Image(systemName: "bell.badge.fill").foregroundStyle(Theme.accentText).accessibilityHidden(true)
             Text(W("today.alertPrompt")).font(.subheadline.weight(.semibold))
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.85)
+                .lineLimit(typeSize.isAccessibilitySize || typeSize >= .xLarge || model.prefs.largeText ? nil : 2).minimumScaleFactor(0.85)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             Button(W("common.turnOn")) {
@@ -1157,9 +1163,10 @@ private struct PrayerList: View {
                         .accessibilityLabel(W("phone.a11y.gives", ["a": name, "b": model.formatted(other)]))
                 }
             }
-            .layoutPriority(-1)
+            // The name keeps its room at the biggest text size (it showed as "..."); the time and bells keep theirs too.
             Spacer(minLength: 6)
             TimeText(parts: model.timeParts(time), size: 27)
+                .layoutPriority(1)
             // All five on Notify: no repeating bells, one line under the list says so.
             if prayer.isObligatory && model.allFiveOnAndAllowed {
                 Color.clear.frame(width: 30, height: 34).accessibilityHidden(true)
@@ -2639,6 +2646,7 @@ private struct V12List: View {
                     Text(prayer.name(model.naming, isFriday: model.isFriday(time)))
                         .font(vf(simple ? 23 : 19, lit ? .bold : .medium))
                         .lineLimit(1).minimumScaleFactor(0.8)
+                        .layoutPriority(1)
                     if let local = model.localName(prayer, at: time) {
                         Text(local).font(vf(13, .medium)).foregroundStyle(pal.tx2)
                             .lineLimit(1).layoutPriority(-1)
@@ -2656,7 +2664,7 @@ private struct V12List: View {
                         Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
                             .font(vf(simple ? 15 : 13, .semibold)).monospacedDigit()
                             .foregroundStyle(pal.accent)
-                            .lineLimit(1).fixedSize()
+                            .lineLimit(1).minimumScaleFactor(0.6)
                     }
                 }
                 if let jamaah = day.jamaah[prayer] {
@@ -2920,6 +2928,7 @@ private struct V12Band: View {
         return HStack(alignment: .center, spacing: 4) {
             HStack(alignment: .center, spacing: 8) {
                 Text(prayer.name(model.naming, isFriday: model.isFriday(time))).font(vf(26, .bold))
+                    .layoutPriority(1)
                 if let local = model.localName(prayer, at: time) {
                     Text(local).font(vf(12, .semibold)).opacity(0.8)
                 }
@@ -2936,7 +2945,7 @@ private struct V12Band: View {
                 }
                 if let next {
                     Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
-                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).fixedSize()
+                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).minimumScaleFactor(0.6)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.75)

@@ -108,6 +108,7 @@ import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
+import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.JakimZones
 import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
@@ -168,6 +169,7 @@ fun SettingsScreen(
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
+                "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
                 "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
                 "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
@@ -217,15 +219,30 @@ private fun LookStrip(state: AppState) {
     val dark = look.dark
     val chosen = p.todayStyle.look
     Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2, maxLines = 1,
-                modifier = Modifier.weight(1f).semantics { heading() })
-            Box(Modifier.width(190.dp)) {
+        // Big text: stack the title above the switch, so neither is squeezed or cut.
+        val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
+        val title: @Composable (Modifier) -> Unit = { m ->
+            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
+                modifier = m.semantics { heading() })
+        }
+        val switch: @Composable (Modifier) -> Unit = { m ->
+            Box(m) {
                 com.prayertimesasia.app.ui.today.Segmented(
                     listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
                     p.appearance,
                 ) { a -> state.update { it.copy(appearance = a) } }
+            }
+        }
+        if (big) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                title(Modifier.fillMaxWidth())
+                switch(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                title(Modifier.weight(1f))
+                switch(Modifier.width(190.dp))
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -299,6 +316,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                         if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
+                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(3, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
@@ -645,6 +663,26 @@ private fun TrackerPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
+    }
+}
+
+@Composable
+private fun funLabel(mode: FunMode): String = tr(when (mode) {
+    FunMode.SURPRISE -> R.string.settings_funSurprise
+    FunMode.PLAIN -> R.string.settings_funPlain
+    FunMode.RHYME -> R.string.settings_funRhyme
+    FunMode.BULLETIN -> R.string.settings_funBulletin
+    FunMode.SUN -> R.string.settings_funSun
+    FunMode.BARAKAH -> R.string.settings_funBarakah
+    FunMode.ARABIC -> R.string.settings_funArabic
+})
+
+@Composable
+private fun FunPage(state: AppState) {
+    val p = state.prefs
+    Section(null, tr(R.string.settings_funFoot)) {
+        PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
+            FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
     }
 }
 

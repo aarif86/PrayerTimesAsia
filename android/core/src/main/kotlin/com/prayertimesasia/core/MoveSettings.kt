@@ -71,6 +71,7 @@ data class MovedSettings(
     /** Singapore's first or second Friday session. */
     val jumuahSession: String? = null,
     val jumuahLeaveAlarm: Boolean? = null,
+    val funReminders: String? = null,
     /** The Ramadan record: how each day's fast went (FastMark raw values; an unknown one is skipped), and the days Tarawih was prayed and the juz read. */
     val fastLog: Map<String, String>? = null,
     val tarawihLog: List<String>? = null,
@@ -174,6 +175,7 @@ data class MovedSettings(
             jumuahReminderMinutes = jumuahReminderMinutes?.let(JumuahLeave::snap) ?: 0,
             jumuahSession = JumuahSession.of(jumuahSession) ?: JumuahSession.FIRST,
             jumuahLeaveAlarm = jumuahLeaveAlarm ?: false,
+            funReminders = FunMode.of(funReminders) ?: FunMode.SURPRISE,
             fastLog = fasts,
             tarawihLog = p.tarawihLog + tarawihLog.orEmpty().filter { DAY.matches(it) },
             quranLog = p.quranLog + quranLog.orEmpty().filter { DAY.matches(it) },
@@ -339,6 +341,7 @@ data class MovedSettings(
                 jumuahReminderMinutes = changed(p.jumuahReminderMinutes, d.jumuahReminderMinutes),
                 jumuahSession = changed(p.jumuahSession, d.jumuahSession)?.raw,
                 jumuahLeaveAlarm = changed(p.jumuahLeaveAlarm, d.jumuahLeaveAlarm),
+                funReminders = changed(p.funReminders, d.funReminders)?.raw,
                 fastLog = p.fastLog.takeIf { it.isNotEmpty() }?.mapValues { it.value.name.lowercase() }?.toSortedMap(),
                 tarawihLog = p.tarawihLog.takeIf { it.isNotEmpty() }?.sorted(),
                 quranLog = p.quranLog.takeIf { it.isNotEmpty() }?.sorted(),

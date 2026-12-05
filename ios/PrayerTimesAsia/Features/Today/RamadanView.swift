@@ -169,7 +169,10 @@ struct SeasonCard: View {
             }
             if s.nuzulQuran { note("book", t(.nuzulQuran)) }
 
-            HStack(spacing: 6) {
+            // At bigger text the chips stack so a word like Tarawih is never split in the middle.
+            let chipLayout = typeSize >= .xLarge || typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+            chipLayout {
                 chip(mark == .fasted ? t(.fastingToday) : mark.map(t.mark) ?? t(.fastingToday),
                      icon: mark == .fasted ? "checkmark" : "fork.knife", on: mark == .fasted) {
                     model.setFast(key, mark == .fasted ? nil : .fasted)

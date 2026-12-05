@@ -114,3 +114,91 @@ export function ramadanPickLocked(phase: 'none' | 'syaaban' | 'ramadan' | 'raya'
   if (phase === 'ramadan') return (ramadanDay ?? RAMADAN_PICK_LOCK_NIGHT) >= RAMADAN_PICK_LOCK_NIGHT - 1
   return true
 }
+
+// MARK: Fair calendar (count starts on install day). Same rules as ios/PrayerTimesAsia/Core/Rugs.swift.
+
+/** Days a person can still tick or fix: today and the 2 before. */
+export const EDIT_WINDOW_DAYS = 3
+
+/**
+ * Holy-site Ramadan rugs (Makkah, Madinah, Rawdah) can be previewed any time. Earning them is for the Ramadan
+ * special only, and stays off until the owner says so.
+ */
+export const RAMADAN_EARNING_ENABLED = false
+
+export type DayState = 'beforeStart' | 'open' | 'closed' | 'future'
+
+const addToKey = (key: string, days: number): string => {
+  const [y, m, d] = key.split('-').map(Number)
+  const t = new Date(Date.UTC(y, m - 1, d + days))
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`
+}
+
+/** Where a day sits in the fair calendar. Keys are "yyyy-MM-dd", so text order is date order. */
+export function dayState(key: string, today: string, start: string | null | undefined): DayState {
+  if (key > today) return 'future'
+  if (start && key < start) return 'beforeStart'
+  return key >= addToKey(today, -(EDIT_WINDOW_DAYS - 1)) ? 'open' : 'closed'
+}
+
+/** The clock's day, but never earlier than a day already seen (at most a day ahead of the clock, so one wrong clock cannot lock days). */
+export function effectiveToday(clock: string, lastSeen: string | null | undefined): string {
+  if (!lastSeen || lastSeen > addToKey(clock, 1)) return clock
+  return lastSeen > clock ? lastSeen : clock
+}
+
+/** The latest day seen to keep: never more than a day ahead of the clock. */
+export function nextLastSeen(clock: string, lastSeen: string | null | undefined): string {
+  if (!lastSeen || lastSeen > addToKey(clock, 1)) return clock
+  return lastSeen > clock ? lastSeen : clock
+}
+
+/** First day of the count: the first tick already made, or today for a new person. */
+export function startDay(existingKeys: string[], today: string): string {
+  const first = [...existingKeys].sort()[0]
+  return first && first < today ? first : today
+}
+
+/** One day's threads after the cap of 5 (only from `from`; earlier days keep what they wove). */
+export function cappedThreads(raw: number, day: string, from: string | null | undefined): number {
+  return from && day >= from ? Math.min(THREADS_PER_DAY, raw) : raw
+}
+
+/** Can a rest day be set on this day: inside the window or from today on. */
+export const canSetRest = (state: DayState): boolean => state === 'open'
+
+// MARK: Choosing the next rug
+
+/** The rug at a position: the person's own choice first, then the usual order skipping rugs already chosen. */
+export function rugAtChosen(index: number, order: RugInfo[], chosen: string[], all: RugInfo[]): RugInfo | null {
+  if (index < chosen.length) { const r = all.find((x) => x.id === chosen[index]); if (r) return r }
+  if (!order.length) return null
+  if (!chosen.length) return order[index % order.length]
+  const used = new Set(chosen.slice(0, index))
+  const rest = order.filter((r) => !used.has(r.id))
+  const slot = Math.max(0, index - chosen.length)
+  return rest.length ? rest[slot % rest.length] : order[index % order.length]
+}
+
+/** Home country rugs are open. Finishing one home country rug opens every country. A country with no rugs is all open. */
+export function isRugOpen(rug: RugInfo, home: string | null | undefined, finished: RugInfo[], order: RugInfo[]): boolean {
+  const cc = (home ?? '').toUpperCase()
+  if (!order.some((r) => r.country === cc)) return true
+  if (finished.some((r) => r.country === cc)) return true
+  return rug.country === cc
+}
+
+/** New choices after picking `pick` for position `index`. Earlier positions are frozen as they are now. */
+export function chooseRugAt(pick: string, index: number, order: RugInfo[], chosen: string[], all: RugInfo[]): string[] {
+  const out: string[] = []
+  for (let i = 0; i < index; i++) { const r = rugAtChosen(i, order, chosen, all); if (r) out.push(r.id) }
+  out.push(pick)
+  return out
+}
+
+/** A random open rug that is not finished and not weaving now. Null when nothing is left. */
+export function surpriseRug(open: RugInfo[], finished: RugInfo[], current: RugInfo | null, pick: (n: number) => number): RugInfo | null {
+  const done = new Set(finished.map((r) => r.id))
+  const pool = open.filter((r) => !done.has(r.id) && r.id !== current?.id)
+  return pool.length ? pool[Math.min(Math.max(0, pick(pool.length)), pool.length - 1)] : null
+}

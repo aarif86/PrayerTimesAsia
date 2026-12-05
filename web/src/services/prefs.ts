@@ -1,4 +1,5 @@
 import { unifyAlerts } from '../core/alertMode'
+import { FUN_MODES, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
 import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../core/jumuahLeave'
 import { TARAWIH_RAKAAT } from '../core/tarawih'
@@ -106,6 +107,16 @@ export interface Preferences {
   ramadanPicks: Record<string, string>
   /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
   ramadanEarned: Record<string, string>
+  /** Fair calendar: the day the count starts ("yyyy-MM-dd"), "" until the tracker is first used. See core/rugs.ts. */
+  trackerStart: string
+  /** The latest day the clock has shown the tracker, so a clock set back cannot reopen closed days. "" until set. */
+  trackerLastSeen: string
+  /** From this day on a day weaves at most 5 threads in all. Earlier days keep what they wove. "" until set. */
+  fairFrom: string
+  /** Earlier prayers made up on a day with "Made up today", by day. */
+  madeUpToday: Record<string, number>
+  /** Rugs the person picked to weave, in order, by id. Empty until the first pick. */
+  rugChosen: string[]
   /** Share cards for happy moments (rug finished, Ramadan rug, 30 and 100 days), by moment. See core/shareNudge.ts. */
   shareNudges: Record<string, ShareNudge>
   /** When a share card was last put in front of the person (ms). */
@@ -192,6 +203,8 @@ export interface Preferences {
   showHadith: boolean
   /** One hadith line under prayer alerts and the Subuh alarm. */
   hadithInAlerts: boolean
+  /** Fun reminder lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme. */
+  funReminders: FunMode
   /** Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back. */
   hiddenHadith: string[]
   /** Separate days the app was opened, for the one gentle "note to the makers" card. */
@@ -253,6 +266,11 @@ export const DEFAULT_PREFS: Preferences = {
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
+  trackerStart: '',
+  trackerLastSeen: '',
+  fairFrom: '',
+  madeUpToday: {},
+  rugChosen: [],
   shareNudges: {},
   shareLastPromptAt: 0,
   shareSuggestions: true,
@@ -303,6 +321,7 @@ export const DEFAULT_PREFS: Preferences = {
   jumuahLeaveAlarm: false,
   showHadith: true,
   hadithInAlerts: true,
+  funReminders: 'surprise',
   hiddenHadith: [],
   openDayCount: 0,
   lastOpenDay: '',
@@ -383,6 +402,7 @@ export function decodePreferences(raw: unknown): Preferences {
   for (const k of ['quietFrom', 'quietTo'] as const) if (!Number.isInteger(out[k]) || out[k] < 0 || out[k] >= 1440) out[k] = DEFAULT_PREFS[k]
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
+  if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).

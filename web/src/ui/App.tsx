@@ -32,6 +32,7 @@ const FalakExpertSheet = later(() => import('./Falak').then((m) => m.FalakExpert
 const ShadowStepsSheet = later(() => import('./FalakShadow').then((m) => m.ShadowStepsSheet))
 const ShadowCamera = later(() => import('./FalakShadow').then((m) => m.ShadowCamera))
 const TrackerSheet = later(() => import('./Tracker').then((m) => m.TrackerSheet))
+const TrackerDaySheet = later(() => import('./Tracker').then((m) => m.TrackerDaySheet))
 const LogPrayerSheet = later(() => import('./LogSheets').then((m) => m.LogPrayerSheet))
 const CatchUpSheet = later(() => import('./LogSheets').then((m) => m.CatchUpSheet))
 const MasjidLinkSheet = later(() => import('./MyMasjid').then((m) => m.MasjidLinkSheet))
@@ -224,6 +225,7 @@ export function App() {
       {sheet?.kind === 'tracker' && <TrackerSheet />}
       {sheet?.kind === 'log-prayer' && <LogPrayerSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'log-catchup' && <CatchUpSheet />}
+      {sheet?.kind === 'tracker-day' && <TrackerDaySheet dayKey={sheet.key} />}
       {sheet?.kind === 'sunnah' && <SunnahSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'ramadan' && <RamadanSheet />}
       {sheet?.kind === 'wakeup' && <WakeUpSheet start={sheet.prayer} view={sheet.view} />}
