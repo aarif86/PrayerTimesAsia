@@ -71,6 +71,10 @@ enum AppWords {
         let single = (args["n"].map { "\($0)" } == "1") ? words[key + "_one"] : nil
         var line = single ?? words[key] ?? enLines[key] ?? ""
         for (name, value) in args { line = line.replacingOccurrences(of: "{\(name)}", with: "\(value)") }
+        // The app has no ar or ur localization of its own, so iOS reads every line left to right
+        // unless told otherwise: "6س 18د" came out as minutes first. A right to left mark at the
+        // start makes Arabic and Urdu lines read from the right, numbers and English names included.
+        if lang.isRightToLeft && !line.isEmpty { line = "\u{200F}" + line }
         return line
     }
 

@@ -90,6 +90,9 @@ final class AppWordsTests: XCTestCase {
         XCTAssertEqual(AppLang.fr.content, .en)
         XCTAssertEqual(AppLang.ms.content, .ms)
         XCTAssertEqual(AppLanguageChoice.allCases.count, AppLang.allCases.count)
+        // Arabic and Urdu lines start with a right to left mark, so "6س 18د" reads hours first.
+        XCTAssertTrue(AppWords.text("phone.unit.h", .ar).hasPrefix("\u{200F}"))
+        XCTAssertFalse(AppWords.text("phone.unit.h", .fr).hasPrefix("\u{200F}"))
         XCTAssertEqual(AppLanguageChoice(rawValue: "tr")?.lang, .tr)
     }
 
