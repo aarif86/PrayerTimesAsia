@@ -91,8 +91,11 @@ jobs:
       - name: Unit tests
         run: |
           set -o pipefail
-          # Boot the Simulator first: a cold Simulator sometimes fails the first app launch
-          # with "No such process" before the tests start.
+          # Start from a clean Simulator: the last run's pictures leave the app's saved language
+          # behind (French, big text), which the unit tests then read. Boot it first too, as a
+          # cold Simulator sometimes fails the first app launch with "No such process".
+          xcrun simctl shutdown "${{ steps.sim.outputs.udid }}" || true
+          xcrun simctl erase "${{ steps.sim.outputs.udid }}"
           xcrun simctl boot "${{ steps.sim.outputs.udid }}" || true
           xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
           xcodebuild test \
