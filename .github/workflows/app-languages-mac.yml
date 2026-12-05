@@ -1,0 +1,219 @@
+name: App languages check (rented Mac, unsigned)
+
+# Checks the iPhone app in the five new app languages (Arabic, Urdu, Bangla,
+# Turkish, French) on the rented MacRun Mac: runs the unit tests, then takes
+# about 60 Simulator pictures per language, including right to left (Arabic,
+# Urdu) and big text. Pictures go to the `screenshots-app-languages` branch and
+# the run's artifact.
+#
+# Unsigned build, no secrets, nothing uploaded to Apple, so no Apple keys ever
+# reach the rented Mac. The Mac only gets a read-only token; the pictures are
+# published by a second job on GitHub's own Linux machine. Runs on pushes to the app languages branch, or by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label (the rented Mac, or macos-26 for GitHub's own Mac)"
+        required: true
+        default: "macrun-unit-17"
+  push:
+    branches: ['claude/project-thread-upm6tc']
+    paths: ['ios/**', 'data/app-words/**', '.github/workflows/app-languages-mac.yml']
+
+concurrency:
+  group: app-languages-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  languages:
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
+    defaults:
+      run:
+        working-directory: ios
+    permissions:
+      contents: read    # the rented Mac gets a read-only token; publishing happens on GitHub below
+    timeout-minutes: 120
+    steps:
+      - name: Note start time
+        working-directory: .
+        run: echo "STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode (GitHub Mac)
+        if: runner.environment == 'github-hosted'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Select Xcode (rented Mac)
+        if: runner.environment != 'github-hosted'
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "Using $XC"
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Check the word lists are up to date
+        working-directory: .
+        run: |
+          python3 tools/check_app_words.py
+          python3 tools/build_ios_words.py --check
+
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Pick an iPhone Simulator
+        id: sim
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devs = [d for rt, ds in json.load(sys.stdin)["devices"].items() if "iOS" in rt for d in ds if d.get("isAvailable")]
+          phones = [d for d in devs if d["name"].startswith("iPhone")]
+          pro = [d for d in phones if "Pro" in d["name"] and "Max" not in d["name"]] or phones
+          print(pro[-1]["udid"] if pro else "")')
+          if [ -z "$UDID" ]; then xcrun simctl list devices available; exit 1; fi
+          xcrun simctl list devices | grep "$UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      # The accessibility audit runs in ci.yml on Xcode 26. Xcode 27 is stricter and flags
+      # the English Journey and Wake up screens, which is its own job, not this check.
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          # Boot the Simulator first: a cold Simulator sometimes fails the first app launch
+          # with "No such process" before the tests start.
+          xcrun simctl boot "${{ steps.sim.outputs.udid }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+          xcodebuild test \
+            -project PrayerTimesAsia.xcodeproj \
+            -scheme PrayerTimesAsia \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/dd \
+            -only-testing:PrayerTimesAsiaTests \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 200
+
+      - name: Pictures in each new language
+        run: |
+          set -euo pipefail
+          UDID="${{ steps.sim.outputs.udid }}"
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          shot() { # $1 = file name, rest = launch arguments
+            local name=$1; shift
+            xcrun simctl terminate "$UDID" com.prayertimesasia.app || true
+            xcrun simctl launch "$UDID" com.prayertimesasia.app "$@" >/dev/null
+            sleep "${WAIT:-5}"
+            xcrun simctl io "$UDID" screenshot "shots/$name.png" >/dev/null 2>&1
+          }
+          for w in ar ur bn tr fr; do
+            L="-words-$w"
+            mkdir -p "shots/$w"
+            # Every look on the Prayer screen, dark and light.
+            for look in centre sunpath bands simple gold; do
+              shot "$w/01-today-$look-dark" -demo $L -$look -tab today
+              shot "$w/02-today-$look-light" -demo $L -$look -light -tab today
+            done
+            shot "$w/03-today-more" -demo $L -centre -tab today -more
+            shot "$w/03b-today-sunnah" -demo $L -centre -tab today -more -sunnah-done -light
+            shot "$w/03c-today-wake-chip" -demo $L -centre -tab today -wake
+            shot "$w/03d-today-welcome" -demo $L -tab today -arrival
+            shot "$w/04-travel-hanoi" -demo-travel $L -tab today
+            shot "$w/04b-visitor-kl" -demo-visitor $L -tab today
+            shot "$w/05-journey" -demo-travel $L -tab journey
+            shot "$w/06-qibla" -demo $L -tab qibla
+            shot "$w/06b-qibla-aligned" -demo $L -tab qibla -aligned
+            shot "$w/07-falak" -demo $L -tab falak
+            WAIT=9 shot "$w/08-masjid" -demo $L -tab nearby
+            WAIT=9 shot "$w/08b-masjid-yours" -demo $L -tab nearby -masjid -eid-sample
+            WAIT=9 shot "$w/08c-masjid-friday" -demo $L -tab nearby -friday -light
+            shot "$w/09-settings" -demo $L -tab settings
+            shot "$w/09b-settings-end" -demo $L -tab settings -settings-end
+            shot "$w/10-alerts" -demo $L -centre -tab wakeup -wake -quiet-subuh
+            shot "$w/10b-alerts-sheet" -demo $L -centre -tab wakeup -wake -quiet-subuh -alerts-sheet
+            shot "$w/10c-friday-row" -demo $L -centre -tab wakeup -wake -alerts-friday-row
+            shot "$w/10d-alerts-ramadan" -demo $L -centre -tab wakeup -season ramadan
+            for g in 0 100 101 103 104 105; do
+              shot "$w/11-guide-$g" -demo $L -centre -tab wakeup -wake-subuh -quiet-subuh -alerts-guide $g
+            done
+            shot "$w/11b-guide-plan" -demo $L -centre -tab wakeup -wake-subuh -quiet-subuh -alerts-plan
+            shot "$w/12-ramadan" -demo $L -season ramadan -tab today -centre
+            WAIT=9 shot "$w/13-widgets" -demo $L -widget-preview
+            # Big text: the screens with the longest lines.
+            for look in centre bands simple; do
+              shot "$w/20-big-today-$look" -demo $L -$look -largetext -tab today
+            done
+            shot "$w/21-big-travel" -demo-travel $L -largetext -tab today -wake
+            shot "$w/22-big-settings" -demo $L -largetext -tab settings
+            shot "$w/23-big-alerts" -demo $L -centre -largetext -tab wakeup -wake -quiet-subuh
+            shot "$w/23b-big-friday-row" -demo $L -centre -largetext -tab wakeup -wake -alerts-friday-row
+            shot "$w/24-big-guide-101" -demo $L -simple -largetext -tab wakeup -wake-subuh -alerts-guide 101
+            shot "$w/24b-big-guide-104" -demo $L -simple -largetext -tab wakeup -alerts-guide 104
+            shot "$w/25-big-qibla" -demo $L -largetext -tab qibla
+            shot "$w/26-big-falak" -demo $L -largetext -tab falak
+            WAIT=9 shot "$w/27-big-masjid" -demo $L -largetext -tab nearby
+            shot "$w/28-big-journey" -demo-travel $L -largetext -tab journey
+            echo "$w: $(ls shots/$w | wc -l | tr -d ' ') pictures"
+          done
+          xcrun simctl shutdown "$UDID" || true
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-languages-pictures
+          path: ios/shots
+          if-no-files-found: ignore
+
+      - name: Tidy the rented Mac
+        if: always() && runner.environment != 'github-hosted'
+        run: rm -rf build shots
+
+      - name: Show how long it took
+        if: always()
+        working-directory: .
+        run: |
+          secs=$(( $(date +%s) - STARTED_AT ))
+          echo "Runner: ${{ inputs.runner || 'macrun-unit-17' }}. Started to finished: $((secs/60)) min $((secs%60)) s" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: languages
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only to publish pictures to the `screenshots-app-languages` branch
+    steps:
+      - name: Get the pictures
+        id: get
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: app-languages-pictures
+          path: shots
+
+      - name: Publish the screenshots-app-languages branch
+        if: steps.get.outcome == 'success'
+        run: |
+          set -euo pipefail
+          [ -d shots ] || exit 0
+          cd shots
+          git init -q -b screenshots-app-languages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "App language pictures for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" screenshots-app-languages
