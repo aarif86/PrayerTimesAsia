@@ -52,6 +52,15 @@ class MoveSettingsTest {
         assertTrue(MovedSettings().appliedTo(Preferences()).notificationsEnabled)
     }
 
+    @Test fun funRemindersChoiceMoves() {
+        val code = MovedSettings.from(Preferences(funReminders = FunMode.RHYME))
+        assertEquals("rhyme", code.funReminders)
+        assertEquals(FunMode.RHYME, code.appliedTo(Preferences()).funReminders)
+        // The default is not sent, so a code without it gives Surprise me.
+        assertNull(MovedSettings.from(Preferences()).funReminders)
+        assertEquals(FunMode.SURPRISE, MovedSettings().appliedTo(Preferences()).funReminders)
+    }
+
     @Test fun roundTrip() {
         val moved = cases[1].settings
         val prefs = moved.appliedTo(Preferences())

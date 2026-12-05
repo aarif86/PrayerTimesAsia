@@ -136,12 +136,12 @@ object AlarmScheduler {
                     }
                     if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time)) {
                         out += Alert(id, NotifyWords.line(r.appLang, "notify.iftarName", "name" to name, "time" to r.formatted(time)),
-                            (if (p.funReminders != FunMode.SURPRISE) null else FunLines.line(p.funReminders, r.appLang, prayer, false, true, r.hijriOf(time).day, day.year, day.month, day.day, name))
+                            (if (p.funReminders != FunMode.SURPRISE || !r.isRamadanConfirmed(time)) null else FunLines.line(p.funReminders, r.appLang, prayer, false, true, r.hijriOf(time).day, day.year, day.month, day.day, name))
                                 ?: NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
                             silent = r.isSilent(time, prayer))
                         continue
                     }
-                    out += Alert(id, "$name · ${r.formatted(time)}", FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanDay(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
+                    out += Alert(id, "$name · ${r.formatted(time)}", FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
                         ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }

@@ -216,11 +216,11 @@ export function upcomingAlerts(now: number): Alert[] {
         continue
       }
       if (prayer === 'maghrib' && store.isRamadanDay(time)) {
-        const fun = prefs.funReminders !== 'surprise' ? null : funLine(prefs.funReminders, store.appLang, prayer, false, true, store.hijriOf(time).day, day.year, day.month, day.day, name)
+        const fun = prefs.funReminders !== 'surprise' || !store.isRamadanConfirmed(time) ? null : funLine(prefs.funReminders, store.appLang, prayer, false, true, store.hijriOf(time).day, day.year, day.month, day.day, name)
         out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body: fun ?? tr('notify.breakFast'), at: time, prayer, silent })
         continue
       }
-      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanDay(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name), at: time, prayer, silent })
+      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name), at: time, prayer, silent })
     }
   }
   return [...out, ...wake].filter((a) => a.at > now).sort((a, b) => a.at - b.at)
