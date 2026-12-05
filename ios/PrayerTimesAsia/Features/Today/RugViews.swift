@@ -142,8 +142,11 @@ struct RugViewing: Identifiable {
 }
 
 struct RugSections: View {
+    /// The tracker home shows one small card; the collection and Ramadan pick live on their own page.
+    enum Mode { case card, collection }
     @Environment(AppModel.self) private var model
     @Binding var viewing: RugViewing?
+    var mode: Mode = .card
 
     private var ownDrawing: String { W("rug.ownDrawing") }
 
@@ -158,10 +161,36 @@ struct RugSections: View {
             specials.first { $0.id == entry.value }.map { EarnedRug(year: entry.key, rug: $0) }
         }
         Group {
-            if let current { weavingNow(current, progress) }
-            chooseNext(current: current, done: done)
-            ramadanSection(specials)
-            collection(done: done, won: won, progress: progress)
+            if mode == .card {
+                if let current {
+                    Section {
+                        HStack(spacing: 14) {
+                            Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
+                                RugImage(rug: current, fraction: progress.fraction, edge: true).frame(width: 56)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(W("rug.tapToSee"))
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(current.name).font(.headline)
+                                Text(W("tracker.rugThreads", ["done": Int((progress.fraction * Double(Rugs.threadsPerRug)).rounded()), "total": Rugs.threadsPerRug]))
+                                    .font(.caption).foregroundStyle(.secondary)
+                                ProgressView(value: progress.fraction).tint(Theme.accent)
+                                    .accessibilityLabel(W("rug.progressLabel"))
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                        Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
+                            Text(W("tracker.seeShareRug")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered).tint(Theme.accent)
+                    }
+                }
+            } else {
+                if let current { weavingNow(current, progress) }
+                chooseNext(current: current, done: done)
+                ramadanSection(specials)
+                collection(done: done, won: won, progress: progress)
+            }
         }
         // On the last day of Ramadan the rug is unlocked as the tracker opens, and again when a tick makes it count.
         .task(id: model.ramadanRug) { model.settleRamadanRug() }

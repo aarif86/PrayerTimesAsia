@@ -2132,5 +2132,18 @@
   "rug.ramadanPreviewNote": "Lukisan kami sendiri. Ketik satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.",
   "rug.ownDrawing": "Lukisan kami sendiri. Tiada kaitan dengan atau sokongan daripada tempat yang ditunjukkan.",
   "rug.privateNote": "Tiada apa keluar dari telefon anda melainkan anda ketik Kongsi.",
-  "cal.undo": "Batalkan satu"
+  "cal.undo": "Batalkan satu",
+  "tracker.tickHint": "Ketik untuk tanda. Tekan lama untuk qada.",
+  "tracker.forgot": "Terlupa tanda? Ketik mana-mana hari.",
+  "tracker.myRugs": "Sejadah saya",
+  "tracker.restDays": "Hari uzur (haid, nifas)",
+  "tracker.howItWorks": "Cara ia berfungsi",
+  "tracker.rugThreads": "{done} daripada {total} benang",
+  "tracker.rugsOf": "{n} daripada {total}",
+  "tracker.restThisDay": "Tandakan sebagai hari uzur",
+  "tracker.restThisDayUndo": "Batalkan hari uzur",
+  "tracker.seeShareRug": "Lihat dan kongsi sejadah saya",
+  "tracker.dayNote": "Ketik untuk tepat waktu. Tekan lama untuk qada. Streak dan sejadah dikemas kini serta-merta. Benang sejadah tidak akan diambil semula.",
+  "tracker.openDayHint": "Membuka hari ini supaya anda boleh menanda solatnya",
+  "tracker.pausedShort": "Berehat. Streak anda menunggu."
 }

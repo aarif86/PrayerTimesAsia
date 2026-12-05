@@ -2136,6 +2136,19 @@ extension AppWords {
         "rug.ownDrawing": "Our own drawing. Not affiliated with or endorsed by the places shown.",
         "rug.privateNote": "Nothing leaves your phone unless you tap Share.",
         "cal.undo": "Take one back",
+        "tracker.tickHint": "Tap to tick. Hold for made up.",
+        "tracker.forgot": "Forgot to tick? Tap any day.",
+        "tracker.myRugs": "My rugs",
+        "tracker.restDays": "Rest days (haid, nifas)",
+        "tracker.howItWorks": "How it works",
+        "tracker.rugThreads": "{done} of {total} threads",
+        "tracker.rugsOf": "{n} of {total}",
+        "tracker.restThisDay": "Mark as a rest day",
+        "tracker.restThisDayUndo": "Take off the rest day",
+        "tracker.seeShareRug": "See and share my rug",
+        "tracker.dayNote": "Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.",
+        "tracker.openDayHint": "Opens this day so you can tick its prayers",
+        "tracker.pausedShort": "Resting. Your streak waits for you.",
     ]
 
     static let msLines: [String: String] = [
@@ -4273,6 +4286,19 @@ extension AppWords {
         "rug.ownDrawing": "Lukisan kami sendiri. Tiada kaitan dengan atau sokongan daripada tempat yang ditunjukkan.",
         "rug.privateNote": "Tiada apa keluar dari telefon anda melainkan anda ketik Kongsi.",
         "cal.undo": "Batalkan satu",
+        "tracker.tickHint": "Ketik untuk tanda. Tekan lama untuk qada.",
+        "tracker.forgot": "Terlupa tanda? Ketik mana-mana hari.",
+        "tracker.myRugs": "Sejadah saya",
+        "tracker.restDays": "Hari uzur (haid, nifas)",
+        "tracker.howItWorks": "Cara ia berfungsi",
+        "tracker.rugThreads": "{done} daripada {total} benang",
+        "tracker.rugsOf": "{n} daripada {total}",
+        "tracker.restThisDay": "Tandakan sebagai hari uzur",
+        "tracker.restThisDayUndo": "Batalkan hari uzur",
+        "tracker.seeShareRug": "Lihat dan kongsi sejadah saya",
+        "tracker.dayNote": "Ketik untuk tepat waktu. Tekan lama untuk qada. Streak dan sejadah dikemas kini serta-merta. Benang sejadah tidak akan diambil semula.",
+        "tracker.openDayHint": "Membuka hari ini supaya anda boleh menanda solatnya",
+        "tracker.pausedShort": "Berehat. Streak anda menunggu.",
     ]
 
     static let idLines: [String: String] = [
@@ -6410,5 +6436,18 @@ extension AppWords {
         "rug.ownDrawing": "Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.",
         "rug.privateNote": "Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.",
         "cal.undo": "Batalkan satu",
+        "tracker.tickHint": "Ketuk untuk centang. Tahan untuk qadha.",
+        "tracker.forgot": "Lupa mencentang? Ketuk hari mana saja.",
+        "tracker.myRugs": "Sajadah saya",
+        "tracker.restDays": "Hari uzur (haid, nifas)",
+        "tracker.howItWorks": "Cara kerjanya",
+        "tracker.rugThreads": "{done} dari {total} benang",
+        "tracker.rugsOf": "{n} dari {total}",
+        "tracker.restThisDay": "Tandai sebagai hari uzur",
+        "tracker.restThisDayUndo": "Batalkan hari uzur",
+        "tracker.seeShareRug": "Lihat dan bagikan sajadah saya",
+        "tracker.dayNote": "Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.",
+        "tracker.openDayHint": "Membuka hari ini agar Anda bisa mencentang salatnya",
+        "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu.",
     ]
 }

@@ -2135,4 +2135,17 @@
     <string name="rug_ownDrawing" formatted="false">Our own drawing. Not affiliated with or endorsed by the places shown.</string>
     <string name="rug_privateNote" formatted="false">Nothing leaves your phone unless you tap Share.</string>
     <string name="cal_undo" formatted="false">Take one back</string>
+    <string name="tracker_tickHint" formatted="false">Tap to tick. Hold for made up.</string>
+    <string name="tracker_forgot" formatted="false">Forgot to tick? Tap any day.</string>
+    <string name="tracker_myRugs" formatted="false">My rugs</string>
+    <string name="tracker_restDays" formatted="false">Rest days (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">How it works</string>
+    <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
+    <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Mark as a rest day</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Take off the rest day</string>
+    <string name="tracker_seeShareRug" formatted="false">See and share my rug</string>
+    <string name="tracker_dayNote" formatted="false">Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.</string>
+    <string name="tracker_openDayHint" formatted="false">Opens this day so you can tick its prayers</string>
+    <string name="tracker_pausedShort" formatted="false">Resting. Your streak waits for you.</string>
 </resources>

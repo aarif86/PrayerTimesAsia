@@ -2132,5 +2132,18 @@
   "rug.ramadanPreviewNote": "Gambar kami sendiri. Ketuk satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.",
   "rug.ownDrawing": "Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.",
   "rug.privateNote": "Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.",
-  "cal.undo": "Batalkan satu"
+  "cal.undo": "Batalkan satu",
+  "tracker.tickHint": "Ketuk untuk centang. Tahan untuk qadha.",
+  "tracker.forgot": "Lupa mencentang? Ketuk hari mana saja.",
+  "tracker.myRugs": "Sajadah saya",
+  "tracker.restDays": "Hari uzur (haid, nifas)",
+  "tracker.howItWorks": "Cara kerjanya",
+  "tracker.rugThreads": "{done} dari {total} benang",
+  "tracker.rugsOf": "{n} dari {total}",
+  "tracker.restThisDay": "Tandai sebagai hari uzur",
+  "tracker.restThisDayUndo": "Batalkan hari uzur",
+  "tracker.seeShareRug": "Lihat dan bagikan sajadah saya",
+  "tracker.dayNote": "Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.",
+  "tracker.openDayHint": "Membuka hari ini agar Anda bisa mencentang salatnya",
+  "tracker.pausedShort": "Sedang istirahat. Streak Anda menunggu."
 }
