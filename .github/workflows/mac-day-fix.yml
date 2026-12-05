@@ -1,0 +1,22 @@
+name: Rented Mac build check (unsigned, no secrets)
+on:
+  push:
+    branches: [claude/fix-notification-tap-crash]
+    paths: ['.github/workflows/mac-day-fix.yml']
+jobs:
+  build:
+    if: github.repository == 'aarif86/PrayerTimesAsia'
+    runs-on: macrun-unit-17
+    timeout-minutes: 40
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: Build Release for iPhone Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -configuration Release \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "warning:.*(Actor|actor|isolat|Sendable)|error:|BUILD (SUCCEEDED|FAILED)" | head -40
