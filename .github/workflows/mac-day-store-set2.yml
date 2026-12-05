@@ -2,9 +2,6 @@ name: Rented Mac store picture set 2 (unsigned, no secrets)
 # TEST ONLY on the rented Mac. A fuller picture set for iPhone and iPad: five looks, light, widgets page, Ramadan, travel,
 # alerts, big text. Files only, nothing is uploaded anywhere.
 on:
-  push:
-    branches: [claude/project-thread-aa9sa2]
-    paths: ['.github/workflows/mac-day-store-set2.yml']
   workflow_dispatch:
 
 concurrency:
@@ -43,7 +40,6 @@ jobs:
           06-today-light|-demo -tab today -centre -light
           07-qibla|-demo -tab qibla -aligned
           08-falak|-demo -tab falak
-          09-masjid|-demo -masjid -tab nearby
           10-landed|-demo-travel -tab today
           11-journey|-demo-travel -tab journey
           12-ramadan|-demo -season ramadan -tab today -centre
