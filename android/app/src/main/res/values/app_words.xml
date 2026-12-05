@@ -2113,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
     <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
     <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
+    <string name="cal_startNote" formatted="false">Your count starts on {date}. You can still fix the last 3 days. Older days stay as they are.</string>
+    <string name="cal_beforeStart" formatted="false">Before you started</string>
+    <string name="cal_canFix" formatted="false">You can still fix</string>
+    <string name="cal_onTime" formatted="false">On time</string>
+    <string name="cal_tapHint" formatted="false">Tap to tick, tap again for made up</string>
+    <string name="cal_closedNote" formatted="false">This day is closed. Your ticks are kept. Prayed a missed one? Use Made up today below.</string>
+    <string name="cal_madeUpTitle" formatted="false">Prayed a missed one from an older day?</string>
+    <string name="cal_madeUpButton" formatted="false">Made up today</string>
+    <string name="cal_madeUpHelp" formatted="false">Added as a made up prayer today. It still counts toward today\'s rug, and a day can weave at most 5 threads. Nothing is shown as missed.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} made up today</string>
+    <string name="cal_restLimit" formatted="false">A rest day can be set for the last 3 days or from today on.</string>
+    <string name="rug_weavingNow" formatted="false">Weaving now</string>
+    <string name="rug_tapSeeFinished" formatted="false">Tap to see it finished</string>
+    <string name="rug_threadsOf" formatted="false">{n} of 150 threads</string>
+    <string name="rug_chooseNext" formatted="false">Choose what comes next</string>
+    <string name="rug_chooseHelp" formatted="false">Finish a rug from your home country and every country opens. Then pick your own, or let us surprise you.</string>
+    <string name="rug_chooseLater" formatted="false">Pick a rug and it comes after the one you are weaving now.</string>
+    <string name="rug_homeCountry" formatted="false">Your home country</string>
+    <string name="rug_finishToOpen" formatted="false">Finish a {country} rug to open</string>
+    <string name="rug_readyToWeave" formatted="false">Ready to weave</string>
+    <string name="rug_weaveNext" formatted="false">Weave this next</string>
+    <string name="rug_nextChosen" formatted="false">Weaving next</string>
+    <string name="rug_surprise" formatted="false">Surprise me with my next rug</string>
+    <string name="rug_lockedNote" formatted="false">This rug opens when you finish a rug from your home country. This is how it will look.</string>
+    <string name="rug_lockedLabel" formatted="false">Locked</string>
+    <string name="rug_collectionEmpty" formatted="false">Your first finished rug lands here</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Ramadan rugs</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Our own drawings. Tap one to see it. Earning them opens closer to Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Our own drawing. Not affiliated with or endorsed by the places shown.</string>
+    <string name="rug_privateNote" formatted="false">Nothing leaves your phone unless you tap Share.</string>
+    <string name="cal_undo" formatted="false">Take one back</string>
+    <string name="tracker_tickHint" formatted="false">Tap to tick. Hold for made up.</string>
+    <string name="tracker_forgot" formatted="false">Forgot to tick? Tap any day.</string>
+    <string name="tracker_myRugs" formatted="false">My rugs</string>
+    <string name="tracker_restDays" formatted="false">Rest days (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">How it works</string>
+    <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
+    <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Mark as a rest day</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Take off the rest day</string>
+    <string name="tracker_seeShareRug" formatted="false">See and share my rug</string>
+    <string name="tracker_dayNote" formatted="false">Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.</string>
+    <string name="tracker_openDayHint" formatted="false">Opens this day so you can tick its prayers</string>
+    <string name="tracker_pausedShort" formatted="false">Resting. Your streak waits for you.</string>
 </resources>

@@ -2113,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">میں ظہر پڑھوں گا</string>
     <string name="jumuah_zohorOnly" formatted="false">میں جمعہ کو ظہر پڑھتا ہوں</string>
     <string name="jumuah_zohorOnlySub" formatted="false">جمعہ کو نہ جمعہ کا پاپ اپ، نہ یاد دہانیاں، نہ الٹی گنتی۔</string>
+    <string name="cal_startNote" formatted="false">آپ کی گنتی {date} سے شروع ہوتی ہے۔ آپ آخری 3 دن ابھی درست کر سکتے ہیں۔ پرانے دن ویسے ہی رہتے ہیں۔</string>
+    <string name="cal_beforeStart" formatted="false">شروع کرنے سے پہلے</string>
+    <string name="cal_canFix" formatted="false">ابھی درست کر سکتے ہیں</string>
+    <string name="cal_onTime" formatted="false">وقت پر</string>
+    <string name="cal_tapHint" formatted="false">نشان لگانے کے لیے دبائیں، قضا کے لیے دوبارہ دبائیں</string>
+    <string name="cal_closedNote" formatted="false">یہ دن بند ہے۔ آپ کے نشان محفوظ ہیں۔ چھوٹی نماز پڑھ لی؟ نیچے آج قضا کی استعمال کریں۔</string>
+    <string name="cal_madeUpTitle" formatted="false">پرانے دن کی چھوٹی نماز پڑھ لی؟</string>
+    <string name="cal_madeUpButton" formatted="false">آج قضا کی</string>
+    <string name="cal_madeUpHelp" formatted="false">آج کی قضا نماز کے طور پر شامل۔ یہ آج کے قالین میں گنی جاتی ہے، اور ایک دن زیادہ سے زیادہ 5 دھاگے بُن سکتا ہے۔ کچھ بھی چھوٹا ہوا نہیں دکھایا جاتا۔</string>
+    <string name="cal_madeUpCount" formatted="false">آج {n} قضا</string>
+    <string name="cal_restLimit" formatted="false">آرام کا دن آخری 3 دنوں یا آج سے آگے کے لیے رکھا جا سکتا ہے۔</string>
+    <string name="rug_weavingNow" formatted="false">ابھی بُنا جا رہا ہے</string>
+    <string name="rug_tapSeeFinished" formatted="false">مکمل دیکھنے کے لیے دبائیں</string>
+    <string name="rug_threadsOf" formatted="false">150 میں سے {n} دھاگے</string>
+    <string name="rug_chooseNext" formatted="false">اگلا کیا ہو، چنیں</string>
+    <string name="rug_chooseHelp" formatted="false">اپنے ملک کا ایک قالین مکمل کریں اور سب ملک کھل جائیں گے۔ پھر خود چنیں، یا ہمیں حیران کرنے دیں۔</string>
+    <string name="rug_chooseLater" formatted="false">قالین چنیں، یہ ابھی والے کے بعد آئے گا۔</string>
+    <string name="rug_homeCountry" formatted="false">آپ کا ملک</string>
+    <string name="rug_finishToOpen" formatted="false">کھولنے کے لیے {country} کا قالین مکمل کریں</string>
+    <string name="rug_readyToWeave" formatted="false">بُننے کے لیے تیار</string>
+    <string name="rug_weaveNext" formatted="false">اسے اگلا بُنیں</string>
+    <string name="rug_nextChosen" formatted="false">اگلا یہی</string>
+    <string name="rug_surprise" formatted="false">مجھے اگلے قالین سے حیران کریں</string>
+    <string name="rug_lockedNote" formatted="false">یہ قالین تب کھلے گا جب آپ اپنے ملک کا قالین مکمل کریں گے۔ یہ ایسا دکھے گا۔</string>
+    <string name="rug_lockedLabel" formatted="false">بند</string>
+    <string name="rug_collectionEmpty" formatted="false">آپ کا پہلا مکمل قالین یہاں آئے گا</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">رمضان کے قالین</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">ہماری اپنی تصویریں۔ دیکھنے کے لیے کسی پر دبائیں۔ انہیں کمانا رمضان کے قریب کھلے گا۔</string>
+    <string name="rug_ownDrawing" formatted="false">ہماری اپنی تصویر۔ دکھائی گئی جگہوں سے کوئی تعلق یا تائید نہیں۔</string>
+    <string name="rug_privateNote" formatted="false">جب تک آپ شیئر نہ دبائیں، کچھ بھی فون سے باہر نہیں جاتا۔</string>
+    <string name="cal_undo" formatted="false">ایک واپس لیں</string>
+    <string name="tracker_tickHint" formatted="false">نشان کے لیے دبائیں۔ قضا کے لیے دبائے رکھیں۔</string>
+    <string name="tracker_forgot" formatted="false">نشان لگانا بھول گئے؟ کسی بھی دن پر دبائیں۔</string>
+    <string name="tracker_myRugs" formatted="false">میرے قالین</string>
+    <string name="tracker_restDays" formatted="false">آرام کے دن (حیض، نفاس)</string>
+    <string name="tracker_howItWorks" formatted="false">یہ کیسے کام کرتا ہے</string>
+    <string name="tracker_rugThreads" formatted="false">{total} میں سے {done} دھاگے</string>
+    <string name="tracker_rugsOf" formatted="false">{total} میں سے {n}</string>
+    <string name="tracker_restThisDay" formatted="false">آرام کا دن بنائیں</string>
+    <string name="tracker_restThisDayUndo" formatted="false">آرام کا دن ہٹائیں</string>
+    <string name="tracker_seeShareRug" formatted="false">میرا قالین دیکھیں اور شیئر کریں</string>
+    <string name="tracker_dayNote" formatted="false">وقت پر کے لیے دبائیں۔ قضا کے لیے دبائے رکھیں۔ آپ کا سلسلہ اور قالین فوراً بدلتے ہیں۔ قالین کا دھاگہ کبھی واپس نہیں لیا جاتا۔</string>
+    <string name="tracker_openDayHint" formatted="false">یہ دن کھولتا ہے تاکہ آپ اس کی نمازوں پر نشان لگا سکیں</string>
+    <string name="tracker_pausedShort" formatted="false">آرام۔ آپ کا سلسلہ آپ کا انتظار کر رہا ہے۔</string>
 </resources>

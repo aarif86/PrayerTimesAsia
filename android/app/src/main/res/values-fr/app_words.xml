@@ -2113,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">Je prierai Dhuhr</string>
     <string name="jumuah_zohorOnly" formatted="false">Je prie Dhuhr le vendredi</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Pas de fenêtre, de rappels ni de compte à rebours pour la prière du vendredi.</string>
+    <string name="cal_startNote" formatted="false">Votre compte commence le {date}. Vous pouvez encore corriger les 3 derniers jours. Les jours plus anciens restent tels quels.</string>
+    <string name="cal_beforeStart" formatted="false">Avant votre début</string>
+    <string name="cal_canFix" formatted="false">Encore modifiable</string>
+    <string name="cal_onTime" formatted="false">À l\'heure</string>
+    <string name="cal_tapHint" formatted="false">Touchez pour cocher, touchez encore pour rattrapée</string>
+    <string name="cal_closedNote" formatted="false">Ce jour est fermé. Vos coches sont gardées. Vous avez rattrapé une prière manquée ? Utilisez Rattrapée aujourd\'hui plus bas.</string>
+    <string name="cal_madeUpTitle" formatted="false">Vous avez rattrapé une prière d\'un jour plus ancien ?</string>
+    <string name="cal_madeUpButton" formatted="false">Rattrapée aujourd\'hui</string>
+    <string name="cal_madeUpHelp" formatted="false">Ajoutée comme prière rattrapée aujourd\'hui. Elle compte pour le tapis du jour, et un jour peut tisser 5 fils au plus. Rien n\'est affiché comme manqué.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} rattrapées aujourd\'hui</string>
+    <string name="cal_restLimit" formatted="false">Un jour de repos peut être posé sur les 3 derniers jours ou à partir d\'aujourd\'hui.</string>
+    <string name="rug_weavingNow" formatted="false">Tissage en cours</string>
+    <string name="rug_tapSeeFinished" formatted="false">Touchez pour le voir fini</string>
+    <string name="rug_threadsOf" formatted="false">{n} fils sur 150</string>
+    <string name="rug_chooseNext" formatted="false">Choisissez la suite</string>
+    <string name="rug_chooseHelp" formatted="false">Finissez un tapis de votre pays et tous les pays s\'ouvrent. Ensuite choisissez le vôtre, ou laissez nous vous surprendre.</string>
+    <string name="rug_chooseLater" formatted="false">Choisissez un tapis, il viendra après celui que vous tissez.</string>
+    <string name="rug_homeCountry" formatted="false">Votre pays</string>
+    <string name="rug_finishToOpen" formatted="false">Finissez un tapis de {country} pour l\'ouvrir</string>
+    <string name="rug_readyToWeave" formatted="false">Prêt à tisser</string>
+    <string name="rug_weaveNext" formatted="false">Tisser celui ci ensuite</string>
+    <string name="rug_nextChosen" formatted="false">Le prochain</string>
+    <string name="rug_surprise" formatted="false">Surprenez moi avec mon prochain tapis</string>
+    <string name="rug_lockedNote" formatted="false">Ce tapis s\'ouvre quand vous finissez un tapis de votre pays. Voici à quoi il ressemblera.</string>
+    <string name="rug_lockedLabel" formatted="false">Verrouillé</string>
+    <string name="rug_collectionEmpty" formatted="false">Votre premier tapis fini arrivera ici</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Tapis du Ramadan</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Nos propres dessins. Touchez en un pour le voir. Les gagner s\'ouvre à l\'approche du Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Notre propre dessin. Sans lien avec les lieux montrés ni approuvé par eux.</string>
+    <string name="rug_privateNote" formatted="false">Rien ne quitte votre téléphone sauf si vous touchez Partager.</string>
+    <string name="cal_undo" formatted="false">En retirer une</string>
+    <string name="tracker_tickHint" formatted="false">Touchez pour cocher. Maintenez pour rattrapée.</string>
+    <string name="tracker_forgot" formatted="false">Oublié de cocher ? Touchez n\'importe quel jour.</string>
+    <string name="tracker_myRugs" formatted="false">Mes tapis</string>
+    <string name="tracker_restDays" formatted="false">Jours de repos (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">Comment ça marche</string>
+    <string name="tracker_rugThreads" formatted="false">{done} fils sur {total}</string>
+    <string name="tracker_rugsOf" formatted="false">{n} sur {total}</string>
+    <string name="tracker_restThisDay" formatted="false">En faire un jour de repos</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Retirer le jour de repos</string>
+    <string name="tracker_seeShareRug" formatted="false">Voir et partager mon tapis</string>
+    <string name="tracker_dayNote" formatted="false">Touchez pour à l\'heure. Maintenez pour rattrapée. Votre série et votre tapis se mettent à jour aussitôt. Un fil n\'est jamais retiré du tapis.</string>
+    <string name="tracker_openDayHint" formatted="false">Ouvre ce jour pour cocher ses prières</string>
+    <string name="tracker_pausedShort" formatted="false">Au repos. Votre série vous attend.</string>
 </resources>

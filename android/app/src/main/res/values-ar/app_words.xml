@@ -2113,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">سأصلي الظهر</string>
     <string name="jumuah_zohorOnly" formatted="false">أصلي الظهر يوم الجمعة</string>
     <string name="jumuah_zohorOnlySub" formatted="false">لا نافذة للجمعة ولا تذكيرات ولا عد تنازلي يوم الجمعة.</string>
+    <string name="cal_startNote" formatted="false">يبدأ عدّك في {date}. ما زال بإمكانك تعديل آخر 3 أيام. الأيام الأقدم تبقى كما هي.</string>
+    <string name="cal_beforeStart" formatted="false">قبل أن تبدأ</string>
+    <string name="cal_canFix" formatted="false">ما زال بإمكانك التعديل</string>
+    <string name="cal_onTime" formatted="false">في وقتها</string>
+    <string name="cal_tapHint" formatted="false">اضغط للتأشير، واضغط مرة أخرى للقضاء</string>
+    <string name="cal_closedNote" formatted="false">هذا اليوم مغلق. علاماتك محفوظة. صلّيت صلاة فائتة؟ استخدم قضيت اليوم في الأسفل.</string>
+    <string name="cal_madeUpTitle" formatted="false">صلّيت صلاة فائتة من يوم أقدم؟</string>
+    <string name="cal_madeUpButton" formatted="false">قضيت اليوم</string>
+    <string name="cal_madeUpHelp" formatted="false">تُضاف كصلاة قضاء اليوم. وتُحسب ضمن سجادة اليوم، ويمكن لليوم أن ينسج 5 خيوط على الأكثر. لا يظهر شيء على أنه فائت.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} قضاء اليوم</string>
+    <string name="cal_restLimit" formatted="false">يمكن تحديد يوم الراحة لآخر 3 أيام أو من اليوم فصاعدًا.</string>
+    <string name="rug_weavingNow" formatted="false">تُنسج الآن</string>
+    <string name="rug_tapSeeFinished" formatted="false">اضغط لتراها مكتملة</string>
+    <string name="rug_threadsOf" formatted="false">{n} من 150 خيطًا</string>
+    <string name="rug_chooseNext" formatted="false">اختر ما يأتي بعدها</string>
+    <string name="rug_chooseHelp" formatted="false">أكمل سجادة من بلدك وتُفتح كل البلدان. ثم اختر بنفسك، أو دعنا نفاجئك.</string>
+    <string name="rug_chooseLater" formatted="false">اختر سجادة وستأتي بعد التي تنسجها الآن.</string>
+    <string name="rug_homeCountry" formatted="false">بلدك</string>
+    <string name="rug_finishToOpen" formatted="false">أكمل سجادة من {country} لتفتحها</string>
+    <string name="rug_readyToWeave" formatted="false">جاهزة للنسج</string>
+    <string name="rug_weaveNext" formatted="false">انسج هذه بعدها</string>
+    <string name="rug_nextChosen" formatted="false">التالية</string>
+    <string name="rug_surprise" formatted="false">فاجئني بسجادتي التالية</string>
+    <string name="rug_lockedNote" formatted="false">تُفتح هذه السجادة عندما تُكمل سجادة من بلدك. هكذا ستبدو.</string>
+    <string name="rug_lockedLabel" formatted="false">مقفلة</string>
+    <string name="rug_collectionEmpty" formatted="false">أول سجادة تُكملها تظهر هنا</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">سجاجيد رمضان</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">رسوماتنا الخاصة. اضغط على واحدة لتراها. يُفتح كسبها قرب رمضان.</string>
+    <string name="rug_ownDrawing" formatted="false">رسمنا الخاص. لا علاقة لنا بالأماكن المعروضة ولا تؤيدنا.</string>
+    <string name="rug_privateNote" formatted="false">لا يغادر شيء هاتفك إلا إذا ضغطت مشاركة.</string>
+    <string name="cal_undo" formatted="false">تراجع عن واحدة</string>
+    <string name="tracker_tickHint" formatted="false">اضغط للتأشير. اضغط مطولًا للقضاء.</string>
+    <string name="tracker_forgot" formatted="false">نسيت التأشير؟ اضغط على أي يوم.</string>
+    <string name="tracker_myRugs" formatted="false">سجاجيدي</string>
+    <string name="tracker_restDays" formatted="false">أيام الراحة (الحيض، النفاس)</string>
+    <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
+    <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
+    <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
+    <string name="tracker_restThisDay" formatted="false">اجعله يوم راحة</string>
+    <string name="tracker_restThisDayUndo" formatted="false">أزل يوم الراحة</string>
+    <string name="tracker_seeShareRug" formatted="false">شاهد سجادتي وشاركها</string>
+    <string name="tracker_dayNote" formatted="false">اضغط للصلاة في وقتها. اضغط مطولًا للقضاء. تتحدث سلسلتك وسجادتك فورًا. لا يُنزع خيط من السجادة أبدًا.</string>
+    <string name="tracker_openDayHint" formatted="false">يفتح هذا اليوم لتؤشر صلواته</string>
+    <string name="tracker_pausedShort" formatted="false">راحة. سلسلتك تنتظرك.</string>
 </resources>

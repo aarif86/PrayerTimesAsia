@@ -2113,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">Öğle namazını kılacağım</string>
     <string name="jumuah_zohorOnly" formatted="false">Cuma günleri öğle namazı kılarım</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Cuma günleri cuma açılır penceresi, hatırlatma veya geri sayım yok.</string>
+    <string name="cal_startNote" formatted="false">Sayımın {date} tarihinde başlıyor. Son 3 günü hâlâ düzeltebilirsin. Daha eski günler olduğu gibi kalır.</string>
+    <string name="cal_beforeStart" formatted="false">Başlamadan önce</string>
+    <string name="cal_canFix" formatted="false">Hâlâ düzeltebilirsin</string>
+    <string name="cal_onTime" formatted="false">Vaktinde</string>
+    <string name="cal_tapHint" formatted="false">İşaretlemek için dokun, kaza için tekrar dokun</string>
+    <string name="cal_closedNote" formatted="false">Bu gün kapandı. İşaretlerin saklı. Kaçırdığın bir namazı mı kıldın? Aşağıdaki Bugün kaza kıldım düğmesini kullan.</string>
+    <string name="cal_madeUpTitle" formatted="false">Eski bir günden kaçırdığın namazı mı kıldın?</string>
+    <string name="cal_madeUpButton" formatted="false">Bugün kaza kıldım</string>
+    <string name="cal_madeUpHelp" formatted="false">Bugün kılınan kaza namazı olarak eklendi. Bugünün halısına sayılır ve bir gün en fazla 5 ilmek dokuyabilir. Hiçbir şey kaçırılmış olarak gösterilmez.</string>
+    <string name="cal_madeUpCount" formatted="false">Bugün {n} kaza</string>
+    <string name="cal_restLimit" formatted="false">Dinlenme günü son 3 gün ya da bugünden sonrası için seçilebilir.</string>
+    <string name="rug_weavingNow" formatted="false">Şimdi dokunuyor</string>
+    <string name="rug_tapSeeFinished" formatted="false">Bitmiş hâlini görmek için dokun</string>
+    <string name="rug_threadsOf" formatted="false">150 ilmekten {n}</string>
+    <string name="rug_chooseNext" formatted="false">Sıradakini seç</string>
+    <string name="rug_chooseHelp" formatted="false">Kendi ülkenden bir halıyı bitir, tüm ülkeler açılsın. Sonra kendin seç ya da sürpriz yapmamıza izin ver.</string>
+    <string name="rug_chooseLater" formatted="false">Bir halı seç, şu an dokuduğundan sonra gelsin.</string>
+    <string name="rug_homeCountry" formatted="false">Senin ülken</string>
+    <string name="rug_finishToOpen" formatted="false">Açmak için bir {country} halısı bitir</string>
+    <string name="rug_readyToWeave" formatted="false">Dokumaya hazır</string>
+    <string name="rug_weaveNext" formatted="false">Bunu sonra doku</string>
+    <string name="rug_nextChosen" formatted="false">Sıradaki</string>
+    <string name="rug_surprise" formatted="false">Sıradaki halımla beni şaşırt</string>
+    <string name="rug_lockedNote" formatted="false">Bu halı, kendi ülkenden bir halıyı bitirdiğinde açılır. Böyle görünecek.</string>
+    <string name="rug_lockedLabel" formatted="false">Kilitli</string>
+    <string name="rug_collectionEmpty" formatted="false">Bitirdiğin ilk halı burada görünür</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Ramazan halıları</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Kendi çizimlerimiz. Görmek için birine dokun. Kazanmak Ramazana yakın açılır.</string>
+    <string name="rug_ownDrawing" formatted="false">Kendi çizimimiz. Gösterilen yerlerle bağlantılı değildir ve onlar tarafından desteklenmez.</string>
+    <string name="rug_privateNote" formatted="false">Paylaş düğmesine dokunmadıkça hiçbir şey telefonundan çıkmaz.</string>
+    <string name="cal_undo" formatted="false">Birini geri al</string>
+    <string name="tracker_tickHint" formatted="false">İşaretlemek için dokun. Kaza için basılı tut.</string>
+    <string name="tracker_forgot" formatted="false">İşaretlemeyi mi unuttun? Herhangi bir güne dokun.</string>
+    <string name="tracker_myRugs" formatted="false">Halılarım</string>
+    <string name="tracker_restDays" formatted="false">Dinlenme günleri (hayız, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">Nasıl çalışır</string>
+    <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
+    <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>
+    <string name="tracker_restThisDay" formatted="false">Dinlenme günü yap</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Dinlenme gününü kaldır</string>
+    <string name="tracker_seeShareRug" formatted="false">Halımı gör ve paylaş</string>
+    <string name="tracker_dayNote" formatted="false">Vaktinde için dokun. Kaza için basılı tut. Serin ve halın hemen güncellenir. Halıdan bir ilmek asla geri alınmaz.</string>
+    <string name="tracker_openDayHint" formatted="false">Bu günü açar, namazlarını işaretleyebilirsin</string>
+    <string name="tracker_pausedShort" formatted="false">Dinleniyorsun. Serin seni bekliyor.</string>
 </resources>

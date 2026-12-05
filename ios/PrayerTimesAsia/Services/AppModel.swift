@@ -75,6 +75,7 @@ final class AppModel {
                 Task { _ = await NotificationScheduler.requestPermission(); scheduleNotifications() }
             }
         }
+        ensureTrackerStart()
         if ProcessInfo.processInfo.arguments.contains("-masjid-link") { pendingMasjid = Self.demoMasjid }
         // Open on the last place GPS found, so the times show at once instead of
         // "Finding where you are" while the phone gets a fresh fix. The fresh fix
@@ -586,6 +587,7 @@ final class AppModel {
     /// Tap: ticked as prayed on time, or tap again to take the tick off (a made up tick goes too).
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
+        guard canEditDay(key) else { return }
         var set = prefs.prayedLog[key] ?? []
         var madeUp = prefs.madeUpLog[key] ?? []
         if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }
@@ -595,6 +597,7 @@ final class AppModel {
     /// Press and hold: ticked as made up (qada). Done again, it takes the tick off.
     func toggleMadeUp(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
+        guard canEditDay(key) else { return }
         var set = prefs.prayedLog[key] ?? []
         var madeUp = prefs.madeUpLog[key] ?? []
         if madeUp.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer); madeUp.insert(prayer) }
@@ -641,6 +644,85 @@ final class AppModel {
         (prefs.madeUpLog[key] ?? []).intersection(Prayer.obligatory).count
     }
 
+
+    // MARK: Fair calendar (Core/Rugs.swift)
+
+    /// Today for the tracker: the phone's clock, but never earlier than a day already seen, so setting the clock back
+    /// cannot reopen closed days.
+    var trackerToday: String { Rugs.effectiveToday(clock: dayKey(.now), lastSeen: prefs.trackerLastSeen) }
+
+    /// The phone's own calendar day, for the start of the count (the place may not be known yet at launch).
+    private var phoneDayKey: String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: .now)
+        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    }
+
+    /// Sets the first day of the count (install day for a new person, the first tick already made for an existing one),
+    /// the day the 5 threads a day cap starts, and remembers the latest day seen. Safe to call any time.
+    func ensureTrackerStart() {
+        let today = dayKey(.now)
+        var changed = false
+        if prefs.trackerStart == nil {
+            let keys = Array(prefs.prayedLog.keys) + Array(prefs.excusedDays) + Array(prefs.sunnahLog.keys)
+            prefs.trackerStart = Rugs.startDay(existingKeys: keys, today: min(today, phoneDayKey))
+            changed = true
+        }
+        if prefs.fairFrom == nil { prefs.fairFrom = min(today, phoneDayKey); changed = true }
+        // Remember the latest day seen, but only a day ahead of the clock at most, so one wrong clock cannot lock
+        // real days for good. A value far ahead of the clock is dropped.
+        let seen = Rugs.nextLastSeen(clock: today, lastSeen: prefs.trackerLastSeen)
+        if seen != prefs.trackerLastSeen { prefs.trackerLastSeen = seen; changed = true }
+        if changed { prefs.save() }
+    }
+
+    /// Where a day sits: before the count, open (today and the 2 before), closed, or in the future.
+    func fairState(_ key: String) -> Rugs.DayState {
+        let today = trackerToday
+        return Rugs.dayState(key, today: today, start: prefs.trackerStart.map { min($0, today) })
+    }
+
+    func canEditDay(_ key: String) -> Bool { fairState(key) == .open }
+
+    /// Tick or untick one prayer on a day in the window (the month page's day sheet). Made up keeps its own mark.
+    func setPrayer(_ prayer: Prayer, onKey key: String, prayed: Bool, madeUp: Bool = false) {
+        guard canEditDay(key) else { return }
+        var set = prefs.prayedLog[key] ?? []
+        var made = prefs.madeUpLog[key] ?? []
+        if prayed { set.insert(prayer); if madeUp { made.insert(prayer) } else { made.remove(prayer) } }
+        else { set.remove(prayer); made.remove(prayer) }
+        store(set, made, key)
+    }
+
+    /// Set or clear a rest day on a day in the window.
+    func setRest(onKey key: String, rest: Bool) {
+        guard Rugs.canSetRest(fairState(key)), prefs.excusedDays.contains(key) != rest else { return }
+        linkWomensDays { $0.toggleExcused(key, isRamadan: isRamadanKey) }
+    }
+
+    /// "Made up today": one earlier prayer made up today. Weaves a thread only while today has room (5 at most).
+    /// Never shown as missed, never touches the five of today.
+    func addMadeUpToday() {
+        let key = trackerToday
+        guard prefs.trackerEnabled, canEditDay(key) else { return }
+        prefs.madeUpToday[key] = min(Prayer.obligatory.count, (prefs.madeUpToday[key] ?? 0) + 1)
+    }
+
+    /// Takes one back, for a tap by mistake.
+    func removeMadeUpToday() {
+        let key = trackerToday
+        guard let n = prefs.madeUpToday[key], n > 0 else { return }
+        prefs.madeUpToday[key] = n > 1 ? n - 1 : nil
+    }
+
+    func madeUpTodayCount(_ key: String) -> Int { prefs.madeUpToday[key] ?? 0 }
+
+    /// Room left in today's rug, so the button can say whether another thread will weave.
+    var todayHasRoom: Bool {
+        let key = trackerToday
+        let d = trackerDay(key)
+        return !d.excused && d.prayed + madeUpTodayCount(key) < Rugs.threadsPerDay
+    }
+
     // MARK: Prayer rugs (Core/Rugs.swift, same rules as the web)
 
     /// The country rugs follow: home if it is set, otherwise where the app is now.
@@ -653,6 +735,7 @@ final class AppModel {
     /// Tick or untick a sunnah. Only offered while the tracker is on. Never touches `prayedLog`.
     func setSunnah(_ id: Sunnah.ID, on date: Date, done: Bool) {
         let key = dayKey(date)
+        guard canEditDay(key) else { return }
         var set = prefs.sunnahLog[key] ?? []
         if done { set.insert(id) } else { set.remove(id) }
         prefs.sunnahLog[key] = set.isEmpty ? nil : set
@@ -667,12 +750,70 @@ final class AppModel {
     /// half a thread per sunnah (doubled in Ramadan).
     var rugThreads: Double {
         let today = dayKey(.now)
-        var days = Set(prefs.prayedLog.keys).union(prefs.excusedDays)
+        var days = Set(prefs.prayedLog.keys).union(prefs.excusedDays).union(prefs.madeUpToday.keys)
         if let since = prefs.trackerPausedSince, since <= today { days.formUnion(Self.days(from: since, to: today)) }
+        var perDay: [String: Double] = [:]
+        for k in days {
+            let d = trackerDay(k)
+            perDay[k] = Double(Rugs.dayThreads(prayed: d.prayed + (d.excused ? 0 : madeUpTodayCount(k)), excused: d.excused))
+        }
+        for (k, ids) in prefs.sunnahLog { perDay[k, default: 0] += Sunnah.dayThreads(done: ids.count, ramadan: isRamadanKey(k)) }
+        // A day weaves at most 5 threads in all, from the day the fair calendar began. Older days keep what they wove.
         var total = prefs.rugArchived
-        for k in days { let d = trackerDay(k); total += Double(Rugs.dayThreads(prayed: d.prayed, excused: d.excused)) }
-        for (k, ids) in prefs.sunnahLog { total += Sunnah.dayThreads(done: ids.count, ramadan: isRamadanKey(k)) }
+        for (k, v) in perDay { total += Rugs.cappedThreads(v, day: k, from: prefs.fairFrom) }
         return total
+    }
+
+
+    // MARK: My rugs: choosing what comes next
+
+    /// The everyday rugs in the usual order for this person's country.
+    var rugOrder: [RugInfo] { Rugs.order(RugCatalog.all, country: rugCountry) }
+
+    /// The rug at a position, the person's own choice first.
+    func rugAt(_ index: Int) -> RugInfo? {
+        Rugs.rug(at: index, order: rugOrder, chosen: prefs.rugChosen, all: RugCatalog.all)
+    }
+
+    /// Rugs finished so far, as they were woven.
+    var finishedRugs: [RugInfo] {
+        Rugs.finishedRugs(count: finishedRugCount, order: rugOrder, chosen: prefs.rugChosen, all: RugCatalog.all)
+    }
+
+    /// The rug weaving now.
+    var currentRug: RugInfo? { rugAt(finishedRugCount) }
+
+    func isRugOpen(_ rug: RugInfo) -> Bool {
+        Rugs.isOpen(rug, home: rugCountry, finished: finishedRugs, order: rugOrder)
+    }
+
+    /// Everyday rugs not yet finished and open to pick, apart from the one weaving now.
+    var pickableRugs: [RugInfo] {
+        let done = Set(finishedRugs.map(\.id))
+        return rugOrder.filter { !done.contains($0.id) && $0.id != currentRug?.id && isRugOpen($0) }
+    }
+
+    /// The rug picked to come after the one weaving now, if any.
+    var nextChosenRug: RugInfo? {
+        let i = finishedRugCount + 1
+        guard prefs.rugChosen.count > i else { return nil }
+        return rugAt(i)
+    }
+
+    /// Pick the rug that comes after the one weaving now. The rug weaving now never changes, so threads woven stay put.
+    var canChooseRug: Bool { true }
+
+    func chooseRug(_ id: String) {
+        guard let r = RugCatalog.all.first(where: { $0.id == id && !$0.ramadan }), isRugOpen(r),
+              r.id != currentRug?.id, !finishedRugs.contains(r) else { return }
+        prefs.rugChosen = Rugs.choosing(id, at: finishedRugCount + 1, order: rugOrder, chosen: prefs.rugChosen, all: RugCatalog.all)
+    }
+
+    func surpriseRug() {
+        guard canChooseRug,
+              let r = Rugs.surprise(open: rugOrder.filter { isRugOpen($0) }, finished: finishedRugs, current: currentRug, pick: { Int.random(in: 0..<$0) })
+        else { return }
+        chooseRug(r.id)
     }
 
     /// Everyday rugs finished so far.
@@ -681,11 +822,10 @@ final class AppModel {
     /// Notices a rug that has just been finished and records it for the share card. The first time it runs,
     /// rugs finished earlier are set aside quietly so an old rug is never offered.
     func detectShareMoments(now: Date = .now) {
-        let order = Rugs.order(RugCatalog.all, country: rugCountry)
         let finished = finishedRugCount
         let t = now.timeIntervalSince1970
-        let updated = ShareNudges.record(prefs.shareNudges, finished: finished, baselined: prefs.shareBaselined, now: t) { n in
-            Rugs.rug(at: n - 1, in: order)?.id
+        let updated = ShareNudges.record(prefs.shareNudges, finished: finished, baselined: prefs.shareBaselined, now: t) { [self] n in
+            rugAt(n - 1)?.id
         }
         if updated != prefs.shareNudges { prefs.shareNudges = updated }
         if !prefs.shareBaselined { prefs.shareBaselined = true }
@@ -729,13 +869,13 @@ final class AppModel {
     }
 
     func pickRamadanRug(_ rugID: String) {
-        guard let r = ramadanRug, r.canPick, r.earned == nil else { return }
+        guard Rugs.ramadanEarningEnabled, let r = ramadanRug, r.canPick, r.earned == nil else { return }
         prefs.ramadanPicks[r.year] = rugID
     }
 
     /// On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time.
     func settleRamadanRug() {
-        guard let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
+        guard Rugs.ramadanEarningEnabled, let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
         prefs.ramadanEarned[r.year] = grant
     }
 
@@ -784,6 +924,8 @@ final class AppModel {
     /// "Just today": in Ramadan it marks that fast "Period" too, and again undoes both.
     func toggleExcused(_ date: Date) {
         let key = dayKey(date)
+        // A rest day can only be set inside the window or from today on, never far back.
+        guard Rugs.canSetRest(fairState(key)) else { return }
         linkWomensDays { $0.toggleExcused(key, isRamadan: isRamadanKey) }
     }
 
@@ -817,6 +959,11 @@ final class AppModel {
         a.showSunnah = true; b.showSunnah = true
         a.ramadanPicks = [:]; b.ramadanPicks = [:]
         a.ramadanEarned = [:]; b.ramadanEarned = [:]
+        a.trackerStart = nil; b.trackerStart = nil
+        a.trackerLastSeen = nil; b.trackerLastSeen = nil
+        a.fairFrom = nil; b.fairFrom = nil
+        a.madeUpToday = [:]; b.madeUpToday = [:]
+        a.rugChosen = []; b.rugChosen = []
         a.shareNudges = [:]; b.shareNudges = [:]
         a.shareBaselined = false; b.shareBaselined = false
         a.shareLastPromptAt = 0; b.shareLastPromptAt = 0
