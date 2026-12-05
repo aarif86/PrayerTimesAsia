@@ -7,14 +7,10 @@ on:
     branches: [claude/project-thread-ewsgdc]
     paths: ['.github/workflows/mac-day-tests.yml']
   workflow_dispatch:
-    inputs:
-      job:
-        description: "Which job: stack, tests, watch, builds, all"
-        default: "stack"
 
 jobs:
   stack:
-    if: github.repository == 'aarif86/PrayerTimesAsia' && (github.event_name == 'push' || inputs.job == 'stack' || inputs.job == 'all')
+    if: github.repository == 'aarif86/PrayerTimesAsia'
     runs-on: macrun-unit-17
     timeout-minutes: 60
     defaults:
@@ -40,4 +36,28 @@ jobs:
             -configuration Release ENABLE_TESTABILITY=YES \
             PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" ENABLE_DEBUG_DYLIB=NO \
             -resultBundlePath build/stack.xcresult \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/stack.log | grep -E "STACK-PROBE|error:|Test Case|TEST (SUCCEEDED|FAILED)|\*\* " | head -80
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/stack.log | grep -E "STACK-PROBE|error:|Test Case|TEST (SUCCEEDED|FAILED)|\*\* " | head -80
+
+  tests:
+    if: always() && github.repository == 'aarif86/PrayerTimesAsia'
+    needs: stack
+    runs-on: macrun-unit-17
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Select Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodegen generate
+      - name: All unit and UI tests (Debug, iPhone 17)
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17")][0].udid')
+          xcrun simctl shutdown all || true
+          xcodebuild test -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination "id=$UDID" \
+            -resultBundlePath /tmp/all.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/all.log | grep -E "error:|failed|Executed [0-9]+ tests|TEST (SUCCEEDED|FAILED)" | head -80
