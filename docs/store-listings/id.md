@@ -37,7 +37,7 @@ jadwal salat,sholat,shalat,adzan,azan,kemenag,imsakiyah,imsak,masjid,musala,rama
 ### Description (limit 4000)
 
 ```text
-Ketahui waktu sholat dan arah kiblat, di rumah atau di mana pun Anda berada. Berawal dari Asia, kini tersedia di 143 negara.
+Ketahui waktu sholat dan arah kiblat, di rumah atau di mana pun Anda berada. Berawal dari Asia, kini tersedia di seluruh dunia.
 
 Ustaz Aarif Raziff pernah tiba di Vietnam dan tidak menemukan aplikasi sholat yang layak. Setelah pulang, beliau membuat aplikasi yang fokus pada satu hal saja, yaitu sholat.
 
@@ -116,7 +116,7 @@ Jadwal sholat & kiblat. Waktu resmi Kemenag, MUIS & JAKIM, tanpa iklan
 ### Full description (limit 4000)
 
 ```text
-Ketahui waktu sholat dan arah kiblat, di rumah atau di mana pun Anda berada. Berawal dari Asia, kini tersedia di 143 negara.
+Ketahui waktu sholat dan arah kiblat, di rumah atau di mana pun Anda berada. Berawal dari Asia, kini tersedia di seluruh dunia.
 
 Ustaz Aarif Raziff pernah tiba di Vietnam dan tidak menemukan aplikasi sholat yang layak. Setelah pulang, beliau membuat aplikasi yang fokus pada satu hal saja, yaitu sholat.
 
