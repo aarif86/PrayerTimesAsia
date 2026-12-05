@@ -211,10 +211,11 @@ struct TrackerView: View {
             if future || before {
                 cell.accessibilityElement(children: .ignore).accessibilityLabel(label)
             } else {
-                Button { openDay = DayPick(key: key) } label: { cell }
+                Button { openDay = DayPick(key: key) } label: { cell.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(label)
+                    .accessibilityHint(W("tracker.openDayHint"))
                     .accessibilityAddTraits(.isButton)
             }
         }
