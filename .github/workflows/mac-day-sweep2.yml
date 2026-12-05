@@ -35,23 +35,16 @@ jobs:
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
           APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
           xcrun simctl install "$UDID" "$APP"
-          mkdir -p /tmp/sweep; FAIL=0; N=0
-          for size in big; do
-            for look in centre sunpath bands simple gold; do
-              for mode in dark light; do
-                for t in today; do
-                  flags="-demo -$look -tab $t -still"
-                  [ "$mode" = light ] && flags="$flags -light"
-                  [ "$size" = big ] && flags="$flags -largetext"
-                  xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
-                  xcrun simctl launch "$UDID" com.prayertimesasia.app $flags >/dev/null
-                  sleep 3; [ "$t" = nearby ] && sleep 3
-                  PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:com.prayertimesasia.app" | awk '{print $1}')
-                  N=$((N+1))
-                  if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $size $look $mode $t"; FAIL=$((FAIL+1)); fi
-                  xcrun simctl io "$UDID" screenshot /tmp/sweep/$size-$look-$mode-$t.png 2>/dev/null
-                done
-              done
+          rm -rf /tmp/sweep; mkdir -p /tmp/sweep; FAIL=0; N=0
+          for look in centre sunpath bands simple gold; do
+            for extra in "-words-ms -light" "-words-id" "-masjid -words-ms" "-masjid -light"; do
+              n=$(echo "$look$extra" | tr -d ' -')
+              xcrun simctl terminate "$UDID" com.prayertimesasia.app 2>/dev/null || true
+              xcrun simctl launch "$UDID" com.prayertimesasia.app -demo -$look -tab today -still -largetext $extra >/dev/null
+              sleep 4; N=$((N+1))
+              PID=$(xcrun simctl spawn "$UDID" launchctl list | grep "UIKitApplication:com.prayertimesasia.app" | awk '{print $1}')
+              if [ -z "$PID" ] || [ "$PID" = "-" ]; then echo "CLOSED: $n"; FAIL=$((FAIL+1)); fi
+              xcrun simctl io "$UDID" screenshot /tmp/sweep/v2-$n.png 2>/dev/null
             done
           done
           echo "SWEEP screens=$N closed=$FAIL"
@@ -60,4 +53,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sweep, path: /tmp/sweep }
-# rerun
+# rerun2
