@@ -784,6 +784,8 @@ private func funModeName(_ mode: FunMode) -> String {
     case .rhyme: return W("settings.funRhyme")
     case .bulletin: return W("settings.funBulletin")
     case .sun: return W("settings.funSun")
+    case .barakah: return W("settings.funBarakah")
+    case .arabic: return W("settings.funArabic")
     }
 }
 

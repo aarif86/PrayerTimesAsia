@@ -2,7 +2,7 @@ import Foundation
 
 /// The choice in Settings, Fun reminders. Surprise me is the default.
 enum FunMode: String, Codable, CaseIterable, Identifiable, Sendable {
-    case surprise, plain, rhyme, bulletin, sun
+    case surprise, plain, rhyme, bulletin, sun, barakah, arabic
     var id: String { rawValue }
 }
 
@@ -11,20 +11,20 @@ enum FunMode: String, Codable, CaseIterable, Identifiable, Sendable {
 /// keep the plain lines until native writers have done their own).
 ///
 /// One theme for the whole day, picked from the date alone so it works offline
-/// and every platform agrees. In Surprise me the day rotates Rhyme, Daily bulletin
-/// and Sun talks, never the same theme two days running, and a line comes back
-/// only after about 80 days. Fridays use the Friday set at Jumaat, and Ramadan
+/// and every platform agrees. In Surprise me the day rotates Rhyme, Daily bulletin,
+/// Sun talks, Barakah day and Arabic and English, never the same theme two days
+/// running, and a line comes back only after about 120 days. Fridays use the Friday set at Jumaat, and Ramadan
 /// uses the Ramadan rhyme set, one line per day of the month. A chosen favourite
 /// theme is used every day. Plain classic gives back the older lines.
 /// Same rule as web/src/core/funLines.ts and android core FunLines.kt.
 enum FunLines {
-    private static let themeOrder = ["rhyme", "bulletin", "sun"]
+    private static let themeOrder = ["rhyme", "bulletin", "sun", "barakah", "arabic"]
 
     private static func mod(_ a: Int, _ n: Int) -> Int { ((a % n) + n) % n }
     private static func floorDiv(_ a: Int, _ n: Int) -> Int { a >= 0 ? a / n : -((-a + n - 1) / n) }
 
     /// The theme in Surprise me on this day (1970-01-01 is day 0). Never the same on two days in a row.
-    static func surpriseTheme(day: Int) -> String { themeOrder[mod(day + floorDiv(day, 3), 3)] }
+    static func surpriseTheme(day: Int) -> String { themeOrder[mod(day + floorDiv(day, themeOrder.count), themeOrder.count)] }
 
     /// The fun line for this prayer on this date, or nil when the plain line should be used
     /// (Plain classic, sunrise, or any language but English).
@@ -41,7 +41,7 @@ enum FunLines {
                 line = pool[mod(hijriDay - 1, pool.count)]
             } else {
                 guard let pool = themes[surpriseTheme(day: d)]?[key] else { return nil }
-                line = pool[mod(floorDiv(d, 3), pool.count)]
+                line = pool[mod(floorDiv(d, themeOrder.count), pool.count)]
             }
         } else {
             guard let pool = themes[mode.rawValue]?[key] else { return nil }

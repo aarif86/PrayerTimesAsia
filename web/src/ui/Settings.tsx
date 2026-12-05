@@ -469,7 +469,9 @@ const funLabel = (m: FunMode) => {
   if (m === 'surprise') return tr('settings.funSurprise')
   if (m === 'plain') return tr('settings.funPlain')
   if (m === 'rhyme') return tr('settings.funRhyme')
-  return m === 'bulletin' ? tr('settings.funBulletin') : tr('settings.funSun')
+  if (m === 'bulletin') return tr('settings.funBulletin')
+  if (m === 'sun') return tr('settings.funSun')
+  return m === 'barakah' ? tr('settings.funBarakah') : tr('settings.funArabic')
 }
 
 function FunPage() {

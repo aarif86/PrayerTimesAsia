@@ -65,10 +65,14 @@ kt += ["    )", "}"]
 
 # ---- Fun reminder lines (English only for now): data/fun-reminder-lines.json ----
 FUN = json.loads((ROOT / "data/fun-reminder-lines.json").read_text(encoding="utf-8"))
-THEMES = ["rhyme", "bulletin", "sun"]          # order matters: the date rotation uses it
+THEMES = ["rhyme", "bulletin", "sun", "barakah", "arabic"]          # order matters: the date rotation uses it
 PRAYER_KEYS = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
 LONGEST_NAME = {"fajr": 5, "dhuhr": 5, "asr": 5, "maghrib": 7, "isha": 5, "friday": 6}  # Subuh, Zohor, Asar or Ashar, Maghrib, Isyak, Jumaat
 BANNED = re.compile(r"allah|bismillah|alhamdulillah|masha|insha|\blord\b|lazy|missed|forgot|hayya|hadith|\bdua\b", re.I)
+
+# Arabic words and greetings that are safe in a notification (no names of Allah). Still waiting for a native Arabic read.
+ARABIC_OK = {"صباح الخير", "صباح النور", "مساء الخير", "مساء النور", "سلام", "مبارك", "سكينة", "راحة", "نور", "ليلة سعيدة",
+             "هدوء", "خير", "شكرا", "أهلا", "يوم سعيد", "يوم مبارك"}
 
 def check_fun(pool, key, lines, minimum):
     assert len(lines) >= minimum, f"fun {pool}.{key} has only {len(lines)} lines"
@@ -78,7 +82,8 @@ def check_fun(pool, key, lines, minimum):
         assert not re.search(r"[:–—-]", l), f"no colons or dashes: {l}"
         assert not BANNED.search(l), f"banned word in: {l}"
         assert l == l.strip() and l, f"bad spacing: {l!r}"
-        assert not re.search(r"[؀-ۿ]", l), f"Arabic script waits for a native read: {l}"
+        for run in re.findall(r"[\u0600-\u06FF][\u0600-\u06FF ]*[\u0600-\u06FF]", l):
+            assert run in ARABIC_OK, f"Arabic words must be from the safe list (native read still needed): {run} in {l}"
 
 assert list(FUN["themes"]) == THEMES
 for t in THEMES:

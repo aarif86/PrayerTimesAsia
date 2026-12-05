@@ -521,6 +521,8 @@
     <string name="settings_funRhyme" formatted="false">Berima</string>
     <string name="settings_funBulletin" formatted="false">Buletin harian</string>
     <string name="settings_funSun" formatted="false">Matahari bercakap</string>
+    <string name="settings_funBarakah" formatted="false">Hari barakah</string>
+    <string name="settings_funArabic" formatted="false">Arab dan Inggeris</string>
     <string name="settings_funFoot" formatted="false">Satu tema untuk sepanjang hari, dipilih mengikut tarikh tanpa internet. Hari Jumaat dan Ramadan mempunyai set tersendiri. Baris ceria ini dalam bahasa Inggeris buat masa ini, jadi bahasa lain kekal dengan baris klasik.</string>
     <string name="settings_tracker" formatted="false">Penjejak</string>
     <string name="settings_trackerFoot" formatted="false">Ketik solat pada skrin Solat selepas waktunya berlalu untuk menandanya, dan kekalkan rekod berturut. Ketik rekod berturut untuk menanda hari uzur (haid, sakit) supaya ia berterusan. Disimpan dalam pelayar ini sahaja.</string>

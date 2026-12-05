@@ -521,6 +521,8 @@
     <string name="settings_funRhyme" formatted="false">Rhyme</string>
     <string name="settings_funBulletin" formatted="false">Daily bulletin</string>
     <string name="settings_funSun" formatted="false">Sun talks</string>
+    <string name="settings_funBarakah" formatted="false">Barakah day</string>
+    <string name="settings_funArabic" formatted="false">Arabic and English</string>
     <string name="settings_funFoot" formatted="false">One theme for the whole day, picked from the date, no internet needed. Fridays and Ramadan have their own sets. The fun lines are in English for now, so other languages keep the classic lines.</string>
     <string name="settings_tracker" formatted="false">Tracker</string>
     <string name="settings_trackerFoot" formatted="false">Tap a prayer on the Prayer screen once it has passed to tick it off, and keep a streak. Tap the streak to mark a day as excused (haid, illness) so it carries on. Kept only in this browser.</string>

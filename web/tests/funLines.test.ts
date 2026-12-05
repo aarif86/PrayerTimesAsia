@@ -19,7 +19,7 @@ describe('fun prayer reminders', () => {
   it('keeps one theme for the whole day and every theme gets used', () => {
     const seen = new Set<string>()
     for (let i = 0; i < 30; i++) seen.add(surpriseTheme(dayNumber(...day(i))))
-    expect(seen.size).toBe(3)
+    expect(seen.size).toBe(5)
   })
 
   it('does not repeat a line within 40 days in Surprise me', () => {
@@ -60,19 +60,19 @@ describe('fun prayer reminders', () => {
   })
 
   it('a chosen favourite theme is used every day, even on Friday', () => {
-    for (const mode of ['rhyme', 'bulletin', 'sun'] as const) {
+    for (const mode of ['rhyme', 'bulletin', 'sun', 'barakah', 'arabic'] as const) {
       for (let i = 0; i < 20; i++) {
         const line = funLine(mode, 'en', 'dhuhr', true, false, 1, ...day(i), '{p}')!
         expect(FUN_LINES.themes[mode].dhuhr).toContain(line)
       }
     }
-    expect(FUN_MODES).toEqual(['surprise', 'plain', 'rhyme', 'bulletin', 'sun'])
+    expect(FUN_MODES).toEqual(['surprise', 'plain', 'rhyme', 'bulletin', 'sun', 'barakah', 'arabic'])
   })
 
   it('fills in the prayer name and stays short, with no colons or dashes', () => {
     for (let i = 0; i < 120; i++) {
       for (const p of PRAYERS) {
-        for (const mode of ['surprise', 'rhyme', 'bulletin', 'sun'] as const) {
+        for (const mode of ['surprise', 'rhyme', 'bulletin', 'sun', 'barakah', 'arabic'] as const) {
           const line = funLine(mode, 'en', p, i % 7 === 4, i % 40 < 30 && i > 60, (i % 30) + 1, ...day(i), NAMES[p])!
           expect(line).not.toMatch(/\{p\}|:|—|–| - /)
           expect(line.length).toBeLessThanOrEqual(70)
@@ -83,11 +83,13 @@ describe('fun prayer reminders', () => {
 
   it('gives fixed lines for fixed dates, the same on iPhone and Android', () => {
     // These exact values are repeated in the iPhone and Android tests.
-    expect(funLine('surprise', 'en', 'fajr', false, false, 1, 2026, 12, 5, 'Subuh')).toBe('Sun here. Still stretching, almost up. Subuh time.')
-    expect(funLine('surprise', 'en', 'maghrib', false, false, 1, 2026, 12, 6, 'Maghrib')).toBe('Breaking news. The sun has set, Maghrib time.')
+    expect(funLine('surprise', 'en', 'fajr', false, false, 1, 2026, 12, 5, 'Subuh')).toBe('Early bird and early light. Subuh time, a start that is bright.')
+    expect(funLine('surprise', 'en', 'maghrib', false, false, 1, 2026, 12, 6, 'Maghrib')).toBe('Weather bulletin. A mild evening and Maghrib time.')
     expect(funLine('surprise', 'en', 'dhuhr', true, false, 1, 2026, 12, 11, 'Jumaat')).toBe('Friday news. The whole week deserves a pause, Jumaat time.')
     expect(funLine('surprise', 'en', 'isha', false, true, 9, 2027, 2, 16, 'Isyak')).toBe('Warm hearts and a full plate. Isyak time, it is not late.')
     expect(funLine('rhyme', 'en', 'asr', false, false, 1, 2026, 12, 7, 'Asar')).toBe('Light is leaving, day is thin. Asar time, a calm within.')
     expect(funLine('sun', 'en', 'isha', false, false, 1, 2027, 1, 1, 'Isyak')).toBe('Moon here. Sweet dreams soon. Isyak is open.')
+    expect(funLine('surprise', 'en', 'asr', false, false, 1, 2026, 12, 8, 'Asar')).toBe('أهلا. Hello, golden light. Asar is open.')
+    expect(funLine('surprise', 'en', 'isha', false, false, 1, 2026, 12, 9, 'Isyak')).toBe('Quiet hour and a dimming light. Isyak time, then say goodnight.')
   })
 })

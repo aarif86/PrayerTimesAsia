@@ -673,6 +673,8 @@ private fun funLabel(mode: FunMode): String = tr(when (mode) {
     FunMode.RHYME -> R.string.settings_funRhyme
     FunMode.BULLETIN -> R.string.settings_funBulletin
     FunMode.SUN -> R.string.settings_funSun
+    FunMode.BARAKAH -> R.string.settings_funBarakah
+    FunMode.ARABIC -> R.string.settings_funArabic
 })
 
 @Composable
