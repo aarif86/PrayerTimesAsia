@@ -2160,4 +2160,27 @@
     <string name="tracker_catchupTitle" formatted="false">Semalam {n} daripada 5</string>
     <string name="tracker_catchupHint" formatted="false">Tambah solat yang terlupa ditanda</string>
     <string name="tracker_catchupButton" formatted="false">Tanda sekarang</string>
+    <string name="settings_helpFix" formatted="false">Bantu kami membaiki masalah</string>
+    <string name="helpfix_footer" formatted="false">Tiada apa dihantar sendiri. Tiada lokasi, tiada rakaman.</string>
+    <string name="helpfix_report_title" formatted="false">Kongsi laporan masalah</string>
+    <string name="helpfix_report_intro" formatted="false">Inilah semua yang akan kami terima. Baca dahulu, kemudian pilih.</string>
+    <string name="helpfix_report_events" formatted="false">Kejadian terakhir</string>
+    <string name="helpfix_report_noEvents" formatted="false">Belum ada kejadian</string>
+    <string name="helpfix_report_never" formatted="false">Tiada bandar, tiada koordinat, tiada nama.</string>
+    <string name="helpfix_report_send" formatted="false">Hantar kepada pasukan</string>
+    <string name="helpfix_report_share" formatted="false">Simpan atau kongsi salinan</string>
+    <string name="helpfix_stored_title" formatted="false">Apa yang disimpan pada telefon ini</string>
+    <string name="helpfix_stored_settings" formatted="false">Tetapan anda</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Rupa, amaran, kaedah, bahasa</string>
+    <string name="helpfix_stored_tracker" formatted="false">Penjejak dan sejadah anda</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} hari ditanda</string>
+    <string name="helpfix_stored_log" formatted="false">Catatan kejadian ringkas</string>
+    <string name="helpfix_stored_logSub" formatted="false">{n} kejadian terakhir, disimpan 7 hari</string>
+    <string name="helpfix_stored_promise" formatted="false">Semua ini kekal pada telefon anda. Kami tidak menerimanya kecuali anda menghantar laporan.</string>
+    <string name="helpfix_stored_save" formatted="false">Simpan salinan data saya</string>
+    <string name="helpfix_stored_clear" formatted="false">Padam data saya</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Padam semua data anda?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">Ini membuang tetapan, penjejak dan sejadah anda daripada telefon ini. Ia tidak boleh dibatalkan.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Padam semuanya</string>
+    <string name="helpfix_stored_keep" formatted="false">Simpan data saya</string>
 </resources>

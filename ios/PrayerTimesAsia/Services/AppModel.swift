@@ -585,6 +585,7 @@ final class AppModel {
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
         guard canEditDay(key) else { return }
+        EventLog.record(.trackerTicked)
         var set = prefs.prayedLog[key] ?? []
         var madeUp = prefs.madeUpLog[key] ?? []
         if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }

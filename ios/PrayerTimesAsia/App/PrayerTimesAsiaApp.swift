@@ -50,10 +50,20 @@ struct PrayerTimesAsiaApp: App {
                     }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { model.appBecameActive(); model.tickSky() }
+                    if phase == .active { EventLog.record(.appOpened); model.appBecameActive(); model.tickSky() }
                     if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
                 }
-                .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
+                .onChange(of: model.selectedTab) { _, tab in
+                    model.usageScreen(tab)
+                    switch tab {
+                    case .today: EventLog.record(.prayerScreen)
+                    case .qibla: EventLog.record(.qiblaScreen)
+                    case .falak: EventLog.record(.falakScreen)
+                    case .nearby: EventLog.record(.masjidScreen)
+                    case .settings: EventLog.record(.settingsScreen)
+                    default: break
+                    }
+                }
                 .onChange(of: model.location.location) { _, location in
                     if let location { model.handle(location: location) }
                     model.tickSky()

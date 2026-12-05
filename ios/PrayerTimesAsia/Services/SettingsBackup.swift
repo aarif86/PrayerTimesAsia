@@ -51,5 +51,17 @@ enum SettingsBackup {
         return result as? Data
     }
 
+    /// Removes the saved copy, used by Clear my data so a reinstall does not bring it back.
+    static func clear() {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecAttrSynchronizable as String: kSecAttrSynchronizableAny,
+        ]
+        SecItemDelete(query as CFDictionary)
+        lastSaved = nil
+    }
+
     nonisolated(unsafe) private static var lastSaved: Data?
 }

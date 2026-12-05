@@ -186,6 +186,7 @@ final class ForegroundAlerts: NSObject, UNUserNotificationCenterDelegate, @unche
     /// "Remind me in 10 min" on a prayer alert.
     @MainActor
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        EventLog.record(response.actionIdentifier == NotificationScheduler.remindAction ? .remindLaterTapped : .alertTapped)
         guard response.actionIdentifier == NotificationScheduler.remindAction else { return }
         let info = response.notification.request.content.userInfo
         guard let name = info["name"] as? String, let endText = info["endText"] as? String, let end = info["end"] as? Double else { return }

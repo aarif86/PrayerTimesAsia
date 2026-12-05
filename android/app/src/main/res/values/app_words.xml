@@ -2160,4 +2160,27 @@
     <string name="tracker_catchupTitle" formatted="false">Yesterday {n} of 5</string>
     <string name="tracker_catchupHint" formatted="false">Add any prayer you forgot to tick</string>
     <string name="tracker_catchupButton" formatted="false">Tick now</string>
+    <string name="settings_helpFix" formatted="false">Help us fix things</string>
+    <string name="helpfix_footer" formatted="false">Nothing is sent by itself. No location, no recordings.</string>
+    <string name="helpfix_report_title" formatted="false">Share a problem report</string>
+    <string name="helpfix_report_intro" formatted="false">This is everything we would receive. Read it, then choose.</string>
+    <string name="helpfix_report_events" formatted="false">Last events</string>
+    <string name="helpfix_report_noEvents" formatted="false">No events yet</string>
+    <string name="helpfix_report_never" formatted="false">No city, no coordinates, no names.</string>
+    <string name="helpfix_report_send" formatted="false">Send to the team</string>
+    <string name="helpfix_report_share" formatted="false">Save or share a copy</string>
+    <string name="helpfix_stored_title" formatted="false">What is stored on this phone</string>
+    <string name="helpfix_stored_settings" formatted="false">Your settings</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Look, alerts, method, language</string>
+    <string name="helpfix_stored_tracker" formatted="false">Your tracker and rugs</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} days ticked</string>
+    <string name="helpfix_stored_log" formatted="false">Short event log</string>
+    <string name="helpfix_stored_logSub" formatted="false">Last {n} plain events, kept 7 days</string>
+    <string name="helpfix_stored_promise" formatted="false">All of this stays on your phone. We never receive it unless you send a report.</string>
+    <string name="helpfix_stored_save" formatted="false">Save a copy of my data</string>
+    <string name="helpfix_stored_clear" formatted="false">Clear my data</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Clear all your data?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">This removes your settings, tracker and rugs from this phone. It cannot be undone.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Clear everything</string>
+    <string name="helpfix_stored_keep" formatted="false">Keep my data</string>
 </resources>
