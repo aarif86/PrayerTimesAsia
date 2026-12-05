@@ -124,6 +124,10 @@ jobs:
             security default-keychain -d user -s "$KEYCHAIN_PATH"
             rm -f "$RUNNER_TEMP/all.pem" "$RUNNER_TEMP/legacy.p12"
           fi
+          LOGIN="$HOME/Library/Keychains/login.keychain-db"; [ -f "$LOGIN" ] || LOGIN=""
+          security list-keychains -d user -s "$KEYCHAIN_PATH" $LOGIN /Library/Keychains/System.keychain
+          echo "Search list now:"; security list-keychains -d user
+          echo "In our keychain:"; security find-identity -p codesigning "$KEYCHAIN_PATH" | sed -E 's/[0-9A-F]{40}/<hash>/' | head -4
           echo "All identities (names only):"; security find-identity -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           echo "Identities found (names only):"; security find-identity -v -p codesigning | sed -E 's/[0-9A-F]{40}/<hash>/' | head -5
           security list-keychains -d user
@@ -176,7 +180,8 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             CURRENT_PROJECT_VERSION="80" \
-            DEVELOPMENT_TEAM="$TEAM_ID"
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $RUNNER_TEMP/ci-signing.keychain-db"
 
       - name: Export .ipa
         run: |
