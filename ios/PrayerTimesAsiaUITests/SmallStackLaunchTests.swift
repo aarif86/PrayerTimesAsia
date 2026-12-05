@@ -38,7 +38,7 @@ final class SmallStackLaunchTests: XCTestCase {
             let probe = app.staticTexts["stack-probe"]
             let label = probe.waitForExistence(timeout: 10) ? probe.label : "missing"
             print("STACK-PROBE \(screen.name): \(label)")
-            if label != "stack-kb-1024" { problems.append("\(screen.name): stack is not 1 MB (\(label))") }
+            if label.replacingOccurrences(of: ",", with: "") != "stack-kb-1024" { problems.append("\(screen.name): stack is not 1 MB (\(label))") }
             if !opened || app.state != .runningForeground {
                 problems.append("\(screen.name): the app crashed or never opened")
             }

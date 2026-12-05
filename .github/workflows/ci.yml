@@ -107,6 +107,7 @@ jobs:
             -scheme PrayerTimesAsia \
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }},OS=latest" \
             -only-testing:PrayerTimesAsiaUITests/SmallStackLaunchTests \
+            -configuration Release \
             PTA_STACK_LDFLAGS="-Wl,-stack_size,0x100000" \
             ENABLE_DEBUG_DYLIB=NO \
             CODE_SIGNING_ALLOWED=NO
