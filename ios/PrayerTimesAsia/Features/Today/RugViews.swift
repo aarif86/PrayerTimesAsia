@@ -283,6 +283,10 @@ struct RugSections: View {
                             Button { viewing = RugViewing(rug: r, year: nil, fraction: 1, note: ownDrawing, allowShare: false) } label: {
                                 VStack(spacing: 4) {
                                     RugImage(rug: r)
+                                        .overlay(alignment: .topTrailing) {
+                                            Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.black)
+                                                .padding(5).background(Theme.accent, in: Circle()).padding(5)
+                                        }
                                     Text(r.name).font(.caption2.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
                                 }
                             }

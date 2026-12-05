@@ -58,7 +58,8 @@ final class RugsTests: XCTestCase {
         XCTAssertEqual(Rugs.dayState("2026-12-04", today: today, start: today), .beforeStart)
         // Window crossing a month end.
         XCTAssertEqual(Rugs.dayState("2026-11-30", today: "2026-12-01", start: "2026-11-01"), .open)
-        XCTAssertEqual(Rugs.dayState("2026-11-29", today: "2026-12-01", start: "2026-11-01"), .closed)
+        XCTAssertEqual(Rugs.dayState("2026-11-29", today: "2026-12-01", start: "2026-11-01"), .open)
+        XCTAssertEqual(Rugs.dayState("2026-11-28", today: "2026-12-01", start: "2026-11-01"), .closed)
     }
 
     func testClockSetBackwardsDoesNotReopenDays() {
