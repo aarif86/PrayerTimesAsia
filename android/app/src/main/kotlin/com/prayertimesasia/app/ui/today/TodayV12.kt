@@ -573,9 +573,10 @@ private fun DayNavigatorV12(f: TodayFrame, setOffset: (Int) -> Unit, openCalenda
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(dateText(state, f.shown, "EEE d MMM"), fontFamily = Body, fontSize = 18.sp, lineHeight = 21.6.sp, fontWeight = FontWeight.Bold,
-                color = col.fg, maxLines = 1)
+                color = col.fg, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(state.resolver.hijri(f.shown.time(Prayer.DHUHR)), fontFamily = Body, fontSize = 14.sp, color = col.fg2, maxLines = 1)
+                Text(state.resolver.hijri(f.shown.time(Prayer.DHUHR)), fontFamily = Body, fontSize = 14.sp, color = col.fg2, maxLines = 2,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
                 if (f.offset == 0) Icon(Lucide.calendar(), null, Modifier.size(20.dp), tint = col.fg2)
                 else Icon(Lucide.undo2(), null, Modifier.size(18.dp), tint = col.fg2)
             }
@@ -689,7 +690,7 @@ private fun PrayerRowV12(
         }
         if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, col.accent, col.onAccent)
         }
-        TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, 1.2f), cappedSp(if (simple) 15f else 13f, 1.2f), FontWeight.SemiBold,
+        TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, if (simple) 1.0f else 1.2f), cappedSp(if (simple) 15f else 13f, if (simple) 1.0f else 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})
         if (hideBell) Spacer(Modifier.size(48.dp)) else BellV12(state, prayer, mode, col)
     }
