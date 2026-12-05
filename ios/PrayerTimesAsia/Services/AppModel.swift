@@ -714,7 +714,7 @@ final class AppModel {
         guard let lastDay = days.last else { return nil }
         let today = dayKey(.now)
         let year = String(s.hijri.year)
-        let locked = (s.phase != .syaaban && s.phase != .ramadan) ? true : (s.nightTonight ?? 0) >= Rugs.ramadanPickLockNight
+        let locked = Rugs.pickLocked(phase: s.phase, night: s.nightTonight)
         var counted = 0
         for k in days where k <= today {
             let d = trackerDay(k)
@@ -726,13 +726,13 @@ final class AppModel {
     }
 
     func pickRamadanRug(_ rugID: String) {
-        guard let r = ramadanRug, r.canPick, r.earned == nil else { return }
+        guard !isSeasonPreview, let r = ramadanRug, r.canPick, r.earned == nil else { return }
         prefs.ramadanPicks[r.year] = rugID
     }
 
     /// On the last day of Ramadan, the picked rug is added to the collection if enough days counted. Safe to call any time.
     func settleRamadanRug() {
-        guard let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
+        guard !isSeasonPreview, let r = ramadanRug, let grant = Rugs.ramadanGrant(r) else { return }
         prefs.ramadanEarned[r.year] = grant
     }
 
@@ -835,6 +835,8 @@ final class AppModel {
     }
 
     func appBecameActive() {
+        // A Ramadan rug earned on the last day is added even if the tracker is not opened.
+        settleRamadanRug()
         Task { await refreshNotificationStatus() }
         location.refresh()
         refreshOfficialTimetable()

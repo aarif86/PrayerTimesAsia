@@ -95,6 +95,17 @@ enum Rugs {
         var earned: String?
     }
 
+    /// Is the pick locked. From Ramadan night 21 on, and after Ramadan. Inside Ramadan a missing night number
+    /// (the 30th day of a 30 day month has none) counts as locked, so nobody picks on the last day and
+    /// gets the rug at once. Syaaban, before Ramadan, is open.
+    static func pickLocked(phase: Season.Phase, night: Int?) -> Bool {
+        switch phase {
+        case .syaaban: return (night ?? 0) >= ramadanPickLockNight
+        case .ramadan: return night.map { $0 >= ramadanPickLockNight } ?? true
+        default: return true
+        }
+    }
+
     /// Does a day count toward the Ramadan rug. Rest days always count.
     static func ramadanDayCounts(prayed: Int, excused: Bool) -> Bool { excused || prayed >= threadsPerDay }
 
