@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">Un court hadith ou verset sur certains écrans</string>
     <string name="settings_wakeHadith" formatted="false">Ajouter un hadith aux alertes de réveil</string>
     <string name="settings_wakeHadithSub" formatted="false">Une courte ligne sous les alertes de Fajr et de tahajjud</string>
+    <string name="settings_funReminders" formatted="false">Rappels amusants</string>
+    <string name="settings_funSurprise" formatted="false">Surprenez moi</string>
+    <string name="settings_funPlain" formatted="false">Classique simple</string>
+    <string name="settings_funRhyme" formatted="false">Rimes</string>
+    <string name="settings_funBulletin" formatted="false">Bulletin du jour</string>
+    <string name="settings_funSun" formatted="false">Le soleil parle</string>
+    <string name="settings_funBarakah" formatted="false">Jour de baraka</string>
+    <string name="settings_funArabic" formatted="false">Arabe et anglais</string>
+    <string name="settings_funFoot" formatted="false">Un thème pour toute la journée, choisi selon la date, sans internet. Le vendredi et le Ramadan ont leurs propres séries. Les lignes amusantes sont en anglais pour l\'instant, donc les autres langues gardent les lignes classiques.</string>
     <string name="settings_tracker" formatted="false">Suivi</string>
     <string name="settings_trackerFoot" formatted="false">Touchez une prière passée sur l\'écran Prière pour la cocher, et gardez une série. Touchez la série pour marquer un jour comme excusé (règles, maladie) afin qu\'elle continue. Conservé uniquement dans ce navigateur.</string>
     <string name="settings_trackerOn" formatted="false">Suivi des prières</string>

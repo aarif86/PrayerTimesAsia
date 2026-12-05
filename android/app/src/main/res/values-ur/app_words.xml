@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">کچھ اسکرینوں پر مختصر حدیث یا آیت</string>
     <string name="settings_wakeHadith" formatted="false">جاگنے کی اطلاعات میں حدیث شامل کریں</string>
     <string name="settings_wakeHadithSub" formatted="false">فجر اور تہجد کی اطلاعات کے نیچے ایک مختصر سطر</string>
+    <string name="settings_funReminders" formatted="false">دلچسپ یاد دہانیاں</string>
+    <string name="settings_funSurprise" formatted="false">مجھے حیران کریں</string>
+    <string name="settings_funPlain" formatted="false">سادہ کلاسیکی</string>
+    <string name="settings_funRhyme" formatted="false">قافیہ</string>
+    <string name="settings_funBulletin" formatted="false">روزانہ بلیٹن</string>
+    <string name="settings_funSun" formatted="false">سورج کی باتیں</string>
+    <string name="settings_funBarakah" formatted="false">برکت کا دن</string>
+    <string name="settings_funArabic" formatted="false">عربی اور انگریزی</string>
+    <string name="settings_funFoot" formatted="false">پورے دن کے لیے ایک موضوع، تاریخ سے چنا جاتا ہے، انٹرنیٹ کی ضرورت نہیں۔ جمعہ اور رمضان کے اپنے سیٹ ہیں۔ دلچسپ سطریں ابھی انگریزی میں ہیں، اس لیے دوسری زبانوں میں کلاسیکی سطریں رہتی ہیں۔</string>
     <string name="settings_tracker" formatted="false">ٹریکر</string>
     <string name="settings_trackerFoot" formatted="false">نماز گزرنے کے بعد نماز اسکرین پر اسے ٹیپ کر کے نشان لگائیں، اور سلسلہ قائم رکھیں۔ سلسلے پر ٹیپ کر کے دن کو عذر (حیض، بیماری) قرار دیں تاکہ وہ جاری رہے۔ صرف اسی براؤزر میں محفوظ۔</string>
     <string name="settings_trackerOn" formatted="false">نماز ٹریکر</string>

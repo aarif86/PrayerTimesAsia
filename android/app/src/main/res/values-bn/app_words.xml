@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">কিছু স্ক্রিনে ছোট হাদিস বা আয়াত</string>
     <string name="settings_wakeHadith" formatted="false">জাগার বিজ্ঞপ্তিতে একটি হাদিস যোগ করুন</string>
     <string name="settings_wakeHadithSub" formatted="false">ফজর ও তাহাজ্জুদের বিজ্ঞপ্তির নিচে একটি ছোট লাইন</string>
+    <string name="settings_funReminders" formatted="false">মজার রিমাইন্ডার</string>
+    <string name="settings_funSurprise" formatted="false">আমাকে চমকে দিন</string>
+    <string name="settings_funPlain" formatted="false">সাধারণ ক্লাসিক</string>
+    <string name="settings_funRhyme" formatted="false">ছন্দ</string>
+    <string name="settings_funBulletin" formatted="false">দৈনিক বুলেটিন</string>
+    <string name="settings_funSun" formatted="false">সূর্যের কথা</string>
+    <string name="settings_funBarakah" formatted="false">বরকতের দিন</string>
+    <string name="settings_funArabic" formatted="false">আরবি ও ইংরেজি</string>
+    <string name="settings_funFoot" formatted="false">পুরো দিনের জন্য একটি থিম, তারিখ দেখে বাছাই, ইন্টারনেট লাগে না। শুক্রবার ও রমজানের নিজস্ব সেট আছে। মজার লাইনগুলো এখন ইংরেজিতে, তাই অন্য ভাষায় ক্লাসিক লাইনই থাকে।</string>
     <string name="settings_tracker" formatted="false">ট্র্যাকার</string>
     <string name="settings_trackerFoot" formatted="false">নামাজ পার হলে নামাজ স্ক্রিনে ট্যাপ করে চিহ্ন দিন, আর ধারা বজায় রাখুন। ধারায় ট্যাপ করে দিনটিকে অব্যাহতি (হায়েজ, অসুস্থতা) হিসেবে চিহ্নিত করুন যাতে তা চলতে থাকে। শুধু এই ব্রাউজারে রাখা হয়।</string>
     <string name="settings_trackerOn" formatted="false">নামাজ ট্র্যাকার</string>

@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">حديث قصير أو آية في بعض الشاشات</string>
     <string name="settings_wakeHadith" formatted="false">أضف حديثًا إلى تنبيهات الاستيقاظ</string>
     <string name="settings_wakeHadithSub" formatted="false">سطر قصير تحت تنبيهات الفجر والتهجد</string>
+    <string name="settings_funReminders" formatted="false">تذكيرات مرحة</string>
+    <string name="settings_funSurprise" formatted="false">فاجئني</string>
+    <string name="settings_funPlain" formatted="false">العادي الكلاسيكي</string>
+    <string name="settings_funRhyme" formatted="false">قافية</string>
+    <string name="settings_funBulletin" formatted="false">نشرة يومية</string>
+    <string name="settings_funSun" formatted="false">الشمس تتكلم</string>
+    <string name="settings_funBarakah" formatted="false">يوم البركة</string>
+    <string name="settings_funArabic" formatted="false">العربية والإنجليزية</string>
+    <string name="settings_funFoot" formatted="false">موضوع واحد لليوم كله، يُختار حسب التاريخ دون إنترنت. للجمعة ورمضان مجموعات خاصة. الأسطر المرحة بالإنجليزية حاليًا، لذا تبقى اللغات الأخرى على الأسطر الكلاسيكية.</string>
     <string name="settings_tracker" formatted="false">المتابعة</string>
     <string name="settings_trackerFoot" formatted="false">المس صلاة في شاشة الصلاة بعد مرورها لتعلّمها، وحافظ على متتالية. المس المتتالية لتجعل اليوم يوم عذر (حيض، مرض) فتستمر. تُحفظ في هذا المتصفح فقط.</string>
     <string name="settings_trackerOn" formatted="false">متابعة الصلاة</string>

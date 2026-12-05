@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">Bazı ekranlarda kısa bir hadis ya da ayet</string>
     <string name="settings_wakeHadith" formatted="false">Uyanma bildirimlerine hadis ekle</string>
     <string name="settings_wakeHadithSub" formatted="false">Sabah ve teheccüd bildirimlerinin altında kısa bir satır</string>
+    <string name="settings_funReminders" formatted="false">Eğlenceli hatırlatmalar</string>
+    <string name="settings_funSurprise" formatted="false">Beni şaşırt</string>
+    <string name="settings_funPlain" formatted="false">Sade klasik</string>
+    <string name="settings_funRhyme" formatted="false">Kafiye</string>
+    <string name="settings_funBulletin" formatted="false">Günlük bülten</string>
+    <string name="settings_funSun" formatted="false">Güneş konuşuyor</string>
+    <string name="settings_funBarakah" formatted="false">Bereket günü</string>
+    <string name="settings_funArabic" formatted="false">Arapça ve İngilizce</string>
+    <string name="settings_funFoot" formatted="false">Bütün gün için tek bir tema, tarihe göre seçilir, internet gerekmez. Cuma ve Ramazan için ayrı setler var. Eğlenceli satırlar şimdilik İngilizce, bu yüzden diğer dillerde klasik satırlar kalır.</string>
     <string name="settings_tracker" formatted="false">Takip</string>
     <string name="settings_trackerFoot" formatted="false">Vakti geçen bir namazı işaretlemek için Namaz ekranında ona dokunun ve serinizi sürdürün. Seri devam etsin diye bir günü mazeretli (hayız, hastalık) yapmak için seriye dokunun. Sadece bu tarayıcıda tutulur.</string>
     <string name="settings_trackerOn" formatted="false">Namaz takibi</string>
