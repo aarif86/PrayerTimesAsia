@@ -30,7 +30,7 @@ jobs:
   #   MAC_RUNNER        label of the rented or own Mac, for example macrun-unit-17
   #   MAC_RUNNER_UNTIL  when that Mac stops, for example 2026-12-06T02:00:00Z (UTC)
   # The own Mac is used ONLY while both are set and the time has not passed. After that, or if either is
-  # empty, GitHub's own Mac (macos-26) is used, so an expired day pass cannot leave a job queued. A wrong label
+  # empty, automatic runs skip the iPhone jobs (no paid Mac) and hand runs use GitHub's Mac (macos-26). A wrong label
   # or a Mac that crashed before its end time can still leave a job waiting: cancel it and clear MAC_RUNNER.
   # SECURITY: the fork check below is NOT a security boundary (a fork can edit this file). Only register a
   # throwaway Mac with no signing keys or personal logins, in a runner group limited to this repo, and keep
@@ -51,7 +51,10 @@ jobs:
           FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
           set -eu
-          MAC=macos-26
+          # Cost rule (5 Dec 2026): GitHub's own Mac is paid and used up the whole Actions budget in a day.
+          # Automatic runs (push, pull request) never fall back to it: with no own Mac online they skip the
+          # iPhone jobs. Only a run started by hand falls back to macos-26.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MAC=macos-26; else MAC=none; fi
           if [ "$FORK" != "true" ]; then
             if [ -n "$FORCE" ]; then MAC="$FORCE"
             elif [ -n "$OWN" ] && [ -n "$UNTIL" ]; then
@@ -61,6 +64,7 @@ jobs:
             fi
           fi
           echo "Mac for this run: $MAC"
+          if [ "$MAC" = "none" ]; then echo "::notice::No own Mac online (MAC_RUNNER / MAC_RUNNER_UNTIL), so the iPhone jobs are skipped. Run CI by hand to use GitHub's paid Mac."; fi
           echo "mac=$MAC" >> "$GITHUB_OUTPUT"
 
   # Cheap Linux check. Pictures only matter when the app's own files changed, so a pull request
@@ -96,7 +100,7 @@ jobs:
   build-and-test:
     # Adding a label must not start a second Mac test run. Only the pictures job cares about labels.
     needs: pick
-    if: github.event.action != 'labeled'
+    if: github.event.action != 'labeled' && needs.pick.outputs.mac != 'none'
     runs-on: ${{ needs.pick.outputs.mac }}
     defaults:
       run:
@@ -161,7 +165,7 @@ jobs:
   # other's hour (the two together took 55 to 59 minutes and hit the 60 minute limit).
   screenshots:
     needs: [pick, changes]
-    if: needs.changes.outputs.app == 'true'
+    if: needs.changes.outputs.app == 'true' && needs.pick.outputs.mac != 'none'
     runs-on: ${{ needs.pick.outputs.mac }}
     defaults:
       run:
