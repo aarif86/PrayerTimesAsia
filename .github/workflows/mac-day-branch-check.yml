@@ -1,11 +1,15 @@
 name: Rented Mac branch check (unsigned, no secrets)
 # TEST ONLY on the rented Mac. Builds the iPhone app and runs the unit tests of any branch of this repo. No secrets, no uploads.
 on:
+  push:
+    branches: [claude/project-thread-aa9sa2]
+    paths: ['.github/workflows/mac-day-branch-check.yml']
   workflow_dispatch:
     inputs:
       ref:
         description: "Branch to check"
-        required: true
+        required: false
+        default: claude/project-thread-tbs9hf
 
 concurrency:
   group: macrun-unit-17
@@ -21,7 +25,7 @@ jobs:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ inputs.ref }}" }
+        with: { ref: "${{ inputs.ref || 'claude/project-thread-tbs9hf' }}" }
       - run: |
           XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
           echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
