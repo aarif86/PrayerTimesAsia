@@ -1,0 +1,252 @@
+name: NasarFlow iOS extensive tests (MacRun)
+
+# Runs the Nasar Flow iPhone app's (aarif86/MultilingualWhisper) full Apple-side
+# test pass on the rented MacRun Mac that is registered to THIS repo. A self-hosted
+# runner belongs to one repo, so the code is checked out from the other repo here.
+#
+# Uses NO secrets. Everything is unsigned. Nothing is uploaded to TestFlight or
+# App Store Connect. It only builds, tests and inspects.
+#
+# Passes:
+#   1. whisper.xcframework + project generation
+#   2. build-for-testing (app + keyboard + widgets extensions)
+#   3. unit tests, then UI tests on several simulators (sizes, iOS versions),
+#      plus a dark-mode pass and a huge-text pass
+#   4. unsigned Release archive, then bundle checks: Info.plist, extensions,
+#      privacy manifests, entitlements, icon asset (light/dark/tinted), no-alpha
+#
+# Every step is allowed to fail so one failure does not hide the others. The last
+# step fails the run if anything failed and prints the table in the job summary.
+
+on:
+  push:
+    branches: [claude/project-thread-t2jnsa]
+    paths: [".github/workflows/nasarflow-ios-extensive.yml"]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label"
+        default: "macrun-unit-17"
+      app_ref:
+        description: "MultilingualWhisper branch or sha to test"
+        default: "main"
+
+concurrency:
+  group: nasarflow-ios-extensive
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
+    timeout-minutes: 150
+    env:
+      RESULTS: ${{ github.workspace }}/results.md
+    steps:
+      - name: Checkout Nasar Flow app
+        uses: actions/checkout@v4
+        with:
+          repository: aarif86/MultilingualWhisper
+          ref: ${{ inputs.app_ref || 'main' }}
+          submodules: recursive
+          path: app
+
+      - name: Select newest Xcode and list simulators
+        working-directory: app
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$XC/Contents/Developer"
+          xcodebuild -version
+          sw_vers
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
+          echo "# Nasar Flow iOS extensive test" > "$RESULTS"
+          echo "App commit: $(git rev-parse --short HEAD)  Runner: $RUNNER_NAME  $(xcodebuild -version | head -1)" >> "$RESULTS"
+          echo "" >> "$RESULTS"
+          echo "| Check | Result |" >> "$RESULTS"
+          echo "|---|---|" >> "$RESULTS"
+
+      - name: Tools (cmake, xcodegen, jq)
+        run: |
+          for t in cmake xcodegen jq; do command -v $t >/dev/null || brew install $t; done
+
+      - name: Build whisper.xcframework
+        id: whisper
+        continue-on-error: true
+        working-directory: app/vendor/whisper.cpp
+        run: |
+          chmod +x build-xcframework.sh
+          ./build-xcframework.sh
+
+      - name: Generate Xcode project
+        id: gen
+        working-directory: app
+        run: xcodegen generate
+
+      - name: Build for testing (app + keyboard + widgets)
+        id: bft
+        continue-on-error: true
+        working-directory: app
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project MultilingualWhisper.xcodeproj -scheme MultilingualWhisper \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/bft.log" | tail -n 60
+
+      - name: Pick simulators
+        id: sims
+        continue-on-error: true
+        run: |
+          # One small iPhone, one Pro Max, one iPad on the newest iOS, plus one iPhone
+          # on each older iOS runtime that is installed.
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/sims.json"
+          jq -r '
+            .devices | to_entries
+            | map(select(.key|test("iOS")))
+            | map({rt:.key, v:(.key|capture("iOS-(?<a>[0-9]+)-(?<b>[0-9]+)")|(.a|tonumber)*100+(.b|tonumber)), devs:[.value[]|select(.isAvailable)]})
+            | sort_by(-.v)
+            | . as $all
+            | ($all[0] as $new
+              | [ ($new.devs[]|select(.name|test("iPhone.*(SE|mini|e$)")))|{n:.name,u:.udid,rt:$new.rt} ][0:1]
+              + [ ($new.devs[]|select(.name|test("Pro Max")))|{n:.name,u:.udid,rt:$new.rt} ][0:1]
+              + [ ($new.devs[]|select(.name|test("iPad")))|{n:.name,u:.udid,rt:$new.rt} ][0:1]
+              + [ ($new.devs[]|select(.name|test("^iPhone [0-9]+$")))|{n:.name,u:.udid,rt:$new.rt} ][0:1]
+              + [ $all[1:][] | . as $r | ($r.devs[]|select(.name|test("iPhone")))|{n:.name,u:.udid,rt:$r.rt} ] )
+            | unique_by(.u) | .[] | "\(.u)|\(.n)|\(.rt|sub("com.apple.CoreSimulator.SimRuntime.";""))"
+          ' "$RUNNER_TEMP/sims.json" > "$RUNNER_TEMP/sims.txt"
+          cat "$RUNNER_TEMP/sims.txt"
+          test -s "$RUNNER_TEMP/sims.txt"
+
+      - name: Unit tests + UI tests on every simulator
+        id: tests
+        continue-on-error: true
+        working-directory: app
+        run: |
+          fail=0
+          first=1
+          while IFS='|' read -r udid name rt; do
+            [ -z "$udid" ] && continue
+            xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1 || true
+            run_pass () { # label, extra-args
+              label="$1"; shift
+              bundle="$RUNNER_TEMP/res/${name// /_}-$rt-$label.xcresult"
+              mkdir -p "$RUNNER_TEMP/res"
+              if xcodebuild test-without-building \
+                  -project MultilingualWhisper.xcodeproj -scheme MultilingualWhisper \
+                  -derivedDataPath "$RUNNER_TEMP/dd" \
+                  -destination "id=$udid" -resultBundlePath "$bundle" \
+                  "$@" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/t.log" 2>&1; then
+                echo "| Tests: $name ($rt) $label | PASS |" >> "$RESULTS"
+              else
+                fail=1
+                echo "| Tests: $name ($rt) $label | **FAIL** |" >> "$RESULTS"
+                grep -E "error:|Test Case.*failed|\*\* TEST" "$RUNNER_TEMP/t.log" | head -40
+              fi
+            }
+            if [ $first = 1 ]; then
+              run_pass "unit+ui light"          # all targets once
+              first=0
+            else
+              run_pass "ui light" -only-testing:MultilingualWhisperUITests
+            fi
+            xcrun simctl ui "$udid" appearance dark
+            run_pass "ui dark" -only-testing:MultilingualWhisperUITests
+            xcrun simctl ui "$udid" appearance light
+            xcrun simctl ui "$udid" content_size accessibility-extra-extra-extra-large
+            run_pass "ui huge-text" -only-testing:MultilingualWhisperUITests
+            xcrun simctl ui "$udid" content_size large
+            xcrun simctl shutdown "$udid" || true
+          done < "$RUNNER_TEMP/sims.txt"
+          exit $fail
+
+      - name: Unsigned Release archive
+        id: archive
+        continue-on-error: true
+        working-directory: app
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project MultilingualWhisper.xcodeproj -scheme MultilingualWhisper \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/NasarFlow.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=999 2>&1 | tail -n 40
+
+      - name: Bundle checks (plists, extensions, privacy, entitlements, icon)
+        id: checks
+        continue-on-error: true
+        working-directory: app
+        run: |
+          APP="$RUNNER_TEMP/NasarFlow.xcarchive/Products/Applications/MultilingualWhisper.app"
+          bad=0
+          chk () { # name, condition-exit-code, detail
+            if [ "$2" = 0 ]; then echo "| $1 | PASS |" >> "$RESULTS"; else bad=1; echo "| $1 | **FAIL** $3 |" >> "$RESULTS"; echo "FAIL: $1 $3"; fi
+          }
+          test -d "$APP"; chk "Archive produced .app" $? ""
+          PB=/usr/libexec/PlistBuddy
+          for k in CFBundleIconName CFBundleDisplayName NSMicrophoneUsageDescription NSSupportsLiveActivities UIBackgroundModes CFBundleURLTypes ITSAppUsesNonExemptEncryption; do
+            $PB -c "Print :$k" "$APP/Info.plist" >/dev/null 2>&1; chk "App Info.plist has $k" $? ""
+          done
+          [ "$($PB -c 'Print :MinimumOSVersion' "$APP/Info.plist")" = "17.0" ]; chk "App MinimumOSVersion 17.0" $? ""
+          for e in NasarFlowKeyboard NasarFlowWidgets; do
+            test -d "$APP/PlugIns/$e.appex"; chk "$e.appex embedded" $? ""
+            P="$APP/PlugIns/$e.appex/Info.plist"
+            $PB -c "Print :NSExtension:NSExtensionPointIdentifier" "$P" >/dev/null 2>&1; chk "$e extension point declared" $? ""
+            [ "$($PB -c 'Print :CFBundleVersion' "$P")" = "$($PB -c 'Print :CFBundleVersion' "$APP/Info.plist")" ]; chk "$e CFBundleVersion matches app" $? ""
+            [ "$($PB -c 'Print :CFBundleShortVersionString' "$P")" = "$($PB -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" ]; chk "$e short version matches app" $? ""
+            test -f "$APP/PlugIns/$e.appex/PrivacyInfo.xcprivacy"; chk "$e privacy manifest in bundle" $? ""
+            plutil -lint "$APP/PlugIns/$e.appex/PrivacyInfo.xcprivacy" >/dev/null; chk "$e privacy manifest valid" $? ""
+          done
+          test -f "$APP/PrivacyInfo.xcprivacy"; chk "App privacy manifest in bundle" $? ""
+          plutil -lint "$APP/PrivacyInfo.xcprivacy" >/dev/null; chk "App privacy manifest valid" $? ""
+          test -d "$APP/Frameworks/whisper.framework"; chk "whisper.framework embedded (launch-crash guard)" $? ""
+          # Entitlements: App Group must be identical across app + both extensions
+          for f in Generated/MultilingualWhisper.entitlements Generated/NasarFlowKeyboard.entitlements Generated/NasarFlowWidgets.entitlements; do
+            $PB -c "Print :com.apple.security.application-groups:0" "$f" | grep -qx "group.com.multilingualwhisper.app"; chk "$f app group" $? ""
+          done
+          # Icon: compiled asset catalog must carry AppIcon, plus light/dark/tinted sources, 1024, no alpha
+          xcrun assetutil --info "$APP/Assets.car" > "$RUNNER_TEMP/assets.json" 2>/dev/null
+          jq -e '[.[]|select(.Name=="AppIcon" or .Name=="AppIcon-dark" or .Name=="AppIcon-tinted")]|length>0' "$RUNNER_TEMP/assets.json" >/dev/null; chk "AppIcon present in compiled Assets.car" $? ""
+          jq -r '[.[]|select((.Name//"")|test("AppIcon"))|(.Appearance // "light")]|unique|join(",")' "$RUNNER_TEMP/assets.json" | tee "$RUNNER_TEMP/appearances.txt"
+          ICDIR=MultilingualWhisper/Resources/Assets.xcassets/AppIcon.appiconset
+          for f in "$ICDIR"/*.png; do
+            w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}'); h=$(sips -g pixelHeight "$f" | awk '/pixelHeight/{print $2}')
+            a=$(sips -g hasAlpha "$f" | awk '/hasAlpha/{print $2}')
+            [ "$w" = 1024 ] && [ "$h" = 1024 ]; chk "$(basename $f) is 1024x1024" $? "(${w}x${h})"
+            [ "$a" = no ]; chk "$(basename $f) has no alpha channel (App Store rejects alpha)" $? "(hasAlpha=$a)"
+          done
+          jq -e '[.images[]|.appearances[0].value // "light"]|sort==["dark","light","tinted"]' "$ICDIR/Contents.json" >/dev/null; chk "AppIcon has light+dark+tinted slots" $? ""
+          # Never ship test bundles / simulator slices in the archive
+          [ -z "$(find "$APP" -name '*.xctest' -o -name '*.swiftmodule' | head -1)" ]; chk "No test bundles inside app" $? ""
+          # Binary architecture: arm64 only
+          lipo -archs "$APP/MultilingualWhisper" | grep -qx arm64; chk "App binary is arm64" $? ""
+          exit $bad
+
+      - name: Summary and verdict
+        if: always()
+        run: |
+          {
+            echo ""
+            echo "| Step: whisper.xcframework | ${{ steps.whisper.outcome }} |"
+            echo "| Step: build-for-testing | ${{ steps.bft.outcome }} |"
+            echo "| Step: simulators picked | ${{ steps.sims.outcome }} |"
+            echo "| Step: tests | ${{ steps.tests.outcome }} |"
+            echo "| Step: Release archive | ${{ steps.archive.outcome }} |"
+            echo "| Step: bundle checks | ${{ steps.checks.outcome }} |"
+          } >> "$RESULTS"
+          cat "$RESULTS" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RESULTS"
+          if [ "${{ steps.whisper.outcome }}${{ steps.bft.outcome }}${{ steps.sims.outcome }}${{ steps.tests.outcome }}${{ steps.archive.outcome }}${{ steps.checks.outcome }}" != "successsuccesssuccesssuccesssuccesssuccess" ]; then exit 1; fi
+
+      - name: Keep test results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nasarflow-ios-results
+          path: |
+            ${{ runner.temp }}/res
+            ${{ runner.temp }}/bft.log
+            results.md
+          if-no-files-found: ignore
