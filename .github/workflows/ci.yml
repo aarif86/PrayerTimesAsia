@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: 'Optional: force a Mac label for this run (for example macos-26). Empty follows the MAC_RUNNER setting.'
+        description: 'Optional: force a Mac label for this run (for example macos-26). Empty follows the MAC_RUNNER setting. Only use a label whose Mac is online.'
         default: ''
       quick:
         description: 'Skip the 150 picture set (true) to get the pictures sooner'
@@ -30,7 +30,11 @@ jobs:
   #   MAC_RUNNER        label of the rented or own Mac, for example macrun-unit-17
   #   MAC_RUNNER_UNTIL  when that Mac stops, for example 2026-12-06T02:00:00Z (UTC)
   # The own Mac is used ONLY while both are set and the time has not passed. After that, or if either is
-  # empty, GitHub's own Mac (macos-26) is used, so a vanished runner can never leave a job queued forever.
+  # empty, GitHub's own Mac (macos-26) is used, so an expired day pass cannot leave a job queued. A wrong label
+  # or a Mac that crashed before its end time can still leave a job waiting: cancel it and clear MAC_RUNNER.
+  # SECURITY: the fork check below is NOT a security boundary (a fork can edit this file). Only register a
+  # throwaway Mac with no signing keys or personal logins, in a runner group limited to this repo, and keep
+  # Settings > Actions > 'Require approval for all outside collaborators' on.
   # Unsigned simulator tests only. Signed builds (release.yml, TestFlight) never use this and stay on GitHub's Macs.
   pick:
     runs-on: ubuntu-latest
@@ -52,8 +56,8 @@ jobs:
             if [ -n "$FORCE" ]; then MAC="$FORCE"
             elif [ -n "$OWN" ] && [ -n "$UNTIL" ]; then
               NOW=$(date -u +%s); END=$(date -u -d "$UNTIL" +%s 2>/dev/null || echo 0)
-              # Stop 20 minutes early so a job never starts on a Mac that is about to go.
-              if [ "$END" -gt $((NOW + 1200)) ]; then MAC="$OWN"; fi
+              # Stop 65 minutes early: jobs can run up to 60 minutes, so none should start on a Mac about to go.
+              if [ "$END" -gt $((NOW + 3900)) ]; then MAC="$OWN"; fi
             fi
           fi
           echo "Mac for this run: $MAC"
@@ -114,7 +118,8 @@ jobs:
       - name: Select Xcode (own Mac)
         if: runner.environment != 'github-hosted'
         run: |
-          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -n1)
+          [ -d "$XC" ] || { echo "No stable Xcode found on this Mac"; exit 1; }
           echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
 
       - name: Check the reference engine still matches official timetables
@@ -178,7 +183,8 @@ jobs:
       - name: Select Xcode (own Mac)
         if: runner.environment != 'github-hosted'
         run: |
-          XC=$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -n1)
+          [ -d "$XC" ] || { echo "No stable Xcode found on this Mac"; exit 1; }
           echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
 
       - name: Install XcodeGen
