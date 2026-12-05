@@ -37,6 +37,15 @@ final class MoveSettingsTests: XCTestCase {
         XCTAssertTrue(MovedSettings().applied(to: Preferences()).notificationsEnabled)
     }
 
+    func testFunRemindersChoiceMoves() {
+        var p = Preferences(); p.funReminders = .rhyme
+        XCTAssertEqual(MovedSettings(p).funReminders, "rhyme")
+        XCTAssertEqual(MovedSettings(p).applied(to: Preferences()).funReminders, .rhyme)
+        // The default is not sent, so a code without it gives Surprise me.
+        XCTAssertNil(MovedSettings(Preferences()).funReminders)
+        XCTAssertEqual(MovedSettings().applied(to: Preferences()).funReminders, .surprise)
+    }
+
     func testRoundTrip() throws {
         let moved = try fixture().cases[1].settings
         let prefs = moved.applied(to: Preferences())

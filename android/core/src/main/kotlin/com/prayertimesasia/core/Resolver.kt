@@ -401,6 +401,15 @@ class Resolver(
 
     fun isRamadanDay(instant: Instant): Boolean = hijriOf(instant).month == 9
 
+    /** Ramadan on this day, and the user's authority has announced it (or published its calendar for it). The fun Ramadan lines wait for this. */
+    fun isRamadanConfirmed(instant: Instant): Boolean {
+        if (!isRamadanDay(instant)) return false
+        if (isSeasonPreview) return true
+        val g = civil(instant)
+        if (Season.publishedHijri(g, monthStarts, communityAuthority)?.month == 9) return true
+        return Season.authorityDate(announcements, communityAuthority, HijriEvent.RAMADAN, hijriOf(g).year)?.second == true
+    }
+
     fun season(at: Instant): Season.Info {
         val h = hijriOf(at)
         var next: Season.NextStart? = null

@@ -99,6 +99,9 @@ struct SettingsView: View {
                         SettingsRow(W("hadith.title"), icon: "book.fill", slot: 2, color: .brown,
                                     value: model.prefs.showHadith || model.prefs.hadithInAlerts ? W("common.on") : W("common.off"))
                     }
+                    NavigationLink { FunRemindersPage() } label: {
+                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
+                    }
                 }
                 .lookRows(look)
 
@@ -771,6 +774,38 @@ private struct TrackerPage: View {
             }
         }
         .settingsPage(W("settings.trackerOn"))
+    }
+}
+
+private func funModeName(_ mode: FunMode) -> String {
+    switch mode {
+    case .surprise: return W("settings.funSurprise")
+    case .plain: return W("settings.funPlain")
+    case .rhyme: return W("settings.funRhyme")
+    case .bulletin: return W("settings.funBulletin")
+    case .sun: return W("settings.funSun")
+    case .barakah: return W("settings.funBarakah")
+    case .arabic: return W("settings.funArabic")
+    }
+}
+
+private struct FunRemindersPage: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Form {
+            Section {
+                Picker(W("settings.funReminders"), selection: $model.prefs.funReminders) {
+                    ForEach(FunMode.allCases) { mode in Text(funModeName(mode)).tag(mode) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } footer: {
+                Text(W("settings.funFoot"))
+            }
+        }
+        .settingsPage(W("settings.funReminders"))
     }
 }
 

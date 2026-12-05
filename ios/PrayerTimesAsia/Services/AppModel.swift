@@ -1141,6 +1141,16 @@ final class AppModel {
 
     func isRamadanDay(_ date: Date) -> Bool { hijri(of: date).month == 9 }
 
+    /// Ramadan on this day, and the user's authority has announced it (or published its calendar for it). The fun Ramadan lines wait for this.
+    func isRamadanConfirmed(_ date: Date) -> Bool {
+        guard isRamadanDay(date) else { return false }
+        if isSeasonPreview { return true }
+        let g = civil(date)
+        let data = hijriCalendar.dataset
+        if Season.publishedHijri(g, starts: data.monthStarts, authority: communityAuthority)?.month == 9 { return true }
+        return Season.authorityDate(data.announcements, authority: communityAuthority, event: .ramadan, hijriYear: hijri(of: g).year)?.announced == true
+    }
+
     func season(at date: Date) -> Season.Info {
         let h = hijri(of: date)
         var next: (event: HijriEvent, day: CivilDay, announced: Bool)?
@@ -1499,12 +1509,15 @@ final class AppModel {
                 }
                 if prayer == .maghrib && isRamadanDay(time) {
                     alerts.append(.init(id: id, title: W("notify.iftarName", ["name": name, "time": formatted(time)]),
-                                        body: W("notify.breakFast"), fireDate: time,
+                                        body: (prefs.funReminders != .surprise || !isRamadanConfirmed(time) ? nil : FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: false, ramadan: true, hijriDay: hijri(of: time).day,
+                                                            year: pd.year, month: pd.month, day: pd.day, name: name)) ?? W("notify.breakFast"), fireDate: time,
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
-                                    body: AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
+                                    body: FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
+                                                        year: pd.year, month: pd.month, day: pd.day, name: name)
+                                        ?? AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
                                     sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true,
                                     remind: remindInfo(prayer, name: name, pd: pd, inSingapore: inSingapore)))
             }

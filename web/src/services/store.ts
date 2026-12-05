@@ -513,6 +513,14 @@ class AppStore {
 
   isRamadanDay(ms: number): boolean { return this.hijriOf(ms).month === 9 }
 
+  /** Ramadan on this day, and the user's authority has announced it (or published its calendar for it). The fun Ramadan lines wait for this. */
+  isRamadanConfirmed(ms: number): boolean {
+    if (!this.isRamadanDay(ms)) return false
+    if (this.isSeasonPreview) return true
+    if (publishedHijri(this.civil(ms), this.calendar.month_starts, this.communityAuthority)?.month === 9) return true
+    return authorityDate(this.calendar.announcements, this.communityAuthority, '1_ramadan', this.hijriOf(ms).year)?.announced === true
+  }
+
   season(ms: number): Season {
     const h = this.hijriOf(ms)
     let nextStart: Season['nextStart'] = null

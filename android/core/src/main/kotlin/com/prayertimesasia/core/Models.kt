@@ -417,6 +417,8 @@ data class Preferences(
     val showHadith: Boolean = true,
     /** One hadith line under each prayer alert. */
     val hadithInAlerts: Boolean = true,
+    /** Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (FunLines.kt). */
+    val funReminders: FunMode = FunMode.SURPRISE,
     /** Hadith closed with their X, by key. Turning Show hadith back on brings them all back. */
     val hiddenHadith: List<String> = emptyList(),
     /** Separate days the app was opened, for the one gentle review line and Google's star box. */

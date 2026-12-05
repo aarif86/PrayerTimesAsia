@@ -1,5 +1,6 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
+import { FUN_MODES, type FunMode } from '../core/funLines'
 import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
@@ -47,7 +48,7 @@ const LINKS = {
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
-type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
+type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'fun' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
 
 /** A main page row: a small coloured icon, the name, and the current choice on the right. */
 function NavItem({ icon, color, label, value, onClick, id }: { icon: preact.ComponentChildren; color: string; label: string; value?: string; onClick: () => void; id?: string }) {
@@ -79,7 +80,7 @@ export function SettingsScreen() {
   const back = page === 'accuracy' ? () => go('times') : () => go(null)
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.textTime'),
-    language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'),
+    language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'), fun: tr('settings.funReminders'),
     move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
@@ -94,6 +95,7 @@ export function SettingsScreen() {
       {page === 'ramadan' && <RamadanPage />}
       {page === 'tracker' && <TrackerPage />}
       {page === 'hadith' && <HadithPage />}
+      {page === 'fun' && <FunPage />}
       {page === 'move' && <MovePage />}
       {page === 'privacy' && <PrivacyPage />}
       {page === 'help' && <HelpPage />}
@@ -208,6 +210,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
           value={p.seasonPreview === 'off' ? tr('settings.ramadanStarts') : tr('settings.pretendOn')} onClick={() => go('ramadan')} />
         <NavItem icon={<CircleCheck size={17} />} color="#30d158" label={tr('settings.trackerOn')} value={onOff(p.trackerEnabled)} onClick={() => go('tracker')} />
         <NavItem icon={<BookOpen size={17} />} color="#a2845e" label={tr('settings.hadith')} value={onOff(p.showHadith || p.hadithInAlerts)} onClick={() => go('hadith')} />
+        <NavItem icon={<Sparkles size={17} />} color="#e0a526" label={tr('settings.funReminders')} value={funLabel(p.funReminders)} onClick={() => go('fun')} />
       </Group>
 
       <Group>
@@ -459,6 +462,26 @@ function TrackerPage() {
         {p.trackerEnabled && <ToggleItem label={tr('settings.trackerShowTime')} sub={tr('settings.trackerShowTimeSub')} on={p.trackerShowTime} onChange={(v) => store.update((x) => { x.trackerShowTime = v })} />}
       </Group>
     </>
+  )
+}
+
+const funLabel = (m: FunMode) => {
+  if (m === 'surprise') return tr('settings.funSurprise')
+  if (m === 'plain') return tr('settings.funPlain')
+  if (m === 'rhyme') return tr('settings.funRhyme')
+  if (m === 'bulletin') return tr('settings.funBulletin')
+  if (m === 'sun') return tr('settings.funSun')
+  return m === 'barakah' ? tr('settings.funBarakah') : tr('settings.funArabic')
+}
+
+function FunPage() {
+  const p = useStore().prefs
+  return (
+    <Group foot={tr('settings.funFoot')}>
+      <SelectItem label={tr('settings.funReminders')} value={p.funReminders}
+        options={FUN_MODES.map((m) => ({ value: m, label: funLabel(m) }))}
+        onChange={(v) => store.update((x) => { x.funReminders = v as FunMode })} />
+    </Group>
   )
 }
 

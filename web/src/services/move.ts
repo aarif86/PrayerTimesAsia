@@ -75,6 +75,7 @@ export interface MovedSettings {
   /** Singapore's first or second Friday session: 'first' | 'second'. */
   jumuahSession?: string
   jumuahLeaveAlarm?: boolean
+  funReminders?: string
   /** The Subuh wake-up alarm and the earlier sahur alarm. */
   wakeUp?: string
   sahurAlarm?: string
@@ -103,7 +104,7 @@ const SIMPLE_KEYS = [
   'showOffers', 'showLocalNames', 'trackerEnabled', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
   'dhuhrAlarm', 'asrAlarm', 'maghribAlarm', 'ishaAlarm', 'alarmSound',
   'windowNudge', 'quietHours', 'quietFrom', 'quietTo', 'buzzOnly', 'largeText', 'jumuahReminderMinutes',
-  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm', 'showSunnah',
+  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm', 'funReminders', 'showSunnah',
 ] as const satisfies readonly (keyof Preferences & keyof MovedSettings)[]
 
 const SUNNAH_IDS: readonly string[] = SUNNAH.map((g) => g.id)

@@ -6,6 +6,8 @@ import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.hasAlarm
 import com.prayertimesasia.core.AlertLines
+import com.prayertimesasia.core.FunLines
+import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.JumuahLeave
 import com.prayertimesasia.core.Hadith
@@ -134,11 +136,13 @@ object AlarmScheduler {
                     }
                     if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time)) {
                         out += Alert(id, NotifyWords.line(r.appLang, "notify.iftarName", "name" to name, "time" to r.formatted(time)),
-                            NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
+                            (if (p.funReminders != FunMode.SURPRISE || !r.isRamadanConfirmed(time)) null else FunLines.line(p.funReminders, r.appLang, prayer, false, true, r.hijriOf(time).day, day.year, day.month, day.day, name))
+                                ?: NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
                             silent = r.isSilent(time, prayer))
                         continue
                     }
-                    out += Alert(id, "$name · ${r.formatted(time)}", AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
+                    out += Alert(id, "$name · ${r.formatted(time)}", FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
+                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }
             }
