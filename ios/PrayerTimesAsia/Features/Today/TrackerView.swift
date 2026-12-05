@@ -27,6 +27,9 @@ struct TrackerView: View {
         NavigationStack {
             List {
                 Section { today }
+                if let y = catchUp {
+                    Section { catchUpRow(y) }
+                }
                 RugSections(viewing: $viewing)
                 Section {
                     month
@@ -64,6 +67,32 @@ struct TrackerView: View {
     // MARK: Today
 
     private var todayPrayed: Int { model.trackerDay(model.dayKey(.now)).prayed }
+
+    /// Yesterday, when it can still be fixed, is not complete and is not a rest day. Never shown before the count started.
+    private var catchUp: (key: String, prayed: Int)? {
+        guard !model.trackerPaused else { return nil }
+        let key = model.dayKey(model.noon(.now, plus: -1))
+        guard model.canEditDay(key) else { return nil }
+        let d = model.trackerDay(key)
+        guard !d.excused, d.prayed < Prayer.obligatory.count else { return nil }
+        return (key, d.prayed)
+    }
+
+    private func catchUpRow(_ y: (key: String, prayed: Int)) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(W("tracker.catchupTitle", ["n": y.prayed])).font(.subheadline.weight(.semibold))
+                Text(W("tracker.catchupHint")).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Button(W("tracker.catchupButton")) { openDay = DayPick(key: y.key) }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.accent)
+                .controlSize(.small)
+                .fixedSize()
+        }
+        .padding(.vertical, 4)
+    }
 
     /// The streak ring with today's five prayers beside it, ticked right here.
     private var today: some View {

@@ -7,6 +7,10 @@ on:
   pull_request:
     paths: ['ios/PrayerTimesAsia/Features/Today/ShareCard*.swift', 'ios/PrayerTimesAsia/Core/ShareNudge.swift', '.github/workflows/share-cards.yml']
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
+        default: 'macrun-unit-17'
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ concurrency:
 
 jobs:
   cards:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     timeout-minutes: 45
     defaults:
       run:

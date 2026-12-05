@@ -201,7 +201,10 @@ struct NoteView: View {
     }
 
     /// The lines shown and sent. Plain facts only.
-    private var lines: [DetailLine] {
+    private var lines: [DetailLine] { Self.deviceLines(model: model, withCity: withCity) }
+
+    /// Also used by Settings › Help us fix things, so the report shows the very same lines.
+    static func deviceLines(model: AppModel, withCity: Bool) -> [DetailLine] {
         let p = model.prefs
         func yn(_ b: Bool) -> String { b ? "Yes" : "No" }
         #if targetEnvironment(macCatalyst)
