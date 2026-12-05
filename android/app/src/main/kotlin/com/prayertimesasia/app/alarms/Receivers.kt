@@ -221,6 +221,7 @@ class WakeDoneReceiver : BroadcastReceiver() {
 /** "Snooze 5 min" on an alarm: stops it ringing and rings it again in 5 minutes. */
 class SnoozeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.SNOOZE_TAPPED)
         NotificationManagerCompat.from(context).cancel(intent.getIntExtra("notification", 0))
         AlarmScheduler.snooze(context, intent.getStringExtra("id") ?: "alarm",
             intent.getStringExtra("title") ?: "", intent.getStringExtra("body") ?: "")

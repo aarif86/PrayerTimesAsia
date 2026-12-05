@@ -164,28 +164,8 @@ fun NoteContent(state: AppState, start: Reviews.NoteKind = Reviews.NoteKind.KIND
     var withCity by remember { mutableStateOf(false) }
     var reply by remember { mutableStateOf(false) }
     var mayShare by remember { mutableStateOf(false) }
-    val p = state.prefs
-    val r = state.resolver
-    val metrics = context.resources.displayMetrics
-    val lastProblem = remember { LastProblem.read(context) }
     fun yn(b: Boolean) = if (b) "Yes" else "No"
-    val lines = DeviceDetails.lines(DeviceDetails.Input(
-        product = "Android app", version = BuildConfig.VERSION_NAME, system = "Android ${Build.VERSION.RELEASE}",
-        language = Locale.getDefault().toLanguageTag(), screen = "${metrics.widthPixels} by ${metrics.heightPixels}",
-        alerts = yn(androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()),
-        look = p.todayStyle.name.lowercase(), theme = p.appearance.name.lowercase(), largeText = p.largeText,
-        countryCode = state.resolver.activePlace?.countryCode, city = if (withCity) state.resolver.activePlace?.name else null,
-        lastProblem = lastProblem,
-        more = listOf(
-            DetailLine("device_alerts_on", "Alerts switched on", yn(p.notificationsEnabled)),
-            DetailLine("device_alert_prayers", "Prayers with alerts", p.notifyPrayers.size.toString()),
-            DetailLine("device_azan", "Azan", if (p.azanSound) "${p.azanVoice}, ${if (p.azanFull) "full" else "short"}" else "Off"),
-            DetailLine("device_method", "Calculation", r.method.shortName),
-            DetailLine("device_source", "Times from", r.sourceShort),
-            DetailLine("device_place_zone", "Place time zone", r.zone.id),
-            DetailLine("device_phone_zone", "Phone time zone", java.time.ZoneId.systemDefault().id),
-            DetailLine("device_tracker", "Prayer tracker", yn(p.trackerEnabled)),
-        )))
+    val lines = deviceLines(state, withCity)
     val shown = if (sendDetails) lines else emptyList()
     val mail = Reviews.noteEmail(kind, text, if (sendDetails) DeviceDetails.text(lines) else null, mayShare, reply)
 
@@ -312,4 +292,31 @@ fun StarBoxAsker(state: AppState, current: Instant?, next: Instant?) {
             if (task.isSuccessful) manager.launchReviewFlow(activity, task.result)
         }
     }
+}
+
+/** The device lines shown and sent. Also used by Settings, Help us fix things, so the report shows the very same lines. */
+fun deviceLines(state: AppState, withCity: Boolean): List<DetailLine> {
+    val context = state.context
+    val p = state.prefs
+    val r = state.resolver
+    val metrics = context.resources.displayMetrics
+    val lastProblem = LastProblem.read(context)
+    fun yn(b: Boolean) = if (b) "Yes" else "No"
+    return DeviceDetails.lines(DeviceDetails.Input(
+        product = "Android app", version = BuildConfig.VERSION_NAME, system = "Android ${Build.VERSION.RELEASE}",
+        language = Locale.getDefault().toLanguageTag(), screen = "${metrics.widthPixels} by ${metrics.heightPixels}",
+        alerts = yn(androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()),
+        look = p.todayStyle.name.lowercase(), theme = p.appearance.name.lowercase(), largeText = p.largeText,
+        countryCode = state.resolver.activePlace?.countryCode, city = if (withCity) state.resolver.activePlace?.name else null,
+        lastProblem = lastProblem,
+        more = listOf(
+            DetailLine("device_alerts_on", "Alerts switched on", yn(p.notificationsEnabled)),
+            DetailLine("device_alert_prayers", "Prayers with alerts", p.notifyPrayers.size.toString()),
+            DetailLine("device_azan", "Azan", if (p.azanSound) "${p.azanVoice}, ${if (p.azanFull) "full" else "short"}" else "Off"),
+            DetailLine("device_method", "Calculation", r.method.shortName),
+            DetailLine("device_source", "Times from", r.sourceShort),
+            DetailLine("device_place_zone", "Place time zone", r.zone.id),
+            DetailLine("device_phone_zone", "Phone time zone", java.time.ZoneId.systemDefault().id),
+            DetailLine("device_tracker", "Prayer tracker", yn(p.trackerEnabled)),
+        )))
 }
