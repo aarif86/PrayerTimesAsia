@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">Hadis atau ayat pendek di beberapa layar</string>
     <string name="settings_wakeHadith" formatted="false">Tambahkan hadis ke pemberitahuan bangun</string>
     <string name="settings_wakeHadithSub" formatted="false">Satu baris pendek di bawah pemberitahuan Subuh dan tahajud</string>
+    <string name="settings_funReminders" formatted="false">Pengingat ceria</string>
+    <string name="settings_funSurprise" formatted="false">Beri saya kejutan</string>
+    <string name="settings_funPlain" formatted="false">Klasik biasa</string>
+    <string name="settings_funRhyme" formatted="false">Berima</string>
+    <string name="settings_funBulletin" formatted="false">Buletin harian</string>
+    <string name="settings_funSun" formatted="false">Matahari berbicara</string>
+    <string name="settings_funBarakah" formatted="false">Hari berkah</string>
+    <string name="settings_funArabic" formatted="false">Arab dan Inggris</string>
+    <string name="settings_funFoot" formatted="false">Satu tema untuk sepanjang hari, dipilih menurut tanggal tanpa internet. Hari Jumat dan Ramadan punya set sendiri. Kalimat ceria ini berbahasa Inggris untuk sementara, jadi bahasa lain tetap memakai kalimat klasik.</string>
     <string name="settings_tracker" formatted="false">Pencatat</string>
     <string name="settings_trackerFoot" formatted="false">Ketuk salat di layar Salat setelah waktunya lewat untuk mencentangnya, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur (haid, sakit) agar tetap berlanjut. Hanya disimpan di peramban ini.</string>
     <string name="settings_trackerOn" formatted="false">Pencatat salat</string>
@@ -2104,4 +2113,48 @@
     <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
     <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
     <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
+    <string name="cal_startNote" formatted="false">Hitungan Anda dimulai pada {date}. Anda masih bisa memperbaiki 3 hari terakhir. Hari yang lebih lama tetap seperti semula.</string>
+    <string name="cal_beforeStart" formatted="false">Sebelum Anda mulai</string>
+    <string name="cal_canFix" formatted="false">Masih bisa diperbaiki</string>
+    <string name="cal_onTime" formatted="false">Tepat waktu</string>
+    <string name="cal_tapHint" formatted="false">Ketuk untuk centang, ketuk lagi untuk qada</string>
+    <string name="cal_closedNote" formatted="false">Hari ini sudah ditutup. Centang Anda tetap tersimpan. Mengqada salat yang terlewat? Gunakan Qada hari ini di bawah.</string>
+    <string name="cal_madeUpTitle" formatted="false">Mengqada salat dari hari yang lebih lama?</string>
+    <string name="cal_madeUpButton" formatted="false">Qada hari ini</string>
+    <string name="cal_madeUpHelp" formatted="false">Ditambahkan sebagai salat qada hari ini. Tetap dihitung untuk sajadah hari ini, dan satu hari menenun paling banyak 5 benang. Tidak ada yang ditampilkan sebagai terlewat.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} qada hari ini</string>
+    <string name="cal_restLimit" formatted="false">Hari istirahat bisa ditetapkan untuk 3 hari terakhir atau mulai hari ini.</string>
+    <string name="rug_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="rug_tapSeeFinished" formatted="false">Ketuk untuk melihat yang sudah jadi</string>
+    <string name="rug_threadsOf" formatted="false">{n} dari 150 benang</string>
+    <string name="rug_chooseNext" formatted="false">Pilih yang berikutnya</string>
+    <string name="rug_chooseHelp" formatted="false">Selesaikan satu sajadah dari negara asal Anda dan semua negara terbuka. Lalu pilih sendiri, atau biarkan kami memberi kejutan.</string>
+    <string name="rug_chooseLater" formatted="false">Pilih satu sajadah dan ia datang setelah yang sedang ditenun.</string>
+    <string name="rug_homeCountry" formatted="false">Negara asal Anda</string>
+    <string name="rug_finishToOpen" formatted="false">Selesaikan sajadah {country} untuk membuka</string>
+    <string name="rug_readyToWeave" formatted="false">Siap ditenun</string>
+    <string name="rug_weaveNext" formatted="false">Tenun ini berikutnya</string>
+    <string name="rug_nextChosen" formatted="false">Ditenun berikutnya</string>
+    <string name="rug_surprise" formatted="false">Beri saya kejutan sajadah berikutnya</string>
+    <string name="rug_lockedNote" formatted="false">Sajadah ini terbuka saat Anda menyelesaikan satu sajadah dari negara asal. Beginilah tampilannya nanti.</string>
+    <string name="rug_lockedLabel" formatted="false">Terkunci</string>
+    <string name="rug_collectionEmpty" formatted="false">Sajadah pertama Anda yang selesai akan ada di sini</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Sajadah Ramadan</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Gambar kami sendiri. Ketuk satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.</string>
+    <string name="rug_privateNote" formatted="false">Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.</string>
+    <string name="cal_undo" formatted="false">Batalkan satu</string>
+    <string name="tracker_tickHint" formatted="false">Ketuk untuk centang. Tahan untuk qadha.</string>
+    <string name="tracker_forgot" formatted="false">Lupa mencentang? Ketuk hari mana saja.</string>
+    <string name="tracker_myRugs" formatted="false">Sajadah saya</string>
+    <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
+    <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
+    <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Tandai sebagai hari uzur</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
+    <string name="tracker_seeShareRug" formatted="false">Lihat dan bagikan sajadah saya</string>
+    <string name="tracker_dayNote" formatted="false">Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.</string>
+    <string name="tracker_openDayHint" formatted="false">Membuka hari ini agar Anda bisa mencentang salatnya</string>
+    <string name="tracker_pausedShort" formatted="false">Sedang istirahat. Streak Anda menunggu.</string>
 </resources>
