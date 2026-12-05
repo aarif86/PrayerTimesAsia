@@ -47,3 +47,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ipad-normal, path: /tmp/ipad }
+      - name: Reset every simulator to normal text and light appearance
+        if: always()
+        run: |
+          for u in $(xcrun simctl list devices available -j | jq -r '.devices[][].udid'); do
+            xcrun simctl boot "$u" >/dev/null 2>&1 || true
+            xcrun simctl ui "$u" content_size large || true
+            xcrun simctl ui "$u" appearance light || true
+          done
+          for u in $(xcrun simctl list devices available -j | jq -r '.devices[][].udid'); do
+            echo "$u $(xcrun simctl ui "$u" content_size 2>&1 | tail -1)"
+          done | awk '{print $2}' | sort | uniq -c
+          xcrun simctl shutdown all || true
