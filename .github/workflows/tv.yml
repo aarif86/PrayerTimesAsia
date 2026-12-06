@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   tv:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     defaults:
       run:
         working-directory: ios
