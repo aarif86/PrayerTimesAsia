@@ -39,11 +39,6 @@ struct PrayerTimesAsiaApp: App {
                 .environment(\.look, model.prefs.todayStyle)
                 // Arabic and Urdu app words mirror every screen, right to left.
                 .environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
-                // Changing direction while screens are open left the old ones half mirrored
-                // (letters flipped like a mirror image after Arabic back to English). A new
-                // identity per direction rebuilds every screen cleanly, no restart needed.
-                // The tab stays the same because it is kept in the model.
-                .id(model.appWordsLang.isRightToLeft)
                 // Grey notes a step stronger than the system's, so footnotes, place
                 // names and distances stay easy to read on the sky in every look.
                 .foregroundStyle(Color.primary, Color.primary.opacity(0.82), Color.primary.opacity(0.62))
@@ -114,6 +109,11 @@ struct RootView: View {
     var body: some View {
         ZStack {
             content
+                // Changing direction while screens are open left the old ones half mirrored
+                // (letters flipped like a mirror image after Arabic back to English). A new
+                // identity per direction rebuilds every screen cleanly, no restart needed.
+                // Only the screens are rebuilt, not the opening screen. The tab is kept in the model.
+                .id(model.appWordsLang.isRightToLeft)
             if opening ?? Self.showOpening(model.prefs) {
                 OpeningView(isShowing: Binding(get: { opening ?? true }, set: { opening = $0 }))
                     .transition(.opacity).zIndex(1)
