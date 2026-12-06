@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -531,7 +532,8 @@ private fun SunPathV12(f: TodayFrame, col: PageColors, modifier: Modifier) {
         }
         if (!isDay) {
             val d = LocalDensity.current
-            Icon(Lucide.moon(), null, Modifier.offset(x = with(d) { sunAt.x.toDp() } - 7.dp, y = with(d) { sunAt.y.toDp() } - 7.dp).size(14.dp), tint = accent)
+            // absoluteOffset: the path is drawn on a canvas, which does not mirror in right to left.
+            Icon(Lucide.moon(), null, Modifier.absoluteOffset(x = with(d) { sunAt.x.toDp() } - 7.dp, y = with(d) { sunAt.y.toDp() } - 7.dp).size(14.dp), tint = accent)
         }
     }
 }
@@ -573,9 +575,10 @@ private fun DayNavigatorV12(f: TodayFrame, setOffset: (Int) -> Unit, openCalenda
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(dateText(state, f.shown, "EEE d MMM"), fontFamily = Body, fontSize = 18.sp, lineHeight = 21.6.sp, fontWeight = FontWeight.Bold,
-                color = col.fg, maxLines = 1)
+                color = col.fg, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(state.resolver.hijri(f.shown.time(Prayer.DHUHR)), fontFamily = Body, fontSize = 14.sp, color = col.fg2, maxLines = 1)
+                Text(state.resolver.hijri(f.shown.time(Prayer.DHUHR)), fontFamily = Body, fontSize = 14.sp, color = col.fg2, maxLines = 2,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
                 if (f.offset == 0) Icon(Lucide.calendar(), null, Modifier.size(20.dp), tint = col.fg2)
                 else Icon(Lucide.undo2(), null, Modifier.size(18.dp), tint = col.fg2)
             }
@@ -687,9 +690,9 @@ private fun PrayerRowV12(
             val src = day(f).alternateSource
             if (other != null && src != null) Text("$src ${r.formatted(other)}", fontFamily = Body, fontSize = 13.sp, color = col.fg2)
         }
-        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, dotColor)
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, col.accent, col.onAccent)
         }
-        TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, 1.2f), cappedSp(if (simple) 15f else 13f, 1.2f), FontWeight.SemiBold,
+        TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, if (simple) 1.0f else 1.2f), cappedSp(if (simple) 15f else 13f, if (simple) 1.0f else 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})
         if (hideBell) Spacer(Modifier.size(48.dp)) else BellV12(state, prayer, mode, col)
     }
@@ -981,7 +984,7 @@ private fun BandV12(
                     fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.85f))
             }
         }
-        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White)
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, Color.White, Color.White, Color.Black.copy(alpha = 0.82f))
         }
         TimeV12(parts, 32.sp, 15.sp, FontWeight.Medium, Color.White, Color.White.copy(alpha = 0.9f), gap = 5.dp)
         Box(Modifier.padding(start = 10.dp).size(22.dp).clearAndSetSemantics {}) {

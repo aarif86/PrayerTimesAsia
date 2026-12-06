@@ -18,7 +18,7 @@ object Azan {
     const val DEFAULT = "aqsa"
 
     /** Every voice slot, in the order shown. The last four wait for permission. */
-    val VOICES = listOf("asim", "makkah", "khalaf", "sudais", "aqsa", "egypt", "madinah")
+    val VOICES = listOf("asim", "makkah", "khalaf", "habib", "sudais", "aqsa", "egypt", "madinah")
 
     enum class Kind(val suffix: String) { SHORT("_short"), FULL(""), FAJR("_fajr") }
 

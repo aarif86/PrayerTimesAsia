@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">Hadis atau ayat pendek di beberapa layar</string>
     <string name="settings_wakeHadith" formatted="false">Tambahkan hadis ke pemberitahuan bangun</string>
     <string name="settings_wakeHadithSub" formatted="false">Satu baris pendek di bawah pemberitahuan Subuh dan tahajud</string>
+    <string name="settings_funReminders" formatted="false">Pengingat ceria</string>
+    <string name="settings_funSurprise" formatted="false">Beri saya kejutan</string>
+    <string name="settings_funPlain" formatted="false">Klasik biasa</string>
+    <string name="settings_funRhyme" formatted="false">Berima</string>
+    <string name="settings_funBulletin" formatted="false">Buletin harian</string>
+    <string name="settings_funSun" formatted="false">Matahari berbicara</string>
+    <string name="settings_funBarakah" formatted="false">Hari berkah</string>
+    <string name="settings_funArabic" formatted="false">Arab dan Inggris</string>
+    <string name="settings_funFoot" formatted="false">Satu tema untuk sepanjang hari, dipilih menurut tanggal tanpa internet. Hari Jumat dan Ramadan punya set sendiri. Kalimat ceria ini berbahasa Inggris untuk sementara, jadi bahasa lain tetap memakai kalimat klasik.</string>
     <string name="settings_tracker" formatted="false">Pencatat</string>
     <string name="settings_trackerFoot" formatted="false">Ketuk salat di layar Salat setelah waktunya lewat untuk mencentangnya, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur (haid, sakit) agar tetap berlanjut. Hanya disimpan di peramban ini.</string>
     <string name="settings_trackerOn" formatted="false">Pencatat salat</string>
@@ -855,6 +864,7 @@
     <string name="alerts_azanVoiceSub" formatted="false">Ketuk tombol putar untuk mendengar suara. Gratis untuk semua, tanpa iklan. Kami hanya memakai rekaman yang pemiliknya izinkan untuk dibagikan siapa saja, jadi rekaman berbayar atau nonkomersial tidak bisa dimasukkan. Suara lain akan ditambahkan setelah pemiliknya setuju.</string>
     <string name="voice_asim" formatted="false">Asim Javed</string>
     <string name="voice_khalaf" formatted="false">Ahmed Khalaf</string>
+    <string name="voice_habib" formatted="false">Moustafa El-Habib, direkam pada usia 3 tahun, putra Aarif Raziff</string>
     <string name="voice_makkah" formatted="false">Makkah, rekaman seorang pengunjung</string>
     <string name="voice_sudais" formatted="false">Makkah, Syekh Sudais</string>
     <string name="voice_aqsa" formatted="false">Al-Aqsa</string>
@@ -1310,6 +1320,8 @@
     <string name="method_note_isna" formatted="false">Islamic Society of North America. Diikuti banyak masjid di Amerika Serikat dan Kanada.</string>
     <string name="method_note_moonsighting" formatted="false">Dibuat untuk negara di utara. Subuh dan Isya mengikuti musim sehingga malam musim panas tetap dapat dijalani. Umum dipakai di Inggris, Irlandia dan Amerika Utara.</string>
     <string name="method_note_uoif" formatted="false">Sudut 12° yang dipakai Musulmans de France (dahulu UOIF). Subuh lebih lambat dan Isya lebih awal dibanding kebanyakan metode.</string>
+    <string name="method_note_gmp" formatted="false">Metode Grande Mosquée de Paris, dicocokkan dengan jadwal waktu Paris 2026 yang diterbitkannya. Subuh mengikuti musim dan tidak pernah lebih awal dari 18°, Isya 90 menit setelah matahari terbenam, 5 menit ditambahkan pada tengah hari dan 3 menit setelah matahari terbenam, dan Asar pada satu panjang bayangan.</string>
+    <string name="method_note_fianz" formatted="false">Metode FIANZ, Federasi Asosiasi Islam Selandia Baru, dicocokkan dengan jadwal waktu 2026 yang diterbitkannya. Subuh dan Isya memakai sudut kota FIANZ yang terdekat, 18° di sekitar Auckland dan Hamilton, 17° di sebagian besar bagian tengah Pulau Utara, dan sekitar 16° dan 15° dari Wellington ke selatan. Zuhur pada tengah hari dan Asar pada satu panjang bayangan.</string>
     <string name="method_note_russia" formatted="false">Dewan Rohani Muslim Rusia.</string>
     <string name="method_note_algeria" formatted="false">Metode Kementerian Urusan Agama dan Wakaf Aljazair.</string>
     <string name="method_note_tunisia" formatted="false">Metode Kementerian Urusan Agama Tunisia.</string>
@@ -1851,6 +1863,21 @@
     <string name="rug_woven" formatted="false">{n} persen ditenun</string>
     <string name="rug_progressLabel" formatted="false">Kemajuan sajadah</string>
     <string name="rug_help" formatted="false">Setiap salat menenun satu benang, tepat waktu atau diqada. Hari uzur menenun benang emas lembut. Salat yang terlewat tidak mengurai tenunan.</string>
+    <string name="rug_tapToSee" formatted="false">Ketuk sajadah untuk melihatnya besar</string>
+    <string name="rug_previewShare" formatted="false">Pratinjau dan bagikan</string>
+    <string name="rug_viewSwitch" formatted="false">Yang ditampilkan</string>
+    <string name="rug_viewWoven" formatted="false">Sejauh ini</string>
+    <string name="rug_viewFinished" formatted="false">Sajadah jadi</string>
+    <string name="rug_previewTag" formatted="false">Pratinjau</string>
+    <string name="rug_previewNote" formatted="false">Seperti inilah sajadah Anda saat selesai.</string>
+    <string name="rug_wovenNote" formatted="false">Inilah yang sudah Anda tenun sejauh ini.</string>
+    <string name="share_previewButton" formatted="false">Bagikan pratinjau</string>
+    <string name="shareCard_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="shareCard_prevHead1" formatted="false">Saya sedang menenun yang ini</string>
+    <string name="shareCard_prevHead2" formatted="false">Satu salat demi satu salat</string>
+    <string name="shareCard_prevHead3" formatted="false">Sebentar lagi di rak saya</string>
+    <string name="shareCard_captionPreview" formatted="false">Saya sedang menenun sajadah ini. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_titlePreview" formatted="false">Bagikan pratinjau</string>
     <string name="rug_collection" formatted="false">Koleksi Anda</string>
     <string name="rug_firstOne" formatted="false">Selesaikan sajadah pertama Anda dan akan disimpan di sini, pribadi di perangkat ini.</string>
     <string name="rug_locked" formatted="false">Akan datang</string>
@@ -1915,7 +1942,7 @@
     <string name="travel_followRecommend" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan Anda menyalakannya, agar jadwal salat Anda tepat begitu Anda tiba.</string>
     <string name="travel_followNeedsAlways" formatted="false">Agar ini berfungsi saat aplikasi ditutup, pilih Selalu di pengaturan Lokasi ponsel Anda.</string>
     <string name="travel_openSettings" formatted="false">Buka Pengaturan</string>
-    <string name="travel_iphoneDisclosure" formatted="false">Jika Anda sering bepergian atau berpindah kota, mohon nyalakan agar jadwal salat Anda tepat begitu Anda tiba. Pemakaian baterai sangat sedikit. Prayer Times Asia menggunakan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup, untuk mengetahui saat Anda pindah ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi tepat Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, iPhone Anda akan menanyakan soal lokasi. Silakan pilih Selalu Izinkan. Anda dapat mematikannya kapan saja.</string>
+    <string name="travel_iphoneDisclosure" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan ini, agar jadwal salat Anda tepat begitu Anda tiba.\n\nUntuk ini, aplikasi menggunakan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup.\n\nLokasi tepat Anda tetap di ponsel Anda. Hanya kota dan negara yang mungkin dihitung tanpa nama. Anda dapat mematikannya kapan saja.\n\nSelanjutnya, iPhone Anda akan menanyakan soal lokasi. Silakan pilih Selalu Izinkan.</string>
     <string name="travel_iphoneDisclosureYes" formatted="false">Nyalakan</string>
     <string name="travel_iphoneDisclosureNo" formatted="false">Nanti saja</string>
     <string name="travel_welcomeTitle" formatted="false">Selamat datang di {place}</string>
@@ -1970,7 +1997,7 @@
     <string name="share_settingSwitch" formatted="false">Saran berbagi</string>
     <string name="share_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah atau mencapai tonggak, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
     <string name="share_remindLater" formatted="false">Ingatkan saya nanti</string>
-    <string name="travel_disclosure" formatted="false">Prayer Times Asia mengumpulkan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup atau tidak digunakan, untuk mengetahui saat Anda bepergian ke kota atau negara baru. Setelah itu aplikasi memperbarui jadwal salat, alarm, dan widget Anda, dan memberi tahu Anda saat tiba di negara baru. Lokasi Anda tetap di ponsel Anda dan tidak dikirim kepada kami. Selanjutnya, ponsel Anda akan meminta izin lokasi. Silakan pilih Izinkan sepanjang waktu. Anda dapat mematikannya kapan saja.</string>
+    <string name="travel_disclosure" formatted="false">Jika Anda sering melintasi perbatasan atau bepergian, kami sarankan ini, agar jadwal salat Anda tepat begitu Anda tiba.\n\nUntuk ini, aplikasi menggunakan lokasi Anda di latar belakang, bahkan saat aplikasi ditutup.\n\nLokasi tepat Anda tetap di ponsel Anda. Hanya kota dan negara yang mungkin dihitung tanpa nama. Anda dapat mematikannya kapan saja.\n\nSelanjutnya, ponsel Anda akan menanyakan soal lokasi. Silakan pilih Izinkan sepanjang waktu.</string>
     <string name="travel_disclosureYes" formatted="false">Nyalakan</string>
     <string name="travel_disclosureNo" formatted="false">Nanti saja</string>
     <string name="shareCard_head1" formatted="false">Sudah saya buka</string>
@@ -1998,4 +2025,245 @@
     <string name="shareCard_share" formatted="false">Bagikan</string>
     <string name="shareCard_note" formatted="false">Gambar dibuat di ponsel Anda. Tidak ada yang dikirim sampai Anda mengetuk Bagikan.</string>
     <string name="shareCard_settingSub" formatted="false">Satu kartu saat Anda menyelesaikan sajadah, lalu paling banyak dua pengingat lembut. Tidak pernah dekat waktu salat.</string>
+    <string name="hear_stepN" formatted="false">Langkah {n} dari 3</string>
+    <string name="hear_sendTitle" formatted="false">Kirim uji ke diri Anda</string>
+    <string name="hear_sendSub" formatted="false">Kunci ponsel Anda, lalu ketuk tombol. Notifikasi uji tiba dalam beberapa detik, sama seperti saat waktu salat tiba.</string>
+    <string name="hear_comingTitle" formatted="false">Uji tiba dalam {n}</string>
+    <string name="hear_comingSub" formatted="false">Kunci ponsel Anda sekarang. Taruh di dekat Anda dan dengarkan.</string>
+    <string name="hear_sawTitle" formatted="false">Apakah Anda melihat notifikasinya?</string>
+    <string name="hear_sawSub" formatted="false">Kotak di bagian atas layar, atau di layar kunci, yang bertuliskan Prayer Times Asia.</string>
+    <string name="hear_heardTitle" formatted="false">Apakah Anda mendengar suaranya?</string>
+    <string name="hear_heardSub" formatted="false">Azan atau bunyi bip saat notifikasi tiba.</string>
+    <string name="hear_yesSaw" formatted="false">Ya, saya melihatnya</string>
+    <string name="hear_yesHeard" formatted="false">Ya, saya mendengarnya</string>
+    <string name="hear_allGood" formatted="false">Alhamdulillah, semuanya baik. Notifikasi Anda akan tiba seperti ini.</string>
+    <string name="hear_testAgain" formatted="false">Uji lagi</string>
+    <string name="hear_restart" formatted="false">Mulai ulang uji</string>
+    <string name="hear_didThis" formatted="false">Sudah, uji lagi</string>
+    <string name="hear_noSoundTitle" formatted="false">Tidak ada suara? Periksa satu per satu</string>
+    <string name="hear_noSoundSub" formatted="false">Notifikasi tiba tetapi senyap. Kebanyakan orang menemukannya di dua yang pertama. Ketuk satu penyebab untuk melihat apa yang harus dilakukan.</string>
+    <string name="hear_noAlertTitle" formatted="false">Tidak ada notifikasi? Periksa satu per satu</string>
+    <string name="hear_noAlertSub" formatted="false">Tidak ada yang muncul. Mulai dari atas. Ketuk satu penyebab untuk melihat apa yang harus dilakukan.</string>
+    <string name="hear_rSilent" formatted="false">Tombol samping dalam mode senyap</string>
+    <string name="hear_rSilentS1" formatted="false">Lihat tombol kecil di sisi kiri iPhone Anda.</string>
+    <string name="hear_rSilentS2" formatted="false">Jika terlihat warna oranye, berarti senyap. Geser ke arah layar.</string>
+    <string name="hear_rSilentTip" formatted="false">Saat senyap, notifikasi tidak bersuara. Alarm tetap berbunyi.</string>
+    <string name="hear_rVolume" formatted="false">Volume rendah</string>
+    <string name="hear_rVolumeS1" formatted="false">Tekan tombol volume naik di sisi kiri.</string>
+    <string name="hear_rVolumeS2" formatted="false">Perhatikan bilah di layar. Naikkan setidaknya setengah.</string>
+    <string name="hear_rFocus" formatted="false">Fokus atau Jangan Ganggu sedang aktif</string>
+    <string name="hear_rFocusS1" formatted="false">Geser ke bawah dari pojok kanan atas layar.</string>
+    <string name="hear_rFocusS2" formatted="false">Jika kotak Fokus seperti Tidur atau Kerja menyala, ketuk untuk mematikannya.</string>
+    <string name="hear_rFocusTip" formatted="false">Fokus dapat menyenyapkan suara walaupun notifikasi tetap muncul.</string>
+    <string name="hear_rSound" formatted="false">Suara dimatikan untuk aplikasi ini</string>
+    <string name="hear_rSoundS1" formatted="false">Buka Pengaturan, lalu Notifikasi, lalu Prayer Times Asia.</string>
+    <string name="hear_rSoundS2" formatted="false">Aktifkan Suara.</string>
+    <string name="hear_rAlarm" formatted="false">Masih tidak ada? Gunakan alarm</string>
+    <string name="hear_rAlarmS1" formatted="false">Alarm berbunyi walaupun senyap dan dalam Fokus.</string>
+    <string name="hear_rAlarmS2" formatted="false">Ketuk di bawah dan kami jadikan {name} alarm. Anda dapat mengubahnya nanti.</string>
+    <string name="hear_rOff" formatted="false">Notifikasi dimatikan untuk aplikasi ini</string>
+    <string name="hear_rOffS2" formatted="false">Aktifkan Izinkan Notifikasi.</string>
+    <string name="hear_rLock" formatted="false">Apakah ponsel terkunci?</string>
+    <string name="hear_rLockS1" formatted="false">Kunci ponsel dulu, lalu ketuk tombol uji.</string>
+    <string name="hear_rLockS2" formatted="false">Notifikasi akan menyalakan layar kunci dalam beberapa detik.</string>
+    <string name="hear_rLow" formatted="false">Mode Daya Rendah sedang aktif</string>
+    <string name="hear_rLowS1" formatted="false">Buka Pengaturan, lalu Baterai.</string>
+    <string name="hear_rLowS2" formatted="false">Matikan Mode Daya Rendah, atau biarkan aktif dan gunakan alarm untuk salat yang tidak boleh terlewat.</string>
+    <string name="chk_startTitle" formatted="false">Mari periksa ponsel Anda</string>
+    <string name="chk_startBody" formatted="false">Kami lihat pengaturan Anda dahulu. Lalu kami kirim pemberitahuan uji. Anda hanya perlu bertindak jika kami menemukan masalah.</string>
+    <string name="chk_startFocus" formatted="false">iPhone Anda mungkin menanyakan apakah kami boleh melihat Fokus sedang aktif. Jika Anda setuju, kami bisa menemukan penyebabnya lebih cepat.</string>
+    <string name="chk_start" formatted="false">Mulai</string>
+    <string name="chk_scanning" formatted="false">Memeriksa ponsel Anda</string>
+    <string name="chk_scanningSub" formatted="false">Hanya sebentar.</string>
+    <string name="chk_foundOne" formatted="false">Kami menemukan 1 kemungkinan penyebab</string>
+    <string name="chk_foundMany" formatted="false">Kami menemukan {n} kemungkinan penyebab</string>
+    <string name="chk_foundNone" formatted="false">Kami tidak menemukan masalah</string>
+    <string name="chk_subFound" formatted="false">Kami perbaiki yang pertama dahulu. Lalu kami kirim pemberitahuan uji sungguhan untuk memastikan.</string>
+    <string name="chk_subNone" formatted="false">Ada hal yang tidak bisa dilihat aplikasi, jadi kami akan menguji dan bertanya kepada Anda.</string>
+    <string name="chk_headNotif" formatted="false">Notifikasi dimatikan untuk aplikasi ini</string>
+    <string name="chk_headSound" formatted="false">Aplikasi tidak diizinkan memutar suara</string>
+    <string name="chk_headTs" formatted="false">Time Sensitive mati, sehingga Fokus bisa menahan azan</string>
+    <string name="chk_headFocus" formatted="false">Fokus mungkin membisukan azan</string>
+    <string name="chk_headLow" formatted="false">Mode Daya Rendah mungkin menunda pemberitahuan</string>
+    <string name="chk_headNone" formatted="false">Pengaturan Anda tampak benar</string>
+    <string name="chk_fixIt" formatted="false">Perbaiki, satu langkah demi satu langkah</string>
+    <string name="chk_sendTest" formatted="false">Kirim pemberitahuan uji</string>
+    <string name="chk_stopNote" formatted="false">Anda bisa berhenti kapan saja. Tidak ada yang berubah di ponsel Anda tanpa Anda.</string>
+    <string name="chk_okSound" formatted="false">Suara aktif untuk aplikasi ini</string>
+    <string name="chk_badSound" formatted="false">Suara mati untuk aplikasi ini</string>
+    <string name="chk_badTs" formatted="false">Time Sensitive mati</string>
+    <string name="chk_okTsSub" formatted="false">Membiarkan azan lewat Fokus yang mengizinkannya</string>
+    <string name="chk_focusOn" formatted="false">Fokus sedang aktif sekarang</string>
+    <string name="chk_focusOff" formatted="false">Tidak ada Fokus yang aktif</string>
+    <string name="chk_lowOn" formatted="false">Mode Daya Rendah aktif</string>
+    <string name="chk_lowOff" formatted="false">Mode Daya Rendah mati</string>
+    <string name="chk_azanOn" formatted="false">Azan sudah dipilih</string>
+    <string name="chk_cantSee" formatted="false">Tombol samping dan volume dering</string>
+    <string name="chk_cantSeeFocus" formatted="false">Aplikasi mana yang diizinkan Fokus Anda</string>
+    <string name="chk_cantSeeSub" formatted="false">Aplikasi tidak bisa membaca ini, jadi kami bertanya</string>
+    <string name="chk_fixN" formatted="false">Perbaikan {n} dari {t}</string>
+    <string name="chk_fixCant" formatted="false">Perbaikan {n} dari {t}, kami tidak bisa melihat ini</string>
+    <string name="chk_lastStep" formatted="false">Langkah terakhir</string>
+    <string name="chk_stillOff" formatted="false">Itu masih mati. Silakan periksa lagi.</string>
+    <string name="chk_skip" formatted="false">Lewati yang ini</string>
+    <string name="chk_noThanks" formatted="false">Tidak usah, saya sudah cukup</string>
+    <string name="chk_turnOn" formatted="false">Aktifkan</string>
+    <string name="chk_whyNotif" formatted="false">Tanpa ini, tidak ada yang bisa memberi tahu Anda.</string>
+    <string name="chk_whySound" formatted="false">iPhone Anda diatur menampilkan pemberitahuan kami tanpa suara.</string>
+    <string name="chk_whyTs" formatted="false">Time Sensitive membiarkan azan lewat Fokus. Pengaturan ini mati untuk aplikasi ini.</string>
+    <string name="chk_tsS2" formatted="false">Aktifkan Time Sensitive Notifications.</string>
+    <string name="chk_badTsApp" formatted="false">Tembus Fokus mati di aplikasi</string>
+    <string name="chk_whyTsApp" formatted="false">Ini tombol milik aplikasi untuk membiarkan azan lewat Fokus. Mengaktifkannya melakukannya untuk Anda.</string>
+    <string name="chk_fixFocusOn" formatted="false">Fokus sedang aktif dan mungkin menahan azan</string>
+    <string name="chk_fixFocusAsk" formatted="false">Apakah Fokus sedang aktif?</string>
+    <string name="chk_focusWhy" formatted="false">Mode Fokus seperti Kerja menahan aplikasi yang belum Anda izinkan. Apple tidak mengizinkan aplikasi apa pun mengubahnya untuk Anda, jadi 3 ketukan ini Anda sendiri yang lakukan.</string>
+    <string name="chk_focusS1" formatted="false">Buka Pengaturan, lalu Fokus, lalu ketuk Fokus yang sedang aktif (misalnya Kerja).</string>
+    <string name="chk_focusS2" formatted="false">Ketuk Aplikasi, lalu Tambah, dan pilih Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">Ketuk Selesai.</string>
+    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications sudah aktif di setiap Fokus kecuali Anda mematikannya, jadi kebanyakan orang tidak perlu langkah keempat.</string>
+    <string name="chk_whyLow" formatted="false">Mode Daya Rendah bisa menunda pemberitahuan yang datang saat aplikasi tertutup.</string>
+    <string name="chk_askSilent" formatted="false">Apakah tombol samping pada mode senyap?</string>
+    <string name="chk_whySilent" formatted="false">Kami tidak bisa membaca tombol ini, jadi kami bertanya. Pada mode senyap, notifikasi tidak bersuara sama sekali, termasuk yang Time Sensitive.</string>
+    <string name="chk_askVolume" formatted="false">Apakah volume dering rendah?</string>
+    <string name="chk_whyVolume" formatted="false">Kami tidak bisa membaca volume dering. Pemberitahuan memakainya, bukan volume media.</string>
+    <string name="chk_volumeS1" formatted="false">Buka Pengaturan, lalu Suara &amp; Haptik.</string>
+    <string name="chk_volumeS2" formatted="false">Geser Nada Dering dan Peringatan hingga setidaknya setengah.</string>
+    <string name="chk_whyAlarm" formatted="false">Alarm tetap berbunyi pada mode senyap, volume rendah, dan Fokus. Tidak ada yang lain di iPhone yang bisa begitu.</string>
+    <string name="chk_testingSub" formatted="false">Kunci ponsel Anda dan dengarkan.</string>
+    <string name="chk_heardTitle" formatted="false">Apakah Anda mendengar azan?</string>
+    <string name="chk_heardSub" formatted="false">Bukan hanya melihat pemberitahuan. Mendengarnya.</string>
+    <string name="chk_heardNo" formatted="false">Menjawab Tidak membawa Anda ke kemungkinan penyebab berikutnya.</string>
+    <string name="chk_alarmDone" formatted="false">Selesai. {name} sekarang alarm. Alarm berbunyi walaupun mode senyap.</string>
+    <string name="chk_runAgain" formatted="false">Periksa sekali lagi</string>
+    <string name="chk_didntHear" formatted="false">Tidak terdengar? Periksa ponsel saya</string>
+    <string name="hear_glanceTitle" formatted="false">Ponsel Anda sekilas</string>
+    <string name="hear_glanceSub" formatted="false">Hal yang bisa membuat Anda melewatkan salat ada di atas, masing-masing dengan satu tombol.</string>
+    <string name="hear_glanceClear" formatted="false">Tidak ada yang perlu diperbaiki. Ponsel Anda siap.</string>
+    <string name="hear_glanceFine" formatted="false">Selebihnya baik ({n})</string>
+    <string name="hear_chooseAlarms" formatted="false">Pilih yang menjadi alarm</string>
+    <string name="hear_notifyOne" formatted="false">1 salat hanya notifikasi</string>
+    <string name="hear_notifyMany" formatted="false">{n} salat hanya notifikasi</string>
+    <string name="hear_notifySub" formatted="false">Notifikasi senyap saat ponsel dalam mode senyap. Pilih yang tidak boleh terlewat dan jadikan alarm.</string>
+    <string name="hear_aSilent" formatted="false">Ponsel Anda dalam mode senyap atau getar</string>
+    <string name="hear_aSilentS1" formatted="false">Tekan tombol volume naik sampai bilah suara muncul.</string>
+    <string name="hear_aSilentS2" formatted="false">Pilih ikon lonceng atau suara, bukan ikon getar atau senyap.</string>
+    <string name="hear_aDnd" formatted="false">Jangan Ganggu sedang aktif</string>
+    <string name="hear_aDndS1" formatted="false">Geser ke bawah dari bagian atas layar.</string>
+    <string name="hear_aDndS2" formatted="false">Jika Jangan Ganggu menyala, ketuk untuk mematikannya.</string>
+    <string name="hear_aChannelS2" formatted="false">Buka notifikasi azan dan aktifkan Suara.</string>
+    <string name="hear_aBattery" formatted="false">Penghemat baterai mungkin menghentikan notifikasi</string>
+    <string name="hear_aBatteryS1" formatted="false">Buka Pengaturan, lalu Baterai, lalu Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Pilih Tanpa batasan.</string>
+    <string name="phone_settings_countdownTitle" formatted="false">Hitung mundur salat</string>
+    <string name="phone_settings_countdownSub" formatted="false">Lihat berapa lama lagi salat berikutnya, tanpa membuka aplikasi.</string>
+    <string name="phone_settings_countdownWhere" formatted="false">Di Layar Kunci dan di bagian atas layar Anda</string>
+    <string name="widget_sectionHome" formatted="false">Layar Utama</string>
+    <string name="widget_sectionLock" formatted="false">Layar Kunci</string>
+    <string name="widget_sizeSmall" formatted="false">Kecil</string>
+    <string name="widget_sizeMedium" formatted="false">Sedang</string>
+    <string name="widget_sizeLarge" formatted="false">Besar</string>
+    <string name="widget_lockBox" formatted="false">Kotak</string>
+    <string name="widget_lockCircle" formatted="false">Lingkaran</string>
+    <string name="widget_lockLine" formatted="false">Satu baris</string>
+    <string name="widget_liveCardName" formatted="false">Kartu Layar Kunci</string>
+    <string name="widget_islandName" formatted="false">Bagian atas layar</string>
+    <string name="widget_galleryTitle" formatted="false">Widget</string>
+    <string name="notify_remind10" formatted="false">Ingatkan saya 10 menit lagi</string>
+    <string name="notify_laterTitle" formatted="false">Siap untuk {name}?</string>
+    <string name="notify_laterBody" formatted="false">Waktunya masih berlangsung sampai {time}.</string>
+    <string name="notify_jumuah30Title" formatted="false">{name} 30 menit lagi</string>
+    <string name="notify_jumuah30Body" formatted="false">Dimulai pukul {time}.</string>
+    <string name="jumuah_askTitle" formatted="false">Jumat sesi yang mana hari ini?</string>
+    <string name="jumuah_askBody" formatted="false">Kami akan menghitung mundur ke sesi itu. Sesi kedua biasanya pukul 14.00, tetapi waktunya bisa berbeda di setiap masjid.</string>
+    <string name="jumuah_askFirst" formatted="false">Saya ke Jumat sesi pertama</string>
+    <string name="jumuah_askSecond" formatted="false">Saya ke Jumat sesi kedua</string>
+    <string name="jumuah_askZohor" formatted="false">Saya akan salat Zuhur</string>
+    <string name="jumuah_zohorOnly" formatted="false">Saya salat Zuhur pada hari Jumat</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">Tanpa pop-up, pengingat atau hitung mundur Jumat pada hari Jumat.</string>
+    <string name="cal_startNote" formatted="false">Hitungan Anda dimulai pada {date}. Anda masih bisa memperbaiki 3 hari terakhir. Hari yang lebih lama tetap seperti semula.</string>
+    <string name="cal_beforeStart" formatted="false">Sebelum Anda mulai</string>
+    <string name="cal_canFix" formatted="false">Masih bisa diperbaiki</string>
+    <string name="cal_onTime" formatted="false">Tepat waktu</string>
+    <string name="cal_tapHint" formatted="false">Ketuk untuk centang, ketuk lagi untuk qada</string>
+    <string name="cal_closedNote" formatted="false">Hari ini sudah ditutup. Centang Anda tetap tersimpan. Mengqada salat yang terlewat? Gunakan Qada hari ini di bawah.</string>
+    <string name="cal_madeUpTitle" formatted="false">Mengqada salat dari hari yang lebih lama?</string>
+    <string name="cal_madeUpButton" formatted="false">Qada hari ini</string>
+    <string name="cal_madeUpHelp" formatted="false">Ditambahkan sebagai salat qada hari ini. Tetap dihitung untuk sajadah hari ini, dan satu hari menenun paling banyak 5 benang. Tidak ada yang ditampilkan sebagai terlewat.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} qada hari ini</string>
+    <string name="cal_restLimit" formatted="false">Hari istirahat bisa ditetapkan untuk 3 hari terakhir atau mulai hari ini.</string>
+    <string name="rug_weavingNow" formatted="false">Sedang ditenun</string>
+    <string name="rug_tapSeeFinished" formatted="false">Ketuk untuk melihat yang sudah jadi</string>
+    <string name="rug_threadsOf" formatted="false">{n} dari 150 benang</string>
+    <string name="rug_chooseNext" formatted="false">Pilih yang berikutnya</string>
+    <string name="rug_chooseHelp" formatted="false">Selesaikan satu sajadah dari negara asal Anda dan semua negara terbuka. Lalu pilih sendiri, atau biarkan kami memberi kejutan.</string>
+    <string name="rug_chooseLater" formatted="false">Pilih satu sajadah dan ia datang setelah yang sedang ditenun.</string>
+    <string name="rug_homeCountry" formatted="false">Negara asal Anda</string>
+    <string name="rug_finishToOpen" formatted="false">Selesaikan sajadah {country} untuk membuka</string>
+    <string name="rug_readyToWeave" formatted="false">Siap ditenun</string>
+    <string name="rug_weaveNext" formatted="false">Tenun ini berikutnya</string>
+    <string name="rug_nextChosen" formatted="false">Ditenun berikutnya</string>
+    <string name="rug_surprise" formatted="false">Beri saya kejutan sajadah berikutnya</string>
+    <string name="rug_lockedNote" formatted="false">Sajadah ini terbuka saat Anda menyelesaikan satu sajadah dari negara asal. Beginilah tampilannya nanti.</string>
+    <string name="rug_lockedLabel" formatted="false">Terkunci</string>
+    <string name="rug_collectionEmpty" formatted="false">Sajadah pertama Anda yang selesai akan ada di sini</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Sajadah Ramadan</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Gambar kami sendiri. Ketuk satu untuk melihatnya. Cara mendapatkannya dibuka menjelang Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Gambar kami sendiri. Tidak berafiliasi dengan atau didukung oleh tempat yang ditampilkan.</string>
+    <string name="rug_privateNote" formatted="false">Tidak ada yang keluar dari ponsel Anda kecuali Anda mengetuk Bagikan.</string>
+    <string name="cal_undo" formatted="false">Batalkan satu</string>
+    <string name="tracker_tickHint" formatted="false">Ketuk untuk centang. Tahan untuk qadha.</string>
+    <string name="tracker_forgot" formatted="false">Lupa mencentang? Ketuk hari mana saja.</string>
+    <string name="tracker_myRugs" formatted="false">Sajadah saya</string>
+    <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
+    <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
+    <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Tandai sebagai hari uzur</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
+    <string name="tracker_seeShareRug" formatted="false">Lihat dan bagikan sajadah saya</string>
+    <string name="tracker_dayNote" formatted="false">Ketuk untuk tepat waktu. Tahan untuk qadha. Streak dan sajadah langsung diperbarui. Benang sajadah tidak pernah diambil kembali.</string>
+    <string name="tracker_openDayHint" formatted="false">Membuka hari ini agar Anda bisa mencentang salatnya</string>
+    <string name="tracker_pausedShort" formatted="false">Sedang istirahat. Streak Anda menunggu.</string>
+    <string name="tracker_catchupTitle" formatted="false">Kemarin {n} dari 5</string>
+    <string name="tracker_catchupHint" formatted="false">Tambahkan salat yang lupa dicentang</string>
+    <string name="tracker_catchupButton" formatted="false">Centang sekarang</string>
+    <string name="settings_helpFix" formatted="false">Bantu kami memperbaiki masalah</string>
+    <string name="helpfix_footer" formatted="false">Tidak ada yang dikirim sendiri. Tanpa lokasi tepat, tanpa rekaman.</string>
+    <string name="helpfix_report_title" formatted="false">Bagikan laporan masalah</string>
+    <string name="helpfix_report_intro" formatted="false">Inilah semua yang akan kami terima. Baca dulu, lalu pilih.</string>
+    <string name="helpfix_report_events" formatted="false">Kejadian terakhir</string>
+    <string name="helpfix_report_noEvents" formatted="false">Belum ada kejadian</string>
+    <string name="helpfix_report_never" formatted="false">Tanpa kota, tanpa koordinat, tanpa nama.</string>
+    <string name="helpfix_report_send" formatted="false">Kirim ke tim</string>
+    <string name="helpfix_report_share" formatted="false">Simpan atau bagikan salinan</string>
+    <string name="helpfix_stored_title" formatted="false">Apa yang tersimpan di ponsel ini</string>
+    <string name="helpfix_stored_settings" formatted="false">Pengaturan Anda</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Tampilan, peringatan, metode, bahasa</string>
+    <string name="helpfix_stored_tracker" formatted="false">Pelacak dan sajadah Anda</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} hari ditandai</string>
+    <string name="helpfix_stored_log" formatted="false">Catatan kejadian singkat</string>
+    <string name="helpfix_stored_logSub" formatted="false">{n} kejadian terakhir, disimpan 7 hari</string>
+    <string name="helpfix_stored_promise" formatted="false">Semua ini tetap di ponsel Anda. Kami tidak menerimanya kecuali Anda mengirim laporan.</string>
+    <string name="helpfix_stored_save" formatted="false">Simpan salinan data saya</string>
+    <string name="helpfix_stored_clear" formatted="false">Hapus data saya</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Hapus semua data Anda?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">Ini menghapus pengaturan, pelacak, dan sajadah Anda dari ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Hapus semuanya</string>
+    <string name="helpfix_stored_keep" formatted="false">Simpan data saya</string>
+    <string name="moon_tonight" formatted="false">Malam ini</string>
+    <string name="moon_title" formatted="false">Malam melihat hilal</string>
+    <string name="moon_askRamadan" formatted="false">Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Ramadan.</string>
+    <string name="moon_askRaya" formatted="false">Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Hari Raya.</string>
+    <string name="moon_follow" formatted="false">Beri tahu saya saat diumumkan</string>
+    <string name="moon_notNow" formatted="false">Bukan sekarang</string>
+    <string name="moon_privacy" formatted="false">Kami tidak menyimpan apa pun tentang Anda.</string>
+    <string name="moon_waiting" formatted="false">Menunggu {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Pengumuman diperkirakan malam ini. Ikuti otoritas agama setempat Anda.</string>
+    <string name="moon_announcedBy" formatted="false">Diumumkan oleh {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramadan telah ditetapkan! Marhaban ya Ramadan</string>
+    <string name="moon_ramadanBody" formatted="false">Puasa dimulai pada {date}. Sahur pada malam sebelumnya.</string>
+    <string name="moon_rayaTitle" formatted="false">Idulfitri telah ditetapkan! Selamat Idulfitri</string>
+    <string name="moon_rayaBody" formatted="false">Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.</string>
+    <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.</string>
+    <string name="moon_rayaAlert" formatted="false">Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.</string>
 </resources>

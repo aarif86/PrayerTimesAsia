@@ -6,6 +6,10 @@ name: Mac trial build
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macos-26 = GitHub Mac (paid, about US$0.06 a minute). The rented Mac has expired.'
+        default: 'macos-26'
   push:
     branches: ['claude/project-thread-qz7zkf']
     paths: ['ios/**', '.github/workflows/mac-trial.yml']
@@ -16,7 +20,10 @@ concurrency:
 
 jobs:
   mac-catalyst:
-    runs-on: macos-26
+    # Rented Macs expired 6 Dec 2026 and iPhone builds moved to Xcode Cloud. GitHub's Mac is paid,
+    # so this job runs only when started by hand (Actions > Run workflow).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     defaults:
       run:
         working-directory: ios

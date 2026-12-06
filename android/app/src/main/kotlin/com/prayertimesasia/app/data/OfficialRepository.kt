@@ -82,6 +82,7 @@ class OfficialRepository(context: Context) {
                 is OfficialSource.Kemenag -> fetchKemenag(source.regency, year)
                 OfficialSource.London -> Official.parseLondon(Http.get(Official.LONDON_FEED)).filterKeys { it.startsWith("$year-") }
                 is OfficialSource.Brunei -> Official.parseLondon(Http.get(Official.bruneiFeed(source.zone))).filterKeys { it.startsWith("$year-") }
+                is OfficialSource.Fianz -> Official.parseLondon(Http.get(Official.fianzFeed(source.city))).filterKeys { it.startsWith("$year-") }
             }
             // A year is ~365 rows; Kemenag comes month by month, so accept a partial year.
             check(table.size > 25) { "Only ${table.size} rows" }

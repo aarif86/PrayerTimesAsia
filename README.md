@@ -1,7 +1,7 @@
 # Prayer Times Asia
 
 Prayer times and qibla on iPhone, Android and the web. Asia first, now worldwide
-(143 countries, each following its local religious authority first). Free, built
+(any country, each following its local religious authority first). Free, built
 fisabilillah in Singapore.
 No ads, no sign up, no tracking, and your exact location stays on your phone.
 

@@ -66,6 +66,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".alarms.MoonReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".alarms.WakeDoneReceiver"
             android:exported="false" />
 

@@ -6,6 +6,8 @@ import com.prayertimesasia.core.AwayReminder
 import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.hasAlarm
 import com.prayertimesasia.core.AlertLines
+import com.prayertimesasia.core.FunLines
+import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.JumuahLeave
 import com.prayertimesasia.core.Hadith
@@ -134,11 +136,13 @@ object AlarmScheduler {
                     }
                     if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time)) {
                         out += Alert(id, NotifyWords.line(r.appLang, "notify.iftarName", "name" to name, "time" to r.formatted(time)),
-                            NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
+                            (if (p.funReminders != FunMode.SURPRISE || !r.isRamadanConfirmed(time)) null else FunLines.line(p.funReminders, r.appLang, prayer, false, true, r.hijriOf(time).day, day.year, day.month, day.day, name))
+                                ?: NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
                             silent = r.isSilent(time, prayer))
                         continue
                     }
-                    out += Alert(id, "$name · ${r.formatted(time)}", AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
+                    out += Alert(id, "$name · ${r.formatted(time)}", FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
+                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }
             }
@@ -149,7 +153,11 @@ object AlarmScheduler {
         r.next(now)?.let { (_, t) -> out += Alert("refresh", "", "", t, Kind.REFRESH) }
         // In Ramadan the widget also switches at Imsak and Berbuka, which are not prayer times.
         r.fastingMoment(now)?.let { (_, t) -> out += Alert("refresh-fast", "", "", t, Kind.REFRESH) }
-        return out.filter { it.at > now }.sortedBy { it.at }.take(48)
+        // The "time is running out" nudge for one prayer can land at the very minute of the "Asar in 30 min"
+        // heads-up for the next. Keep the nudge, which carries the tick-it message, and drop the duplicate.
+        val nudgeTimes = out.filter { it.kind == Kind.NUDGE }.map { it.at }
+        val deduped = out.filterNot { a -> a.kind == Kind.EARLY && nudgeTimes.any { kotlin.math.abs(it.epochSecond - a.at.epochSecond) < 90 } }
+        return deduped.filter { it.at > now }.sortedBy { it.at }.take(48)
     }
 
     /** Ramadan's own alerts: Imsak (10 minutes before), Berbuka at Maghrib, qiyam in the last ten nights. */

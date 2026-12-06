@@ -664,6 +664,7 @@ private fun voiceName(v: String): String = when (v) {
     "asim" -> tr(R.string.voice_asim)
     "makkah" -> tr(R.string.voice_makkah)
     "khalaf" -> tr(R.string.voice_khalaf)
+    "habib" -> tr(R.string.voice_habib)
     "sudais" -> tr(R.string.voice_sudais)
     "aqsa" -> tr(R.string.voice_aqsa)
     "egypt" -> tr(R.string.voice_egypt)
@@ -921,61 +922,159 @@ private data class PhoneCheck(
 }
 
 /** Step 1 of "Alerts not firing?": send a real test, then ask what happened and say the fix. */
+private enum class HearPhase { START, COMING, SAW, HEARD, GOOD, NO_SOUND, NO_BANNER, BLOCKED }
+
+private class HearReason(
+    val id: String,
+    val title: String,
+    val steps: List<String>,
+    val tip: String? = null,
+    val button: String? = null,
+    val action: (() -> Unit)? = null,
+)
+
+/** Make sure you hear it: send a real test, ask what happened one question at a time, and walk
+ *  through the usual reasons when there was no banner or no sound. Test again is always one tap away. */
 @Composable
 private fun TestStep(state: AppState) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    var sent by remember { mutableStateOf<Boolean?>(null) }
-    var saw by remember { mutableStateOf<Boolean?>(null) }
-    var heard by remember { mutableStateOf<Boolean?>(null) }
+    var phase by remember { mutableStateOf(HearPhase.START) }
+    var seconds by remember { mutableStateOf(4) }
+    var open by remember { mutableStateOf<String?>(null) }
+    var job by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val current = state.resolver.current(java.time.Instant.now())
     val name = current?.let { state.resolver.prayerName(it.first, it.second) } ?: Prayer.FAJR.name(state.resolver.naming)
     val title = tr(R.string.notify_testTitle, "name" to name)
     val body = tr(R.string.notify_testBody)
+    val fajr = Prayer.FAJR.name(state.resolver.naming)
+
+    DisposableEffect(Unit) { onDispose { job?.cancel() } }
+
+    fun begin() {
+        job?.cancel()
+        open = null
+        seconds = 4
+        phase = HearPhase.COMING
+        job = scope.launch {
+            val ok = state.sendTestAlert(title, body)
+            if (!ok) { phase = HearPhase.BLOCKED; return@launch }
+            while (seconds > 0) { kotlinx.coroutines.delay(1000); seconds-- }
+            phase = HearPhase.SAW
+        }
+    }
+
+    val soundReasons = listOf(
+        HearReason("silent", tr(R.string.hear_aSilent), listOf(tr(R.string.hear_aSilentS1), tr(R.string.hear_aSilentS2)), tip = tr(R.string.hear_rSilentTip)),
+        HearReason("dnd", tr(R.string.hear_aDnd), listOf(tr(R.string.hear_aDndS1), tr(R.string.hear_aDndS2)), tip = tr(R.string.hear_rFocusTip)),
+        HearReason("sound", tr(R.string.hear_rSound), listOf(tr(R.string.hear_rSoundS1), tr(R.string.hear_aChannelS2)),
+            button = tr(R.string.phone_alerts_openSettings), action = { PhoneCheck.openNotificationSettings(context) }),
+        HearReason("alarm", tr(R.string.hear_rAlarm), listOf(tr(R.string.hear_rAlarmS1), tr(R.string.hear_rAlarmS2, "name" to fajr)),
+            button = tr(R.string.alerts_nfMakeAlarm, "name" to fajr), action = { state.setAlertMode(Prayer.FAJR, AlertMode.ALARM) }),
+    )
+    val bannerReasons = listOf(
+        HearReason("off", tr(R.string.hear_rOff), listOf(tr(R.string.hear_rSoundS1), tr(R.string.hear_rOffS2)),
+            button = tr(R.string.phone_alerts_openSettings), action = { PhoneCheck.openNotificationSettings(context) }),
+        HearReason("dnd", tr(R.string.hear_aDnd), listOf(tr(R.string.hear_aDndS1), tr(R.string.hear_aDndS2)), tip = tr(R.string.hear_rFocusTip)),
+        HearReason("battery", tr(R.string.hear_aBattery), listOf(tr(R.string.hear_aBatteryS1), tr(R.string.hear_aBatteryS2)),
+            button = tr(R.string.phone_alerts_openSettings), action = { PhoneCheck.openBatterySettings(context) }),
+    )
+
     Column(
         Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
             .clip(RoundedCornerShape(14.dp)).background(Palette.sunArc.copy(alpha = 0.14f)).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(tr(R.string.alerts_nfStep1), style = Txt.subheadlineSemibold, color = Palette.primary)
-        Text(tr(R.string.alerts_nfStep1Sub), style = Txt.footnote, color = Palette.secondary)
-        Text(tr(R.string.settings_testAlert), style = Txt.footnoteSemibold, color = Color.Black,
-            modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape).background(Palette.sunArc)
-                .clickable { saw = null; heard = null; scope.launch { sent = state.sendTestAlert(title, body) } }
-                .padding(horizontal = 14.dp, vertical = 12.dp))
-        if (sent == false) Text(tr(R.string.test_blocked), style = Txt.footnote, color = Palette.secondary)
-        if (sent == true) {
-            YesNo(tr(R.string.alerts_nfDidSee), saw) { saw = it }
-            if (saw == false) Text(tr(R.string.alerts_nfNoBannerAndroid), style = Txt.footnote, color = Palette.secondary)
-            if (saw == true) YesNo(tr(R.string.alerts_nfDidHear), heard) { heard = it }
-            if (heard == true) Text(tr(R.string.alerts_nfAllGood), style = Txt.footnote, color = Palette.secondary)
-            if (heard == false) {
-                Text(tr(R.string.alerts_nfNoSoundAndroid), style = Txt.footnote, color = Palette.secondary)
-                val fajr = Prayer.FAJR.name(state.resolver.naming)
-                Text(tr(R.string.alerts_nfMakeAlarm, "name" to fajr), style = Txt.footnoteSemibold, color = Color.Black,
-                    modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape).background(Palette.sunArc)
-                        .clickable { state.setAlertMode(Prayer.FAJR, AlertMode.ALARM) }
-                        .padding(horizontal = 14.dp, vertical = 12.dp))
+        when (phase) {
+            HearPhase.START -> {
+                HearStep(1)
+                HearHeading(tr(R.string.hear_sendTitle), tr(R.string.hear_sendSub))
+                HearButton(tr(R.string.settings_testAlert), primary = true) { begin() }
+            }
+            HearPhase.BLOCKED -> {
+                Text(tr(R.string.test_blocked), style = Txt.footnote, color = Palette.secondary)
+                HearButton(tr(R.string.hear_testAgain), primary = true) { begin() }
+            }
+            HearPhase.COMING -> {
+                HearStep(1)
+                Text(tr(R.string.hear_comingTitle, "n" to seconds.toString()), style = Txt.subheadlineSemibold, color = Palette.sunArc)
+                Text(tr(R.string.hear_comingSub), style = Txt.footnote, color = Palette.secondary)
+                HearButton(tr(R.string.hear_restart), primary = false) { job?.cancel(); phase = HearPhase.START }
+            }
+            HearPhase.SAW -> {
+                HearStep(2)
+                HearHeading(tr(R.string.hear_sawTitle), tr(R.string.hear_sawSub))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HearButton(tr(R.string.hear_yesSaw), primary = true) { phase = HearPhase.HEARD }
+                    HearButton(tr(R.string.alerts_nfNo), primary = false) { open = "off"; phase = HearPhase.NO_BANNER }
+                }
+                HearButton(tr(R.string.hear_restart), primary = false) { begin() }
+            }
+            HearPhase.HEARD -> {
+                HearStep(3)
+                HearHeading(tr(R.string.hear_heardTitle), tr(R.string.hear_heardSub))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HearButton(tr(R.string.hear_yesHeard), primary = true) { phase = HearPhase.GOOD }
+                    HearButton(tr(R.string.alerts_nfNo), primary = false) { open = "silent"; phase = HearPhase.NO_SOUND }
+                }
+                HearButton(tr(R.string.hear_restart), primary = false) { begin() }
+            }
+            HearPhase.GOOD -> {
+                Text(tr(R.string.hear_allGood), style = Txt.subheadlineSemibold, color = Palette.primary)
+                HearButton(tr(R.string.hear_testAgain), primary = false) { begin() }
+            }
+            HearPhase.NO_SOUND, HearPhase.NO_BANNER -> {
+                val sound = phase == HearPhase.NO_SOUND
+                HearHeading(
+                    tr(if (sound) R.string.hear_noSoundTitle else R.string.hear_noAlertTitle),
+                    tr(if (sound) R.string.hear_noSoundSub else R.string.hear_noAlertSub),
+                )
+                (if (sound) soundReasons else bannerReasons).forEachIndexed { i, r ->
+                    val isOpen = open == r.id
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                            .clickable { open = if (isOpen) null else r.id }.padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        Text("${i + 1}", style = Txt.footnoteSemibold, color = Palette.sunArc,
+                            modifier = Modifier.size(28.dp).clip(CircleShape).background(Palette.sunArc.copy(alpha = 0.18f)).padding(top = 5.dp),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        Text(r.title, style = Txt.subheadlineSemibold, color = Palette.primary, modifier = Modifier.weight(1f))
+                    }
+                    if (isOpen) {
+                        Column(Modifier.padding(start = 38.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            r.steps.forEachIndexed { n, s -> Text("${n + 1}. $s", style = Txt.footnote, color = Palette.primary) }
+                            r.tip?.let { Text(it, style = Txt.footnote, color = Palette.secondary) }
+                            if (r.button != null && r.action != null) HearButton(r.button, primary = false) { r.action.invoke() }
+                            HearButton(tr(R.string.hear_didThis), primary = true) { begin() }
+                        }
+                    }
+                }
+                HearButton(tr(R.string.hear_restart), primary = false) { begin() }
             }
         }
     }
 }
 
 @Composable
-private fun YesNo(question: String, answer: Boolean?, onAnswer: (Boolean) -> Unit) {
-    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(question, style = Txt.subheadlineSemibold, color = Palette.primary)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for ((label, value) in listOf(tr(R.string.alerts_nfYes) to true, tr(R.string.alerts_nfNo) to false)) {
-                val on = answer == value
-                Text(label, style = Txt.footnoteSemibold, color = if (on) Color.Black else Palette.primary,
-                    modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape)
-                        .background(if (on) Palette.sunArc else Palette.secondary.copy(alpha = 0.15f))
-                        .semantics { if (on) contentDescription = label }
-                        .clickable { onAnswer(value) }
-                        .padding(horizontal = 24.dp, vertical = 12.dp))
-            }
-        }
-    }
+private fun HearStep(n: Int) =
+    Text(tr(R.string.hear_stepN, "n" to n.toString()).uppercase(), style = Txt.footnoteSemibold, color = Palette.sunArc)
+
+@Composable
+private fun HearHeading(title: String, sub: String) {
+    Text(title, style = Txt.subheadlineSemibold, color = Palette.primary)
+    Text(sub, style = Txt.footnote, color = Palette.secondary)
+}
+
+@Composable
+private fun HearButton(label: String, primary: Boolean, onClick: () -> Unit) {
+    Text(label, style = Txt.footnoteSemibold, color = if (primary) Color.Black else Palette.primary,
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = Modifier.heightIn(min = 44.dp).clip(CircleShape)
+            .background(if (primary) Palette.sunArc else Palette.secondary.copy(alpha = 0.15f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp))
 }
 
 /** How far ahead alerts are planned. They are planned again every time one rings or the app opens. */

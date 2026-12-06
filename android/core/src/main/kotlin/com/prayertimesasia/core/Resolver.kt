@@ -196,8 +196,8 @@ class Resolver(
     /** A time of day given as minutes past midnight, "11:00 PM" or "23:00". */
     fun clock(minutes: Int): String {
         val h = (minutes / 60) % 24
-        val m = "%02d".format(minutes % 60)
-        if (prefs.use24Hour) return "%02d:%s".format(h, m)
+        val m = fmt("%02d", minutes % 60)
+        if (prefs.use24Hour) return fmt("%02d:%s", h, m)
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
     }
 
@@ -267,19 +267,44 @@ class Resolver(
     /** Was this prayer made up (qada) rather than prayed on time. */
     fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
 
-    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. */
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. A day weaves 5 at most from the fair day. */
     fun rugThreads(now: Instant): Int {
         val today = dayKey(now)
         val days = HashSet<String>(prefs.prayedLog.keys)
         days += prefs.excusedDays
+        days += prefs.madeUpToday.keys
         prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
-        var total = prefs.rugArchived
-        for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
+        val perDay = HashMap<String, Double>()
+        for (k in days) {
+            val (n, ex) = trackerDay(k, today)
+            perDay[k] = Rugs.dayThreads(n + if (ex) 0 else (prefs.madeUpToday[k] ?: 0), ex).toDouble()
+        }
         // Half a thread per sunnah (doubled in Ramadan). Whole threads only show on the rug, as on the web.
-        var half = prefs.sunnahArchived
-        for ((k, ids) in prefs.sunnahLog) half += Sunnah.dayThreads(ids.size, isRamadanKey(k))
-        return total + half.toInt()
+        for ((k, ids) in prefs.sunnahLog) perDay[k] = (perDay[k] ?: 0.0) + Sunnah.dayThreads(ids.size, isRamadanKey(k))
+        var total = prefs.rugArchived.toDouble() + prefs.sunnahArchived
+        for ((k, v) in perDay) total += Rugs.cappedThreads(v, k, prefs.fairFrom)
+        return total.toInt()
     }
+
+    // Fair calendar
+
+    /** Today for the tracker: the clock's day, never earlier than a day already seen. */
+    fun trackerToday(now: Instant): String = Rugs.effectiveToday(dayKey(now), prefs.trackerLastSeen)
+
+    /** Where a day sits: before the count, open (today and the 2 before), closed, or in the future. */
+    fun fairState(key: String, now: Instant): Rugs.DayState {
+        val today = trackerToday(now)
+        return Rugs.dayState(key, today, prefs.trackerStart?.let { minOf(it, today) })
+    }
+
+    // Choosing the next rug
+
+    fun rugOrder(): List<Rugs.Rug> = Rugs.order(prefs.home?.countryCode ?: activePlace?.countryCode)
+
+    fun rugAt(index: Int): Rugs.Rug? = Rugs.atChosen(index, rugOrder(), prefs.rugChosen)
+
+    fun finishedRugs(now: Instant): List<Rugs.Rug> =
+        (0 until Rugs.progress(rugThreads(now)).finished.coerceAtMost(500)).mapNotNull { rugAt(it) }
 
     fun isSunnahDone(id: Sunnah.Id, on: Instant): Boolean = prefs.sunnahLog[dayKey(on)]?.contains(id.key) ?: false
 
@@ -400,6 +425,15 @@ class Resolver(
     fun hijriOf(instant: Instant): Hijri.HijriDate = hijriOf(civil(instant))
 
     fun isRamadanDay(instant: Instant): Boolean = hijriOf(instant).month == 9
+
+    /** Ramadan on this day, and the user's authority has announced it (or published its calendar for it). The fun Ramadan lines wait for this. */
+    fun isRamadanConfirmed(instant: Instant): Boolean {
+        if (!isRamadanDay(instant)) return false
+        if (isSeasonPreview) return true
+        val g = civil(instant)
+        if (Season.publishedHijri(g, monthStarts, communityAuthority)?.month == 9) return true
+        return Season.authorityDate(announcements, communityAuthority, HijriEvent.RAMADAN, hijriOf(g).year)?.second == true
+    }
 
     fun season(at: Instant): Season.Info {
         val h = hijriOf(at)

@@ -93,6 +93,7 @@ class MainActivity : ComponentActivity(), Permissions {
 
     override fun onResume() {
         super.onResume()
+        com.prayertimesasia.app.data.EventLog.record(this, com.prayertimesasia.app.data.EventLog.Event.APP_OPENED)
         state.appBecameActive()
         state.usageVisible(true)
     }

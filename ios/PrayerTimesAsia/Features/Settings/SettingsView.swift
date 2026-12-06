@@ -78,8 +78,9 @@ struct SettingsView: View {
                     }
                     #endif
                     NavigationLink { LanguagePage() } label: {
-                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appLang))
+                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appWordsLang))
                     }
+                    .accessibilityIdentifier("settings-language-row")
                     NavigationLink { LockScreenPage() } label: {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
                                     value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
@@ -99,6 +100,9 @@ struct SettingsView: View {
                         SettingsRow(W("hadith.title"), icon: "book.fill", slot: 2, color: .brown,
                                     value: model.prefs.showHadith || model.prefs.hadithInAlerts ? W("common.on") : W("common.off"))
                     }
+                    NavigationLink { FunRemindersPage() } label: {
+                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
+                    }
                 }
                 .lookRows(look)
 
@@ -112,10 +116,19 @@ struct SettingsView: View {
                     NavigationLink { HelpPage() } label: {
                         SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
+                }
+                .lookRows(look)
+
+                Section {
+                    HelpFixRows()
                     Button { showProblem = true } label: {
-                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 6, color: .red)
+                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
                     }
                     .foregroundStyle(.primary)
+                } header: {
+                    Text(W("settings.helpFix"))
+                } footer: {
+                    Text(W("helpfix.footer"))
                 }
                 .lookRows(look)
 
@@ -529,6 +542,12 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
+                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
+            } footer: {
+                Text(W("settings.showSunnahSub"))
+            }
+
+            Section {
                 Button { showTimeNote = true } label: {
                     Label(W("settings.timeWrong"), systemImage: "clock")
                 }
@@ -632,6 +651,7 @@ private struct LanguagePage: View {
                     Text(W("common.automaticWith", ["name": AppLanguageChoice.label(AppWords.deviceLang())])).tag(AppLanguageChoice?.none)
                     ForEach(AppLanguageChoice.allCases) { Text($0.label).tag(AppLanguageChoice?.some($0)) }
                 }
+                .accessibilityIdentifier("language-app-words-picker")
                 if Bundle.main.localizations.filter({ $0 != "Base" }).count > 1 {
                     Button(W("phone.settings.changeInSettings")) { openSettings() }
                 }
@@ -696,8 +716,8 @@ private struct LockScreenPage: View {
             }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {
-                    Text(W("widget.liveCountdown"))
-                    Text(W("phone.settings.lockDynamic"))
+                    Text(W("phone.settings.countdownTitle"))
+                    Text(W("phone.settings.countdownSub"))
                 }
                 NavigationLink(W("settings.seeWidgets")) { WidgetPreviewView() }
             } footer: {
@@ -756,18 +776,47 @@ private struct TrackerPage: View {
                 Text(W("settings.trackerFootPhone")
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
-            Section {
-                Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
-            } footer: {
-                Text(W("shareCard.settingSub"))
-            }
-            Section {
-                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
-            } footer: {
-                Text(W("settings.showSunnahSub"))
+            if model.prefs.trackerEnabled {
+                Section {
+                    Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
+                } footer: {
+                    Text(W("shareCard.settingSub"))
+                }
             }
         }
         .settingsPage(W("settings.trackerOn"))
+    }
+}
+
+private func funModeName(_ mode: FunMode) -> String {
+    switch mode {
+    case .surprise: return W("settings.funSurprise")
+    case .plain: return W("settings.funPlain")
+    case .rhyme: return W("settings.funRhyme")
+    case .bulletin: return W("settings.funBulletin")
+    case .sun: return W("settings.funSun")
+    case .barakah: return W("settings.funBarakah")
+    case .arabic: return W("settings.funArabic")
+    }
+}
+
+private struct FunRemindersPage: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Form {
+            Section {
+                Picker(W("settings.funReminders"), selection: $model.prefs.funReminders) {
+                    ForEach(FunMode.allCases) { mode in Text(funModeName(mode)).tag(mode) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } footer: {
+                Text(W("settings.funFoot"))
+            }
+        }
+        .settingsPage(W("settings.funReminders"))
     }
 }
 

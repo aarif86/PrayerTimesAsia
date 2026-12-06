@@ -5,6 +5,9 @@ enum ShareCardSize: String, CaseIterable, Identifiable {
     case feed, story
     var id: String { rawValue }
     /// Pixels. Feed is 4 by 5, story is 9 by 16.
+    /// Everything sits inside Instagram's safe zone: 100 pixels from the sides, and in 9 by 16 between 340 pixels
+    /// from the top and 340 from the bottom. That band is also inside the middle 4 by 5, so Reel, Story and Post
+    /// all show every word, even when Instagram crops the picture to fill.
     var height: CGFloat { self == .feed ? 1350 : 1920 }
     static let width: CGFloat = 1080
 }
@@ -72,7 +75,11 @@ struct RugShareCard: View {
         let h = size.height
         let glow = info.glow.color
         let story = size == .story
-        let cw: CGFloat = story ? 640 : 422
+        let side: CGFloat = 100
+        let textW = w - side * 2
+        let top: CGFloat = story ? 340 : 90
+        let headH: CGFloat = story ? 150 : 170
+        let cw: CGFloat = story ? 500 : 440
         let ch = cw * 1.42
         let k = cw / 445
         ZStack {
@@ -88,32 +95,32 @@ struct RugShareCard: View {
             }
             VStack(spacing: 0) {
                 Text(head)
-                    .font(.system(size: 84, weight: .bold)).foregroundStyle(.white)
+                    .font(.system(size: story ? 72 : 76, weight: .bold)).foregroundStyle(.white)
                     .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
-                    .frame(width: w - 120, height: 190)
-                    .padding(.top, story ? 190 : 100)
+                    .frame(width: textW, height: headH)
+                    .padding(.top, top)
                 card(width: cw, height: ch, k: k)
-                    .padding(.top, story ? 70 : 40)
+                    .padding(.top, story ? 30 : 24)
                 Text(ask)
-                    .font(.system(size: 64, weight: .bold)).foregroundStyle(cardGold)
+                    .font(.system(size: story ? 56 : 58, weight: .bold)).foregroundStyle(cardGold)
                     .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
-                    .frame(width: w - 120, height: 90)
-                    .padding(.top, story ? 50 : 40)
+                    .frame(width: textW, height: story ? 80 : 84)
+                    .padding(.top, story ? 24 : 24)
                 Text(button)
-                    .font(.system(size: 38, weight: .bold)).foregroundStyle(cardNavy)
+                    .font(.system(size: 36, weight: .bold)).foregroundStyle(cardNavy)
                     .lineLimit(1).minimumScaleFactor(0.5)
-                    .padding(.horizontal, 44).frame(height: 84)
+                    .padding(.horizontal, 40).frame(height: 76)
                     .background(cardGold, in: Capsule())
-                    .frame(maxWidth: w - 140)
-                    .padding(.top, 28)
+                    .frame(maxWidth: textW)
+                    .padding(.top, 20)
                 Text(siteName)
-                    .font(.system(size: 34)).foregroundStyle(Color(red: 0.66, green: 0.68, blue: 0.87))
-                    .padding(.top, 34)
+                    .font(.system(size: 32)).foregroundStyle(Color(red: 0.66, green: 0.68, blue: 0.87))
+                    .padding(.top, 20)
                 Text(legal)
                     .font(.system(size: 24)).foregroundStyle(Color(red: 0.54, green: 0.56, blue: 0.75))
                     .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
-                    .frame(width: w - 140)
-                    .padding(.top, 12)
+                    .frame(width: textW)
+                    .padding(.top, 10)
                 Spacer(minLength: 0)
             }
             .frame(width: w, height: h, alignment: .top)
@@ -163,17 +170,22 @@ struct RugShareCard: View {
 
 /// Builds the card in the app words and draws it to a picture on the phone. Nothing is uploaded.
 enum ShareCardMaker {
-    static func card(rug: RugInfo, size: ShareCardSize, pair: SharePair) -> RugShareCard? {
+    /// A preview of a rug still being woven says "Weaving now", never that it is woven or unlocked, and shows
+    /// no numbers, no streak. Its headline and question come from the lines that stay true for an unfinished rug.
+    static func card(rug: RugInfo, size: ShareCardSize, pair: SharePair, preview: Bool = false) -> RugShareCard? {
         guard let info = ShareCardData.info(for: rug.id) else { return nil }
+        let head = preview ? W("shareCard.prevHead\((pair.head - 1) % 3 + 1)") : W("shareCard.head\(pair.head)")
+        let ask = W("shareCard.ask\(preview && pair.ask == 1 ? 2 : pair.ask)")
         return RugShareCard(rug: rug, info: info, size: size,
-                            head: W("shareCard.head\(pair.head)"), ask: W("shareCard.ask\(pair.ask)"),
-                            setLabel: W(info.setKey), numberText: W("shareCard.number", ["n": info.number, "t": info.total]),
+                            head: head, ask: ask,
+                            setLabel: W(info.setKey),
+                            numberText: preview ? W("shareCard.weavingNow") : W("shareCard.number", ["n": info.number, "t": info.total]),
                             button: W("shareCard.button"), legal: W("shareCard.legal"))
     }
 
     @MainActor
-    static func picture(rug: RugInfo, size: ShareCardSize, pair: SharePair) -> UIImage? {
-        guard let card = card(rug: rug, size: size, pair: pair) else { return nil }
+    static func picture(rug: RugInfo, size: ShareCardSize, pair: SharePair, preview: Bool = false) -> UIImage? {
+        guard let card = card(rug: rug, size: size, pair: pair, preview: preview) else { return nil }
         let renderer = ImageRenderer(content: card)
         renderer.scale = 1
         return renderer.uiImage
@@ -198,14 +210,16 @@ struct ActivityView: UIViewControllerRepresentable {
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
 
-/// The preview: the card, a small switch for 4 by 5 or 9 by 16 (4 by 5 first), and the Share button.
+/// The preview: the card, a small switch for 9 by 16 or 4 by 5 (9 by 16 first, it fits Reel, Story and Post), and the Share button.
 struct ShareRugSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let rug: RugInfo
+    /// The rug is still being woven, so the card is a preview.
+    var preview = false
     /// Called when the picture was really shared.
     var onShared: () -> Void = {}
-    @State private var size: ShareCardSize = .feed
+    @State private var size: ShareCardSize = .story
     @State private var pair: SharePair?
     @State private var image: UIImage?
     @State private var showSystemShare = false
@@ -213,7 +227,7 @@ struct ShareRugSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 14) {
-                Picker(W("shareCard.title"), selection: $size) {
+                Picker(W(preview ? "shareCard.titlePreview" : "shareCard.title"), selection: $size) {
                     Text(W("shareCard.sizeFeed")).tag(ShareCardSize.feed)
                     Text(W("shareCard.sizeStory")).tag(ShareCardSize.story)
                 }
@@ -234,7 +248,7 @@ struct ShareRugSheet: View {
                 .disabled(image == nil)
             }
             .padding(16)
-            .navigationTitle(W("shareCard.title"))
+            .navigationTitle(W(preview ? "shareCard.titlePreview" : "shareCard.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(W("common.done")) { dismiss() } } }
         }
@@ -245,7 +259,7 @@ struct ShareRugSheet: View {
         .onChange(of: size) { _, _ in redraw() }
         .sheet(isPresented: $showSystemShare) {
             if let image {
-                ActivityView(items: [image, W("shareCard.caption")]) { completed in
+                ActivityView(items: [image, W(preview ? "shareCard.captionPreview" : "shareCard.caption")]) { completed in
                     if completed { onShared(); dismiss() }
                 }
                 .presentationDetents([.medium, .large])
@@ -255,7 +269,7 @@ struct ShareRugSheet: View {
 
     @MainActor private func redraw() {
         guard let pair else { return }
-        image = ShareCardMaker.picture(rug: rug, size: size, pair: pair)
+        image = ShareCardMaker.picture(rug: rug, size: size, pair: pair, preview: preview)
     }
 }
 
@@ -299,11 +313,13 @@ struct ShareNudgeCard: View {
     @ViewBuilder
     private func content(now: Date) -> some View {
         let p = model.prefs
-        if let id = activeID, let n = p.shareNudges[id], let r = rug(n), p.shareSuggestions, !isQuiet(now) {
+        // Tracker off means no rug cards at all.
+        let on = p.trackerEnabled && p.shareSuggestions
+        if let id = activeID, let n = p.shareNudges[id], let r = rug(n), on, !isQuiet(now) {
             card(n, r)
         } else if activeID == nil, !isQuiet(now),
                   let due = ShareNudges.due(p.shareNudges, now: now.timeIntervalSince1970, lastPromptAt: p.shareLastPromptAt,
-                                            enabled: p.shareSuggestions), rug(due) != nil {
+                                            enabled: on), rug(due) != nil {
             Color.clear.frame(height: 0).task(id: due.id) {
                 model.prefs.shareNudges[due.id] = ShareNudges.afterShown(due, now: now.timeIntervalSince1970)
                 model.prefs.shareLastPromptAt = now.timeIntervalSince1970

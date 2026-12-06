@@ -187,6 +187,16 @@ private fun RootContent(state: AppState) {
         }
     }
     var overlay by remember { mutableStateOf<Overlay?>(null) }
+    LaunchedEffect(state.prefs.hasOnboarded) {
+        if (state.prefs.hasOnboarded && state.fixedNow == null) { delay(8000); state.askTravelOnce() }
+    }
+    if (state.showTravelAsk) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { state.showTravelAsk = false },
+        title = { Text(tr(R.string.travel_followTitle)) },
+        text = { Text(tr(R.string.travel_disclosure)) },
+        confirmButton = { androidx.compose.material3.TextButton({ state.showTravelAsk = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
+        dismissButton = { androidx.compose.material3.TextButton({ state.showTravelAsk = false }) { Text(tr(R.string.travel_disclosureNo)) } },
+    )
     if (!state.prefs.hasOnboarded) {
         SkyTheme(state, forceDark = true) {
             Box(Modifier.fillMaxSize()) {
@@ -373,13 +383,16 @@ private fun CreditsContent() {
         Triple("Kemenag - Indonesia", "Kementerian Agama (Bimas Islam) schedules via the myquran.com community API.", "https://api.myquran.com"),
         Triple("KHEU - Brunei", "Official prayer times by zone from the Ministry of Religious Affairs, Brunei (Kementerian Hal Ehwal Ugama), from its printed Taqwim.", "https://www.mora.gov.bn"),
         Triple("Brunei timetable", "The ministry's Taqwim, read and checked by Faruq Rasid's open prayertimes-database (GPL 3.0), with thanks.", "https://github.com/ruqqq/prayertimes-database"),
+        Triple("FIANZ - New Zealand", "Prayer timetables for 20 cities from the Federation of Islamic Associations of New Zealand. The app uses the city nearest to you.", "https://fianz.com/prayer-times/"),
+        Triple("Grande Mosquée de Paris - France", "The mosque's own method, checked against its published Paris timetable, is the default in France.", "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"),
+        Triple("Muslim Judicial Council - South Africa", "South African times match the Council's published Cape Town times.", "https://mjc.org.za/salaah-times/"),
         Triple("JAKIM zone boundaries", "District-to-zone mapping from mptwaktusolat/malaysia.geojson; one reference point per district is used.", "https://github.com/mptwaktusolat/malaysia.geojson"),
         Triple("Calculation", "On-device solar calculation after praytimes.org; method presets as published by MUIS, JAKIM, Kemenag, the Muslim World League, Karachi, Umm al-Qura, Diyanet and others.", "https://praytimes.org/wiki/Calculation_Methods"),
         Triple("Maps and places", "Nearby masjids from OpenStreetMap (© OpenStreetMap contributors, ODbL) via the Overpass API. Directions open in your own maps app.", "https://www.openstreetmap.org/copyright"),
         Triple("Prayer rooms", "The musolla database on GitHub (LGPL 3.0), started by the KalamApps and PrayerTime.SG teams and kept by volunteers, for prayer rooms in malls, schools and sports centres. Our copy and fixes are shared back in the open.", "https://github.com/aarif86/musolla-database"),
         Triple("Font", "Nunito by the Nunito Project Authors, under the SIL Open Font License 1.1.", "https://github.com/googlefonts/nunito"),
         Triple("Community data", "Masjid timetables and method confirmations from contributors, shared under CC-BY 4.0.", "https://prayertimes.asia/verify.html"),
-        Triple("Azan", "The azan voices are Asim Javed, from the ICR masjid's own collection on the Internet Archive (public domain, CC0), Ahmed Khalaf, his own recordings (CC BY 4.0), and the Makkah azan as recorded at Masjid al-Haram by Seyfula Islam (CC BY 3.0, Wikimedia Commons). The Al-Aqsa azan is \"Masjidul Aqsa Athan, Pt. 1\" from Athans from the Holy Lands (2018), courtesy of SIMTECHCDS (Simtech Productions, Durban), used with their kind permission. With thanks to them all.", "https://archive.org/details/icr-friday-prayer-2nd-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed"),
+        Triple("Azan", "The azan voices are Asim Javed, from the ICR masjid's own collection on the Internet Archive (public domain, CC0), Ahmed Khalaf, his own recordings (CC BY 4.0), Moustafa El-Habib, recorded at age 3, son of Aarif Raziff, and the Makkah azan as recorded at Masjid al-Haram by Seyfula Islam (CC BY 3.0, Wikimedia Commons). The Al-Aqsa azan is \"Masjidul Aqsa Athan, Pt. 1\" from Athans from the Holy Lands (2018), courtesy of SIMTECHCDS (Simtech Productions, Durban), used with their kind permission. With thanks to them all.", "https://archive.org/details/icr-friday-prayer-2nd-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed"),
         Triple("Design", "The Colour Bands look and the prayer colours are inspired by prayertimes.sg & my by Awsam Tech LLP, the Singapore and Malaysia app. It was built by a team at Awsam Tech LLP and redesigned by Ustaz Shahib Amin Syukran, with thanks to them both.", "https://www.awsamtech.com/"),
         Triple("This app", "Open source under the GNU AGPL 3.0 licence. Made by Aarif Raziff.", "https://github.com/aarif86/PrayerTimesAsia"),
     )

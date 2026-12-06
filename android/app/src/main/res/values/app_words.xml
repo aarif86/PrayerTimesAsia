@@ -515,6 +515,15 @@
     <string name="settings_showHadithSub" formatted="false">A short hadith or ayah on some screens</string>
     <string name="settings_wakeHadith" formatted="false">Add a hadith to wake up alerts</string>
     <string name="settings_wakeHadithSub" formatted="false">One short line under the Fajr and tahajjud alerts</string>
+    <string name="settings_funReminders" formatted="false">Fun reminders</string>
+    <string name="settings_funSurprise" formatted="false">Surprise me</string>
+    <string name="settings_funPlain" formatted="false">Plain classic</string>
+    <string name="settings_funRhyme" formatted="false">Rhyme</string>
+    <string name="settings_funBulletin" formatted="false">Daily bulletin</string>
+    <string name="settings_funSun" formatted="false">Sun talks</string>
+    <string name="settings_funBarakah" formatted="false">Barakah day</string>
+    <string name="settings_funArabic" formatted="false">Arabic and English</string>
+    <string name="settings_funFoot" formatted="false">One theme for the whole day, picked from the date, no internet needed. Fridays and Ramadan have their own sets. The fun lines are in English for now, so other languages keep the classic lines.</string>
     <string name="settings_tracker" formatted="false">Tracker</string>
     <string name="settings_trackerFoot" formatted="false">Tap a prayer on the Prayer screen once it has passed to tick it off, and keep a streak. Tap the streak to mark a day as excused (haid, illness) so it carries on. Kept only in this browser.</string>
     <string name="settings_trackerOn" formatted="false">Prayer tracker</string>
@@ -855,6 +864,7 @@
     <string name="alerts_azanVoiceSub" formatted="false">Tap play to hear a voice. Free for everyone, with no ads. We only use recordings their owners let anyone share, so paid or non commercial recordings cannot be included. More voices will come as owners say yes.</string>
     <string name="voice_asim" formatted="false">Asim Javed</string>
     <string name="voice_khalaf" formatted="false">Ahmed Khalaf</string>
+    <string name="voice_habib" formatted="false">Moustafa El-Habib, recorded at age 3, son of Aarif Raziff</string>
     <string name="voice_makkah" formatted="false">Makkah, a visitor\'s recording</string>
     <string name="voice_sudais" formatted="false">Makkah, Sheikh Sudais</string>
     <string name="voice_aqsa" formatted="false">Al-Aqsa</string>
@@ -1310,6 +1320,8 @@
     <string name="method_note_isna" formatted="false">The Islamic Society of North America. Followed by many masjids in the United States and Canada.</string>
     <string name="method_note_moonsighting" formatted="false">Made for northern countries. Fajr and Isha follow the seasons so summer nights stay workable. Common in the UK, Ireland and North America.</string>
     <string name="method_note_uoif" formatted="false">The 12° angle used by Musulmans de France (formerly UOIF). Fajr is later and Isha earlier than most methods.</string>
+    <string name="method_note_gmp" formatted="false">The method of the Grande Mosquée de Paris, fitted on its published 2026 Paris timetable. Fajr follows the seasons and is never earlier than 18°, Isha is 90 minutes after sunset, 5 minutes are added at midday and 3 after sunset, and Asr is at one shadow length.</string>
+    <string name="method_note_fianz" formatted="false">The method of FIANZ, the Federation of Islamic Associations of New Zealand, fitted on its published 2026 timetables. Fajr and Isha use the angles of the nearest FIANZ city, 18° around Auckland and Hamilton, 17° in much of the central North Island, and about 16° and 15° from Wellington south. Dhuhr at noon and Asr at one shadow length.</string>
     <string name="method_note_russia" formatted="false">The Spiritual Administration of Muslims of Russia.</string>
     <string name="method_note_algeria" formatted="false">The method of Algeria\'s Ministry of Religious Affairs and Endowments.</string>
     <string name="method_note_tunisia" formatted="false">The method of Tunisia\'s Ministry of Religious Affairs.</string>
@@ -1851,6 +1863,21 @@
     <string name="rug_woven" formatted="false">{n} percent woven</string>
     <string name="rug_progressLabel" formatted="false">Rug progress</string>
     <string name="rug_help" formatted="false">Each prayer weaves a thread, on time or made up. A day of rest weaves a soft gold thread. A missed prayer never unweaves it.</string>
+    <string name="rug_tapToSee" formatted="false">Tap the rug to see it large</string>
+    <string name="rug_previewShare" formatted="false">Preview and share</string>
+    <string name="rug_viewSwitch" formatted="false">What to show</string>
+    <string name="rug_viewWoven" formatted="false">Woven so far</string>
+    <string name="rug_viewFinished" formatted="false">Finished rug</string>
+    <string name="rug_previewTag" formatted="false">Preview</string>
+    <string name="rug_previewNote" formatted="false">This is how your rug will look when it is finished.</string>
+    <string name="rug_wovenNote" formatted="false">This is what you have woven so far.</string>
+    <string name="share_previewButton" formatted="false">Share a preview</string>
+    <string name="shareCard_weavingNow" formatted="false">Weaving now</string>
+    <string name="shareCard_prevHead1" formatted="false">I am weaving this one</string>
+    <string name="shareCard_prevHead2" formatted="false">One prayer at a time</string>
+    <string name="shareCard_prevHead3" formatted="false">Coming to my shelf soon</string>
+    <string name="shareCard_captionPreview" formatted="false">I am weaving this rug. #prayertimesasia prayertimes.asia</string>
+    <string name="shareCard_titlePreview" formatted="false">Share a preview</string>
     <string name="rug_collection" formatted="false">Your collection</string>
     <string name="rug_firstOne" formatted="false">Finish your first rug and it is kept here, private on this device.</string>
     <string name="rug_locked" formatted="false">Coming</string>
@@ -1915,7 +1942,7 @@
     <string name="travel_followRecommend" formatted="false">If you cross borders or travel often, we recommend turning this on, so your times are right the moment you arrive.</string>
     <string name="travel_followNeedsAlways" formatted="false">For this to work when the app is closed, choose Always in the Location settings of your phone.</string>
     <string name="travel_openSettings" formatted="false">Open Settings</string>
-    <string name="travel_iphoneDisclosure" formatted="false">If you travel a lot or change cities, please turn this on, so your prayer times are right the moment you arrive. It uses very little battery. Prayer Times Asia uses your location in the background, even when the app is closed, to notice when you move to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your exact location stays on your phone and is not sent to us. Next, your iPhone will ask about location. Please choose Always Allow. You can switch this off at any time.</string>
+    <string name="travel_iphoneDisclosure" formatted="false">If you cross borders or travel often, we recommend this, so your prayer times are right the moment you arrive.\n\nTo do this, the app uses your location in the background, even when it is closed.\n\nYour exact location stays on your phone. Only the city and country may be counted anonymously. You can switch this off any time.\n\nNext, your iPhone will ask about location. Please choose Always Allow.</string>
     <string name="travel_iphoneDisclosureYes" formatted="false">Turn on</string>
     <string name="travel_iphoneDisclosureNo" formatted="false">Not now</string>
     <string name="travel_welcomeTitle" formatted="false">Welcome to {place}</string>
@@ -1970,7 +1997,7 @@
     <string name="share_settingSwitch" formatted="false">Share suggestions</string>
     <string name="share_settingSub" formatted="false">A card when you finish a rug or reach a milestone, then at most two gentle reminders. Never close to a prayer.</string>
     <string name="share_remindLater" formatted="false">Remind me later</string>
-    <string name="travel_disclosure" formatted="false">Prayer Times Asia collects your location in the background, even when the app is closed or not in use, to notice when you travel to a new town or country. It then updates your prayer times, alarms and widgets, and tells you when you arrive in a new country. Your location stays on your phone and is not sent to us. Next, your phone will ask for location access. Please choose Allow all the time. You can switch this off at any time.</string>
+    <string name="travel_disclosure" formatted="false">If you cross borders or travel often, we recommend this, so your prayer times are right the moment you arrive.\n\nTo do this, the app uses your location in the background, even when it is closed.\n\nYour exact location stays on your phone. Only the city and country may be counted anonymously. You can switch this off any time.\n\nNext, your phone will ask about location. Please choose Allow all the time.</string>
     <string name="travel_disclosureYes" formatted="false">Turn on</string>
     <string name="travel_disclosureNo" formatted="false">Not now</string>
     <string name="shareCard_head1" formatted="false">I’ve unlocked it</string>
@@ -1998,4 +2025,245 @@
     <string name="shareCard_share" formatted="false">Share</string>
     <string name="shareCard_note" formatted="false">The picture is made on your phone. Nothing is sent until you tap Share.</string>
     <string name="shareCard_settingSub" formatted="false">A card when you finish a rug, then at most two gentle reminders. Never close to a prayer.</string>
+    <string name="hear_stepN" formatted="false">Step {n} of 3</string>
+    <string name="hear_sendTitle" formatted="false">Send yourself a test</string>
+    <string name="hear_sendSub" formatted="false">Lock your phone, then tap the button. A test alert comes in a few seconds, the same way a real prayer comes.</string>
+    <string name="hear_comingTitle" formatted="false">Test coming in {n}</string>
+    <string name="hear_comingSub" formatted="false">Lock your phone now. Keep it near you and listen.</string>
+    <string name="hear_sawTitle" formatted="false">Did you see the alert?</string>
+    <string name="hear_sawSub" formatted="false">A box at the top of the screen, or on the lock screen, that says Prayer Times Asia.</string>
+    <string name="hear_heardTitle" formatted="false">Did you hear the sound?</string>
+    <string name="hear_heardSub" formatted="false">The azan or a beep when the alert came.</string>
+    <string name="hear_yesSaw" formatted="false">Yes, I saw it</string>
+    <string name="hear_yesHeard" formatted="false">Yes, I heard it</string>
+    <string name="hear_allGood" formatted="false">All good, alhamdulillah. Your alerts will arrive just like this one.</string>
+    <string name="hear_testAgain" formatted="false">Test again</string>
+    <string name="hear_restart" formatted="false">Restart the test</string>
+    <string name="hear_didThis" formatted="false">I did this. Test again</string>
+    <string name="hear_noSoundTitle" formatted="false">No sound? Check these, one by one</string>
+    <string name="hear_noSoundSub" formatted="false">The alert came but was silent. Most people find it in the first two. Tap a reason to see what to do.</string>
+    <string name="hear_noAlertTitle" formatted="false">No alert? Check these, one by one</string>
+    <string name="hear_noAlertSub" formatted="false">Nothing showed up. Start at the top. Tap a reason to see what to do.</string>
+    <string name="hear_rSilent" formatted="false">The side switch is on silent</string>
+    <string name="hear_rSilentS1" formatted="false">Look at the small switch on the left side of your iPhone.</string>
+    <string name="hear_rSilentS2" formatted="false">If you can see orange, it is on silent. Flip it toward the screen.</string>
+    <string name="hear_rSilentTip" formatted="false">On silent, notifications make no sound. Alarms still ring.</string>
+    <string name="hear_rVolume" formatted="false">The volume is low</string>
+    <string name="hear_rVolumeS1" formatted="false">Press the volume up button on the left side.</string>
+    <string name="hear_rVolumeS2" formatted="false">Watch the bar on screen. Make it at least half.</string>
+    <string name="hear_rFocus" formatted="false">A Focus or Do Not Disturb is on</string>
+    <string name="hear_rFocusS1" formatted="false">Swipe down from the top right corner of the screen.</string>
+    <string name="hear_rFocusS2" formatted="false">If a Focus tile such as Sleep or Work is lit, tap it to turn it off.</string>
+    <string name="hear_rFocusTip" formatted="false">A Focus can silence the sound even when the alert still shows.</string>
+    <string name="hear_rSound" formatted="false">Sound is off for this app</string>
+    <string name="hear_rSoundS1" formatted="false">Open Settings, then Notifications, then Prayer Times Asia.</string>
+    <string name="hear_rSoundS2" formatted="false">Turn Sounds on.</string>
+    <string name="hear_rAlarm" formatted="false">Still nothing? Use an alarm</string>
+    <string name="hear_rAlarmS1" formatted="false">An alarm rings even on silent and in a Focus.</string>
+    <string name="hear_rAlarmS2" formatted="false">Tap below and we make {name} an alarm. You can change it later.</string>
+    <string name="hear_rOff" formatted="false">Notifications are off for this app</string>
+    <string name="hear_rOffS2" formatted="false">Turn Allow Notifications on.</string>
+    <string name="hear_rLock" formatted="false">Was the phone locked?</string>
+    <string name="hear_rLockS1" formatted="false">Lock the phone first, then tap the test button.</string>
+    <string name="hear_rLockS2" formatted="false">The alert should light up the lock screen in a few seconds.</string>
+    <string name="hear_rLow" formatted="false">Low Power Mode is on</string>
+    <string name="hear_rLowS1" formatted="false">Open Settings, then Battery.</string>
+    <string name="hear_rLowS2" formatted="false">Turn Low Power Mode off, or keep it on and use an alarm for the prayers you must not miss.</string>
+    <string name="chk_startTitle" formatted="false">Let us check your phone</string>
+    <string name="chk_startBody" formatted="false">We look at your settings first. Then we send a test alert. You only do something if we find a problem.</string>
+    <string name="chk_startFocus" formatted="false">Your iPhone may ask if we can see whether a Focus is on. Saying yes helps us find the reason faster.</string>
+    <string name="chk_start" formatted="false">Start</string>
+    <string name="chk_scanning" formatted="false">Checking your phone</string>
+    <string name="chk_scanningSub" formatted="false">This takes a second.</string>
+    <string name="chk_foundOne" formatted="false">We found 1 likely reason</string>
+    <string name="chk_foundMany" formatted="false">We found {n} likely reasons</string>
+    <string name="chk_foundNone" formatted="false">We found nothing wrong</string>
+    <string name="chk_subFound" formatted="false">We fix the first one first. Then we send a real test alert to be sure.</string>
+    <string name="chk_subNone" formatted="false">Some things an app cannot see, so we will test and ask you.</string>
+    <string name="chk_headNotif" formatted="false">Notifications are off for this app</string>
+    <string name="chk_headSound" formatted="false">The app is not allowed to play sound</string>
+    <string name="chk_headTs" formatted="false">Time Sensitive is off, so a Focus can hold the azan</string>
+    <string name="chk_headFocus" formatted="false">A Focus may be silencing the azan</string>
+    <string name="chk_headLow" formatted="false">Low Power Mode may delay alerts</string>
+    <string name="chk_headNone" formatted="false">Your settings look right</string>
+    <string name="chk_fixIt" formatted="false">Fix it, one step at a time</string>
+    <string name="chk_sendTest" formatted="false">Send a test alert</string>
+    <string name="chk_stopNote" formatted="false">You can stop any time. Nothing changes on your phone without you.</string>
+    <string name="chk_okSound" formatted="false">Sounds are on for this app</string>
+    <string name="chk_badSound" formatted="false">Sounds are off for this app</string>
+    <string name="chk_badTs" formatted="false">Time Sensitive is off</string>
+    <string name="chk_okTsSub" formatted="false">Lets the azan through a Focus that allows it</string>
+    <string name="chk_focusOn" formatted="false">A Focus is on right now</string>
+    <string name="chk_focusOff" formatted="false">No Focus is on</string>
+    <string name="chk_lowOn" formatted="false">Low Power Mode is on</string>
+    <string name="chk_lowOff" formatted="false">Low Power Mode is off</string>
+    <string name="chk_azanOn" formatted="false">Azan is chosen</string>
+    <string name="chk_cantSee" formatted="false">Side switch and ringer volume</string>
+    <string name="chk_cantSeeFocus" formatted="false">Which apps your Focus allows</string>
+    <string name="chk_cantSeeSub" formatted="false">An app cannot read these, so we ask</string>
+    <string name="chk_fixN" formatted="false">Fix {n} of {t}</string>
+    <string name="chk_fixCant" formatted="false">Fix {n} of {t}, we cannot see this</string>
+    <string name="chk_lastStep" formatted="false">Last step</string>
+    <string name="chk_stillOff" formatted="false">That is still switched off. Please check again.</string>
+    <string name="chk_skip" formatted="false">Skip this one</string>
+    <string name="chk_noThanks" formatted="false">No thanks, I am fine</string>
+    <string name="chk_turnOn" formatted="false">Turn it on</string>
+    <string name="chk_whyNotif" formatted="false">Without this, nothing can alert you.</string>
+    <string name="chk_whySound" formatted="false">Your iPhone has been told to show our alerts without any sound.</string>
+    <string name="chk_whyTs" formatted="false">Time Sensitive lets the azan through a Focus. It is switched off for this app.</string>
+    <string name="chk_tsS2" formatted="false">Turn Time Sensitive Notifications on.</string>
+    <string name="chk_badTsApp" formatted="false">Come through Focus is off in the app</string>
+    <string name="chk_whyTsApp" formatted="false">This is the app\'s own switch for letting the azan through a Focus. Turning it on does it for you.</string>
+    <string name="chk_fixFocusOn" formatted="false">A Focus is on, and it may block the azan</string>
+    <string name="chk_fixFocusAsk" formatted="false">Is a Focus on?</string>
+    <string name="chk_focusWhy" formatted="false">Focus modes such as Work hold back apps you have not allowed. Apple does not let any app change this for you, so these 3 taps are yours.</string>
+    <string name="chk_focusS1" formatted="false">Open Settings, then Focus, then tap the Focus that is on (for example Work).</string>
+    <string name="chk_focusS2" formatted="false">Tap Apps, then Add, and choose Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">Tap Done.</string>
+    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications is already on in every Focus unless you turned it off, so there is no fourth step for most people.</string>
+    <string name="chk_whyLow" formatted="false">Low Power Mode can delay alerts that arrive while the app is closed.</string>
+    <string name="chk_askSilent" formatted="false">Is the side switch on silent?</string>
+    <string name="chk_whySilent" formatted="false">We cannot read this switch, so we ask. On silent, notifications make no sound at all, even Time Sensitive ones.</string>
+    <string name="chk_askVolume" formatted="false">Is the ringer volume low?</string>
+    <string name="chk_whyVolume" formatted="false">We cannot read the ringer volume. Alerts use it, not the media volume.</string>
+    <string name="chk_volumeS1" formatted="false">Open Settings, then Sounds and Haptics.</string>
+    <string name="chk_volumeS2" formatted="false">Drag Ringtone and Alerts to at least half.</string>
+    <string name="chk_whyAlarm" formatted="false">An alarm rings through silent, volume and Focus. Nothing else on iPhone does that.</string>
+    <string name="chk_testingSub" formatted="false">Lock your phone and listen.</string>
+    <string name="chk_heardTitle" formatted="false">Did you hear the azan?</string>
+    <string name="chk_heardSub" formatted="false">Not just see the alert. Hear it.</string>
+    <string name="chk_heardNo" formatted="false">Saying No takes you to the next likely reason.</string>
+    <string name="chk_alarmDone" formatted="false">Done. {name} is now an alarm. It rings even on silent.</string>
+    <string name="chk_runAgain" formatted="false">Run the check again</string>
+    <string name="chk_didntHear" formatted="false">Did not hear it? Check my phone</string>
+    <string name="hear_glanceTitle" formatted="false">Your phone at a glance</string>
+    <string name="hear_glanceSub" formatted="false">Anything that can make you miss a prayer is first, each with one button.</string>
+    <string name="hear_glanceClear" formatted="false">Nothing to fix. Your phone is ready.</string>
+    <string name="hear_glanceFine" formatted="false">Everything else is fine ({n})</string>
+    <string name="hear_chooseAlarms" formatted="false">Choose which become alarms</string>
+    <string name="hear_notifyOne" formatted="false">1 prayer is only a notification</string>
+    <string name="hear_notifyMany" formatted="false">{n} prayers are only notifications</string>
+    <string name="hear_notifySub" formatted="false">They stay quiet on silent. Pick the ones you must never miss and make them alarms.</string>
+    <string name="hear_aSilent" formatted="false">Your phone is on silent or vibrate</string>
+    <string name="hear_aSilentS1" formatted="false">Press the volume up button until you see the sound bar.</string>
+    <string name="hear_aSilentS2" formatted="false">Choose the bell or sound icon, not the vibrate or mute icon.</string>
+    <string name="hear_aDnd" formatted="false">Do Not Disturb is on</string>
+    <string name="hear_aDndS1" formatted="false">Swipe down from the top of the screen.</string>
+    <string name="hear_aDndS2" formatted="false">If Do Not Disturb is lit, tap it to turn it off.</string>
+    <string name="hear_aChannelS2" formatted="false">Open the azan alerts and turn Sound on.</string>
+    <string name="hear_aBattery" formatted="false">Battery saver may stop alerts</string>
+    <string name="hear_aBatteryS1" formatted="false">Open Settings, then Battery, then Prayer Times Asia.</string>
+    <string name="hear_aBatteryS2" formatted="false">Choose Unrestricted.</string>
+    <string name="phone_settings_countdownTitle" formatted="false">Prayer countdown</string>
+    <string name="phone_settings_countdownSub" formatted="false">See how long until the next prayer, without opening the app.</string>
+    <string name="phone_settings_countdownWhere" formatted="false">On your Lock Screen and at the top of your screen</string>
+    <string name="widget_sectionHome" formatted="false">Home Screen</string>
+    <string name="widget_sectionLock" formatted="false">Lock Screen</string>
+    <string name="widget_sizeSmall" formatted="false">Small</string>
+    <string name="widget_sizeMedium" formatted="false">Medium</string>
+    <string name="widget_sizeLarge" formatted="false">Large</string>
+    <string name="widget_lockBox" formatted="false">Box</string>
+    <string name="widget_lockCircle" formatted="false">Circle</string>
+    <string name="widget_lockLine" formatted="false">One line</string>
+    <string name="widget_liveCardName" formatted="false">Lock Screen card</string>
+    <string name="widget_islandName" formatted="false">Top of the screen</string>
+    <string name="widget_galleryTitle" formatted="false">Widgets</string>
+    <string name="notify_remind10" formatted="false">Remind me in 10 min</string>
+    <string name="notify_laterTitle" formatted="false">Ready for {name}?</string>
+    <string name="notify_laterBody" formatted="false">Still open until {time}.</string>
+    <string name="notify_jumuah30Title" formatted="false">{name} in 30 min</string>
+    <string name="notify_jumuah30Body" formatted="false">Starts at {time}.</string>
+    <string name="jumuah_askTitle" formatted="false">Which Jumaat today?</string>
+    <string name="jumuah_askBody" formatted="false">We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.</string>
+    <string name="jumuah_askFirst" formatted="false">I\'m going to the first Jumaat</string>
+    <string name="jumuah_askSecond" formatted="false">I\'m going to the second Jumaat</string>
+    <string name="jumuah_askZohor" formatted="false">I\'ll pray Zohor</string>
+    <string name="jumuah_zohorOnly" formatted="false">I pray Zohor on Fridays</string>
+    <string name="jumuah_zohorOnlySub" formatted="false">No Jumaat pop-up, reminders or countdown on Fridays.</string>
+    <string name="cal_startNote" formatted="false">Your count starts on {date}. You can still fix the last 3 days. Older days stay as they are.</string>
+    <string name="cal_beforeStart" formatted="false">Before you started</string>
+    <string name="cal_canFix" formatted="false">You can still fix</string>
+    <string name="cal_onTime" formatted="false">On time</string>
+    <string name="cal_tapHint" formatted="false">Tap to tick, tap again for made up</string>
+    <string name="cal_closedNote" formatted="false">This day is closed. Your ticks are kept. Prayed a missed one? Use Made up today below.</string>
+    <string name="cal_madeUpTitle" formatted="false">Prayed a missed one from an older day?</string>
+    <string name="cal_madeUpButton" formatted="false">Made up today</string>
+    <string name="cal_madeUpHelp" formatted="false">Added as a made up prayer today. It still counts toward today\'s rug, and a day can weave at most 5 threads. Nothing is shown as missed.</string>
+    <string name="cal_madeUpCount" formatted="false">{n} made up today</string>
+    <string name="cal_restLimit" formatted="false">A rest day can be set for the last 3 days or from today on.</string>
+    <string name="rug_weavingNow" formatted="false">Weaving now</string>
+    <string name="rug_tapSeeFinished" formatted="false">Tap to see it finished</string>
+    <string name="rug_threadsOf" formatted="false">{n} of 150 threads</string>
+    <string name="rug_chooseNext" formatted="false">Choose what comes next</string>
+    <string name="rug_chooseHelp" formatted="false">Finish a rug from your home country and every country opens. Then pick your own, or let us surprise you.</string>
+    <string name="rug_chooseLater" formatted="false">Pick a rug and it comes after the one you are weaving now.</string>
+    <string name="rug_homeCountry" formatted="false">Your home country</string>
+    <string name="rug_finishToOpen" formatted="false">Finish a {country} rug to open</string>
+    <string name="rug_readyToWeave" formatted="false">Ready to weave</string>
+    <string name="rug_weaveNext" formatted="false">Weave this next</string>
+    <string name="rug_nextChosen" formatted="false">Weaving next</string>
+    <string name="rug_surprise" formatted="false">Surprise me with my next rug</string>
+    <string name="rug_lockedNote" formatted="false">This rug opens when you finish a rug from your home country. This is how it will look.</string>
+    <string name="rug_lockedLabel" formatted="false">Locked</string>
+    <string name="rug_collectionEmpty" formatted="false">Your first finished rug lands here</string>
+    <string name="rug_ramadanPreviewTitle" formatted="false">Ramadan rugs</string>
+    <string name="rug_ramadanPreviewNote" formatted="false">Our own drawings. Tap one to see it. Earning them opens closer to Ramadan.</string>
+    <string name="rug_ownDrawing" formatted="false">Our own drawing. Not affiliated with or endorsed by the places shown.</string>
+    <string name="rug_privateNote" formatted="false">Nothing leaves your phone unless you tap Share.</string>
+    <string name="cal_undo" formatted="false">Take one back</string>
+    <string name="tracker_tickHint" formatted="false">Tap to tick. Hold for made up.</string>
+    <string name="tracker_forgot" formatted="false">Forgot to tick? Tap any day.</string>
+    <string name="tracker_myRugs" formatted="false">My rugs</string>
+    <string name="tracker_restDays" formatted="false">Rest days (haid, nifas)</string>
+    <string name="tracker_howItWorks" formatted="false">How it works</string>
+    <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
+    <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
+    <string name="tracker_restThisDay" formatted="false">Mark as a rest day</string>
+    <string name="tracker_restThisDayUndo" formatted="false">Take off the rest day</string>
+    <string name="tracker_seeShareRug" formatted="false">See and share my rug</string>
+    <string name="tracker_dayNote" formatted="false">Tap for on time. Hold for made up. Your streak and rug update at once. A rug thread is never taken away.</string>
+    <string name="tracker_openDayHint" formatted="false">Opens this day so you can tick its prayers</string>
+    <string name="tracker_pausedShort" formatted="false">Resting. Your streak waits for you.</string>
+    <string name="tracker_catchupTitle" formatted="false">Yesterday {n} of 5</string>
+    <string name="tracker_catchupHint" formatted="false">Add any prayer you forgot to tick</string>
+    <string name="tracker_catchupButton" formatted="false">Tick now</string>
+    <string name="settings_helpFix" formatted="false">Help us fix things</string>
+    <string name="helpfix_footer" formatted="false">Nothing is sent by itself. No exact location, no recordings.</string>
+    <string name="helpfix_report_title" formatted="false">Share a problem report</string>
+    <string name="helpfix_report_intro" formatted="false">This is everything we would receive. Read it, then choose.</string>
+    <string name="helpfix_report_events" formatted="false">Last events</string>
+    <string name="helpfix_report_noEvents" formatted="false">No events yet</string>
+    <string name="helpfix_report_never" formatted="false">No city, no coordinates, no names.</string>
+    <string name="helpfix_report_send" formatted="false">Send to the team</string>
+    <string name="helpfix_report_share" formatted="false">Save or share a copy</string>
+    <string name="helpfix_stored_title" formatted="false">What is stored on this phone</string>
+    <string name="helpfix_stored_settings" formatted="false">Your settings</string>
+    <string name="helpfix_stored_settingsSub" formatted="false">Look, alerts, method, language</string>
+    <string name="helpfix_stored_tracker" formatted="false">Your tracker and rugs</string>
+    <string name="helpfix_stored_trackerSub" formatted="false">{n} days ticked</string>
+    <string name="helpfix_stored_log" formatted="false">Short event log</string>
+    <string name="helpfix_stored_logSub" formatted="false">Last {n} plain events, kept 7 days</string>
+    <string name="helpfix_stored_promise" formatted="false">All of this stays on your phone. We never receive it unless you send a report.</string>
+    <string name="helpfix_stored_save" formatted="false">Save a copy of my data</string>
+    <string name="helpfix_stored_clear" formatted="false">Clear my data</string>
+    <string name="helpfix_stored_clearAsk" formatted="false">Clear all your data?</string>
+    <string name="helpfix_stored_clearBody" formatted="false">This removes your settings, tracker and rugs from this phone. It cannot be undone.</string>
+    <string name="helpfix_stored_clearYes" formatted="false">Clear everything</string>
+    <string name="helpfix_stored_keep" formatted="false">Keep my data</string>
+    <string name="moon_tonight" formatted="false">Tonight</string>
+    <string name="moon_title" formatted="false">Moon sighting night</string>
+    <string name="moon_askRamadan" formatted="false">The moon is looked for tonight. We will tell you the moment {authority} announces Ramadan.</string>
+    <string name="moon_askRaya" formatted="false">The moon is looked for tonight. We will tell you the moment {authority} announces Hari Raya.</string>
+    <string name="moon_follow" formatted="false">Tell me when it is announced</string>
+    <string name="moon_notNow" formatted="false">Not now</string>
+    <string name="moon_privacy" formatted="false">We keep nothing about you.</string>
+    <string name="moon_waiting" formatted="false">Waiting for {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Announcement expected tonight. Follow your local religious authority.</string>
+    <string name="moon_announcedBy" formatted="false">Announced by {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramadan is confirmed! Ramadan Kareem</string>
+    <string name="moon_ramadanBody" formatted="false">Fasting starts on {date}. Sahur the night before.</string>
+    <string name="moon_rayaTitle" formatted="false">Hari Raya is confirmed! Eid Mubarak</string>
+    <string name="moon_rayaBody" formatted="false">Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.</string>
+    <string name="moon_ramadanAlert" formatted="false">The first day of fasting is confirmed. Sahur the night before.</string>
+    <string name="moon_rayaAlert" formatted="false">Hari Raya is confirmed. Takbir the night before.</string>
 </resources>

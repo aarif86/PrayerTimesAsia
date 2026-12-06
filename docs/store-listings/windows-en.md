@@ -35,7 +35,7 @@ Prayer times, qibla and falak on your PC, free with no ads. A tray icon by the c
 ```text
 Know when to pray and which way to face, right from your PC. Prayer Times Asia puts the next prayer and the time left on the icon by your clock, and it keeps your alerts and azan coming on time even when the window is closed.
 
-Made in Asia for Muslims everywhere. It works in 143 countries, and it uses the times your local authority publishes first, such as MUIS in Singapore, JAKIM in Malaysia and Kemenag in Indonesia. When there is no official source for a place, it says plainly that the times are calculated.
+Made in Asia for Muslims everywhere. It works wherever you are, and it uses the times your local authority publishes first, such as MUIS in Singapore, JAKIM in Malaysia and Kemenag in Indonesia. When there is no official source for a place, it says plainly that the times are calculated.
 
 What you get on Windows
 

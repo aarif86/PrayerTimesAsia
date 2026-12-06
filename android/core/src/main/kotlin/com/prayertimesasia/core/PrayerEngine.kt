@@ -70,6 +70,7 @@ object PrayerEngine {
     ): PrayerDay {
         val lat = at.latitude
         val lng = at.longitude
+        @Suppress("NAME_SHADOWING") val method = method.localAngles(lat, lng)
         val jd0 = Astro.julianDay(year, month, day) - lng / (15 * 24)
 
         fun noon(t: Double): Double = Astro.fix(12 - Astro.sun(jd0 + t).equationOfTime, 24.0)

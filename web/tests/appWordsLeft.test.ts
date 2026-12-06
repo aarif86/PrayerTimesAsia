@@ -77,13 +77,15 @@ describe('web app screens use the shared word list', () => {
 })
 
 describe('app language', () => {
-  it('comes from the browser languages, Malay or Indonesian first if listed before English, else English', () => {
+  it('comes from the first browser language the app has words in, else English', () => {
     expect(appLangFromLocales(['ms-MY', 'en-GB'])).toBe('ms')
     expect(appLangFromLocales(['id-ID'])).toBe('id')
     expect(appLangFromLocales(['in'])).toBe('id')
     expect(appLangFromLocales(['en-SG', 'ms'])).toBe('en')
-    expect(appLangFromLocales(['ar', 'ms-SG'])).toBe('ms')
-    expect(appLangFromLocales(['fr-FR', 'de'])).toBe('en')
+    expect(appLangFromLocales(['ar', 'ms-SG'])).toBe('ar')
+    expect(appLangFromLocales(['de', 'ms-SG'])).toBe('ms')
+    expect(appLangFromLocales(['fr-FR', 'de'])).toBe('fr')
+    expect(appLangFromLocales(['de', 'ja'])).toBe('en')
     expect(appLangFromLocales([])).toBe('en')
   })
 

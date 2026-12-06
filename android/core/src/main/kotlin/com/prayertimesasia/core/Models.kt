@@ -304,7 +304,7 @@ data class Preferences(
     val trip: List<TripStop> = emptyList(),
 
     // Prayer tracker (opt-in)
-    val trackerEnabled: Boolean = false,
+    val trackerEnabled: Boolean = true,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */
@@ -325,6 +325,16 @@ data class Preferences(
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
     val ramadanEarned: Map<String, String> = emptyMap(),
+    /** Fair calendar: the day the count starts ("yyyy-MM-dd"), set when the tracker is first used. See [Rugs]. */
+    val trackerStart: String? = null,
+    /** The latest day the clock has shown the tracker, so a clock set back cannot reopen closed days. */
+    val trackerLastSeen: String? = null,
+    /** From this day on a day weaves at most 5 threads in all. Earlier days keep what they wove. */
+    val fairFrom: String? = null,
+    /** Earlier prayers made up on a day with "Made up today", by day. */
+    val madeUpToday: Map<String, Int> = emptyMap(),
+    /** Rugs the person picked to weave, in order, by id. Empty until the first pick. */
+    val rugChosen: List<String> = emptyList(),
 
     /** Subuh wake-up alarm; null = off. */
     val wakeUp: WakeUpTiming? = null,
@@ -417,6 +427,8 @@ data class Preferences(
     val showHadith: Boolean = true,
     /** One hadith line under each prayer alert. */
     val hadithInAlerts: Boolean = true,
+    /** Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (FunLines.kt). */
+    val funReminders: FunMode = FunMode.SURPRISE,
     /** Hadith closed with their X, by key. Turning Show hadith back on brings them all back. */
     val hiddenHadith: List<String> = emptyList(),
     /** Separate days the app was opened, for the one gentle review line and Google's star box. */

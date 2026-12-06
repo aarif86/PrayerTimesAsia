@@ -17,13 +17,28 @@ struct SunnahLine: View {
         showMore && model.prefs.showSunnah && !Sunnah.groups(for: prayer).isEmpty
     }
 
-    private var foreground: Color {
+    /// Outline and word colour while not yet prayed, the fill when prayed, and the word on that fill.
+    /// Colour Bands rows sit on a coloured band, so there the pill is white.
+    private var outline: Color {
         switch style {
-        case .list(let c): c
-        case .band: .white.opacity(0.92)
+        case .list: model.prefs.todayStyle.palette.actx
+        case .band: .white.opacity(0.9)
+        }
+    }
+    private var fill: Color {
+        switch style {
+        case .list: model.prefs.todayStyle.palette.btn
+        case .band: .white
+        }
+    }
+    private var onFill: Color {
+        switch style {
+        case .list: model.prefs.todayStyle.palette.onBtn
+        case .band: .black.opacity(0.82)
         }
     }
 
+    /// Soft outline pill until it is prayed, then a full colour pill with a tick. A missed one looks like one not yet due.
     @ViewBuilder
     private func chips(_ groups: [Sunnah.Group], ticks: Bool) -> some View {
         ForEach(groups) { g in
@@ -32,9 +47,13 @@ struct SunnahLine: View {
                 if done { Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)) }
                 Text(W(g.chipKey, ["n": g.rakaat]))
             }
-            .font(.system(size: 13, weight: done ? .semibold : .medium))
+            .font(.system(size: 13, weight: .semibold))
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
+            .foregroundStyle(done ? onFill : outline)
+            .padding(.horizontal, 9).padding(.vertical, 2)
+            .background(Capsule().fill(done ? fill : .clear))
+            .overlay(Capsule().strokeBorder(done ? fill : outline, lineWidth: 1.5))
         }
     }
 
@@ -48,10 +67,9 @@ struct SunnahLine: View {
                     HStack(spacing: 10) { chips(groups, ticks: ticks) }
                     VStack(alignment: .leading, spacing: 2) { chips(groups, ticks: ticks) }
                 }
-                .foregroundStyle(foreground)
-                // 44 pt to tap, laid out at about 24 so the rows stay as tall as they were.
+                // 44 pt to tap, laid out at about 28 so the rows stay about as tall as they were.
                 .frame(minHeight: 44, alignment: .leading)
-                .padding(.vertical, -10)
+                .padding(.vertical, -8)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -80,6 +98,7 @@ struct SunnahCard: View {
         let groups = Sunnah.groups(for: prayer)
         let tickable = model.prefs.trackerEnabled && time <= Date()
         let h = Sunnah.hadith(for: prayer)
+        let pal = model.prefs.todayStyle.palette
         NavigationStack {
             List {
                 Section {
@@ -106,9 +125,13 @@ struct SunnahCard: View {
                                 }
                             } else {
                                 Button { withAnimation(.snappy) { model.setSunnah(g.id, on: time, done: true) } } label: {
+                                    // The sheet inherits the page's dark-navy text colour, so say the label colour outright:
+                                    // the look's own "on button" colour (white on the deep fill, deep brown on the light one).
                                     Text(W("sunnah.prayedIt")).fontWeight(.semibold).frame(maxWidth: .infinity)
+                                        .foregroundStyle(pal.onBtn)
                                 }
                                 .buttonStyle(.borderedProminent)
+                                .tint(pal.btn)
                             }
                         }
                     }

@@ -2,6 +2,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { Coordinates } from '../core/engine'
 import { KAABA } from '../core/geo'
+import { TILE_SOURCE } from '../core/mapTiles'
 
 /**
  * OpenStreetMap through Leaflet, loaded only when a map is opened. Tiles come
@@ -13,9 +14,9 @@ export type Leaflet = typeof L
 export function createMap(el: HTMLElement, center: Coordinates, dark: boolean, zoom = 14): L.Map {
   const map = L.map(el, { zoomControl: false, attributionControl: true, preferCanvas: false })
     .setView([center.latitude, center.longitude], zoom)
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, className: dark ? 'night-tiles' : '',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  L.tileLayer(TILE_SOURCE.url, {
+    maxZoom: TILE_SOURCE.maxZoom, className: dark ? 'night-tiles' : '',
+    attribution: TILE_SOURCE.attribution,
   }).addTo(map)
   L.control.zoom({ position: 'bottomright' }).addTo(map)
   map.attributionControl.setPrefix(false)

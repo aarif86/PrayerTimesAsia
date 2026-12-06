@@ -18,7 +18,7 @@ class AlarmPlanTest {
     private val now = DemoConfig.night // 4:49 am, before Subuh
 
     @Test fun nothingWhenAlertsAreOff() {
-        val r = Resolver(Preferences(useGPS = false, notificationsEnabled = false, manualPlace = place, home = place), locale = Locale("en", "SG"))
+        val r = Resolver(Preferences(useGPS = false, notificationsEnabled = false, trackerEnabled = false, manualPlace = place, home = place), locale = Locale("en", "SG"))
         val plan = AlarmScheduler.plan(r, now)
         assertTrue(plan.all { it.kind == AlarmScheduler.Kind.REFRESH })
     }
@@ -92,6 +92,17 @@ class AlarmPlanTest {
         assertEquals("Fajr in 15 min", first.title)
         // One per chosen prayer each day (two days ahead, minus the ones already past).
         assertTrue(plan.count { it.kind == AlarmScheduler.Kind.EARLY } >= 10)
+    }
+
+    @Test fun runningOutNudgeAndNextPrayerHeadsUpNeverRingTogether() {
+        // "Time ends in 30 min" and "Asar in 30 min" fall on the same minute: only the nudge stays.
+        val prefs = Preferences(useGPS = false, manualPlace = place, home = place, notificationsEnabled = true,
+            reminderMinutesBefore = 30, trackerEnabled = true, windowNudge = true)
+        val plan = AlarmScheduler.plan(Resolver(prefs, locale = Locale("en", "SG")), now)
+        val nudges = plan.filter { it.kind == AlarmScheduler.Kind.NUDGE }
+        assertTrue(nudges.isNotEmpty())
+        assertTrue(plan.filter { it.kind == AlarmScheduler.Kind.EARLY }
+            .none { e -> nudges.any { kotlin.math.abs(it.at.epochSecond - e.at.epochSecond) < 90 } })
     }
 
     @Test fun azanAtPrayerTimeWithASubuhAzanAtSubuh() {

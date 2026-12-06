@@ -34,6 +34,7 @@ import { Hadith } from './Hadith'
 import { ShareNudgeCard } from './ShareNudge'
 import { SunnahLine, sunnahShown } from './Sunnah'
 import { blessedNote, tr } from '../core/appWords'
+import { jumuahStart } from '../services/notifications'
 
 type Moment = { prayer: Prayer; time: number } | null
 
@@ -129,10 +130,12 @@ export function TodayScreen() {
   // Little surprise: on the odd nights of the last ten of Ramadan, a quiet reminder to seek Laylat al-Qadr.
   const qadr = s.prefs.littleSurprises && offset === 0 && s.season(now).oddNight
   // Little surprise: a quiet line on Fridays.
-  const friday = s.prefs.littleSurprises && offset === 0
-    && new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: s.timeZone }).format(now) === 'Fri'
-  const setShowMore = (v: boolean) => { setShowMoreState(v); if (!s.demo) writeString('today.showMore', v ? '1' : '0') }
+  // Only until Jumaat starts (2 PM if the second session is chosen), not for the rest of the day.
   const day = s.day(now)
+  const friday = s.prefs.littleSurprises && offset === 0 && !!day
+    && new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: s.timeZone }).format(now) === 'Fri'
+    && now < jumuahStart(day).at
+  const setShowMore = (v: boolean) => { setShowMoreState(v); if (!s.demo) writeString('today.showMore', v ? '1' : '0') }
   if (!day) return <NoPlace />
   const shown = offset === 0 ? day : s.day(noonDaysAfter(now, offset, s.timeZone)) ?? day
   const ctx: Ctx = {

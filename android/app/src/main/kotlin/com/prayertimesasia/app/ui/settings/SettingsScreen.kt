@@ -108,6 +108,7 @@ import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
+import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.JakimZones
 import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
@@ -168,9 +169,12 @@ fun SettingsScreen(
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
+                "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
                 "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
                 "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
+                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = null }) { ProblemReportPage(state) }
+                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = null }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
@@ -217,15 +221,30 @@ private fun LookStrip(state: AppState) {
     val dark = look.dark
     val chosen = p.todayStyle.look
     Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2, maxLines = 1,
-                modifier = Modifier.weight(1f).semantics { heading() })
-            Box(Modifier.width(190.dp)) {
+        // Big text: stack the title above the switch, so neither is squeezed or cut.
+        val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
+        val title: @Composable (Modifier) -> Unit = { m ->
+            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
+                modifier = m.semantics { heading() })
+        }
+        val switch: @Composable (Modifier) -> Unit = { m ->
+            Box(m) {
                 com.prayertimesasia.app.ui.today.Segmented(
                     listOf(Appearance.SYSTEM to tr(R.string.menu_auto), Appearance.LIGHT to tr(R.string.menu_light), Appearance.DARK to tr(R.string.menu_dark)),
                     p.appearance,
                 ) { a -> state.update { it.copy(appearance = a) } }
+            }
+        }
+        if (big) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                title(Modifier.fillMaxWidth())
+                switch(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                title(Modifier.weight(1f))
+                switch(Modifier.width(190.dp))
             }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -299,6 +318,7 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                         if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
+                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(3, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
@@ -306,7 +326,13 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
                     NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
                     NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
-                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 3), onClick = openProblem)
+                }
+            }
+            item {
+                Section(tr(R.string.settings_helpFix), tr(R.string.helpfix_footer)) {
+                    NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3)) { go("helpfixReport") }
+                    NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4)) { go("helpfixStored") }
+                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
                 }
             }
             item {
@@ -521,6 +547,9 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
     }
+    Section(null, tr(R.string.settings_showSunnahSub)) {
+        SwitchRow(tr(R.string.settings_showSunnah), state.prefs.showSunnah) { on -> state.update { it.copy(showSunnah = on) } }
+    }
     Section(null) {
         LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
     }
@@ -593,18 +622,10 @@ private fun LanguagePage(state: AppState) {
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
     Section(null, tr(R.string.travel_followRecommend)) {
-        var disclose by remember { mutableStateOf(false) }
         SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
             // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-            if (on && !state.location.hasBackgroundPermission) disclose = true else state.setFollowTravel(on)
+            if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
         }
-        if (disclose) AlertDialog(
-            onDismissRequest = { disclose = false },
-            title = { Text(tr(R.string.travel_followTitle)) },
-            text = { Text(tr(R.string.travel_disclosure)) },
-            confirmButton = { TextButton({ disclose = false; state.setFollowTravel(true) }) { Text(tr(R.string.travel_disclosureYes)) } },
-            dismissButton = { TextButton({ disclose = false }) { Text(tr(R.string.travel_disclosureNo)) } },
-        )
         if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
             val context = androidx.compose.ui.platform.LocalContext.current
             LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
@@ -651,8 +672,25 @@ private fun TrackerPage(state: AppState) {
     Section(null, tr(R.string.settings_trackerFootPhone) + if (p.trackerEnabled) " " + tr(R.string.settings_trackerNudgeNote) else "") {
         SwitchRow(tr(R.string.settings_trackerOn), p.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
     }
-    Section(null, null) {
-        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
+}
+
+@Composable
+private fun funLabel(mode: FunMode): String = tr(when (mode) {
+    FunMode.SURPRISE -> R.string.settings_funSurprise
+    FunMode.PLAIN -> R.string.settings_funPlain
+    FunMode.RHYME -> R.string.settings_funRhyme
+    FunMode.BULLETIN -> R.string.settings_funBulletin
+    FunMode.SUN -> R.string.settings_funSun
+    FunMode.BARAKAH -> R.string.settings_funBarakah
+    FunMode.ARABIC -> R.string.settings_funArabic
+})
+
+@Composable
+private fun FunPage(state: AppState) {
+    val p = state.prefs
+    Section(null, tr(R.string.settings_funFoot)) {
+        PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
+            FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
     }
 }
 
@@ -948,4 +986,78 @@ fun <T> PickerRow(label: String, value: String, options: List<Pair<String, T>>, 
 private object TesterUnlock {
     var taps = 0
     var on by mutableStateOf(false)
+}
+
+// MARK: Help us fix things
+
+@Composable
+private fun TwoLineRow(title: String, sub: String) = RowShell(null) {
+    Column(Modifier.weight(1f)) {
+        Text(title, fontSize = rowText(), color = fg())
+        Text(sub, fontSize = valueText(), color = fg2())
+    }
+}
+
+/** Everything a report would hold, shown first. Sent only when the person taps. */
+@Composable
+private fun ProblemReportPage(state: AppState) {
+    val context = LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.REPORT_OPENED)
+    }
+    val lines = remember(state.prefs) { com.prayertimesasia.app.ui.makers.deviceLines(state, false) }
+    val events = com.prayertimesasia.app.data.EventLog.lines(context)
+    val report = (listOf(com.prayertimesasia.core.DeviceDetails.text(lines), "", tr(R.string.helpfix_report_events)) +
+        events.ifEmpty { listOf(tr(R.string.helpfix_report_noEvents)) }).joinToString("\n")
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(tr(R.string.helpfix_report_intro), style = Txt.subheadline, color = Palette.primary)
+        Text(report, style = Txt.footnote.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), color = Palette.primary)
+        Text(tr(R.string.helpfix_report_never), style = Txt.footnote, color = Palette.secondary)
+    }
+    Section(null) {
+        LinkRow(tr(R.string.helpfix_report_send), null) {
+            state.usageAction("tapNote")
+            val fields = lines.associate { it.key to it.value }
+            val uri = com.prayertimesasia.core.Reviews.noteUrl(
+                com.prayertimesasia.core.Reviews.about(com.prayertimesasia.core.Reviews.NoteKind.BROKE), report, fields = fields)
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+        LinkRow(tr(R.string.helpfix_report_share), null) { shareText(context, report) }
+    }
+}
+
+private fun shareText(context: android.content.Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    runCatching { context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** What lives on this phone, with a copy the person can keep and a way to clear it. */
+@Composable
+private fun StoredDataPage(state: AppState) {
+    val context = LocalContext.current
+    var ask by remember { mutableStateOf(false) }
+    Section(null, tr(R.string.helpfix_stored_promise)) {
+        TwoLineRow(tr(R.string.helpfix_stored_settings), tr(R.string.helpfix_stored_settingsSub))
+        TwoLineRow(tr(R.string.helpfix_stored_tracker), tr(R.string.helpfix_stored_trackerSub, "n" to state.prefs.prayedLog.size))
+        TwoLineRow(tr(R.string.helpfix_stored_log),
+            tr(R.string.helpfix_stored_logSub, "n" to com.prayertimesasia.app.data.EventLog.count(context)))
+    }
+    Section(null) {
+        // The person's own copy. It can hold their saved places, so it is only ever shared by them.
+        LinkRow(tr(R.string.helpfix_stored_save), null) { shareText(context, state.prefs.encode()) }
+        LinkRow(tr(R.string.helpfix_stored_clear), null) { ask = true }
+    }
+    if (ask) AlertDialog(
+        onDismissRequest = { ask = false },
+        title = { Text(tr(R.string.helpfix_stored_clearAsk)) },
+        text = { Text(tr(R.string.helpfix_stored_clearBody)) },
+        confirmButton = {
+            TextButton({
+                ask = false
+                com.prayertimesasia.app.data.EventLog.clear(context)
+                state.clearAllData()
+            }) { Text(tr(R.string.helpfix_stored_clearYes)) }
+        },
+        dismissButton = { TextButton({ ask = false }) { Text(tr(R.string.helpfix_stored_keep)) } },
+    )
 }

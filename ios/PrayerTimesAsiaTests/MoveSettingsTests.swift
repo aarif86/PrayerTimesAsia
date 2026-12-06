@@ -37,6 +37,15 @@ final class MoveSettingsTests: XCTestCase {
         XCTAssertTrue(MovedSettings().applied(to: Preferences()).notificationsEnabled)
     }
 
+    func testFunRemindersChoiceMoves() {
+        var p = Preferences(); p.funReminders = .rhyme
+        XCTAssertEqual(MovedSettings(p).funReminders, "rhyme")
+        XCTAssertEqual(MovedSettings(p).applied(to: Preferences()).funReminders, .rhyme)
+        // The default is not sent, so a code without it gives Surprise me.
+        XCTAssertNil(MovedSettings(Preferences()).funReminders)
+        XCTAssertEqual(MovedSettings().applied(to: Preferences()).funReminders, .surprise)
+    }
+
     func testRoundTrip() throws {
         let moved = try fixture().cases[1].settings
         let prefs = moved.applied(to: Preferences())
@@ -47,8 +56,11 @@ final class MoveSettingsTests: XCTestCase {
         XCTAssertEqual(prefs.wakeUp, .sunriseMinus30)
         XCTAssertEqual(prefs.notifyPrayers, [.fajr, .maghrib, .isha])
         let back = MovedSettings(prefs)
-        XCTAssertEqual(back, moved)
-        XCTAssertEqual(MovedSettings(code: back.code), moved)
+        // The tracker is on by default now, so an "on" choice is the default and is not sent.
+        var sent = moved
+        sent.trackerEnabled = nil
+        XCTAssertEqual(back, sent)
+        XCTAssertEqual(MovedSettings(code: back.code), sent)
     }
 
     func testPrayerAlarmsMove() {

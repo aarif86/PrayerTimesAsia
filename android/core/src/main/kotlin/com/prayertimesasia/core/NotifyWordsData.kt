@@ -41,6 +41,11 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Time for {a} · open until {b}",
             "phone.notify.breakFast" to "Time to break your fast. Ramadan day {n} · {name}",
             "phone.notify.beginsIn" to "{a} in {n} min · {b}",
+            "notify.remind10" to "Remind me in 10 min",
+            "notify.laterTitle" to "Ready for {name}?",
+            "notify.laterBody" to "Still open until {time}.",
+            "notify.jumuah30Title" to "{name} in 30 min",
+            "notify.jumuah30Body" to "Starts at {time}.",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
@@ -79,6 +84,11 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Masa untuk {a} · dibuka hingga {b}",
             "phone.notify.breakFast" to "Masa untuk berbuka puasa. Hari Ramadan {n} · {name}",
             "phone.notify.beginsIn" to "{a} dalam {n} minit · {b}",
+            "notify.remind10" to "Ingatkan saya dalam 10 minit",
+            "notify.laterTitle" to "Sudah bersedia untuk {name}?",
+            "notify.laterBody" to "Waktu masih berterusan hingga {time}.",
+            "notify.jumuah30Title" to "{name} dalam 30 minit",
+            "notify.jumuah30Body" to "Bermula pada {time}.",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
@@ -117,6 +127,11 @@ internal object NotifyWordsData {
             "phone.notify.timeForOpen" to "Waktunya {a} · buka hingga {b}",
             "phone.notify.breakFast" to "Waktunya berbuka puasa. Hari Ramadan {n} · {name}",
             "phone.notify.beginsIn" to "{a} dalam {n} menit · {b}",
+            "notify.remind10" to "Ingatkan saya 10 menit lagi",
+            "notify.laterTitle" to "Siap untuk {name}?",
+            "notify.laterBody" to "Waktunya masih berlangsung sampai {time}.",
+            "notify.jumuah30Title" to "{name} 30 menit lagi",
+            "notify.jumuah30Body" to "Dimulai pukul {time}.",
         ),
     )
 }

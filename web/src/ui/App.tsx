@@ -19,7 +19,7 @@ import { TodayScreen } from './Today'
 import { RamadanSheet } from './Ramadan'
 import { VERSION } from './version'
 import { WakeUpSheet } from './WakeUp'
-import { tr } from '../core/appWords'
+import { isRightToLeft, tr } from '../core/appWords'
 
 const MasjidScreen = lazy(() => import('./Masjid'))
 // Screens and sheets the first screen never shows load when first opened (and are kept offline like the rest).
@@ -32,6 +32,7 @@ const FalakExpertSheet = later(() => import('./Falak').then((m) => m.FalakExpert
 const ShadowStepsSheet = later(() => import('./FalakShadow').then((m) => m.ShadowStepsSheet))
 const ShadowCamera = later(() => import('./FalakShadow').then((m) => m.ShadowCamera))
 const TrackerSheet = later(() => import('./Tracker').then((m) => m.TrackerSheet))
+const TrackerDaySheet = later(() => import('./Tracker').then((m) => m.TrackerDaySheet))
 const LogPrayerSheet = later(() => import('./LogSheets').then((m) => m.LogPrayerSheet))
 const CatchUpSheet = later(() => import('./LogSheets').then((m) => m.CatchUpSheet))
 const MasjidLinkSheet = later(() => import('./MyMasjid').then((m) => m.MasjidLinkSheet))
@@ -112,10 +113,11 @@ export function App() {
     document.documentElement.toggleAttribute('data-large-text', s.prefs.largeText)
     document.documentElement.dataset.menu = s.prefs.menuSide
     document.documentElement.dataset.look = s.prefs.todayStyle
-    document.documentElement.lang = s.appLang
+    document.documentElement.lang = s.appWordsLang
+    document.documentElement.dir = isRightToLeft(s.appWordsLang) ? 'rtl' : 'ltr'
     const meta = document.querySelector('meta[name="theme-color"]')
     meta?.setAttribute('content', bands ? (scheme === 'light' ? '#F2F0EB' : '#232326') : scheme === 'light' ? '#e9ecf6' : '#0b0f2a')
-  }, [scheme, bands, s.prefs.todayStyle, s.prefs.largeText, s.prefs.menuSide, s.appLang])
+  }, [scheme, bands, s.prefs.todayStyle, s.prefs.largeText, s.prefs.menuSide, s.appWordsLang])
 
   useEffect(() => {
     const moved = takeMoveFromLink()
@@ -224,6 +226,7 @@ export function App() {
       {sheet?.kind === 'tracker' && <TrackerSheet />}
       {sheet?.kind === 'log-prayer' && <LogPrayerSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'log-catchup' && <CatchUpSheet />}
+      {sheet?.kind === 'tracker-day' && <TrackerDaySheet dayKey={sheet.key} />}
       {sheet?.kind === 'sunnah' && <SunnahSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'ramadan' && <RamadanSheet />}
       {sheet?.kind === 'wakeup' && <WakeUpSheet start={sheet.prayer} view={sheet.view} />}

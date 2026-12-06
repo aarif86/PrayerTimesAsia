@@ -45,12 +45,13 @@ enum PrayerEngine {
     static func compute(
         year: Int, month: Int, day: Int,
         at coordinates: Coordinates,
-        method: CalculationMethod,
+        method base: CalculationMethod,
         asr: AsrSchool,
         isRamadan: Bool = false
     ) -> PrayerDay {
         let lat = coordinates.latitude
         let lng = coordinates.longitude
+        let method = base.localAngles(latitude: lat, longitude: lng)
         let jd0 = Astro.julianDay(year: year, month: month, day: day) - lng / (15 * 24)
 
         func noon(_ t: Double) -> Double {

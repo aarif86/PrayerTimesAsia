@@ -15,6 +15,60 @@ enum NotificationScheduler {
         /// The five prayers on time (and wake-up alarms). When the 60 slots are short, these keep the
         /// longest stretch; the extras (early reminders, nudges) are trimmed first.
         var essential = false
+        /// Singapore: the prayer's name, when it ends and that time as text, so the alert can
+        /// carry a "Remind me in 10 min" button. Nil for every other alert.
+        var remind: Remind? = nil
+    }
+
+    struct Remind: Sendable {
+        let name: String
+        let end: Date
+        let endText: String
+    }
+
+    static let remindCategory = "prayer.remind"
+    static let remindAction = "remind10"
+    private static let laterKey = "alerts.remindLater"
+
+    /// The "Remind me in 10 min" button on the alert (press and hold it).
+    static func registerCategories() {
+        let action = UNNotificationAction(identifier: remindAction, title: W("notify.remind10"), options: [])
+        let category = UNNotificationCategory(identifier: remindCategory, actions: [action], intentIdentifiers: [], options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([category])
+    }
+
+    private static func laterContent(_ r: Remind) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = W("notify.laterTitle", ["name": r.name])
+        content.body = W("notify.laterBody", ["time": r.endText])
+        content.sound = .default
+        content.interruptionLevel = .active
+        content.categoryIdentifier = remindCategory
+        content.userInfo = ["name": r.name, "end": r.end.timeIntervalSince1970, "endText": r.endText]
+        return content
+    }
+
+    /// One gentle follow-up in 10 minutes, never at or after the end of the prayer. Kept in
+    /// UserDefaults too, because planning the alerts again clears everything waiting.
+    static func remindLater(_ r: Remind, minutes: Int = 10) async {
+        let at = Date.now.addingTimeInterval(Double(minutes) * 60)
+        guard at < r.end.addingTimeInterval(-60) else { return }
+        UserDefaults.standard.set(["at": at.timeIntervalSince1970, "end": r.end.timeIntervalSince1970,
+                                   "name": r.name, "endText": r.endText] as [String: Any], forKey: laterKey)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(minutes) * 60, repeats: false)
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "later", content: laterContent(r), trigger: trigger))
+    }
+
+    /// Puts a follow-up that is still waiting back after everything is cleared and planned again.
+    private static func restoreLater(_ center: UNUserNotificationCenter) {
+        guard let d = UserDefaults.standard.dictionary(forKey: laterKey),
+              let at = d["at"] as? Double, let end = d["end"] as? Double,
+              let name = d["name"] as? String, let endText = d["endText"] as? String else { return }
+        let wait = at - Date.now.timeIntervalSince1970
+        guard wait > 1 else { UserDefaults.standard.removeObject(forKey: laterKey); return }
+        let r = Remind(name: name, end: Date(timeIntervalSince1970: end), endText: endText)
+        center.add(UNNotificationRequest(identifier: "later", content: laterContent(r),
+                                         trigger: UNTimeIntervalNotificationTrigger(timeInterval: wait, repeats: false)))
     }
 
     /// iOS keeps at most 64 pending; we use 60 and keep a few for the top-up reminder and the test.
@@ -73,8 +127,11 @@ enum NotificationScheduler {
     /// app has not been opened still asks for it. Opening the app plans again and moves it later.
     static func reschedule(enabled: Bool, alerts: [Alert], timeSensitive: Bool = true, topUp: (title: String, body: String)? = nil) {
         let center = UNUserNotificationCenter.current()
+        center.delegate = ForegroundAlerts.shared
+        registerCategories()
         center.removeAllPendingNotificationRequests()
         guard enabled else { UserDefaults.standard.removeObject(forKey: plannedUntilKey); return }
+        restoreLater(center)
         let now = Date.now
         let planned = choose(alerts, now: now)
         if let last = planned.last {
@@ -102,6 +159,10 @@ enum NotificationScheduler {
             // reminder isn't lost in a meeting. The capability is in the app's
             // entitlements (project.yml). The person can turn it off in Alerts and alarms.
             content.interruptionLevel = timeSensitive ? .timeSensitive : .active
+            if let r = alert.remind {
+                content.categoryIdentifier = remindCategory
+                content.userInfo = ["name": r.name, "end": r.end.timeIntervalSince1970, "endText": r.endText]
+            }
             let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: alert.fireDate)
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             center.add(UNNotificationRequest(identifier: alert.id, content: content, trigger: trigger))
@@ -114,7 +175,21 @@ enum NotificationScheduler {
 final class ForegroundAlerts: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     static let shared = ForegroundAlerts()
 
+    // Both delegate methods run on the main actor on purpose. As plain async methods they ran on a background
+    // thread, and UIKit's own completion handler then hit a main thread check and closed the app
+    // (TestFlight build 78, tapping an alert).
+    @MainActor
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         notification.request.identifier == "test" ? [.banner, .list, .sound] : []
+    }
+
+    /// "Remind me in 10 min" on a prayer alert.
+    @MainActor
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        EventLog.record(response.actionIdentifier == NotificationScheduler.remindAction ? .remindLaterTapped : .alertTapped)
+        guard response.actionIdentifier == NotificationScheduler.remindAction else { return }
+        let info = response.notification.request.content.userInfo
+        guard let name = info["name"] as? String, let endText = info["endText"] as? String, let end = info["end"] as? Double else { return }
+        await NotificationScheduler.remindLater(.init(name: name, end: Date(timeIntervalSince1970: end), endText: endText))
     }
 }

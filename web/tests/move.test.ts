@@ -25,8 +25,10 @@ describe('Move my settings', () => {
     expect(prefs.todayStyle).toBe('bands')
     expect(prefs.notifyPrayers).toEqual(['fajr', 'maghrib', 'isha'])
     const back = movedFrom(prefs)
-    expect(back).toEqual(m)
-    expect(await decodeMove(await encodeMove(back))).toEqual(m)
+    // The tracker is on by default now, so an "on" choice is the default and is not sent.
+    const sent = { ...m, trackerEnabled: undefined }
+    expect(back).toEqual(sent)
+    expect(await decodeMove(await encodeMove(back))).toEqual(sent)
   })
 
   it('alerts Off travel with the code, and a code without the choice leaves this device as it is', () => {
@@ -41,6 +43,14 @@ describe('Move my settings', () => {
     quiet.notificationsEnabled = false
     expect(applyMoved(quiet, { v: 1 }).notificationsEnabled).toBe(false)
     expect(applyMoved(structuredClone(DEFAULT_PREFS), { v: 1 }).notificationsEnabled).toBe(true)
+  })
+
+  it('the Fun reminders choice travels, and the default is not sent', () => {
+    const p = structuredClone(DEFAULT_PREFS)
+    p.funReminders = 'rhyme'
+    expect(movedFrom(p).funReminders).toBe('rhyme')
+    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).funReminders).toBe('rhyme')
+    expect(movedFrom(DEFAULT_PREFS).funReminders).toBeUndefined()
   })
 
   it('a fresh install moves as an empty code', () => {

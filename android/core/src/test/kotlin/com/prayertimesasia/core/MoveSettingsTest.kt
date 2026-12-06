@@ -52,6 +52,15 @@ class MoveSettingsTest {
         assertTrue(MovedSettings().appliedTo(Preferences()).notificationsEnabled)
     }
 
+    @Test fun funRemindersChoiceMoves() {
+        val code = MovedSettings.from(Preferences(funReminders = FunMode.RHYME))
+        assertEquals("rhyme", code.funReminders)
+        assertEquals(FunMode.RHYME, code.appliedTo(Preferences()).funReminders)
+        // The default is not sent, so a code without it gives Surprise me.
+        assertNull(MovedSettings.from(Preferences()).funReminders)
+        assertEquals(FunMode.SURPRISE, MovedSettings().appliedTo(Preferences()).funReminders)
+    }
+
     @Test fun roundTrip() {
         val moved = cases[1].settings
         val prefs = moved.appliedTo(Preferences())
@@ -62,8 +71,10 @@ class MoveSettingsTest {
         assertEquals(WakeUpTiming.SUNRISE_MINUS_30, prefs.wakeUp)
         assertEquals(setOf(Prayer.FAJR, Prayer.MAGHRIB, Prayer.ISHA), prefs.notifyPrayers)
         val back = MovedSettings.from(prefs)
-        assertEquals(moved, back)
-        assertEquals(moved, MovedSettings.fromCode(back.code))
+        // The tracker is on by default now, so an "on" choice is the default and is not sent.
+        val sent = moved.copy(trackerEnabled = null)
+        assertEquals(sent, back)
+        assertEquals(sent, MovedSettings.fromCode(back.code))
     }
 
     @Test fun sahurAlarmMoves() {

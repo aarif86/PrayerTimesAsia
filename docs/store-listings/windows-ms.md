@@ -19,7 +19,7 @@ Waktu solat, kiblat dan falak di PC anda, percuma tanpa iklan. Ikon di sebelah j
 ```text
 Ketahui waktu solat dan arah kiblat terus dari PC anda. Prayer Times Asia meletakkan solat seterusnya dan baki masa pada ikon di sebelah jam, dan memastikan peringatan serta azan anda tiba tepat pada waktunya walaupun tetingkap ditutup.
 
-Dibina di Asia untuk umat Islam di seluruh dunia. Aplikasi ini berfungsi di 143 negara, dan menggunakan waktu yang diterbitkan terlebih dahulu oleh pihak berkuasa agama tempatan anda, seperti MUIS di Singapura, JAKIM di Malaysia dan Kemenag di Indonesia. Apabila sesuatu tempat tiada sumber rasmi, aplikasi ini memberitahu dengan jelas bahawa waktu tersebut dikira.
+Dibina di Asia untuk umat Islam di seluruh dunia. Aplikasi ini berfungsi di mana sahaja anda berada, dan menggunakan waktu yang diterbitkan terlebih dahulu oleh pihak berkuasa agama tempatan anda, seperti MUIS di Singapura, JAKIM di Malaysia dan Kemenag di Indonesia. Apabila sesuatu tempat tiada sumber rasmi, aplikasi ini memberitahu dengan jelas bahawa waktu tersebut dikira.
 
 Apa yang anda dapat di Windows
 

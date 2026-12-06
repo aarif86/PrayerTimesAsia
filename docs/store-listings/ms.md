@@ -37,7 +37,7 @@ azan,jakim,muis,e-solat,surau,masjid,musolla,imsak,subuh,maghrib,takwim,hijrah,q
 ### Description (limit 4000)
 
 ```text
-Ketahui waktu solat dan arah kiblat, di rumah atau di mana sahaja anda berada. Bermula di Asia, kini di 143 buah negara.
+Ketahui waktu solat dan arah kiblat, di rumah atau di mana sahaja anda berada. Bermula di Asia, kini di seluruh dunia.
 
 Ustaz Aarif Raziff pernah tiba di Vietnam dan tidak menemui aplikasi solat yang sesuai. Sekembalinya ke tanah air, beliau membina aplikasi yang memberi tumpuan kepada satu perkara sahaja, iaitu solat.
 
@@ -116,7 +116,7 @@ Waktu solat & kiblat. Waktu rasmi MUIS, JAKIM & Kemenag, tiada iklan
 ### Full description (limit 4000)
 
 ```text
-Ketahui waktu solat dan arah kiblat, di rumah atau di mana sahaja anda berada. Bermula di Asia, kini di 143 buah negara.
+Ketahui waktu solat dan arah kiblat, di rumah atau di mana sahaja anda berada. Bermula di Asia, kini di seluruh dunia.
 
 Ustaz Aarif Raziff pernah tiba di Vietnam dan tidak menemui aplikasi solat yang sesuai. Sekembalinya ke tanah air, beliau membina aplikasi yang memberi tumpuan kepada satu perkara sahaja, iaitu solat.
 

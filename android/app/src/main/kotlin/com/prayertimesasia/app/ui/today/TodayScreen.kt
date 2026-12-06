@@ -148,14 +148,10 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
     val setOffset: (Int) -> Unit = { offset = it }
     StarBoxAsker(state, f.current?.second, f.next?.second)
     val style = state.prefs.todayStyle.look
-    val backdrop = LocalLook.current.backdrop
 
     Box(Modifier.fillMaxSize()) {
-        if (backdrop != null) {
-            Box(Modifier.fillMaxSize().background(backdrop))
-        } else {
-            LivingSkyBackground(SkyColors.at(now, day))
-        }
+        // No page background of our own here: Root draws the same sky or flat page edge to edge behind the
+        // column. A second one inside the column showed as a hard seam (and a doubled sun) on an unfolded Fold.
         var pulling by remember { mutableStateOf(false) }
         androidx.compose.material3.pulltorefresh.PullToRefreshBox(
             isRefreshing = pulling,
@@ -231,9 +227,10 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
     if (f.offset == 0) SeasonCard(f.state, f.now)
+    if (f.offset == 0) MoonInviteCard(f.state)
     // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
     if (f.offset == 0 && p.littleSurprises) {
-        if (f.state.resolver.isFriday(f.now)) QuietLine(tr(R.string.today_jumuahLine))
+        if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))
         if (f.state.resolver.season(f.now).oddNight) QuietLine(tr(R.string.today_qadrLine))
     }
 }
@@ -254,7 +251,7 @@ internal fun Makers(f: TodayFrame) {
     val next = f.next
     if (next != null && next.first == Prayer.MAGHRIB && Duration.between(f.now, next.second).toMinutes() < 30 &&
         r.season(f.now).phase == Season.Phase.RAMADAN) return
-    val card = CommunityCard.ofTheDay(f.state.offerCountry, LocalDate.ofInstant(f.now, r.zone)) ?: return
+    val card = CommunityCard.ofTheDay(f.state.offerCountry, f.now.atZone(r.zone).toLocalDate()) ?: return
     MakersCard(card, "prayer", compact = true, state = f.state)
 }
 
@@ -650,3 +647,15 @@ private fun NoPlace(state: AppState, openPlaces: () -> Unit) {
     }
 }
 
+
+/** The Jumuah line shows only until Jumaat starts: your masjid's time or Zohor, or 2 PM when the second Jumaat is chosen in Singapore. */
+private fun jumuahLineEnds(state: AppState, day: PrayerDay): Instant {
+    val r = state.resolver
+    val sg = r.activePlace?.let { com.prayertimesasia.core.MasjidExtras.inSingapore(it.coordinates, it.countryCode) } == true
+    if (sg && state.prefs.jumuahSession == com.prayertimesasia.core.JumuahSession.SECOND) {
+        val hm = com.prayertimesasia.core.JumuahLeave.SECOND_SESSION_FROM.split(":").mapNotNull { it.toIntOrNull() }
+        if (hm.size == 2) return day.time(Prayer.DHUHR).atZone(r.zone).toLocalDate()
+            .atTime(hm[0], hm[1]).atZone(r.zone).toInstant()
+    }
+    return day.jamaah[Prayer.DHUHR] ?: day.time(Prayer.DHUHR)
+}
