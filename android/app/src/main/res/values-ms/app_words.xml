@@ -2069,6 +2069,73 @@
     <string name="hear_rLow" formatted="false">Mod Kuasa Rendah sedang aktif</string>
     <string name="hear_rLowS1" formatted="false">Buka Tetapan, kemudian Bateri.</string>
     <string name="hear_rLowS2" formatted="false">Matikan Mod Kuasa Rendah, atau biarkan hidup dan guna penggera untuk solat yang tidak boleh terlepas.</string>
+    <string name="chk_startTitle" formatted="false">Mari semak telefon anda</string>
+    <string name="chk_startBody" formatted="false">Kami lihat tetapan anda dahulu. Kemudian kami hantar amaran ujian. Anda hanya perlu bertindak jika kami jumpa masalah.</string>
+    <string name="chk_startFocus" formatted="false">iPhone anda mungkin bertanya sama ada kami boleh melihat Fokus sedang aktif. Jika anda setuju, kami dapat mencari puncanya lebih cepat.</string>
+    <string name="chk_start" formatted="false">Mula</string>
+    <string name="chk_scanning" formatted="false">Menyemak telefon anda</string>
+    <string name="chk_scanningSub" formatted="false">Hanya seketika.</string>
+    <string name="chk_foundOne" formatted="false">Kami jumpa 1 sebab yang mungkin</string>
+    <string name="chk_foundMany" formatted="false">Kami jumpa {n} sebab yang mungkin</string>
+    <string name="chk_foundNone" formatted="false">Kami tidak jumpa masalah</string>
+    <string name="chk_subFound" formatted="false">Kami betulkan yang pertama dahulu. Kemudian kami hantar amaran ujian sebenar untuk memastikan.</string>
+    <string name="chk_subNone" formatted="false">Ada perkara yang tidak dapat dilihat oleh aplikasi, jadi kami akan menguji dan bertanya anda.</string>
+    <string name="chk_headNotif" formatted="false">Pemberitahuan dimatikan untuk aplikasi ini</string>
+    <string name="chk_headSound" formatted="false">Aplikasi tidak dibenarkan memainkan bunyi</string>
+    <string name="chk_headTs" formatted="false">Time Sensitive dimatikan, jadi Fokus boleh menahan azan</string>
+    <string name="chk_headFocus" formatted="false">Fokus mungkin menyenyapkan azan</string>
+    <string name="chk_headLow" formatted="false">Mod Kuasa Rendah mungkin melewatkan amaran</string>
+    <string name="chk_headNone" formatted="false">Tetapan anda nampak betul</string>
+    <string name="chk_fixIt" formatted="false">Betulkan, satu langkah demi satu langkah</string>
+    <string name="chk_sendTest" formatted="false">Hantar amaran ujian</string>
+    <string name="chk_stopNote" formatted="false">Anda boleh berhenti bila-bila masa. Tiada apa berubah pada telefon anda tanpa anda.</string>
+    <string name="chk_okSound" formatted="false">Bunyi dihidupkan untuk aplikasi ini</string>
+    <string name="chk_badSound" formatted="false">Bunyi dimatikan untuk aplikasi ini</string>
+    <string name="chk_badTs" formatted="false">Time Sensitive dimatikan</string>
+    <string name="chk_okTsSub" formatted="false">Membenarkan azan melalui Fokus yang membenarkannya</string>
+    <string name="chk_focusOn" formatted="false">Fokus sedang aktif sekarang</string>
+    <string name="chk_focusOff" formatted="false">Tiada Fokus aktif</string>
+    <string name="chk_lowOn" formatted="false">Mod Kuasa Rendah dihidupkan</string>
+    <string name="chk_lowOff" formatted="false">Mod Kuasa Rendah dimatikan</string>
+    <string name="chk_azanOn" formatted="false">Azan telah dipilih</string>
+    <string name="chk_cantSee" formatted="false">Suis sisi dan kelantangan deringan</string>
+    <string name="chk_cantSeeFocus" formatted="false">Aplikasi mana yang dibenarkan Fokus anda</string>
+    <string name="chk_cantSeeSub" formatted="false">Aplikasi tidak dapat membaca ini, jadi kami bertanya</string>
+    <string name="chk_fixN" formatted="false">Pembetulan {n} daripada {t}</string>
+    <string name="chk_fixCant" formatted="false">Pembetulan {n} daripada {t}, kami tidak dapat melihat ini</string>
+    <string name="chk_lastStep" formatted="false">Langkah terakhir</string>
+    <string name="chk_stillOff" formatted="false">Ia masih dimatikan. Sila semak semula.</string>
+    <string name="chk_skip" formatted="false">Langkau yang ini</string>
+    <string name="chk_noThanks" formatted="false">Tidak mengapa, saya sudah selesa</string>
+    <string name="chk_turnOn" formatted="false">Hidupkan</string>
+    <string name="chk_whyNotif" formatted="false">Tanpa ini, tiada apa yang dapat memberi amaran kepada anda.</string>
+    <string name="chk_whySound" formatted="false">iPhone anda telah diarahkan untuk menunjukkan amaran kami tanpa bunyi.</string>
+    <string name="chk_whyTs" formatted="false">Time Sensitive membenarkan azan melalui Fokus. Ia dimatikan untuk aplikasi ini.</string>
+    <string name="chk_tsS2" formatted="false">Hidupkan Time Sensitive Notifications.</string>
+    <string name="chk_badTsApp" formatted="false">Tembusi Fokus dimatikan dalam aplikasi</string>
+    <string name="chk_whyTsApp" formatted="false">Ini suis aplikasi sendiri untuk membenarkan azan melalui Fokus. Menghidupkannya melakukannya untuk anda.</string>
+    <string name="chk_fixFocusOn" formatted="false">Fokus sedang aktif dan mungkin menyekat azan</string>
+    <string name="chk_fixFocusAsk" formatted="false">Adakah Fokus sedang aktif?</string>
+    <string name="chk_focusWhy" formatted="false">Mod Fokus seperti Kerja menahan aplikasi yang belum anda benarkan. Apple tidak membenarkan mana-mana aplikasi mengubahnya untuk anda, jadi 3 ketikan ini anda sendiri yang lakukan.</string>
+    <string name="chk_focusS1" formatted="false">Buka Tetapan, kemudian Fokus, kemudian ketik Fokus yang sedang aktif (contohnya Kerja).</string>
+    <string name="chk_focusS2" formatted="false">Ketik Aplikasi, kemudian Tambah, dan pilih Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">Ketik Selesai.</string>
+    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications sudah dihidupkan dalam setiap Fokus kecuali anda mematikannya, jadi kebanyakan orang tidak perlu langkah keempat.</string>
+    <string name="chk_whyLow" formatted="false">Mod Kuasa Rendah boleh melewatkan amaran yang tiba semasa aplikasi ditutup.</string>
+    <string name="chk_askSilent" formatted="false">Adakah suis sisi pada senyap?</string>
+    <string name="chk_whySilent" formatted="false">Kami tidak dapat membaca suis ini, jadi kami bertanya. Pada senyap, pemberitahuan tiada bunyi langsung, termasuk yang Time Sensitive.</string>
+    <string name="chk_askVolume" formatted="false">Adakah kelantangan deringan rendah?</string>
+    <string name="chk_whyVolume" formatted="false">Kami tidak dapat membaca kelantangan deringan. Amaran menggunakannya, bukan kelantangan media.</string>
+    <string name="chk_volumeS1" formatted="false">Buka Tetapan, kemudian Bunyi dan Haptik.</string>
+    <string name="chk_volumeS2" formatted="false">Seret Nada Dering dan Amaran sekurang-kurangnya separuh.</string>
+    <string name="chk_whyAlarm" formatted="false">Penggera berbunyi walaupun pada senyap, kelantangan rendah dan Fokus. Tiada yang lain pada iPhone berbuat demikian.</string>
+    <string name="chk_testingSub" formatted="false">Kunci telefon anda dan dengar.</string>
+    <string name="chk_heardTitle" formatted="false">Adakah anda dengar azan?</string>
+    <string name="chk_heardSub" formatted="false">Bukan sekadar melihat amaran. Mendengarnya.</string>
+    <string name="chk_heardNo" formatted="false">Menjawab Tidak membawa anda ke sebab seterusnya yang mungkin.</string>
+    <string name="chk_alarmDone" formatted="false">Selesai. {name} kini penggera. Ia berbunyi walaupun pada senyap.</string>
+    <string name="chk_runAgain" formatted="false">Semak sekali lagi</string>
+    <string name="chk_didntHear" formatted="false">Tidak dengar? Semak telefon saya</string>
     <string name="hear_glanceTitle" formatted="false">Telefon anda sepintas lalu</string>
     <string name="hear_glanceSub" formatted="false">Apa sahaja yang boleh menyebabkan anda terlepas solat berada di atas, setiap satu dengan satu butang.</string>
     <string name="hear_glanceClear" formatted="false">Tiada apa yang perlu dibaiki. Telefon anda sedia.</string>
