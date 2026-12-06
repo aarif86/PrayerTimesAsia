@@ -1007,7 +1007,11 @@ final class AppModel {
         Task { await mosques.refreshIfStale() }
         Task {
             let h = hijri(of: .now)
+            // Around the evening the moon is looked for, look every 10 minutes (the card waits on the phone).
             await hijriCalendar.refreshIfStale(soon: (h.month == 8 || h.month == 9) && h.day >= 28)
+            #if !targetEnvironment(macCatalyst)
+            MoonFollow.sync(hijriCalendar.dataset)
+            #endif
         }
         scheduleNotifications()
         countOpen()

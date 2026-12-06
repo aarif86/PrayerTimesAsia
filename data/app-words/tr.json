@@ -2180,5 +2180,21 @@
   "helpfix.stored.clearAsk": "Tüm verilerin silinsin mi?",
   "helpfix.stored.clearBody": "Bu, ayarlarını, takipçini ve halılarını bu telefondan kaldırır. Geri alınamaz.",
   "helpfix.stored.clearYes": "Her şeyi sil",
-  "helpfix.stored.keep": "Verilerimi tut"
+  "helpfix.stored.keep": "Verilerimi tut",
+  "moon.tonight": "Bu gece",
+  "moon.title": "Hilal gözleme gecesi",
+  "moon.askRamadan": "Hilal bu gece aranacak. {authority} Ramazan'ı açıklar açıklamaz size haber vereceğiz.",
+  "moon.askRaya": "Hilal bu gece aranacak. {authority} bayramı açıklar açıklamaz size haber vereceğiz.",
+  "moon.follow": "Açıklandığında bana haber ver",
+  "moon.notNow": "Şimdi değil",
+  "moon.privacy": "Sizinle ilgili hiçbir şey saklamıyoruz.",
+  "moon.waiting": "{authority} bekleniyor",
+  "moon.waitingBody": "Açıklama bu gece bekleniyor. Yerel dini otoritenizi takip edin.",
+  "moon.announcedBy": "{authority} duyurdu",
+  "moon.ramadanTitle": "Ramazan kesinleşti! Ramazanınız mübarek olsun",
+  "moon.ramadanBody": "Oruç {date} günü başlıyor. Sahur bir önceki gece.",
+  "moon.rayaTitle": "Bayram kesinleşti! Bayramınız mübarek olsun",
+  "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
+  "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
+  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece."
 }

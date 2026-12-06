@@ -2180,5 +2180,21 @@
   "helpfix.stored.clearAsk": "Clear all your data?",
   "helpfix.stored.clearBody": "This removes your settings, tracker and rugs from this phone. It cannot be undone.",
   "helpfix.stored.clearYes": "Clear everything",
-  "helpfix.stored.keep": "Keep my data"
+  "helpfix.stored.keep": "Keep my data",
+  "moon.tonight": "Tonight",
+  "moon.title": "Moon sighting night",
+  "moon.askRamadan": "The moon is looked for tonight. We will tell you the moment {authority} announces Ramadan.",
+  "moon.askRaya": "The moon is looked for tonight. We will tell you the moment {authority} announces Hari Raya.",
+  "moon.follow": "Tell me when it is announced",
+  "moon.notNow": "Not now",
+  "moon.privacy": "We keep nothing about you.",
+  "moon.waiting": "Waiting for {authority}",
+  "moon.waitingBody": "Announcement expected tonight. Follow your local religious authority.",
+  "moon.announcedBy": "Announced by {authority}",
+  "moon.ramadanTitle": "Ramadan is confirmed! Ramadan Kareem",
+  "moon.ramadanBody": "Fasting starts on {date}. Sahur the night before.",
+  "moon.rayaTitle": "Hari Raya is confirmed! Eid Mubarak",
+  "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
+  "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
+  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before."
 }

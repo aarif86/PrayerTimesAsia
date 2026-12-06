@@ -1,0 +1,102 @@
+{
+  "_about": "Used by tools/moon_watch.py. Singapore is read from the official MUIS media releases (verified against the real 2025 and 2026 releases). Malaysia, Indonesia and Brunei need two different sources to agree. Those source pages are NOT verified yet: a source that cannot be read or does not match simply does not count, so the watcher holds and asks the owner. Check each one on the first dry run before Ramadan.",
+  "authorities": {
+    "MUIS": {
+      "country": "SG"
+    },
+    "JAKIM": {
+      "country": "MY"
+    },
+    "KEMENAG": {
+      "country": "ID"
+    },
+    "KHEU": {
+      "country": "BN"
+    }
+  },
+  "sources": {
+    "MUIS": {
+      "rss": "https://www.muis.gov.sg/resources/media-releases/rss.xml"
+    },
+    "JAKIM": {
+      "need": 2,
+      "sources": [
+        {
+          "name": "Bernama",
+          "url": "https://www.bernama.com/en/rssfeed.php",
+          "enabled": false,
+          "must_mention": [
+            "Malaysia",
+            "Mohor Besar",
+            "JAKIM"
+          ]
+        },
+        {
+          "name": "RTM",
+          "url": "https://berita.rtm.gov.my/",
+          "enabled": false,
+          "must_mention": [
+            "Malaysia",
+            "Mohor Besar",
+            "JAKIM"
+          ]
+        }
+      ]
+    },
+    "KEMENAG": {
+      "need": 2,
+      "sources": [
+        {
+          "name": "Kemenag",
+          "url": "https://kemenag.go.id/rss",
+          "enabled": false,
+          "must_mention": [
+            "Indonesia",
+            "Kemenag",
+            "Kementerian Agama"
+          ]
+        },
+        {
+          "name": "Antara",
+          "url": "https://www.antaranews.com/rss/terkini.xml",
+          "enabled": false,
+          "must_mention": [
+            "Indonesia",
+            "Kemenag",
+            "Kementerian Agama"
+          ]
+        }
+      ]
+    },
+    "KHEU": {
+      "need": 2,
+      "sources": [
+        {
+          "name": "Borneo Bulletin",
+          "url": "https://borneobulletin.com.bn/feed/",
+          "enabled": false,
+          "must_mention": [
+            "Brunei",
+            "Ugama"
+          ]
+        },
+        {
+          "name": "RTB",
+          "url": "https://rtbnews.rtb.gov.bn/",
+          "enabled": false,
+          "must_mention": [
+            "Brunei",
+            "Ugama"
+          ]
+        }
+      ]
+    }
+  },
+  "channels": {
+    "_about": "Apple broadcast channel ids, one per authority. Filled in after the owner enables Broadcast in the Apple portal and creates the channels with tools/moon_channels.py.",
+    "MUIS": "",
+    "JAKIM": "",
+    "KEMENAG": "",
+    "KHEU": ""
+  }
+}

@@ -2180,5 +2180,21 @@
   "helpfix.stored.clearAsk": "Padam semua data anda?",
   "helpfix.stored.clearBody": "Ini membuang tetapan, penjejak dan sejadah anda daripada telefon ini. Ia tidak boleh dibatalkan.",
   "helpfix.stored.clearYes": "Padam semuanya",
-  "helpfix.stored.keep": "Simpan data saya"
+  "helpfix.stored.keep": "Simpan data saya",
+  "moon.tonight": "Malam ini",
+  "moon.title": "Malam melihat anak bulan",
+  "moon.askRamadan": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Ramadan.",
+  "moon.askRaya": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Hari Raya.",
+  "moon.follow": "Beritahu saya apabila diumumkan",
+  "moon.notNow": "Bukan sekarang",
+  "moon.privacy": "Kami tidak menyimpan apa-apa tentang anda.",
+  "moon.waiting": "Menunggu {authority}",
+  "moon.waitingBody": "Pengumuman dijangka malam ini. Ikuti pihak berkuasa agama tempatan anda.",
+  "moon.announcedBy": "Diumumkan oleh {authority}",
+  "moon.ramadanTitle": "Ramadan telah disahkan! Ramadan Kareem",
+  "moon.ramadanBody": "Puasa bermula pada {date}. Sahur pada malam sebelumnya.",
+  "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
+  "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
+  "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
+  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya."
 }

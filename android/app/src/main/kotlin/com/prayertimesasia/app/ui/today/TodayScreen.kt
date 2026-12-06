@@ -227,6 +227,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
     if (f.offset == 0) SeasonCard(f.state, f.now)
+    if (f.offset == 0) MoonInviteCard(f.state)
     // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
     if (f.offset == 0 && p.littleSurprises) {
         if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))

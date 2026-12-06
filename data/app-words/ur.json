@@ -2180,5 +2180,21 @@
   "helpfix.stored.clearAsk": "اپنا سارا ڈیٹا مٹا دیں؟",
   "helpfix.stored.clearBody": "یہ اس فون سے آپ کی ترتیبات، ٹریکر اور قالین ہٹا دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔",
   "helpfix.stored.clearYes": "سب کچھ مٹائیں",
-  "helpfix.stored.keep": "میرا ڈیٹا رکھیں"
+  "helpfix.stored.keep": "میرا ڈیٹا رکھیں",
+  "moon.tonight": "آج رات",
+  "moon.title": "چاند دیکھنے کی رات",
+  "moon.askRamadan": "آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} رمضان کا اعلان کرے گا ہم آپ کو بتائیں گے۔",
+  "moon.askRaya": "آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} عید کا اعلان کرے گا ہم آپ کو بتائیں گے۔",
+  "moon.follow": "اعلان ہونے پر مجھے بتائیں",
+  "moon.notNow": "ابھی نہیں",
+  "moon.privacy": "ہم آپ کے بارے میں کچھ نہیں رکھتے۔",
+  "moon.waiting": "{authority} کا انتظار",
+  "moon.waitingBody": "اعلان آج رات متوقع ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔",
+  "moon.announcedBy": "{authority} کی جانب سے اعلان",
+  "moon.ramadanTitle": "رمضان کی تصدیق ہو گئی! رمضان کریم",
+  "moon.ramadanBody": "روزہ {date} سے شروع ہے۔ سحری پچھلی رات۔",
+  "moon.rayaTitle": "عید کی تصدیق ہو گئی! عید مبارک",
+  "moon.rayaBody": "عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔",
+  "moon.ramadanAlert": "پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔",
+  "moon.rayaAlert": "عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔"
 }
