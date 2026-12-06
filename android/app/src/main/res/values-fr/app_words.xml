@@ -2069,73 +2069,73 @@
     <string name="hear_rLow" formatted="false">Le mode économie d\'énergie est activé</string>
     <string name="hear_rLowS1" formatted="false">Ouvrez Réglages, puis Batterie.</string>
     <string name="hear_rLowS2" formatted="false">Désactivez-le mode économie d\'énergie, ou gardez-le et utilisez une alarme pour les prières à ne pas manquer.</string>
-    <string name="chk_startTitle" formatted="false">Let us check your phone</string>
-    <string name="chk_startBody" formatted="false">We look at your settings first. Then we send a test alert. You only do something if we find a problem.</string>
-    <string name="chk_startFocus" formatted="false">Your iPhone may ask if we can see whether a Focus is on. Saying yes helps us find the reason faster.</string>
-    <string name="chk_start" formatted="false">Start</string>
-    <string name="chk_scanning" formatted="false">Checking your phone</string>
-    <string name="chk_scanningSub" formatted="false">This takes a second.</string>
-    <string name="chk_foundOne" formatted="false">We found 1 likely reason</string>
-    <string name="chk_foundMany" formatted="false">We found {n} likely reasons</string>
-    <string name="chk_foundNone" formatted="false">We found nothing wrong</string>
-    <string name="chk_subFound" formatted="false">We fix the first one first. Then we send a real test alert to be sure.</string>
-    <string name="chk_subNone" formatted="false">Some things an app cannot see, so we will test and ask you.</string>
-    <string name="chk_headNotif" formatted="false">Notifications are off for this app</string>
-    <string name="chk_headSound" formatted="false">The app is not allowed to play sound</string>
-    <string name="chk_headTs" formatted="false">Time Sensitive is off, so a Focus can hold the azan</string>
-    <string name="chk_headFocus" formatted="false">A Focus may be silencing the azan</string>
-    <string name="chk_headLow" formatted="false">Low Power Mode may delay alerts</string>
-    <string name="chk_headNone" formatted="false">Your settings look right</string>
-    <string name="chk_fixIt" formatted="false">Fix it, one step at a time</string>
-    <string name="chk_sendTest" formatted="false">Send a test alert</string>
-    <string name="chk_stopNote" formatted="false">You can stop any time. Nothing changes on your phone without you.</string>
-    <string name="chk_okSound" formatted="false">Sounds are on for this app</string>
-    <string name="chk_badSound" formatted="false">Sounds are off for this app</string>
-    <string name="chk_badTs" formatted="false">Time Sensitive is off</string>
-    <string name="chk_okTsSub" formatted="false">Lets the azan through a Focus that allows it</string>
-    <string name="chk_focusOn" formatted="false">A Focus is on right now</string>
-    <string name="chk_focusOff" formatted="false">No Focus is on</string>
-    <string name="chk_lowOn" formatted="false">Low Power Mode is on</string>
-    <string name="chk_lowOff" formatted="false">Low Power Mode is off</string>
-    <string name="chk_azanOn" formatted="false">Azan is chosen</string>
-    <string name="chk_cantSee" formatted="false">Side switch and ringer volume</string>
-    <string name="chk_cantSeeFocus" formatted="false">Which apps your Focus allows</string>
-    <string name="chk_cantSeeSub" formatted="false">An app cannot read these, so we ask</string>
-    <string name="chk_fixN" formatted="false">Fix {n} of {t}</string>
-    <string name="chk_fixCant" formatted="false">Fix {n} of {t}, we cannot see this</string>
-    <string name="chk_lastStep" formatted="false">Last step</string>
-    <string name="chk_stillOff" formatted="false">That is still switched off. Please check again.</string>
-    <string name="chk_skip" formatted="false">Skip this one</string>
-    <string name="chk_noThanks" formatted="false">No thanks, I am fine</string>
-    <string name="chk_turnOn" formatted="false">Turn it on</string>
-    <string name="chk_whyNotif" formatted="false">Without this, nothing can alert you.</string>
-    <string name="chk_whySound" formatted="false">Your iPhone has been told to show our alerts without any sound.</string>
-    <string name="chk_whyTs" formatted="false">Time Sensitive lets the azan through a Focus. It is switched off for this app.</string>
-    <string name="chk_tsS2" formatted="false">Turn Time Sensitive Notifications on.</string>
-    <string name="chk_badTsApp" formatted="false">Come through Focus is off in the app</string>
-    <string name="chk_whyTsApp" formatted="false">This is the app\'s own switch for letting the azan through a Focus. Turning it on does it for you.</string>
-    <string name="chk_fixFocusOn" formatted="false">A Focus is on, and it may block the azan</string>
-    <string name="chk_fixFocusAsk" formatted="false">Is a Focus on?</string>
-    <string name="chk_focusWhy" formatted="false">Focus modes such as Work hold back apps you have not allowed. Apple does not let any app change this for you, so these 3 taps are yours.</string>
-    <string name="chk_focusS1" formatted="false">Open Settings, then Focus, then tap the Focus that is on (for example Work).</string>
-    <string name="chk_focusS2" formatted="false">Tap Apps, then Add, and choose Prayer Times Asia.</string>
-    <string name="chk_focusS3" formatted="false">Tap Done.</string>
-    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications is already on in every Focus unless you turned it off, so there is no fourth step for most people.</string>
-    <string name="chk_whyLow" formatted="false">Low Power Mode can delay alerts that arrive while the app is closed.</string>
-    <string name="chk_askSilent" formatted="false">Is the side switch on silent?</string>
-    <string name="chk_whySilent" formatted="false">We cannot read this switch, so we ask. On silent, notifications make no sound at all, even Time Sensitive ones.</string>
-    <string name="chk_askVolume" formatted="false">Is the ringer volume low?</string>
-    <string name="chk_whyVolume" formatted="false">We cannot read the ringer volume. Alerts use it, not the media volume.</string>
-    <string name="chk_volumeS1" formatted="false">Open Settings, then Sounds and Haptics.</string>
-    <string name="chk_volumeS2" formatted="false">Drag Ringtone and Alerts to at least half.</string>
-    <string name="chk_whyAlarm" formatted="false">An alarm rings through silent, volume and Focus. Nothing else on iPhone does that.</string>
-    <string name="chk_testingSub" formatted="false">Lock your phone and listen.</string>
-    <string name="chk_heardTitle" formatted="false">Did you hear the azan?</string>
-    <string name="chk_heardSub" formatted="false">Not just see the alert. Hear it.</string>
-    <string name="chk_heardNo" formatted="false">Saying No takes you to the next likely reason.</string>
-    <string name="chk_alarmDone" formatted="false">Done. {name} is now an alarm. It rings even on silent.</string>
-    <string name="chk_runAgain" formatted="false">Run the check again</string>
-    <string name="chk_didntHear" formatted="false">Did not hear it? Check my phone</string>
+    <string name="chk_startTitle" formatted="false">Vérifions votre téléphone</string>
+    <string name="chk_startBody" formatted="false">Nous regardons d\'abord vos réglages. Puis nous envoyons une alerte d\'essai. Vous n\'agissez que si nous trouvons un problème.</string>
+    <string name="chk_startFocus" formatted="false">Votre iPhone peut demander si nous pouvons voir si un mode de concentration est activé. Accepter nous aide à trouver la cause plus vite.</string>
+    <string name="chk_start" formatted="false">Commencer</string>
+    <string name="chk_scanning" formatted="false">Vérification de votre téléphone</string>
+    <string name="chk_scanningSub" formatted="false">Cela prend une seconde.</string>
+    <string name="chk_foundOne" formatted="false">Nous avons trouvé 1 cause probable</string>
+    <string name="chk_foundMany" formatted="false">Nous avons trouvé {n} causes probables</string>
+    <string name="chk_foundNone" formatted="false">Nous n\'avons rien trouvé d\'anormal</string>
+    <string name="chk_subFound" formatted="false">Nous corrigeons la première d\'abord. Puis nous envoyons une vraie alerte d\'essai pour être sûrs.</string>
+    <string name="chk_subNone" formatted="false">Certaines choses échappent à une application, donc nous testons et nous vous demandons.</string>
+    <string name="chk_headNotif" formatted="false">Les notifications sont désactivées pour cette app</string>
+    <string name="chk_headSound" formatted="false">L\'app n\'a pas le droit de jouer du son</string>
+    <string name="chk_headTs" formatted="false">Time Sensitive est désactivé, donc un mode de concentration peut retenir l\'adhan</string>
+    <string name="chk_headFocus" formatted="false">Un mode de concentration peut couper l\'adhan</string>
+    <string name="chk_headLow" formatted="false">Le mode économie d\'énergie peut retarder les alertes</string>
+    <string name="chk_headNone" formatted="false">Vos réglages semblent corrects</string>
+    <string name="chk_fixIt" formatted="false">Corrigez, une étape à la fois</string>
+    <string name="chk_sendTest" formatted="false">Envoyer une alerte d\'essai</string>
+    <string name="chk_stopNote" formatted="false">Vous pouvez arrêter à tout moment. Rien ne change sur votre téléphone sans vous.</string>
+    <string name="chk_okSound" formatted="false">Le son est activé pour cette app</string>
+    <string name="chk_badSound" formatted="false">Le son est désactivé pour cette app</string>
+    <string name="chk_badTs" formatted="false">Time Sensitive est désactivé</string>
+    <string name="chk_okTsSub" formatted="false">Laisse passer l\'adhan dans un mode de concentration qui l\'autorise</string>
+    <string name="chk_focusOn" formatted="false">Un mode de concentration est activé en ce moment</string>
+    <string name="chk_focusOff" formatted="false">Aucun mode de concentration n\'est activé</string>
+    <string name="chk_lowOn" formatted="false">Le mode économie d\'énergie est activé</string>
+    <string name="chk_lowOff" formatted="false">Le mode économie d\'énergie est désactivé</string>
+    <string name="chk_azanOn" formatted="false">L\'adhan est choisi</string>
+    <string name="chk_cantSee" formatted="false">Interrupteur latéral et volume de la sonnerie</string>
+    <string name="chk_cantSeeFocus" formatted="false">Quelles apps votre mode de concentration autorise</string>
+    <string name="chk_cantSeeSub" formatted="false">Une app ne peut pas les lire, donc nous vous demandons</string>
+    <string name="chk_fixN" formatted="false">Correction {n} sur {t}</string>
+    <string name="chk_fixCant" formatted="false">Correction {n} sur {t}, nous ne pouvons pas voir ceci</string>
+    <string name="chk_lastStep" formatted="false">Dernière étape</string>
+    <string name="chk_stillOff" formatted="false">C\'est encore désactivé. Veuillez vérifier à nouveau.</string>
+    <string name="chk_skip" formatted="false">Passer celui-ci</string>
+    <string name="chk_noThanks" formatted="false">Non merci, tout va bien</string>
+    <string name="chk_turnOn" formatted="false">Activer</string>
+    <string name="chk_whyNotif" formatted="false">Sans cela, rien ne peut vous alerter.</string>
+    <string name="chk_whySound" formatted="false">Votre iPhone a reçu l\'ordre d\'afficher nos alertes sans aucun son.</string>
+    <string name="chk_whyTs" formatted="false">Time Sensitive laisse passer l\'adhan dans un mode de concentration. Il est désactivé pour cette app.</string>
+    <string name="chk_tsS2" formatted="false">Activez les notifications Time Sensitive.</string>
+    <string name="chk_badTsApp" formatted="false">Le passage à travers la concentration est désactivé dans l\'app</string>
+    <string name="chk_whyTsApp" formatted="false">C\'est le réglage propre à l\'app qui laisse passer l\'adhan à travers un mode de concentration. L\'activer le fait pour vous.</string>
+    <string name="chk_fixFocusOn" formatted="false">Un mode de concentration est activé et peut bloquer l\'adhan</string>
+    <string name="chk_fixFocusAsk" formatted="false">Un mode de concentration est-il activé ?</string>
+    <string name="chk_focusWhy" formatted="false">Les modes de concentration comme Travail retiennent les apps que vous n\'avez pas autorisées. Apple ne laisse aucune app changer cela pour vous, ces 3 appuis sont donc à vous.</string>
+    <string name="chk_focusS1" formatted="false">Ouvrez Réglages, puis Concentration, puis touchez le mode activé (par exemple Travail).</string>
+    <string name="chk_focusS2" formatted="false">Touchez Apps, puis Ajouter, et choisissez Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">Touchez OK.</string>
+    <string name="chk_focusNote" formatted="false">Les notifications Time Sensitive sont déjà activées dans chaque mode de concentration sauf si vous les avez coupées, il n\'y a donc pas de quatrième étape pour la plupart des gens.</string>
+    <string name="chk_whyLow" formatted="false">Le mode économie d\'énergie peut retarder les alertes qui arrivent quand l\'app est fermée.</string>
+    <string name="chk_askSilent" formatted="false">L\'interrupteur latéral est-il sur silencieux ?</string>
+    <string name="chk_whySilent" formatted="false">Nous ne pouvons pas lire cet interrupteur, donc nous demandons. En mode silencieux, les notifications ne font aucun son, même Time Sensitive.</string>
+    <string name="chk_askVolume" formatted="false">Le volume de la sonnerie est-il bas ?</string>
+    <string name="chk_whyVolume" formatted="false">Nous ne pouvons pas lire le volume de la sonnerie. Les alertes l\'utilisent, pas le volume des médias.</string>
+    <string name="chk_volumeS1" formatted="false">Ouvrez Réglages, puis Sons et vibrations.</string>
+    <string name="chk_volumeS2" formatted="false">Faites glisser Sonnerie et alertes au moins à la moitié.</string>
+    <string name="chk_whyAlarm" formatted="false">Une alarme sonne malgré le silencieux, le volume et la concentration. Rien d\'autre sur iPhone ne le fait.</string>
+    <string name="chk_testingSub" formatted="false">Verrouillez votre téléphone et écoutez.</string>
+    <string name="chk_heardTitle" formatted="false">Avez-vous entendu l\'adhan ?</string>
+    <string name="chk_heardSub" formatted="false">Pas seulement voir l\'alerte, l\'entendre.</string>
+    <string name="chk_heardNo" formatted="false">Répondre Non vous mène à la cause probable suivante.</string>
+    <string name="chk_alarmDone" formatted="false">C\'est fait. {name} est maintenant une alarme. Elle sonne même en silencieux.</string>
+    <string name="chk_runAgain" formatted="false">Relancer la vérification</string>
+    <string name="chk_didntHear" formatted="false">Pas entendu ? Vérifier mon téléphone</string>
     <string name="hear_glanceTitle" formatted="false">Votre téléphone en un coup d\'œil</string>
     <string name="hear_glanceSub" formatted="false">Tout ce qui peut vous faire manquer une prière vient d\'abord, chacun avec un bouton.</string>
     <string name="hear_glanceClear" formatted="false">Rien à corriger. Votre téléphone est prêt.</string>

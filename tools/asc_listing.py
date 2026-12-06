@@ -200,6 +200,9 @@ def main():
 
     # Build: the newest processed, unexpired one.
     valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")]
+    want_build = os.environ.get("BUILD", "").strip()
+    if want_build:
+        valid = [b for b in valid if b["attributes"]["version"] == want_build]
     if valid:
         bid = valid[0]["id"]
         attempt(f"pick build {valid[0]['attributes']['version']}", lambda: call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build",
