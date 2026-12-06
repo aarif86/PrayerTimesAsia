@@ -11,6 +11,9 @@ on:
       mode:
         description: read, submit, or release (only after the owner says release)
         default: read
+      version:
+        description: With mode ensure, the version to create (for example 1.2.2)
+        default: ""
       build:
         description: Build number to pick (empty for the newest build of the version)
         default: ""
@@ -30,6 +33,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode }}
           BUILD: ${{ github.event.inputs.build }}
+          VERSION: ${{ github.event.inputs.version }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}

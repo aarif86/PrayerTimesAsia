@@ -47,6 +47,45 @@ def main():
     for v in versions:
         a = v["attributes"]
         print("Version", a["versionString"], a["appStoreState"], "release:", a.get("releaseType"), v["id"])
+    if MODE == "ensure":
+        # Make the next iPhone version in App Store Connect (text and screenshots come later; nothing is sent to review).
+        want = os.environ.get("VERSION", "").strip()
+        if not want:
+            sys.exit("Set VERSION, for example 1.2.2.")
+        if any(v["attributes"]["versionString"] == want for v in versions):
+            print(f"Version {want} already exists.")
+            return
+        r = call("POST", "/v1/appStoreVersions", {"data": {
+            "type": "appStoreVersions",
+            "attributes": {"platform": "IOS", "versionString": want, "releaseType": "MANUAL"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
+        print("Created the iPhone version", want, r["data"]["id"])
+        return
+    if MODE in ("age", "age-write"):
+        # Age rating: show the answers now; age-write sets every question to none / no (stays 4+).
+        infos = call("GET", f"/v1/apps/{app_id}/appInfos")["data"]
+        for i in infos:
+            print("AppInfo", i["id"], i["attributes"].get("appStoreState"), i["attributes"].get("appStoreAgeRating"))
+        info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_DISTRIBUTION"), infos[0])
+        age = call("GET", f"/v1/appInfos/{info['id']}/ageRatingDeclaration")["data"]
+        print("Age rating now:", age["attributes"])
+        if MODE == "age":
+            return
+        yes_no = ("advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat",
+                  "parentalControls", "ageAssurance", "socialMedia", "socialMediaAgeRestricted",
+                  "unrestrictedWebAccess", "userGeneratedContent", "seventeenPlus")
+        levels = ("alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated",
+                  "gunsOrOtherWeapons", "medicalOrTreatmentInformation", "profanityOrCrudeHumor",
+                  "sexualContentGraphicAndNudity", "sexualContentOrNudity", "horrorOrFearThemes",
+                  "matureOrSuggestiveThemes", "violenceCartoonOrFantasy",
+                  "violenceRealisticProlongedGraphicOrSadistic", "violenceRealistic")
+        attrs = {k: False for k in yes_no if k in age["attributes"]}
+        attrs.update({k: "NONE" for k in levels if k in age["attributes"]})
+        print("Setting:", attrs)
+        r = call("PATCH", f"/v1/ageRatingDeclarations/{age['id']}", {"data": {
+            "type": "ageRatingDeclarations", "id": age["id"], "attributes": attrs}})
+        print("Age rating after:", r["data"]["attributes"])
+        return
     if MODE == "release":
         ready = [v for v in versions if v["attributes"]["appStoreState"] == "PENDING_DEVELOPER_RELEASE"]
         if not ready:
