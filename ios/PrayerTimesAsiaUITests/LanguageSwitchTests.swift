@@ -61,6 +61,15 @@ final class LanguageSwitchTests: XCTestCase {
             if anchor.exists {
                 // Left to right: the picker row starts on the left half; right to left: its text sits on the right.
                 // The reliable check is the back arrow: left side in English and other left to right languages.
+                // "App words" is the row title: left half when reading left to right, right half when mirrored.
+                if label == "English" {
+                    let title = app.staticTexts["App words"].firstMatch
+                    if title.waitForExistence(timeout: 3) {
+                        XCTAssertLessThan(title.frame.midX, app.frame.midX, "Language page is mirrored after switching to English")
+                    } else {
+                        XCTFail("Row title 'App words' not found after switching to English")
+                    }
+                }
                 if back.exists && !rtl {
                     XCTAssertLessThan(back.frame.midX, app.frame.midX, "Back arrow on the wrong side after \(label)")
                 }
