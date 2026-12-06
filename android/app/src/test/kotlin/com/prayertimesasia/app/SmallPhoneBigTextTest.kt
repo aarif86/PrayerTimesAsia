@@ -40,7 +40,7 @@ abstract class SmallPhoneShapesBase(private val shape: String, private val fontS
         if (fontScale != 1f) RuntimeEnvironment.setFontScale(fontScale)
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), demo.preferences(demo.now ?: DemoConfig.night),
-            fixedNow = demo.now, sideEffects = false, locale = Locale("en", "AU"))
+            fixedNow = demo.now, sideEffects = false, localeOverride = Locale("en", "AU"))
         Demo.seed(s, demo)
         compose.setContent { PrayerTimesRoot(s) }
         compose.waitForIdle()

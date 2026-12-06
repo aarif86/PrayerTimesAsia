@@ -20,7 +20,7 @@ import { canSetRest, cappedThreads, countRamadanDays, dayState, dayThreads, effe
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
-import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
+import { countryForTimeZone, FALLBACK_PROFILE, methodHere, namingForLanguage, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
   disagreements, jamaahTimes, mosqueAsr, mosqueMethod, mosqueNear, type MosqueDataset, type MosqueProfile,
 } from '../core/sources'
@@ -270,7 +270,8 @@ class AppStore {
   }
   /** The language for the longer content (Ramadan page, hadith, alert lines), which is only in English, Malay and Indonesian so far. */
   get appLang(): Lang3 { return contentLang(this.appWordsLang) }
-  get personalNaming(): NamingStyle { return personalNaming(navigatorLocale()) }
+  /** Follows the app language (the Settings pick, else the browser's), so switching the app to Arabic gives Arabic names. English when we have no names in it. */
+  get personalNaming(): NamingStyle { return namingForLanguage(this.appWordsLang) ?? 'arabic' }
   /** Your names, from your browser's language (English unless it has names in it), not from where you are. */
   get naming(): NamingStyle { return this.prefs.namingOverride ?? this.personalNaming }
   /** The words used where you are (the masjid's signs). */

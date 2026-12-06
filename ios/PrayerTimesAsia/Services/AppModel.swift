@@ -358,7 +358,10 @@ final class AppModel {
     func syncAppLanguage() {
         if AppLanguage.shared.lang != appWordsLang { AppLanguage.shared.lang = appWordsLang }
     }
-    var personalNaming: NamingStyle { NamingStyle.personal() }
+    /// Prayer names when you have not picked any: they follow the app language
+    /// (your App words pick, else the phone's language), so switching the app
+    /// to Arabic gives Arabic names. English when we have no names in it.
+    var personalNaming: NamingStyle { NamingStyle.forLanguage(appWordsLang.rawValue) ?? .international }
     /// The words used where you are (the masjid's signs, the azan app locals use).
     var localNaming: NamingStyle { profile.naming }
 

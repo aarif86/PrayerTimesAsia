@@ -64,7 +64,7 @@ class TrackerRugTest {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val now = demo.now!!
         val prefs = edit(demo.preferences(now).let { history(now, 100, Prayer.obligatory.take(2).toSet())(it) })
-        val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), prefs, fixedNow = now, sideEffects = false, locale = Locale("en", "AU"))
+        val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), prefs, fixedNow = now, sideEffects = false, localeOverride = Locale("en", "AU"))
         Demo.seed(s, demo)
         compose.setContent {
             SkyTheme(s) {

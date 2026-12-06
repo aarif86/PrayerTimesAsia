@@ -67,7 +67,8 @@ class AppState(
     val fixedNow: Instant? = null,
     /** Alarms, widgets, downloads and GPS. Off for screenshots. */
     val sideEffects: Boolean = true,
-    private val locale: Locale = Locale.getDefault(),
+    /** Fixed locale for tests and screenshots. Null follows the app language pick, else the phone. */
+    private val localeOverride: Locale? = null,
 ) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val location = LocationService(context)
@@ -146,8 +147,12 @@ class AppState(
     /** The rules and times for right now. Cheap to build; read it fresh each time. */
     val resolver: Resolver get() = resolverFor(prefs, gpsPlace)
 
+    /** The app language picked in Settings (read fresh, so a change shows at once), else the phone's. */
+    private fun currentLocale(): Locale =
+        com.prayertimesasia.app.ui.components.AppWords.picked(context)?.let { Locale.forLanguageTag(it) } ?: Locale.getDefault()
+
     private fun resolverFor(prefs: Preferences, gps: Place?) =
-        Resolver(prefs, gps, { s, y, m, d -> official.times(s, y, m, d) }, directories.mosques, locale,
+        Resolver(prefs, gps, { s, y, m, d -> official.times(s, y, m, d) }, directories.mosques, localeOverride ?: currentLocale(),
             announcements = directories.calendar.announcements, monthStarts = directories.calendar.monthStarts)
 
     /**

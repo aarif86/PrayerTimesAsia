@@ -42,3 +42,12 @@ final class NamingTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(NamingStyle.self, from: Data("\"arabic\"".utf8)), .international)
     }
 }
+
+final class NamingFollowsAppLanguageTests: XCTestCase {
+    func testEveryAppLanguageGivesItsOwnNamesEnglishOtherwise() {
+        XCTAssertEqual(NamingStyle.forLanguage("ar"), .arabicScript)
+        XCTAssertEqual(NamingStyle.forLanguage("ur"), .urdu)
+        XCTAssertEqual(NamingStyle.forLanguage("bn"), .bengali)
+        XCTAssertNil(NamingStyle.forLanguage("en"))
+    }
+}
