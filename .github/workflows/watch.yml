@@ -8,6 +8,10 @@ on:
   pull_request:
     paths: ['ios/PrayerTimesAsiaWatch/**', 'ios/PrayerTimesAsiaWatchWidgets/**', 'ios/project.yml', '.github/workflows/watch.yml']
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
+        default: 'macrun-unit-17'
 
 concurrency:
   group: watch-${{ github.ref }}
@@ -15,7 +19,7 @@ concurrency:
 
 jobs:
   watch:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     permissions:
       contents: write   # only to publish pictures to the `watch-screenshots` branch
     defaults:

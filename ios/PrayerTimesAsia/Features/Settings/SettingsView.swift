@@ -78,7 +78,7 @@ struct SettingsView: View {
                     }
                     #endif
                     NavigationLink { LanguagePage() } label: {
-                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appLang))
+                        SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appWordsLang))
                     }
                     NavigationLink { LockScreenPage() } label: {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
@@ -115,10 +115,19 @@ struct SettingsView: View {
                     NavigationLink { HelpPage() } label: {
                         SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
+                }
+                .lookRows(look)
+
+                Section {
+                    HelpFixRows()
                     Button { showProblem = true } label: {
-                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 6, color: .red)
+                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
                     }
                     .foregroundStyle(.primary)
+                } header: {
+                    Text(W("settings.helpFix"))
+                } footer: {
+                    Text(W("helpfix.footer"))
                 }
                 .lookRows(look)
 

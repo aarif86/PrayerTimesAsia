@@ -47,7 +47,7 @@ enum WidgetBridge {
             style: model.prefs.todayStyle,
             fasts: fasts,
             fastWords: .init(imsak: words(.imsak), berbuka: words(.berbuka)),
-            appLang: AppLanguageChoice.code(model.appLang),
+            appLang: AppLanguageChoice.code(model.appWordsLang),
             appearance: model.prefs.appearance.rawValue)
         return snapshot
     }

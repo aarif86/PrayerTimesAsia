@@ -100,7 +100,17 @@ class AppState(
     private var tab by mutableStateOf(Tab.PRAYER)
     var selectedTab: Tab
         get() = tab
-        set(value) { tab = value; usageScreen(value) }
+        set(value) {
+            tab = value
+            usageScreen(value)
+            if (sideEffects) when (value) {
+                Tab.PRAYER -> com.prayertimesasia.app.data.EventLog.Event.PRAYER_SCREEN
+                Tab.QIBLA -> com.prayertimesasia.app.data.EventLog.Event.QIBLA_SCREEN
+                Tab.FALAK -> com.prayertimesasia.app.data.EventLog.Event.FALAK_SCREEN
+                Tab.MASJID -> com.prayertimesasia.app.data.EventLog.Event.MASJID_SCREEN
+                Tab.SETTINGS -> com.prayertimesasia.app.data.EventLog.Event.SETTINGS_SCREEN
+            }?.let { com.prayertimesasia.app.data.EventLog.record(context, it) }
+        }
     var showJourney by mutableStateOf(false)
     /** The Prayer screen tip asks the root view to open the quick guide. */
     var showTourRequest by mutableStateOf(false)
@@ -185,6 +195,13 @@ class AppState(
     }
 
     fun closeTourTip() = update { it.copy(tourTipClosedDay = LocalDate.now().toString()) }
+
+    /** Settings, Help us fix things, Clear my data: back to a fresh install on this phone. */
+    fun clearAllData() {
+        store?.clearExtras()
+        gpsPlace = null
+        update { Preferences() }
+    }
 
     private fun preferencesChanged(old: Preferences) {
         if (!sideEffects) return
@@ -448,7 +465,10 @@ class AppState(
     // MARK: Tracker
 
     /** A tap ticks a prayer as prayed on time, or takes the tick away (made up or not). */
-    fun togglePrayed(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = false)
+    fun togglePrayed(prayer: Prayer, on: Instant) {
+        if (sideEffects) com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.TRACKER_TICKED)
+        setPrayed(prayer, on, madeUp = false)
+    }
 
     /** Press and hold: ticks a prayer as made up (qada). On a made up prayer it takes the tick away. */
     fun toggleMadeUp(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = true)

@@ -173,6 +173,8 @@ fun SettingsScreen(
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
                 "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
                 "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
+                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = null }) { ProblemReportPage(state) }
+                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = null }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
@@ -324,7 +326,13 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
                     NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
                     NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
-                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 3), onClick = openProblem)
+                }
+            }
+            item {
+                Section(tr(R.string.settings_helpFix), tr(R.string.helpfix_footer)) {
+                    NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3)) { go("helpfixReport") }
+                    NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4)) { go("helpfixStored") }
+                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
                 }
             }
             item {
@@ -978,4 +986,78 @@ fun <T> PickerRow(label: String, value: String, options: List<Pair<String, T>>, 
 private object TesterUnlock {
     var taps = 0
     var on by mutableStateOf(false)
+}
+
+// MARK: Help us fix things
+
+@Composable
+private fun TwoLineRow(title: String, sub: String) = RowShell(null) {
+    Column(Modifier.weight(1f)) {
+        Text(title, fontSize = rowText(), color = fg())
+        Text(sub, fontSize = valueText(), color = fg2())
+    }
+}
+
+/** Everything a report would hold, shown first. Sent only when the person taps. */
+@Composable
+private fun ProblemReportPage(state: AppState) {
+    val context = LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.REPORT_OPENED)
+    }
+    val lines = remember(state.prefs) { com.prayertimesasia.app.ui.makers.deviceLines(state, false) }
+    val events = com.prayertimesasia.app.data.EventLog.lines(context)
+    val report = (listOf(com.prayertimesasia.core.DeviceDetails.text(lines), "", tr(R.string.helpfix_report_events)) +
+        events.ifEmpty { listOf(tr(R.string.helpfix_report_noEvents)) }).joinToString("\n")
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(tr(R.string.helpfix_report_intro), style = Txt.subheadline, color = Palette.primary)
+        Text(report, style = Txt.footnote.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), color = Palette.primary)
+        Text(tr(R.string.helpfix_report_never), style = Txt.footnote, color = Palette.secondary)
+    }
+    Section(null) {
+        LinkRow(tr(R.string.helpfix_report_send), null) {
+            state.usageAction("tapNote")
+            val fields = lines.associate { it.key to it.value }
+            val uri = com.prayertimesasia.core.Reviews.noteUrl(
+                com.prayertimesasia.core.Reviews.about(com.prayertimesasia.core.Reviews.NoteKind.BROKE), report, fields = fields)
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+        LinkRow(tr(R.string.helpfix_report_share), null) { shareText(context, report) }
+    }
+}
+
+private fun shareText(context: android.content.Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    runCatching { context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** What lives on this phone, with a copy the person can keep and a way to clear it. */
+@Composable
+private fun StoredDataPage(state: AppState) {
+    val context = LocalContext.current
+    var ask by remember { mutableStateOf(false) }
+    Section(null, tr(R.string.helpfix_stored_promise)) {
+        TwoLineRow(tr(R.string.helpfix_stored_settings), tr(R.string.helpfix_stored_settingsSub))
+        TwoLineRow(tr(R.string.helpfix_stored_tracker), tr(R.string.helpfix_stored_trackerSub, "n" to state.prefs.prayedLog.size))
+        TwoLineRow(tr(R.string.helpfix_stored_log),
+            tr(R.string.helpfix_stored_logSub, "n" to com.prayertimesasia.app.data.EventLog.count(context)))
+    }
+    Section(null) {
+        // The person's own copy. It can hold their saved places, so it is only ever shared by them.
+        LinkRow(tr(R.string.helpfix_stored_save), null) { shareText(context, state.prefs.encode()) }
+        LinkRow(tr(R.string.helpfix_stored_clear), null) { ask = true }
+    }
+    if (ask) AlertDialog(
+        onDismissRequest = { ask = false },
+        title = { Text(tr(R.string.helpfix_stored_clearAsk)) },
+        text = { Text(tr(R.string.helpfix_stored_clearBody)) },
+        confirmButton = {
+            TextButton({
+                ask = false
+                com.prayertimesasia.app.data.EventLog.clear(context)
+                state.clearAllData()
+            }) { Text(tr(R.string.helpfix_stored_clearYes)) }
+        },
+        dismissButton = { TextButton({ ask = false }) { Text(tr(R.string.helpfix_stored_keep)) } },
+    )
 }

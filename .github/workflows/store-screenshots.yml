@@ -6,6 +6,10 @@ name: Store screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
+        default: 'macrun-unit-17'
   pull_request:
     paths: ['.github/workflows/store-screenshots.yml']
 
@@ -15,7 +19,7 @@ concurrency:
 
 jobs:
   capture:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
     permissions:
       contents: write   # only to publish the store-screenshots-raw branch
     defaults:

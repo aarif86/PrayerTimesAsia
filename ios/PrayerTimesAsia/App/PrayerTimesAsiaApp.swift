@@ -37,6 +37,8 @@ struct PrayerTimesAsiaApp: App {
                 .environment(model)
                 .preferredColorScheme(model.colorScheme)
                 .environment(\.look, model.prefs.todayStyle)
+                // Arabic and Urdu app words mirror every screen, right to left.
+                .environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
                 // Grey notes a step stronger than the system's, so footnotes, place
                 // names and distances stay easy to read on the sky in every look.
                 .foregroundStyle(Color.primary, Color.primary.opacity(0.82), Color.primary.opacity(0.62))
@@ -50,10 +52,20 @@ struct PrayerTimesAsiaApp: App {
                     }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { model.appBecameActive(); model.tickSky() }
+                    if phase == .active { EventLog.record(.appOpened); model.appBecameActive(); model.tickSky() }
                     if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
                 }
-                .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
+                .onChange(of: model.selectedTab) { _, tab in
+                    model.usageScreen(tab)
+                    switch tab {
+                    case .today: EventLog.record(.prayerScreen)
+                    case .qibla: EventLog.record(.qiblaScreen)
+                    case .falak: EventLog.record(.falakScreen)
+                    case .nearby: EventLog.record(.masjidScreen)
+                    case .settings: EventLog.record(.settingsScreen)
+                    default: break
+                    }
+                }
                 .onChange(of: model.location.location) { _, location in
                     if let location { model.handle(location: location) }
                     model.tickSky()
@@ -208,9 +220,10 @@ private struct MacSidebar: ViewModifier {
 
 /// Put on each tab's screen so only the side bar, not the screen, is mirrored.
 private struct MacKeepReading: ViewModifier {
+    @Environment(AppModel.self) private var model
     func body(content: Content) -> some View {
         if Device.isMac {
-            content.environment(\.layoutDirection, .leftToRight)
+            content.environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
         } else {
             content
         }

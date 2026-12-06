@@ -10,7 +10,8 @@ import androidx.compose.ui.res.stringResource
 
 /**
  * The shared app words (data/app-words), written into app_words.xml in res/values,
- * values-ms and values-in by tools/build_android_words.py. A line can have {holes}, filled in here:
+ * values-ms, values-in, values-ar, values-ur, values-bn, values-tr and values-fr by
+ * tools/build_android_words.py. A line can have {holes}, filled in here:
  * `tr(R.string.today_leftToPray, "time" to "19m")`.
  */
 object AppWords {
@@ -24,7 +25,10 @@ object AppWords {
     }
 
     /** The app languages, in the order Settings shows them. Each name is written in its own language. */
-    val LANGUAGES: List<Pair<String, String>> = listOf("en" to "English", "ms" to "Bahasa Melayu", "id" to "Bahasa Indonesia")
+    val LANGUAGES: List<Pair<String, String>> = listOf(
+        "en" to "English", "ms" to "Bahasa Melayu", "id" to "Bahasa Indonesia",
+        "ar" to "العربية", "ur" to "اردو", "bn" to "বাংলা", "tr" to "Türkçe", "fr" to "Français",
+    )
 
     /** The language picked for this app in Settings (Android 13 and later), or null when it follows the phone. */
     fun picked(context: Context): String? {

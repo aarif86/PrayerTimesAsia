@@ -19,7 +19,7 @@ import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "data/app-words"
-LANGS = ["en", "ms", "id"]
+LANGS = ["en", "ms", "id", "ar", "ur", "bn", "tr", "fr"]
 HOLE = re.compile(r"\{([a-z]+)\}")
 KEY = re.compile(r"^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*)+(_one)?$")
 
@@ -51,7 +51,7 @@ for lang in LANGS:
             problems.append(f"{lang}.{k} has other {{holes}} than English")
         if re.sub(HOLE, "", line).count("{") or re.sub(HOLE, "", line).count("}"):
             problems.append(f"{lang}.{k} has a broken {{hole}}")
-        if re.search(r"[:–—]|(?<!\w)-|-(?!\w)", line):
+        if re.search(r"[:–—]|(?<!\w)-|-(?!\w)", line, re.ASCII):
             problems.append(f"{lang}.{k} has a colon or dash")
         if lang == "ms" and re.search(r"\blah\b", line, re.I):
             problems.append(f"ms.{k} uses lah")
