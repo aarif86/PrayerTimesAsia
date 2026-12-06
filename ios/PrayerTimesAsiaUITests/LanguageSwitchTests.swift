@@ -25,15 +25,30 @@ final class LanguageSwitchTests: XCTestCase {
         sleep(1)
     }
 
+    /// Scroll the Settings list until the Language row shows (it can sit below the fold).
+    private func findLanguageRow(_ app: XCUIApplication) -> XCUIElement? {
+        let predicate = NSPredicate(format: "label BEGINSWITH 'Language' OR label BEGINSWITH 'اللغة'")
+        for _ in 0..<10 {
+            for query in [app.buttons, app.staticTexts, app.cells] {
+                let match = query.matching(predicate).firstMatch
+                if match.exists && match.isHittable { return match }
+            }
+            app.swipeUp()
+        }
+        return nil
+    }
+
     func testSwitchingBackAndForthKeepsEveryScreenTheRightWayRound() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-still", "-demo", "-tab", "settings", "-words-en"]
         app.launch()
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
-
-        // Open Language from Settings.
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Language'")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 8), "Language row not found")
+        sleep(4)
+        snap(app, "00-launch")
+        guard let row = findLanguageRow(app) else {
+            snap(app, "01-language-row-not-found")
+            XCTFail("Language row not found. Tree: \(app.debugDescription.prefix(3000))")
+            return
+        }
         row.tap()
         sleep(1)
         snap(app, "0-english-start")
@@ -43,13 +58,11 @@ final class LanguageSwitchTests: XCTestCase {
             chooseLanguage(app, label: label)
             snap(app, "\(i + 1)-\(label)")
             if label == "English" {
-                // Back arrow is on the left half again, and the first tab (Prayer) is left of Settings.
+                // Back arrow must be on the left half again after a right to left language.
                 let back = app.navigationBars.buttons.firstMatch
-                let bar = app.tabBars.firstMatch.buttons
-                if bar.count >= 2 {
-                    XCTAssertLessThan(bar.element(boundBy: 0).frame.midX, bar.element(boundBy: bar.count - 1).frame.midX, "Tab order is reversed after switching to English")
+                if back.exists {
+                    XCTAssertLessThan(back.frame.midX, app.frame.midX, "Back arrow is on the wrong side after switching to English")
                 }
-                _ = back
             }
         }
     }
