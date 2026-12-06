@@ -1852,6 +1852,11 @@ private struct TestStep: View {
         let appPath = W("hear.rSoundS1")
         switch fix {
         case .notif:
+            // Never asked yet: the app is not in Settings until iOS has asked, so ask now.
+            if found.notifications == .notDetermined {
+                return FixText(title: W("alerts.notAllowedYet"), why: W("chk.whyNotif"),
+                               button: W("alerts.allowButton")) { Task { await askForAlerts() } }
+            }
             return FixText(title: W("phone.alerts.notificationsOff"), why: W("chk.whyNotif"), steps: [appPath, W("hear.rOffS2")],
                            button: W("phone.alerts.openSettings"), action: openSettings)
         case .sound:
@@ -1922,6 +1927,7 @@ private struct TestStep: View {
         guard ok else {
             // Not allowed to send at all: start again from what is switched off.
             await scan()
+            if Task.isCancelled { return }
             queue = fullQueue(found)
             index = 0
             stillOff = true
