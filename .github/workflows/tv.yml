@@ -1,0 +1,40 @@
+name: Apple TV build
+
+# Builds the Apple TV app for the tvOS Simulator (no signing, no Apple secrets, no simulator boot).
+# Not part of any release yet.
+
+on:
+  pull_request:
+    paths: ['ios/PrayerTimesAsiaTV/**', 'ios/project.yml', '.github/workflows/tv.yml']
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
+        default: 'macrun-unit-17'
+
+concurrency:
+  group: tv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tv:
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    defaults:
+      run:
+        working-directory: ios
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: brew install xcodegen && xcodegen generate
+      - name: Build the Apple TV app for the tvOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project PrayerTimesAsia.xcodeproj \
+            -scheme PrayerTimesAsiaTV \
+            -destination 'generic/platform=tvOS Simulator' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO | tail -n 60
