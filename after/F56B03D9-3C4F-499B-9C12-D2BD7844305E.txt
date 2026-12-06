@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.prayertimesasia.app'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label CONTAINS "Automatic" OR label CONTAINS[c] "English" OR label CONTAINS "العربية" OR label CONTAINS "اردو" OR label CONTAINS "Melayu" OR label CONTAINS "Indonesia" OR label CONTAINS "Bangla" OR label CONTAINS "বাংলা" OR label CONTAINS "Türkçe" OR label CONTAINS "Français"'
+      ↪︎Find: First Match

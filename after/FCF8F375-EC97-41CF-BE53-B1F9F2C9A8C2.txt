@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.prayertimesasia.app'
-  ↪︎Find: Descendants matching type TabBar
-    ↪︎Find: First Match

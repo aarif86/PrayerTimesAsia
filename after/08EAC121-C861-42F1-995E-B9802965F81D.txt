@@ -1,0 +1,166 @@
+Application, 0x10aa8fc00, pid: 23807, label: 'Prayer Times Asia' <App element pid: 23807>
+  Window (Main), 0x10aa8fd40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4411179008.4>
+    Other, 0x10aa8fe80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417164288.393>
+    Other, 0x10aa8c000, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417725184.6>
+      Other, 0x10aa8c140, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417726464.7>
+        Other, 0x10aa8c280, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4410935808.8>
+          Other, 0x10aa8c3c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4661737856.9>
+            Other, 0x10aa8c500, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417213952.394>
+              Other, 0x10aa8c640, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4674049024.395>
+                Other, 0x10aa8c780, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417116160.397>
+                  Other, 0x10aa8c8c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4735258368.399>
+                    Other, 0x10aa8ca00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4645756896.401>
+                      Other, 0x10aa8cb40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4645752576.403>
+                        Other, 0x10aa8cc80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417308672.405>
+                          Toolbar, 0x10aa8cdc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 23807, elementOrHash.elementID: 4888729216.407>
+                            Other, 0x10aa8cf00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4888729856.411>
+                          NavigationBar, 0x10aa8d040, {{0.0, 24.0}, {466.0, 58.0}}, identifier: '‏الإعدادات' <AX element pid: 23807, elementOrHash.elementID: 4662823936.408>
+                            StaticText, 0x10aa8d180, {{267.3, 31.0}, {114.7, 34.0}}, label: '‏الإعدادات' <AX element pid: 23807, elementOrHash.elementID: 4417085440.412>
+                          Other, 0x10aa8d2c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4734823360.409>
+                            Other, 0x10aa8f200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417081856.413>
+                              Other, 0x10aa8f340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4735232000.415>
+                                Other, 0x10aa8f480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4645752736.417>
+                                  Other, 0x10aa8f5c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4645751616.419>
+                                  CollectionView, 0x10aa8f700, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4733947392.420>
+                                    Other, 0x10aa8f840, {{-84.0, -1274.0}, {570.0, 1631.7}} <AX element pid: 23807, elementOrHash.elementID: 4889350528.422>
+                                    Other, 0x10aa8f980, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4734826944.423>
+                                      Other, 0x109879900, {{0.0, 0.0}, {466.0, 122.0}} <AX element pid: 23807, elementOrHash.elementID: 4889009152.436>
+                                    Other, 0x10987bc00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4734826496.424>
+                                    Cell, 0x10987b980, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4735262208.425>
+                                      Other, 0x10987bd40, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4888734976.437>
+                                        Other, 0x10987be80, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4417092096.453>
+                                          Other, 0x1098783c0, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4735234048.470>
+                                            Other, 0x109878000, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4733705888.484>
+                                      Other, 0x109879180, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4889004672.438>
+                                        Other, 0x109879b80, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4722030080.454>
+                                          Other, 0x109879e00, {{20.0, 82.0}, {362.0, 258.0}} <AX element pid: 23807, elementOrHash.elementID: 4645755776.471>
+                                            StaticText, 0x10987a080, {{266.7, 95.3}, {99.3, 20.3}}, label: '‏الشكل والطابع' <AX element pid: 23807, elementOrHash.elementID: 4645754976.485>
+                                            SegmentedControl, 0x109879cc0, {{36.0, 90.0}, {220.7, 31.0}} <AX element pid: 23807, elementOrHash.elementID: 4889313280.486>
+                                              Button, 0x10987a1c0, {{183.1, 90.0}, {73.6, 32.0}}, label: '‏تلقائي' <AX element pid: 23807, elementOrHash.elementID: 4889314048.501>
+                                              Button, 0x10987a6c0, {{109.6, 90.0}, {73.6, 32.0}}, label: '‏فاتح' <AX element pid: 23807, elementOrHash.elementID: 4889314816.502>
+                                              Button, 0x10987a940, {{36.0, 90.0}, {73.6, 32.0}}, label: '‏داكن', Selected <AX element pid: 23807, elementOrHash.elementID: 4889315584.503>
+                                            ScrollView, 0x10987a300, {{36.0, 131.0}, {330.0, 201.0}} <AX element pid: 23807, elementOrHash.elementID: 4411149312.487>
+                                              Other, 0x10987aa80, {{-282.0, 131.0}, {648.0, 201.0}} <AX element pid: 23807, elementOrHash.elementID: 4889353728.504>
+                                                Button, 0x10987a800, {{246.0, 135.0}, {120.0, 193.0}}, label: '‏القرص المركزي', Selected <AX element pid: 23807, elementOrHash.elementID: 4645756416.520>
+                                                  Image, 0x10987ad00, {{246.0, 135.0}, {120.0, 172.3}}, label: 'Look-centre-dark' <AX element pid: 23807, elementOrHash.elementID: 4645758656.535>
+                                                  Image, 0x10987bac0, {{254.0, 143.0}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected <AX element pid: 23807, elementOrHash.elementID: 4645756576.536>
+                                                  StaticText, 0x10987abc0, {{264.3, 312.3}, {83.3, 15.7}}, label: '‏القرص المركزي' <AX element pid: 23807, elementOrHash.elementID: 4645760576.537>
+                                                Button, 0x10987ae40, {{114.0, 135.0}, {120.0, 193.0}}, label: '‏مسار الشمس' <AX element pid: 23807, elementOrHash.elementID: 4645757216.521>
+                                                  Image, 0x10987b0c0, {{114.0, 135.0}, {120.0, 172.3}}, label: 'Look-sunPath-dark' <AX element pid: 23807, elementOrHash.elementID: 4645756096.538>
+                                                  StaticText, 0x10987b200, {{137.3, 312.3}, {73.3, 15.7}}, label: '‏مسار الشمس' <AX element pid: 23807, elementOrHash.elementID: 4645760256.539>
+                                                Button, 0x10987af80, {{-18.0, 135.0}, {120.0, 193.0}}, label: '‏أشرطة ملونة' <AX element pid: 23807, elementOrHash.elementID: 4645756736.522>
+                                                  Image, 0x10987b340, {{-18.0, 135.0}, {120.0, 172.3}}, label: 'Look-bands-dark' <AX element pid: 23807, elementOrHash.elementID: 4645755936.540>
+                                                  StaticText, 0x10987b5c0, {{7.7, 312.3}, {68.7, 15.7}}, label: '‏أشرطة ملونة' <AX element pid: 23807, elementOrHash.elementID: 4645758496.541>
+                                                Button, 0x10987b700, {{-150.0, 135.0}, {120.0, 193.0}}, label: '‏كبير وبسيط' <AX element pid: 23807, elementOrHash.elementID: 4645759776.523>
+                                                  Image, 0x10987b480, {{-150.0, 135.0}, {120.0, 172.3}}, label: 'Look-simple-dark' <AX element pid: 23807, elementOrHash.elementID: 4645759296.542>
+                                                  StaticText, 0x10987b840, {{-121.2, 312.3}, {62.3, 15.7}}, label: '‏كبير وبسيط' <AX element pid: 23807, elementOrHash.elementID: 4645759456.543>
+                                                Button, 0x10ab24000, {{-282.0, 135.0}, {120.0, 193.0}}, label: '‏ذهبي هادئ' <AX element pid: 23807, elementOrHash.elementID: 4645752416.524>
+                                                  Image, 0x10ab24140, {{-282.0, 135.0}, {120.0, 172.3}}, label: 'Look-gold-dark' <AX element pid: 23807, elementOrHash.elementID: 4645753536.544>
+                                                  StaticText, 0x10ab24280, {{-252.7, 312.3}, {61.3, 15.7}}, label: '‏ذهبي هادئ' <AX element pid: 23807, elementOrHash.elementID: 4645749536.545>
+                                    Other, 0x10ab243c0, {{-84.0, 357.7}, {570.0, 158.0}} <AX element pid: 23807, elementOrHash.elementID: 4889351168.426>
+                                    Cell, 0x10ab24500, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4735263488.427>
+                                      Other, 0x10ab24640, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4889347968.439>
+                                        Other, 0x10ab24780, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4417029120.455>
+                                          Other, 0x10ab248c0, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4735235072.472>
+                                            Other, 0x10ab24a00, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4733709088.488>
+                                      Other, 0x10ab24b40, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4889005120.440>
+                                        Other, 0x10ab24c80, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4889739264.456>
+                                          Other, 0x10ab24dc0, {{20.0, 375.0}, {362.0, 123.0}} <AX element pid: 23807, elementOrHash.elementID: 4645751296.473>
+                                            StaticText, 0x10ab24f00, {{20.0, 375.0}, {362.0, 123.0}}, label: '‏Prayer Times
+Asia, ‏صُنع في سبيل الله في سنغافورة, ‏الإصدار 1.2.2 (1)' <AX element pid: 23807, elementOrHash.elementID: 4645754176.489>
+                                              StaticText, 0x10ab25040, {{162.7, 393.2}, {123.3, 49.0}}, label: '‏Prayer Times
+Asia' <AX element pid: 23807, elementOrHash.elementID: 4645750496.505>
+                                              Image, 0x10ab25180, {{300.0, 404.7}, {64.0, 64.0}}, label: 'AppIconImage' <AX element pid: 23807, elementOrHash.elementID: 4645752896.506>
+                                              Image, 0x10ab252c0, {{40.3, 430.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 23807, elementOrHash.elementID: 4645758176.507>
+                                              StaticText, 0x10ab25400, {{108.3, 444.2}, {177.7, 18.0}}, label: '‏صُنع في سبيل الله في سنغافورة' <AX element pid: 23807, elementOrHash.elementID: 4645751936.508>
+                                              StaticText, 0x10ab25540, {{199.0, 464.2}, {87.0, 15.7}}, label: '‏الإصدار 1.2.2 (1)' <AX element pid: 23807, elementOrHash.elementID: 4645758016.509>
+                                            Button, 0x10ab25680, {{22.7, 430.7}, {7.0, 12.0}} <AX element pid: 23807, elementOrHash.elementID: 4645752096.490>
+                                              Image, 0x10ab257c0, {{22.7, 430.7}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 23807, elementOrHash.elementID: 4645753856.510>
+                                    Other, 0x10ab25900, {{-84.0, 515.7}, {570.0, 273.0}} <AX element pid: 23807, elementOrHash.elementID: 4889351808.428>
+                                    Cell, 0x10ab25a40, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4735264768.429>
+                                      Other, 0x10ab25b80, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889348608.441>
+                                        Other, 0x10ab25cc0, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4417039360.457>
+                                          Other, 0x10ab25e00, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4735236096.474>
+                                            Other, 0x10ab25f40, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4733709408.491>
+                                      Other, 0x10ab26080, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889006912.442>
+                                        Other, 0x10ab261c0, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889740800.458>
+                                          Other, 0x10ab26300, {{20.0, 533.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4645754656.475>
+                                            Button, 0x10ab26440, {{20.0, 533.0}, {362.0, 62.0}}, label: '‏الموقع, Pasir Ris' <AX element pid: 23807, elementOrHash.elementID: 4645754016.492>
+                                              StaticText, 0x10ab26580, {{62.0, 548.0}, {300.0, 32.0}}, label: '‏الموقع, Pasir Ris' <AX element pid: 23807, elementOrHash.elementID: 4645755136.511>
+                                                Image, 0x10ab266c0, {{330.0, 548.0}, {32.0, 32.0}}, identifier: 'location.fill', label: 'Location Services' <AX element pid: 23807, elementOrHash.elementID: 4645753216.525>
+                                                StaticText, 0x10ab26800, {{272.0, 553.8}, {44.0, 20.3}}, label: '‏الموقع' <AX element pid: 23807, elementOrHash.elementID: 4645750976.526>
+                                                StaticText, 0x10ab26940, {{62.0, 555.0}, {58.3, 18.0}}, label: 'Pasir Ris' <AX element pid: 23807, elementOrHash.elementID: 4645755296.527>
+                                              Image, 0x10ab26a80, {{42.7, 558.0}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 23807, elementOrHash.elementID: 4645757056.512>
+                                    Other, 0x10ab26bc0, {{40.0, 594.0}, {276.0, 1.0}} <AX element pid: 23807, elementOrHash.elementID: 4889352448.430>
+                                    Cell, 0x10ab26d00, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4735266048.431>
+                                      Other, 0x10ab26e40, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889349248.443>
+                                        Other, 0x10ab26f80, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4417041920.459>
+                                          Other, 0x10ab270c0, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4735237120.476>
+                                            Other, 0x10ab27200, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4733703328.493>
+                                      Other, 0x10ab27340, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889007360.444>
+                                        Other, 0x10ab27480, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889742336.460>
+                                          Other, 0x10ab275c0, {{20.0, 595.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4645751456.477>
+                                            Button, 0x10ab27700, {{20.0, 595.0}, {362.0, 62.0}}, label: '‏مواقيت الصلاة, MUIS' <AX element pid: 23807, elementOrHash.elementID: 4645748896.494>
+                                              StaticText, 0x10ab27840, {{62.0, 610.0}, {300.0, 32.0}}, label: '‏مواقيت الصلاة, MUIS' <AX element pid: 23807, elementOrHash.elementID: 4645750176.513>
+                                                Image, 0x10ab27980, {{330.0, 610.0}, {32.0, 32.0}}, identifier: 'clock.fill', label: 'Clock' <AX element pid: 23807, elementOrHash.elementID: 4645754496.528>
+                                                StaticText, 0x10ab27ac0, {{220.3, 615.8}, {95.7, 20.3}}, label: '‏مواقيت الصلاة' <AX element pid: 23807, elementOrHash.elementID: 4645750816.529>
+                                                StaticText, 0x10ab27c00, {{62.0, 617.0}, {37.0, 18.0}}, label: 'MUIS' <AX element pid: 23807, elementOrHash.elementID: 4645749216.530>
+                                              Image, 0x10ab27d40, {{42.7, 620.0}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 23807, elementOrHash.elementID: 4645749696.514>
+                                    Other, 0x10ab27e80, {{40.0, 656.0}, {276.0, 1.0}} <AX element pid: 23807, elementOrHash.elementID: 4889353088.432>
+                                    Cell, 0x10ab2c000, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4735267328.433>
+                                      Other, 0x10ab2c140, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889349888.445>
+                                        Other, 0x10ab2c280, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4416978944.461>
+                                          Other, 0x10ab2c3c0, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889870336.478>
+                                            Other, 0x10ab2c500, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4733703008.495>
+                                      Other, 0x10ab2c640, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889007808.446>
+                                        Other, 0x10ab2c780, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4889743872.462>
+                                          Other, 0x10ab2c8c0, {{20.0, 657.0}, {362.0, 62.0}} <AX element pid: 23807, elementOrHash.elementID: 4733706368.479>
+                                            Button, 0x10ab2ca00, {{20.0, 657.0}, {362.0, 62.0}}, label: '‏التنبيهات والمنبهات, ‏5 إشعار' <AX element pid: 23807, elementOrHash.elementID: 4733710368.496>
+                                              StaticText, 0x10ab2cb40, {{57.7, 672.0}, {304.3, 32.0}}, label: '‏التنبيهات والمنبهات, ‏5 إشعار' <AX element pid: 23807, elementOrHash.elementID: 4733700608.515>
+                                                Image, 0x10ab2cc80, {{330.0, 672.0}, {32.0, 32.0}}, identifier: 'alarm.fill', label: 'Alarm' <AX element pid: 23807, elementOrHash.elementID: 4733713568.531>
+                                                StaticText, 0x10ab2cdc0, {{185.3, 677.8}, {130.7, 20.3}}, label: '‏التنبيهات والمنبهات' <AX element pid: 23807, elementOrHash.elementID: 4733703968.532>
+                                                StaticText, 0x10ab2cf00, {{57.7, 679.0}, {45.0, 18.0}}, label: '‏5 إشعار' <AX element pid: 23807, elementOrHash.elementID: 4733705408.533>
+                                              Image, 0x10ab2d040, {{42.3, 682.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 23807, elementOrHash.elementID: 4733701728.516>
+                                    Other, 0x10ab2d180, {{3.0, 82.0}, {30.0, 588.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 23807, elementOrHash.elementID: 4417084416.434>
+                                      Other, 0x10ab2d2c0, {{3.0, 647.0}, {3.0, 20.0}} <AX element pid: 23807, elementOrHash.elementID: 4889003776.447>
+                                    Other, 0x10ab2d400, {{3.0, 82.0}, {30.0, 588.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 23807, elementOrHash.elementID: 4417084416.434>
+                                      Other, 0x10ab2d540, {{3.0, 647.0}, {3.0, 20.0}} <AX element pid: 23807, elementOrHash.elementID: 4889003776.447>
+              Other, 0x10ab2d680, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4722768896.396>
+                Toolbar, 0x10ab2d7c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 23807, elementOrHash.elementID: 4674059264.398>
+                  Other, 0x10ab2d900, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4674055424.400>
+                    Other, 0x10ab2da40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4734817536.402>
+                      Other, 0x10ab2db80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4734817984.404>
+                        Other, 0x10ab2dcc0, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 23807, elementOrHash.elementID: 4734818432.406>
+                          Other, 0x10ab2de00, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417271808.410>
+                            Other, 0x10ab2df40, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4734818880.414>
+                              Other, 0x10ab2e080, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4662822400.416>
+                                Other, 0x10ab2e1c0, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417110016.418>
+                                  Other, 0x10ab2e300, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4674050304.421>
+                                    Other, 0x10ab2e440, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417218048.435>
+                                      Other, 0x10ab2e580, {{394.0, 392.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4417590272.448>
+                                      Other, 0x10ab2e6c0, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4732569792.449>
+                                        Button, 0x10ab2e800, {{396.0, 394.0}, {44.0, 58.0}}, label: '‏الصلاة' <AX element pid: 23807, elementOrHash.elementID: 4735221760.463>
+                                        Button, 0x10ab2e940, {{396.0, 444.0}, {44.0, 58.0}}, label: '‏القبلة' <AX element pid: 23807, elementOrHash.elementID: 4735223808.464>
+                                        Button, 0x10ab2ea80, {{396.0, 494.0}, {44.0, 58.0}}, label: '‏الفلك' <AX element pid: 23807, elementOrHash.elementID: 4735225856.465>
+                                        Button, 0x10ab2ebc0, {{396.0, 544.0}, {44.0, 58.0}}, label: '‏المسجد' <AX element pid: 23807, elementOrHash.elementID: 4735227904.466>
+                                        Button, 0x10ab2ed00, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'slider.horizontal.3', label: '‏الإعدادات', Selected <AX element pid: 23807, elementOrHash.elementID: 4735229952.467>
+                                          Image, 0x10ab2ee40, {{403.3, 611.0}, {29.3, 23.7}}, identifier: 'slider.horizontal.3', label: 'edit' <AX element pid: 23807, elementOrHash.elementID: 4643835648.480>
+                                      Other, 0x10ab2ef80, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4732572032.450>
+                                      Other, 0x10ab2f0c0, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417589760.451>
+                                        Other, 0x10ab2f200, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4722025472.468>
+                                          Other, 0x10ab2f340, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417597952.481>
+                                            Other, 0x10ab2f480, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4417589248.497>
+                                              Other, 0x10ab2f5c0, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4888723456.517>
+                                            Other, 0x10ab2f700, {{394.0, 392.0}, {48.0, 262.0}} <AX element pid: 23807, elementOrHash.elementID: 4888724096.498>
+                                      Other, 0x10ab2f840, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4674051584.452>
+                                        Other, 0x10ab2f980, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4732570688.469>
+                                          Other, 0x10ab2fac0, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4417218560.482>
+                                          Other, 0x10ab2fc00, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4417212416.483>
+                                            Other, 0x10ab2fd40, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4732571584.499>
+                                              Other, 0x10ab2fe80, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4732570240.518>
+                                                Other, 0x10ab44000, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4732568896.534>
+                                              Other, 0x10ab44140, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4417214464.519>
+                                            Other, 0x10ab44280, {{396.0, 594.0}, {44.0, 58.0}} <AX element pid: 23807, elementOrHash.elementID: 4732569344.500>
+  Window, 0x10ab443c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4722019328.352>
+    Other, 0x10ab44500, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417209856.355>
+      Other, 0x10ab44640, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 23807, elementOrHash.elementID: 4417210880.357>
