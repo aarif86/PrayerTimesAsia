@@ -7,8 +7,7 @@ How: a second iCloud Keychain item `tracker.v1` (kSecAttrSynchronizable, same wa
 What travels (Core/TrackerMerge.swift): prayed, made up, sunnah ticks, excused days, woven threads kept, Ramadan rugs earned.
 What never travels: place, home, location, alerts, language, look, the usage-counts switch, the tracker pause (haid, nifas) and the Ramadan fast record.
 
-Merge only adds: a tick on either device stays; threads never go down; a missed prayer never unweaves. Side effect: un-ticking on one device is undone when the other device still has the tick.
-When: saved with every settings save; read again when the app opens.
+Opening the app merges (adds) what other devices ticked; threads never go down; a missed prayer never unweaves. Every settings save writes this device's tracker to the shared copy once it has read it, so an untick sticks here. Side effect: an untick is undone if another device still has the tick when it opens the app.
 Clear my data removes the shared copy, but another device that still holds the data can share it again. Delete on every device to remove it fully.
 Android: no cloud sync without an account; Auto Backup still restores settings and tracker on a new phone. Not changed here.
 Not verified on a real pair of devices yet (needs two iPhones or an iPhone and a Mac on one Apple ID, iCloud Keychain on).

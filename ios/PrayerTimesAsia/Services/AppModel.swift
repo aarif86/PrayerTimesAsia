@@ -987,6 +987,7 @@ final class AppModel {
 
     /// Adds ticks made on your other devices (through your own iCloud Keychain). Never removes any.
     private func pullSharedTracker() {
+        defer { TrackerSync.markPulled() }
         guard let shared = TrackerSync.load() else { return }
         let local = prefs.trackerRecord
         let merged = local.merged(with: shared)

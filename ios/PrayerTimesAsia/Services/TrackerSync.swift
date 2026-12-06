@@ -30,10 +30,15 @@ enum TrackerSync {
         return try? JSONDecoder().decode(TrackerRecord.self, from: data)
     }
 
-    /// Adds `record` to what is already shared (never replaces it with less) and returns the result.
+    /// Called once this run has read the shared copy and merged it in, so what is saved after
+    /// that is the full, current tracker and an untick on this device sticks.
+    static func markPulled() { pulled = true }
+
+    /// Saves `record` for your other devices. Before this run has read the shared copy it
+    /// only adds to it (so a fresh device can never shrink it). Returns what was saved.
     @discardableResult
     static func push(_ record: TrackerRecord) -> TrackerRecord {
-        let shared = load().map { record.merged(with: $0) } ?? record
+        let shared = pulled ? record : (load().map { record.merged(with: $0) } ?? record)
         guard !shared.isEmpty, shared != lastSaved, let data = try? JSONEncoder().encode(shared) else { return shared }
         lastSaved = shared
         var item = match
@@ -55,4 +60,5 @@ enum TrackerSync {
     }
 
     nonisolated(unsafe) private static var lastSaved: TrackerRecord?
+    nonisolated(unsafe) private static var pulled = false
 }

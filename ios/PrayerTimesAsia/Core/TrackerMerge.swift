@@ -3,10 +3,11 @@ import Foundation
 /// The prayer tracker as one small record, so two of your devices can share it
 /// through your own iCloud Keychain (Services/TrackerSync.swift). We never see it.
 ///
-/// Merging only ever ADDS: a prayer, sunnah or rest day ticked on either device
-/// stays ticked, and threads already woven never go down. This keeps the rule
-/// "a missed prayer never unweaves". Untick on one device and the other device's
-/// tick comes back on the next merge; that is the price of never losing a tick.
+/// Opening the app MERGES: a prayer, sunnah or rest day ticked on either device
+/// is kept, and threads already woven never go down. This keeps the rule
+/// "a missed prayer never unweaves". An untick on one device sticks on that device
+/// and in the shared copy, but comes back if another of your devices still has the
+/// tick when it opens the app; that is the price of never losing a tick.
 /// The tracker pause (haid, nifas) and the Ramadan fast record are NOT shared,
 /// they stay on each device.
 struct TrackerRecord: Codable, Equatable, Sendable {
@@ -31,10 +32,13 @@ struct TrackerRecord: Codable, Equatable, Sendable {
         var out = TrackerRecord()
         out.prayedLog = Self.union(prayedLog, other.prayedLog)
         // Made up stays a subset of prayed.
-        out.madeUpLog = Self.union(madeUpLog, other.madeUpLog).reduce(into: [:]) { acc, e in
-            let kept = e.value.intersection(out.prayedLog[e.key] ?? [])
-            if !kept.isEmpty { acc[e.key] = kept }
+        let prayed = out.prayedLog
+        var madeUp: [String: Set<Prayer>] = [:]
+        for (day, set) in Self.union(madeUpLog, other.madeUpLog) {
+            let kept = set.intersection(prayed[day] ?? [])
+            if !kept.isEmpty { madeUp[day] = kept }
         }
+        out.madeUpLog = madeUp
         out.sunnahLog = Self.union(sunnahLog, other.sunnahLog)
         out.excusedDays = excusedDays.union(other.excusedDays)
         out.rugArchived = max(rugArchived, other.rugArchived)
