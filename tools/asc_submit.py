@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Send the waiting iPhone version to App Review (CI only, by hand).
 
+  MODE=ensure python3 tools/asc_submit.py   # create the next iPhone version (VERSION, default 1.2.1)
   MODE=read   python3 tools/asc_submit.py   # show the waiting version, its build, text and screenshots
   MODE=submit python3 tools/asc_submit.py   # pick the build, manual release, phased release, Add for Review
   MODE=release python3 tools/asc_submit.py  # owner said release: release the approved version now (phased),
@@ -24,15 +25,15 @@ MODE = os.environ.get("MODE", "read")
 BUILD = os.environ.get("BUILD", "").strip()
 
 WHATS_NEW = {
-    "en": ("Widgets now follow the look you pick, in light and dark. The app and its alerts speak your "
-           "language, English, Malay or Indonesian, and prayer names no longer change it. "
-           "Cleaner Prayer dial around midnight and noon, and easier reading at the largest text size."),
-    "ms": ("Widget kini mengikut rupa yang anda pilih, dalam mod cerah dan gelap. Aplikasi dan amaran "
-           "menggunakan bahasa anda, Inggeris, Melayu atau Indonesia, dan nama solat tidak lagi mengubahnya. "
-           "Dail solat lebih kemas pada tengah malam dan tengah hari, serta lebih mudah dibaca pada saiz teks terbesar."),
-    "id": ("Widget kini mengikuti tampilan yang Anda pilih, dalam mode terang dan gelap. Aplikasi dan pengingat "
-           "memakai bahasa Anda, Inggris, Melayu atau Indonesia, dan nama salat tidak lagi mengubahnya. "
-           "Dial salat lebih rapi pada tengah malam dan tengah hari, serta lebih mudah dibaca pada ukuran teks terbesar."),
+    "en": ("Prayer Times Asia now comes to your Apple Watch. See the next prayer and the minutes left, "
+           "and today's five times at a glance. Add the ring to your watch face. "
+           "Open the iPhone app once to get started."),
+    "ms": ("Prayer Times Asia kini hadir di Apple Watch anda. Lihat solat seterusnya dan minit yang berbaki, "
+           "serta lima waktu hari ini dengan sekali pandang. Tambah cincin pada muka jam anda. "
+           "Buka aplikasi iPhone sekali untuk bermula."),
+    "id": ("Prayer Times Asia kini hadir di Apple Watch Anda. Lihat salat berikutnya dan sisa menit, "
+           "serta lima waktu hari ini sekilas pandang. Tambahkan cincin ke tampilan jam Anda. "
+           "Buka aplikasi iPhone sekali untuk memulai."),
 }
 
 
@@ -41,12 +42,27 @@ def lang_of(locale):
 
 
 def main():
+    if MODE == "watchshots":
+        import asc_watch_shots
+        return asc_watch_shots.main()
     app = call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")["data"][0]
     app_id = app["id"]
     versions = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=5")["data"]
     for v in versions:
         a = v["attributes"]
         print("Version", a["versionString"], a["appStoreState"], "release:", a.get("releaseType"), v["id"])
+    if MODE == "ensure":
+        # Make the next iPhone version in App Store Connect (text, screenshots and build come from asc_listing write).
+        want = os.environ.get("VERSION", "1.2.1")
+        if any(v["attributes"]["versionString"] == want for v in versions):
+            print(f"Version {want} already exists.")
+            return
+        r = call("POST", "/v1/appStoreVersions", {"data": {
+            "type": "appStoreVersions",
+            "attributes": {"platform": "IOS", "versionString": want, "releaseType": "MANUAL"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
+        print("Created the iPhone version", want, r["data"]["id"])
+        return
     if MODE == "release":
         ready = [v for v in versions if v["attributes"]["appStoreState"] == "PENDING_DEVELOPER_RELEASE"]
         if not ready:
