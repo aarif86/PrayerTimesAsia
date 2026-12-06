@@ -9,4 +9,14 @@ cd "$ROOT/ios"
 command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
 
 sed -i '' -E "s/^([[:space:]]*)PROVISIONING_PROFILE_SPECIFIER:.*$/\\1DEVELOPMENT_TEAM: ${CI_TEAM_ID:-U5RH897WA9}/" project.yml
-xcodegen generate
+# A workflow whose name has "Mac" in it builds the Mac app (Mac Catalyst plus
+# the menu bar item), which XcodeGen makes from project-mac.yml instead.
+case "${CI_WORKFLOW:-}" in
+  *Mac*|*mac*)
+    sed -i '' '/PROVISIONING_PROFILE_SPECIFIER/d' project-mac.yml
+    xcodegen generate --spec project-mac.yml
+    ;;
+  *)
+    xcodegen generate
+    ;;
+esac
