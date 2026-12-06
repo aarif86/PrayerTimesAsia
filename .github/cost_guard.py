@@ -8,8 +8,9 @@ schedule, ...) must not land on a GitHub Mac.
 
 Allowed:
   - macos-* only in workflows started by hand (workflow_dispatch / workflow_call),
+  - or in a job gated with  if: github.event_name == 'workflow_dispatch',
   - or in a runs-on expression that picks the Mac from a hand-run input
-    (contains "inputs."), so automatic runs fall back to the rented Mac.
+    (contains "inputs.").
 Fails with a plain message otherwise.
 """
 import pathlib, sys
@@ -37,6 +38,9 @@ for path in sorted(pathlib.Path(".github/workflows").glob("*.y*ml")):
         text = " ".join(runs_on) if isinstance(runs_on, list) else str(runs_on)
         if "macos" not in text.lower():
             continue
+        cond = str(job.get("if", "")).replace('"', "'")
+        if "github.event_name == 'workflow_dispatch'" in cond and "||" not in cond:
+            continue  # hand-run only job
         if "${{" in text and "inputs." in text:
             continue  # GitHub Mac only when picked by hand
         bad.append(f"{path}: job '{name}' runs on '{text}' and starts on {sorted(automatic)}")
