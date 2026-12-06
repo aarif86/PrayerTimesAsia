@@ -2069,6 +2069,73 @@
     <string name="hear_rLow" formatted="false">Düşük Güç Modu açık</string>
     <string name="hear_rLowS1" formatted="false">Ayarlar\'ı, sonra Pil\'i açın.</string>
     <string name="hear_rLowS2" formatted="false">Düşük Güç Modu\'nu kapatın ya da açık tutup kaçırmamanız gereken namazlar için alarm kullanın.</string>
+    <string name="chk_startTitle" formatted="false">Telefonunuzu kontrol edelim</string>
+    <string name="chk_startBody" formatted="false">Önce ayarlarınıza bakarız. Sonra bir deneme uyarısı göndeririz. Bir sorun bulursak yalnızca o zaman bir şey yapmanız gerekir.</string>
+    <string name="chk_startFocus" formatted="false">iPhone\'unuz, bir Odak\'ın açık olup olmadığını görebilmemize izin verip vermediğinizi sorabilir. Evet demeniz nedeni daha çabuk bulmamıza yardımcı olur.</string>
+    <string name="chk_start" formatted="false">Başla</string>
+    <string name="chk_scanning" formatted="false">Telefonunuz kontrol ediliyor</string>
+    <string name="chk_scanningSub" formatted="false">Bu bir saniye sürer.</string>
+    <string name="chk_foundOne" formatted="false">1 olası neden bulduk</string>
+    <string name="chk_foundMany" formatted="false">{n} olası neden bulduk</string>
+    <string name="chk_foundNone" formatted="false">Yanlış bir şey bulamadık</string>
+    <string name="chk_subFound" formatted="false">Önce ilkini düzeltiriz. Sonra emin olmak için gerçek bir deneme uyarısı göndeririz.</string>
+    <string name="chk_subNone" formatted="false">Bazı şeyleri bir uygulama göremez, bu yüzden deneyip size soracağız.</string>
+    <string name="chk_headNotif" formatted="false">Bu uygulama için bildirimler kapalı</string>
+    <string name="chk_headSound" formatted="false">Uygulamanın ses çalmasına izin verilmiyor</string>
+    <string name="chk_headTs" formatted="false">Zamana Duyarlı kapalı, bu yüzden bir Odak ezanı tutabilir</string>
+    <string name="chk_headFocus" formatted="false">Bir Odak ezanı susturuyor olabilir</string>
+    <string name="chk_headLow" formatted="false">Düşük Güç Modu uyarıları geciktirebilir</string>
+    <string name="chk_headNone" formatted="false">Ayarlarınız doğru görünüyor</string>
+    <string name="chk_fixIt" formatted="false">Adım adım düzeltin</string>
+    <string name="chk_sendTest" formatted="false">Deneme uyarısı gönder</string>
+    <string name="chk_stopNote" formatted="false">İstediğiniz zaman durabilirsiniz. Siz olmadan telefonunuzda hiçbir şey değişmez.</string>
+    <string name="chk_okSound" formatted="false">Bu uygulama için ses açık</string>
+    <string name="chk_badSound" formatted="false">Bu uygulama için ses kapalı</string>
+    <string name="chk_badTs" formatted="false">Zamana Duyarlı kapalı</string>
+    <string name="chk_okTsSub" formatted="false">İzin veren bir Odak\'tan ezanın geçmesini sağlar</string>
+    <string name="chk_focusOn" formatted="false">Şu anda bir Odak açık</string>
+    <string name="chk_focusOff" formatted="false">Hiçbir Odak açık değil</string>
+    <string name="chk_lowOn" formatted="false">Düşük Güç Modu açık</string>
+    <string name="chk_lowOff" formatted="false">Düşük Güç Modu kapalı</string>
+    <string name="chk_azanOn" formatted="false">Ezan seçildi</string>
+    <string name="chk_cantSee" formatted="false">Yan düğme ve zil sesi seviyesi</string>
+    <string name="chk_cantSeeFocus" formatted="false">Odağınızın hangi uygulamalara izin verdiği</string>
+    <string name="chk_cantSeeSub" formatted="false">Bir uygulama bunları okuyamaz, bu yüzden size soruyoruz</string>
+    <string name="chk_fixN" formatted="false">{t} içinden {n} düzelt</string>
+    <string name="chk_fixCant" formatted="false">{t} içinden {n} düzelt, bunu göremiyoruz</string>
+    <string name="chk_lastStep" formatted="false">Son adım</string>
+    <string name="chk_stillOff" formatted="false">Hâlâ kapalı. Lütfen tekrar kontrol edin.</string>
+    <string name="chk_skip" formatted="false">Bunu atla</string>
+    <string name="chk_noThanks" formatted="false">Hayır teşekkürler, iyiyim</string>
+    <string name="chk_turnOn" formatted="false">Aç</string>
+    <string name="chk_whyNotif" formatted="false">Bu olmadan hiçbir şey sizi uyaramaz.</string>
+    <string name="chk_whySound" formatted="false">iPhone\'unuza uyarılarımızı sessiz göstermesi söylenmiş.</string>
+    <string name="chk_whyTs" formatted="false">Zamana Duyarlı, ezanın bir Odak\'tan geçmesini sağlar. Bu uygulama için kapalı.</string>
+    <string name="chk_tsS2" formatted="false">Zamana Duyarlı Bildirimleri açın.</string>
+    <string name="chk_badTsApp" formatted="false">Uygulamada Odak\'tan geçme kapalı</string>
+    <string name="chk_whyTsApp" formatted="false">Bu, ezanın bir Odak\'tan geçmesine izin veren uygulamanın kendi anahtarıdır. Açarsanız bunu sizin için yapar.</string>
+    <string name="chk_fixFocusOn" formatted="false">Bir Odak açık ve ezanı engelleyebilir</string>
+    <string name="chk_fixFocusAsk" formatted="false">Bir Odak açık mı?</string>
+    <string name="chk_focusWhy" formatted="false">Çalışma gibi Odak modları izin vermediğiniz uygulamaları tutar. Apple hiçbir uygulamanın bunu sizin için değiştirmesine izin vermez, bu yüzden bu 3 dokunuş sizin.</string>
+    <string name="chk_focusS1" formatted="false">Ayarlar\'ı açın, sonra Odak\'a, sonra açık olan Odak\'a dokunun (örneğin Çalışma).</string>
+    <string name="chk_focusS2" formatted="false">Uygulamalar\'a, sonra Ekle\'ye dokunun ve Prayer Times Asia\'yı seçin.</string>
+    <string name="chk_focusS3" formatted="false">Bitti\'ye dokunun.</string>
+    <string name="chk_focusNote" formatted="false">Zamana Duyarlı Bildirimler, siz kapatmadıysanız her Odak\'ta zaten açıktır, bu yüzden çoğu kişi için dördüncü adım yoktur.</string>
+    <string name="chk_whyLow" formatted="false">Düşük Güç Modu, uygulama kapalıyken gelen uyarıları geciktirebilir.</string>
+    <string name="chk_askSilent" formatted="false">Yan düğme sessizde mi?</string>
+    <string name="chk_whySilent" formatted="false">Bu düğmeyi okuyamıyoruz, bu yüzden soruyoruz. Sessizdeyken bildirimler hiç ses çıkarmaz, Zamana Duyarlı olanlar bile.</string>
+    <string name="chk_askVolume" formatted="false">Zil sesi düşük mü?</string>
+    <string name="chk_whyVolume" formatted="false">Zil sesi seviyesini okuyamıyoruz. Uyarılar onu kullanır, medya sesini değil.</string>
+    <string name="chk_volumeS1" formatted="false">Ayarlar\'ı açın, sonra Ses ve Dokunuş\'u.</string>
+    <string name="chk_volumeS2" formatted="false">Zil Sesi ve Uyarılar\'ı en az yarıya sürükleyin.</string>
+    <string name="chk_whyAlarm" formatted="false">Alarm, sessiz, ses ve Odak fark etmeden çalar. iPhone\'da başka hiçbir şey bunu yapmaz.</string>
+    <string name="chk_testingSub" formatted="false">Telefonunuzu kilitleyin ve dinleyin.</string>
+    <string name="chk_heardTitle" formatted="false">Ezanı duydunuz mu?</string>
+    <string name="chk_heardSub" formatted="false">Yalnızca uyarıyı görmek değil, duymak.</string>
+    <string name="chk_heardNo" formatted="false">Hayır demek sizi sonraki olası nedene götürür.</string>
+    <string name="chk_alarmDone" formatted="false">Tamam. {name} artık bir alarm. Sessizde bile çalar.</string>
+    <string name="chk_runAgain" formatted="false">Kontrolü yeniden çalıştır</string>
+    <string name="chk_didntHear" formatted="false">Duymadınız mı? Telefonumu kontrol et</string>
     <string name="hear_glanceTitle" formatted="false">Telefonunuza bir bakış</string>
     <string name="hear_glanceSub" formatted="false">Bir namazı kaçırmanıza yol açabilecek her şey en üstte, her biri tek düğmeyle.</string>
     <string name="hear_glanceClear" formatted="false">Düzeltilecek bir şey yok. Telefonunuz hazır.</string>

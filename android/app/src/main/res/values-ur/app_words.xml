@@ -2069,6 +2069,73 @@
     <string name="hear_rLow" formatted="false">لو پاور موڈ آن ہے</string>
     <string name="hear_rLowS1" formatted="false">سیٹنگز کھولیں، پھر بیٹری۔</string>
     <string name="hear_rLowS2" formatted="false">لو پاور موڈ بند کریں، یا اسے رکھیں اور جو نمازیں چھوٹنی نہیں چاہییں ان کے لیے الارم استعمال کریں۔</string>
+    <string name="chk_startTitle" formatted="false">آئیے آپ کا فون جانچتے ہیں</string>
+    <string name="chk_startBody" formatted="false">ہم پہلے آپ کی سیٹنگز دیکھتے ہیں۔ پھر ایک آزمائشی الرٹ بھیجتے ہیں۔ آپ کو صرف تب کچھ کرنا ہوگا جب ہمیں کوئی مسئلہ ملے۔</string>
+    <string name="chk_startFocus" formatted="false">آپ کا آئی فون پوچھ سکتا ہے کہ کیا ہم دیکھ سکتے ہیں کہ کوئی فوکس آن ہے یا نہیں۔ ہاں کہنے سے ہمیں وجہ جلد ملتی ہے۔</string>
+    <string name="chk_start" formatted="false">شروع کریں</string>
+    <string name="chk_scanning" formatted="false">آپ کا فون جانچ رہے ہیں</string>
+    <string name="chk_scanningSub" formatted="false">اس میں ایک سیکنڈ لگتا ہے۔</string>
+    <string name="chk_foundOne" formatted="false">ہمیں ایک ممکنہ وجہ ملی</string>
+    <string name="chk_foundMany" formatted="false">ہمیں {n} ممکنہ وجوہات ملیں</string>
+    <string name="chk_foundNone" formatted="false">ہمیں کچھ غلط نہیں ملا</string>
+    <string name="chk_subFound" formatted="false">ہم پہلے پہلی وجہ ٹھیک کرتے ہیں۔ پھر یقین کے لیے ایک اصلی آزمائشی الرٹ بھیجتے ہیں۔</string>
+    <string name="chk_subNone" formatted="false">کچھ چیزیں ایپ نہیں دیکھ سکتی، اس لیے ہم آزمائیں گے اور آپ سے پوچھیں گے۔</string>
+    <string name="chk_headNotif" formatted="false">اس ایپ کے لیے نوٹیفکیشن بند ہیں</string>
+    <string name="chk_headSound" formatted="false">ایپ کو آواز چلانے کی اجازت نہیں</string>
+    <string name="chk_headTs" formatted="false">ٹائم سینسیٹو بند ہے، اس لیے فوکس اذان روک سکتا ہے</string>
+    <string name="chk_headFocus" formatted="false">کوئی فوکس اذان کو خاموش کر سکتا ہے</string>
+    <string name="chk_headLow" formatted="false">لو پاور موڈ الرٹس میں تاخیر کر سکتا ہے</string>
+    <string name="chk_headNone" formatted="false">آپ کی سیٹنگز ٹھیک لگتی ہیں</string>
+    <string name="chk_fixIt" formatted="false">ایک ایک قدم سے ٹھیک کریں</string>
+    <string name="chk_sendTest" formatted="false">آزمائشی الرٹ بھیجیں</string>
+    <string name="chk_stopNote" formatted="false">آپ کسی بھی وقت رک سکتے ہیں۔ آپ کی اجازت کے بغیر فون میں کچھ نہیں بدلتا۔</string>
+    <string name="chk_okSound" formatted="false">اس ایپ کے لیے آواز آن ہے</string>
+    <string name="chk_badSound" formatted="false">اس ایپ کے لیے آواز بند ہے</string>
+    <string name="chk_badTs" formatted="false">ٹائم سینسیٹو بند ہے</string>
+    <string name="chk_okTsSub" formatted="false">اذان کو ایسے فوکس سے گزرنے دیتا ہے جو اجازت دیتا ہے</string>
+    <string name="chk_focusOn" formatted="false">ابھی ایک فوکس آن ہے</string>
+    <string name="chk_focusOff" formatted="false">کوئی فوکس آن نہیں</string>
+    <string name="chk_lowOn" formatted="false">لو پاور موڈ آن ہے</string>
+    <string name="chk_lowOff" formatted="false">لو پاور موڈ بند ہے</string>
+    <string name="chk_azanOn" formatted="false">اذان منتخب ہے</string>
+    <string name="chk_cantSee" formatted="false">سائیڈ سوئچ اور رنگر کی آواز</string>
+    <string name="chk_cantSeeFocus" formatted="false">آپ کا فوکس کون سی ایپس کو اجازت دیتا ہے</string>
+    <string name="chk_cantSeeSub" formatted="false">ایپ انہیں پڑھ نہیں سکتی، اس لیے ہم پوچھتے ہیں</string>
+    <string name="chk_fixN" formatted="false">{t} میں سے {n} ٹھیک کریں</string>
+    <string name="chk_fixCant" formatted="false">{t} میں سے {n} ٹھیک کریں، ہم یہ نہیں دیکھ سکتے</string>
+    <string name="chk_lastStep" formatted="false">آخری قدم</string>
+    <string name="chk_stillOff" formatted="false">یہ اب بھی بند ہے۔ براہ کرم دوبارہ دیکھیں۔</string>
+    <string name="chk_skip" formatted="false">اسے چھوڑ دیں</string>
+    <string name="chk_noThanks" formatted="false">نہیں شکریہ، میں ٹھیک ہوں</string>
+    <string name="chk_turnOn" formatted="false">اسے آن کریں</string>
+    <string name="chk_whyNotif" formatted="false">اس کے بغیر کچھ بھی آپ کو الرٹ نہیں کر سکتا۔</string>
+    <string name="chk_whySound" formatted="false">آپ کے آئی فون کو کہا گیا ہے کہ ہمارے الرٹس بغیر آواز کے دکھائے۔</string>
+    <string name="chk_whyTs" formatted="false">ٹائم سینسیٹو اذان کو فوکس سے گزرنے دیتا ہے۔ یہ اس ایپ کے لیے بند ہے۔</string>
+    <string name="chk_tsS2" formatted="false">ٹائم سینسیٹو نوٹیفکیشن آن کریں۔</string>
+    <string name="chk_badTsApp" formatted="false">تطبيق میں فوکس سے گزرنے کا اختیار بند ہے</string>
+    <string name="chk_whyTsApp" formatted="false">یہ ایپ کا اپنا سوئچ ہے جو اذان کو فوکس سے گزرنے دیتا ہے۔ اسے آن کرنے سے یہ آپ کے لیے ہو جاتا ہے۔</string>
+    <string name="chk_fixFocusOn" formatted="false">ایک فوکس آن ہے اور وہ اذان روک سکتا ہے</string>
+    <string name="chk_fixFocusAsk" formatted="false">کیا کوئی فوکس آن ہے؟</string>
+    <string name="chk_focusWhy" formatted="false">کام جیسے فوکس موڈ ان ایپس کو روکتے ہیں جنہیں آپ نے اجازت نہیں دی۔ ایپل کسی ایپ کو یہ بدلنے نہیں دیتا، اس لیے یہ 3 ٹیپ آپ کو خود کرنے ہیں۔</string>
+    <string name="chk_focusS1" formatted="false">سیٹنگز کھولیں، پھر فوکس، پھر جو فوکس آن ہے اس پر ٹیپ کریں (مثلاً کام)۔</string>
+    <string name="chk_focusS2" formatted="false">ایپس پر ٹیپ کریں، پھر شامل کریں، اور Prayer Times Asia چنیں۔</string>
+    <string name="chk_focusS3" formatted="false">مکمل پر ٹیپ کریں۔</string>
+    <string name="chk_focusNote" formatted="false">ٹائم سینسیٹو نوٹیفکیشن ہر فوکس میں پہلے سے آن ہیں جب تک آپ نے بند نہ کیے ہوں، اس لیے زیادہ تر لوگوں کے لیے چوتھا قدم نہیں۔</string>
+    <string name="chk_whyLow" formatted="false">لو پاور موڈ ان الرٹس میں تاخیر کر سکتا ہے جو ایپ بند ہونے پر آتے ہیں۔</string>
+    <string name="chk_askSilent" formatted="false">کیا سائیڈ سوئچ خاموش پر ہے؟</string>
+    <string name="chk_whySilent" formatted="false">ہم یہ سوئچ نہیں پڑھ سکتے، اس لیے پوچھتے ہیں۔ خاموش پر نوٹیفکیشن کوئی آواز نہیں کرتے، ٹائم سینسیٹو بھی نہیں۔</string>
+    <string name="chk_askVolume" formatted="false">کیا رنگر کی آواز کم ہے؟</string>
+    <string name="chk_whyVolume" formatted="false">ہم رنگر کی آواز نہیں پڑھ سکتے۔ الرٹس وہی استعمال کرتے ہیں، میڈیا کی آواز نہیں۔</string>
+    <string name="chk_volumeS1" formatted="false">سیٹنگز کھولیں، پھر آوازیں اور ہیپٹکس۔</string>
+    <string name="chk_volumeS2" formatted="false">رنگ ٹون اور الرٹس کو کم از کم آدھے تک کھینچیں۔</string>
+    <string name="chk_whyAlarm" formatted="false">الارم خاموشی، آواز اور فوکس کے باوجود بجتا ہے۔ آئی فون پر اور کوئی چیز ایسا نہیں کرتی۔</string>
+    <string name="chk_testingSub" formatted="false">اپنا فون لاک کریں اور سنیں۔</string>
+    <string name="chk_heardTitle" formatted="false">کیا آپ نے اذان سنی؟</string>
+    <string name="chk_heardSub" formatted="false">صرف الرٹ دیکھنا نہیں، سننا۔</string>
+    <string name="chk_heardNo" formatted="false">نہیں کہنے سے آپ اگلی ممکنہ وجہ پر جاتے ہیں۔</string>
+    <string name="chk_alarmDone" formatted="false">ہو گیا۔ {name} اب الارم ہے۔ یہ خاموش پر بھی بجتا ہے۔</string>
+    <string name="chk_runAgain" formatted="false">جانچ دوبارہ چلائیں</string>
+    <string name="chk_didntHear" formatted="false">سنائی نہیں دیا؟ میرا فون جانچیں</string>
     <string name="hear_glanceTitle" formatted="false">آپ کا فون ایک نظر میں</string>
     <string name="hear_glanceSub" formatted="false">جو چیز آپ کی نماز چھڑوا سکتی ہے وہ پہلے ہے، ہر ایک کے ساتھ ایک بٹن۔</string>
     <string name="hear_glanceClear" formatted="false">کچھ ٹھیک کرنے کی ضرورت نہیں۔ آپ کا فون تیار ہے۔</string>
