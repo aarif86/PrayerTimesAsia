@@ -2183,4 +2183,18 @@
     <string name="helpfix_stored_clearBody" formatted="false">This removes your settings, tracker and rugs from this phone. It cannot be undone.</string>
     <string name="helpfix_stored_clearYes" formatted="false">Clear everything</string>
     <string name="helpfix_stored_keep" formatted="false">Keep my data</string>
+    <string name="moon_tonight" formatted="false">Tonight</string>
+    <string name="moon_title" formatted="false">Moon sighting night</string>
+    <string name="moon_askRamadan" formatted="false">Ramadan may begin tomorrow. We will tell you the moment {authority} announces it.</string>
+    <string name="moon_askRaya" formatted="false">Hari Raya may be tomorrow. We will tell you the moment {authority} announces it.</string>
+    <string name="moon_follow" formatted="false">Tell me when it is announced</string>
+    <string name="moon_notNow" formatted="false">Not now</string>
+    <string name="moon_privacy" formatted="false">We keep nothing about you.</string>
+    <string name="moon_waiting" formatted="false">Waiting for {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Announcement expected tonight. Follow your local religious authority.</string>
+    <string name="moon_announcedBy" formatted="false">Announced by {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramadan is confirmed! Ramadan Kareem</string>
+    <string name="moon_ramadanBody" formatted="false">Fasting starts tomorrow. Sahur tonight.</string>
+    <string name="moon_rayaTitle" formatted="false">Hari Raya is confirmed! Eid Mubarak</string>
+    <string name="moon_rayaBody" formatted="false">Tomorrow is Hari Raya. Selamat Hari Raya. Takbir tonight.</string>
 </resources>

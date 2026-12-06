@@ -2180,5 +2180,19 @@
   "helpfix.stored.clearAsk": "আপনার সব ডেটা মুছবেন?",
   "helpfix.stored.clearBody": "এটি এই ফোন থেকে আপনার সেটিংস, ট্র্যাকার ও গালিচা সরিয়ে দেয়। এটি ফেরানো যায় না।",
   "helpfix.stored.clearYes": "সব মুছুন",
-  "helpfix.stored.keep": "আমার ডেটা রাখুন"
+  "helpfix.stored.keep": "আমার ডেটা রাখুন",
+  "moon.tonight": "আজ রাতে",
+  "moon.title": "চাঁদ দেখার রাত",
+  "moon.askRamadan": "রমজান আগামীকাল শুরু হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
+  "moon.askRaya": "ঈদ আগামীকাল হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
+  "moon.follow": "ঘোষণা হলে আমাকে জানান",
+  "moon.notNow": "এখন নয়",
+  "moon.privacy": "আমরা আপনার সম্পর্কে কিছুই রাখি না।",
+  "moon.waiting": "{authority} এর অপেক্ষায়",
+  "moon.waitingBody": "ঘোষণা আজ রাতে আশা করা হচ্ছে। আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষকে অনুসরণ করুন।",
+  "moon.announcedBy": "{authority} ঘোষণা করেছে",
+  "moon.ramadanTitle": "রমজান নিশ্চিত হয়েছে! রমজান কারীম",
+  "moon.ramadanBody": "আগামীকাল থেকে রোজা শুরু। আজ রাতে সেহরি।",
+  "moon.rayaTitle": "ঈদ নিশ্চিত হয়েছে! ঈদ মুবারক",
+  "moon.rayaBody": "আগামীকাল ঈদ। ঈদ মুবারক। আজ রাতে তাকবীর।"
 }

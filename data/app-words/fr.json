@@ -2180,5 +2180,19 @@
   "helpfix.stored.clearAsk": "Effacer toutes vos données ?",
   "helpfix.stored.clearBody": "Cela retire vos réglages, votre suivi et vos tapis de ce téléphone. C'est définitif.",
   "helpfix.stored.clearYes": "Tout effacer",
-  "helpfix.stored.keep": "Garder mes données"
+  "helpfix.stored.keep": "Garder mes données",
+  "moon.tonight": "Ce soir",
+  "moon.title": "Nuit de l'observation de la lune",
+  "moon.askRamadan": "Le Ramadan peut commencer demain. Nous vous le dirons dès que {authority} l'annonce.",
+  "moon.askRaya": "L'Aïd peut être demain. Nous vous le dirons dès que {authority} l'annonce.",
+  "moon.follow": "Prévenez-moi à l'annonce",
+  "moon.notNow": "Pas maintenant",
+  "moon.privacy": "Nous ne gardons rien sur vous.",
+  "moon.waiting": "En attente de {authority}",
+  "moon.waitingBody": "Annonce attendue ce soir. Suivez votre autorité religieuse locale.",
+  "moon.announcedBy": "Annoncé par {authority}",
+  "moon.ramadanTitle": "Le Ramadan est confirmé ! Ramadan Kareem",
+  "moon.ramadanBody": "Le jeûne commence demain. Souhour ce soir.",
+  "moon.rayaTitle": "L'Aïd est confirmé ! Aïd Moubarak",
+  "moon.rayaBody": "Demain c'est l'Aïd. Aïd Moubarak. Takbir ce soir."
 }

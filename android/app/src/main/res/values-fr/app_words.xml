@@ -2183,4 +2183,18 @@
     <string name="helpfix_stored_clearBody" formatted="false">Cela retire vos réglages, votre suivi et vos tapis de ce téléphone. C\'est définitif.</string>
     <string name="helpfix_stored_clearYes" formatted="false">Tout effacer</string>
     <string name="helpfix_stored_keep" formatted="false">Garder mes données</string>
+    <string name="moon_tonight" formatted="false">Ce soir</string>
+    <string name="moon_title" formatted="false">Nuit de l\'observation de la lune</string>
+    <string name="moon_askRamadan" formatted="false">Le Ramadan peut commencer demain. Nous vous le dirons dès que {authority} l\'annonce.</string>
+    <string name="moon_askRaya" formatted="false">L\'Aïd peut être demain. Nous vous le dirons dès que {authority} l\'annonce.</string>
+    <string name="moon_follow" formatted="false">Prévenez-moi à l\'annonce</string>
+    <string name="moon_notNow" formatted="false">Pas maintenant</string>
+    <string name="moon_privacy" formatted="false">Nous ne gardons rien sur vous.</string>
+    <string name="moon_waiting" formatted="false">En attente de {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Annonce attendue ce soir. Suivez votre autorité religieuse locale.</string>
+    <string name="moon_announcedBy" formatted="false">Annoncé par {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Le Ramadan est confirmé ! Ramadan Kareem</string>
+    <string name="moon_ramadanBody" formatted="false">Le jeûne commence demain. Souhour ce soir.</string>
+    <string name="moon_rayaTitle" formatted="false">L\'Aïd est confirmé ! Aïd Moubarak</string>
+    <string name="moon_rayaBody" formatted="false">Demain c\'est l\'Aïd. Aïd Moubarak. Takbir ce soir.</string>
 </resources>

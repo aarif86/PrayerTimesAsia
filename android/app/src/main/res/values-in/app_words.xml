@@ -2183,4 +2183,18 @@
     <string name="helpfix_stored_clearBody" formatted="false">Ini menghapus pengaturan, pelacak, dan sajadah Anda dari ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="helpfix_stored_clearYes" formatted="false">Hapus semuanya</string>
     <string name="helpfix_stored_keep" formatted="false">Simpan data saya</string>
+    <string name="moon_tonight" formatted="false">Malam ini</string>
+    <string name="moon_title" formatted="false">Malam melihat hilal</string>
+    <string name="moon_askRamadan" formatted="false">Ramadan mungkin dimulai besok. Kami akan memberi tahu Anda begitu {authority} mengumumkannya.</string>
+    <string name="moon_askRaya" formatted="false">Hari Raya mungkin besok. Kami akan memberi tahu Anda begitu {authority} mengumumkannya.</string>
+    <string name="moon_follow" formatted="false">Beri tahu saya saat diumumkan</string>
+    <string name="moon_notNow" formatted="false">Bukan sekarang</string>
+    <string name="moon_privacy" formatted="false">Kami tidak menyimpan apa pun tentang Anda.</string>
+    <string name="moon_waiting" formatted="false">Menunggu {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Pengumuman diperkirakan malam ini. Ikuti otoritas agama setempat Anda.</string>
+    <string name="moon_announcedBy" formatted="false">Diumumkan oleh {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramadan telah ditetapkan! Marhaban ya Ramadan</string>
+    <string name="moon_ramadanBody" formatted="false">Puasa dimulai besok. Sahur malam ini.</string>
+    <string name="moon_rayaTitle" formatted="false">Idulfitri telah ditetapkan! Selamat Idulfitri</string>
+    <string name="moon_rayaBody" formatted="false">Besok Hari Raya Idulfitri. Selamat Idulfitri. Takbir malam ini.</string>
 </resources>

@@ -2180,5 +2180,19 @@
   "helpfix.stored.clearAsk": "مسح كل بياناتك؟",
   "helpfix.stored.clearBody": "يزيل هذا إعداداتك ومتابعتك وسجاجيدك من هذا الهاتف. لا يمكن التراجع عنه.",
   "helpfix.stored.clearYes": "امسح كل شيء",
-  "helpfix.stored.keep": "أبقِ بياناتي"
+  "helpfix.stored.keep": "أبقِ بياناتي",
+  "moon.tonight": "الليلة",
+  "moon.title": "ليلة رؤية الهلال",
+  "moon.askRamadan": "قد يبدأ رمضان غداً. سنخبرك فور إعلان {authority}.",
+  "moon.askRaya": "قد يكون العيد غداً. سنخبرك فور إعلان {authority}.",
+  "moon.follow": "أخبرني عند الإعلان",
+  "moon.notNow": "ليس الآن",
+  "moon.privacy": "لا نحتفظ بأي شيء عنك.",
+  "moon.waiting": "بانتظار {authority}",
+  "moon.waitingBody": "يُتوقع الإعلان الليلة. اتبع الجهة الدينية في بلدك.",
+  "moon.announcedBy": "أعلنت {authority}",
+  "moon.ramadanTitle": "تم تأكيد رمضان! رمضان كريم",
+  "moon.ramadanBody": "يبدأ الصيام غداً. السحور الليلة.",
+  "moon.rayaTitle": "تم تأكيد العيد! عيد مبارك",
+  "moon.rayaBody": "غداً العيد. عيد مبارك. التكبير الليلة."
 }

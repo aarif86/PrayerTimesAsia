@@ -17,7 +17,6 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUNDLE = 'com.prayertimesasia.app'  # the iPhone app's bundle id (see ios/project.yml)
 HOST = {'production': 'https://api-broadcast.push.apple.com:443', 'development': 'https://api-broadcast.sandbox.push.apple.com:443'}
-NAMES = {'MUIS': 'MUIS', 'JAKIM': 'JAKIM', 'KEMENAG': 'Kemenag', 'KHEU': 'Brunei Ministry of Religious Affairs'}
 
 
 def payload(item):
@@ -28,7 +27,7 @@ def payload(item):
         'content-state': {'phase': 'announced', 'event': event, 'authority': item['authority'], 'date': item['date']},
         # words come from the app in the person's own language (Localizable.strings keys moon.alert.*)
         'alert': {'title': {'loc-key': f'moon.alert.{event}.title'},
-                  'body': {'loc-key': f'moon.alert.{event}.body', 'loc-args': [NAMES.get(item['authority'], item['authority'])]},
+                  'body': {'loc-key': f'moon.alert.{event}.body'},
                   'sound': 'default'}}}
 
 

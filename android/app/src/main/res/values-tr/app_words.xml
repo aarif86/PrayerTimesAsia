@@ -2183,4 +2183,18 @@
     <string name="helpfix_stored_clearBody" formatted="false">Bu, ayarlarını, takipçini ve halılarını bu telefondan kaldırır. Geri alınamaz.</string>
     <string name="helpfix_stored_clearYes" formatted="false">Her şeyi sil</string>
     <string name="helpfix_stored_keep" formatted="false">Verilerimi tut</string>
+    <string name="moon_tonight" formatted="false">Bu gece</string>
+    <string name="moon_title" formatted="false">Hilal gözleme gecesi</string>
+    <string name="moon_askRamadan" formatted="false">Ramazan yarın başlayabilir. {authority} açıklar açıklamaz size haber vereceğiz.</string>
+    <string name="moon_askRaya" formatted="false">Bayram yarın olabilir. {authority} açıklar açıklamaz size haber vereceğiz.</string>
+    <string name="moon_follow" formatted="false">Açıklandığında bana haber ver</string>
+    <string name="moon_notNow" formatted="false">Şimdi değil</string>
+    <string name="moon_privacy" formatted="false">Sizinle ilgili hiçbir şey saklamıyoruz.</string>
+    <string name="moon_waiting" formatted="false">{authority} bekleniyor</string>
+    <string name="moon_waitingBody" formatted="false">Açıklama bu gece bekleniyor. Yerel dini otoritenizi takip edin.</string>
+    <string name="moon_announcedBy" formatted="false">{authority} duyurdu</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramazan kesinleşti! Ramazanınız mübarek olsun</string>
+    <string name="moon_ramadanBody" formatted="false">Oruç yarın başlıyor. Bu gece sahur.</string>
+    <string name="moon_rayaTitle" formatted="false">Bayram kesinleşti! Bayramınız mübarek olsun</string>
+    <string name="moon_rayaBody" formatted="false">Yarın bayram. Bayramınız mübarek olsun. Bu gece tekbir.</string>
 </resources>

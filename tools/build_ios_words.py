@@ -54,6 +54,21 @@ def strings(lang: str) -> str:
 
 targets = {WIDGETS / f"{lang}.lproj/Localizable.strings": strings(lang) for lang in LANGS if lang != "en"}
 
+# The moon sighting broadcast (tools/moon_send.py) names its alert text by key, and the phone looks the
+# key up in the app's own Localizable.strings, in the person's language.
+MAIN = ROOT / "ios/PrayerTimesAsia/Resources"
+ALERTS = {"moon.alert.ramadan.title": "moon.ramadanTitle", "moon.alert.ramadan.body": "moon.ramadanBody",
+          "moon.alert.raya.title": "moon.rayaTitle", "moon.alert.raya.body": "moon.rayaBody"}
+
+
+def alert_strings(lang: str) -> str:
+    out = [f"/* {HEADER} */"]
+    out += [f'{q(k)} = {q(words[lang][src])};' for k, src in ALERTS.items()]
+    return "\n".join(out) + "\n"
+
+
+targets.update({MAIN / f"{lang}.lproj/Localizable.strings": alert_strings(lang) for lang in LANGS})
+
 if "--check" in sys.argv:
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
         sys.exit("Out of date, run python3 tools/build_ios_words.py: ios/PrayerTimesAsia/Core/AppWordsData.swift")

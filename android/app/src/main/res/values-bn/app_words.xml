@@ -2183,4 +2183,18 @@
     <string name="helpfix_stored_clearBody" formatted="false">এটি এই ফোন থেকে আপনার সেটিংস, ট্র্যাকার ও গালিচা সরিয়ে দেয়। এটি ফেরানো যায় না।</string>
     <string name="helpfix_stored_clearYes" formatted="false">সব মুছুন</string>
     <string name="helpfix_stored_keep" formatted="false">আমার ডেটা রাখুন</string>
+    <string name="moon_tonight" formatted="false">আজ রাতে</string>
+    <string name="moon_title" formatted="false">চাঁদ দেখার রাত</string>
+    <string name="moon_askRamadan" formatted="false">রমজান আগামীকাল শুরু হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।</string>
+    <string name="moon_askRaya" formatted="false">ঈদ আগামীকাল হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।</string>
+    <string name="moon_follow" formatted="false">ঘোষণা হলে আমাকে জানান</string>
+    <string name="moon_notNow" formatted="false">এখন নয়</string>
+    <string name="moon_privacy" formatted="false">আমরা আপনার সম্পর্কে কিছুই রাখি না।</string>
+    <string name="moon_waiting" formatted="false">{authority} এর অপেক্ষায়</string>
+    <string name="moon_waitingBody" formatted="false">ঘোষণা আজ রাতে আশা করা হচ্ছে। আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষকে অনুসরণ করুন।</string>
+    <string name="moon_announcedBy" formatted="false">{authority} ঘোষণা করেছে</string>
+    <string name="moon_ramadanTitle" formatted="false">রমজান নিশ্চিত হয়েছে! রমজান কারীম</string>
+    <string name="moon_ramadanBody" formatted="false">আগামীকাল থেকে রোজা শুরু। আজ রাতে সেহরি।</string>
+    <string name="moon_rayaTitle" formatted="false">ঈদ নিশ্চিত হয়েছে! ঈদ মুবারক</string>
+    <string name="moon_rayaBody" formatted="false">আগামীকাল ঈদ। ঈদ মুবারক। আজ রাতে তাকবীর।</string>
 </resources>

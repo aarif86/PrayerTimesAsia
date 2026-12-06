@@ -1488,6 +1488,7 @@ private struct TodayNotes: View {
         SourceAwayNote()
         SelangorNote(now: now)
         SeasonCard(now: now)
+        MoonInviteCard(now: now)
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
         if model.prefs.littleSurprises {
             if model.showJumuahLine(now) { quiet(W("today.jumuahLine")) }
