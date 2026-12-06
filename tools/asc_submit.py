@@ -66,7 +66,8 @@ def main():
         infos = call("GET", f"/v1/apps/{app_id}/appInfos")["data"]
         for i in infos:
             print("AppInfo", i["id"], i["attributes"].get("appStoreState"), i["attributes"].get("appStoreAgeRating"))
-        info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_DISTRIBUTION"), infos[0])
+        info = next((i for i in infos if i["attributes"].get("appStoreState") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")), infos[0])
+        print("Using AppInfo", info["id"], info["attributes"].get("appStoreState"))
         age = call("GET", f"/v1/appInfos/{info['id']}/ageRatingDeclaration")["data"]
         print("Age rating now:", age["attributes"])
         if MODE == "age":
