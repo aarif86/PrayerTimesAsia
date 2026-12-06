@@ -109,6 +109,11 @@ struct RootView: View {
     var body: some View {
         ZStack {
             content
+                // Changing direction while screens are open left the old ones half mirrored
+                // (letters flipped like a mirror image after Arabic back to English). A new
+                // identity per direction rebuilds every screen cleanly, no restart needed.
+                // Only the screens are rebuilt, not the opening screen. The tab is kept in the model.
+                .id(model.appWordsLang.isRightToLeft)
             if opening ?? Self.showOpening(model.prefs) {
                 OpeningView(isShowing: Binding(get: { opening ?? true }, set: { opening = $0 }))
                     .transition(.opacity).zIndex(1)

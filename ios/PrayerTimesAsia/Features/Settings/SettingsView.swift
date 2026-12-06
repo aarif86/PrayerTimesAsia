@@ -80,6 +80,7 @@ struct SettingsView: View {
                     NavigationLink { LanguagePage() } label: {
                         SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appWordsLang))
                     }
+                    .accessibilityIdentifier("settings-language-row")
                     NavigationLink { LockScreenPage() } label: {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
                                     value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
@@ -650,6 +651,7 @@ private struct LanguagePage: View {
                     Text(W("common.automaticWith", ["name": AppLanguageChoice.label(AppWords.deviceLang())])).tag(AppLanguageChoice?.none)
                     ForEach(AppLanguageChoice.allCases) { Text($0.label).tag(AppLanguageChoice?.some($0)) }
                 }
+                .accessibilityIdentifier("language-app-words-picker")
                 if Bundle.main.localizations.filter({ $0 != "Base" }).count > 1 {
                     Button(W("phone.settings.changeInSettings")) { openSettings() }
                 }

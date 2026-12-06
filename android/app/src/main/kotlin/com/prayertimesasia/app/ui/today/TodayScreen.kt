@@ -148,14 +148,10 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
     val setOffset: (Int) -> Unit = { offset = it }
     StarBoxAsker(state, f.current?.second, f.next?.second)
     val style = state.prefs.todayStyle.look
-    val backdrop = LocalLook.current.backdrop
 
     Box(Modifier.fillMaxSize()) {
-        if (backdrop != null) {
-            Box(Modifier.fillMaxSize().background(backdrop))
-        } else {
-            LivingSkyBackground(SkyColors.at(now, day))
-        }
+        // No page background of our own here: Root draws the same sky or flat page edge to edge behind the
+        // column. A second one inside the column showed as a hard seam (and a doubled sun) on an unfolded Fold.
         var pulling by remember { mutableStateOf(false) }
         androidx.compose.material3.pulltorefresh.PullToRefreshBox(
             isRefreshing = pulling,
