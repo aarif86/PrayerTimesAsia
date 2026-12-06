@@ -89,11 +89,12 @@ def parse_date_for(text, event):
 
 
 def expected_events(cal, now):
-    """Events whose sighting evening is near: sighting evening is two days before day one."""
+    """Events whose sighting evening is near: sighting evening is two days before day one.
+    MUIS's entry stays the reference even after MUIS has announced, so the others are still watched."""
     out = []
     for a in cal['announcements']:
-        if a['event'] not in ('1_ramadan', '1_syawal') or a['authority'] != 'MUIS' or a['status'] != 'expected':
-            continue
+        if a['event'] not in ('1_ramadan', '1_syawal') or a['authority'] != 'MUIS':
+            continue   # MUIS's date (expected, or announced) is the reference the others are compared with
         day1 = dt.date.fromisoformat(a['date'])
         sighting = day1 - dt.timedelta(days=2)
         start = dt.datetime.combine(sighting - dt.timedelta(days=1), dt.time(12, 0), SGT)

@@ -88,6 +88,11 @@ class Watch(unittest.TestCase):
         self.assertEqual(len(mw.expected_events(cal, sgt('2026-01-10T19:00:00+08:00'))), 0)
         self.assertEqual(len(mw.expected_events(cal, sgt('2026-02-19T12:00:00+08:00'))), 0)
 
+    def test_others_still_watched_after_muis_announced(self):
+        done = dict(EXPECT, status='announced')
+        near = mw.expected_events({'announcements': [done]}, dt.datetime.fromisoformat('2026-02-17T21:00:00+08:00'))
+        self.assertEqual(len(near), 1)
+
     def test_record_replaces_the_expectation(self):
         cal = {'announcements': [dict(EXPECT)]}
         now = dt.datetime.fromisoformat('2026-02-17T20:00:00+08:00')
