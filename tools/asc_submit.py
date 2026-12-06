@@ -73,7 +73,8 @@ def main():
             return
         yes_no = ("advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat",
                   "parentalControls", "ageAssurance", "socialMedia", "socialMediaAgeRestricted",
-                  "unrestrictedWebAccess", "userGeneratedContent", "seventeenPlus")
+                  "unrestrictedWebAccess", "userGeneratedContent", "seventeenPlus",
+                  "sharedLocation", "datingAndRelationships")
         levels = ("alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated",
                   "gunsOrOtherWeapons", "medicalOrTreatmentInformation", "profanityOrCrudeHumor",
                   "sexualContentGraphicAndNudity", "sexualContentOrNudity", "horrorOrFearThemes",
