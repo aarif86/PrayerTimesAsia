@@ -2183,8 +2183,8 @@
   "helpfix.stored.keep": "Simpan data saya",
   "moon.tonight": "Malam ini",
   "moon.title": "Malam melihat anak bulan",
-  "moon.askRamadan": "Ramadan mungkin bermula esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.",
-  "moon.askRaya": "Hari Raya mungkin esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.",
+  "moon.askRamadan": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Ramadan.",
+  "moon.askRaya": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Hari Raya.",
   "moon.follow": "Beritahu saya apabila diumumkan",
   "moon.notNow": "Bukan sekarang",
   "moon.privacy": "Kami tidak menyimpan apa-apa tentang anda.",
@@ -2192,7 +2192,9 @@
   "moon.waitingBody": "Pengumuman dijangka malam ini. Ikuti pihak berkuasa agama tempatan anda.",
   "moon.announcedBy": "Diumumkan oleh {authority}",
   "moon.ramadanTitle": "Ramadan telah disahkan! Ramadan Kareem",
-  "moon.ramadanBody": "Puasa bermula esok. Sahur malam ini.",
+  "moon.ramadanBody": "Puasa bermula pada {date}. Sahur pada malam sebelumnya.",
   "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
-  "moon.rayaBody": "Esok Hari Raya. Selamat Hari Raya. Takbir malam ini."
+  "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
+  "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
+  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya."
 }

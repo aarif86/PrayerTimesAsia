@@ -2183,8 +2183,8 @@
   "helpfix.stored.keep": "أبقِ بياناتي",
   "moon.tonight": "الليلة",
   "moon.title": "ليلة رؤية الهلال",
-  "moon.askRamadan": "قد يبدأ رمضان غداً. سنخبرك فور إعلان {authority}.",
-  "moon.askRaya": "قد يكون العيد غداً. سنخبرك فور إعلان {authority}.",
+  "moon.askRamadan": "يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن رمضان.",
+  "moon.askRaya": "يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن العيد.",
   "moon.follow": "أخبرني عند الإعلان",
   "moon.notNow": "ليس الآن",
   "moon.privacy": "لا نحتفظ بأي شيء عنك.",
@@ -2192,7 +2192,9 @@
   "moon.waitingBody": "يُتوقع الإعلان الليلة. اتبع الجهة الدينية في بلدك.",
   "moon.announcedBy": "أعلنت {authority}",
   "moon.ramadanTitle": "تم تأكيد رمضان! رمضان كريم",
-  "moon.ramadanBody": "يبدأ الصيام غداً. السحور الليلة.",
+  "moon.ramadanBody": "يبدأ الصيام يوم {date}. السحور في الليلة السابقة.",
   "moon.rayaTitle": "تم تأكيد العيد! عيد مبارك",
-  "moon.rayaBody": "غداً العيد. عيد مبارك. التكبير الليلة."
+  "moon.rayaBody": "العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.",
+  "moon.ramadanAlert": "تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.",
+  "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة."
 }

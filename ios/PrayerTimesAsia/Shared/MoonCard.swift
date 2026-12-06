@@ -65,9 +65,26 @@ enum MoonWords {
         return AppWords.text(s.event == "ramadan" ? "moon.ramadanTitle" : "moon.rayaTitle", lang(a))
     }
 
+    /// "Thursday 19 February", in the card's language.
+    static func dateText(_ iso: String?, _ a: MoonActivityAttributes) -> String? {
+        guard let iso else { return nil }
+        let parse = DateFormatter()
+        parse.locale = Locale(identifier: "en_US_POSIX")
+        parse.dateFormat = "yyyy-MM-dd"
+        guard let day = parse.date(from: iso) else { return nil }
+        let out = DateFormatter()
+        out.locale = lang(a).locale
+        out.setLocalizedDateFormatFromTemplate("EEEEdMMMM")
+        return out.string(from: day)
+    }
+
     static func body(_ a: MoonActivityAttributes, _ s: MoonActivityAttributes.ContentState) -> String {
         guard s.phase == "announced" else { return AppWords.text("moon.waitingBody", lang(a)) }
-        return AppWords.text(s.event == "ramadan" ? "moon.ramadanBody" : "moon.rayaBody", lang(a))
+        let ramadan = s.event == "ramadan"
+        guard let date = dateText(s.date, a) else {
+            return AppWords.text(ramadan ? "moon.ramadanAlert" : "moon.rayaAlert", lang(a))
+        }
+        return AppWords.text(ramadan ? "moon.ramadanBody" : "moon.rayaBody", lang(a), ["date": date])
     }
 }
 

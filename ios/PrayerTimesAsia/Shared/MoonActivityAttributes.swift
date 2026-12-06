@@ -23,5 +23,7 @@ struct MoonActivityAttributes: ActivityAttributes {
     var authorityName: String
     /// The app words language the card is written in (AppLang raw value).
     var lang: String
+    /// The Hijri year of the event, so last year's announcement can never turn this card into the greeting.
+    var hijriYear: Int
 }
 #endif

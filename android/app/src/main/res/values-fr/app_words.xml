@@ -2185,8 +2185,8 @@
     <string name="helpfix_stored_keep" formatted="false">Garder mes données</string>
     <string name="moon_tonight" formatted="false">Ce soir</string>
     <string name="moon_title" formatted="false">Nuit de l\'observation de la lune</string>
-    <string name="moon_askRamadan" formatted="false">Le Ramadan peut commencer demain. Nous vous le dirons dès que {authority} l\'annonce.</string>
-    <string name="moon_askRaya" formatted="false">L\'Aïd peut être demain. Nous vous le dirons dès que {authority} l\'annonce.</string>
+    <string name="moon_askRamadan" formatted="false">La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce le Ramadan.</string>
+    <string name="moon_askRaya" formatted="false">La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce l\'Aïd.</string>
     <string name="moon_follow" formatted="false">Prévenez-moi à l\'annonce</string>
     <string name="moon_notNow" formatted="false">Pas maintenant</string>
     <string name="moon_privacy" formatted="false">Nous ne gardons rien sur vous.</string>
@@ -2194,7 +2194,9 @@
     <string name="moon_waitingBody" formatted="false">Annonce attendue ce soir. Suivez votre autorité religieuse locale.</string>
     <string name="moon_announcedBy" formatted="false">Annoncé par {authority}</string>
     <string name="moon_ramadanTitle" formatted="false">Le Ramadan est confirmé ! Ramadan Kareem</string>
-    <string name="moon_ramadanBody" formatted="false">Le jeûne commence demain. Souhour ce soir.</string>
+    <string name="moon_ramadanBody" formatted="false">Le jeûne commence le {date}. Souhour la nuit d\'avant.</string>
     <string name="moon_rayaTitle" formatted="false">L\'Aïd est confirmé ! Aïd Moubarak</string>
-    <string name="moon_rayaBody" formatted="false">Demain c\'est l\'Aïd. Aïd Moubarak. Takbir ce soir.</string>
+    <string name="moon_rayaBody" formatted="false">L\'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d\'avant.</string>
+    <string name="moon_ramadanAlert" formatted="false">Le premier jour de jeûne est confirmé. Souhour la nuit d\'avant.</string>
+    <string name="moon_rayaAlert" formatted="false">L\'Aïd est confirmé. Takbir la nuit d\'avant.</string>
 </resources>

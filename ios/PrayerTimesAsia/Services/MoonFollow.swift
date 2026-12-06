@@ -48,19 +48,23 @@ enum MoonFollow {
     }
 
     /// The offer to show now, if any: from noon two days before the first day (the evening the moon is
-    /// looked for) until 6 am the day before it. Other authorities are compared with MUIS's expected day.
+    /// looked for) until 6 am the day before it. Every authority is compared with MUIS's day (expected or
+    /// announced), so the window is the same for all.
     static func invite(_ dataset: CalendarDataset, country: String, now: Date = .now) -> Invite? {
         guard let authority = authority(forCountry: country) else { return nil }
         let cal = Calendar.current
         for event in [HijriEvent.ramadan, .syawal] {
-            let mine = dataset.announcements.filter { $0.event == event && $0.authority == authority }
-            if mine.contains(where: { $0.status == .announced }) { continue }
-            let ref = mine.first ?? dataset.announcements.first { $0.event == event && $0.authority == "MUIS" }
-            guard let ref, let first = day(ref.date),
-                  let start = cal.date(byAdding: .hour, value: -36, to: first),   // noon, two days before
-                  let end = cal.date(byAdding: .hour, value: -18, to: first),     // 6 am the day before
-                  now >= start, now <= end else { continue }
-            return Invite(event: event, authority: authority, hijriYear: ref.hijriYear, firstDay: first)
+            for ref in dataset.announcements where ref.event == event && ref.authority == "MUIS" {
+                guard let first = day(ref.date),
+                      let start = cal.date(byAdding: .hour, value: -36, to: first),   // noon, two days before
+                      let end = cal.date(byAdding: .hour, value: -18, to: first),     // 6 am the day before
+                      now >= start, now <= end else { continue }
+                // this year's announcement only: an older year's entry must never count
+                let announced = dataset.announcements.contains {
+                    $0.event == event && $0.authority == authority && $0.hijriYear == ref.hijriYear && $0.status == .announced }
+                if announced { continue }
+                return Invite(event: event, authority: authority, hijriYear: ref.hijriYear, firstDay: first)
+            }
         }
         return nil
     }
@@ -90,7 +94,8 @@ enum MoonFollow {
         guard isAvailable else { return false }
         for old in Activity<MoonActivityAttributes>.activities { await old.end(nil, dismissalPolicy: .immediate) }
         let attributes = MoonActivityAttributes(authority: invite.authority,
-                                                authorityName: displayName(invite.authority), lang: lang.rawValue)
+                                                authorityName: displayName(invite.authority), lang: lang.rawValue,
+                                                hijriYear: invite.hijriYear)
         let state = MoonActivityAttributes.ContentState(
             phase: "waiting", event: invite.event == .ramadan ? "ramadan" : "raya", authority: invite.authority, date: nil)
         let content = ActivityContent(state: state, staleDate: invite.staleAt)
@@ -115,7 +120,8 @@ enum MoonFollow {
             guard state.phase == "waiting" else { continue }
             let event: HijriEvent = state.event == "ramadan" ? .ramadan : .syawal
             guard let found = dataset.announcements.first(where: {
-                $0.event == event && $0.authority == state.authority && $0.status == .announced }) else { continue }
+                $0.event == event && $0.authority == state.authority
+                    && $0.hijriYear == activity.attributes.hijriYear && $0.status == .announced }) else { continue }
             var next = state
             next.phase = "announced"
             next.date = found.date

@@ -36,21 +36,23 @@ object MoonSighting {
     fun invite(calendar: CalendarDataset, country: String?, now: ZonedDateTime): Invite? {
         val authority = authorityFor(country) ?: return null
         for (event in listOf(HijriEvent.RAMADAN, HijriEvent.SYAWAL)) {
-            val mine = calendar.announcements.filter { it.event == event && it.authority == authority }
-            if (mine.any { it.status == CalendarAnnouncement.Status.ANNOUNCED }) continue
-            val ref = mine.firstOrNull()
-                ?: calendar.announcements.firstOrNull { it.event == event && it.authority == "MUIS" } ?: continue
-            val first = runCatching { LocalDate.parse(ref.date) }.getOrNull() ?: continue
-            val start = first.minusDays(2).atTime(12, 0).atZone(now.zone)
-            val end = first.minusDays(1).atTime(6, 0).atZone(now.zone)
-            if (!now.isBefore(start) && !now.isAfter(end)) return Invite(event, authority, ref.hijriYear, first)
+            for (ref in calendar.announcements.filter { it.event == event && it.authority == "MUIS" }) {
+                val first = runCatching { LocalDate.parse(ref.date) }.getOrNull() ?: continue
+                val start = first.minusDays(2).atTime(12, 0).atZone(now.zone)
+                val end = first.minusDays(1).atTime(6, 0).atZone(now.zone)
+                if (now.isBefore(start) || now.isAfter(end)) continue
+                // this year's announcement only: an older year's entry must never count
+                if (announced(calendar, authority, event, ref.hijriYear) != null) continue
+                return Invite(event, authority, ref.hijriYear, first)
+            }
         }
         return null
     }
 
-    /** The authority's own announced date for this event, if it has announced. */
-    fun announced(calendar: CalendarDataset, authority: String, event: HijriEvent): CalendarAnnouncement? =
+    /** The authority's own announced date for this event in this Hijri year, if it has announced. */
+    fun announced(calendar: CalendarDataset, authority: String, event: HijriEvent, hijriYear: Int): CalendarAnnouncement? =
         calendar.announcements.firstOrNull {
-            it.event == event && it.authority == authority && it.status == CalendarAnnouncement.Status.ANNOUNCED
+            it.event == event && it.authority == authority && it.hijriYear == hijriYear &&
+                it.status == CalendarAnnouncement.Status.ANNOUNCED
         }
 }

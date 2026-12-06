@@ -2185,8 +2185,8 @@
     <string name="helpfix_stored_keep" formatted="false">میرا ڈیٹا رکھیں</string>
     <string name="moon_tonight" formatted="false">آج رات</string>
     <string name="moon_title" formatted="false">چاند دیکھنے کی رات</string>
-    <string name="moon_askRamadan" formatted="false">رمضان کل شروع ہو سکتا ہے۔ جیسے ہی {authority} اعلان کرے گا ہم آپ کو بتائیں گے۔</string>
-    <string name="moon_askRaya" formatted="false">عید کل ہو سکتی ہے۔ جیسے ہی {authority} اعلان کرے گا ہم آپ کو بتائیں گے۔</string>
+    <string name="moon_askRamadan" formatted="false">آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} رمضان کا اعلان کرے گا ہم آپ کو بتائیں گے۔</string>
+    <string name="moon_askRaya" formatted="false">آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} عید کا اعلان کرے گا ہم آپ کو بتائیں گے۔</string>
     <string name="moon_follow" formatted="false">اعلان ہونے پر مجھے بتائیں</string>
     <string name="moon_notNow" formatted="false">ابھی نہیں</string>
     <string name="moon_privacy" formatted="false">ہم آپ کے بارے میں کچھ نہیں رکھتے۔</string>
@@ -2194,7 +2194,9 @@
     <string name="moon_waitingBody" formatted="false">اعلان آج رات متوقع ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
     <string name="moon_announcedBy" formatted="false">{authority} کی جانب سے اعلان</string>
     <string name="moon_ramadanTitle" formatted="false">رمضان کی تصدیق ہو گئی! رمضان کریم</string>
-    <string name="moon_ramadanBody" formatted="false">روزہ کل سے شروع ہے۔ آج رات سحری۔</string>
+    <string name="moon_ramadanBody" formatted="false">روزہ {date} سے شروع ہے۔ سحری پچھلی رات۔</string>
     <string name="moon_rayaTitle" formatted="false">عید کی تصدیق ہو گئی! عید مبارک</string>
-    <string name="moon_rayaBody" formatted="false">کل عید ہے۔ عید مبارک۔ آج رات تکبیر۔</string>
+    <string name="moon_rayaBody" formatted="false">عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔</string>
+    <string name="moon_ramadanAlert" formatted="false">پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔</string>
+    <string name="moon_rayaAlert" formatted="false">عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔</string>
 </resources>

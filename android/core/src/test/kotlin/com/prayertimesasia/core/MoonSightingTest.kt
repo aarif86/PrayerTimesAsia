@@ -41,9 +41,16 @@ class MoonSightingTest {
         assertNull(MoonSighting.invite(expected, null, at("2027-02-06T20:00:00")))
     }
 
+    @Test fun lastYearsAnnouncementDoesNotHideThisYearsOffer() {
+        val old = entry("MUIS", CalendarAnnouncement.Status.ANNOUNCED, "2026-02-19").copy(hijriYear = 1447)
+        val c = calendar(old, entry("MUIS", CalendarAnnouncement.Status.EXPECTED))
+        assertEquals(1448, MoonSighting.invite(c, "SG", at("2027-02-06T20:00:00"))?.hijriYear)
+    }
+
     @Test fun announcedLookup() {
         val c = calendar(entry("MUIS", CalendarAnnouncement.Status.ANNOUNCED, "2027-02-09"))
-        assertEquals("2027-02-09", MoonSighting.announced(c, "MUIS", HijriEvent.RAMADAN)?.date)
-        assertNull(MoonSighting.announced(c, "JAKIM", HijriEvent.RAMADAN))
+        assertEquals("2027-02-09", MoonSighting.announced(c, "MUIS", HijriEvent.RAMADAN, 1448)?.date)
+        assertNull(MoonSighting.announced(c, "JAKIM", HijriEvent.RAMADAN, 1448))
+        assertNull(MoonSighting.announced(c, "MUIS", HijriEvent.RAMADAN, 1447))   // last year never counts
     }
 }

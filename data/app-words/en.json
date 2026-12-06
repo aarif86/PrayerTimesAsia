@@ -2183,8 +2183,8 @@
   "helpfix.stored.keep": "Keep my data",
   "moon.tonight": "Tonight",
   "moon.title": "Moon sighting night",
-  "moon.askRamadan": "Ramadan may begin tomorrow. We will tell you the moment {authority} announces it.",
-  "moon.askRaya": "Hari Raya may be tomorrow. We will tell you the moment {authority} announces it.",
+  "moon.askRamadan": "The moon is looked for tonight. We will tell you the moment {authority} announces Ramadan.",
+  "moon.askRaya": "The moon is looked for tonight. We will tell you the moment {authority} announces Hari Raya.",
   "moon.follow": "Tell me when it is announced",
   "moon.notNow": "Not now",
   "moon.privacy": "We keep nothing about you.",
@@ -2192,7 +2192,9 @@
   "moon.waitingBody": "Announcement expected tonight. Follow your local religious authority.",
   "moon.announcedBy": "Announced by {authority}",
   "moon.ramadanTitle": "Ramadan is confirmed! Ramadan Kareem",
-  "moon.ramadanBody": "Fasting starts tomorrow. Sahur tonight.",
+  "moon.ramadanBody": "Fasting starts on {date}. Sahur the night before.",
   "moon.rayaTitle": "Hari Raya is confirmed! Eid Mubarak",
-  "moon.rayaBody": "Tomorrow is Hari Raya. Selamat Hari Raya. Takbir tonight."
+  "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
+  "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
+  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before."
 }

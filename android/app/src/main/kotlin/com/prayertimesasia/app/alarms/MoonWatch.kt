@@ -35,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -63,6 +64,7 @@ object MoonWatch {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString("authority", invite.authority)
             .putString("event", invite.event.raw)
+            .putInt("year", invite.hijriYear)
             .putString("firstDay", invite.firstDay.toString())
             .apply()
         schedule(context, 60_000L)
@@ -78,7 +80,7 @@ object MoonWatch {
 
     private fun stop(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .remove("authority").remove("event").remove("firstDay").apply()
+            .remove("authority").remove("event").remove("year").remove("firstDay").apply()
     }
 
     /** One check: ask for the latest calendar, post the greeting if the authority has announced. */
@@ -86,11 +88,12 @@ object MoonWatch {
         val sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val authority = sp.getString("authority", null) ?: return
         val event = HijriEvent.entries.firstOrNull { it.raw == sp.getString("event", null) } ?: return
+        val year = sp.getInt("year", 0)
         val firstDay = runCatching { LocalDate.parse(sp.getString("firstDay", "")) }.getOrNull() ?: return stop(context)
         val calendar = runCatching { CalendarDataset.decode(Http.get(Directories.CALENDAR_URL, 20_000)) }.getOrNull()
-        val found = calendar?.let { MoonSighting.announced(it, authority, event) }
+        val found = calendar?.let { MoonSighting.announced(it, authority, event, year) }
         if (found != null) {
-            post(context, authority, event)
+            post(context, authority, event, found.date)
             stop(context)
             return
         }
@@ -99,7 +102,7 @@ object MoonWatch {
         if (ZonedDateTime.now().isAfter(end)) stop(context) else schedule(context, EVERY_MS)
     }
 
-    private fun post(context: Context, authority: String, event: HijriEvent) {
+    private fun post(context: Context, authority: String, event: HijriEvent, isoDate: String) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(NotificationChannel(CHANNEL, "Ramadan and Hari Raya announcements", NotificationManager.IMPORTANCE_HIGH).apply {
@@ -109,7 +112,11 @@ object MoonWatch {
         val ramadan = event == HijriEvent.RAMADAN
         val label = context.word(R.string.moon_announcedBy, "authority" to MoonSighting.displayName(authority))
         val title = context.word(if (ramadan) R.string.moon_ramadanTitle else R.string.moon_rayaTitle)
-        val body = context.word(if (ramadan) R.string.moon_ramadanBody else R.string.moon_rayaBody)
+        val date = runCatching {
+            LocalDate.parse(isoDate).format(DateTimeFormatter.ofPattern("EEEE d MMMM", context.resources.configuration.locales[0]))
+        }.getOrNull()
+        val body = if (date != null) context.word(if (ramadan) R.string.moon_ramadanBody else R.string.moon_rayaBody, "date" to date)
+        else context.word(if (ramadan) R.string.moon_ramadanAlert else R.string.moon_rayaAlert)
         val open = PendingIntent.getActivity(context, 7312, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val picture = MoonArt.card(label, title, body, stars = if (ramadan) 3 else 5)

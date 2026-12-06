@@ -2186,8 +2186,8 @@ extension AppWords {
         "helpfix.stored.keep": "Keep my data",
         "moon.tonight": "Tonight",
         "moon.title": "Moon sighting night",
-        "moon.askRamadan": "Ramadan may begin tomorrow. We will tell you the moment {authority} announces it.",
-        "moon.askRaya": "Hari Raya may be tomorrow. We will tell you the moment {authority} announces it.",
+        "moon.askRamadan": "The moon is looked for tonight. We will tell you the moment {authority} announces Ramadan.",
+        "moon.askRaya": "The moon is looked for tonight. We will tell you the moment {authority} announces Hari Raya.",
         "moon.follow": "Tell me when it is announced",
         "moon.notNow": "Not now",
         "moon.privacy": "We keep nothing about you.",
@@ -2195,9 +2195,11 @@ extension AppWords {
         "moon.waitingBody": "Announcement expected tonight. Follow your local religious authority.",
         "moon.announcedBy": "Announced by {authority}",
         "moon.ramadanTitle": "Ramadan is confirmed! Ramadan Kareem",
-        "moon.ramadanBody": "Fasting starts tomorrow. Sahur tonight.",
+        "moon.ramadanBody": "Fasting starts on {date}. Sahur the night before.",
         "moon.rayaTitle": "Hari Raya is confirmed! Eid Mubarak",
-        "moon.rayaBody": "Tomorrow is Hari Raya. Selamat Hari Raya. Takbir tonight.",
+        "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
+        "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
+        "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before.",
     ]
 
     static let msLines: [String: String] = [
@@ -4385,8 +4387,8 @@ extension AppWords {
         "helpfix.stored.keep": "Simpan data saya",
         "moon.tonight": "Malam ini",
         "moon.title": "Malam melihat anak bulan",
-        "moon.askRamadan": "Ramadan mungkin bermula esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.",
-        "moon.askRaya": "Hari Raya mungkin esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.",
+        "moon.askRamadan": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Ramadan.",
+        "moon.askRaya": "Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Hari Raya.",
         "moon.follow": "Beritahu saya apabila diumumkan",
         "moon.notNow": "Bukan sekarang",
         "moon.privacy": "Kami tidak menyimpan apa-apa tentang anda.",
@@ -4394,9 +4396,11 @@ extension AppWords {
         "moon.waitingBody": "Pengumuman dijangka malam ini. Ikuti pihak berkuasa agama tempatan anda.",
         "moon.announcedBy": "Diumumkan oleh {authority}",
         "moon.ramadanTitle": "Ramadan telah disahkan! Ramadan Kareem",
-        "moon.ramadanBody": "Puasa bermula esok. Sahur malam ini.",
+        "moon.ramadanBody": "Puasa bermula pada {date}. Sahur pada malam sebelumnya.",
         "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
-        "moon.rayaBody": "Esok Hari Raya. Selamat Hari Raya. Takbir malam ini.",
+        "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
+        "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
+        "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya.",
     ]
 
     static let idLines: [String: String] = [
@@ -6584,8 +6588,8 @@ extension AppWords {
         "helpfix.stored.keep": "Simpan data saya",
         "moon.tonight": "Malam ini",
         "moon.title": "Malam melihat hilal",
-        "moon.askRamadan": "Ramadan mungkin dimulai besok. Kami akan memberi tahu Anda begitu {authority} mengumumkannya.",
-        "moon.askRaya": "Hari Raya mungkin besok. Kami akan memberi tahu Anda begitu {authority} mengumumkannya.",
+        "moon.askRamadan": "Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Ramadan.",
+        "moon.askRaya": "Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Hari Raya.",
         "moon.follow": "Beri tahu saya saat diumumkan",
         "moon.notNow": "Bukan sekarang",
         "moon.privacy": "Kami tidak menyimpan apa pun tentang Anda.",
@@ -6593,9 +6597,11 @@ extension AppWords {
         "moon.waitingBody": "Pengumuman diperkirakan malam ini. Ikuti otoritas agama setempat Anda.",
         "moon.announcedBy": "Diumumkan oleh {authority}",
         "moon.ramadanTitle": "Ramadan telah ditetapkan! Marhaban ya Ramadan",
-        "moon.ramadanBody": "Puasa dimulai besok. Sahur malam ini.",
+        "moon.ramadanBody": "Puasa dimulai pada {date}. Sahur pada malam sebelumnya.",
         "moon.rayaTitle": "Idulfitri telah ditetapkan! Selamat Idulfitri",
-        "moon.rayaBody": "Besok Hari Raya Idulfitri. Selamat Idulfitri. Takbir malam ini.",
+        "moon.rayaBody": "Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.",
+        "moon.ramadanAlert": "Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.",
+        "moon.rayaAlert": "Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.",
     ]
 
     static let arLines: [String: String] = [
@@ -8783,8 +8789,8 @@ extension AppWords {
         "helpfix.stored.keep": "أبقِ بياناتي",
         "moon.tonight": "الليلة",
         "moon.title": "ليلة رؤية الهلال",
-        "moon.askRamadan": "قد يبدأ رمضان غداً. سنخبرك فور إعلان {authority}.",
-        "moon.askRaya": "قد يكون العيد غداً. سنخبرك فور إعلان {authority}.",
+        "moon.askRamadan": "يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن رمضان.",
+        "moon.askRaya": "يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن العيد.",
         "moon.follow": "أخبرني عند الإعلان",
         "moon.notNow": "ليس الآن",
         "moon.privacy": "لا نحتفظ بأي شيء عنك.",
@@ -8792,9 +8798,11 @@ extension AppWords {
         "moon.waitingBody": "يُتوقع الإعلان الليلة. اتبع الجهة الدينية في بلدك.",
         "moon.announcedBy": "أعلنت {authority}",
         "moon.ramadanTitle": "تم تأكيد رمضان! رمضان كريم",
-        "moon.ramadanBody": "يبدأ الصيام غداً. السحور الليلة.",
+        "moon.ramadanBody": "يبدأ الصيام يوم {date}. السحور في الليلة السابقة.",
         "moon.rayaTitle": "تم تأكيد العيد! عيد مبارك",
-        "moon.rayaBody": "غداً العيد. عيد مبارك. التكبير الليلة.",
+        "moon.rayaBody": "العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.",
+        "moon.ramadanAlert": "تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.",
+        "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة.",
     ]
 
     static let urLines: [String: String] = [
@@ -10982,8 +10990,8 @@ extension AppWords {
         "helpfix.stored.keep": "میرا ڈیٹا رکھیں",
         "moon.tonight": "آج رات",
         "moon.title": "چاند دیکھنے کی رات",
-        "moon.askRamadan": "رمضان کل شروع ہو سکتا ہے۔ جیسے ہی {authority} اعلان کرے گا ہم آپ کو بتائیں گے۔",
-        "moon.askRaya": "عید کل ہو سکتی ہے۔ جیسے ہی {authority} اعلان کرے گا ہم آپ کو بتائیں گے۔",
+        "moon.askRamadan": "آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} رمضان کا اعلان کرے گا ہم آپ کو بتائیں گے۔",
+        "moon.askRaya": "آج رات چاند دیکھا جائے گا۔ جیسے ہی {authority} عید کا اعلان کرے گا ہم آپ کو بتائیں گے۔",
         "moon.follow": "اعلان ہونے پر مجھے بتائیں",
         "moon.notNow": "ابھی نہیں",
         "moon.privacy": "ہم آپ کے بارے میں کچھ نہیں رکھتے۔",
@@ -10991,9 +10999,11 @@ extension AppWords {
         "moon.waitingBody": "اعلان آج رات متوقع ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔",
         "moon.announcedBy": "{authority} کی جانب سے اعلان",
         "moon.ramadanTitle": "رمضان کی تصدیق ہو گئی! رمضان کریم",
-        "moon.ramadanBody": "روزہ کل سے شروع ہے۔ آج رات سحری۔",
+        "moon.ramadanBody": "روزہ {date} سے شروع ہے۔ سحری پچھلی رات۔",
         "moon.rayaTitle": "عید کی تصدیق ہو گئی! عید مبارک",
-        "moon.rayaBody": "کل عید ہے۔ عید مبارک۔ آج رات تکبیر۔",
+        "moon.rayaBody": "عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔",
+        "moon.ramadanAlert": "پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔",
+        "moon.rayaAlert": "عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔",
     ]
 
     static let bnLines: [String: String] = [
@@ -13181,8 +13191,8 @@ extension AppWords {
         "helpfix.stored.keep": "আমার ডেটা রাখুন",
         "moon.tonight": "আজ রাতে",
         "moon.title": "চাঁদ দেখার রাত",
-        "moon.askRamadan": "রমজান আগামীকাল শুরু হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
-        "moon.askRaya": "ঈদ আগামীকাল হতে পারে। {authority} ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
+        "moon.askRamadan": "আজ রাতে চাঁদ দেখা হবে। {authority} রমজান ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
+        "moon.askRaya": "আজ রাতে চাঁদ দেখা হবে। {authority} ঈদ ঘোষণা করার সাথে সাথেই আমরা আপনাকে জানাব।",
         "moon.follow": "ঘোষণা হলে আমাকে জানান",
         "moon.notNow": "এখন নয়",
         "moon.privacy": "আমরা আপনার সম্পর্কে কিছুই রাখি না।",
@@ -13190,9 +13200,11 @@ extension AppWords {
         "moon.waitingBody": "ঘোষণা আজ রাতে আশা করা হচ্ছে। আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষকে অনুসরণ করুন।",
         "moon.announcedBy": "{authority} ঘোষণা করেছে",
         "moon.ramadanTitle": "রমজান নিশ্চিত হয়েছে! রমজান কারীম",
-        "moon.ramadanBody": "আগামীকাল থেকে রোজা শুরু। আজ রাতে সেহরি।",
+        "moon.ramadanBody": "রোজা শুরু {date}। আগের রাতে সেহরি।",
         "moon.rayaTitle": "ঈদ নিশ্চিত হয়েছে! ঈদ মুবারক",
-        "moon.rayaBody": "আগামীকাল ঈদ। ঈদ মুবারক। আজ রাতে তাকবীর।",
+        "moon.rayaBody": "ঈদ {date}। ঈদ মুবারক। আগের রাতে তাকবীর।",
+        "moon.ramadanAlert": "প্রথম রোজার দিন নিশ্চিত হয়েছে। আগের রাতে সেহরি।",
+        "moon.rayaAlert": "ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।",
     ]
 
     static let trLines: [String: String] = [
@@ -15380,8 +15392,8 @@ extension AppWords {
         "helpfix.stored.keep": "Verilerimi tut",
         "moon.tonight": "Bu gece",
         "moon.title": "Hilal gözleme gecesi",
-        "moon.askRamadan": "Ramazan yarın başlayabilir. {authority} açıklar açıklamaz size haber vereceğiz.",
-        "moon.askRaya": "Bayram yarın olabilir. {authority} açıklar açıklamaz size haber vereceğiz.",
+        "moon.askRamadan": "Hilal bu gece aranacak. {authority} Ramazan'ı açıklar açıklamaz size haber vereceğiz.",
+        "moon.askRaya": "Hilal bu gece aranacak. {authority} bayramı açıklar açıklamaz size haber vereceğiz.",
         "moon.follow": "Açıklandığında bana haber ver",
         "moon.notNow": "Şimdi değil",
         "moon.privacy": "Sizinle ilgili hiçbir şey saklamıyoruz.",
@@ -15389,9 +15401,11 @@ extension AppWords {
         "moon.waitingBody": "Açıklama bu gece bekleniyor. Yerel dini otoritenizi takip edin.",
         "moon.announcedBy": "{authority} duyurdu",
         "moon.ramadanTitle": "Ramazan kesinleşti! Ramazanınız mübarek olsun",
-        "moon.ramadanBody": "Oruç yarın başlıyor. Bu gece sahur.",
+        "moon.ramadanBody": "Oruç {date} günü başlıyor. Sahur bir önceki gece.",
         "moon.rayaTitle": "Bayram kesinleşti! Bayramınız mübarek olsun",
-        "moon.rayaBody": "Yarın bayram. Bayramınız mübarek olsun. Bu gece tekbir.",
+        "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
+        "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
+        "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece.",
     ]
 
     static let frLines: [String: String] = [
@@ -17579,8 +17593,8 @@ extension AppWords {
         "helpfix.stored.keep": "Garder mes données",
         "moon.tonight": "Ce soir",
         "moon.title": "Nuit de l'observation de la lune",
-        "moon.askRamadan": "Le Ramadan peut commencer demain. Nous vous le dirons dès que {authority} l'annonce.",
-        "moon.askRaya": "L'Aïd peut être demain. Nous vous le dirons dès que {authority} l'annonce.",
+        "moon.askRamadan": "La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce le Ramadan.",
+        "moon.askRaya": "La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce l'Aïd.",
         "moon.follow": "Prévenez-moi à l'annonce",
         "moon.notNow": "Pas maintenant",
         "moon.privacy": "Nous ne gardons rien sur vous.",
@@ -17588,8 +17602,10 @@ extension AppWords {
         "moon.waitingBody": "Annonce attendue ce soir. Suivez votre autorité religieuse locale.",
         "moon.announcedBy": "Annoncé par {authority}",
         "moon.ramadanTitle": "Le Ramadan est confirmé ! Ramadan Kareem",
-        "moon.ramadanBody": "Le jeûne commence demain. Souhour ce soir.",
+        "moon.ramadanBody": "Le jeûne commence le {date}. Souhour la nuit d'avant.",
         "moon.rayaTitle": "L'Aïd est confirmé ! Aïd Moubarak",
-        "moon.rayaBody": "Demain c'est l'Aïd. Aïd Moubarak. Takbir ce soir.",
+        "moon.rayaBody": "L'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d'avant.",
+        "moon.ramadanAlert": "Le premier jour de jeûne est confirmé. Souhour la nuit d'avant.",
+        "moon.rayaAlert": "L'Aïd est confirmé. Takbir la nuit d'avant.",
     ]
 }

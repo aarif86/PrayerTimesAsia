@@ -2185,8 +2185,8 @@
     <string name="helpfix_stored_keep" formatted="false">Simpan data saya</string>
     <string name="moon_tonight" formatted="false">Malam ini</string>
     <string name="moon_title" formatted="false">Malam melihat anak bulan</string>
-    <string name="moon_askRamadan" formatted="false">Ramadan mungkin bermula esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.</string>
-    <string name="moon_askRaya" formatted="false">Hari Raya mungkin esok. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkannya.</string>
+    <string name="moon_askRamadan" formatted="false">Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Ramadan.</string>
+    <string name="moon_askRaya" formatted="false">Anak bulan dicari malam ini. Kami akan memberitahu anda sebaik sahaja {authority} mengumumkan Hari Raya.</string>
     <string name="moon_follow" formatted="false">Beritahu saya apabila diumumkan</string>
     <string name="moon_notNow" formatted="false">Bukan sekarang</string>
     <string name="moon_privacy" formatted="false">Kami tidak menyimpan apa-apa tentang anda.</string>
@@ -2194,7 +2194,9 @@
     <string name="moon_waitingBody" formatted="false">Pengumuman dijangka malam ini. Ikuti pihak berkuasa agama tempatan anda.</string>
     <string name="moon_announcedBy" formatted="false">Diumumkan oleh {authority}</string>
     <string name="moon_ramadanTitle" formatted="false">Ramadan telah disahkan! Ramadan Kareem</string>
-    <string name="moon_ramadanBody" formatted="false">Puasa bermula esok. Sahur malam ini.</string>
+    <string name="moon_ramadanBody" formatted="false">Puasa bermula pada {date}. Sahur pada malam sebelumnya.</string>
     <string name="moon_rayaTitle" formatted="false">Hari Raya telah disahkan! Selamat Hari Raya</string>
-    <string name="moon_rayaBody" formatted="false">Esok Hari Raya. Selamat Hari Raya. Takbir malam ini.</string>
+    <string name="moon_rayaBody" formatted="false">Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.</string>
+    <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.</string>
+    <string name="moon_rayaAlert" formatted="false">Hari Raya telah disahkan. Takbir pada malam sebelumnya.</string>
 </resources>

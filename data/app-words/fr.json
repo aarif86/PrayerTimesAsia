@@ -2183,8 +2183,8 @@
   "helpfix.stored.keep": "Garder mes données",
   "moon.tonight": "Ce soir",
   "moon.title": "Nuit de l'observation de la lune",
-  "moon.askRamadan": "Le Ramadan peut commencer demain. Nous vous le dirons dès que {authority} l'annonce.",
-  "moon.askRaya": "L'Aïd peut être demain. Nous vous le dirons dès que {authority} l'annonce.",
+  "moon.askRamadan": "La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce le Ramadan.",
+  "moon.askRaya": "La lune est recherchée ce soir. Nous vous le dirons dès que {authority} annonce l'Aïd.",
   "moon.follow": "Prévenez-moi à l'annonce",
   "moon.notNow": "Pas maintenant",
   "moon.privacy": "Nous ne gardons rien sur vous.",
@@ -2192,7 +2192,9 @@
   "moon.waitingBody": "Annonce attendue ce soir. Suivez votre autorité religieuse locale.",
   "moon.announcedBy": "Annoncé par {authority}",
   "moon.ramadanTitle": "Le Ramadan est confirmé ! Ramadan Kareem",
-  "moon.ramadanBody": "Le jeûne commence demain. Souhour ce soir.",
+  "moon.ramadanBody": "Le jeûne commence le {date}. Souhour la nuit d'avant.",
   "moon.rayaTitle": "L'Aïd est confirmé ! Aïd Moubarak",
-  "moon.rayaBody": "Demain c'est l'Aïd. Aïd Moubarak. Takbir ce soir."
+  "moon.rayaBody": "L'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d'avant.",
+  "moon.ramadanAlert": "Le premier jour de jeûne est confirmé. Souhour la nuit d'avant.",
+  "moon.rayaAlert": "L'Aïd est confirmé. Takbir la nuit d'avant."
 }
