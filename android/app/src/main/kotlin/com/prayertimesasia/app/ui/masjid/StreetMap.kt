@@ -121,6 +121,8 @@ internal object Mercator {
  * name, as the OpenStreetMap tile policy asks.
  */
 object OsmTiles {
+    /** The one place the map host is named. Same as web/src/core/mapTiles.ts; change both together. */
+    private const val TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
     private const val MAX_AGE_MS = 7L * 24 * 60 * 60 * 1000
     private val memory = LruCache<String, ImageBitmap>(80)
     private val loading = HashSet<String>()
@@ -199,7 +201,7 @@ object OsmTiles {
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
 
     private fun download(z: Int, x: Int, y: Int): ByteArray? {
-        val conn = URL("https://tile.openstreetmap.org/$z/$x/$y.png").openConnection() as HttpURLConnection
+        val conn = URL(TILE_URL.replace("{z}", "$z").replace("{x}", "$x").replace("{y}", "$y")).openConnection() as HttpURLConnection
         return try {
             conn.connectTimeout = 10_000
             conn.readTimeout = 15_000
