@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.prayertimesasia.app'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label BEGINSWITH "Language"'
+      ↪︎Find: First Match
