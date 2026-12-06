@@ -144,20 +144,23 @@ jobs:
         id: sim
         run: |
           set -euo pipefail
-          NAME=$(xcrun simctl list devices available -j | jq -r '
-            .devices | to_entries[] | .value[]
-            | select(.isAvailable == true and (.name | test("iPhone")))
-            | .name
-          ' | head -n1)
-          if [ -z "$NAME" ]; then xcrun simctl list devices available; exit 1; fi
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          # Newest iOS runtime first, then the first iPhone on it. Pick by ID, because the same
+          # name can exist on an older runtime only (the rented Mac has iPhone 17 Pro on 26.4 but not on 27.2).
+          UDID=$(xcrun simctl list devices available -j | jq -r '
+            .devices | to_entries
+            | map(select(.key | test("iOS-[0-9]+-[0-9]+")))
+            | sort_by(.key | capture("iOS-(?<a>[0-9]+)-(?<b>[0-9]+)") | [(.a|tonumber),(.b|tonumber)]) | reverse
+            | map(.value[] | select(.isAvailable == true and (.name | test("iPhone")))) | .[0].udid // empty
+          ')
+          if [ -z "$UDID" ]; then xcrun simctl list devices available; exit 1; fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
 
       - name: Run tests
         run: |
           xcodebuild test \
             -project PrayerTimesAsia.xcodeproj \
             -scheme PrayerTimesAsia \
-            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }},OS=latest" \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
             CODE_SIGNING_ALLOWED=NO
 
 
