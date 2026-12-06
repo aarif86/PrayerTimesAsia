@@ -63,8 +63,9 @@ class Watch(unittest.TestCase):
 
     def test_other_authorities_need_two_sources(self):
         cfg = {'sources': {'JAKIM': {'need': 2, 'sources': [
-            {'name': 'A', 'url': 'https://a.example/'}, {'name': 'B', 'url': 'https://b.example/'}]}}}
-        text = lambda d: f'<p>first day of Ramadan falls on Thursday, {d} February 2026</p>'
+            {'name': 'A', 'url': 'https://a.example/', 'must_mention': ['Malaysia']},
+            {'name': 'B', 'url': 'https://b.example/', 'must_mention': ['Malaysia']}]}}}
+        text = lambda d: f'<p>Malaysia: first day of Ramadan falls on Thursday, {d} February 2026</p>'
         orig = mw.CFG
         with tempfile.TemporaryDirectory() as t:
             p = pathlib.Path(t) / 'c.json'
@@ -78,6 +79,8 @@ class Watch(unittest.TestCase):
                 with self.assertRaises(mw.Hold):  # disagree
                     mw.decide('JAKIM', '1_ramadan', exp, getter({'https://a.example/': text(19), 'https://b.example/': text(20)}))
                 self.assertEqual(mw.decide('JAKIM', '1_ramadan', exp, getter({})), [])  # nothing yet
+                other = '<p>Saudi Arabia: first day of Ramadan falls on Thursday, 19 February 2026</p>'
+                self.assertEqual(mw.decide('JAKIM', '1_ramadan', exp, getter({'https://a.example/': other, 'https://b.example/': other})), [])  # another country never counts
             finally:
                 mw.CFG = orig
 

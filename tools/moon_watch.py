@@ -145,6 +145,10 @@ def read_muis(event, expected, get=fetch):
 def read_text_source(src, event, expected, get=fetch):
     """A generic page or feed: the full sentence must be found. Used for the 2 source rule."""
     text = to_text(get(src['url']))
+    # the page must name the country or authority, so another country's announcement can never count
+    words = src.get('must_mention') or []
+    if not words or not any(re.search(w, text, re.I) for w in words):
+        return None
     d = parse_date_for(text, event)
     if d and abs((d - expected).days) <= 1:
         return {'date': d, 'url': src['url'], 'name': src['name']}
@@ -201,11 +205,12 @@ def main(argv=None, get_override=None):
     now = now_sgt(args.now)
     cal = json.loads(CAL.read_text())
     cfg = json.loads(CFG.read_text())
-    result = {'now': now.isoformat(timespec='minutes'), 'sent': [], 'hold': [], 'waiting': []}
+    result = {'now': now.isoformat(timespec='minutes'), 'sent': [], 'hold': [], 'waiting': [], 'key': ''}
     near = expected_events(cal, now)
     if not near:
         print('No sighting evening near. Nothing to do.')
     for exp, day1 in near:
+        result['key'] = f"{exp['event']} {exp['hijri_year']}"
         for authority, info in cfg['authorities'].items():
             if already_announced(cal, authority, exp['event'], exp['hijri_year']):
                 continue

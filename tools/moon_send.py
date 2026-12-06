@@ -48,8 +48,10 @@ def main():
         import jwt
         token = jwt.encode({'iss': os.environ['APNS_TEAM_ID'], 'iat': int(time.time())}, key, algorithm='ES256',
                            headers={'kid': os.environ['APNS_KEY_ID']})
+        # stored up to 6 hours (the channel keeps the most recent message)
+        expiry = str(int(time.time()) + 6 * 3600)
         headers = {'authorization': f'bearer {token}', 'apns-channel-id': chan, 'apns-push-type': 'liveactivity',
-                   'apns-expiration': str(int(time.time()) + 6 * 3600)  # stored up to 6 hours (channel keeps the most recent message), 'apns-priority': '10'}
+                   'apns-expiration': expiry, 'apns-priority': '10'}
         with httpx.Client(http2=True, timeout=30) as c:
             r = c.post(f'{HOST[env]}/4/broadcasts/apps/{BUNDLE}', headers=headers, json=body)
         print(item['authority'], r.status_code, r.text[:200])
