@@ -53,6 +53,8 @@ jobs:
             xcrun simctl list devices -j | jq -r --arg u "$UDID" '.devices[][] | select(.udid == $u) | "Using \(.name)"'
             xcrun simctl boot "$UDID" || true
             xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl ui "$UDID" content_size large || true
+            xcrun simctl ui "$UDID" appearance light || true
             xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
             xcrun simctl install "$UDID" "$APP"
             shot() { # $1 = file name, rest = launch arguments
