@@ -15,6 +15,10 @@ on:
         description: Xcode Cloud workflow name
         default: TestFlight
         required: true
+      action:
+        description: start or status (status lists recent builds and starts nothing)
+        default: start
+        required: true
       bundle_id:
         description: App bundle id
         default: com.prayertimesasia.app
@@ -38,4 +42,5 @@ jobs:
           BRANCH: ${{ inputs.branch }}
           WORKFLOW: ${{ inputs.workflow }}
           BUNDLE_ID: ${{ inputs.bundle_id }}
+          ACTION: ${{ inputs.action }}
         run: python3 tools/xcode_cloud_start.py

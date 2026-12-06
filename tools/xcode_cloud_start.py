@@ -36,6 +36,7 @@ def call(path, body=None):
 bundle = os.environ['BUNDLE_ID']
 workflow_name = os.environ.get('WORKFLOW', 'TestFlight')
 branch = os.environ['BRANCH']
+status_only = os.environ.get('ACTION') == 'status'
 
 app = (call(f'/v1/apps?filter[bundleId]={bundle}')['data'] or [None])[0]
 if not app:
@@ -44,6 +45,13 @@ products = call(f"/v1/ciProducts?filter[app]={app['id']}")['data']
 if not products:
     sys.exit('This app has no Xcode Cloud product yet')
 product = products[0]['id']
+
+if status_only:
+    runs = call(f'/v1/ciProducts/{product}/buildRuns?limit=8&sort=-number')['data']
+    for r in runs:
+        a = r['attributes']
+        print(f"Build {a.get('number')}: {a.get('executionProgress')} {a.get('completionStatus')} started {a.get('startedDate')} finished {a.get('finishedDate')}")
+    sys.exit(0)
 
 workflows = call(f'/v1/ciProducts/{product}/workflows?limit=50')['data']
 wf = [w for w in workflows if w['attributes']['name'] == workflow_name]
