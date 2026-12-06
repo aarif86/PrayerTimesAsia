@@ -24,15 +24,20 @@ MODE = os.environ.get("MODE", "read")
 BUILD = os.environ.get("BUILD", "").strip()
 
 WHATS_NEW = {
-    "en": ("Widgets now follow the look you pick, in light and dark. The app and its alerts speak your "
-           "language, English, Malay or Indonesian, and prayer names no longer change it. "
-           "Cleaner Prayer dial around midnight and noon, and easier reading at the largest text size."),
-    "ms": ("Widget kini mengikut rupa yang anda pilih, dalam mod cerah dan gelap. Aplikasi dan amaran "
-           "menggunakan bahasa anda, Inggeris, Melayu atau Indonesia, dan nama solat tidak lagi mengubahnya. "
-           "Dail solat lebih kemas pada tengah malam dan tengah hari, serta lebih mudah dibaca pada saiz teks terbesar."),
-    "id": ("Widget kini mengikuti tampilan yang Anda pilih, dalam mode terang dan gelap. Aplikasi dan pengingat "
-           "memakai bahasa Anda, Inggris, Melayu atau Indonesia, dan nama salat tidak lagi mengubahnya. "
-           "Dial salat lebih rapi pada tengah malam dan tengah hari, serta lebih mudah dibaca pada ukuran teks terbesar."),
+    "en": ("Remind me in 10 minutes on prayer alerts, a Jumaat reminder for Singapore, and a quick check that you "
+           "will hear your alert. Your tracker has a rug you can preview and share, and it syncs between your own "
+           "Apple devices. A new short azan voice. Help us fix things in Settings. Arabic, Urdu, Bangla, Turkish and "
+           "French words. Fixes for crashes and big text."),
+    "ms": ("Butang Ingatkan saya dalam 10 minit pada amaran solat, peringatan Jumaat untuk Singapura, dan semakan "
+           "ringkas supaya anda pasti mendengar amaran anda. Penjejak anda kini ada sejadah yang boleh dilihat dan "
+           "dikongsi, serta disegerakkan antara peranti Apple anda sendiri. Suara azan pendek yang baharu. Bahagian "
+           "Bantu kami baiki di Tetapan. Perkataan dalam bahasa Arab, Urdu, Bengali, Turki dan Perancis. Pembetulan "
+           "untuk ranap aplikasi dan teks besar."),
+    "id": ("Tombol Ingatkan saya 10 menit pada pengingat salat, pengingat Jumat untuk Singapura, dan pemeriksaan "
+           "singkat agar Anda pasti mendengar pengingat. Pelacak Anda kini punya sajadah yang bisa dilihat dan "
+           "dibagikan, serta tersinkron antar perangkat Apple Anda sendiri. Suara azan pendek yang baru. Menu Bantu "
+           "kami memperbaiki di Pengaturan. Kata dalam bahasa Arab, Urdu, Bengali, Turki dan Prancis. Perbaikan "
+           "untuk aplikasi yang tertutup sendiri dan teks besar."),
 }
 
 
@@ -187,11 +192,11 @@ def main():
             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
     print("OK    phased release")
 
-    # 4. What's New, only where the box is empty.
+    # 4. What's New for this version (owner OK 6 Dec 2026), replacing text carried over from the last version.
     for loc in locs:
         a = loc["attributes"]
         text = WHATS_NEW.get(lang_of(a["locale"]))
-        if text and not (a.get("whatsNew") or "").strip():
+        if text and (a.get("whatsNew") or "").strip() != text:
             call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {
                 "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": text}}})
             print(f"OK    {a['locale']} what's new filled")
