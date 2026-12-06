@@ -1,0 +1,15 @@
+# Tracker sync between your devices (iPhone, iPad, Mac)
+
+Owner decision 6 Dec 2026: the tracker is the person's own data, so it may sync through THEIR iCloud. We keep nothing and have no server.
+
+How: a second iCloud Keychain item `tracker.v1` (kSecAttrSynchronizable, same way as the settings copy in SettingsBackup.swift). End-to-end encrypted by Apple. No sign in, no new capability or provisioning change. If iCloud Keychain is off, the copy stays on the device.
+
+What travels (Core/TrackerMerge.swift): prayed, made up, sunnah ticks, excused days, woven threads kept, Ramadan rugs earned.
+What never travels: place, home, location, alerts, language, look, the usage-counts switch, the tracker pause (haid, nifas) and the Ramadan fast record.
+
+Merge only adds: a tick on either device stays; threads never go down; a missed prayer never unweaves. Side effect: un-ticking on one device is undone when the other device still has the tick.
+When: saved with every settings save; read again when the app opens.
+Clear my data removes the shared copy, but another device that still holds the data can share it again. Delete on every device to remove it fully.
+Android: no cloud sync without an account; Auto Backup still restores settings and tracker on a new phone. Not changed here.
+Not verified on a real pair of devices yet (needs two iPhones or an iPhone and a Mac on one Apple ID, iCloud Keychain on).
+Privacy forms: Apple label stays "Data not collected" (we cannot read it); keep the line in the privacy page that the tracker can sync through your own iCloud.

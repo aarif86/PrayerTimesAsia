@@ -985,7 +985,16 @@ final class AppModel {
         scheduleNotifications()
     }
 
+    /// Adds ticks made on your other devices (through your own iCloud Keychain). Never removes any.
+    private func pullSharedTracker() {
+        guard let shared = TrackerSync.load() else { return }
+        let local = prefs.trackerRecord
+        let merged = local.merged(with: shared)
+        if merged != local { prefs.apply(merged) }
+    }
+
     func appBecameActive() {
+        pullSharedTracker()
         Task { await refreshNotificationStatus() }
         location.refresh()
         refreshOfficialTimetable()
@@ -1561,6 +1570,7 @@ final class AppModel {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         EventLog.clear()
         SettingsBackup.clear()
+        TrackerSync.clear()
         if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
         gpsPlace = nil
         prefs = Preferences()

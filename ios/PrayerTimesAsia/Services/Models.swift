@@ -704,6 +704,7 @@ struct Preferences: Codable, Equatable, Sendable {
         if let data = try? JSONEncoder().encode(self) {
             UserDefaults.standard.set(data, forKey: Self.key)
             SettingsBackup.save(data)
+            TrackerSync.push(trackerRecord)
         }
     }
 }
