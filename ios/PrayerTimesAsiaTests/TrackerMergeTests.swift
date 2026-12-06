@@ -13,7 +13,7 @@ final class TrackerMergeTests: XCTestCase {
     }
 
     func testMergingTwiceChangesNothing() {
-        var a = TrackerRecord(); a.prayedLog["2026-12-01"] = [.fajr]; a.excusedDays = ["2026-11-30"]; a.rugArchived = 3
+        var a = TrackerRecord(); a.prayedLog["2026-12-01"] = [.fajr]; a.rugArchived = 3
         let m = a.merged(with: a)
         XCTAssertEqual(m, a)
         XCTAssertEqual(m.merged(with: a), m)
@@ -49,5 +49,22 @@ final class TrackerMergeTests: XCTestCase {
         XCTAssertEqual(prefs.rugArchived, 2)
         XCTAssertTrue(prefs.followTravel)
         XCTAssertEqual(prefs.trackerRecord, r)
+    }
+
+    func testOldDaysAreIgnoredSoThreadsAreNotCountedTwice() {
+        var r = TrackerRecord()
+        r.prayedLog["2025-01-01"] = [.fajr]; r.madeUpLog["2025-01-01"] = [.fajr]; r.sunnahLog["2025-01-01"] = [.fajrBefore]
+        r.prayedLog["2026-12-01"] = [.fajr]
+        let cut = r.dropping(prayedBefore: "2025-06-01", sunnahBefore: "2025-06-01")
+        XCTAssertEqual(Array(cut.prayedLog.keys), ["2026-12-01"])
+        XCTAssertTrue(cut.madeUpLog.isEmpty)
+        XCTAssertTrue(cut.sunnahLog.isEmpty)
+        XCTAssertEqual(r.dropping(prayedBefore: nil, sunnahBefore: nil), r)
+    }
+
+    func testRestDaysAreNeverShared() {
+        var prefs = Preferences()
+        prefs.excusedDays = ["2026-12-01"]
+        XCTAssertEqual(prefs.trackerRecord, TrackerRecord())
     }
 }

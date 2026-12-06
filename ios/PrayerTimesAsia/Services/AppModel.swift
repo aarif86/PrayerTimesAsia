@@ -987,9 +987,14 @@ final class AppModel {
 
     /// Adds ticks made on your other devices (through your own iCloud Keychain). Never removes any.
     private func pullSharedTracker() {
+        let read = TrackerSync.read()
+        guard read.readable else { return }          // locked or unreadable: try again next time
         defer { TrackerSync.markPulled() }
-        guard let shared = TrackerSync.load() else { return }
+        guard let found = read.record else { return }
         let local = prefs.trackerRecord
+        // A full year already held here: older days from another device were woven into the rug already.
+        let shared = found.dropping(prayedBefore: prefs.prayedLog.count >= 399 ? prefs.prayedLog.keys.min() : nil,
+                                    sunnahBefore: prefs.sunnahLog.count >= 399 ? prefs.sunnahLog.keys.min() : nil)
         let merged = local.merged(with: shared)
         if merged != local { prefs.apply(merged) }
     }

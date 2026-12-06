@@ -19,16 +19,20 @@ enum TrackerSync {
          kSecAttrSynchronizable as String: kSecAttrSynchronizableAny]
     }
 
-    /// The shared record from this or another of your devices.
-    static func load() -> TrackerRecord? {
+    /// The shared record from this or another of your devices. `readable` is false when the
+    /// keychain could not be read (for example the phone is still locked), so nothing is assumed.
+    static func read() -> (record: TrackerRecord?, readable: Bool) {
         var query = match
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var result: AnyObject?
-        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
-              let data = result as? Data else { return nil }
-        return try? JSONDecoder().decode(TrackerRecord.self, from: data)
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecItemNotFound { return (nil, true) }
+        guard status == errSecSuccess, let data = result as? Data else { return (nil, false) }
+        return (try? JSONDecoder().decode(TrackerRecord.self, from: data), true)
     }
+
+    static func load() -> TrackerRecord? { read().record }
 
     /// Called once this run has read the shared copy and merged it in, so what is saved after
     /// that is the full, current tracker and an untick on this device sticks.
@@ -40,16 +44,16 @@ enum TrackerSync {
     static func push(_ record: TrackerRecord) -> TrackerRecord {
         let shared = pulled ? record : (load().map { record.merged(with: $0) } ?? record)
         guard !shared.isEmpty, shared != lastSaved, let data = try? JSONEncoder().encode(shared) else { return shared }
-        lastSaved = shared
         var item = match
         item[kSecAttrSynchronizable as String] = kCFBooleanTrue!
         let update: [String: Any] = [kSecValueData as String: data,
                                      kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
-        let status = SecItemUpdate(item as CFDictionary, update as CFDictionary)
+        var status = SecItemUpdate(item as CFDictionary, update as CFDictionary)
         if status == errSecItemNotFound {
             item.merge(update) { $1 }
-            SecItemAdd(item as CFDictionary, nil)
+            status = SecItemAdd(item as CFDictionary, nil)
         }
+        if status == errSecSuccess { lastSaved = shared }
         return shared
     }
 
