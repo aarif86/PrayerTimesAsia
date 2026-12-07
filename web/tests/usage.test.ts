@@ -77,7 +77,7 @@ describe('a day of use (App.daySummary)', async () => {
     // A tally saved before this release has no actions list.
     t = { day: 'd', seconds: 0, opens: 1, screens: [] }
     expect(addAction(t, 'falakAR').actions).toEqual(['falakAR'])
-    const facts = { look: 'bands', theme: 'dark', language: 'auto', alertPrayers: 5, azanSound: true, azanVoice: 'asim', azanLength: 'short' as const, ownAzan: false, alarms: 2, largeText: false, tracker: true, myMasjid: false, widgets: 0 }
+    const facts = { look: 'bands', theme: 'dark', language: 'auto', languageInUse: 'en', alertPrayers: 5, azanSound: true, azanVoice: 'asim', azanLength: 'short' as const, ownAzan: false, alarms: 2, largeText: false, tracker: true, myMasjid: false, widgets: 0 }
     const p = dayPayload({}, { ...t, actions: ['qiblaFaced'] }, facts)
     expect(p).toMatchObject({ 'Did.qiblaFaced': true, 'Did.falakAR': false, 'Pref.look': 'bands', 'Pref.alertsOn': true, 'Pref.azanVoice': 'asim', 'Pref.alarms': 2 })
     expect(Object.keys(dayPayload({}, t))).not.toContain('Pref.look')

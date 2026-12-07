@@ -220,7 +220,7 @@ class AppStore {
   private settingsFacts(): SettingsFacts {
     const p = this.prefs
     return {
-      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto',
+      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto', languageInUse: this.appWordsLang,
       alertPrayers: p.notificationsEnabled ? p.notifyPrayers.length : 0,
       azanSound: p.azanSound, azanVoice: p.azanVoice, azanLength: p.azanFull ? 'full' : 'short', ownAzan: false,
       alarms: [p.wakeUp, p.sahurAlarm, p.dhuhrAlarm, p.asrAlarm, p.maghribAlarm, p.ishaAlarm].filter((a) => a != null).length,

@@ -1056,7 +1056,7 @@ final class AppModel {
     func usageVisible(_ visible: Bool) {
         guard usageOn else { if !visible { UsageCounter.tallyStop() }; return }
         if visible {
-            UsageCounter.tallyStart(place: activePlace, settings: UsageCounter.settingsPayload(prefs, widgets: UsageCounter.widgetCount))
+            UsageCounter.tallyStart(place: activePlace, settings: UsageCounter.settingsPayload(prefs, widgets: UsageCounter.widgetCount, languageInUse: appWordsLang.rawValue))
             UsageCounter.refreshWidgetCount()
             usageScreen(selectedTab)
         } else {
