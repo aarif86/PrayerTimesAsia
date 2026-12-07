@@ -723,9 +723,22 @@ class AppStore {
     return at ? this.formatted(at) : null
   }
 
+  /**
+   * Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+   * A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+   */
+  hasStarted(p: Prayer, key: string, now = this.now()): boolean {
+    const today = this.dayKey(now)
+    if (key < today) return true
+    if (key > today) return false
+    const start = this.day(now)?.times[p]
+    return start == null || start <= now
+  }
+
   togglePrayed(p: Prayer, ms: number): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (!(this.prefs.prayedLog[key] ?? []).includes(p) && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -744,6 +757,7 @@ class AppStore {
   /** Tick or untick a prayer on a day inside the window (the month page's day sheet). */
   setPrayedKey(p: Prayer, key: string, on: boolean): void {
     if (!this.canEditDay(key)) return
+    if (on && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -766,6 +780,7 @@ class AppStore {
   setPrayed(p: Prayer, ms: number, at: number | null): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (at !== null && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const times = (prefs.prayedAt[key] ??= {})

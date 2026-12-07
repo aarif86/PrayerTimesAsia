@@ -416,9 +416,22 @@ class AppState(
         else p.copy(trackerStart = start, fairFrom = from, trackerLastSeen = seen)
     }
 
+    /**
+     * Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+     * A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+     */
+    fun hasStarted(prayer: Prayer, key: String, at: Instant = now): Boolean {
+        val today = resolver.dayKey(at)
+        if (key < today) return true
+        if (key > today) return false
+        val start = resolver.day(at, 0)?.times?.get(prayer) ?: return true
+        return !start.isAfter(at)
+    }
+
     /** Tick or untick a prayer on a day inside the window (the month page's day sheet). [madeUp] keeps the made up mark. */
     fun setPrayerOnDay(prayer: Prayer, key: String, prayed: Boolean, madeUp: Boolean) = update { p ->
         if (!canEditDay(key)) return@update p
+        if (prayed && !hasStarted(prayer, key)) return@update p
         val ticked = p.prayedLog[key] ?: emptySet()
         val set = if (prayed) ticked + prayer else ticked - prayer
         val made = (p.madeUpLog[key] ?: emptySet()).let { if (prayed && madeUp) it + prayer else it - prayer }
@@ -473,6 +486,7 @@ class AppState(
 
     /** A tap ticks a prayer as prayed on time, or takes the tick away (made up or not). */
     fun togglePrayed(prayer: Prayer, on: Instant) {
+        if (prayer !in prefs.prayedLog[resolver.dayKey(on)].orEmpty() && !hasStarted(prayer, resolver.dayKey(on))) return
         if (sideEffects) com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.TRACKER_TICKED)
         setPrayed(prayer, on, madeUp = false)
     }
@@ -484,6 +498,7 @@ class AppState(
         val key = resolver.dayKey(on)
         if (!canEditDay(key)) return@update p
         val ticked = (p.prayedLog[key] ?: emptySet())
+        if (prayer !in ticked && !hasStarted(prayer, key)) return@update p
         val wasMadeUp = prayer in (p.madeUpLog[key] ?: emptySet())
         // Tap on a ticked prayer unticks it. Hold on a made up prayer unticks it. Hold on an on time tick turns it into made up.
         val remove = prayer in ticked && (!madeUp || wasMadeUp)

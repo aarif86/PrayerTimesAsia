@@ -587,12 +587,23 @@ final class AppModel {
         prefs.prayedLog[dayKey(date)]?.contains(prayer) ?? false
     }
 
+    /// Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+    /// A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+    func hasStarted(_ prayer: Prayer, onKey key: String, now: Date = .now) -> Bool {
+        let today = dayKey(now)
+        if key < today { return true }
+        if key > today { return false }
+        guard let start = day(containing: now)?.times[prayer] else { return true }
+        return start <= now
+    }
+
     /// Tap: ticked as prayed on time, or tap again to take the tick off (a made up tick goes too).
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
         guard canEditDay(key) else { return }
-        EventLog.record(.trackerTicked)
         var set = prefs.prayedLog[key] ?? []
+        guard set.contains(prayer) || hasStarted(prayer, onKey: key) else { return }
+        EventLog.record(.trackerTicked)
         var madeUp = prefs.madeUpLog[key] ?? []
         if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }
         store(set, madeUp, key)
@@ -603,6 +614,7 @@ final class AppModel {
         let key = dayKey(date)
         guard canEditDay(key) else { return }
         var set = prefs.prayedLog[key] ?? []
+        guard set.contains(prayer) || hasStarted(prayer, onKey: key) else { return }
         var madeUp = prefs.madeUpLog[key] ?? []
         if madeUp.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer); madeUp.insert(prayer) }
         store(set, madeUp, key)
@@ -690,6 +702,7 @@ final class AppModel {
     /// Tick or untick one prayer on a day in the window (the month page's day sheet). Made up keeps its own mark.
     func setPrayer(_ prayer: Prayer, onKey key: String, prayed: Bool, madeUp: Bool = false) {
         guard canEditDay(key) else { return }
+        if prayed && !hasStarted(prayer, onKey: key) { return }
         var set = prefs.prayedLog[key] ?? []
         var made = prefs.madeUpLog[key] ?? []
         if prayed { set.insert(prayer); if madeUp { made.insert(prayer) } else { made.remove(prayer) } }
