@@ -244,12 +244,13 @@ class AppState(
 
     /** Watches for big moves when the switch is on and the phone allows it; stops otherwise. */
     fun applyFollowing() {
-        if (prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
+        if (TRAVEL_FOLLOW_AVAILABLE && prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
         else location.stopFollowing()
     }
 
     /** The Settings switch. Turning on asks for location, then for "Allow all the time". */
     fun setFollowTravel(on: Boolean) {
+        if (!TRAVEL_FOLLOW_AVAILABLE) return
         scope.launch {
             if (on) {
                 if (!location.hasPermission && permissions?.location() != true) return@launch
@@ -608,7 +609,7 @@ class AppState(
 
     /** Once after setup, ask about "Follow me when I travel" (Turn on is the main button). It stays in Settings either way. */
     fun askTravelOnce() {
-        if (!sideEffects || !prefs.hasOnboarded || prefs.followTravel) return
+        if (!TRAVEL_FOLLOW_AVAILABLE || !sideEffects || !prefs.hasOnboarded || prefs.followTravel) return
         val install = context.getSharedPreferences("install", Context.MODE_PRIVATE)
         if (install.getBoolean("travelAsked", false)) return
         install.edit().putBoolean("travelAsked", true).apply()
