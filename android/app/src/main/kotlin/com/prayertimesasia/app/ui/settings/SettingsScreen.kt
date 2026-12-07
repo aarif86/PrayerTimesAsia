@@ -621,16 +621,18 @@ private fun LanguagePage(state: AppState) {
 
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
-    Section(null, tr(R.string.travel_followRecommend)) {
-        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
-            // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-            if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
-        }
-        if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
-            val context = androidx.compose.ui.platform.LocalContext.current
-            LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
-                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    android.net.Uri.fromParts("package", context.packageName, null)))
+    if (com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) {
+        Section(null, tr(R.string.travel_followRecommend)) {
+            SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
+                // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
+                if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
+            }
+            if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", context.packageName, null)))
+                }
             }
         }
     }
