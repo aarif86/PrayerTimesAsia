@@ -9,6 +9,7 @@ import com.prayertimesasia.app.alarms.AlarmScheduler
 import com.prayertimesasia.app.data.Directories
 import com.prayertimesasia.app.data.LocationService
 import com.prayertimesasia.app.data.OfficialRepository
+import com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE
 import com.prayertimesasia.app.data.PrefsStore
 import com.prayertimesasia.app.data.UsageCounter
 import com.prayertimesasia.app.ui.theme.SkyColors
