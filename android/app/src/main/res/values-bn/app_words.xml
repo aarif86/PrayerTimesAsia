@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">আপনার ফোনে জ্যোতির্বিদ্যার হিসাব। পদ্ধতিটি দেখানো হয়। স্থানীয় মসজিদ কয়েক মিনিট আলাদা হতে পারে।</string>
     <string name="phone_blessed_middle" formatted="false">মধ্যরাত</string>
     <string name="phone_blessed_lastThird" formatted="false">রাতের শেষ তৃতীয়াংশ</string>
-    <string name="phone_blessed_spear" formatted="false">সূর্য এক বর্শা পরিমাণ উপরে (প্রায় 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">মাগরিব থেকে ফজরের মাঝামাঝি</string>
-    <string name="phone_blessed_best" formatted="false">তাহাজ্জুদ ও দোয়ার সেরা সময়</string>
     <string name="phone_falak_pending" formatted="false">ফালাক ও শরিয়াহ প্যানেলের পর্যালোচনার অপেক্ষায়। শেখা ও যাচাইয়ের জন্য। আপনার কর্তৃপক্ষের সময় অনুসরণ করুন।</string>
     <string name="phone_falak_shadowAway" formatted="false">ছায়া সরাসরি কিবলার উল্টো দিকে। ছায়া বরাবর মুখ করুন, এর মাথা থেকে লাঠির গোড়ার দিকে।</string>
     <string name="phone_falak_shadowToward" formatted="false">ছায়া সরাসরি কিবলার দিকে। ছায়া বরাবর মুখ করুন, লাঠির গোড়া থেকে এর মাথার দিকে।</string>

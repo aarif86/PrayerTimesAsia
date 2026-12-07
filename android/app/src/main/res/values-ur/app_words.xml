@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">آپ کے فون پر فلکیاتی حساب۔ طریقہ دکھایا جاتا ہے۔ مقامی مساجد چند منٹ مختلف ہو سکتی ہیں۔</string>
     <string name="phone_blessed_middle" formatted="false">آدھی رات</string>
     <string name="phone_blessed_lastThird" formatted="false">رات کا آخری تہائی</string>
-    <string name="phone_blessed_spear" formatted="false">سورج ایک نیزے کے برابر اوپر (تقریباً 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">مغرب سے فجر کا درمیان</string>
-    <string name="phone_blessed_best" formatted="false">تہجد اور دعا کا بہترین وقت</string>
     <string name="phone_falak_pending" formatted="false">فلک اور شریعہ پینل کے جائزے کا انتظار۔ سیکھنے اور جانچنے کے لیے۔ اپنے ادارے کے اوقات کی پیروی کریں۔</string>
     <string name="phone_falak_shadowAway" formatted="false">سائے سیدھے قبلہ سے مخالف سمت میں ہیں۔ سائے کے ساتھ رخ کریں، اس کے سرے سے چھڑی کی جڑ کی طرف۔</string>
     <string name="phone_falak_shadowToward" formatted="false">سائے سیدھے قبلہ کی طرف ہیں۔ سائے کے ساتھ رخ کریں، چھڑی کی جڑ سے اس کے سرے کی طرف۔</string>
