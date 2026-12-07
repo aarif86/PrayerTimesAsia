@@ -281,11 +281,14 @@ private fun DaySheet(state: AppState, key: String, onClose: () -> Unit) {
                 Prayer.obligatory.forEach { prayer ->
                     val on = prayer in ticked
                     val isMade = prayer in made
-                    val status = if (on) tr(if (isMade) R.string.tracker_madeUp else R.string.cal_onTime) else if (open) tr(R.string.cal_tapHint) else ""
+                    val started = state.hasStarted(prayer, key)
+                    val status = if (on) tr(if (isMade) R.string.tracker_madeUp else R.string.cal_onTime)
+                        else if (open) (if (started) tr(R.string.cal_tapHint) else tr(R.string.tracker_notYet).replaceFirstChar { it.uppercase() }) else ""
                     Row(
-                        Modifier.fillMaxWidth().clickable(enabled = open && !excused, onClickLabel = prayer.name(r.naming)) {
-                            // Not ticked, then on time, then made up, then off again.
+                        Modifier.fillMaxWidth().clickable(enabled = open && !excused && (on || started), onClickLabel = prayer.name(r.naming)) {
+                            // Not ticked, then on time, then made up, then off again. A tick made before the time can only come off.
                             when {
+                                on && !started -> state.setPrayerOnDay(prayer, key, prayed = false, madeUp = false)
                                 !on -> state.setPrayerOnDay(prayer, key, prayed = true, madeUp = false)
                                 !isMade -> state.setPrayerOnDay(prayer, key, prayed = true, madeUp = true)
                                 else -> state.setPrayerOnDay(prayer, key, prayed = false, madeUp = false)

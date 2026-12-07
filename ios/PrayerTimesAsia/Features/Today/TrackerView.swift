@@ -419,11 +419,12 @@ struct TrackerDaySheet: View {
                     ForEach(Prayer.obligatory, id: \.self) { prayer in
                         let prayed = model.prefs.prayedLog[key]?.contains(prayer) ?? false
                         let made = model.prefs.madeUpLog[key]?.contains(prayer) ?? false
-                        Button { cycle(prayer, prayed: prayed, made: made) } label: {
+                        let started = model.hasStarted(prayer, onKey: key)
+                        Button { cycle(prayer, prayed: prayed, made: made, started: started) } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(prayer.name(model.naming)).font(.headline)
-                                    Text(prayed ? (made ? W("tracker.madeUp") : W("cal.onTime")) : (open ? W("cal.tapHint") : " "))
+                                    Text(prayed ? (made ? W("tracker.madeUp") : W("cal.onTime")) : (open ? (started ? W("cal.tapHint") : Self.sentence(W("tracker.notYet"))) : " "))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -432,7 +433,7 @@ struct TrackerDaySheet: View {
                                     .foregroundStyle(prayed ? Theme.accentText : Color.secondary)
                             }
                         }
-                        .disabled(!open || model.isExcused(key: key))
+                        .disabled(!open || model.isExcused(key: key) || (!prayed && !started))
                         .accessibilityElement(children: .combine)
                     }
                 } header: {
@@ -456,10 +457,15 @@ struct TrackerDaySheet: View {
         .presentationDetents([.medium, .large])
     }
 
+    /// "not yet" with a capital first letter, for a line on its own.
+    private static func sentence(_ s: String) -> String { s.prefix(1).uppercased() + s.dropFirst() }
+
     /// Not ticked, then on time, then made up, then off again.
-    private func cycle(_ prayer: Prayer, prayed: Bool, made: Bool) {
+    private func cycle(_ prayer: Prayer, prayed: Bool, made: Bool, started: Bool) {
         withAnimation(.snappy) {
-            if !prayed { model.setPrayer(prayer, onKey: key, prayed: true, madeUp: false) }
+            // A tick on a prayer whose time has not come (made by mistake) can only be taken off.
+            if prayed && !started { model.setPrayer(prayer, onKey: key, prayed: false) }
+            else if !prayed { model.setPrayer(prayer, onKey: key, prayed: true, madeUp: false) }
             else if !made { model.setPrayer(prayer, onKey: key, prayed: true, madeUp: true) }
             else { model.setPrayer(prayer, onKey: key, prayed: false) }
         }
