@@ -80,7 +80,7 @@ class UsageCounterTest {
         assertEquals(t, UsageCounter.DayTally.decode(t.encode()))
         // A tally saved before this release has no actions.
         assertEquals(emptyList<String>(), UsageCounter.DayTally.decode("""{"day":"d","seconds":1,"opens":1,"screens":[]}""")!!.actions)
-        val settings = UsageCounter.settingsPayload(Preferences(trackerEnabled = true, azanFull = true), widgets = 2, ownAzan = false)
+        val settings = UsageCounter.settingsPayload(Preferences(trackerEnabled = true, azanFull = true), widgets = 2, ownAzan = false, pickedLanguage = "bn", languageInUse = "bn")
         val p = UsageCounter.dayPayload(mapOf("App.platform" to "android"), t, settings)
         assertEquals("true", p["Did.qiblaCompass"])
         assertEquals("false", p["Did.falakShadow"])
@@ -88,6 +88,8 @@ class UsageCounterTest {
         assertEquals("full", p["Pref.azanLength"])
         assertEquals("true", p["Pref.tracker"])
         assertEquals("2", p["Pref.widgets"])
+        assertEquals("bn", p["Pref.language"])
+        assertEquals("bn", p["Pref.languageInUse"])
         assertNull(UsageCounter.dayPayload(emptyMap(), t)["Pref.look"])
     }
 }

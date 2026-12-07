@@ -267,6 +267,8 @@ export interface SettingsFacts {
   theme: string
   /** The app language the person picked, or 'auto' for the phone's own. */
   language: string
+  /** The language the app screens are really in. */
+  languageInUse: string
   /** How many of the five prayers have an alert (0 when alerts are off). */
   alertPrayers: number
   azanSound: boolean
@@ -284,7 +286,7 @@ export interface SettingsFacts {
 
 export function settingsPayload(f: SettingsFacts): Payload {
   return {
-    'Pref.look': f.look, 'Pref.theme': f.theme, 'Pref.language': f.language,
+    'Pref.look': f.look, 'Pref.theme': f.theme, 'Pref.language': f.language, 'Pref.languageInUse': f.languageInUse,
     'Pref.alertPrayers': f.alertPrayers, 'Pref.alertsOn': f.alertPrayers > 0,
     'Pref.azanSound': f.azanSound, 'Pref.azanVoice': f.azanVoice, 'Pref.azanLength': f.azanLength, 'Pref.ownAzan': f.ownAzan,
     'Pref.alarms': f.alarms, 'Pref.largeText': f.largeText, 'Pref.tracker': f.tracker, 'Pref.myMasjid': f.myMasjid, 'Pref.widgets': f.widgets,
