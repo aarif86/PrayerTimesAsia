@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">حساب فلكي على هاتفك. والطريقة معروضة. قد تختلف المساجد المحلية ببضع دقائق.</string>
     <string name="phone_blessed_middle" formatted="false">منتصف الليل</string>
     <string name="phone_blessed_lastThird" formatted="false">الثلث الأخير من الليل</string>
-    <string name="phone_blessed_spear" formatted="false">الشمس قدر رمح (نحو 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">منتصف ما بين المغرب والفجر</string>
-    <string name="phone_blessed_best" formatted="false">أفضل وقت للتهجد والدعاء</string>
     <string name="phone_falak_pending" formatted="false">بانتظار مراجعة لجنة فلك وشريعة. للتعلم والتحقق. اتبع أوقات الجهة المختصة.</string>
     <string name="phone_falak_shadowAway" formatted="false">تشير الظلال مباشرة بعيدًا عن القبلة. اتجه على طول الظل، من طرفه إلى قاعدة العصا.</string>
     <string name="phone_falak_shadowToward" formatted="false">تشير الظلال مباشرة نحو القبلة. اتجه على طول الظل، من قاعدة العصا إلى طرفه.</string>

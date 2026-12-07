@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">Calcul astronomique sur votre téléphone. La méthode est indiquée. Les mosquées locales peuvent différer de quelques minutes.</string>
     <string name="phone_blessed_middle" formatted="false">Milieu de la nuit</string>
     <string name="phone_blessed_lastThird" formatted="false">Dernier tiers de la nuit</string>
-    <string name="phone_blessed_spear" formatted="false">Soleil à une longueur de lance (environ 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">À mi-chemin entre Maghrib et Fajr</string>
-    <string name="phone_blessed_best" formatted="false">Meilleur moment pour le tahajjud et les invocations</string>
     <string name="phone_falak_pending" formatted="false">En attente d\'examen par un comité de falak et de charia. Pour apprendre et vérifier. Suivez les horaires de votre autorité.</string>
     <string name="phone_falak_shadowAway" formatted="false">Les ombres pointent à l\'opposé exact de la qibla. Orientez-vous le long de l\'ombre, de sa pointe vers le pied du bâton.</string>
     <string name="phone_falak_shadowToward" formatted="false">Les ombres pointent droit vers la qibla. Orientez-vous le long de l\'ombre, du pied du bâton vers sa pointe.</string>

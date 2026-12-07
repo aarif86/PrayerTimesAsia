@@ -117,10 +117,10 @@
     <string name="today_dhuhaShort" formatted="false">Dhuha</string>
     <string name="today_midnightShort" formatted="false">Midnight</string>
     <string name="today_lastThirdShort" formatted="false">Last third</string>
-    <string name="today_imsakNote" formatted="false">10 minutes before Fajr. Finish sahur by now</string>
-    <string name="today_dhuhaNote" formatted="false">Optional prayer, 2 rakaat or more</string>
-    <string name="today_midnightNote" formatted="false">Best to pray Isha before this</string>
-    <string name="today_lastThirdNote" formatted="false">Time for tahajjud</string>
+    <string name="today_imsakNote" formatted="false">10 minutes before Subuh</string>
+    <string name="today_dhuhaNote" formatted="false">Sun is up. Dhuha begins</string>
+    <string name="today_midnightNote" formatted="false">Best to pray Isyak before this time</string>
+    <string name="today_lastThirdNote" formatted="false">Best time to pray tahajjud</string>
     <string name="today_prayed" formatted="false">, prayed</string>
     <string name="today_moreTimes" formatted="false">Show more times</string>
     <string name="today_nowNext" formatted="false">Now {now}. {next} at {time}.</string>
@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">Astronomical calculation on your phone. The method is shown. Local mosques may differ by a few minutes.</string>
     <string name="phone_blessed_middle" formatted="false">Middle of the night</string>
     <string name="phone_blessed_lastThird" formatted="false">Last third of the night</string>
-    <string name="phone_blessed_spear" formatted="false">Sun a spear\'s length up (about 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">Halfway from Maghrib to Fajr</string>
-    <string name="phone_blessed_best" formatted="false">Best time for tahajjud and dua</string>
     <string name="phone_falak_pending" formatted="false">Pending review by a falak and shariah panel. For learning and checking. Follow your authority\'s times.</string>
     <string name="phone_falak_shadowAway" formatted="false">Shadows point directly away from the qibla. Face along the shadow, from its tip to the base of the stick.</string>
     <string name="phone_falak_shadowToward" formatted="false">Shadows point directly towards the qibla. Face along the shadow, from the base of the stick to its tip.</string>

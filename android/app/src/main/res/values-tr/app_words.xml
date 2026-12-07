@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">Telefonunuzda astronomik hesap. Yöntem gösterilir. Yerel camiler birkaç dakika farklı olabilir.</string>
     <string name="phone_blessed_middle" formatted="false">Gece yarısı</string>
     <string name="phone_blessed_lastThird" formatted="false">Gecenin son üçte biri</string>
-    <string name="phone_blessed_spear" formatted="false">Güneş bir mızrak boyu yukarıda (yaklaşık 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">Akşam ile sabah arasının ortası</string>
-    <string name="phone_blessed_best" formatted="false">Teheccüd ve dua için en güzel vakit</string>
     <string name="phone_falak_pending" formatted="false">Bir felek ve şeriat kurulunun incelemesini bekliyor. Öğrenmek ve kontrol etmek için. Kurumunuzun vakitlerini izleyin.</string>
     <string name="phone_falak_shadowAway" formatted="false">Gölgeler tam olarak kıblenin tersini gösterir. Gölge boyunca, ucundan çubuğun dibine doğru dönün.</string>
     <string name="phone_falak_shadowToward" formatted="false">Gölgeler tam olarak kıbleyi gösterir. Gölge boyunca, çubuğun dibinden ucuna doğru dönün.</string>

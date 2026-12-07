@@ -117,10 +117,10 @@
     <string name="today_dhuhaShort" formatted="false">Duha</string>
     <string name="today_midnightShort" formatted="false">Tengah malam</string>
     <string name="today_lastThirdShort" formatted="false">Sepertiga akhir</string>
-    <string name="today_imsakNote" formatted="false">10 menit sebelum Subuh. Selesaikan sahur sebelum ini</string>
-    <string name="today_dhuhaNote" formatted="false">Salat sunah, dua rakaat atau lebih</string>
-    <string name="today_midnightNote" formatted="false">Sebaiknya salat Isya sebelum ini</string>
-    <string name="today_lastThirdNote" formatted="false">Waktu untuk tahajud</string>
+    <string name="today_imsakNote" formatted="false">10 menit sebelum Subuh</string>
+    <string name="today_dhuhaNote" formatted="false">Matahari sudah naik. Dhuha dimulai</string>
+    <string name="today_midnightNote" formatted="false">Sebaiknya salat Isya sebelum waktu ini</string>
+    <string name="today_lastThirdNote" formatted="false">Waktu terbaik untuk salat tahajud</string>
     <string name="today_prayed" formatted="false">, sudah salat</string>
     <string name="today_moreTimes" formatted="false">Lihat waktu lainnya</string>
     <string name="today_nowNext" formatted="false">Sekarang {now}. {next} pukul {time}.</string>
@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">Perhitungan astronomi di ponsel Anda. Metodenya ditampilkan. Masjid setempat mungkin berbeda beberapa menit.</string>
     <string name="phone_blessed_middle" formatted="false">Tengah malam</string>
     <string name="phone_blessed_lastThird" formatted="false">Sepertiga malam terakhir</string>
-    <string name="phone_blessed_spear" formatted="false">Matahari setinggi sebatang tombak (sekitar 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">Setengah jalan dari Magrib ke Subuh</string>
-    <string name="phone_blessed_best" formatted="false">Waktu terbaik untuk tahajud dan doa</string>
     <string name="phone_falak_pending" formatted="false">Menunggu tinjauan oleh panel falak dan syariah. Untuk belajar dan memeriksa. Ikuti waktu otoritas Anda.</string>
     <string name="phone_falak_shadowAway" formatted="false">Bayangan menunjuk lurus menjauhi kiblat. Menghadaplah sepanjang bayangan, dari ujungnya ke pangkal tongkat.</string>
     <string name="phone_falak_shadowToward" formatted="false">Bayangan menunjuk lurus ke arah kiblat. Menghadaplah sepanjang bayangan, dari pangkal tongkat ke ujungnya.</string>
