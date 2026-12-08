@@ -155,7 +155,14 @@ fun SettingsScreen(
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
     // The page behind (Living Sky, or the flat Bands and Gold page) comes from the root.
     var page by rememberSaveable { mutableStateOf<String?>(null) }
-    BackHandler(enabled = page != null) { page = if (page == "accuracy") "times" else null }
+    BackHandler(enabled = page != null) {
+        page = when (page) {
+            "accuracy" -> "times"
+            "helpfixReport" -> "noteProblem"
+            "helpfixStored" -> "privacy"
+            else -> null
+        }
+    }
     val settingsWord = tr(R.string.settings_title)
     CompositionLocalProvider(LocalLookForm provides true) {
         Box(Modifier.fillMaxSize()) {
@@ -180,7 +187,6 @@ fun SettingsScreen(
                 "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
-                "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
                 else -> SettingsMain(state, listState, { page = it }, openReview)
             }
         }
