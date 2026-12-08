@@ -14,9 +14,13 @@ on:
         options: [look, go]
         default: look
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   public-link:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

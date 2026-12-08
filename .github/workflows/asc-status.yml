@@ -6,6 +6,9 @@ name: TestFlight status
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   status:
     runs-on: ubuntu-latest

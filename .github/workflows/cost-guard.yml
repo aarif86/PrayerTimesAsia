@@ -11,6 +11,9 @@ concurrency:
   group: cost-guard-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   guard:
     runs-on: ubuntu-latest
