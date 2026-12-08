@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">مدد اور سوالات</string>
     <string name="settings_sendNoteProblem" formatted="false">نوٹ بھیجیں یا مسئلہ بتائیں</string>
     <string name="settings_privacyStored" formatted="false">رازداری اور محفوظ ڈیٹا</string>
+    <string name="falak_tabTools" formatted="false">ٹولز</string>
+    <string name="falak_measureShadow" formatted="false">میرا سایہ ناپیں</string>
+    <string name="falak_measureShadowSub" formatted="false">کیمرا اپنے سائے کی طرف کریں</string>
+    <string name="falak_qiblaFloor" formatted="false">فرش پر قبلہ</string>
+    <string name="falak_qiblaFloorSub" formatted="false">کیمرا آپ کے اردگرد قبلہ دکھاتا ہے</string>
+    <string name="falak_spiritLevel" formatted="false">اسپرٹ لیول</string>
+    <string name="falak_fullDetails" formatted="false">مکمل تفصیل</string>
+    <string name="falak_fullDetailsSub" formatted="false">ہر ریڈنگ، حساب کے ساتھ</string>
+    <string name="falak_groupShadow" formatted="false">اپنے سائے سے آزمائیں</string>
+    <string name="falak_groupQibla" formatted="false">قبلہ معلوم کریں</string>
+    <string name="falak_groupCheck" formatted="false">جانچیں اور سیکھیں</string>
+    <string name="falak_sectionSun" formatted="false">سورج ابھی</string>
+    <string name="falak_sectionTimes" formatted="false">نماز کے اوقات جانچیں</string>
+    <string name="falak_learnOnly" formatted="false">صرف سیکھنے کے لیے، اور علما کے جائزے کا انتظار ہے۔ ہمیشہ اپنی مقامی مذہبی اتھارٹی کی پیروی کریں۔</string>
+    <string name="falak_openTools" formatted="false">ٹولز میں خود آزمائیں</string>
+    <string name="qibla_statQibla" formatted="false">قبلہ اس طرف</string>
+    <string name="qibla_statFace" formatted="false">آپ کا رخ</string>
+    <string name="qibla_statDistance" formatted="false">فاصلہ</string>
+    <string name="qibla_sunButtonSub" formatted="false">فلک، ٹولز کھولتا ہے</string>
+    <string name="settings_groupText" formatted="false">متن</string>
+    <string name="settings_groupTime" formatted="false">وقت</string>
+    <string name="settings_groupOnScreen" formatted="false">نماز اسکرین پر</string>
+    <string name="settings_groupSource" formatted="false">آپ کے اوقات کہاں سے آتے ہیں</string>
+    <string name="settings_groupWorkedOut" formatted="false">یہ کیسے نکالے جاتے ہیں</string>
+    <string name="settings_somethingWrong" formatted="false">کچھ غلط لگ رہا ہے؟</string>
+    <string name="masjid_helpMap" formatted="false">نقشہ بہتر بنانے میں مدد کریں</string>
+    <string name="masjid_fixMap" formatted="false">نقشے پر درست کریں</string>
+    <string name="masjid_ourStory" formatted="false">ہماری کہانی اور Barakah Picks</string>
 </resources>

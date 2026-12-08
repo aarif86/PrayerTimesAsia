@@ -153,7 +153,7 @@ private fun QiblaContent(state: AppState, place: Place) {
 
     @Composable
     fun Stats() = Row(Modifier.fillMaxWidth().padding(top = 12.dp).lookCard(look).padding(horizontal = 4.dp, vertical = 12.dp)) {
-        listOf(tr(R.string.qibla_title) to statQibla, tr(R.string.qibla_facingShort) to statFacing, tr(R.string.qibla_toMakkah) to statKm).forEach { (a, b) ->
+        listOf(tr(R.string.qibla_statQibla) to statQibla, tr(R.string.qibla_statFace) to statFacing, tr(R.string.qibla_statDistance) to statKm).forEach { (a, b) ->
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(a.uppercase(), style = lookText(11.sp, FontWeight.Medium).copy(letterSpacing = 0.9.sp), color = look.c.tx2, maxLines = 1)
                 Text(b, style = lookText(17.sp, FontWeight.Bold).copy(fontFeatureSettings = "tnum"), color = look.c.tx, maxLines = 1)
@@ -174,7 +174,7 @@ private fun QiblaContent(state: AppState, place: Place) {
                 Say(20, FontWeight.Bold, align = TextAlign.Start, modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 4.dp))
                 Box(Modifier.padding(top = 18.dp)) { BandsCompass(dial) }
                 Column(Modifier.fillMaxWidth().padding(top = 14.dp)) {
-                    listOf(tr(R.string.qibla_title) to statQibla, tr(R.string.qibla_facingShort) to statFacing, tr(R.string.qibla_toMakkah) to statKm)
+                    listOf(tr(R.string.qibla_statQibla) to statQibla, tr(R.string.qibla_statFace) to statFacing, tr(R.string.qibla_statDistance) to statKm)
                         .forEachIndexed { i, (a, b) ->
                             Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).background(BandColors[i + 1]).padding(horizontal = 24.dp),
                                 verticalAlignment = Alignment.CenterVertically) {

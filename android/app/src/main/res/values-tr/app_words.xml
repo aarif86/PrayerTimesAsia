@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">Yardım ve sorular</string>
     <string name="settings_sendNoteProblem" formatted="false">Not gönderin veya sorun bildirin</string>
     <string name="settings_privacyStored" formatted="false">Gizlilik ve saklanan veriler</string>
+    <string name="falak_tabTools" formatted="false">Araçlar</string>
+    <string name="falak_measureShadow" formatted="false">Gölgemi ölç</string>
+    <string name="falak_measureShadowSub" formatted="false">Kamerayı gölgenize doğrultun</string>
+    <string name="falak_qiblaFloor" formatted="false">Yerde kıble</string>
+    <string name="falak_qiblaFloorSub" formatted="false">Kamera çevrenizdeki kıbleyi gösterir</string>
+    <string name="falak_spiritLevel" formatted="false">Su terazisi</string>
+    <string name="falak_fullDetails" formatted="false">Tüm ayrıntılar</string>
+    <string name="falak_fullDetailsSub" formatted="false">Her ölçüm, hesabıyla birlikte</string>
+    <string name="falak_groupShadow" formatted="false">Gölgenizle deneyin</string>
+    <string name="falak_groupQibla" formatted="false">Kıbleyi bulun</string>
+    <string name="falak_groupCheck" formatted="false">Kontrol edin ve öğrenin</string>
+    <string name="falak_sectionSun" formatted="false">Şu anda güneş</string>
+    <string name="falak_sectionTimes" formatted="false">Namaz vakitlerini kontrol edin</string>
+    <string name="falak_learnOnly" formatted="false">Yalnızca öğrenmek içindir ve âlimlerin incelemesini bekliyor. Her zaman yerel dinî otoritenizi izleyin.</string>
+    <string name="falak_openTools" formatted="false">Araçlar bölümünde kendiniz deneyin</string>
+    <string name="qibla_statQibla" formatted="false">Kıble şurada</string>
+    <string name="qibla_statFace" formatted="false">Şuraya bakıyorsunuz</string>
+    <string name="qibla_statDistance" formatted="false">Mesafe</string>
+    <string name="qibla_sunButtonSub" formatted="false">Falak, Araçlar açılır</string>
+    <string name="settings_groupText" formatted="false">Metin</string>
+    <string name="settings_groupTime" formatted="false">Saat</string>
+    <string name="settings_groupOnScreen" formatted="false">Namaz ekranında</string>
+    <string name="settings_groupSource" formatted="false">Vakitleriniz nereden geliyor</string>
+    <string name="settings_groupWorkedOut" formatted="false">Nasıl hesaplanıyor</string>
+    <string name="settings_somethingWrong" formatted="false">Bir şey yanlış mı görünüyor?</string>
+    <string name="masjid_helpMap" formatted="false">Haritanın gelişmesine yardım edin</string>
+    <string name="masjid_fixMap" formatted="false">Haritada düzelt</string>
+    <string name="masjid_ourStory" formatted="false">Hikâyemiz ve Barakah Picks</string>
 </resources>

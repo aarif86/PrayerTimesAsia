@@ -80,24 +80,25 @@ struct PlacesView: View {
                             } icon: { Image(systemName: "location.fill") }
                         }
                         .badge(model.prefs.useGPS ? Text(W("common.on")) : nil)
-                    }
-                    homeAndTravel
-                    if !model.location.isDenied {
-                        Section {
+                        // Checking the location again belongs with the current location, not with the nearest cities.
+                        if !model.location.isDenied {
                             Button { model.recheckLocation() } label: {
                                 Label(W("places.checkAgain"), systemImage: "arrow.clockwise")
                                     .frame(minHeight: 44, alignment: .leading)
                             }
-                            if let here = model.gpsPlace {
-                                ForEach(Array(NearbyCities.nearest(to: here).enumerated()), id: \.offset) { _, item in
-                                    Button { pick(item.place) } label: {
-                                        HStack {
-                                            placeRow(item.place)
-                                            Text(W("places.kmAway", ["km": max(1, Int(item.km.rounded()))]))
-                                                .font(.caption).foregroundStyle(.secondary)
-                                        }
-                                        .frame(minHeight: 44)
+                        }
+                    }
+                    homeAndTravel
+                    if !model.location.isDenied, let here = model.gpsPlace {
+                        Section {
+                            ForEach(Array(NearbyCities.nearest(to: here).enumerated()), id: \.offset) { _, item in
+                                Button { pick(item.place) } label: {
+                                    HStack {
+                                        placeRow(item.place)
+                                        Text(W("places.kmAway", ["km": max(1, Int(item.km.rounded()))]))
+                                            .font(.caption).foregroundStyle(.secondary)
                                     }
+                                    .frame(minHeight: 44)
                                 }
                             }
                         } header: {

@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">المساعدة والأسئلة</string>
     <string name="settings_sendNoteProblem" formatted="false">أرسل ملاحظة أو أبلغ عن مشكلة</string>
     <string name="settings_privacyStored" formatted="false">الخصوصية والبيانات المخزنة</string>
+    <string name="falak_tabTools" formatted="false">أدوات</string>
+    <string name="falak_measureShadow" formatted="false">قِس ظلي</string>
+    <string name="falak_measureShadowSub" formatted="false">وجّه الكاميرا نحو ظلك</string>
+    <string name="falak_qiblaFloor" formatted="false">القبلة على الأرض</string>
+    <string name="falak_qiblaFloorSub" formatted="false">تُظهر الكاميرا القبلة من حولك</string>
+    <string name="falak_spiritLevel" formatted="false">ميزان الماء</string>
+    <string name="falak_fullDetails" formatted="false">التفاصيل الكاملة</string>
+    <string name="falak_fullDetailsSub" formatted="false">كل قراءة مع طريقة حسابها</string>
+    <string name="falak_groupShadow" formatted="false">جرّب بظلك</string>
+    <string name="falak_groupQibla" formatted="false">اعرف القبلة</string>
+    <string name="falak_groupCheck" formatted="false">تحقق وتعلّم</string>
+    <string name="falak_sectionSun" formatted="false">الشمس الآن</string>
+    <string name="falak_sectionTimes" formatted="false">تحقق من أوقات الصلاة</string>
+    <string name="falak_learnOnly" formatted="false">للتعلّم فقط، وما زال ينتظر مراجعة العلماء. اتبع دائمًا الجهة الدينية المحلية.</string>
+    <string name="falak_openTools" formatted="false">جرّب بنفسك في الأدوات</string>
+    <string name="qibla_statQibla" formatted="false">القبلة عند</string>
+    <string name="qibla_statFace" formatted="false">أنت تواجه</string>
+    <string name="qibla_statDistance" formatted="false">المسافة</string>
+    <string name="qibla_sunButtonSub" formatted="false">يفتح الفلك، الأدوات</string>
+    <string name="settings_groupText" formatted="false">النص</string>
+    <string name="settings_groupTime" formatted="false">الوقت</string>
+    <string name="settings_groupOnScreen" formatted="false">في شاشة الصلاة</string>
+    <string name="settings_groupSource" formatted="false">من أين تأتي أوقاتك</string>
+    <string name="settings_groupWorkedOut" formatted="false">كيف تُحسب</string>
+    <string name="settings_somethingWrong" formatted="false">هل يبدو شيء خاطئًا؟</string>
+    <string name="masjid_helpMap" formatted="false">ساعد في تحسين الخريطة</string>
+    <string name="masjid_fixMap" formatted="false">صحّح على الخريطة</string>
+    <string name="masjid_ourStory" formatted="false">قصتنا وBarakah Picks</string>
 </resources>

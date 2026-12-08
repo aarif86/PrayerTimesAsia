@@ -402,10 +402,8 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                         if (state.prefs.useGPS) Text(tr(R.string.common_on), style = Txt.subheadline, color = Palette.secondary)
                     }
                     HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
-                }
-                item { HomeAndTravelCard(state) }
-                if (state.location.hasPermission) {
-                    item {
+                    // Checking the location again belongs with the current location, not with the nearest cities.
+                    if (state.location.hasPermission) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { state.recheckLocation() }.padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Icon(Icons.Filled.Refresh, null, tint = Palette.accent)
@@ -413,6 +411,9 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                         }
                         HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
                     }
+                }
+                item { HomeAndTravelCard(state) }
+                if (state.location.hasPermission) {
                     state.gpsPlace?.let { here ->
                         item { SectionHeader(tr(R.string.places_nearby)) }
                         items(com.prayertimesasia.core.Cities.all

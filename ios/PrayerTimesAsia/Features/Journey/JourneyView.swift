@@ -15,7 +15,7 @@ struct JourneyView: View {
                 SkyNow()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text(W("settings.journey")).font(Theme.screenTitle).accessibilityAddTraits(.isHeader).padding(.top, 8)
+                        Text(W("settings.myJourneys")).font(Theme.screenTitle).accessibilityAddTraits(.isHeader).padding(.top, 8)
                         if model.prefs.home != nil, !model.prefs.homeConfirmed {
                             HomeQuestionCard()
                         } else {

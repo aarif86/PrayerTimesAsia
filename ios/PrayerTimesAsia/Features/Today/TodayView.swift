@@ -107,9 +107,9 @@ struct TodayView: View {
         // bigger stack, so CI never sees it.
         VStack(alignment: .leading, spacing: 12) {
             header(now: now, day: day, shown: shown, current: current, next: next)
-            if model.showAlertsPrompt { AnyView(alertsPrompt) }
+            if model.currentPrayerCard == .alerts { AnyView(alertsPrompt) }
             AnyView(prayerHadith(next))
-            if !model.prefs.arrivalBannerDismissed { AnyView(ArrivalCard()) }
+            if model.currentPrayerCard == .arrival { AnyView(ArrivalCard()) }
             AnyView(WrongPlaceLines())
             if dayOffset == 0 { AnyView(TodayNotes(now: now)) }
             AnyView(
@@ -278,8 +278,8 @@ struct TodayView: View {
                       current: (prayer: Prayer, time: Date)?, next: (prayer: Prayer, time: Date)?, fill: Bool) -> some View {
         VStack(spacing: fill ? 14 : 12) {
             topBar(now)
-            if model.showAlertsPrompt { alertsPrompt }
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             dateHeader(shown)
@@ -502,8 +502,8 @@ struct TodayView: View {
                         .foregroundStyle(.white.opacity(0.75))
                         .contentTransition(.numericText(countsDown: true))
                 }
-                if model.showAlertsPrompt { alertsPrompt }
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
@@ -610,9 +610,9 @@ struct TodayView: View {
             // Room for the now-dot, which sits on the ring's edge.
             .padding(.bottom, 10)
             sunPlaceChip()
-            if model.showAlertsPrompt { alertsPrompt }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
             prayerHadith(next)
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -657,9 +657,9 @@ struct TodayView: View {
                         .padding(.horizontal, -Theme.gutter)
                 }
                 sunPlaceChip()
-                if model.showAlertsPrompt { alertsPrompt }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
                 prayerHadith(next)
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -1507,7 +1507,7 @@ private struct TourTip: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.tourTipDue {
+        if model.currentPrayerCard == .tour {
             GlassCard {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "lightbulb.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
@@ -1828,9 +1828,9 @@ extension TodayView {
                 VStack(spacing: 10) {
                     v12TopBar(now)
                     AnyView(v12Hero(now: now, day: day, current: current, next: next))
-                    if model.showAlertsPrompt { alertsPrompt }
+                    if model.currentPrayerCard == .alerts { alertsPrompt }
                     prayerHadith(next)
-                    if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                    if model.currentPrayerCard == .arrival { ArrivalCard() }
                     if dayOffset == 0 { TodayNotes(now: now) }
                     if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 }
@@ -1885,9 +1885,9 @@ extension TodayView {
         VStack(spacing: 10) {
             v12TopBar(now)
             AnyView(v12Hero(now: now, day: day, current: current, next: next))
-            if model.showAlertsPrompt { alertsPrompt }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
             if lookStyle != .simple { prayerHadith(next) }
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -2178,8 +2178,8 @@ extension TodayView {
                         .lineLimit(2).minimumScaleFactor(0.7)
                         .padding(.top, 2)
                 }
-                if model.showAlertsPrompt { alertsPrompt }
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }

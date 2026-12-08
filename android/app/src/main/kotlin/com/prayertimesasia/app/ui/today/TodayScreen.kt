@@ -214,15 +214,18 @@ fun Modifier.daySwipe(offset: Int, onOffset: (Int) -> Unit): Modifier = pointerI
 @Composable
 internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     val p = f.state.prefs
-    if (!p.notificationsEnabled && !p.alertsPromptDismissed) AlertsPrompt(f.state)
+    // One first-run card at a time: alerts, then arrival, then the tour tip.
+    val alertsDue = !p.notificationsEnabled && !p.alertsPromptDismissed
+    val arrivalDue = !alertsDue && !p.arrivalBannerDismissed
+    if (alertsDue) AlertsPrompt(f.state)
     // Before Subuh and before Asar: the hadith of the two cool prayers. Today only, and only on the list pages.
     val next = f.next?.first
     if (hadith && f.isToday && (next == Prayer.FAJR || next == Prayer.ASR)) {
         HadithView(f.state, HadithId.COOL_PRAYERS, tag = "Before ${next!!.name(f.state.resolver.naming)}")
     }
-    if (!p.arrivalBannerDismissed) ArrivalCard(f.state)
+    if (arrivalDue) ArrivalCard(f.state)
     WrongPlaceLines(f.state)
-    if (f.offset == 0) TourTip(f.state)
+    if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
     if (f.offset == 0) LongDaysNote(f.state, f.now)
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
