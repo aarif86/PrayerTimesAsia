@@ -1103,7 +1103,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
     val index = listOf(
         SearchHit(alertsPage, alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur"),
         SearchHit(tr(R.string.settings_azan), alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice tone muezzin"),
-        SearchHit(tr(R.string.phone_azan_own), alertsPage, "music", "ownAzan", "azan adhan own recording voice sound"),
+        SearchHit(tr(R.string.phone_azan_own), alertsPage, "music", "alerts", "azan adhan own recording voice sound"),
         SearchHit(tr(R.string.settings_location), tr(R.string.settings_location), "map-pin", "location", "place city gps auto"),
         SearchHit(tr(R.string.journey_home), prayerScreen, "map-pin", "places", "where is my home postcode set change travel distance"),
         SearchHit(tr(R.string.settings_musafirMode), prayerScreen, "map-pin", "places", "travel traveller shorten jamak qasar journey 81 89 km marhalah"),
