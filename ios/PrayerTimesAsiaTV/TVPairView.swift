@@ -15,17 +15,17 @@ struct TVPairView: View {
     var body: some View {
         HStack(spacing: 100) {
             VStack(alignment: .leading, spacing: 28) {
-                Text("Set up from your phone")
+                Text(TVWords.t("setup"))
                     .font(.system(size: 72, weight: .bold)).foregroundStyle(gold)
-                Text("1. Scan the picture with your phone camera.")
-                Text("2. Choose your place.")
-                Text("3. Tap send. This screen will change by itself.")
+                Text(TVWords.t("step1"))
+                Text(TVWords.t("step2"))
+                Text(TVWords.t("step3"))
                 if offline {
-                    Text("No internet right now. Trying again.").foregroundStyle(.orange)
+                    Text(TVWords.t("offline")).foregroundStyle(.orange)
                 }
                 HStack(spacing: 40) {
-                    if canSkip { Button("Use Singapore for now", action: onSkip) }
-                    if let onCancel { Button("Back", action: onCancel) }
+                    if canSkip { Button(TVWords.t("useSG"), action: onSkip) }
+                    if let onCancel { Button(TVWords.t("back"), action: onCancel) }
                 }
                 .padding(.top, 20)
             }
@@ -40,7 +40,7 @@ struct TVPairView: View {
                     Text(wait.code)
                         .font(.system(size: 96, weight: .bold, design: .monospaced))
                         .tracking(8)
-                    Text("or open prayertimes.asia/tv and type this code")
+                    Text(TVWords.t("orType"))
                         .font(.system(size: 30)).foregroundStyle(.secondary)
                 } else {
                     ProgressView().scaleEffect(2)

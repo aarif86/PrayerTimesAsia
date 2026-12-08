@@ -35,16 +35,16 @@ struct TVTimes: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(place.name)
                         .font(.system(size: 38)).foregroundStyle(.secondary)
-                    Text(iftar ? "Iftar" : lead.prayer.name(style, isFriday: isFriday(now)))
+                    Text(iftar ? TVWords.t("iftar") : lead.prayer.name(style, isFriday: isFriday(now)))
                         .font(.system(size: 120, weight: .bold))
                         .foregroundStyle(gold)
                     Text(countdown(to: lead.time, from: now))
                         .font(.system(size: 150, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .minimumScaleFactor(0.5)
-                    Text("until " + format(lead.time))
+                    Text(TVWords.t("until") + " " + format(lead.time))
                         .font(.system(size: 42)).foregroundStyle(.secondary)
-                    Button("Change place from my phone", action: onChange)
+                    Button(TVWords.t("change"), action: onChange)
                         .padding(.top, 24)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,7 +64,7 @@ struct TVTimes: View {
                         .padding(.horizontal, 28).padding(.vertical, 12)
                         .background(RoundedRectangle(cornerRadius: 18).fill(isLead ? gold.opacity(0.16) : .clear))
                     }
-                    Text("Calculated on this TV with " + place.method.shortName + ". Follow your local religious authority.")
+                    Text(TVWords.footer(method: place.method.shortName))
                         .font(.system(size: 30)).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.top, 8)
