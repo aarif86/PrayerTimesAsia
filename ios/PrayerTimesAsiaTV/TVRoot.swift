@@ -29,11 +29,13 @@ struct TVTimes: View {
             let now = context.date
             let days = place.days(at: now)
             let lead = TVLead(days, at: now)
+            // In Ramadan the Maghrib countdown is the family's Iftar countdown.
+            let iftar = lead.prayer == .maghrib && Hijri.isRamadan(now, timeZone: place.timeZone)
             HStack(alignment: .center, spacing: 120) {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(place.name)
                         .font(.system(size: 38)).foregroundStyle(.secondary)
-                    Text(lead.prayer.name(style, isFriday: isFriday(now)))
+                    Text(iftar ? "Iftar" : lead.prayer.name(style, isFriday: isFriday(now)))
                         .font(.system(size: 120, weight: .bold))
                         .foregroundStyle(gold)
                     Text(countdown(to: lead.time, from: now))
