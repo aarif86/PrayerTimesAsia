@@ -200,13 +200,14 @@ struct PlacesView: View {
             if home != nil {
                 Button { showPlan = true } label: {
                     HStack {
-                        Label(W("home.planEach"), systemImage: "clock")
+                        Label(W("settings.myJourneys"), systemImage: "clock")
                         Spacer()
                         Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                     }
                     .frame(minHeight: 44)
                 }
             }
+            FollowTravelRows()
         } header: {
             Text(W("home.homeAndTravel"))
         }
