@@ -74,6 +74,7 @@ import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.data.Http
 import com.prayertimesasia.app.data.MasjidListStore
+import com.prayertimesasia.app.ui.components.lookCard
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.LineIcons
 import com.prayertimesasia.app.ui.components.tr
@@ -440,11 +441,11 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
             }
             Column(Modifier.padding(horizontal = Dims.gutter)) {
                 if (singapore && !friday && here != null) FridayCard(look, here, false, mode, h24, dhuhr, focus)
-                if (mine == null) {
+                if (mine == null && here != null) {
                     // A masjid with a Prayer Times Asia screen: this is where its iqamah times come from.
                     Column(Modifier.fillMaxWidth().padding(top = 14.dp).lookCard(look).padding(14.dp)) {
                         Text(tr(R.string.myMasjid_title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.tx)
-                        Text(tr(R.string.myMasjid_scanHelp), fontSize = 13.sp, lineHeight = 18.sp, color = c.tx2, modifier = Modifier.padding(top = 4.dp))
+                        Text(tr(R.string.phone_masjid_scanQr), fontSize = 13.sp, lineHeight = 18.sp, color = c.tx2, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
                 if (here != null) {
