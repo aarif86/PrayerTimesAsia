@@ -227,6 +227,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: PrayerTimesAsiaTV
+        excludes: ["art/**"]
       - path: PrayerTimesAsia/Core/Prayer.swift
       - path: PrayerTimesAsia/Core/CalculationMethod.swift
       - path: PrayerTimesAsia/Core/PrayerEngine.swift
@@ -236,9 +237,14 @@ targets:
       - path: PrayerTimesAsia/Core/AppWordsData.swift
       - path: PrayerTimesAsia/Core/RamadanContent.swift
       - path: PrayerTimesAsia/Core/Geo.swift
+      - path: PrayerTimesAsia/Core/AsiaRegions.swift
+      - path: PrayerTimesAsia/Core/Countries.swift
     info:
       path: Generated/PrayerTimesAsiaTV.Info.plist
       properties:
+        TVTopShelfImage:
+          TVTopShelfPrimaryImage: "Top Shelf Image"
+          TVTopShelfPrimaryImageWide: "Top Shelf Image Wide"
         CFBundleDisplayName: "Prayer Times Asia"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
@@ -251,6 +257,7 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "3"
         SDKROOT: appletvos
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
 
   PrayerTimesAsiaTests:
     type: bundle.unit-test

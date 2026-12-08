@@ -1,8 +1,27 @@
 import SwiftUI
 
-/// Big countdown on the left, today's six times on the right. Calm, dark, readable from the sofa.
+/// Chooses between the pairing screen and the times. The place comes from the phone (see TVPairing).
 struct TVRoot: View {
-    private let place = TVPlace.singapore
+    @State private var place: TVPlace? = TVStore.load()
+    @State private var pairing = false
+
+    var body: some View {
+        if pairing || place == nil {
+            TVPairView(canSkip: place == nil, onPlace: { p in
+                TVStore.save(p); place = p; pairing = false
+            }, onSkip: {
+                place = .singapore; pairing = false
+            }, onCancel: place == nil ? nil : { pairing = false })
+        } else if let place {
+            TVTimes(place: place, onChange: { pairing = true })
+        }
+    }
+}
+
+/// Big countdown on the left, today's six times on the right. Calm, dark, readable from the sofa.
+struct TVTimes: View {
+    let place: TVPlace
+    let onChange: () -> Void
     private let style = NamingStyle.international
 
     var body: some View {
@@ -13,7 +32,7 @@ struct TVRoot: View {
             HStack(alignment: .center, spacing: 120) {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(place.name)
-                        .font(.title3).foregroundStyle(.secondary)
+                        .font(.system(size: 38)).foregroundStyle(.secondary)
                     Text(lead.prayer.name(style, isFriday: isFriday(now)))
                         .font(.system(size: 120, weight: .bold))
                         .foregroundStyle(gold)
@@ -22,7 +41,9 @@ struct TVRoot: View {
                         .monospacedDigit()
                         .minimumScaleFactor(0.5)
                     Text("until " + format(lead.time))
-                        .font(.title2).foregroundStyle(.secondary)
+                        .font(.system(size: 42)).foregroundStyle(.secondary)
+                    Button("Change place from my phone", action: onChange)
+                        .padding(.top, 24)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -42,19 +63,19 @@ struct TVRoot: View {
                         .background(RoundedRectangle(cornerRadius: 18).fill(isLead ? gold.opacity(0.16) : .clear))
                     }
                     Text("Calculated on this TV with " + place.method.shortName + ". Follow your local religious authority.")
-                        .font(.callout).foregroundStyle(.secondary)
+                        .font(.system(size: 30)).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.top, 8)
                 }
                 .frame(width: 720)
             }
             .padding(.horizontal, 100)
+            .padding(.vertical, 60)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
                 LinearGradient(colors: [Color(red: 0.04, green: 0.09, blue: 0.2), Color(red: 0.02, green: 0.04, blue: 0.1)],
                                startPoint: .top, endPoint: .bottom).ignoresSafeArea())
             .environment(\.colorScheme, .dark)
-            .accessibilityElement(children: .combine)
         }
     }
 
