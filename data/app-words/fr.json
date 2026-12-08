@@ -2277,5 +2277,18 @@
   "alerts.doorQuiet": "Silence et Concentration",
   "alerts.doorQuietSub": "Concentration, vibreur seulement, heures calmes",
   "alerts.doorOn": "{n} activé",
-  "alerts.doorQuietAndroidSub": "Vibreur seulement et heures calmes"
+  "alerts.doorQuietAndroidSub": "Vibreur seulement et heures calmes",
+  "settings.groupPrayer": "Prière",
+  "settings.groupThemes": "Thèmes",
+  "settings.groupTextLang": "Texte et langue",
+  "settings.groupWorship": "Ramadan et dévotion",
+  "settings.groupData": "Vos données",
+  "settings.groupShareAbout": "Partager et à propos",
+  "settings.footPrayer": "Où vous êtes, comment les heures sont calculées, et quand vous les entendez.",
+  "settings.footTextLang": "Comment l'application s'affiche sur votre téléphone.",
+  "settings.footWorship": "L'aide du Ramadan, votre suivi et le hadith du jour.",
+  "settings.footData": "Vous décidez de ce qui reste sur ce téléphone.",
+  "settings.helpQuestions": "Aide et questions",
+  "settings.sendNoteProblem": "Nous écrire ou signaler un problème",
+  "settings.privacyStored": "Confidentialité et données gardées"
 }

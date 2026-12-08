@@ -2280,4 +2280,17 @@
     <string name="alerts_doorQuietSub" formatted="false">Odak, sadece titreşim, sessiz saatler</string>
     <string name="alerts_doorOn" formatted="false">{n} açık</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">Sadece titreşim ve sessiz saatler</string>
+    <string name="settings_groupPrayer" formatted="false">Namaz</string>
+    <string name="settings_groupThemes" formatted="false">Temalar</string>
+    <string name="settings_groupTextLang" formatted="false">Yazı ve dil</string>
+    <string name="settings_groupWorship" formatted="false">Ramazan ve ibadet</string>
+    <string name="settings_groupData" formatted="false">Verileriniz</string>
+    <string name="settings_groupShareAbout" formatted="false">Paylaş ve hakkında</string>
+    <string name="settings_footPrayer" formatted="false">Bulunduğunuz yer, vakitlerin nasıl hesaplandığı ve onları ne zaman duyacağınız.</string>
+    <string name="settings_footTextLang" formatted="false">Uygulamanın telefonunuzda nasıl göründüğü.</string>
+    <string name="settings_footWorship" formatted="false">Ramazan yardımı, takipçiniz ve günlük hadis.</string>
+    <string name="settings_footData" formatted="false">Bu telefonda ne kalacağına siz karar verirsiniz.</string>
+    <string name="settings_helpQuestions" formatted="false">Yardım ve sorular</string>
+    <string name="settings_sendNoteProblem" formatted="false">Not gönderin veya sorun bildirin</string>
+    <string name="settings_privacyStored" formatted="false">Gizlilik ve saklanan veriler</string>
 </resources>

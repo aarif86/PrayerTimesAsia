@@ -2280,4 +2280,17 @@
     <string name="alerts_doorQuietSub" formatted="false">Fokus, getar sahaja, waktu senyap</string>
     <string name="alerts_doorOn" formatted="false">{n} aktif</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">Getar sahaja dan waktu senyap</string>
+    <string name="settings_groupPrayer" formatted="false">Solat</string>
+    <string name="settings_groupThemes" formatted="false">Tema</string>
+    <string name="settings_groupTextLang" formatted="false">Teks dan bahasa</string>
+    <string name="settings_groupWorship" formatted="false">Ramadan dan ibadah</string>
+    <string name="settings_groupData" formatted="false">Data anda</string>
+    <string name="settings_groupShareAbout" formatted="false">Kongsi dan perihal</string>
+    <string name="settings_footPrayer" formatted="false">Tempat anda, cara waktu dikira, dan bila anda mendengarnya.</string>
+    <string name="settings_footTextLang" formatted="false">Cara aplikasi dipaparkan pada telefon anda.</string>
+    <string name="settings_footWorship" formatted="false">Bantuan Ramadan, penjejak anda dan hadis harian.</string>
+    <string name="settings_footData" formatted="false">Anda tentukan apa yang kekal pada telefon ini.</string>
+    <string name="settings_helpQuestions" formatted="false">Bantuan dan soalan lazim</string>
+    <string name="settings_sendNoteProblem" formatted="false">Hantar nota atau laporkan masalah</string>
+    <string name="settings_privacyStored" formatted="false">Privasi dan data tersimpan</string>
 </resources>

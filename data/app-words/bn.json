@@ -2277,5 +2277,18 @@
   "alerts.doorQuiet": "নীরব ও ফোকাস",
   "alerts.doorQuietSub": "ফোকাস, শুধু কম্পন, নীরব সময়",
   "alerts.doorOn": "{n} চালু",
-  "alerts.doorQuietAndroidSub": "শুধু কম্পন ও নীরব সময়"
+  "alerts.doorQuietAndroidSub": "শুধু কম্পন ও নীরব সময়",
+  "settings.groupPrayer": "নামাজ",
+  "settings.groupThemes": "থিম",
+  "settings.groupTextLang": "লেখা ও ভাষা",
+  "settings.groupWorship": "রমজান ও ইবাদত",
+  "settings.groupData": "আপনার তথ্য",
+  "settings.groupShareAbout": "শেয়ার ও পরিচিতি",
+  "settings.footPrayer": "আপনি কোথায় আছেন, সময় কীভাবে হিসাব হয়, আর কখন শুনবেন।",
+  "settings.footTextLang": "আপনার ফোনে অ্যাপ কেমন দেখায়।",
+  "settings.footWorship": "রমজানের সহায়তা, আপনার ট্র্যাকার ও প্রতিদিনের হাদিস।",
+  "settings.footData": "এই ফোনে কী থাকবে তা আপনিই ঠিক করেন।",
+  "settings.helpQuestions": "সহায়তা ও প্রশ্ন",
+  "settings.sendNoteProblem": "নোট পাঠান বা সমস্যা জানান",
+  "settings.privacyStored": "গোপনীয়তা ও জমানো তথ্য"
 }

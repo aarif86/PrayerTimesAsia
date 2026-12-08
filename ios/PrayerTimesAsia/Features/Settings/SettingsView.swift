@@ -8,8 +8,6 @@ struct SettingsView: View {
     @AppStorage("macSidebarRight") private var sidebarRight = false
     @Environment(AppModel.self) private var model
     @State private var showReview = false
-    @State private var showNote = false
-    @State private var showProblem = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     /// A main tab (no Done button) rather than a sheet.
@@ -62,6 +60,13 @@ struct SettingsView: View {
                         }
                     }
                     .foregroundStyle(.primary)
+                    NavigationLink { FunRemindersPage() } label: {
+                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
+                    }
+                } header: {
+                    Text(W("settings.groupPrayer"))
+                } footer: {
+                    Text(W("settings.footPrayer"))
                 }
                 .lookRows(look)
 
@@ -82,6 +87,10 @@ struct SettingsView: View {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
                                     value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
                     }
+                } header: {
+                    Text(W("settings.groupTextLang"))
+                } footer: {
+                    Text(W("settings.footTextLang"))
                 }
                 .lookRows(look)
 
@@ -97,9 +106,10 @@ struct SettingsView: View {
                         SettingsRow(W("hadith.title"), icon: "book.fill", slot: 2, color: .brown,
                                     value: model.prefs.showHadith || model.prefs.hadithInAlerts ? W("common.on") : W("common.off"))
                     }
-                    NavigationLink { FunRemindersPage() } label: {
-                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
-                    }
+                } header: {
+                    Text(W("settings.groupWorship"))
+                } footer: {
+                    Text(W("settings.footWorship"))
                 }
                 .lookRows(look)
 
@@ -108,22 +118,24 @@ struct SettingsView: View {
                         SettingsRow(W("settings.movePhone"), icon: "arrow.left.arrow.right", slot: 3, color: .cyan)
                     }
                     NavigationLink { PrivacyPage() } label: {
-                        SettingsRow(W("settings.privacy"), icon: "hand.raised.fill", slot: 4, color: .blue)
+                        SettingsRow(W("settings.privacyStored"), icon: "hand.raised.fill", slot: 4, color: .blue)
                     }
-                    NavigationLink { HelpPage() } label: {
-                        SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
-                    }
+                } header: {
+                    Text(W("settings.groupData"))
+                } footer: {
+                    Text(W("settings.footData"))
                 }
                 .lookRows(look)
 
                 Section {
-                    HelpFixRows()
-                    Button { showProblem = true } label: {
-                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                    NavigationLink { HelpPage() } label: {
+                        SettingsRow(W("settings.helpQuestions"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
-                    .foregroundStyle(.primary)
+                    NavigationLink { NoteOrProblemPage() } label: {
+                        SettingsRow(W("settings.sendNoteProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                    }
                 } header: {
-                    Text(W("settings.helpFix"))
+                    Text(W("settings.help"))
                 } footer: {
                     Text(W("helpfix.footer"))
                 }
@@ -139,10 +151,6 @@ struct SettingsView: View {
                         SettingsRow(W("settings.rateApp"), icon: "star.fill", slot: 1, color: .yellow)
                     }
                     .foregroundStyle(.primary)
-                    Button { showNote = true } label: {
-                        SettingsRow(W("settings.sendUsNote"), icon: "envelope.fill", slot: 2, color: .blue)
-                    }
-                    .foregroundStyle(.primary)
                     NavigationLink { PicksPage() } label: {
                         SettingsRow(picksName, icon: "gift.fill", slot: 3, color: .pink, value: model.prefs.showOffers ? W("common.on") : W("common.off"))
                     }
@@ -150,6 +158,8 @@ struct SettingsView: View {
                         SettingsRow(W("settings.aboutCredits"), icon: "info.circle.fill", slot: 4, color: .gray)
                     }
                     .id("makers")
+                } header: {
+                    Text(W("settings.groupShareAbout"))
                 } footer: {
                     Text(W("settings.versionN", ["v": Bundle.main.appVersion]))
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -166,8 +176,6 @@ struct SettingsView: View {
             }
             .settingsPage(W("tab.settings"), inline: false)
             .sheet(isPresented: $showReview) { ReviewView() }
-            .sheet(isPresented: $showNote) { NoteView() }
-            .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
@@ -870,6 +878,11 @@ private struct PrivacyPage: View {
         @Bindable var model = model
         Form {
             Section {
+                NavigationLink { StoredDataPage() } label: {
+                    Label(W("helpfix.stored.title"), systemImage: "internaldrive.fill")
+                }
+            }
+            Section {
                 Label(W("phone.settings.noAds"), systemImage: "hand.raised.fill")
                 Label(W("settings.privacyPhone"), systemImage: "location.slash.fill")
                 Label(W("settings.privacyMasjid"), systemImage: "map.fill")
@@ -896,7 +909,7 @@ private struct PrivacyPage: View {
                 Link(W("settings.privacyPolicy"), destination: SettingsLinks.privacy)
             }
         }
-        .settingsPage(W("settings.privacy"))
+        .settingsPage(W("settings.privacyStored"))
         .task {
             notifications = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }
@@ -914,6 +927,35 @@ private struct PrivacyPage: View {
         case .denied: return W("common.off")
         default: return W("settings.notAsked")
         }
+    }
+}
+
+/// One door for everything that sends us a message: a note, a problem, or a problem report.
+private struct NoteOrProblemPage: View {
+    @State private var showNote = false
+    @State private var showProblem = false
+
+    var body: some View {
+        Form {
+            Section {
+                Button { showProblem = true } label: {
+                    SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                }
+                .foregroundStyle(.primary)
+                NavigationLink { ProblemReportPage() } label: {
+                    SettingsRow(W("helpfix.report.title"), icon: "doc.text.magnifyingglass", slot: 6, color: .red)
+                }
+                Button { showNote = true } label: {
+                    SettingsRow(W("settings.sendUsNote"), icon: "envelope.fill", slot: 2, color: .blue)
+                }
+                .foregroundStyle(.primary)
+            } footer: {
+                Text(W("helpfix.footer"))
+            }
+        }
+        .settingsPage(W("settings.sendNoteProblem"))
+        .sheet(isPresented: $showNote) { NoteView() }
+        .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
     }
 }
 
@@ -1033,7 +1075,7 @@ struct LookPictureStrip: View {
     }
 
     private var lookTitle: some View {
-        Text(W("settings.lookFeel")).font(.headline).lineLimit(1)
+        Text(W("settings.groupThemes")).font(.headline).lineLimit(1)
     }
 
     private var appearancePicker: some View {

@@ -2277,5 +2277,18 @@
   "alerts.doorQuiet": "Senyap dan Fokus",
   "alerts.doorQuietSub": "Fokus, getar saja, jam senyap",
   "alerts.doorOn": "{n} aktif",
-  "alerts.doorQuietAndroidSub": "Getar saja dan jam senyap"
+  "alerts.doorQuietAndroidSub": "Getar saja dan jam senyap",
+  "settings.groupPrayer": "Salat",
+  "settings.groupThemes": "Tema",
+  "settings.groupTextLang": "Teks dan bahasa",
+  "settings.groupWorship": "Ramadan dan ibadah",
+  "settings.groupData": "Data Anda",
+  "settings.groupShareAbout": "Bagikan dan tentang",
+  "settings.footPrayer": "Di mana Anda berada, cara waktu dihitung, dan kapan Anda mendengarnya.",
+  "settings.footTextLang": "Cara aplikasi tampil di ponsel Anda.",
+  "settings.footWorship": "Bantuan Ramadan, pelacak Anda dan hadis harian.",
+  "settings.footData": "Anda yang menentukan apa yang tersimpan di ponsel ini.",
+  "settings.helpQuestions": "Bantuan dan pertanyaan",
+  "settings.sendNoteProblem": "Kirim catatan atau laporkan masalah",
+  "settings.privacyStored": "Privasi dan data tersimpan"
 }

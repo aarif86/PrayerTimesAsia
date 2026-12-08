@@ -155,7 +155,14 @@ fun SettingsScreen(
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
     // The page behind (Living Sky, or the flat Bands and Gold page) comes from the root.
     var page by rememberSaveable { mutableStateOf<String?>(null) }
-    BackHandler(enabled = page != null) { page = if (page == "accuracy") "times" else null }
+    BackHandler(enabled = page != null) {
+        page = when (page) {
+            "accuracy" -> "times"
+            "helpfixReport" -> "noteProblem"
+            "helpfixStored" -> "privacy"
+            else -> null
+        }
+    }
     val settingsWord = tr(R.string.settings_title)
     CompositionLocalProvider(LocalLookForm provides true) {
         Box(Modifier.fillMaxSize()) {
@@ -171,13 +178,16 @@ fun SettingsScreen(
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
                 "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
-                "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
-                "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
-                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = null }) { ProblemReportPage(state) }
-                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = null }) { StoredDataPage(state) }
+                "privacy" -> SettingsPage(tr(R.string.settings_privacyStored), settingsWord, { page = null }) { PrivacyPage(state) { page = "helpfixStored" } }
+                "help" -> SettingsPage(tr(R.string.settings_helpQuestions), settingsWord, { page = null }) { HelpPage(state, openGuide) }
+                "noteProblem" -> SettingsPage(tr(R.string.settings_sendNoteProblem), settingsWord, { page = null }) {
+                    NoteProblemPage(openProblem, openNote) { page = "helpfixReport" }
+                }
+                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = "noteProblem" }) { ProblemReportPage(state) }
+                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
-                else -> SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem)
+                else -> SettingsMain(state, listState, { page = it }, openReview)
             }
         }
     }
@@ -223,7 +233,7 @@ private fun LookStrip(state: AppState) {
         // Big text: stack the title above the switch, so neither is squeezed or cut.
         val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
         val title: @Composable (Modifier) -> Unit = { m ->
-            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
+            Text(tr(R.string.settings_groupThemes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
                 modifier = m.semantics { heading() })
         }
         val switch: @Composable (Modifier) -> Unit = { m ->
@@ -274,7 +284,7 @@ private fun LookStrip(state: AppState) {
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
-private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit) {
+private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -296,48 +306,45 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer)) {
                     NavRow(tr(R.string.settings_location), "map-pin", bandIcon(1, 0), r.activePlace?.name ?: tr(R.string.settings_notSet)) { go("location") }
                     NavRow(tr(R.string.settings_prayerTimes), "clock", bandIcon(1, 1), r.method.shortName) { go("times") }
                     NavRow(tr(R.string.settings_alertsAlarms), "alarm-clock", bandIcon(1, 2), alerts) { state.openAlerts() }
+                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(1, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupTextLang), tr(R.string.settings_footTextLang)) {
                     NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
                     NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupWorship), tr(R.string.settings_footWorship)) {
                     NavRow(tr(R.string.settings_ramadan), "moon-star", bandIcon(3, 0),
                         if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
-                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(3, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
-                    NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
-                    NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_privacyStored), "hand", bandIcon(4, 1)) { go("privacy") }
                 }
             }
             item {
-                Section(tr(R.string.settings_helpFix), tr(R.string.helpfix_footer)) {
-                    NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3)) { go("helpfixReport") }
-                    NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4)) { go("helpfixStored") }
-                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
+                Section(tr(R.string.settings_help), tr(R.string.helpfix_footer)) {
+                    NavRow(tr(R.string.settings_helpQuestions), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_sendNoteProblem), "mail", bandIcon(4, 5)) { go("noteProblem") }
                 }
             }
             item {
                 val shareText = tr(R.string.settings_shareText)
-                Section(null) {
+                Section(tr(R.string.settings_groupShareAbout)) {
                     NavRow(tr(R.string.settings_share), "share-2", bandIcon(5, 0)) { shareApp(context, shareText) }
                     NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 1), onClick = openReview)
-                    NavRow(tr(R.string.settings_sendUsNote), "mail", bandIcon(5, 2), onClick = openNote)
                     NavRow(PICKS_NAME, "gift", bandIcon(5, 3), onOff(p.showOffers)) { go("picks") }
                     NavRow(tr(R.string.settings_aboutCredits), "info", bandIcon(5, 4)) { go("about") }
                 }
@@ -713,11 +720,14 @@ private fun MovePage(openMoveOut: () -> Unit, openMoveIn: () -> Unit) {
 }
 
 @Composable
-private fun PrivacyPage(state: AppState) {
+private fun PrivacyPage(state: AppState, openStored: () -> Unit) {
     val p = state.prefs
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     val notificationsOn = remember { androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
+    Section(null) {
+        NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4), onClick = openStored)
+    }
     Section(tr(R.string.settings_promise)) {
         LabelRow(LineIcons.of("hand"), tr(R.string.settings_privacy1))
         LabelRow(LineIcons.of("map-pin-off"), tr(R.string.settings_privacyPhone))
@@ -738,6 +748,16 @@ private fun PrivacyPage(state: AppState) {
     }
     Section(null) {
         LinkRow(tr(R.string.settings_privacyPolicy), null) { runCatching { uri.openUri(SettingsLinks.PRIVACY) } }
+    }
+}
+
+/** One door for everything that sends us a message: a problem, a problem report, or a note. */
+@Composable
+private fun NoteProblemPage(openProblem: () -> Unit, openNote: () -> Unit, openReport: () -> Unit) {
+    Section(null, tr(R.string.helpfix_footer)) {
+        NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
+        NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3), onClick = openReport)
+        NavRow(tr(R.string.settings_sendUsNote), "mail", bandIcon(5, 2), onClick = openNote)
     }
 }
 

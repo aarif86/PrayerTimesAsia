@@ -2280,4 +2280,17 @@
     <string name="alerts_doorQuietSub" formatted="false">التركيز، اهتزاز فقط، ساعات الهدوء</string>
     <string name="alerts_doorOn" formatted="false">{n} مفعّل</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">اهتزاز فقط وساعات الهدوء</string>
+    <string name="settings_groupPrayer" formatted="false">الصلاة</string>
+    <string name="settings_groupThemes" formatted="false">السمات</string>
+    <string name="settings_groupTextLang" formatted="false">النص واللغة</string>
+    <string name="settings_groupWorship" formatted="false">رمضان والعبادة</string>
+    <string name="settings_groupData" formatted="false">بياناتك</string>
+    <string name="settings_groupShareAbout" formatted="false">المشاركة والمعلومات</string>
+    <string name="settings_footPrayer" formatted="false">مكانك وطريقة حساب الأوقات ومتى تسمعها.</string>
+    <string name="settings_footTextLang" formatted="false">كيف يظهر التطبيق على هاتفك.</string>
+    <string name="settings_footWorship" formatted="false">مساعدة رمضان ومتتبعك والحديث اليومي.</string>
+    <string name="settings_footData" formatted="false">أنت تقرر ما يبقى على هذا الهاتف.</string>
+    <string name="settings_helpQuestions" formatted="false">المساعدة والأسئلة</string>
+    <string name="settings_sendNoteProblem" formatted="false">أرسل ملاحظة أو أبلغ عن مشكلة</string>
+    <string name="settings_privacyStored" formatted="false">الخصوصية والبيانات المخزنة</string>
 </resources>

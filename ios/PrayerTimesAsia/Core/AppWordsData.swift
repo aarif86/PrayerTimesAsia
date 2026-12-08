@@ -2281,6 +2281,19 @@ extension AppWords {
         "alerts.doorQuietSub": "Focus, Buzz only, Quiet hours",
         "alerts.doorOn": "{n} on",
         "alerts.doorQuietAndroidSub": "Buzz only and quiet hours",
+        "settings.groupPrayer": "Prayer",
+        "settings.groupThemes": "Themes",
+        "settings.groupTextLang": "Text and language",
+        "settings.groupWorship": "Ramadan and worship",
+        "settings.groupData": "Your data",
+        "settings.groupShareAbout": "Share and about",
+        "settings.footPrayer": "Where you are, how times are worked out, and when you hear them.",
+        "settings.footTextLang": "How the app reads on your phone.",
+        "settings.footWorship": "Ramadan help, your tracker and the daily hadith.",
+        "settings.footData": "You decide what stays on this phone.",
+        "settings.helpQuestions": "Help and questions",
+        "settings.sendNoteProblem": "Send a note or report a problem",
+        "settings.privacyStored": "Privacy and stored data",
     ]
 
     static let msLines: [String: String] = [
@@ -4563,6 +4576,19 @@ extension AppWords {
         "alerts.doorQuietSub": "Fokus, getar sahaja, waktu senyap",
         "alerts.doorOn": "{n} aktif",
         "alerts.doorQuietAndroidSub": "Getar sahaja dan waktu senyap",
+        "settings.groupPrayer": "Solat",
+        "settings.groupThemes": "Tema",
+        "settings.groupTextLang": "Teks dan bahasa",
+        "settings.groupWorship": "Ramadan dan ibadah",
+        "settings.groupData": "Data anda",
+        "settings.groupShareAbout": "Kongsi dan perihal",
+        "settings.footPrayer": "Tempat anda, cara waktu dikira, dan bila anda mendengarnya.",
+        "settings.footTextLang": "Cara aplikasi dipaparkan pada telefon anda.",
+        "settings.footWorship": "Bantuan Ramadan, penjejak anda dan hadis harian.",
+        "settings.footData": "Anda tentukan apa yang kekal pada telefon ini.",
+        "settings.helpQuestions": "Bantuan dan soalan lazim",
+        "settings.sendNoteProblem": "Hantar nota atau laporkan masalah",
+        "settings.privacyStored": "Privasi dan data tersimpan",
     ]
 
     static let idLines: [String: String] = [
@@ -6845,6 +6871,19 @@ extension AppWords {
         "alerts.doorQuietSub": "Fokus, getar saja, jam senyap",
         "alerts.doorOn": "{n} aktif",
         "alerts.doorQuietAndroidSub": "Getar saja dan jam senyap",
+        "settings.groupPrayer": "Salat",
+        "settings.groupThemes": "Tema",
+        "settings.groupTextLang": "Teks dan bahasa",
+        "settings.groupWorship": "Ramadan dan ibadah",
+        "settings.groupData": "Data Anda",
+        "settings.groupShareAbout": "Bagikan dan tentang",
+        "settings.footPrayer": "Di mana Anda berada, cara waktu dihitung, dan kapan Anda mendengarnya.",
+        "settings.footTextLang": "Cara aplikasi tampil di ponsel Anda.",
+        "settings.footWorship": "Bantuan Ramadan, pelacak Anda dan hadis harian.",
+        "settings.footData": "Anda yang menentukan apa yang tersimpan di ponsel ini.",
+        "settings.helpQuestions": "Bantuan dan pertanyaan",
+        "settings.sendNoteProblem": "Kirim catatan atau laporkan masalah",
+        "settings.privacyStored": "Privasi dan data tersimpan",
     ]
 
     static let arLines: [String: String] = [
@@ -9127,6 +9166,19 @@ extension AppWords {
         "alerts.doorQuietSub": "التركيز، اهتزاز فقط، ساعات الهدوء",
         "alerts.doorOn": "{n} مفعّل",
         "alerts.doorQuietAndroidSub": "اهتزاز فقط وساعات الهدوء",
+        "settings.groupPrayer": "الصلاة",
+        "settings.groupThemes": "السمات",
+        "settings.groupTextLang": "النص واللغة",
+        "settings.groupWorship": "رمضان والعبادة",
+        "settings.groupData": "بياناتك",
+        "settings.groupShareAbout": "المشاركة والمعلومات",
+        "settings.footPrayer": "مكانك وطريقة حساب الأوقات ومتى تسمعها.",
+        "settings.footTextLang": "كيف يظهر التطبيق على هاتفك.",
+        "settings.footWorship": "مساعدة رمضان ومتتبعك والحديث اليومي.",
+        "settings.footData": "أنت تقرر ما يبقى على هذا الهاتف.",
+        "settings.helpQuestions": "المساعدة والأسئلة",
+        "settings.sendNoteProblem": "أرسل ملاحظة أو أبلغ عن مشكلة",
+        "settings.privacyStored": "الخصوصية والبيانات المخزنة",
     ]
 
     static let urLines: [String: String] = [
@@ -11409,6 +11461,19 @@ extension AppWords {
         "alerts.doorQuietSub": "فوکس، صرف تھرتھراہٹ، خاموش اوقات",
         "alerts.doorOn": "{n} چالو",
         "alerts.doorQuietAndroidSub": "صرف تھرتھراہٹ اور خاموش اوقات",
+        "settings.groupPrayer": "نماز",
+        "settings.groupThemes": "تھیمز",
+        "settings.groupTextLang": "متن اور زبان",
+        "settings.groupWorship": "رمضان اور عبادت",
+        "settings.groupData": "آپ کا ڈیٹا",
+        "settings.groupShareAbout": "شیئر اور تعارف",
+        "settings.footPrayer": "آپ کہاں ہیں، اوقات کیسے نکالے جاتے ہیں، اور آپ انہیں کب سنتے ہیں۔",
+        "settings.footTextLang": "ایپ آپ کے فون پر کیسی دکھائی دیتی ہے۔",
+        "settings.footWorship": "رمضان کی مدد، آپ کا ٹریکر اور روزانہ حدیث۔",
+        "settings.footData": "آپ طے کرتے ہیں کہ اس فون پر کیا رہے۔",
+        "settings.helpQuestions": "مدد اور سوالات",
+        "settings.sendNoteProblem": "نوٹ بھیجیں یا مسئلہ بتائیں",
+        "settings.privacyStored": "رازداری اور محفوظ ڈیٹا",
     ]
 
     static let bnLines: [String: String] = [
@@ -13691,6 +13756,19 @@ extension AppWords {
         "alerts.doorQuietSub": "ফোকাস, শুধু কম্পন, নীরব সময়",
         "alerts.doorOn": "{n} চালু",
         "alerts.doorQuietAndroidSub": "শুধু কম্পন ও নীরব সময়",
+        "settings.groupPrayer": "নামাজ",
+        "settings.groupThemes": "থিম",
+        "settings.groupTextLang": "লেখা ও ভাষা",
+        "settings.groupWorship": "রমজান ও ইবাদত",
+        "settings.groupData": "আপনার তথ্য",
+        "settings.groupShareAbout": "শেয়ার ও পরিচিতি",
+        "settings.footPrayer": "আপনি কোথায় আছেন, সময় কীভাবে হিসাব হয়, আর কখন শুনবেন।",
+        "settings.footTextLang": "আপনার ফোনে অ্যাপ কেমন দেখায়।",
+        "settings.footWorship": "রমজানের সহায়তা, আপনার ট্র্যাকার ও প্রতিদিনের হাদিস।",
+        "settings.footData": "এই ফোনে কী থাকবে তা আপনিই ঠিক করেন।",
+        "settings.helpQuestions": "সহায়তা ও প্রশ্ন",
+        "settings.sendNoteProblem": "নোট পাঠান বা সমস্যা জানান",
+        "settings.privacyStored": "গোপনীয়তা ও জমানো তথ্য",
     ]
 
     static let trLines: [String: String] = [
@@ -15973,6 +16051,19 @@ extension AppWords {
         "alerts.doorQuietSub": "Odak, sadece titreşim, sessiz saatler",
         "alerts.doorOn": "{n} açık",
         "alerts.doorQuietAndroidSub": "Sadece titreşim ve sessiz saatler",
+        "settings.groupPrayer": "Namaz",
+        "settings.groupThemes": "Temalar",
+        "settings.groupTextLang": "Yazı ve dil",
+        "settings.groupWorship": "Ramazan ve ibadet",
+        "settings.groupData": "Verileriniz",
+        "settings.groupShareAbout": "Paylaş ve hakkında",
+        "settings.footPrayer": "Bulunduğunuz yer, vakitlerin nasıl hesaplandığı ve onları ne zaman duyacağınız.",
+        "settings.footTextLang": "Uygulamanın telefonunuzda nasıl göründüğü.",
+        "settings.footWorship": "Ramazan yardımı, takipçiniz ve günlük hadis.",
+        "settings.footData": "Bu telefonda ne kalacağına siz karar verirsiniz.",
+        "settings.helpQuestions": "Yardım ve sorular",
+        "settings.sendNoteProblem": "Not gönderin veya sorun bildirin",
+        "settings.privacyStored": "Gizlilik ve saklanan veriler",
     ]
 
     static let frLines: [String: String] = [
@@ -18255,5 +18346,18 @@ extension AppWords {
         "alerts.doorQuietSub": "Concentration, vibreur seulement, heures calmes",
         "alerts.doorOn": "{n} activé",
         "alerts.doorQuietAndroidSub": "Vibreur seulement et heures calmes",
+        "settings.groupPrayer": "Prière",
+        "settings.groupThemes": "Thèmes",
+        "settings.groupTextLang": "Texte et langue",
+        "settings.groupWorship": "Ramadan et dévotion",
+        "settings.groupData": "Vos données",
+        "settings.groupShareAbout": "Partager et à propos",
+        "settings.footPrayer": "Où vous êtes, comment les heures sont calculées, et quand vous les entendez.",
+        "settings.footTextLang": "Comment l'application s'affiche sur votre téléphone.",
+        "settings.footWorship": "L'aide du Ramadan, votre suivi et le hadith du jour.",
+        "settings.footData": "Vous décidez de ce qui reste sur ce téléphone.",
+        "settings.helpQuestions": "Aide et questions",
+        "settings.sendNoteProblem": "Nous écrire ou signaler un problème",
+        "settings.privacyStored": "Confidentialité et données gardées",
     ]
 }
