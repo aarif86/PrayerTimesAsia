@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">L\'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d\'avant.</string>
     <string name="moon_ramadanAlert" formatted="false">Le premier jour de jeûne est confirmé. Souhour la nuit d\'avant.</string>
     <string name="moon_rayaAlert" formatted="false">L\'Aïd est confirmé. Takbir la nuit d\'avant.</string>
+    <string name="home_homeAndTravel" formatted="false">Domicile et voyage</string>
+    <string name="home_planEach" formatted="false">Programme pour chaque prière</string>
+    <string name="home_needHome" formatted="false">Indiquez d\'abord votre domicile, pour que nous puissions calculer la distance.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Écran de prière, Lieu</string>
+    <string name="search_settings" formatted="false">Rechercher dans les réglages</string>
+    <string name="search_try" formatted="false">Essayez de chercher</string>
+    <string name="search_help" formatted="false">Cherchez ce que fait un réglage, comme rappel, ou ce que vous voulez changer, comme sombre.</string>
+    <string name="search_none" formatted="false">Aucun résultat pour {q}</string>
+    <string name="search_noneHelp" formatted="false">Essayez un mot plus court, ou l\'un de ceux-ci.</string>
+    <string name="search_found" formatted="false">{n} réglages trouvés</string>
+    <string name="search_found_one" formatted="false">1 réglage trouvé</string>
     <string name="alerts_doorAlerts" formatted="false">Alertes</string>
     <string name="alerts_doorAlertsSub" formatted="false">Régler pour toutes les prières, puis chaque prière</string>
     <string name="alerts_doorAzan" formatted="false">Adhan</string>

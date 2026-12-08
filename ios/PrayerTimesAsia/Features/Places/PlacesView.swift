@@ -57,6 +57,8 @@ struct PlacesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var search = PlaceSearch()
     @State private var resolving = false
+    @State private var pickingHome = false
+    @State private var showPlan = false
 
     var body: some View {
         @Bindable var search = search
@@ -79,6 +81,7 @@ struct PlacesView: View {
                         }
                         .badge(model.prefs.useGPS ? Text(W("common.on")) : nil)
                     }
+                    homeAndTravel
                     if !model.location.isDenied {
                         Section {
                             Button { model.recheckLocation() } label: {
@@ -141,6 +144,8 @@ struct PlacesView: View {
             }
             .tint(.primary)
             .overlay { if resolving { ProgressView() } }
+            .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
+            .sheet(isPresented: $showPlan) { JourneyView() }
             .searchable(text: $search.query, placement: .navigationBarDrawer(displayMode: .always), prompt: W("phone.cityOrPlace"))
             .onChange(of: search.query) { search.update() }
             .navigationTitle(purpose == .home ? W("places.whereHome") : W("settings.location"))
@@ -148,6 +153,61 @@ struct PlacesView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
             }
+        }
+    }
+
+    /// Home and Musafir mode, right here in the Location sheet so they are not buried in Settings.
+    @ViewBuilder
+    private var homeAndTravel: some View {
+        let home = model.prefs.home
+        Section {
+            HStack(spacing: 12) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("journey.home"))
+                        Text(home.map { "\($0.profile.flag) \($0.name)" } ?? W("settings.notSet"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: { Image(systemName: "house.fill") }
+                Spacer(minLength: 8)
+                Button { pickingHome = true } label: {
+                    Text(home == nil ? W("journey.setHomeButton") : W("journey.changeHome")).font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .frame(minHeight: 44)
+            }
+            if home != nil, !model.prefs.homeConfirmed {
+                HomeQuestionCard()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            }
+            Toggle(isOn: Binding(get: { model.prefs.musafirEnabled }, set: { model.prefs.musafirEnabled = $0 })) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("settings.musafirMode"))
+                        Text(W("settings.musafirModeSub")).font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: { Image("Tab-journey").resizable().scaledToFit().frame(width: 20, height: 20) }
+            }
+            .disabled(home == nil)
+            .frame(minHeight: 44)
+            if home == nil {
+                Text(W("home.needHome")).font(.footnote).foregroundStyle(.secondary)
+            } else if let status = model.musafirStatus, let check = Musafir.distanceCheck(for: status, rules: model.musafirRules) {
+                Text(check.text).font(.footnote).foregroundStyle(.secondary)
+            }
+            if home != nil {
+                Button { showPlan = true } label: {
+                    HStack {
+                        Label(W("home.planEach"), systemImage: "clock")
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .frame(minHeight: 44)
+                }
+            }
+        } header: {
+            Text(W("home.homeAndTravel"))
         }
     }
 

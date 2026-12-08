@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.</string>
     <string name="moon_ramadanAlert" formatted="false">The first day of fasting is confirmed. Sahur the night before.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya is confirmed. Takbir the night before.</string>
+    <string name="home_homeAndTravel" formatted="false">Home and travel</string>
+    <string name="home_planEach" formatted="false">Plan for each prayer</string>
+    <string name="home_needHome" formatted="false">Set your home first, so we can work out how far you are from it.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Prayer screen, Location</string>
+    <string name="search_settings" formatted="false">Search settings</string>
+    <string name="search_try" formatted="false">Try searching for</string>
+    <string name="search_help" formatted="false">Search by what a setting does, like reminder, or by what you want to change, like dark.</string>
+    <string name="search_none" formatted="false">Nothing found for {q}</string>
+    <string name="search_noneHelp" formatted="false">Try a shorter word, or one of these.</string>
+    <string name="search_found" formatted="false">{n} settings found</string>
+    <string name="search_found_one" formatted="false">1 setting found</string>
     <string name="alerts_doorAlerts" formatted="false">Alerts</string>
     <string name="alerts_doorAlertsSub" formatted="false">Set for all prayers, then each prayer</string>
     <string name="alerts_doorAzan" formatted="false">Azan</string>

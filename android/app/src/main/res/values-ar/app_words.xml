@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.</string>
     <string name="moon_ramadanAlert" formatted="false">تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.</string>
     <string name="moon_rayaAlert" formatted="false">تم تأكيد العيد. التكبير في الليلة السابقة.</string>
+    <string name="home_homeAndTravel" formatted="false">المنزل والسفر</string>
+    <string name="home_planEach" formatted="false">خطة لكل صلاة</string>
+    <string name="home_needHome" formatted="false">حدّد منزلك أولاً حتى نحسب بعدك عنه.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">شاشة الصلاة، الموقع</string>
+    <string name="search_settings" formatted="false">ابحث في الإعدادات</string>
+    <string name="search_try" formatted="false">جرّب البحث عن</string>
+    <string name="search_help" formatted="false">ابحث بما يفعله الإعداد، مثل التذكير، أو بما تريد تغييره، مثل الداكن.</string>
+    <string name="search_none" formatted="false">لا نتائج لـ {q}</string>
+    <string name="search_noneHelp" formatted="false">جرّب كلمة أقصر، أو إحدى هذه.</string>
+    <string name="search_found" formatted="false">تم العثور على {n} إعدادات</string>
+    <string name="search_found_one" formatted="false">تم العثور على إعداد واحد</string>
     <string name="alerts_doorAlerts" formatted="false">التنبيهات</string>
     <string name="alerts_doorAlertsSub" formatted="false">اضبط لكل الصلوات ثم لكل صلاة</string>
     <string name="alerts_doorAzan" formatted="false">الأذان</string>

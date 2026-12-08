@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">ঈদ {date}। ঈদ মুবারক। আগের রাতে তাকবীর।</string>
     <string name="moon_ramadanAlert" formatted="false">প্রথম রোজার দিন নিশ্চিত হয়েছে। আগের রাতে সেহরি।</string>
     <string name="moon_rayaAlert" formatted="false">ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।</string>
+    <string name="home_homeAndTravel" formatted="false">বাড়ি ও ভ্রমণ</string>
+    <string name="home_planEach" formatted="false">প্রতিটি নামাজের পরিকল্পনা</string>
+    <string name="home_needHome" formatted="false">আগে আপনার বাড়ি ঠিক করুন, যাতে আমরা দূরত্ব হিসাব করতে পারি।</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">নামাজের স্ক্রিন, অবস্থান</string>
+    <string name="search_settings" formatted="false">সেটিংসে খুঁজুন</string>
+    <string name="search_try" formatted="false">এগুলো খুঁজে দেখুন</string>
+    <string name="search_help" formatted="false">সেটিং কী করে তা দিয়ে খুঁজুন, যেমন রিমাইন্ডার, অথবা কী বদলাতে চান, যেমন ডার্ক।</string>
+    <string name="search_none" formatted="false">{q} এর জন্য কিছু পাওয়া যায়নি</string>
+    <string name="search_noneHelp" formatted="false">ছোট একটি শব্দ বা এগুলোর একটি চেষ্টা করুন।</string>
+    <string name="search_found" formatted="false">{n}টি সেটিং পাওয়া গেছে</string>
+    <string name="search_found_one" formatted="false">১টি সেটিং পাওয়া গেছে</string>
     <string name="alerts_doorAlerts" formatted="false">বিজ্ঞপ্তি</string>
     <string name="alerts_doorAlertsSub" formatted="false">সব নামাজের জন্য ঠিক করুন, তারপর প্রতিটি নামাজ</string>
     <string name="alerts_doorAzan" formatted="false">আজান</string>

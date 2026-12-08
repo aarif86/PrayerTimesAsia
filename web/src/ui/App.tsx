@@ -174,7 +174,7 @@ export function App() {
       <>
         <LivingSky colors={SKY.dawn} scheme="dark" soft={false} />
         <Onboarding />
-        {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} />}
+        {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} back={sheet.back} />}
         {sheet?.kind === 'move-in' && <MoveInSheet code={sheet.code} />}
       </>
     )
@@ -218,7 +218,7 @@ export function App() {
           {s.prefs.menuSide === 'right' ? <ChevronsLeft size={18} /> : <ChevronsRight size={18} />}
         </button>
       </nav>
-      {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} />}
+      {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} back={sheet.back} />}
       {sheet?.kind === 'sanad' && <SanadSheet day={sheet.day} />}
       {sheet?.kind === 'calendar' && <CalendarSheet />}
       {sheet?.kind === 'makers' && <MakersSheet placement={sheet.placement} />}

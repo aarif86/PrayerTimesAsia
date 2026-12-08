@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.</string>
     <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.</string>
+    <string name="home_homeAndTravel" formatted="false">Rumah dan perjalanan</string>
+    <string name="home_planEach" formatted="false">Rencana untuk setiap salat</string>
+    <string name="home_needHome" formatted="false">Atur rumah Anda terlebih dahulu, agar kami dapat menghitung jarak Anda dari rumah.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Layar salat, Lokasi</string>
+    <string name="search_settings" formatted="false">Cari pengaturan</string>
+    <string name="search_try" formatted="false">Coba cari</string>
+    <string name="search_help" formatted="false">Cari berdasarkan fungsi pengaturan, seperti pengingat, atau yang ingin diubah, seperti gelap.</string>
+    <string name="search_none" formatted="false">Tidak ada hasil untuk {q}</string>
+    <string name="search_noneHelp" formatted="false">Coba kata yang lebih pendek, atau salah satu dari ini.</string>
+    <string name="search_found" formatted="false">{n} pengaturan ditemukan</string>
+    <string name="search_found_one" formatted="false">1 pengaturan ditemukan</string>
     <string name="alerts_doorAlerts" formatted="false">Pemberitahuan</string>
     <string name="alerts_doorAlertsSub" formatted="false">Atur untuk semua salat, lalu setiap salat</string>
     <string name="alerts_doorAzan" formatted="false">Azan</string>

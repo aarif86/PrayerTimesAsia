@@ -8,6 +8,8 @@ struct SettingsView: View {
     @AppStorage("macSidebarRight") private var sidebarRight = false
     @Environment(AppModel.self) private var model
     @State private var showReview = false
+    @State private var searchText = ""
+    @State private var searching = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     /// A main tab (no Done button) rather than a sheet.
@@ -175,6 +177,10 @@ struct SettingsView: View {
             }
             }
             .settingsPage(W("tab.settings"), inline: false)
+            .searchable(text: $searchText, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: W("search.settings"))
+            .overlay {
+                if searching { SettingsSearchResults(query: searchText) { searchText = $0 } }
+            }
             .sheet(isPresented: $showReview) { ReviewView() }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
@@ -1130,5 +1136,204 @@ struct LookPictureStrip: View {
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
+    }
+}
+
+
+// MARK: - Search
+
+/// One searchable setting: what it is called, which page it lives on, and the words people
+/// might type for it. `words` are plain English extras (Malay and Indonesian people type the
+/// screen words they see, which are matched too).
+private struct SettingsHit: Identifiable {
+    enum Dest { case location, prayerTimes, look, language, lockScreen, ramadan, tracker, hadith, move, privacy, help, about, ownAzan, alerts, places }
+    let id: String
+    let title: String
+    let page: String
+    let icon: String
+    let color: Color
+    let words: String
+    let dest: Dest
+}
+
+private struct SettingsSearchResults: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    let query: String
+    let pick: (String) -> Void
+    @State private var showPlaces = false
+
+    private var index: [SettingsHit] {
+        func hit(_ key: String, page pageKey: String, _ icon: String, _ color: Color, _ dest: SettingsHit.Dest, _ words: String = "") -> SettingsHit {
+            SettingsHit(id: key + pageKey, title: W(key), page: W(pageKey), icon: icon, color: color, words: words, dest: dest)
+        }
+        let loc = "settings.location", times = "today.title", alerts = "settings.alertsAlarms", lookKey = "settings.textTime"
+        let lock = "phone.settings.homeLock", track = "settings.trackerOn"
+        return [
+            hit("settings.alertsAlarms", page: alerts, "alarm.fill", .red, .alerts, "azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur"),
+            hit("settings.azan", page: alerts, "alarm.fill", .red, .alerts, "azan adhan athan sound voice tone muezzin"),
+            hit("phone.azan.own", page: alerts, "music.note", .teal, .ownAzan, "azan adhan own recording voice sound"),
+            hit("settings.location", page: loc, "location.fill", .blue, .location, "place city gps auto"),
+            hit("journey.home", page: "phone.settings.prayerScreenLocation", "house.fill", .blue, .places, "where is my home postcode set change travel distance"),
+            hit("settings.musafirMode", page: "phone.settings.prayerScreenLocation", "suitcase.fill", .blue, .places, "travel traveller shorten jamak qasar journey 81 89 km marhalah"),
+            hit("today.title", page: times, "clock.fill", .teal, .prayerTimes, "calculation method authority jakim muis kemenag asr shafii hanafi timetable download"),
+            hit("settings.method", page: times, "clock.fill", .teal, .prayerTimes, "calculation authority angles rules country"),
+            hit("settings.names", page: times, "clock.fill", .teal, .prayerTimes, "subuh fajr zohor dhuhr asar isyak"),
+            hit("settings.hijriAdjust", page: times, "clock.fill", .teal, .prayerTimes, "islamic calendar date moon sighting day"),
+            hit("settings.addToCalendar", page: times, "clock.fill", .teal, .prayerTimes, "calendar export"),
+            hit("settings.textTime", page: lookKey, "textformat.size", .purple, .look, "look style picture theme"),
+            hit("settings.appearance", page: lookKey, "textformat.size", .purple, .look, "dark mode light auto night theme"),
+            hit("settings.biggerText", page: lookKey, "textformat.size", .purple, .look, "font size large readable accessibility"),
+            hit("settings.hour24", page: lookKey, "textformat.size", .purple, .look, "time format 12 hour am pm military"),
+            hit("settings.language", page: "settings.language", "globe", .blue, .language, "english malay bahasa indonesia french turkish arabic urdu bengali"),
+            hit(lock, page: lock, "iphone", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity"),
+            hit("travel.followTitle", page: lock, "iphone", .indigo, .lockScreen, "location update border johor singapore automatic city change travel"),
+            hit("alerts.dayRamadan", page: "alerts.dayRamadan", "moon.stars.fill", Brand.duskIndigo, .ramadan, "fasting puasa sahur suhoor iftar berbuka imsak"),
+            hit(track, page: track, "checkmark.circle.fill", .green, .tracker, "tick log prayed streak ring rest days rug haid nifas"),
+            hit("hadith.title", page: "hadith.title", "book.fill", .brown, .hadith, "hadith"),
+            hit("settings.movePhone", page: "settings.movePhone", "arrow.left.arrow.right", .cyan, .move, "transfer backup restore qr export import new phone"),
+            hit("settings.privacy", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "data analytics permission"),
+            hit("phone.settings.shareCounts", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "anonymous usage counts analytics telemetry switch off"),
+            hit("settings.phonePermissions", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "location notifications allowed access"),
+            hit("settings.help", page: "settings.help", "questionmark.circle.fill", .orange, .help, "faq questions answers"),
+            hit("settings.aboutCredits", page: "settings.aboutCredits", "info.circle.fill", .gray, .about, "version credits thanks terms privacy policy")
+        ]
+    }
+
+    private static func fold(_ s: String) -> String {
+        s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+    }
+
+    private var results: [SettingsHit] {
+        let q = Self.fold(query).trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return [] }
+        let tokens = q.split(separator: " ").map(String.init)
+        var seen = Set<String>()
+        return index.compactMap { h -> (Int, SettingsHit)? in
+            let name = Self.fold(h.title), words = Self.fold(h.words + " " + h.page)
+            var score = 0
+            for t in tokens {
+                if name.hasPrefix(t) { score += 6 }
+                else if name.contains(" " + t) { score += 5 }
+                else if name.contains(t) { score += 4 }
+                else if words.split(separator: " ").contains(where: { $0.hasPrefix(t) }) { score += 2 }
+                else if words.contains(t) { score += 1 }
+                else { return nil }
+            }
+            guard seen.insert(name + h.page).inserted else { return nil }
+            return (score, h)
+        }
+        .sorted { $0.0 > $1.0 }
+        .map { $0.1 }
+    }
+
+    private let suggestions = ["settings.azan", "settings.appearance", "journey.home", "settings.language", "settings.hour24", "settings.widgets"]
+
+    var body: some View {
+        List {
+            if query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Section {
+                    FlowChips(items: suggestions.map { W($0) }, pick: pick)
+                } header: { Text(W("search.try")) }
+                Section { Text(W("search.help")).font(.footnote).foregroundStyle(.secondary) }
+            } else if results.isEmpty {
+                Section {
+                    VStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").font(.largeTitle).foregroundStyle(.secondary)
+                        Text(W("search.none", ["q": query])).font(.headline).multilineTextAlignment(.center)
+                        Text(W("search.noneHelp")).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 20)
+                    .listRowBackground(Color.clear)
+                }
+                Section { FlowChips(items: suggestions.map { W($0) }, pick: pick) }
+            } else {
+                Section {
+                    ForEach(results) { hit in row(hit) }
+                } header: {
+                    Text(W("search.found", ["n": results.count]))
+                }
+                .lookRows(look)
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .scrollDismissesKeyboard(.interactively)
+        .sheet(isPresented: $showPlaces) { PlacesView() }
+    }
+
+    @ViewBuilder
+    private func row(_ hit: SettingsHit) -> some View {
+        let label = VStack(alignment: .leading, spacing: 2) {
+            SettingsRow(hit.title, icon: hit.icon, color: hit.color)
+            Text(hit.page).font(.caption).foregroundStyle(.secondary).padding(.leading, 46)
+        }
+        .frame(minHeight: 44)
+        switch hit.dest {
+        case .alerts: Button { model.openAlerts() } label: { label }.foregroundStyle(.primary)
+        case .places: Button { showPlaces = true } label: { label }.foregroundStyle(.primary)
+        case .location: NavigationLink { LocationPage() } label: { label }
+        case .prayerTimes: NavigationLink { PrayerTimesPage() } label: { label }
+        case .look: NavigationLink { LookPage() } label: { label }
+        case .language: NavigationLink { LanguagePage() } label: { label }
+        case .lockScreen: NavigationLink { LockScreenPage() } label: { label }
+        case .ramadan: NavigationLink { RamadanSettingsPage() } label: { label }
+        case .tracker: NavigationLink { TrackerPage() } label: { label }
+        case .hadith: NavigationLink { HadithPage() } label: { label }
+        case .move: NavigationLink { MovePhonePage() } label: { label }
+        case .privacy: NavigationLink { PrivacyPage() } label: { label }
+        case .help: NavigationLink { HelpPage() } label: { label }
+        case .about: NavigationLink { AboutPage() } label: { label }
+        case .ownAzan: NavigationLink { OwnAzanView() } label: { label }
+        }
+    }
+}
+
+/// Little rounded words that fill the search box when tapped.
+private struct FlowChips: View {
+    let items: [String]
+    let pick: (String) -> Void
+    var body: some View {
+        FlexibleWrap(items: items) { item in
+            Button { pick(item) } label: {
+                Text(item).font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14).frame(minHeight: 44)
+                    .background(Capsule().fill(.primary.opacity(0.08)))
+            }
+            .buttonStyle(.plain)
+        }
+        .listRowBackground(Color.clear)
+    }
+}
+
+private struct FlexibleWrap<Content: View>: View {
+    let items: [String]
+    let content: (String) -> Content
+    var body: some View {
+        // Words are short, so a wrapping HStack built from a Layout keeps them on as few lines as fit.
+        WrapLayout(spacing: 8) { ForEach(items, id: \.self) { content($0) } }
+    }
+}
+
+private struct WrapLayout: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 320
+        var x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > width, x > 0 { x = 0; y += row + spacing; row = 0 }
+            x += s.width + spacing; row = max(row, s.height)
+        }
+        return CGSize(width: width, height: y + row)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX, y = bounds.minY, row: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > bounds.maxX, x > bounds.minX { x = bounds.minX; y += row + spacing; row = 0 }
+            v.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
+            x += s.width + spacing; row = max(row, s.height)
+        }
     }
 }

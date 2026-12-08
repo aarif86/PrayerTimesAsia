@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.</string>
     <string name="moon_ramadanAlert" formatted="false">İlk oruç günü kesinleşti. Sahur bir önceki gece.</string>
     <string name="moon_rayaAlert" formatted="false">Bayram kesinleşti. Tekbir bir önceki gece.</string>
+    <string name="home_homeAndTravel" formatted="false">Ev ve yolculuk</string>
+    <string name="home_planEach" formatted="false">Her namaz için plan</string>
+    <string name="home_needHome" formatted="false">Önce evinizi belirleyin, böylece evden ne kadar uzakta olduğunuzu hesaplayabiliriz.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Namaz ekranı, Konum</string>
+    <string name="search_settings" formatted="false">Ayarlarda ara</string>
+    <string name="search_try" formatted="false">Şunları aramayı deneyin</string>
+    <string name="search_help" formatted="false">Bir ayarın ne yaptığına göre, örneğin hatırlatma, ya da neyi değiştirmek istediğinize göre, örneğin koyu, arayın.</string>
+    <string name="search_none" formatted="false">{q} için sonuç yok</string>
+    <string name="search_noneHelp" formatted="false">Daha kısa bir kelime ya da bunlardan birini deneyin.</string>
+    <string name="search_found" formatted="false">{n} ayar bulundu</string>
+    <string name="search_found_one" formatted="false">1 ayar bulundu</string>
     <string name="alerts_doorAlerts" formatted="false">Bildirimler</string>
     <string name="alerts_doorAlertsSub" formatted="false">Tüm namazlar için ayarla, sonra her namaz</string>
     <string name="alerts_doorAzan" formatted="false">Ezan</string>

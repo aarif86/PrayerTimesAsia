@@ -2266,6 +2266,17 @@
     <string name="moon_rayaBody" formatted="false">عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔</string>
     <string name="moon_ramadanAlert" formatted="false">پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔</string>
     <string name="moon_rayaAlert" formatted="false">عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔</string>
+    <string name="home_homeAndTravel" formatted="false">گھر اور سفر</string>
+    <string name="home_planEach" formatted="false">ہر نماز کا منصوبہ</string>
+    <string name="home_needHome" formatted="false">پہلے اپنا گھر مقرر کریں تاکہ ہم فاصلہ معلوم کر سکیں۔</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">نماز اسکرین، مقام</string>
+    <string name="search_settings" formatted="false">ترتیبات میں تلاش کریں</string>
+    <string name="search_try" formatted="false">یہ تلاش کر کے دیکھیں</string>
+    <string name="search_help" formatted="false">ترتیب کے کام کے مطابق تلاش کریں، جیسے یاد دہانی، یا جو بدلنا چاہیں، جیسے گہرا۔</string>
+    <string name="search_none" formatted="false">{q} کے لیے کچھ نہیں ملا</string>
+    <string name="search_noneHelp" formatted="false">کوئی چھوٹا لفظ آزمائیں، یا ان میں سے کوئی۔</string>
+    <string name="search_found" formatted="false">{n} ترتیبات ملیں</string>
+    <string name="search_found_one" formatted="false">1 ترتیب ملی</string>
     <string name="alerts_doorAlerts" formatted="false">الرٹس</string>
     <string name="alerts_doorAlertsSub" formatted="false">تمام نمازوں کے لیے طے کریں، پھر ہر نماز</string>
     <string name="alerts_doorAzan" formatted="false">اذان</string>
