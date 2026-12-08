@@ -85,7 +85,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
             Box(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 CapsuleButton("Done", Modifier.align(Alignment.CenterEnd), style = Txt.headline, onClick = onDone)
             }
-            Text(tr(R.string.settings_journey), style = display(34.sp, FontWeight.Bold), color = Palette.primary)
+            Text(tr(R.string.settings_myJourneys), style = display(34.sp, FontWeight.Bold), color = Palette.primary)
             if (state.prefs.home != null && !state.prefs.homeConfirmed) HomeQuestionCard(state)
             else GlassCard(padding = 20.dp) {
                 if (status != null) {

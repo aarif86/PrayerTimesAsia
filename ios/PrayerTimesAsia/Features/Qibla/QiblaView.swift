@@ -206,7 +206,7 @@ struct QiblaView: View {
 
     /// Colour Bands: full width bands, square corners, the numbers as three bands.
     private func bandsBody(_ r: Reading, width: CGFloat) -> some View {
-        let rows: [(String, String)] = [(W("tab.qibla"), r.qibla), (W("qibla.facingShort"), r.facing), (W("qibla.toMakkah"), "\(r.km) km")]
+        let rows: [(String, String)] = [(W("qibla.statQibla"), r.qibla), (W("qibla.statFace"), r.facing), (W("qibla.statDistance"), "\(r.km) km")]
         return VStack(spacing: 0) {
             Text(W("tab.qibla"))
                 .font(Theme.screenTitle)
@@ -271,9 +271,9 @@ struct QiblaView: View {
     /// QIBLA, FACING and TO MAKKAH in one card.
     private func stats(_ r: Reading) -> some View {
         HStack(spacing: 0) {
-            stat(W("tab.qibla"), r.qibla)
-            stat(W("qibla.facingShort"), r.facing)
-            stat(W("qibla.toMakkah"), "\(r.km) km")
+            stat(W("qibla.statQibla"), r.qibla)
+            stat(W("qibla.statFace"), r.facing)
+            stat(W("qibla.statDistance"), "\(r.km) km")
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 4)
@@ -303,7 +303,10 @@ struct QiblaView: View {
         return Button { model.selectedTab = .falak } label: {
             HStack(spacing: 10) {
                 Image(systemName: "sun.max").font(.system(size: 20, weight: .semibold)).accessibilityHidden(true)
-                Text(W("qibla.checkSun")).font(.system(size: size, weight: .bold))
+                VStack(spacing: 1) {
+                    Text(W("qibla.checkSun")).font(.system(size: size, weight: .bold))
+                    Text(W("qibla.sunButtonSub")).font(.system(size: max(12, size * 0.62), weight: .medium)).opacity(0.9)
+                }
             }
             .foregroundStyle(p.onBtn)
             .padding(.horizontal, 20)

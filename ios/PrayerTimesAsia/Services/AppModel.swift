@@ -1546,6 +1546,17 @@ final class AppModel {
     }
 
     /// The quick tour tip is for people who have not taken the tour, on their first 3 days, and not once closed today.
+    /// The first-run cards above the prayer times, one at a time. Alerts come first because they are what
+    /// keeps people praying on time, then the welcome to a country, then the quick tour. The rest wait
+    /// until the one on top is closed.
+    enum PrayerCard { case alerts, arrival, tour }
+    var currentPrayerCard: PrayerCard? {
+        if showAlertsPrompt { return .alerts }
+        if !prefs.arrivalBannerDismissed { return .arrival }
+        if tourTipDue { return .tour }
+        return nil
+    }
+
     var tourTipDue: Bool {
         let p = prefs
         guard p.hasOnboarded, !p.guideShown, activePlace != nil else { return false }

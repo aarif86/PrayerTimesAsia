@@ -17,6 +17,13 @@ struct SettingsView: View {
     /// Every half hour of the day, in minutes past midnight.
     static let halfHours = Array(stride(from: 0, to: 1440, by: 30))
 
+    @State private var showRamadanPage = false
+
+    private var ramadanRow: some View {
+        SettingsRow(W("alerts.dayRamadan"), icon: "moon.stars.fill", slot: 0, color: Brand.duskIndigo,
+                    value: model.prefs.seasonPreview == .off ? W("settings.ramadanStarts") : W("settings.pretendOn"))
+    }
+
     /// "2 notify, 1 alarm", or "Nothing is on".
     private var alertsCount: String {
         let modes = Prayer.allCases.map { model.prefs.alertMode($0) }
@@ -97,9 +104,18 @@ struct SettingsView: View {
                 .lookRows(look)
 
                 Section {
-                    NavigationLink { RamadanSettingsPage() } label: {
-                        SettingsRow(W("alerts.dayRamadan"), icon: "moon.stars.fill", slot: 0, color: Brand.duskIndigo,
-                                    value: model.prefs.seasonPreview == .off ? W("settings.ramadanStarts") : W("settings.pretendOn"))
+                    // One door, not two: the row opens the Ramadan page itself. The extra page only exists for
+                    // tester builds, which have the pretend date switch.
+                    if SettingsLinks.isTesterBuild || model.prefs.seasonPreview != .off {
+                        NavigationLink { RamadanSettingsPage() } label: { ramadanRow }
+                    } else {
+                        Button { showRamadanPage = true } label: {
+                            HStack {
+                                ramadanRow
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
+                        }
+                        .foregroundStyle(.primary)
                     }
                     NavigationLink { TrackerPage() } label: {
                         SettingsRow(W("settings.trackerOn"), icon: "checkmark.circle.fill", slot: 1, color: .green, value: model.prefs.trackerEnabled ? W("common.on") : W("common.off"))
@@ -182,6 +198,7 @@ struct SettingsView: View {
                 if searching { SettingsSearchResults(query: searchText) { searchText = $0 } }
             }
             .sheet(isPresented: $showReview) { ReviewView() }
+            .sheet(isPresented: $showRamadanPage) { RamadanView() }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
@@ -428,10 +445,11 @@ private struct LocationPage: View {
                         Label(W("settings.myJourneys"), image: "Tab-journey")
                     }
                 }
+                FollowTravelRows()
             } header: {
                 Text(W("settings.travel"))
             } footer: {
-                Text(W("settings.travelAsk"))
+                Text(W("settings.travelAsk") + " " + W("travel.followRecommend"))
             }
         }
         .settingsPage(W("settings.location"))
@@ -443,6 +461,7 @@ private struct LocationPage: View {
 
 private struct PrayerTimesPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var downloading = false
     @State private var showTimeNote = false
 
@@ -462,6 +481,8 @@ private struct PrayerTimesPage: View {
                     .disabled(downloading)
                 }
                 NavigationLink(W("settings.howAccurate")) { AccuracyPage() }
+            } header: {
+                Text(W("settings.groupSource"))
             } footer: {
                 Text(W("phone.settings.followAuthority", ["source": model.sourceShort]))
             }
@@ -513,7 +534,7 @@ private struct PrayerTimesPage: View {
                     }
                 }
             } header: {
-                Text(W("settings.calculation"))
+                Text(W("settings.groupWorkedOut"))
             } footer: {
                 Text(CalculationMethod.customAngles(id: model.prefs.methodOverrideID) != nil ? W("settings.customFoot") : W("settings.calcFootShort"))
             }
@@ -553,18 +574,6 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
-                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
-            } footer: {
-                Text(W("settings.showSunnahSub"))
-            }
-
-            Section {
-                Button { showTimeNote = true } label: {
-                    Label(W("settings.timeWrong"), systemImage: "clock")
-                }
-            }
-
-            Section {
                 if let feed = model.officialSource?.calendarFeed {
                     Link(destination: feed) {
                         Label(W("settings.subscribe"), systemImage: "calendar.badge.plus")
@@ -583,6 +592,20 @@ private struct PrayerTimesPage: View {
                 }
             } header: {
                 Text(W("settings.addToCalendar"))
+            }
+
+            Section {
+                Button { showTimeNote = true } label: {
+                    Label(W("settings.timeWrong"), systemImage: "clock")
+                }
+                Button {
+                    model.usageAction("tapVerify")
+                    openURL(SettingsLinks.verify)
+                } label: {
+                    Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
+                }
+            } header: {
+                Text(W("settings.somethingWrong"))
             }
         }
         .settingsPage(W("today.title"))
@@ -631,7 +654,19 @@ private struct LookPage: View {
         Form {
             Section {
                 Toggle(W("settings.biggerText"), isOn: $model.prefs.largeText)
+            } header: {
+                Text(W("settings.groupText"))
+            }
+            Section {
                 Toggle(W("settings.hour24"), isOn: $model.prefs.use24Hour)
+            } header: {
+                Text(W("settings.groupTime"))
+            }
+            Section {
+                Toggle(isOn: $model.prefs.showSunnah) {
+                    Text(W("settings.showSunnah"))
+                    Text(W("settings.showSunnahSub"))
+                }
                 Toggle(isOn: $model.prefs.showOpening) {
                     Text(W("settings.openingDial"))
                     Text(W("settings.openingDialSub"))
@@ -640,6 +675,8 @@ private struct LookPage: View {
                     Text(W("settings.surprises"))
                     Text(W("settings.surprisesSub"))
                 }
+            } header: {
+                Text(W("settings.groupOnScreen"))
             } footer: {
                 Text(W("settings.lookTip"))
             }
@@ -691,40 +728,47 @@ private struct LanguagePage: View {
 
 // MARK: - Home and Lock Screen
 
-private struct LockScreenPage: View {
+/// "Follow me when I travel": the switch, the "choose Always" help and the plain notice shown before
+/// iOS asks for Always location. It lives on the Location page, next to Musafir mode.
+private struct FollowTravelRows: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     /// Plain notice shown before iOS asks for "Always" location.
     @State private var showTravelNotice = false
 
     var body: some View {
-        @Bindable var model = model
         let followBinding = Binding<Bool>(
             get: { model.prefs.followTravel },
             set: { on in
                 if on && !model.location.hasAlways { showTravelNotice = true } else { model.prefs.followTravel = on }
             })
+        Group {
+            Toggle(isOn: followBinding) {
+                Text(W("travel.followTitle"))
+                Text(W("travel.followSub"))
+            }
+            if model.prefs.followTravel && !model.location.hasAlways {
+                Text(W("travel.followNeedsAlways")).font(.footnote)
+                Button(W("travel.openSettings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            }
+        }
+        .alert(W("travel.followTitle"), isPresented: $showTravelNotice) {
+            Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
+            Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
+        } message: {
+            Text(W("travel.iphoneDisclosure"))
+        }
+    }
+}
+
+private struct LockScreenPage: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
         Form {
-            Section {
-                Toggle(isOn: followBinding) {
-                    Text(W("travel.followTitle"))
-                    Text(W("travel.followSub"))
-                }
-                if model.prefs.followTravel && !model.location.hasAlways {
-                    Text(W("travel.followNeedsAlways")).font(.footnote)
-                    Button(W("travel.openSettings")) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                }
-            } footer: {
-                Text(W("travel.followRecommend"))
-            }
-            .alert(W("travel.followTitle"), isPresented: $showTravelNotice) {
-                Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
-                Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
-            } message: {
-                Text(W("travel.iphoneDisclosure"))
-            }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {
                     Text(W("phone.settings.countdownTitle"))
@@ -979,12 +1023,6 @@ private struct HelpPage: View {
                 Link(destination: SettingsLinks.faq) {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
                 }
-                Button {
-                    model.usageAction("tapVerify")
-                    openURL(SettingsLinks.verify)
-                } label: {
-                    Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
-                }
             } footer: {
                 Text(W("phone.settings.quickGuide"))
             }
@@ -1032,7 +1070,6 @@ struct AboutPage: View {
             Section {
                 NavigationLink(W("settings.sources")) { CreditsView() }
                 Link(W("settings.whatsNew"), destination: SettingsLinks.whatsNew)
-                Link(W("settings.designLook"), destination: SettingsLinks.newLook)
             } footer: {
                 Text(W("phone.settings.builtAsia"))
             }
@@ -1041,6 +1078,7 @@ struct AboutPage: View {
                     model.usageAction("tapJoin")
                     openURL(SettingsLinks.join)
                 }
+                Link(W("settings.designLook"), destination: SettingsLinks.newLook)
                 Link(W("settings.instagram"), destination: SettingsLinks.instagram)
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
@@ -1187,7 +1225,7 @@ private struct SettingsSearchResults: View {
             hit("settings.hour24", page: lookKey, "textformat.size", .purple, .look, "time format 12 hour am pm military"),
             hit("settings.language", page: "settings.language", "globe", .blue, .language, "english malay bahasa indonesia french turkish arabic urdu bengali"),
             hit(lock, page: lock, "iphone", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity"),
-            hit("travel.followTitle", page: lock, "iphone", .indigo, .lockScreen, "location update border johor singapore automatic city change travel"),
+            hit("travel.followTitle", page: loc, "location.fill", .blue, .location, "location update border johor singapore automatic city change travel"),
             hit("alerts.dayRamadan", page: "alerts.dayRamadan", "moon.stars.fill", Brand.duskIndigo, .ramadan, "fasting puasa sahur suhoor iftar berbuka imsak"),
             hit(track, page: track, "checkmark.circle.fill", .green, .tracker, "tick log prayed streak ring rest days rug haid nifas"),
             hit("hadith.title", page: "hadith.title", "book.fill", .brown, .hadith, "hadith"),

@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">Bantuan dan pertanyaan</string>
     <string name="settings_sendNoteProblem" formatted="false">Kirim catatan atau laporkan masalah</string>
     <string name="settings_privacyStored" formatted="false">Privasi dan data tersimpan</string>
+    <string name="falak_tabTools" formatted="false">Alat</string>
+    <string name="falak_measureShadow" formatted="false">Ukur bayangan saya</string>
+    <string name="falak_measureShadowSub" formatted="false">Arahkan kamera ke bayangan Anda</string>
+    <string name="falak_qiblaFloor" formatted="false">Kiblat di lantai</string>
+    <string name="falak_qiblaFloorSub" formatted="false">Kamera menunjukkan arah kiblat di sekitar Anda</string>
+    <string name="falak_spiritLevel" formatted="false">Waterpass</string>
+    <string name="falak_fullDetails" formatted="false">Detail lengkap</string>
+    <string name="falak_fullDetailsSub" formatted="false">Setiap pembacaan, beserta cara menghitungnya</string>
+    <string name="falak_groupShadow" formatted="false">Coba dengan bayangan Anda</string>
+    <string name="falak_groupQibla" formatted="false">Temukan kiblat</string>
+    <string name="falak_groupCheck" formatted="false">Periksa dan pelajari</string>
+    <string name="falak_sectionSun" formatted="false">Matahari saat ini</string>
+    <string name="falak_sectionTimes" formatted="false">Periksa waktu salat</string>
+    <string name="falak_learnOnly" formatted="false">Hanya untuk belajar, dan masih menunggu tinjauan para ulama. Selalu ikuti otoritas agama setempat Anda.</string>
+    <string name="falak_openTools" formatted="false">Coba sendiri di Alat</string>
+    <string name="qibla_statQibla" formatted="false">Kiblat ada di</string>
+    <string name="qibla_statFace" formatted="false">Anda menghadap</string>
+    <string name="qibla_statDistance" formatted="false">Jarak</string>
+    <string name="qibla_sunButtonSub" formatted="false">Membuka Falak, Alat</string>
+    <string name="settings_groupText" formatted="false">Teks</string>
+    <string name="settings_groupTime" formatted="false">Waktu</string>
+    <string name="settings_groupOnScreen" formatted="false">Di layar Salat</string>
+    <string name="settings_groupSource" formatted="false">Dari mana waktu Anda berasal</string>
+    <string name="settings_groupWorkedOut" formatted="false">Cara waktu dihitung</string>
+    <string name="settings_somethingWrong" formatted="false">Ada yang terlihat salah?</string>
+    <string name="masjid_helpMap" formatted="false">Bantu perbaiki peta</string>
+    <string name="masjid_fixMap" formatted="false">Perbaiki di peta</string>
+    <string name="masjid_ourStory" formatted="false">Kisah kami dan Barakah Picks</string>
 </resources>

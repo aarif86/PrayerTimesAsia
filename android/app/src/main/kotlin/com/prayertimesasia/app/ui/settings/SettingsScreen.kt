@@ -343,7 +343,11 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             item {
                 Section(tr(R.string.settings_groupWorship), tr(R.string.settings_footWorship)) {
                     NavRow(tr(R.string.settings_ramadan), "moon-star", bandIcon(3, 0),
-                        if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
+                        if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) {
+                        // One door, not two: the row opens the Ramadan page itself. The extra page only exists
+                        // for test builds, which have the pretend date switch.
+                        if (BuildConfig.DEBUG || TesterUnlock.on || p.seasonPreview != SeasonPreview.OFF) go("ramadan") else state.showRamadan = true
+                    }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
                 }
@@ -491,9 +495,28 @@ private fun LocationPage(state: AppState, openPlaces: () -> Unit) {
     Section(null, tr(R.string.settings_placeFoot)) {
         ValueRow(tr(R.string.settings_place), state.resolver.activePlace?.name ?: tr(R.string.settings_notSet), onClick = openPlaces, chevron = true)
     }
-    Section(tr(R.string.settings_travel), tr(R.string.settings_travelAsk)) {
+    Section(tr(R.string.settings_travel), tr(R.string.settings_travelAsk) + (if (com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) " " + tr(R.string.travel_followRecommend) else "")) {
         SwitchRow(tr(R.string.settings_musafirMode), p.musafirEnabled, tr(R.string.settings_musafirModeSub)) { on -> state.update { it.copy(musafirEnabled = on) } }
         if (p.musafirEnabled) LinkRow(tr(R.string.settings_myJourneys), AppIcons.journey) { state.showJourney = true }
+        FollowTravelRows(state)
+    }
+}
+
+/** "Follow me when I travel", with the plain notice before the phone asks for location with the app closed.
+ *  It sits on the Location page, next to Musafir mode. Hidden while the build ships without background location. */
+@Composable
+private fun FollowTravelRows(state: AppState) {
+    if (!com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) return
+    SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
+        // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
+        if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
+    }
+    if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
+            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.fromParts("package", context.packageName, null)))
+        }
     }
 }
 
@@ -502,8 +525,9 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
+    val uri = LocalUriHandler.current
     val source = r.officialSource
-    Section(null, "${r.sourceShort} ${tr(R.string.settings_followAuthority)}") {
+    Section(tr(R.string.settings_groupSource), "${r.sourceShort} ${tr(R.string.settings_followAuthority)}") {
         ValueRow(tr(R.string.settings_countryRules), if (r.profile.code.isEmpty()) r.profile.name else "${r.profile.flag} ${r.profile.name}")
         ValueRow(tr(R.string.settings_timesFrom), r.method.shortName)
         ValueRow(tr(R.string.settings_timetable), when {
@@ -515,7 +539,7 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
         LinkRow(tr(R.string.settings_howAccurate), null, onClick = openAccuracy)
     }
     val automatic = @Composable { name: String -> tr(R.string.common_automaticWith, "name" to name) }
-    Section(tr(R.string.settings_calculation), tr(R.string.settings_calcFootShort)) {
+    Section(tr(R.string.settings_groupWorkedOut), tr(R.string.settings_calcFootShort)) {
         val autoMethod = automatic(r.profile.method.shortName)
         val customAngles = CalculationMethod.customAngles(p.methodOverrideId)
         val customWord = tr(R.string.settings_methodCustom)
@@ -571,12 +595,6 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
     }
-    Section(null, tr(R.string.settings_showSunnahSub)) {
-        SwitchRow(tr(R.string.settings_showSunnah), state.prefs.showSunnah) { on -> state.update { it.copy(showSunnah = on) } }
-    }
-    Section(null) {
-        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
-    }
     Section(tr(R.string.settings_addToCalendar)) {
         val feed = source?.calendarFeed
         if (source != null && feed != null) {
@@ -592,6 +610,10 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             CalendarFile.share(context, state, listOf(Prayer.DHUHR, Prayer.ASR))
         }
     }
+    Section(tr(R.string.settings_somethingWrong)) {
+        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
+        LinkRow(tr(R.string.settings_helpVerify), null) { state.usageAction("tapVerify"); runCatching { uri.openUri(SettingsLinks.VERIFY) } }
+    }
 }
 
 @Composable
@@ -606,9 +628,14 @@ private fun AccuracyPage() {
 private fun LookPage(state: AppState) {
     val p = state.prefs
     val look = LocalLook.current
-    Section(null, tr(R.string.settings_lookTip)) {
+    Section(tr(R.string.settings_groupText)) {
         SwitchRow(tr(R.string.settings_biggerText), p.largeText, tr(R.string.settings_biggerTextSub)) { on -> state.update { it.copy(largeText = on) } }
+    }
+    Section(tr(R.string.settings_groupTime)) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
+    }
+    Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
+        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
         }
@@ -645,21 +672,6 @@ private fun LanguagePage(state: AppState) {
 
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
-    if (com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) {
-        Section(null, tr(R.string.travel_followRecommend)) {
-            SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
-                // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-                if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
-            }
-            if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
-                val context = androidx.compose.ui.platform.LocalContext.current
-                LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
-                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        android.net.Uri.fromParts("package", context.packageName, null)))
-                }
-            }
-        }
-    }
     Section(null, tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
     }
@@ -787,7 +799,6 @@ private fun HelpPage(state: AppState, openGuide: () -> Unit) {
     Section(null, tr(R.string.settings_helpFoot)) {
         LinkRow(tr(R.string.settings_showGuide), LineIcons.of("lightbulb"), onClick = openGuide)
         LinkRow(tr(R.string.settings_faq), null) { runCatching { uri.openUri(SettingsLinks.FAQ) } }
-        LinkRow(tr(R.string.settings_helpVerify), null) { state.usageAction("tapVerify"); runCatching { uri.openUri(SettingsLinks.VERIFY) } }
     }
 }
 
@@ -812,10 +823,10 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     Section(null, tr(R.string.settings_motto)) {
         LinkRow(tr(R.string.settings_sources), null, onClick = openCredits)
         LinkRow(tr(R.string.settings_whatsNew), null) { runCatching { uri.openUri(SettingsLinks.WHATS_NEW) } }
-        LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
     }
     Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
+        LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
         LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
         LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }
     }
@@ -1138,7 +1149,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
         SearchHit(tr(R.string.settings_hour24), lookPage, "clock", "look", "time format 12 hour am pm military"),
         SearchHit(tr(R.string.settings_language), tr(R.string.settings_language), "globe", "language", "english malay bahasa indonesia french turkish arabic urdu bengali"),
         SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown"),
-        SearchHit(tr(R.string.travel_followTitle), homePage, "tablet-smartphone", "home", "location update border johor singapore automatic city change travel"),
+        SearchHit(tr(R.string.travel_followTitle), tr(R.string.settings_location), "map-pin", "location", "location update border johor singapore automatic city change travel"),
         SearchHit(tr(R.string.settings_ramadan), tr(R.string.settings_ramadan), "moon-star", "ramadan", "fasting puasa sahur suhoor iftar berbuka imsak"),
         SearchHit(tr(R.string.settings_trackerOn), tr(R.string.settings_trackerOn), "circle-check", "tracker", "tick log prayed streak ring rest days rug haid nifas"),
         SearchHit(tr(R.string.settings_hadith), tr(R.string.settings_hadith), "book-open", "hadith", "hadith"),

@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">Help and questions</string>
     <string name="settings_sendNoteProblem" formatted="false">Send a note or report a problem</string>
     <string name="settings_privacyStored" formatted="false">Privacy and stored data</string>
+    <string name="falak_tabTools" formatted="false">Tools</string>
+    <string name="falak_measureShadow" formatted="false">Measure my shadow</string>
+    <string name="falak_measureShadowSub" formatted="false">Point the camera at your shadow</string>
+    <string name="falak_qiblaFloor" formatted="false">Qibla on the floor</string>
+    <string name="falak_qiblaFloorSub" formatted="false">The camera shows the qibla around you</string>
+    <string name="falak_spiritLevel" formatted="false">Spirit level</string>
+    <string name="falak_fullDetails" formatted="false">Full details</string>
+    <string name="falak_fullDetailsSub" formatted="false">Every reading, with the working</string>
+    <string name="falak_groupShadow" formatted="false">Try it with your shadow</string>
+    <string name="falak_groupQibla" formatted="false">Find the qibla</string>
+    <string name="falak_groupCheck" formatted="false">Check and learn</string>
+    <string name="falak_sectionSun" formatted="false">The sun right now</string>
+    <string name="falak_sectionTimes" formatted="false">Check the prayer times</string>
+    <string name="falak_learnOnly" formatted="false">For learning only, and waiting for review by scholars. Always follow your local religious authority.</string>
+    <string name="falak_openTools" formatted="false">Try it yourself in Tools</string>
+    <string name="qibla_statQibla" formatted="false">Qibla is at</string>
+    <string name="qibla_statFace" formatted="false">You face</string>
+    <string name="qibla_statDistance" formatted="false">Distance</string>
+    <string name="qibla_sunButtonSub" formatted="false">Opens Falak, Tools</string>
+    <string name="settings_groupText" formatted="false">Text</string>
+    <string name="settings_groupTime" formatted="false">Time</string>
+    <string name="settings_groupOnScreen" formatted="false">On the Prayer screen</string>
+    <string name="settings_groupSource" formatted="false">Where your times come from</string>
+    <string name="settings_groupWorkedOut" formatted="false">How they are worked out</string>
+    <string name="settings_somethingWrong" formatted="false">Something looks wrong?</string>
+    <string name="masjid_helpMap" formatted="false">Help improve the map</string>
+    <string name="masjid_fixMap" formatted="false">Fix this on the map</string>
+    <string name="masjid_ourStory" formatted="false">Our story and Barakah Picks</string>
 </resources>

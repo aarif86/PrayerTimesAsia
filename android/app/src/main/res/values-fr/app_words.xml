@@ -2304,4 +2304,32 @@
     <string name="settings_helpQuestions" formatted="false">Aide et questions</string>
     <string name="settings_sendNoteProblem" formatted="false">Nous écrire ou signaler un problème</string>
     <string name="settings_privacyStored" formatted="false">Confidentialité et données gardées</string>
+    <string name="falak_tabTools" formatted="false">Outils</string>
+    <string name="falak_measureShadow" formatted="false">Mesurer mon ombre</string>
+    <string name="falak_measureShadowSub" formatted="false">Pointez la caméra vers votre ombre</string>
+    <string name="falak_qiblaFloor" formatted="false">Qibla sur le sol</string>
+    <string name="falak_qiblaFloorSub" formatted="false">La caméra montre la qibla autour de vous</string>
+    <string name="falak_spiritLevel" formatted="false">Niveau à bulle</string>
+    <string name="falak_fullDetails" formatted="false">Détails complets</string>
+    <string name="falak_fullDetailsSub" formatted="false">Chaque mesure, avec le calcul</string>
+    <string name="falak_groupShadow" formatted="false">Essayer avec votre ombre</string>
+    <string name="falak_groupQibla" formatted="false">Trouver la qibla</string>
+    <string name="falak_groupCheck" formatted="false">Vérifier et apprendre</string>
+    <string name="falak_sectionSun" formatted="false">Le soleil en ce moment</string>
+    <string name="falak_sectionTimes" formatted="false">Vérifier les heures de prière</string>
+    <string name="falak_learnOnly" formatted="false">Pour apprendre seulement, en attente de la relecture par des savants. Suivez toujours votre autorité religieuse locale.</string>
+    <string name="falak_openTools" formatted="false">Essayer vous même dans Outils</string>
+    <string name="qibla_statQibla" formatted="false">La qibla est à</string>
+    <string name="qibla_statFace" formatted="false">Vous faites face à</string>
+    <string name="qibla_statDistance" formatted="false">Distance</string>
+    <string name="qibla_sunButtonSub" formatted="false">Ouvre Falak, Outils</string>
+    <string name="settings_groupText" formatted="false">Texte</string>
+    <string name="settings_groupTime" formatted="false">Heure</string>
+    <string name="settings_groupOnScreen" formatted="false">Sur l’écran Prière</string>
+    <string name="settings_groupSource" formatted="false">D’où viennent vos horaires</string>
+    <string name="settings_groupWorkedOut" formatted="false">Comment ils sont calculés</string>
+    <string name="settings_somethingWrong" formatted="false">Quelque chose semble faux ?</string>
+    <string name="masjid_helpMap" formatted="false">Aider à améliorer la carte</string>
+    <string name="masjid_fixMap" formatted="false">Corriger sur la carte</string>
+    <string name="masjid_ourStory" formatted="false">Notre histoire et Barakah Picks</string>
 </resources>
