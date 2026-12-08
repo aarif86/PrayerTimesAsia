@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
     <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Sajadah</string>
+    <string name="tracker_myRugsHint" formatted="false">Sajadah yang selesai disimpan di sini</string>
+    <string name="tracker_rugIntro" formatted="false">Setiap salat yang Anda centang menambah satu benang, tepat waktu atau diqada. Hari uzur menambah benang emas lembut. Pada {total} benang sajadah selesai dan disimpan di Sajadah saya. Salat yang terlewat tidak mengurai tenunan.</string>
     <string name="tracker_restThisDay" formatted="false">Tandai sebagai hari uzur</string>
     <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
     <string name="tracker_seeShareRug" formatted="false">Lihat dan bagikan sajadah saya</string>
@@ -2263,6 +2266,20 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.</string>
     <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.</string>
+    <string name="alerts_doorAlerts" formatted="false">Pemberitahuan</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Atur untuk semua salat, lalu setiap salat</string>
+    <string name="alerts_doorAzan" formatted="false">Azan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Suara, putar azan, azan Anda sendiri</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarm</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Daftar alarm dan suara alarm</string>
+    <string name="alerts_doorReminders" formatted="false">Pengingat</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu habis, dorongan lembut, saat jauh dari rumah</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan dan puasa</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Senyap dan Fokus</string>
+    <string name="alerts_doorQuietSub" formatted="false">Fokus, getar saja, jam senyap</string>
+    <string name="alerts_doorOn" formatted="false">{n} aktif</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Getar saja dan jam senyap</string>
     <string name="settings_groupPrayer" formatted="false">Salat</string>
     <string name="settings_groupThemes" formatted="false">Tema</string>
     <string name="settings_groupTextLang" formatted="false">Teks dan bahasa</string>

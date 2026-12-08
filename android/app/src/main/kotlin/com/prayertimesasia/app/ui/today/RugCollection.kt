@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -113,6 +114,46 @@ private fun Bar(fraction: Float, label: String, now: Int, max: Int) {
 
 /** What a tapped rug shows in the big viewer. */
 private data class Viewing(val rug: Rugs.Rug, val note: String? = null, val canWeave: Boolean = false)
+
+/** The Rugs section on the tracker home: the rug being woven, what it means, and a row into My rugs. */
+@Composable
+fun RugsHomeSection(state: AppState, onMyRugs: () -> Unit) {
+    val r = state.resolver
+    val progress = Rugs.progress(r.rugThreads(state.now))
+    val current = r.rugAt(progress.finished)
+    val total = r.rugOrder().size
+    var open by remember { mutableStateOf<Viewing?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(tr(R.string.tracker_rugsTitle).uppercase(), style = Txt.caption, color = Palette.secondary, modifier = Modifier.padding(horizontal = 4.dp))
+        GlassCard {
+            if (current != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RugPicture(current, Modifier.width(64.dp).clickable(onClickLabel = tr(R.string.rug_tapToSee)) { open = Viewing(current) }, progress.fraction)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(tr(R.string.rug_weavingNow), style = Txt.caption, color = Palette.accent)
+                        Text(current.name, style = Txt.title3, color = Palette.primary)
+                        Text(tr(R.string.tracker_rugThreads, "done" to progress.woven, "total" to Rugs.THREADS_PER_RUG), style = Txt.caption, color = Palette.secondary)
+                        Bar(progress.fraction, tr(R.string.rug_progressLabel), progress.woven, Rugs.THREADS_PER_RUG)
+                    }
+                }
+                Text(tr(R.string.tracker_rugIntro, "total" to Rugs.THREADS_PER_RUG), style = Txt.caption, color = Palette.secondary, modifier = Modifier.padding(top = 10.dp))
+                Box(Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).background(Palette.accent.copy(alpha = 0.16f))
+                    .clickable(onClickLabel = tr(R.string.rug_tapToSee)) { open = Viewing(current) }, contentAlignment = Alignment.Center) {
+                    Text(tr(R.string.tracker_seeShareRug), style = Txt.subheadlineSemibold, color = Palette.primary, textAlign = TextAlign.Center)
+                }
+            }
+            Row(Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 56.dp).clickable(onClickLabel = tr(R.string.tracker_myRugs), onClick = onMyRugs),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr(R.string.tracker_myRugs), style = Txt.body, color = Palette.primary)
+                    Text(tr(R.string.tracker_myRugsHint), style = Txt.caption, color = Palette.secondary)
+                }
+                Text(tr(R.string.tracker_rugsOf, "n" to progress.finished, "total" to total) + "  \u203A", style = Txt.subheadline, color = Palette.secondary)
+            }
+        }
+    }
+    open?.let { v -> RugViewer(v.rug, v.note, null) { open = null } }
+}
 
 /** My rugs: the rug weaving now, what comes next, the Ramadan rugs as previews, and the collection of finished rugs. */
 @Composable

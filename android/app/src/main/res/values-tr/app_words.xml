@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">Nasıl çalışır</string>
     <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
     <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>
+    <string name="tracker_rugsTitle" formatted="false">Halılar</string>
+    <string name="tracker_myRugsHint" formatted="false">Biten halılar burada saklanır</string>
+    <string name="tracker_rugIntro" formatted="false">İşaretlediğiniz her namaz bir iplik ekler, vaktinde ya da kaza. Bir dinlenme günü yumuşak altın bir iplik ekler. {total} iplikte halı biter ve Halılarım içinde saklanır. Kaçan bir namaz dokumayı asla sökmez.</string>
     <string name="tracker_restThisDay" formatted="false">Dinlenme günü yap</string>
     <string name="tracker_restThisDayUndo" formatted="false">Dinlenme gününü kaldır</string>
     <string name="tracker_seeShareRug" formatted="false">Halımı gör ve paylaş</string>
@@ -2263,6 +2266,20 @@
     <string name="moon_rayaBody" formatted="false">Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.</string>
     <string name="moon_ramadanAlert" formatted="false">İlk oruç günü kesinleşti. Sahur bir önceki gece.</string>
     <string name="moon_rayaAlert" formatted="false">Bayram kesinleşti. Tekbir bir önceki gece.</string>
+    <string name="alerts_doorAlerts" formatted="false">Bildirimler</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Tüm namazlar için ayarla, sonra her namaz</string>
+    <string name="alerts_doorAzan" formatted="false">Ezan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Ses, ezanı çal, kendi ezanınız</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarmlar</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Alarm listesi ve alarm sesi</string>
+    <string name="alerts_doorReminders" formatted="false">Hatırlatıcılar</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Vakit çıkmadan önce, hatırlatma, evden uzaktayken</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramazan ve oruç</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, İmsak, İftar, Kıyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Sessiz ve Odak</string>
+    <string name="alerts_doorQuietSub" formatted="false">Odak, sadece titreşim, sessiz saatler</string>
+    <string name="alerts_doorOn" formatted="false">{n} açık</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Sadece titreşim ve sessiz saatler</string>
     <string name="settings_groupPrayer" formatted="false">Namaz</string>
     <string name="settings_groupThemes" formatted="false">Temalar</string>
     <string name="settings_groupTextLang" formatted="false">Yazı ve dil</string>

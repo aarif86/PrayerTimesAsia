@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">কীভাবে কাজ করে</string>
     <string name="tracker_rugThreads" formatted="false">{total}টির মধ্যে {done}টি সুতো</string>
     <string name="tracker_rugsOf" formatted="false">{total}টির মধ্যে {n}টি</string>
+    <string name="tracker_rugsTitle" formatted="false">গালিচা</string>
+    <string name="tracker_myRugsHint" formatted="false">শেষ হওয়া গালিচা এখানে রাখা থাকে</string>
+    <string name="tracker_rugIntro" formatted="false">আপনি যে নামাজে টিক দেন তা একটি সুতো যোগ করে, সময়মতো বা কাজা। বিশ্রামের দিন একটি নরম সোনালি সুতো যোগ করে। {total}টি সুতোয় গালিচা শেষ হয় এবং আমার গালিচায় রাখা হয়। ছুটে যাওয়া নামাজ কখনো বোনা খুলে ফেলে না।</string>
     <string name="tracker_restThisDay" formatted="false">বিশ্রামের দিন করুন</string>
     <string name="tracker_restThisDayUndo" formatted="false">বিশ্রামের দিন সরান</string>
     <string name="tracker_seeShareRug" formatted="false">আমার গালিচা দেখুন ও শেয়ার করুন</string>
@@ -2263,6 +2266,20 @@
     <string name="moon_rayaBody" formatted="false">ঈদ {date}। ঈদ মুবারক। আগের রাতে তাকবীর।</string>
     <string name="moon_ramadanAlert" formatted="false">প্রথম রোজার দিন নিশ্চিত হয়েছে। আগের রাতে সেহরি।</string>
     <string name="moon_rayaAlert" formatted="false">ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।</string>
+    <string name="alerts_doorAlerts" formatted="false">বিজ্ঞপ্তি</string>
+    <string name="alerts_doorAlertsSub" formatted="false">সব নামাজের জন্য ঠিক করুন, তারপর প্রতিটি নামাজ</string>
+    <string name="alerts_doorAzan" formatted="false">আজান</string>
+    <string name="alerts_doorAzanSub" formatted="false">কণ্ঠ, আজান বাজানো, আপনার নিজের আজান</string>
+    <string name="alerts_doorAlarms" formatted="false">অ্যালার্ম</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">অ্যালার্মের তালিকা ও অ্যালার্মের শব্দ</string>
+    <string name="alerts_doorReminders" formatted="false">রিমাইন্ডার</string>
+    <string name="alerts_doorRemindersSub" formatted="false">সময় শেষ হওয়ার আগে, মৃদু মনে করিয়ে দেওয়া, বাড়ির বাইরে থাকলে</string>
+    <string name="alerts_doorRamadan" formatted="false">রমজান ও রোজা</string>
+    <string name="alerts_doorRamadanSub" formatted="false">সাহরি, ইমসাক, ইফতার, কিয়াম</string>
+    <string name="alerts_doorQuiet" formatted="false">নীরব ও ফোকাস</string>
+    <string name="alerts_doorQuietSub" formatted="false">ফোকাস, শুধু কম্পন, নীরব সময়</string>
+    <string name="alerts_doorOn" formatted="false">{n} চালু</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">শুধু কম্পন ও নীরব সময়</string>
     <string name="settings_groupPrayer" formatted="false">নামাজ</string>
     <string name="settings_groupThemes" formatted="false">থিম</string>
     <string name="settings_groupTextLang" formatted="false">লেখা ও ভাষা</string>
