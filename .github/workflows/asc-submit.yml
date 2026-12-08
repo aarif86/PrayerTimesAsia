@@ -22,9 +22,13 @@ concurrency:
   group: asc-listing
   cancel-in-progress: false
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   review:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

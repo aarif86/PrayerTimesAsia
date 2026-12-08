@@ -14,6 +14,9 @@ on:
         options: [look, go]
         default: look
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   public-link:
     runs-on: ubuntu-latest

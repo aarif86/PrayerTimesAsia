@@ -29,6 +29,9 @@ concurrency:
   group: mac-speed-test-${{ inputs.runner }}
   cancel-in-progress: false
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   build:
     runs-on: ${{ inputs.runner }}

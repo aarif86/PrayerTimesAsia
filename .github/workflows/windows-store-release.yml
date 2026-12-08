@@ -79,6 +79,7 @@ jobs:
   send:
     needs: preflight
     runs-on: windows-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

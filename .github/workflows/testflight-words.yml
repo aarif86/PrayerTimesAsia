@@ -11,6 +11,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   words:
     runs-on: ubuntu-latest
