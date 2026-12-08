@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">یہ کیسے کام کرتا ہے</string>
     <string name="tracker_rugThreads" formatted="false">{total} میں سے {done} دھاگے</string>
     <string name="tracker_rugsOf" formatted="false">{total} میں سے {n}</string>
+    <string name="tracker_rugsTitle" formatted="false">قالین</string>
+    <string name="tracker_myRugsHint" formatted="false">مکمل قالین یہاں محفوظ رہتے ہیں</string>
+    <string name="tracker_rugIntro" formatted="false">ہر نماز جس پر آپ نشان لگاتے ہیں ایک دھاگا بڑھاتی ہے، وقت پر یا قضا۔ آرام کا دن نرم سنہرا دھاگا بڑھاتا ہے۔ {total} دھاگوں پر قالین مکمل ہو جاتا ہے اور میرے قالین میں رکھا جاتا ہے۔ چھوٹی ہوئی نماز بُنائی کو کبھی نہیں کھولتی۔</string>
     <string name="tracker_restThisDay" formatted="false">آرام کا دن بنائیں</string>
     <string name="tracker_restThisDayUndo" formatted="false">آرام کا دن ہٹائیں</string>
     <string name="tracker_seeShareRug" formatted="false">میرا قالین دیکھیں اور شیئر کریں</string>
@@ -2274,4 +2277,18 @@
     <string name="search_noneHelp" formatted="false">کوئی چھوٹا لفظ آزمائیں، یا ان میں سے کوئی۔</string>
     <string name="search_found" formatted="false">{n} ترتیبات ملیں</string>
     <string name="search_found_one" formatted="false">1 ترتیب ملی</string>
+    <string name="alerts_doorAlerts" formatted="false">الرٹس</string>
+    <string name="alerts_doorAlertsSub" formatted="false">تمام نمازوں کے لیے طے کریں، پھر ہر نماز</string>
+    <string name="alerts_doorAzan" formatted="false">اذان</string>
+    <string name="alerts_doorAzanSub" formatted="false">آواز، اذان چلانا، آپ کی اپنی اذان</string>
+    <string name="alerts_doorAlarms" formatted="false">الارم</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">الارم کی فہرست اور الارم کی آواز</string>
+    <string name="alerts_doorReminders" formatted="false">یاد دہانیاں</string>
+    <string name="alerts_doorRemindersSub" formatted="false">وقت ختم ہونے سے پہلے، نرم یاد دہانی، گھر سے باہر ہوں تو</string>
+    <string name="alerts_doorRamadan" formatted="false">رمضان اور روزہ</string>
+    <string name="alerts_doorRamadanSub" formatted="false">سحری، امساک، افطار، قیام</string>
+    <string name="alerts_doorQuiet" formatted="false">خاموشی اور فوکس</string>
+    <string name="alerts_doorQuietSub" formatted="false">فوکس، صرف تھرتھراہٹ، خاموش اوقات</string>
+    <string name="alerts_doorOn" formatted="false">{n} چالو</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">صرف تھرتھراہٹ اور خاموش اوقات</string>
 </resources>

@@ -64,9 +64,6 @@ struct SettingsView: View {
                         }
                     }
                     .foregroundStyle(.primary)
-                    NavigationLink { OwnAzanView() } label: {
-                        SettingsRow(W("phone.azan.own"), icon: "music.note", color: .teal, value: OwnAzan.isSet ? W("common.on") : W("common.off"))
-                    }
                 }
                 .lookRows(look)
 

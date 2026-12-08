@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">How it works</string>
     <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
     <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Rugs</string>
+    <string name="tracker_myRugsHint" formatted="false">Finished rugs are kept here</string>
+    <string name="tracker_rugIntro" formatted="false">Every prayer you tick adds one thread, on time or made up. A day of rest adds a soft gold thread. At {total} threads the rug is finished and kept in My rugs. A missed prayer never unweaves it.</string>
     <string name="tracker_restThisDay" formatted="false">Mark as a rest day</string>
     <string name="tracker_restThisDayUndo" formatted="false">Take off the rest day</string>
     <string name="tracker_seeShareRug" formatted="false">See and share my rug</string>
@@ -2274,4 +2277,18 @@
     <string name="search_noneHelp" formatted="false">Try a shorter word, or one of these.</string>
     <string name="search_found" formatted="false">{n} settings found</string>
     <string name="search_found_one" formatted="false">1 setting found</string>
+    <string name="alerts_doorAlerts" formatted="false">Alerts</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Set for all prayers, then each prayer</string>
+    <string name="alerts_doorAzan" formatted="false">Azan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Voice, play the azan, your own azan</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarms</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Alarm list and alarm sound</string>
+    <string name="alerts_doorReminders" formatted="false">Reminders</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Before time ends, nudge, away from home</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan and fasting</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Quiet and Focus</string>
+    <string name="alerts_doorQuietSub" formatted="false">Focus, Buzz only, Quiet hours</string>
+    <string name="alerts_doorOn" formatted="false">{n} on</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Buzz only and quiet hours</string>
 </resources>

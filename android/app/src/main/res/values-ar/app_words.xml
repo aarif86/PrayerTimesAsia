@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">السجاجيد</string>
+    <string name="tracker_myRugsHint" formatted="false">السجاجيد المكتملة تُحفظ هنا</string>
+    <string name="tracker_rugIntro" formatted="false">كل صلاة تضع علامتها تضيف خيطًا، في وقتها أو قضاءً. ويضيف يوم الراحة خيطًا ذهبيًا ناعمًا. عند {total} خيط يكتمل السجاد ويُحفظ في سجاجيدي. والصلاة الفائتة لا تفك النسيج أبدًا.</string>
     <string name="tracker_restThisDay" formatted="false">اجعله يوم راحة</string>
     <string name="tracker_restThisDayUndo" formatted="false">أزل يوم الراحة</string>
     <string name="tracker_seeShareRug" formatted="false">شاهد سجادتي وشاركها</string>
@@ -2274,4 +2277,18 @@
     <string name="search_noneHelp" formatted="false">جرّب كلمة أقصر، أو إحدى هذه.</string>
     <string name="search_found" formatted="false">تم العثور على {n} إعدادات</string>
     <string name="search_found_one" formatted="false">تم العثور على إعداد واحد</string>
+    <string name="alerts_doorAlerts" formatted="false">التنبيهات</string>
+    <string name="alerts_doorAlertsSub" formatted="false">اضبط لكل الصلوات ثم لكل صلاة</string>
+    <string name="alerts_doorAzan" formatted="false">الأذان</string>
+    <string name="alerts_doorAzanSub" formatted="false">الصوت، تشغيل الأذان، أذانك الخاص</string>
+    <string name="alerts_doorAlarms" formatted="false">المنبهات</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">قائمة المنبهات وصوت المنبه</string>
+    <string name="alerts_doorReminders" formatted="false">التذكيرات</string>
+    <string name="alerts_doorRemindersSub" formatted="false">قبل خروج الوقت، تنبيه لطيف، عند البعد عن البيت</string>
+    <string name="alerts_doorRamadan" formatted="false">رمضان والصيام</string>
+    <string name="alerts_doorRamadanSub" formatted="false">السحور، الإمساك، الإفطار، القيام</string>
+    <string name="alerts_doorQuiet" formatted="false">الهدوء والتركيز</string>
+    <string name="alerts_doorQuietSub" formatted="false">التركيز، اهتزاز فقط، ساعات الهدوء</string>
+    <string name="alerts_doorOn" formatted="false">{n} مفعّل</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">اهتزاز فقط وساعات الهدوء</string>
 </resources>
