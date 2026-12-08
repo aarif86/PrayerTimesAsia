@@ -37,6 +37,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Remove
@@ -61,6 +62,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -155,7 +157,10 @@ fun SettingsScreen(
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
     // The page behind (Living Sky, or the flat Bands and Gold page) comes from the root.
     var page by rememberSaveable { mutableStateOf<String?>(null) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
     BackHandler(enabled = page != null) { page = if (page == "accuracy") "times" else null }
+    BackHandler(enabled = page == null && searching) { searching = false; query = "" }
     val settingsWord = tr(R.string.settings_title)
     CompositionLocalProvider(LocalLookForm provides true) {
         Box(Modifier.fillMaxSize()) {
@@ -178,7 +183,12 @@ fun SettingsScreen(
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
-                else -> SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem)
+                else -> if (searching) {
+                    SettingsSearch(state, query, { query = it }, { searching = false; query = "" },
+                        go = { page = it }, openPlaces = openPlaces)
+                } else {
+                    SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem, onSearch = { searching = true })
+                }
             }
         }
     }
@@ -275,7 +285,7 @@ private fun LookStrip(state: AppState) {
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
-private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit) {
+private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit, onSearch: () -> Unit = {}) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -291,8 +301,16 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
     CompositionLocalProvider(LocalBandsMain provides look.bands) {
         LazyColumn(Modifier.fillMaxSize(), state = listState) {
             item {
-                Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
-                    modifier = Modifier.padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
+                Row(Modifier.fillMaxWidth().padding(end = Dims.gutter), verticalAlignment = Alignment.CenterVertically) {
+                    Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
+                        modifier = Modifier.weight(1f).padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
+                    // A round search button, the same style as the Prayer screen icons. It opens the search bar.
+                    Box(Modifier.padding(top = 20.dp).size(48.dp).clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape)
+                        .background(look.c.tint).clickable(onClickLabel = tr(R.string.search_settings), onClick = onSearch),
+                        contentAlignment = Alignment.Center) {
+                        Icon(Icons.Filled.Search, tr(R.string.search_settings), Modifier.size(24.dp), tint = look.c.accentText)
+                    }
+                }
             }
             item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
@@ -1062,4 +1080,141 @@ private fun StoredDataPage(state: AppState) {
         },
         dismissButton = { TextButton({ ask = false }) { Text(tr(R.string.helpfix_stored_keep)) } },
     )
+}
+
+
+// MARK: Search
+
+private class SearchHit(val title: String, val page: String, val icon: String, val dest: String, val words: String)
+
+private fun fold(s: String): String =
+    java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase()
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** Settings search: a full bar with Cancel, and every setting that matches by name or by common words. */
+@Composable
+private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> Unit, onCancel: () -> Unit, go: (String) -> Unit, openPlaces: () -> Unit) {
+    val look = LocalLook.current
+    val alertsPage = tr(R.string.settings_alertsAlarms)
+    val timesPage = tr(R.string.settings_prayerTimes)
+    val lookPage = tr(R.string.settings_textTime)
+    val homePage = tr(R.string.settings_homeScreen)
+    val prayerScreen = tr(R.string.phone_settings_prayerScreenLocation)
+    val privacyPage = tr(R.string.settings_privacy)
+    val index = listOf(
+        SearchHit(alertsPage, alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur"),
+        SearchHit(tr(R.string.settings_azan), alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice tone muezzin"),
+        SearchHit(tr(R.string.phone_azan_own), alertsPage, "music", "ownAzan", "azan adhan own recording voice sound"),
+        SearchHit(tr(R.string.settings_location), tr(R.string.settings_location), "map-pin", "location", "place city gps auto"),
+        SearchHit(tr(R.string.journey_home), prayerScreen, "map-pin", "places", "where is my home postcode set change travel distance"),
+        SearchHit(tr(R.string.settings_musafirMode), prayerScreen, "map-pin", "places", "travel traveller shorten jamak qasar journey 81 89 km marhalah"),
+        SearchHit(timesPage, timesPage, "clock", "times", "calculation method authority jakim muis kemenag asr shafii hanafi timetable download"),
+        SearchHit(tr(R.string.settings_method), timesPage, "clock", "times", "calculation authority angles rules country"),
+        SearchHit(tr(R.string.settings_names), timesPage, "clock", "times", "subuh fajr zohor dhuhr asar isyak"),
+        SearchHit(tr(R.string.settings_hijriAdjust), timesPage, "clock", "times", "islamic calendar date moon sighting day"),
+        SearchHit(tr(R.string.settings_addToCalendar), timesPage, "clock", "times", "calendar export"),
+        SearchHit(lookPage, lookPage, "clock", "look", "look style picture theme"),
+        SearchHit(tr(R.string.settings_appearance), lookPage, "clock", "look", "dark mode light auto night theme"),
+        SearchHit(tr(R.string.settings_biggerText), lookPage, "clock", "look", "font size large readable accessibility"),
+        SearchHit(tr(R.string.settings_hour24), lookPage, "clock", "look", "time format 12 hour am pm military"),
+        SearchHit(tr(R.string.settings_language), tr(R.string.settings_language), "globe", "language", "english malay bahasa indonesia french turkish arabic urdu bengali"),
+        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown"),
+        SearchHit(tr(R.string.travel_followTitle), homePage, "tablet-smartphone", "home", "location update border johor singapore automatic city change travel"),
+        SearchHit(tr(R.string.settings_ramadan), tr(R.string.settings_ramadan), "moon-star", "ramadan", "fasting puasa sahur suhoor iftar berbuka imsak"),
+        SearchHit(tr(R.string.settings_trackerOn), tr(R.string.settings_trackerOn), "circle-check", "tracker", "tick log prayed streak ring rest days rug haid nifas"),
+        SearchHit(tr(R.string.settings_hadith), tr(R.string.settings_hadith), "book-open", "hadith", "hadith"),
+        SearchHit(tr(R.string.settings_movePhone), tr(R.string.settings_movePhone), "arrow-right-left", "move", "transfer backup restore qr export import new phone"),
+        SearchHit(privacyPage, privacyPage, "hand", "privacy", "data analytics permission"),
+        SearchHit(tr(R.string.phone_settings_shareCounts), privacyPage, "hand", "privacy", "anonymous usage counts analytics telemetry switch off"),
+        SearchHit(tr(R.string.settings_phonePermissions), privacyPage, "hand", "privacy", "location notifications allowed access"),
+        SearchHit(tr(R.string.settings_help), tr(R.string.settings_help), "circle-question-mark", "help", "faq questions answers"),
+        SearchHit(tr(R.string.settings_aboutCredits), tr(R.string.settings_aboutCredits), "info", "about", "version credits thanks terms privacy policy"),
+    )
+    val q = fold(query).trim()
+    val tokens = q.split(" ").filter { it.isNotEmpty() }
+    val seen = HashSet<String>()
+    val results = if (tokens.isEmpty()) emptyList() else index.mapNotNull { h ->
+        val name = fold(h.title)
+        val words = fold(h.words + " " + h.page)
+        var score = 0
+        for (t in tokens) {
+            score += when {
+                name.startsWith(t) -> 6
+                name.contains(" $t") -> 5
+                name.contains(t) -> 4
+                words.split(" ").any { it.startsWith(t) } -> 2
+                words.contains(t) -> 1
+                else -> return@mapNotNull null
+            }
+        }
+        if (!seen.add(name + h.page)) null else score to h
+    }.sortedByDescending { it.first }.map { it.second }
+    val suggestions = listOf(R.string.settings_azan, R.string.settings_appearance, R.string.journey_home, R.string.settings_language, R.string.settings_hour24, R.string.settings_widgets)
+        .map { tr(it) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(top = 20.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.OutlinedTextField(
+                value = query, onValueChange = onQuery, singleLine = true,
+                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                trailingIcon = if (query.isNotEmpty()) {
+                    { Icon(LineIcons.of("x"), tr(R.string.common_remove), Modifier.size(20.dp).clickable { onQuery("") }.padding(2.dp)) }
+                } else null,
+                placeholder = { Text(tr(R.string.search_settings)) },
+                shape = if (look.bands) RoundedCornerShape(0.dp) else CircleShape,
+                colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = look.c.tx, unfocusedTextColor = look.c.tx, focusedBorderColor = look.c.accentText,
+                    cursorColor = look.c.accentText, focusedContainerColor = look.c.tint, unfocusedContainerColor = look.c.tint),
+                modifier = Modifier.weight(1f).focusRequester(focus),
+            )
+            Text(tr(R.string.phone_cancel), fontSize = 17.sp, color = look.c.accentText,
+                modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onCancel).padding(horizontal = 6.dp, vertical = 12.dp))
+        }
+        LazyColumn(Modifier.fillMaxSize()) {
+            if (tokens.isEmpty() || results.isEmpty()) {
+                item {
+                    if (tokens.isEmpty()) {
+                        Text(tr(R.string.search_try), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = look.c.tx2,
+                            modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 8.dp))
+                    } else {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(tr(R.string.search_none, "q" to query.trim()), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = look.c.tx, textAlign = TextAlign.Center)
+                            Text(tr(R.string.search_noneHelp), fontSize = 15.sp, color = look.c.tx2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                        }
+                    }
+                    androidx.compose.foundation.layout.FlowRow(Modifier.padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        suggestions.forEach { word ->
+                            Text(word, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = look.c.tx,
+                                modifier = Modifier.padding(bottom = 8.dp).heightIn(min = 48.dp).clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape)
+                                    .background(look.c.tint).clickable { onQuery(word) }.padding(horizontal = 16.dp, vertical = 13.dp))
+                        }
+                    }
+                    if (tokens.isEmpty()) Text(tr(R.string.search_help), fontSize = 13.sp, color = look.c.tx2,
+                        modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 12.dp))
+                }
+            } else {
+                item {
+                    Text(trCount(R.string.search_found, R.string.search_found_one, results.size),
+                        fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = look.c.tx2,
+                        modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 8.dp))
+                }
+                item {
+                    Section(null) {
+                        results.forEachIndexed { i, h ->
+                            NavRow(h.title, h.icon, bandIcon(1, i), h.page) {
+                                when (h.dest) {
+                                    "alerts" -> state.openAlerts()
+                                    "places" -> openPlaces()
+                                    else -> go(h.dest)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

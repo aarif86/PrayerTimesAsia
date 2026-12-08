@@ -1219,7 +1219,7 @@ private struct SettingsSearchResults: View {
                 Section {
                     ForEach(results) { hit in row(hit) }
                 } header: {
-                    Text(results.count == 1 ? W("search.found_one") : W("search.found", ["n": results.count]))
+                    Text(W("search.found", ["n": results.count]))
                 }
                 .lookRows(look)
             }

@@ -1,7 +1,7 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { FUN_MODES, type FunMode } from '../core/funLines'
-import { AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
+import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -155,8 +155,105 @@ function LookStrip() {
   )
 }
 
+interface SearchHit { title: string; page: string; icon: preact.ComponentChildren; color: string; dest: Page | 'alerts' | 'places'; words: string }
+
+const fold = (t: string) => t.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase()
+
+/** Settings search: every setting that matches by its name or by words people really use. */
+function searchHits(query: string): SearchHit[] {
+  const alertsPage = tr('settings.alertsAlarms'), timesPage = tr('settings.prayerTimes'), lookPage = tr('settings.textTime'), privacyPage = tr('settings.privacy')
+  const prayerScreen = tr('phone.settings.prayerScreenLocation')
+  const i = (n: preact.ComponentChildren) => n
+  const A = <AlarmClock size={17} />, T = <Clock size={17} />, L = <Type size={17} />, P = <MapPin size={17} />, H = <Hand size={17} />
+  const index: SearchHit[] = [
+    { title: alertsPage, page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur' },
+    { title: tr('settings.azan'), page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice tone muezzin' },
+    { title: tr('settings.location'), page: tr('settings.location'), icon: P, color: '#0a84ff', dest: 'location', words: 'place city gps auto' },
+    { title: tr('journey.home'), page: prayerScreen, icon: i(<House size={17} />), color: '#0a84ff', dest: 'places', words: 'where is my home postcode set change travel distance' },
+    { title: tr('settings.musafirMode'), page: prayerScreen, icon: <TabJourney size={17} />, color: '#0a84ff', dest: 'places', words: 'travel traveller shorten jamak qasar journey 81 89 km marhalah' },
+    { title: timesPage, page: timesPage, icon: T, color: '#2f9e8f', dest: 'times', words: 'calculation method authority jakim muis kemenag asr shafii hanafi timetable download' },
+    { title: tr('settings.method'), page: timesPage, icon: T, color: '#2f9e8f', dest: 'times', words: 'calculation authority angles rules country' },
+    { title: tr('settings.names'), page: timesPage, icon: T, color: '#2f9e8f', dest: 'times', words: 'subuh fajr zohor dhuhr asar isyak' },
+    { title: tr('settings.hijriAdjust'), page: timesPage, icon: T, color: '#2f9e8f', dest: 'times', words: 'islamic calendar date moon sighting day' },
+    { title: tr('settings.addToCalendar'), page: timesPage, icon: T, color: '#2f9e8f', dest: 'times', words: 'calendar export' },
+    { title: lookPage, page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'look style picture theme' },
+    { title: tr('settings.appearance'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'dark mode light auto night theme' },
+    { title: tr('settings.biggerText'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'font size large readable accessibility' },
+    { title: tr('settings.hour24'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'time format 12 hour am pm military' },
+    { title: tr('settings.language'), page: tr('settings.language'), icon: <Globe size={17} />, color: '#0a84ff', dest: 'language', words: 'english malay bahasa indonesia french turkish arabic urdu bengali' },
+    { title: tr('settings.ramadan'), page: tr('settings.ramadan'), icon: <MoonStar size={17} />, color: '#3a3480', dest: 'ramadan', words: 'fasting puasa sahur suhoor iftar berbuka imsak' },
+    { title: tr('settings.trackerOn'), page: tr('settings.trackerOn'), icon: <CircleCheck size={17} />, color: '#30d158', dest: 'tracker', words: 'tick log prayed streak ring rest days rug haid nifas' },
+    { title: tr('settings.hadith'), page: tr('settings.hadith'), icon: <BookOpen size={17} />, color: '#a2845e', dest: 'hadith', words: 'hadith' },
+    { title: tr('settings.movePhone'), page: tr('settings.movePhone'), icon: <ArrowRightLeft size={17} />, color: '#32ade6', dest: 'move', words: 'transfer backup restore qr export import new phone' },
+    { title: privacyPage, page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'data analytics permission' },
+    { title: tr('settings.usage'), page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'anonymous usage counts analytics telemetry switch off' },
+    { title: tr('settings.help'), page: tr('settings.help'), icon: <CircleHelp size={17} />, color: '#ff9f0a', dest: 'help', words: 'faq questions answers' },
+    { title: tr('settings.aboutCredits'), page: tr('settings.aboutCredits'), icon: <Info size={17} />, color: '#8e8e93', dest: 'about', words: 'version credits thanks terms privacy policy' },
+  ]
+  const tokens = fold(query).trim().split(/\s+/).filter(Boolean)
+  if (!tokens.length) return []
+  const seen = new Set<string>()
+  const scored: { score: number; hit: SearchHit }[] = []
+  for (const hit of index) {
+    const name = fold(hit.title), words = fold(`${hit.words} ${hit.page}`)
+    let score = 0, ok = true
+    for (const t of tokens) {
+      if (name.startsWith(t)) score += 6
+      else if (name.includes(` ${t}`)) score += 5
+      else if (name.includes(t)) score += 4
+      else if (words.split(' ').some((w) => w.startsWith(t))) score += 2
+      else if (words.includes(t)) score += 1
+      else { ok = false; break }
+    }
+    if (!ok || seen.has(name + hit.page)) continue
+    seen.add(name + hit.page)
+    scored.push({ score, hit })
+  }
+  return scored.sort((a, b) => b.score - a.score).map((x) => x.hit)
+}
+
+function SettingsSearch({ go, cancel }: { go: (p: Page) => void; cancel: () => void }) {
+  const [q, setQ] = useState('')
+  const hits = searchHits(q)
+  const suggestions = [tr('settings.azan'), tr('settings.appearance'), tr('journey.home'), tr('settings.language'), tr('settings.hour24'), tr('settings.trackerOn')]
+  const pick = (h: SearchHit) => {
+    if (h.dest === 'alerts') openSheet({ kind: 'wakeup' })
+    else if (h.dest === 'places') openSheet({ kind: 'places' })
+    else go(h.dest)
+  }
+  const chips = (
+    <div class="search-chips">{suggestions.map((w) => <button class="search-chip" onClick={() => setQ(w)}>{w}</button>)}</div>
+  )
+  return (
+    <>
+      <div class="settings-search-bar">
+        <label class="search-box">
+          <Search size={17} class="secondary" />
+          <input type="text" autoFocus placeholder={tr('search.settings')} value={q} aria-label={tr('search.settings')}
+            onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
+          {q && <button class="search-clear" aria-label={tr('common.remove')} onClick={() => setQ('')}><X size={14} /></button>}
+        </label>
+        <button class="plain-btn" onClick={cancel}>{tr('phone.cancel')}</button>
+      </div>
+      {!q.trim() && (<><h3 class="group-title" style={{ fontSize: '13px' }}>{tr('search.try')}</h3>{chips}<p class="group-foot">{tr('search.help')}</p></>)}
+      {q.trim() && hits.length === 0 && (
+        <div class="search-empty"><Search size={26} /><b>{tr('search.none', { q: q.trim() })}</b><span>{tr('search.noneHelp')}</span>{chips}</div>
+      )}
+      {hits.length > 0 && (
+        <>
+          <h3 class="group-title" style={{ fontSize: '13px' }}>{tr('search.found', { n: hits.length })}</h3>
+          <Group>
+            {hits.map((h) => <NavItem icon={h.icon} color={h.color} label={h.title} value={h.page} onClick={() => pick(h)} />)}
+          </Group>
+        </>
+      )}
+    </>
+  )
+}
+
 function SettingsMain({ go }: { go: (p: Page) => void }) {
   const s = useStore()
+  const [searching, setSearching] = useState(false)
   const p = s.prefs
   const appOffer = phoneAppOffer()
   const counts = { notify: 0, alarm: 0 }
@@ -175,7 +272,11 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
   const onOff = (on: boolean) => (on ? tr('common.on') : tr('common.off'))
   return (
     <div class={`page settings v12s v12st st-main st-${s.prefs.todayStyle}`}>
-      <h1 class="h-title" style={{ margin: '28px 0 4px' }}>{tr('settings.title')}</h1>
+      {searching ? <SettingsSearch go={go} cancel={() => setSearching(false)} /> : (<>
+      <div class="settings-title-row">
+        <h1 class="h-title" style={{ margin: '28px 0 4px', flex: 1 }}>{tr('settings.title')}</h1>
+        <button class="round-search" aria-label={tr('search.settings')} onClick={() => setSearching(true)}><Search size={20} /></button>
+      </div>
       <LookStrip />
       <AppCard onClick={() => go('about')} />
 
@@ -228,6 +329,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
         <NavItem icon={<Info size={17} />} color="#8e8e93" label={tr('settings.aboutCredits')} onClick={() => go('about')} />
       </Group>
       <p class="group-foot" style={{ textAlign: 'center', marginTop: '18px' }}>{tr('settings.versionN', { v: VERSION })}</p>
+      </>)}
     </div>
   )
 }

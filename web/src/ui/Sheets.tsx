@@ -17,7 +17,7 @@ import { alertSupport } from '../services/notifications'
 import { isDesktopApp } from '../services/desktop'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
-import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet } from './common'
+import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet, ToggleItem } from './common'
 import { TabJourney } from './icons'
 import { HijriMonthCard } from './HijriCalendar'
 import { MakersAbout } from './Makers'
@@ -51,8 +51,42 @@ function fromNominatim(it: NominatimItem): Place {
   }
 }
 
+/** Home and Musafir mode, right in the Location sheet so they are not buried in Settings. */
+function HomeAndTravel() {
+  const s = useStore()
+  const home = s.prefs.home
+  const status = s.musafirStatus()
+  const check = status ? musafirDistanceCheck(status, s.musafirRules) : null
+  return (
+    <section>
+      <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('home.homeAndTravel')}</h3>
+      <div class="group">
+        <div class="item">
+          <House size={18} />
+          <span class="label">{tr('journey.home')}<span class="sub">{home ? `${flag(placeProfile(home).code)} ${home.name}` : tr('settings.notSet')}</span></span>
+          <button class="plain-btn" onClick={() => openSheet({ kind: 'places', forHome: true, back: true })}>
+            {home ? tr('journey.changeHome') : tr('journey.setHomeButton')}
+          </button>
+        </div>
+        {home && !s.prefs.homeConfirmed && <HomeQuestion />}
+        <div style={home ? undefined : { opacity: 0.5, pointerEvents: 'none' }} aria-disabled={!home}>
+          <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={!!home && s.prefs.musafirEnabled}
+            onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />
+        </div>
+        {!home && <p class="item footnote" style={{ display: 'block' }}>{tr('home.needHome')}</p>}
+        {check && <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{check.text}</p>}
+        {home && (
+          <button class="item" onClick={() => openSheet({ kind: 'journey' })}>
+            <TabJourney size={18} /><span class="label">{tr('home.planEach')}</span>
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /** Pick where times are shown, or (forHome) where home is. Picking home goes back to Journey. */
-export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
+export function PlacesSheet({ forHome = false, back = false }: { forHome?: boolean; back?: boolean } = {}) {
   const s = useStore()
   const [query, setQuery] = useState('')
   const [online, setOnline] = useState<Place[] | null>(null)
@@ -60,7 +94,7 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
   const builtIn = useMemo(() => searchCities(query), [query])
   useEffect(() => { setOnline(null) }, [query])
   const pick = (p: Place) => {
-    if (forHome) { store.setHome(p); openSheet({ kind: 'journey' }) } else { store.choose(p); closeSheet() }
+    if (forHome) { store.setHome(p); openSheet(back ? { kind: 'places' } : { kind: 'journey' }) } else { store.choose(p); closeSheet() }
   }
   const here = s.gpsPlace ?? s.activePlace
   const searchOnline = async () => {
@@ -116,6 +150,7 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
               {s.gpsStatus === 'denied' ? <span class="value">{tr('common.off')}</span> : s.prefs.useGPS && <span class="value">{tr('common.on')}</span>}
             </button>
           </div>
+          <HomeAndTravel />
           {s.gpsStatus !== 'denied' && (
             <div class="group" style={{ marginTop: '10px' }}>
               <button class="item" onClick={() => store.recheckLocation()} disabled={s.gpsStatus === 'locating'}>
