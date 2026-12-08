@@ -23,6 +23,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -132,9 +133,12 @@ fun WakeUpSheetContent(state: AppState) {
         }
     }
     BackHandler(enabled = page != null) { go(up(page)) }
+    // A prayer just switched to Alarm on the Alerts page: a short line says when it rings, with Change time.
+    var justSet by remember { mutableStateOf<Prayer?>(null) }
+    Box(Modifier.fillMaxWidth()) {
     when (val now = page) {
         null -> AlertsMainList(state, go)
-        "t_alerts" -> SubPage(tr(R.string.alerts_doorAlerts), go, null) { AlertsTopicAlerts(state, go) }
+        "t_alerts" -> SubPage(tr(R.string.alerts_doorAlerts), go, null) { EachPrayerSection(state, go) { justSet = it } }
         "t_azan" -> SubPage(tr(R.string.alerts_doorAzan), go, null) { AzanSection(state, go) }
         "t_alarms" -> SubPage(tr(R.string.alerts_doorAlarms), go, null) { NextAlarmSection(state); AlarmSoundSection(state); WakeHadith() }
         "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { EndReminderSection(state); NudgeSection(state); AwayReminderSection(state) }
@@ -149,6 +153,8 @@ fun WakeUpSheetContent(state: AppState) {
             if (prayer == null) AlertsMainList(state, go)
             else SubPage(prayer.name(state.resolver.naming), go, "t_alerts") { PrayerAlertPage(state, prayer) }
         }
+    }
+    if (page == "t_alerts") JustSetBar(state, justSet, { justSet = null }, go)
     }
 }
 
@@ -191,9 +197,7 @@ private fun AlertsMainList(state: AppState, go: (String?) -> Unit) {
         }
         Section(null) {
             DoorRow(Icons.Filled.Notifications, tr(R.string.alerts_doorAlerts), tr(R.string.alerts_doorAlertsSub), count(on)) { go("t_alerts") }
-            if (Azan.isAvailable(context)) {
-                DoorRow(Icons.Filled.Mic, tr(R.string.alerts_doorAzan), tr(R.string.alerts_doorAzanSub), if (p.azanSound) "" else offWord) { go("t_azan") }
-            }
+            DoorRow(Icons.Filled.Mic, tr(R.string.alerts_doorAzan), tr(R.string.alerts_doorAzanSub), if (p.azanSound && Azan.isAvailable(context)) "" else offWord) { go("t_azan") }
             DoorRow(Icons.Filled.Alarm, tr(R.string.alerts_doorAlarms), tr(R.string.alerts_doorAlarmsSub), count(alarms)) { go("t_alarms") }
             DoorRow(Icons.Filled.HourglassBottom, tr(R.string.alerts_doorReminders), tr(R.string.alerts_doorRemindersSub), count(reminders)) { go("t_reminders") }
         }
@@ -222,32 +226,23 @@ private fun DoorRow(icon: ImageVector, title: String, sub: String, value: String
     }
 }
 
-/** Alerts page: Set for all prayers and each prayer, with the short line after a prayer is set to Alarm. */
+/** The short line pinned at the bottom of the sheet after a prayer is set to Alarm, with Change time. */
 @Composable
-private fun AlertsTopicAlerts(state: AppState, go: (String?) -> Unit) {
-    // A prayer just switched to Alarm here: a short line says when it rings, with Change time.
-    var justSet by remember { mutableStateOf<Prayer?>(null) }
-    Box(Modifier.fillMaxWidth()) {
-        Column(Modifier.fillMaxWidth()) {
-            EachPrayerSection(state, go) { justSet = it }
-        }
-        val prayer = justSet
-        val at = prayer?.let { alertNext(state, it) }
-        if (prayer != null && at != null) {
-            LaunchedEffect(prayer) { kotlinx.coroutines.delay(6000); justSet = null }
-            Row(
-                Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp)).background(Palette.materialStrong).padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(Icons.Filled.Alarm, null, Modifier.size(18.dp), tint = Palette.sunArc)
-                Text(tr(R.string.alerts_alarmSet, "name" to prayer.name(state.resolver.naming), "time" to state.resolver.formatted(at)),
-                    style = Txt.subheadlineSemibold, color = Palette.primary, modifier = Modifier.weight(1f))
-                Text(tr(R.string.alerts_changeTime), style = Txt.footnoteSemibold, color = Palette.sunArc,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { justSet = null; go(prayer.raw) }.padding(8.dp))
-            }
-        }
+private fun BoxScope.JustSetBar(state: AppState, prayer: Prayer?, clear: () -> Unit, go: (String?) -> Unit) {
+    val at = prayer?.let { alertNext(state, it) }
+    if (prayer == null || at == null) return
+    LaunchedEffect(prayer) { kotlinx.coroutines.delay(6000); clear() }
+    Row(
+        Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp)).background(Palette.materialStrong).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Filled.Alarm, null, Modifier.size(18.dp), tint = Palette.sunArc)
+        Text(tr(R.string.alerts_alarmSet, "name" to prayer.name(state.resolver.naming), "time" to state.resolver.formatted(at)),
+            style = Txt.subheadlineSemibold, color = Palette.primary, modifier = Modifier.weight(1f))
+        Text(tr(R.string.alerts_changeTime), style = Txt.footnoteSemibold, color = Palette.sunArc,
+            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { clear(); go(prayer.raw) }.padding(8.dp))
     }
 }
 

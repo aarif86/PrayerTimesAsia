@@ -362,9 +362,7 @@ private struct AlertsDoorsSection: View {
             + (p.awayReminder ? 1 : 0) + (p.trackerEnabled && p.windowNudge ? 1 : 0)
         Section {
             door(.alerts, "bell.fill", W("alerts.doorAlerts"), W("alerts.doorAlertsSub"), count(on))
-            if Azan.isAvailable {
-                door(.azan, "mic.fill", W("alerts.doorAzan"), W("alerts.doorAzanSub"), p.azanSound ? "" : W("common.off"))
-            }
+            door(.azan, "mic.fill", W("alerts.doorAzan"), W("alerts.doorAzanSub"), p.azanSound && Azan.isAvailable ? "" : W("common.off"))
             door(.alarms, "alarm.fill", W("alerts.doorAlarms"), W("alerts.doorAlarmsSub"), count(alarms))
             door(.reminders, "hourglass", W("alerts.doorReminders"), W("alerts.doorRemindersSub"), count(reminders))
         }
@@ -1109,17 +1107,17 @@ private struct AzanSection: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        Section {
-            if Azan.isAvailable {
+        if Azan.isAvailable {
+            Section {
                 Toggle(isOn: Binding(get: { model.prefs.azanSound }, set: { model.prefs.azanSound = $0 })) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("settings.azan"))
                         Text(W("phone.alerts.azanSub")).font(.footnote).foregroundStyle(.secondary)
                     }
                 }.lookSwitch()
+            } footer: {
+                Text(W("phone.alerts.soundFoot"))
             }
-        } footer: {
-            Text(W("phone.alerts.soundFoot"))
         }
         // Voice and length. Their own azan (the last row here) replaces these, so they hide then.
         if Azan.isAvailable && model.prefs.azanSound && !Azan.voices.isEmpty {
