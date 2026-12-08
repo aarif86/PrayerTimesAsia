@@ -338,17 +338,13 @@ final class PitchMotion {
     func stop() { manager.stopDeviceMotionUpdates() }
 }
 
-/// Remembers that the camera input was added. Used only on the camera queue.
-private final class ConfiguredFlag: @unchecked Sendable { var done = false }
-
 /// The back camera, shown full screen. Nothing is recorded or sent.
 @MainActor
 @Observable
 final class CameraFeed {
     private(set) var authorized = false
     @ObservationIgnored let session = AVCaptureSession()
-    /// Only ever touched on [queue], never on the main thread.
-    @ObservationIgnored private let configuredFlag = ConfiguredFlag()
+    @ObservationIgnored private var configured = false
     /// False once the screen has closed, so a late permission answer can't turn the camera on.
     @ObservationIgnored private var wanted = false
     /// One queue, so starting and stopping always happen in order.
@@ -369,22 +365,17 @@ final class CameraFeed {
     private func run() {
         guard wanted else { return }
         authorized = true
-        // Finding the camera and opening it takes a second or more, so it all happens off the main thread.
-        // Doing it here froze the screen and ignored every tap for about 3 seconds.
-        let s = session
-        let flag = configuredFlag
-        queue.async {
-            if !flag.done {
-                s.beginConfiguration()
-                if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-                   let input = try? AVCaptureDeviceInput(device: device), s.canAddInput(input) {
-                    s.addInput(input)
-                }
-                s.commitConfiguration()
-                flag.done = true
+        if !configured {
+            session.beginConfiguration()
+            if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+               let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) {
+                session.addInput(input)
             }
-            s.startRunning()
+            session.commitConfiguration()
+            configured = true
         }
+        let s = session
+        queue.async { s.startRunning() }
     }
 
     func stop() {
