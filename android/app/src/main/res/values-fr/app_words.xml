@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">Comment ça marche</string>
     <string name="tracker_rugThreads" formatted="false">{done} fils sur {total}</string>
     <string name="tracker_rugsOf" formatted="false">{n} sur {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Tapis</string>
+    <string name="tracker_myRugsHint" formatted="false">Les tapis terminés sont gardés ici</string>
+    <string name="tracker_rugIntro" formatted="false">Chaque prière cochée ajoute un fil, à l\'heure ou rattrapée. Un jour de repos ajoute un fil doré doux. À {total} fils, le tapis est terminé et gardé dans Mes tapis. Une prière manquée ne défait jamais le tissage.</string>
     <string name="tracker_restThisDay" formatted="false">En faire un jour de repos</string>
     <string name="tracker_restThisDayUndo" formatted="false">Retirer le jour de repos</string>
     <string name="tracker_seeShareRug" formatted="false">Voir et partager mon tapis</string>

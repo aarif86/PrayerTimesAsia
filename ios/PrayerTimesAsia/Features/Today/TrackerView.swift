@@ -37,16 +37,6 @@ struct TrackerView: View {
                     Text(W("tracker.forgot")).frame(maxWidth: .infinity)
                 }
                 Section {
-                    NavigationLink {
-                        TrackerRugsPage(viewing: $viewing)
-                    } label: {
-                        HStack {
-                            Text(W("tracker.myRugs"))
-                            Spacer()
-                            Text(W("tracker.rugsOf", ["n": model.finishedRugCount, "total": Rugs.order(RugCatalog.all, country: model.rugCountry).count]))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
                     NavigationLink { TrackerRestPage() } label: { Text(W("tracker.restDays")) }
                     NavigationLink { TrackerHowPage() } label: { Text(W("tracker.howItWorks")) }
                 }

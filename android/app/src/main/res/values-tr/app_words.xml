@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">Nasıl çalışır</string>
     <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
     <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>
+    <string name="tracker_rugsTitle" formatted="false">Halılar</string>
+    <string name="tracker_myRugsHint" formatted="false">Biten halılar burada saklanır</string>
+    <string name="tracker_rugIntro" formatted="false">İşaretlediğiniz her namaz bir iplik ekler, vaktinde ya da kaza. Bir dinlenme günü yumuşak altın bir iplik ekler. {total} iplikte halı biter ve Halılarım içinde saklanır. Kaçan bir namaz dokumayı asla sökmez.</string>
     <string name="tracker_restThisDay" formatted="false">Dinlenme günü yap</string>
     <string name="tracker_restThisDayUndo" formatted="false">Dinlenme gününü kaldır</string>
     <string name="tracker_seeShareRug" formatted="false">Halımı gör ve paylaş</string>
