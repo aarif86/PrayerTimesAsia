@@ -108,6 +108,8 @@ fun TrackerSheetContent(state: AppState) {
     val today = LocalDate.parse(todayKey)
     LaunchedEffect(todayKey) { state.ensureTrackerStart() }
     var openDay by remember { mutableStateOf<String?>(null) }
+    // The My rugs page (the collection and the next rug) opens over the tracker and goes back to it.
+    var rugsPage by remember { mutableStateOf(false) }
     var monthsBack by remember { mutableIntStateOf(0) }
     val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
     val since = state.prefs.trackerPausedSince
@@ -117,6 +119,20 @@ fun TrackerSheetContent(state: AppState) {
     val allFive = todayTicked.size >= Prayer.obligatory.size
     val ofFive = tr(R.string.tracker_todayOfFive, "n" to todayTicked.size)
     val dayStreak = tr(R.string.tracker_streakLabel)
+
+    if (rugsPage) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = tr(R.string.settings_trackerOn)) { rugsPage = false }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Filled.ChevronLeft, tr(R.string.settings_trackerOn), tint = Palette.primary)
+                }
+                Text(tr(R.string.tracker_myRugs), style = Txt.headline, color = Palette.primary)
+            }
+            RugSection(state)
+        }
+        return
+    }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -177,7 +193,7 @@ fun TrackerSheetContent(state: AppState) {
             }
         }
 
-        RugSection(state)
+        RugsHomeSection(state) { rugsPage = true }
 
         // The month
         Row(verticalAlignment = Alignment.CenterVertically) {

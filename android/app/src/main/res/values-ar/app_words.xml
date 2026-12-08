@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">السجاجيد</string>
+    <string name="tracker_myRugsHint" formatted="false">السجاجيد المكتملة تُحفظ هنا</string>
+    <string name="tracker_rugIntro" formatted="false">كل صلاة تضع علامتها تضيف خيطًا، في وقتها أو قضاءً. ويضيف يوم الراحة خيطًا ذهبيًا ناعمًا. عند {total} خيط يكتمل السجاد ويُحفظ في سجاجيدي. والصلاة الفائتة لا تفك النسيج أبدًا.</string>
     <string name="tracker_restThisDay" formatted="false">اجعله يوم راحة</string>
     <string name="tracker_restThisDayUndo" formatted="false">أزل يوم الراحة</string>
     <string name="tracker_seeShareRug" formatted="false">شاهد سجادتي وشاركها</string>

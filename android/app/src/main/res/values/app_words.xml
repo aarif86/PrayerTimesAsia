@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">How it works</string>
     <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
     <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Rugs</string>
+    <string name="tracker_myRugsHint" formatted="false">Finished rugs are kept here</string>
+    <string name="tracker_rugIntro" formatted="false">Every prayer you tick adds one thread, on time or made up. A day of rest adds a soft gold thread. At {total} threads the rug is finished and kept in My rugs. A missed prayer never unweaves it.</string>
     <string name="tracker_restThisDay" formatted="false">Mark as a rest day</string>
     <string name="tracker_restThisDayUndo" formatted="false">Take off the rest day</string>
     <string name="tracker_seeShareRug" formatted="false">See and share my rug</string>

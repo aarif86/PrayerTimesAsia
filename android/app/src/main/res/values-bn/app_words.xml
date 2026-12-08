@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">কীভাবে কাজ করে</string>
     <string name="tracker_rugThreads" formatted="false">{total}টির মধ্যে {done}টি সুতো</string>
     <string name="tracker_rugsOf" formatted="false">{total}টির মধ্যে {n}টি</string>
+    <string name="tracker_rugsTitle" formatted="false">গালিচা</string>
+    <string name="tracker_myRugsHint" formatted="false">শেষ হওয়া গালিচা এখানে রাখা থাকে</string>
+    <string name="tracker_rugIntro" formatted="false">আপনি যে নামাজে টিক দেন তা একটি সুতো যোগ করে, সময়মতো বা কাজা। বিশ্রামের দিন একটি নরম সোনালি সুতো যোগ করে। {total}টি সুতোয় গালিচা শেষ হয় এবং আমার গালিচায় রাখা হয়। ছুটে যাওয়া নামাজ কখনো বোনা খুলে ফেলে না।</string>
     <string name="tracker_restThisDay" formatted="false">বিশ্রামের দিন করুন</string>
     <string name="tracker_restThisDayUndo" formatted="false">বিশ্রামের দিন সরান</string>
     <string name="tracker_seeShareRug" formatted="false">আমার গালিচা দেখুন ও শেয়ার করুন</string>

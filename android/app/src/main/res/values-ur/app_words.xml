@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">یہ کیسے کام کرتا ہے</string>
     <string name="tracker_rugThreads" formatted="false">{total} میں سے {done} دھاگے</string>
     <string name="tracker_rugsOf" formatted="false">{total} میں سے {n}</string>
+    <string name="tracker_rugsTitle" formatted="false">قالین</string>
+    <string name="tracker_myRugsHint" formatted="false">مکمل قالین یہاں محفوظ رہتے ہیں</string>
+    <string name="tracker_rugIntro" formatted="false">ہر نماز جس پر آپ نشان لگاتے ہیں ایک دھاگا بڑھاتی ہے، وقت پر یا قضا۔ آرام کا دن نرم سنہرا دھاگا بڑھاتا ہے۔ {total} دھاگوں پر قالین مکمل ہو جاتا ہے اور میرے قالین میں رکھا جاتا ہے۔ چھوٹی ہوئی نماز بُنائی کو کبھی نہیں کھولتی۔</string>
     <string name="tracker_restThisDay" formatted="false">آرام کا دن بنائیں</string>
     <string name="tracker_restThisDayUndo" formatted="false">آرام کا دن ہٹائیں</string>
     <string name="tracker_seeShareRug" formatted="false">میرا قالین دیکھیں اور شیئر کریں</string>

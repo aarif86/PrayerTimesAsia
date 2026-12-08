@@ -2215,6 +2215,9 @@
     <string name="tracker_howItWorks" formatted="false">Cara ia berfungsi</string>
     <string name="tracker_rugThreads" formatted="false">{done} daripada {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} daripada {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Sejadah</string>
+    <string name="tracker_myRugsHint" formatted="false">Sejadah yang siap disimpan di sini</string>
+    <string name="tracker_rugIntro" formatted="false">Setiap solat yang anda tandakan menambah satu benang, tepat waktu atau diqada. Hari uzur menambah benang emas lembut. Pada {total} benang sejadah siap dan disimpan di Sejadah saya. Solat yang tertinggal tidak merungkai tenunan.</string>
     <string name="tracker_restThisDay" formatted="false">Tandakan sebagai hari uzur</string>
     <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
     <string name="tracker_seeShareRug" formatted="false">Lihat dan kongsi sejadah saya</string>

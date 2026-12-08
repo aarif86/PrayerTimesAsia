@@ -162,8 +162,9 @@ struct RugSections: View {
         }
         Group {
             if mode == .card {
-                if let current {
-                    Section {
+                // One Rugs section: the rug being woven, what it means, and the finished collection.
+                Section {
+                    if let current {
                         HStack(spacing: 14) {
                             Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
                                 RugImage(rug: current, fraction: progress.fraction, edge: true).frame(width: 56)
@@ -171,6 +172,7 @@ struct RugSections: View {
                             .buttonStyle(.plain)
                             .accessibilityLabel(W("rug.tapToSee"))
                             VStack(alignment: .leading, spacing: 6) {
+                                Text(W("rug.weavingNow")).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
                                 Text(current.name).font(.headline)
                                 Text(W("tracker.rugThreads", ["done": Int((progress.fraction * Double(Rugs.threadsPerRug)).rounded()), "total": Rugs.threadsPerRug]))
                                     .font(.caption).foregroundStyle(.secondary)
@@ -179,11 +181,28 @@ struct RugSections: View {
                             }
                             .accessibilityElement(children: .combine)
                         }
+                        Text(W("tracker.rugIntro", ["total": Rugs.threadsPerRug]))
+                            .font(.footnote).foregroundStyle(.secondary)
                         Button { viewing = RugViewing(rug: current, year: nil, fraction: progress.fraction) } label: {
                             Text(W("tracker.seeShareRug")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered).tint(Theme.accent)
                     }
+                    NavigationLink {
+                        TrackerRugsPage(viewing: $viewing)
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(W("tracker.myRugs"))
+                                Text(W("tracker.myRugsHint")).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(W("tracker.rugsOf", ["n": model.finishedRugCount, "total": Rugs.order(RugCatalog.all, country: model.rugCountry).count]))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text(W("tracker.rugsTitle"))
                 }
             } else {
                 if let current { weavingNow(current, progress) }
