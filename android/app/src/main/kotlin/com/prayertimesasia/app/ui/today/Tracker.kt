@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -120,6 +121,7 @@ fun TrackerSheetContent(state: AppState) {
     val ofFive = tr(R.string.tracker_todayOfFive, "n" to todayTicked.size)
     val dayStreak = tr(R.string.tracker_streakLabel)
 
+    BackHandler(enabled = rugsPage) { rugsPage = false }
     if (rugsPage) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
