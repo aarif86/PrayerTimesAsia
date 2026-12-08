@@ -2260,5 +2260,16 @@
   "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
   "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
   "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
-  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya."
+  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya.",
+  "home.homeAndTravel": "Rumah dan perjalanan",
+  "home.planEach": "Rancangan bagi setiap solat",
+  "home.needHome": "Tetapkan rumah anda dahulu, supaya kami dapat mengira jarak anda dari rumah.",
+  "phone.settings.prayerScreenLocation": "Skrin solat, Lokasi",
+  "search.settings": "Cari tetapan",
+  "search.try": "Cuba cari",
+  "search.help": "Cari mengikut fungsi tetapan, seperti peringatan, atau apa yang mahu diubah, seperti gelap.",
+  "search.none": "Tiada hasil untuk {q}",
+  "search.noneHelp": "Cuba perkataan yang lebih pendek, atau salah satu daripada ini.",
+  "search.found": "{n} tetapan ditemui",
+  "search.found_one": "1 tetapan ditemui"
 }

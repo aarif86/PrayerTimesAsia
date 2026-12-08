@@ -2264,6 +2264,17 @@ extension AppWords {
         "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
         "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
         "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before.",
+        "home.homeAndTravel": "Home and travel",
+        "home.planEach": "Plan for each prayer",
+        "home.needHome": "Set your home first, so we can work out how far you are from it.",
+        "phone.settings.prayerScreenLocation": "Prayer screen, Location",
+        "search.settings": "Search settings",
+        "search.try": "Try searching for",
+        "search.help": "Search by what a setting does, like reminder, or by what you want to change, like dark.",
+        "search.none": "Nothing found for {q}",
+        "search.noneHelp": "Try a shorter word, or one of these.",
+        "search.found": "{n} settings found",
+        "search.found_one": "1 setting found",
     ]
 
     static let msLines: [String: String] = [
@@ -4529,6 +4540,17 @@ extension AppWords {
         "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
         "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
         "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya.",
+        "home.homeAndTravel": "Rumah dan perjalanan",
+        "home.planEach": "Rancangan bagi setiap solat",
+        "home.needHome": "Tetapkan rumah anda dahulu, supaya kami dapat mengira jarak anda dari rumah.",
+        "phone.settings.prayerScreenLocation": "Skrin solat, Lokasi",
+        "search.settings": "Cari tetapan",
+        "search.try": "Cuba cari",
+        "search.help": "Cari mengikut fungsi tetapan, seperti peringatan, atau apa yang mahu diubah, seperti gelap.",
+        "search.none": "Tiada hasil untuk {q}",
+        "search.noneHelp": "Cuba perkataan yang lebih pendek, atau salah satu daripada ini.",
+        "search.found": "{n} tetapan ditemui",
+        "search.found_one": "1 tetapan ditemui",
     ]
 
     static let idLines: [String: String] = [
@@ -6794,6 +6816,17 @@ extension AppWords {
         "moon.rayaBody": "Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.",
         "moon.ramadanAlert": "Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.",
         "moon.rayaAlert": "Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.",
+        "home.homeAndTravel": "Rumah dan perjalanan",
+        "home.planEach": "Rencana untuk setiap salat",
+        "home.needHome": "Atur rumah Anda terlebih dahulu, agar kami dapat menghitung jarak Anda dari rumah.",
+        "phone.settings.prayerScreenLocation": "Layar salat, Lokasi",
+        "search.settings": "Cari pengaturan",
+        "search.try": "Coba cari",
+        "search.help": "Cari berdasarkan fungsi pengaturan, seperti pengingat, atau yang ingin diubah, seperti gelap.",
+        "search.none": "Tidak ada hasil untuk {q}",
+        "search.noneHelp": "Coba kata yang lebih pendek, atau salah satu dari ini.",
+        "search.found": "{n} pengaturan ditemukan",
+        "search.found_one": "1 pengaturan ditemukan",
     ]
 
     static let arLines: [String: String] = [
@@ -9059,6 +9092,17 @@ extension AppWords {
         "moon.rayaBody": "العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.",
         "moon.ramadanAlert": "تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.",
         "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة.",
+        "home.homeAndTravel": "المنزل والسفر",
+        "home.planEach": "خطة لكل صلاة",
+        "home.needHome": "حدّد منزلك أولاً حتى نحسب بعدك عنه.",
+        "phone.settings.prayerScreenLocation": "شاشة الصلاة، الموقع",
+        "search.settings": "ابحث في الإعدادات",
+        "search.try": "جرّب البحث عن",
+        "search.help": "ابحث بما يفعله الإعداد، مثل التذكير، أو بما تريد تغييره، مثل الداكن.",
+        "search.none": "لا نتائج لـ {q}",
+        "search.noneHelp": "جرّب كلمة أقصر، أو إحدى هذه.",
+        "search.found": "تم العثور على {n} إعدادات",
+        "search.found_one": "تم العثور على إعداد واحد",
     ]
 
     static let urLines: [String: String] = [
@@ -11324,6 +11368,17 @@ extension AppWords {
         "moon.rayaBody": "عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔",
         "moon.ramadanAlert": "پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔",
         "moon.rayaAlert": "عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔",
+        "home.homeAndTravel": "گھر اور سفر",
+        "home.planEach": "ہر نماز کا منصوبہ",
+        "home.needHome": "پہلے اپنا گھر مقرر کریں تاکہ ہم فاصلہ معلوم کر سکیں۔",
+        "phone.settings.prayerScreenLocation": "نماز اسکرین، مقام",
+        "search.settings": "ترتیبات میں تلاش کریں",
+        "search.try": "یہ تلاش کر کے دیکھیں",
+        "search.help": "ترتیب کے کام کے مطابق تلاش کریں، جیسے یاد دہانی، یا جو بدلنا چاہیں، جیسے گہرا۔",
+        "search.none": "{q} کے لیے کچھ نہیں ملا",
+        "search.noneHelp": "کوئی چھوٹا لفظ آزمائیں، یا ان میں سے کوئی۔",
+        "search.found": "{n} ترتیبات ملیں",
+        "search.found_one": "1 ترتیب ملی",
     ]
 
     static let bnLines: [String: String] = [
@@ -13589,6 +13644,17 @@ extension AppWords {
         "moon.rayaBody": "ঈদ {date}। ঈদ মুবারক। আগের রাতে তাকবীর।",
         "moon.ramadanAlert": "প্রথম রোজার দিন নিশ্চিত হয়েছে। আগের রাতে সেহরি।",
         "moon.rayaAlert": "ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।",
+        "home.homeAndTravel": "বাড়ি ও ভ্রমণ",
+        "home.planEach": "প্রতিটি নামাজের পরিকল্পনা",
+        "home.needHome": "আগে আপনার বাড়ি ঠিক করুন, যাতে আমরা দূরত্ব হিসাব করতে পারি।",
+        "phone.settings.prayerScreenLocation": "নামাজের স্ক্রিন, অবস্থান",
+        "search.settings": "সেটিংসে খুঁজুন",
+        "search.try": "এগুলো খুঁজে দেখুন",
+        "search.help": "সেটিং কী করে তা দিয়ে খুঁজুন, যেমন রিমাইন্ডার, অথবা কী বদলাতে চান, যেমন ডার্ক।",
+        "search.none": "{q} এর জন্য কিছু পাওয়া যায়নি",
+        "search.noneHelp": "ছোট একটি শব্দ বা এগুলোর একটি চেষ্টা করুন।",
+        "search.found": "{n}টি সেটিং পাওয়া গেছে",
+        "search.found_one": "১টি সেটিং পাওয়া গেছে",
     ]
 
     static let trLines: [String: String] = [
@@ -15854,6 +15920,17 @@ extension AppWords {
         "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
         "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
         "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece.",
+        "home.homeAndTravel": "Ev ve yolculuk",
+        "home.planEach": "Her namaz için plan",
+        "home.needHome": "Önce evinizi belirleyin, böylece evden ne kadar uzakta olduğunuzu hesaplayabiliriz.",
+        "phone.settings.prayerScreenLocation": "Namaz ekranı, Konum",
+        "search.settings": "Ayarlarda ara",
+        "search.try": "Şunları aramayı deneyin",
+        "search.help": "Bir ayarın ne yaptığına göre, örneğin hatırlatma, ya da neyi değiştirmek istediğinize göre, örneğin koyu, arayın.",
+        "search.none": "{q} için sonuç yok",
+        "search.noneHelp": "Daha kısa bir kelime ya da bunlardan birini deneyin.",
+        "search.found": "{n} ayar bulundu",
+        "search.found_one": "1 ayar bulundu",
     ]
 
     static let frLines: [String: String] = [
@@ -18119,5 +18196,16 @@ extension AppWords {
         "moon.rayaBody": "L'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d'avant.",
         "moon.ramadanAlert": "Le premier jour de jeûne est confirmé. Souhour la nuit d'avant.",
         "moon.rayaAlert": "L'Aïd est confirmé. Takbir la nuit d'avant.",
+        "home.homeAndTravel": "Domicile et voyage",
+        "home.planEach": "Programme pour chaque prière",
+        "home.needHome": "Indiquez d'abord votre domicile, pour que nous puissions calculer la distance.",
+        "phone.settings.prayerScreenLocation": "Écran de prière, Lieu",
+        "search.settings": "Rechercher dans les réglages",
+        "search.try": "Essayez de chercher",
+        "search.help": "Cherchez ce que fait un réglage, comme rappel, ou ce que vous voulez changer, comme sombre.",
+        "search.none": "Aucun résultat pour {q}",
+        "search.noneHelp": "Essayez un mot plus court, ou l'un de ceux-ci.",
+        "search.found": "{n} réglages trouvés",
+        "search.found_one": "1 réglage trouvé",
     ]
 }

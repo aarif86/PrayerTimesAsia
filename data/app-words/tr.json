@@ -2260,5 +2260,16 @@
   "moon.rayaTitle": "Bayram kesinleşti! Bayramınız mübarek olsun",
   "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
   "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
-  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece."
+  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece.",
+  "home.homeAndTravel": "Ev ve yolculuk",
+  "home.planEach": "Her namaz için plan",
+  "home.needHome": "Önce evinizi belirleyin, böylece evden ne kadar uzakta olduğunuzu hesaplayabiliriz.",
+  "phone.settings.prayerScreenLocation": "Namaz ekranı, Konum",
+  "search.settings": "Ayarlarda ara",
+  "search.try": "Şunları aramayı deneyin",
+  "search.help": "Bir ayarın ne yaptığına göre, örneğin hatırlatma, ya da neyi değiştirmek istediğinize göre, örneğin koyu, arayın.",
+  "search.none": "{q} için sonuç yok",
+  "search.noneHelp": "Daha kısa bir kelime ya da bunlardan birini deneyin.",
+  "search.found": "{n} ayar bulundu",
+  "search.found_one": "1 ayar bulundu"
 }
