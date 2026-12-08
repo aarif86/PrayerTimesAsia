@@ -2300,7 +2300,7 @@
   "settings.footWorship": "রমজানের সহায়তা, আপনার ট্র্যাকার ও প্রতিদিনের হাদিস।",
   "settings.footData": "এই ফোনে কী থাকবে তা আপনিই ঠিক করেন।",
   "settings.helpQuestions": "সহায়তা ও প্রশ্ন",
-  "settings.sendNoteProblem": "নোট পাঠান বা সমস্যা জানান",
+  "settings.sendNoteProblem": "আমাদের জানান",
   "settings.privacyStored": "গোপনীয়তা ও জমানো তথ্য",
   "falak.tabTools": "টুলস",
   "falak.measureShadow": "আমার ছায়া মাপুন",
@@ -2327,6 +2327,7 @@
   "settings.groupSource": "আপনার সময় কোথা থেকে আসে",
   "settings.groupWorkedOut": "কীভাবে হিসাব করা হয়",
   "settings.somethingWrong": "কিছু ভুল মনে হচ্ছে?",
+  "settings.looksWrongTellUs": "কিছু ভুল মনে হচ্ছে? আমাদের জানান",
   "masjid.helpMap": "মানচিত্র ভালো করতে সাহায্য করুন",
   "masjid.fixMap": "মানচিত্রে ঠিক করুন",
   "masjid.ourStory": "আমাদের গল্প ও Barakah Picks"

@@ -2302,7 +2302,7 @@
     <string name="settings_footWorship" formatted="false">Ramazan yardımı, takipçiniz ve günlük hadis.</string>
     <string name="settings_footData" formatted="false">Bu telefonda ne kalacağına siz karar verirsiniz.</string>
     <string name="settings_helpQuestions" formatted="false">Yardım ve sorular</string>
-    <string name="settings_sendNoteProblem" formatted="false">Not gönderin veya sorun bildirin</string>
+    <string name="settings_sendNoteProblem" formatted="false">Bize söyleyin</string>
     <string name="settings_privacyStored" formatted="false">Gizlilik ve saklanan veriler</string>
     <string name="falak_tabTools" formatted="false">Araçlar</string>
     <string name="falak_measureShadow" formatted="false">Gölgemi ölç</string>
@@ -2329,6 +2329,7 @@
     <string name="settings_groupSource" formatted="false">Vakitleriniz nereden geliyor</string>
     <string name="settings_groupWorkedOut" formatted="false">Nasıl hesaplanıyor</string>
     <string name="settings_somethingWrong" formatted="false">Bir şey yanlış mı görünüyor?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Bir şey yanlış mı görünüyor? Bize söyleyin</string>
     <string name="masjid_helpMap" formatted="false">Haritanın gelişmesine yardım edin</string>
     <string name="masjid_fixMap" formatted="false">Haritada düzelt</string>
     <string name="masjid_ourStory" formatted="false">Hikâyemiz ve Barakah Picks</string>

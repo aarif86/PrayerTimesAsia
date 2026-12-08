@@ -2329,6 +2329,7 @@
     <string name="settings_groupSource" formatted="false">Dari mana waktu anda datang</string>
     <string name="settings_groupWorkedOut" formatted="false">Cara waktu dikira</string>
     <string name="settings_somethingWrong" formatted="false">Ada yang nampak salah?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Ada yang nampak salah? Beritahu kami</string>
     <string name="masjid_helpMap" formatted="false">Bantu baiki peta</string>
     <string name="masjid_fixMap" formatted="false">Betulkan di peta</string>
     <string name="masjid_ourStory" formatted="false">Kisah kami dan Barakah Picks</string>
