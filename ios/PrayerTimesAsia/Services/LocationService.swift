@@ -114,7 +114,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        // Transient (no fix yet) - keep the last known location.
+        // Transient (no fix yet) - keep the last known location. Allow a later rough fix to retry.
+        retryingRoughFix = false
     }
 
     func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool { true }
