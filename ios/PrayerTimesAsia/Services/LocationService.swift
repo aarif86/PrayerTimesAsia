@@ -45,15 +45,57 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func setFollowing(_ on: Bool) {
         following = on
         #if !targetEnvironment(macCatalyst)
-        guard on else { manager.stopMonitoringSignificantLocationChanges(); return }
+        guard on else { stopTravelWatching(); return }
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse: manager.requestAlwaysAuthorization()
-        case .authorizedAlways: manager.startMonitoringSignificantLocationChanges()
+        case .authorizedAlways: startTravelWatching()
         default: break
         }
         #endif
     }
+
+    // MARK: Travel watching
+
+    /// Three cheap ways iOS can wake the app when you arrive somewhere new: a big move (cell towers),
+    /// a visit (you stopped somewhere), and a ring around the busy land and ferry border crossings.
+    /// The ring is the one that catches a border crossing at once. None of them keep the GPS on.
+    private func startTravelWatching() {
+        #if !targetEnvironment(macCatalyst)
+        manager.startMonitoringSignificantLocationChanges()
+        manager.startMonitoringVisits()
+        for crossing in Self.borderCrossings {
+            let region = CLCircularRegion(center: CLLocationCoordinate2D(latitude: crossing.lat, longitude: crossing.lng),
+                                          radius: min(crossing.radius, manager.maximumRegionMonitoringDistance),
+                                          identifier: "border.\(crossing.id)")
+            region.notifyOnEntry = true
+            region.notifyOnExit = true
+            manager.startMonitoring(for: region)
+        }
+        #endif
+    }
+
+    private func stopTravelWatching() {
+        #if !targetEnvironment(macCatalyst)
+        manager.stopMonitoringSignificantLocationChanges()
+        manager.stopMonitoringVisits()
+        for region in manager.monitoredRegions where region.identifier.hasPrefix("border.") {
+            manager.stopMonitoring(for: region)
+        }
+        #endif
+    }
+
+    /// Busy crossings where the country changes within minutes (rough centre points, radius in metres).
+    /// A ring that sits a little off still works, it just fires a bit earlier or later.
+    private static let borderCrossings: [(id: String, lat: Double, lng: Double, radius: Double)] = [
+        ("woodlands-causeway", 1.4535, 103.7675, 1800),
+        ("tuas-second-link", 1.3395, 103.6205, 3000),
+        ("padang-besar", 6.6600, 100.3200, 1500),
+        ("bukit-kayu-hitam", 6.5110, 100.4310, 1500),
+        ("batam-centre", 1.1186, 104.0555, 1500),
+        ("batam-harbour-bay", 1.1230, 104.0370, 1500),
+        ("sekupang", 1.1180, 103.9380, 1500),
+    ]
 
     func refresh() {
         guard isAuthorized else { return }
@@ -102,10 +144,36 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
             return
         }
         retryingRoughFix = false
+        // Tell the app first, so it notes which country it was in before the screen reacts to the new place.
+        if let onFix {
+            if Thread.isMainThread { MainActor.assumeIsolated { onFix(latest) } }
+            else { Task { @MainActor in onFix(latest) } }
+        }
         location = latest
-        if let onFix { Task { @MainActor in onFix(latest) } }
         // One good fix is enough for prayer times; stop to save battery.
         if latest.horizontalAccuracy < 1000 { manager.stopUpdatingLocation() }
+    }
+
+    /// You stopped somewhere new. Treated like a normal fix (the usual freshness and country checks apply).
+    func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {
+        guard following, visit.horizontalAccuracy >= 0 else { return }
+        let when = visit.arrivalDate == .distantPast ? Date() : visit.arrivalDate
+        let fix = CLLocation(coordinate: visit.coordinate, altitude: 0, horizontalAccuracy: visit.horizontalAccuracy,
+                             verticalAccuracy: -1, timestamp: max(when, Date().addingTimeInterval(-60)))
+        guard visit.horizontalAccuracy <= 3000 else { manager.requestLocation(); return }
+        if let onFix {
+            if Thread.isMainThread { MainActor.assumeIsolated { onFix(fix) } }
+            else { Task { @MainActor in onFix(fix) } }
+        }
+    }
+
+    /// Crossed a ring around a border crossing: ask for one fresh fix, which the normal path turns into a place.
+    func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) { requestBorderFix(region) }
+    func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) { requestBorderFix(region) }
+
+    private func requestBorderFix(_ region: CLRegion) {
+        guard following, region.identifier.hasPrefix("border.") else { return }
+        manager.requestLocation()
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
