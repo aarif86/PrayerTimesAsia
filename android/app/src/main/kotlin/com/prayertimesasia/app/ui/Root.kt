@@ -265,6 +265,7 @@ fun TabContent(state: AppState, open: (Overlay) -> Unit) {
             openCredits = { open(Overlay.Credits) }, openMoveOut = { open(Overlay.MoveOut) }, openMoveIn = { open(Overlay.MoveIn) },
             openGuide = { open(Overlay.Guide) },
             openReview = { open(Overlay.Review) }, openNote = { open(Overlay.Note) }, openProblem = { open(Overlay.NoteAbout(Reviews.NoteKind.BROKE)) },
+            openTime = { open(Overlay.NoteAbout(Reviews.NoteKind.TIME)) },
             openTimeNote = { open(Overlay.NoteAbout(Reviews.NoteKind.TIME)) })
     }
 }
