@@ -2266,4 +2266,18 @@
     <string name="moon_rayaBody" formatted="false">Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.</string>
     <string name="moon_ramadanAlert" formatted="false">İlk oruç günü kesinleşti. Sahur bir önceki gece.</string>
     <string name="moon_rayaAlert" formatted="false">Bayram kesinleşti. Tekbir bir önceki gece.</string>
+    <string name="alerts_doorAlerts" formatted="false">Bildirimler</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Tüm namazlar için ayarla, sonra her namaz</string>
+    <string name="alerts_doorAzan" formatted="false">Ezan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Ses, ezanı çal, kendi ezanınız</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarmlar</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Alarm listesi ve alarm sesi</string>
+    <string name="alerts_doorReminders" formatted="false">Hatırlatıcılar</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Vakit çıkmadan önce, hatırlatma, evden uzaktayken</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramazan ve oruç</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, İmsak, İftar, Kıyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Sessiz ve Odak</string>
+    <string name="alerts_doorQuietSub" formatted="false">Odak, sadece titreşim, sessiz saatler</string>
+    <string name="alerts_doorOn" formatted="false">{n} açık</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Sadece titreşim ve sessiz saatler</string>
 </resources>

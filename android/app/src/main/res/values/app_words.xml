@@ -2266,4 +2266,18 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.</string>
     <string name="moon_ramadanAlert" formatted="false">The first day of fasting is confirmed. Sahur the night before.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya is confirmed. Takbir the night before.</string>
+    <string name="alerts_doorAlerts" formatted="false">Alerts</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Set for all prayers, then each prayer</string>
+    <string name="alerts_doorAzan" formatted="false">Azan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Voice, play the azan, your own azan</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarms</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Alarm list and alarm sound</string>
+    <string name="alerts_doorReminders" formatted="false">Reminders</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Before time ends, nudge, away from home</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan and fasting</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Quiet and Focus</string>
+    <string name="alerts_doorQuietSub" formatted="false">Focus, Buzz only, Quiet hours</string>
+    <string name="alerts_doorOn" formatted="false">{n} on</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Buzz only and quiet hours</string>
 </resources>

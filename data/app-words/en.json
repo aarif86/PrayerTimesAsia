@@ -2263,5 +2263,19 @@
   "moon.rayaTitle": "Hari Raya is confirmed! Eid Mubarak",
   "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
   "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
-  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before."
+  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before.",
+  "alerts.doorAlerts": "Alerts",
+  "alerts.doorAlertsSub": "Set for all prayers, then each prayer",
+  "alerts.doorAzan": "Azan",
+  "alerts.doorAzanSub": "Voice, play the azan, your own azan",
+  "alerts.doorAlarms": "Alarms",
+  "alerts.doorAlarmsSub": "Alarm list and alarm sound",
+  "alerts.doorReminders": "Reminders",
+  "alerts.doorRemindersSub": "Before time ends, nudge, away from home",
+  "alerts.doorRamadan": "Ramadan and fasting",
+  "alerts.doorRamadanSub": "Sahur, Imsak, Iftar, Qiyam",
+  "alerts.doorQuiet": "Quiet and Focus",
+  "alerts.doorQuietSub": "Focus, Buzz only, Quiet hours",
+  "alerts.doorOn": "{n} on",
+  "alerts.doorQuietAndroidSub": "Buzz only and quiet hours"
 }

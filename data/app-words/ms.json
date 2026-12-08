@@ -2263,5 +2263,19 @@
   "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
   "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
   "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
-  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya."
+  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya.",
+  "alerts.doorAlerts": "Makluman",
+  "alerts.doorAlertsSub": "Tetapkan untuk semua solat, kemudian setiap solat",
+  "alerts.doorAzan": "Azan",
+  "alerts.doorAzanSub": "Suara, mainkan azan, azan anda sendiri",
+  "alerts.doorAlarms": "Penggera",
+  "alerts.doorAlarmsSub": "Senarai penggera dan bunyi penggera",
+  "alerts.doorReminders": "Peringatan",
+  "alerts.doorRemindersSub": "Sebelum waktu tamat, ingatan lembut, apabila jauh dari rumah",
+  "alerts.doorRamadan": "Ramadan dan puasa",
+  "alerts.doorRamadanSub": "Sahur, Imsak, Iftar, Qiyam",
+  "alerts.doorQuiet": "Senyap dan Fokus",
+  "alerts.doorQuietSub": "Fokus, getar sahaja, waktu senyap",
+  "alerts.doorOn": "{n} aktif",
+  "alerts.doorQuietAndroidSub": "Getar sahaja dan waktu senyap"
 }

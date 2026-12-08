@@ -2263,5 +2263,19 @@
   "moon.rayaTitle": "L'Aïd est confirmé ! Aïd Moubarak",
   "moon.rayaBody": "L'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d'avant.",
   "moon.ramadanAlert": "Le premier jour de jeûne est confirmé. Souhour la nuit d'avant.",
-  "moon.rayaAlert": "L'Aïd est confirmé. Takbir la nuit d'avant."
+  "moon.rayaAlert": "L'Aïd est confirmé. Takbir la nuit d'avant.",
+  "alerts.doorAlerts": "Alertes",
+  "alerts.doorAlertsSub": "Régler pour toutes les prières, puis chaque prière",
+  "alerts.doorAzan": "Adhan",
+  "alerts.doorAzanSub": "Voix, jouer l'adhan, votre propre adhan",
+  "alerts.doorAlarms": "Réveils",
+  "alerts.doorAlarmsSub": "Liste des réveils et son du réveil",
+  "alerts.doorReminders": "Rappels",
+  "alerts.doorRemindersSub": "Avant la fin du temps, petit rappel, loin de chez soi",
+  "alerts.doorRamadan": "Ramadan et jeûne",
+  "alerts.doorRamadanSub": "Sahur, Imsak, Iftar, Qiyam",
+  "alerts.doorQuiet": "Silence et Concentration",
+  "alerts.doorQuietSub": "Concentration, vibreur seulement, heures calmes",
+  "alerts.doorOn": "{n} activé",
+  "alerts.doorQuietAndroidSub": "Vibreur seulement et heures calmes"
 }

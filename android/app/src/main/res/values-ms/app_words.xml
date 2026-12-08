@@ -2266,4 +2266,18 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.</string>
     <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya telah disahkan. Takbir pada malam sebelumnya.</string>
+    <string name="alerts_doorAlerts" formatted="false">Makluman</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Tetapkan untuk semua solat, kemudian setiap solat</string>
+    <string name="alerts_doorAzan" formatted="false">Azan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Suara, mainkan azan, azan anda sendiri</string>
+    <string name="alerts_doorAlarms" formatted="false">Penggera</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Senarai penggera dan bunyi penggera</string>
+    <string name="alerts_doorReminders" formatted="false">Peringatan</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu tamat, ingatan lembut, apabila jauh dari rumah</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan dan puasa</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Senyap dan Fokus</string>
+    <string name="alerts_doorQuietSub" formatted="false">Fokus, getar sahaja, waktu senyap</string>
+    <string name="alerts_doorOn" formatted="false">{n} aktif</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Getar sahaja dan waktu senyap</string>
 </resources>

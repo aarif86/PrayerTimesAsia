@@ -2266,4 +2266,18 @@
     <string name="moon_rayaBody" formatted="false">العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.</string>
     <string name="moon_ramadanAlert" formatted="false">تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.</string>
     <string name="moon_rayaAlert" formatted="false">تم تأكيد العيد. التكبير في الليلة السابقة.</string>
+    <string name="alerts_doorAlerts" formatted="false">التنبيهات</string>
+    <string name="alerts_doorAlertsSub" formatted="false">اضبط لكل الصلوات ثم لكل صلاة</string>
+    <string name="alerts_doorAzan" formatted="false">الأذان</string>
+    <string name="alerts_doorAzanSub" formatted="false">الصوت، تشغيل الأذان، أذانك الخاص</string>
+    <string name="alerts_doorAlarms" formatted="false">المنبهات</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">قائمة المنبهات وصوت المنبه</string>
+    <string name="alerts_doorReminders" formatted="false">التذكيرات</string>
+    <string name="alerts_doorRemindersSub" formatted="false">قبل خروج الوقت، تنبيه لطيف، عند البعد عن البيت</string>
+    <string name="alerts_doorRamadan" formatted="false">رمضان والصيام</string>
+    <string name="alerts_doorRamadanSub" formatted="false">السحور، الإمساك، الإفطار، القيام</string>
+    <string name="alerts_doorQuiet" formatted="false">الهدوء والتركيز</string>
+    <string name="alerts_doorQuietSub" formatted="false">التركيز، اهتزاز فقط، ساعات الهدوء</string>
+    <string name="alerts_doorOn" formatted="false">{n} مفعّل</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">اهتزاز فقط وساعات الهدوء</string>
 </resources>
