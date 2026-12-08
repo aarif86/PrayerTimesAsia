@@ -984,12 +984,17 @@ private struct PrivacyPage: View {
 private struct NoteOrProblemPage: View {
     @State private var showNote = false
     @State private var showProblem = false
+    @State private var showTime = false
 
     var body: some View {
         Form {
             Section {
+                Button { showTime = true } label: {
+                    SettingsRow(W("feedback.time"), icon: "clock.fill", slot: 6, color: .orange)
+                }
+                .foregroundStyle(.primary)
                 Button { showProblem = true } label: {
-                    SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                    SettingsRow(W("feedback.broke"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
                 }
                 .foregroundStyle(.primary)
                 NavigationLink { ProblemReportPage() } label: {
@@ -1006,6 +1011,7 @@ private struct NoteOrProblemPage: View {
         .settingsPage(W("settings.sendNoteProblem"))
         .sheet(isPresented: $showNote) { NoteView() }
         .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
+        .sheet(isPresented: $showTime) { NoteView(kind: .time) }
     }
 }
 

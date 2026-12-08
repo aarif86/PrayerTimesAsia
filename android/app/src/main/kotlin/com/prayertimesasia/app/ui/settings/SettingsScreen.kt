@@ -151,6 +151,7 @@ fun SettingsScreen(
     openReview: () -> Unit = {},
     openNote: () -> Unit = {},
     openProblem: () -> Unit = {},
+    openTime: () -> Unit = {},
     openTimeNote: () -> Unit = {},
 ) {
     // Apple style: a short main page of rows that show the current choice, and every
@@ -186,7 +187,7 @@ fun SettingsScreen(
                 "privacy" -> SettingsPage(tr(R.string.settings_privacyStored), settingsWord, { page = null }) { PrivacyPage(state) { page = "helpfixStored" } }
                 "help" -> SettingsPage(tr(R.string.settings_helpQuestions), settingsWord, { page = null }) { HelpPage(state, openGuide) }
                 "noteProblem" -> SettingsPage(tr(R.string.settings_sendNoteProblem), settingsWord, { page = null }) {
-                    NoteProblemPage(openProblem, openNote) { page = "helpfixReport" }
+                    NoteProblemPage(openTime, openProblem, openNote) { page = "helpfixReport" }
                 }
                 "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = "noteProblem" }) { ProblemReportPage(state) }
                 "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
@@ -785,9 +786,10 @@ private fun PrivacyPage(state: AppState, openStored: () -> Unit) {
 
 /** One door for everything that sends us a message: a problem, a problem report, or a note. */
 @Composable
-private fun NoteProblemPage(openProblem: () -> Unit, openNote: () -> Unit, openReport: () -> Unit) {
+private fun NoteProblemPage(openTime: () -> Unit, openProblem: () -> Unit, openNote: () -> Unit, openReport: () -> Unit) {
     Section(null, tr(R.string.helpfix_footer)) {
-        NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
+        NavRow(tr(R.string.feedback_time), "clock", bandIcon(4, 5), onClick = openTime)
+        NavRow(tr(R.string.feedback_broke), "mail", bandIcon(4, 5), onClick = openProblem)
         NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3), onClick = openReport)
         NavRow(tr(R.string.settings_sendUsNote), "mail", bandIcon(5, 2), onClick = openNote)
     }

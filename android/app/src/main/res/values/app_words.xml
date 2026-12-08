@@ -2302,7 +2302,7 @@
     <string name="settings_footWorship" formatted="false">Ramadan help, your tracker and the daily hadith.</string>
     <string name="settings_footData" formatted="false">You decide what stays on this phone.</string>
     <string name="settings_helpQuestions" formatted="false">Help and questions</string>
-    <string name="settings_sendNoteProblem" formatted="false">Send a note or report a problem</string>
+    <string name="settings_sendNoteProblem" formatted="false">Tell us</string>
     <string name="settings_privacyStored" formatted="false">Privacy and stored data</string>
     <string name="falak_tabTools" formatted="false">Tools</string>
     <string name="falak_measureShadow" formatted="false">Measure my shadow</string>
