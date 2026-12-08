@@ -301,15 +301,17 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
     CompositionLocalProvider(LocalBandsMain provides look.bands) {
         LazyColumn(Modifier.fillMaxSize(), state = listState) {
             item {
-                Row(Modifier.fillMaxWidth().padding(end = Dims.gutter), verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
-                        modifier = Modifier.weight(1f).padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
-                    // A round search button, the same style as the Prayer screen icons. It opens the search bar.
-                    Box(Modifier.padding(top = 20.dp).size(48.dp).clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape)
-                        .background(look.c.tint).clickable(onClickLabel = tr(R.string.search_settings), onClick = onSearch),
-                        contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Search, tr(R.string.search_settings), Modifier.size(24.dp), tint = look.c.accentText)
-                    }
+                Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
+                    modifier = Modifier.padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
+            }
+            item {
+                // The search bar sits under the title. Tapping it opens the full search.
+                Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 8.dp).heightIn(min = 48.dp)
+                    .clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape).background(look.c.tint)
+                    .clickable(onClickLabel = tr(R.string.search_settings), onClick = onSearch).padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Filled.Search, null, Modifier.size(22.dp), tint = look.c.tx2)
+                    Text(tr(R.string.search_settings), fontSize = 17.sp, color = look.c.tx2)
                 }
             }
             item { LookStrip(state) }

@@ -170,7 +170,7 @@ struct SettingsView: View {
             }
             }
             .settingsPage(W("tab.settings"), inline: false)
-            .searchable(text: $searchText, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .automatic), prompt: W("search.settings"))
+            .searchable(text: $searchText, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: W("search.settings"))
             .overlay {
                 if searching { SettingsSearchResults(query: searchText) { searchText = $0 } }
             }
@@ -178,13 +178,6 @@ struct SettingsView: View {
             .sheet(isPresented: $showNote) { NoteView() }
             .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
             .toolbar {
-                if !searching {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button { searching = true } label: { Image(systemName: "magnifyingglass") }
-                            .accessibilityLabel(W("search.settings"))
-                            .accessibilityIdentifier("settings-search-button")
-                    }
-                }
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
         }

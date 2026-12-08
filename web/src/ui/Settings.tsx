@@ -273,10 +273,10 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
   return (
     <div class={`page settings v12s v12st st-main st-${s.prefs.todayStyle}`}>
       {searching ? <SettingsSearch go={go} cancel={() => setSearching(false)} /> : (<>
-      <div class="settings-title-row">
-        <h1 class="h-title" style={{ margin: '28px 0 4px', flex: 1 }}>{tr('settings.title')}</h1>
-        <button class="round-search" aria-label={tr('search.settings')} onClick={() => setSearching(true)}><Search size={20} /></button>
-      </div>
+      <h1 class="h-title" style={{ margin: '28px 0 4px' }}>{tr('settings.title')}</h1>
+      <button class="search-box settings-search-open" onClick={() => setSearching(true)} aria-label={tr('search.settings')}>
+        <Search size={17} class="secondary" /><span class="secondary">{tr('search.settings')}</span>
+      </button>
       <LookStrip />
       <AppCard onClick={() => go('about')} />
 
