@@ -1,0 +1,14 @@
+{
+  "_note": "The azan voice slots, in the order shown, the same on iPhone, Android and the web. Credits and licences are in docs/AUDIO_LICENSES.csv. A slot only shows once its recordings are in the app. Voices stay inside the app (they must play offline and with the phone locked); if they ever download instead, this list is the one place to change.",
+  "voices": [
+    { "id": "asim" },
+    { "id": "makkah" },
+    { "id": "khalaf" },
+    { "id": "habib" },
+    { "id": "sudais" },
+    { "id": "aqsa" },
+    { "id": "egypt" },
+    { "id": "madinah" }
+  ],
+  "default": "aqsa"
+}

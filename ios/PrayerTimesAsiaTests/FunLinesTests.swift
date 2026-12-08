@@ -85,7 +85,7 @@ final class FunLinesTests: XCTestCase {
         XCTAssertEqual(f(.surprise, .isha, false, true, 9, 2027, 2, 16, "Isyak"), "Warm hearts and a full plate. Isyak time, it is not late.")
         XCTAssertEqual(f(.rhyme, .asr, false, false, 1, 2026, 12, 7, "Asar"), "Light is leaving, day is thin. Asar time, a calm within.")
         XCTAssertEqual(f(.sun, .isha, false, false, 1, 2027, 1, 1, "Isyak"), "Moon here. Sweet dreams soon. Isyak is open.")
-        XCTAssertEqual(f(.surprise, .asr, false, false, 1, 2026, 12, 8, "Asar"), "أهلا. Hello, golden light. Asar is open.")
+        XCTAssertEqual(f(.surprise, .asr, false, false, 1, 2026, 12, 8, "Asar"), "\u{200E}أهلا · Hello, golden light. Asar is open.")
         XCTAssertEqual(f(.surprise, .isha, false, false, 1, 2026, 12, 9, "Isyak"), "Quiet hour and a dimming light. Isyak time, then say goodnight.")
     }
 

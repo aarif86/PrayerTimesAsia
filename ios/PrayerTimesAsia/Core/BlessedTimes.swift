@@ -21,9 +21,9 @@ enum BlessedTime: String, CaseIterable, Identifiable, Sendable {
     var note: String {
         switch self {
         case .imsak: W("today.imsakNote")
-        case .dhuha: W("phone.blessed.spear")
-        case .midnight: W("phone.blessed.halfway")
-        case .lastThird: W("phone.blessed.best")
+        case .dhuha: W("today.dhuhaNote")
+        case .midnight: W("today.midnightNote")
+        case .lastThird: W("today.lastThirdNote")
         }
     }
 

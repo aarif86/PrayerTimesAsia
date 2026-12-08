@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">حساب فلكي على هاتفك. والطريقة معروضة. قد تختلف المساجد المحلية ببضع دقائق.</string>
     <string name="phone_blessed_middle" formatted="false">منتصف الليل</string>
     <string name="phone_blessed_lastThird" formatted="false">الثلث الأخير من الليل</string>
-    <string name="phone_blessed_spear" formatted="false">الشمس قدر رمح (نحو 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">منتصف ما بين المغرب والفجر</string>
-    <string name="phone_blessed_best" formatted="false">أفضل وقت للتهجد والدعاء</string>
     <string name="phone_falak_pending" formatted="false">بانتظار مراجعة لجنة فلك وشريعة. للتعلم والتحقق. اتبع أوقات الجهة المختصة.</string>
     <string name="phone_falak_shadowAway" formatted="false">تشير الظلال مباشرة بعيدًا عن القبلة. اتجه على طول الظل، من طرفه إلى قاعدة العصا.</string>
     <string name="phone_falak_shadowToward" formatted="false">تشير الظلال مباشرة نحو القبلة. اتجه على طول الظل، من قاعدة العصا إلى طرفه.</string>
@@ -2069,6 +2066,73 @@
     <string name="hear_rLow" formatted="false">وضع الطاقة المنخفضة مفعّل</string>
     <string name="hear_rLowS1" formatted="false">افتح الإعدادات، ثم البطارية.</string>
     <string name="hear_rLowS2" formatted="false">أوقف وضع الطاقة المنخفضة، أو أبقه واستخدم منبهًا للصلوات التي لا يجب أن تفوتك.</string>
+    <string name="chk_startTitle" formatted="false">لنفحص هاتفك</string>
+    <string name="chk_startBody" formatted="false">ننظر في إعداداتك أولاً، ثم نرسل تنبيهًا تجريبيًا. لن تفعل شيئًا إلا إذا وجدنا مشكلة.</string>
+    <string name="chk_startFocus" formatted="false">قد يسألك هاتفك إن كان بإمكاننا معرفة ما إذا كان وضع التركيز مفعّلًا. الموافقة تساعدنا على إيجاد السبب أسرع.</string>
+    <string name="chk_start" formatted="false">ابدأ</string>
+    <string name="chk_scanning" formatted="false">نفحص هاتفك</string>
+    <string name="chk_scanningSub" formatted="false">يستغرق هذا ثانية.</string>
+    <string name="chk_foundOne" formatted="false">وجدنا سببًا محتملًا واحدًا</string>
+    <string name="chk_foundMany" formatted="false">وجدنا {n} أسباب محتملة</string>
+    <string name="chk_foundNone" formatted="false">لم نجد أي خلل</string>
+    <string name="chk_subFound" formatted="false">نعالج الأول أولًا، ثم نرسل تنبيهًا تجريبيًا حقيقيًا للتأكد.</string>
+    <string name="chk_subNone" formatted="false">بعض الأمور لا يستطيع التطبيق رؤيتها، لذلك سنجرّب ونسألك.</string>
+    <string name="chk_headNotif" formatted="false">الإشعارات متوقفة لهذا التطبيق</string>
+    <string name="chk_headSound" formatted="false">التطبيق غير مسموح له بتشغيل الصوت</string>
+    <string name="chk_headTs" formatted="false">التنبيهات الحساسة للوقت متوقفة، فقد يحجب التركيز الأذان</string>
+    <string name="chk_headFocus" formatted="false">قد يكتم وضع التركيز صوت الأذان</string>
+    <string name="chk_headLow" formatted="false">قد يؤخر وضع توفير الطاقة التنبيهات</string>
+    <string name="chk_headNone" formatted="false">إعداداتك تبدو سليمة</string>
+    <string name="chk_fixIt" formatted="false">أصلحه خطوة بخطوة</string>
+    <string name="chk_sendTest" formatted="false">أرسل تنبيهًا تجريبيًا</string>
+    <string name="chk_stopNote" formatted="false">يمكنك التوقف في أي وقت. لا يتغير شيء في هاتفك دون موافقتك.</string>
+    <string name="chk_okSound" formatted="false">الصوت مفعّل لهذا التطبيق</string>
+    <string name="chk_badSound" formatted="false">الصوت متوقف لهذا التطبيق</string>
+    <string name="chk_badTs" formatted="false">التنبيهات الحساسة للوقت متوقفة</string>
+    <string name="chk_okTsSub" formatted="false">يسمح للأذان بالمرور عبر وضع تركيز يسمح بذلك</string>
+    <string name="chk_focusOn" formatted="false">وضع التركيز مفعّل الآن</string>
+    <string name="chk_focusOff" formatted="false">لا يوجد وضع تركيز مفعّل</string>
+    <string name="chk_lowOn" formatted="false">وضع توفير الطاقة مفعّل</string>
+    <string name="chk_lowOff" formatted="false">وضع توفير الطاقة متوقف</string>
+    <string name="chk_azanOn" formatted="false">تم اختيار الأذان</string>
+    <string name="chk_cantSee" formatted="false">مفتاح الصمت الجانبي ومستوى صوت الرنين</string>
+    <string name="chk_cantSeeFocus" formatted="false">أي التطبيقات يسمح بها وضع التركيز</string>
+    <string name="chk_cantSeeSub" formatted="false">لا يستطيع التطبيق قراءة هذه، لذلك نسألك</string>
+    <string name="chk_fixN" formatted="false">الإصلاح {n} من {t}</string>
+    <string name="chk_fixCant" formatted="false">الإصلاح {n} من {t}، لا نستطيع رؤية هذا</string>
+    <string name="chk_lastStep" formatted="false">الخطوة الأخيرة</string>
+    <string name="chk_stillOff" formatted="false">ما زال متوقفًا. يرجى التحقق مرة أخرى.</string>
+    <string name="chk_skip" formatted="false">تخطَّ هذا</string>
+    <string name="chk_noThanks" formatted="false">لا شكرًا، أنا بخير</string>
+    <string name="chk_turnOn" formatted="false">شغّله</string>
+    <string name="chk_whyNotif" formatted="false">بدون هذا لا يستطيع شيء تنبيهك.</string>
+    <string name="chk_whySound" formatted="false">طُلب من هاتفك عرض تنبيهاتنا دون أي صوت.</string>
+    <string name="chk_whyTs" formatted="false">يسمح التنبيه الحساس للوقت للأذان بالمرور عبر وضع التركيز. وهو متوقف لهذا التطبيق.</string>
+    <string name="chk_tsS2" formatted="false">فعّل الإشعارات الحساسة للوقت.</string>
+    <string name="chk_badTsApp" formatted="false">خيار المرور عبر التركيز متوقف في التطبيق</string>
+    <string name="chk_whyTsApp" formatted="false">هذا مفتاح التطبيق نفسه للسماح للأذان بالمرور عبر وضع التركيز. تشغيله يفعل ذلك عنك.</string>
+    <string name="chk_fixFocusOn" formatted="false">وضع التركيز مفعّل وقد يحجب الأذان</string>
+    <string name="chk_fixFocusAsk" formatted="false">هل وضع التركيز مفعّل؟</string>
+    <string name="chk_focusWhy" formatted="false">أوضاع التركيز مثل العمل تحجب التطبيقات التي لم تسمح بها. لا تسمح Apple لأي تطبيق بتغيير ذلك عنك، لذا هذه الخطوات الثلاث عليك.</string>
+    <string name="chk_focusS1" formatted="false">افتح الإعدادات، ثم التركيز، ثم اضغط على وضع التركيز المفعّل (مثل العمل).</string>
+    <string name="chk_focusS2" formatted="false">اضغط على التطبيقات، ثم إضافة، واختر Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">اضغط على تم.</string>
+    <string name="chk_focusNote" formatted="false">التنبيهات الحساسة للوقت مفعّلة أصلًا في كل وضع تركيز ما لم توقفها، فلا توجد خطوة رابعة لمعظم الناس.</string>
+    <string name="chk_whyLow" formatted="false">قد يؤخر وضع توفير الطاقة التنبيهات التي تصل والتطبيق مغلق.</string>
+    <string name="chk_askSilent" formatted="false">هل مفتاح الصمت الجانبي على وضع الصامت؟</string>
+    <string name="chk_whySilent" formatted="false">لا نستطيع قراءة هذا المفتاح، لذلك نسألك. في وضع الصمت لا تُصدر الإشعارات أي صوت، حتى الحساسة للوقت.</string>
+    <string name="chk_askVolume" formatted="false">هل مستوى صوت الرنين منخفض؟</string>
+    <string name="chk_whyVolume" formatted="false">لا نستطيع قراءة مستوى صوت الرنين. تستخدمه التنبيهات، لا مستوى صوت الوسائط.</string>
+    <string name="chk_volumeS1" formatted="false">افتح الإعدادات، ثم الأصوات واللمس.</string>
+    <string name="chk_volumeS2" formatted="false">اسحب النغمة والتنبيهات إلى النصف على الأقل.</string>
+    <string name="chk_whyAlarm" formatted="false">المنبّه يرنّ رغم الصمت ومستوى الصوت ووضع التركيز. لا شيء آخر في آيفون يفعل ذلك.</string>
+    <string name="chk_testingSub" formatted="false">اقفل هاتفك واستمع.</string>
+    <string name="chk_heardTitle" formatted="false">هل سمعت الأذان؟</string>
+    <string name="chk_heardSub" formatted="false">ليس رؤية التنبيه فقط، بل سماعه.</string>
+    <string name="chk_heardNo" formatted="false">الإجابة بلا تنقلك إلى السبب المحتمل التالي.</string>
+    <string name="chk_alarmDone" formatted="false">تم. أصبح {name} منبّهًا. يرنّ حتى في وضع الصمت.</string>
+    <string name="chk_runAgain" formatted="false">شغّل الفحص مرة أخرى</string>
+    <string name="chk_didntHear" formatted="false">لم تسمعه؟ افحص هاتفي</string>
     <string name="hear_glanceTitle" formatted="false">هاتفك في لمحة</string>
     <string name="hear_glanceSub" formatted="false">كل ما قد يجعلك تفوّت صلاة يأتي أولًا، ولكل منه زر واحد.</string>
     <string name="hear_glanceClear" formatted="false">لا شيء يحتاج إصلاحًا. هاتفك جاهز.</string>
@@ -2183,4 +2247,20 @@
     <string name="helpfix_stored_clearBody" formatted="false">يزيل هذا إعداداتك ومتابعتك وسجاجيدك من هذا الهاتف. لا يمكن التراجع عنه.</string>
     <string name="helpfix_stored_clearYes" formatted="false">امسح كل شيء</string>
     <string name="helpfix_stored_keep" formatted="false">أبقِ بياناتي</string>
+    <string name="moon_tonight" formatted="false">الليلة</string>
+    <string name="moon_title" formatted="false">ليلة رؤية الهلال</string>
+    <string name="moon_askRamadan" formatted="false">يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن رمضان.</string>
+    <string name="moon_askRaya" formatted="false">يُلتمس الهلال الليلة. سنخبرك فور إعلان {authority} عن العيد.</string>
+    <string name="moon_follow" formatted="false">أخبرني عند الإعلان</string>
+    <string name="moon_notNow" formatted="false">ليس الآن</string>
+    <string name="moon_privacy" formatted="false">لا نحتفظ بأي شيء عنك.</string>
+    <string name="moon_waiting" formatted="false">بانتظار {authority}</string>
+    <string name="moon_waitingBody" formatted="false">يُتوقع الإعلان الليلة. اتبع الجهة الدينية في بلدك.</string>
+    <string name="moon_announcedBy" formatted="false">أعلنت {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">تم تأكيد رمضان! رمضان كريم</string>
+    <string name="moon_ramadanBody" formatted="false">يبدأ الصيام يوم {date}. السحور في الليلة السابقة.</string>
+    <string name="moon_rayaTitle" formatted="false">تم تأكيد العيد! عيد مبارك</string>
+    <string name="moon_rayaBody" formatted="false">العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.</string>
+    <string name="moon_ramadanAlert" formatted="false">تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.</string>
+    <string name="moon_rayaAlert" formatted="false">تم تأكيد العيد. التكبير في الليلة السابقة.</string>
 </resources>

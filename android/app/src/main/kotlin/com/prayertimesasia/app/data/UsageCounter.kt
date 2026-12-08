@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.data
 
+import com.prayertimesasia.app.ui.components.AppWords
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -118,7 +119,7 @@ class UsageCounter(context: Context) {
             val appId = config()?.activeAppId ?: return@runCatching
             val base = payload(BuildConfig.VERSION_NAME, Build.VERSION.RELEASE ?: "?", Locale.getDefault().toLanguageTag(),
                 place?.district ?: place?.name, place?.countryCode)
-            Http.postJson(ENDPOINT, signals(appId, id, listOf("App.daySummary"), dayPayload(base, finished, prefs?.let { settingsPayload(it, widgetCount(appContext), OwnAzan.isSet(appContext)) } ?: emptyMap()), BuildConfig.DEBUG))
+            Http.postJson(ENDPOINT, signals(appId, id, listOf("App.daySummary"), dayPayload(base, finished, prefs?.let { settingsPayload(it, widgetCount(appContext), OwnAzan.isSet(appContext), AppWords.picked(appContext), AppWords.inUse(appContext)) } ?: emptyMap()), BuildConfig.DEBUG))
         }
         Unit
     }
@@ -225,13 +226,14 @@ class UsageCounter(context: Context) {
          * How the app is set up, as short words and yes or no (never anything typed by the person, never a place).
          * Sent once a day inside App.daySummary; the same keys as the web and iPhone apps.
          */
-        fun settingsPayload(p: Preferences, widgets: Int, ownAzan: Boolean): Map<String, String> {
+        fun settingsPayload(p: Preferences, widgets: Int, ownAzan: Boolean, pickedLanguage: String? = null, languageInUse: String = "en"): Map<String, String> {
             val alerts = if (p.notificationsEnabled) p.notifyPrayers.size else 0
             val alarms = listOf(p.wakeUp, p.sahurAlarm, p.dhuhrAlarm, p.asrAlarm, p.maghribAlarm, p.ishaAlarm).count { it != null }
             return mapOf(
                 "Pref.look" to when (p.todayStyle) { TodayStyle.SUN_PATH -> "sunPath"; TodayStyle.LIST, TodayStyle.DIAL -> "centre"; else -> p.todayStyle.name.lowercase() },
                 "Pref.theme" to p.appearance.name.lowercase(),
-                "Pref.language" to "auto",
+                "Pref.language" to (pickedLanguage ?: "auto"),
+                "Pref.languageInUse" to languageInUse,
                 "Pref.alertPrayers" to alerts.toString(),
                 "Pref.alertsOn" to (alerts > 0).toString(),
                 "Pref.azanSound" to p.azanSound.toString(),

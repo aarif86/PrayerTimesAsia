@@ -11,6 +11,9 @@ on:
       mode:
         description: read or write
         default: read
+      build:
+        description: Build number to pick (empty = newest valid build)
+        default: ""
   pull_request:
     paths: ['.github/workflows/asc-listing.yml']
 
@@ -29,6 +32,7 @@ jobs:
       - name: App Store Connect
         env:
           MODE: ${{ github.event.inputs.mode || 'write' }}
+          BUILD: ${{ github.event.inputs.build }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}

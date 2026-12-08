@@ -117,10 +117,10 @@
     <string name="today_dhuhaShort" formatted="false">Duha</string>
     <string name="today_midnightShort" formatted="false">Tengah malam</string>
     <string name="today_lastThirdShort" formatted="false">Sepertiga akhir</string>
-    <string name="today_imsakNote" formatted="false">10 menit sebelum Subuh. Selesaikan sahur sebelum ini</string>
-    <string name="today_dhuhaNote" formatted="false">Salat sunah, dua rakaat atau lebih</string>
-    <string name="today_midnightNote" formatted="false">Sebaiknya salat Isya sebelum ini</string>
-    <string name="today_lastThirdNote" formatted="false">Waktu untuk tahajud</string>
+    <string name="today_imsakNote" formatted="false">10 menit sebelum Subuh</string>
+    <string name="today_dhuhaNote" formatted="false">Matahari sudah naik. Dhuha dimulai</string>
+    <string name="today_midnightNote" formatted="false">Sebaiknya salat Isya sebelum waktu ini</string>
+    <string name="today_lastThirdNote" formatted="false">Waktu terbaik untuk salat tahajud</string>
     <string name="today_prayed" formatted="false">, sudah salat</string>
     <string name="today_moreTimes" formatted="false">Lihat waktu lainnya</string>
     <string name="today_nowNext" formatted="false">Sekarang {now}. {next} pukul {time}.</string>
@@ -864,7 +864,7 @@
     <string name="alerts_azanVoiceSub" formatted="false">Ketuk tombol putar untuk mendengar suara. Gratis untuk semua, tanpa iklan. Kami hanya memakai rekaman yang pemiliknya izinkan untuk dibagikan siapa saja, jadi rekaman berbayar atau nonkomersial tidak bisa dimasukkan. Suara lain akan ditambahkan setelah pemiliknya setuju.</string>
     <string name="voice_asim" formatted="false">Asim Javed</string>
     <string name="voice_khalaf" formatted="false">Ahmed Khalaf</string>
-    <string name="voice_habib" formatted="false">Moustafa El-Habib, 3 tahun, putra Aarif Raziff</string>
+    <string name="voice_habib" formatted="false">Moustafa El-Habib, direkam pada usia 3 tahun, putra Aarif Raziff</string>
     <string name="voice_makkah" formatted="false">Makkah, rekaman seorang pengunjung</string>
     <string name="voice_sudais" formatted="false">Makkah, Syekh Sudais</string>
     <string name="voice_aqsa" formatted="false">Al-Aqsa</string>
@@ -1643,9 +1643,6 @@
     <string name="phone_source_astro" formatted="false">Perhitungan astronomi di ponsel Anda. Metodenya ditampilkan. Masjid setempat mungkin berbeda beberapa menit.</string>
     <string name="phone_blessed_middle" formatted="false">Tengah malam</string>
     <string name="phone_blessed_lastThird" formatted="false">Sepertiga malam terakhir</string>
-    <string name="phone_blessed_spear" formatted="false">Matahari setinggi sebatang tombak (sekitar 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">Setengah jalan dari Magrib ke Subuh</string>
-    <string name="phone_blessed_best" formatted="false">Waktu terbaik untuk tahajud dan doa</string>
     <string name="phone_falak_pending" formatted="false">Menunggu tinjauan oleh panel falak dan syariah. Untuk belajar dan memeriksa. Ikuti waktu otoritas Anda.</string>
     <string name="phone_falak_shadowAway" formatted="false">Bayangan menunjuk lurus menjauhi kiblat. Menghadaplah sepanjang bayangan, dari ujungnya ke pangkal tongkat.</string>
     <string name="phone_falak_shadowToward" formatted="false">Bayangan menunjuk lurus ke arah kiblat. Menghadaplah sepanjang bayangan, dari pangkal tongkat ke ujungnya.</string>
@@ -2069,6 +2066,73 @@
     <string name="hear_rLow" formatted="false">Mode Daya Rendah sedang aktif</string>
     <string name="hear_rLowS1" formatted="false">Buka Pengaturan, lalu Baterai.</string>
     <string name="hear_rLowS2" formatted="false">Matikan Mode Daya Rendah, atau biarkan aktif dan gunakan alarm untuk salat yang tidak boleh terlewat.</string>
+    <string name="chk_startTitle" formatted="false">Mari periksa ponsel Anda</string>
+    <string name="chk_startBody" formatted="false">Kami lihat pengaturan Anda dahulu. Lalu kami kirim pemberitahuan uji. Anda hanya perlu bertindak jika kami menemukan masalah.</string>
+    <string name="chk_startFocus" formatted="false">iPhone Anda mungkin menanyakan apakah kami boleh melihat Fokus sedang aktif. Jika Anda setuju, kami bisa menemukan penyebabnya lebih cepat.</string>
+    <string name="chk_start" formatted="false">Mulai</string>
+    <string name="chk_scanning" formatted="false">Memeriksa ponsel Anda</string>
+    <string name="chk_scanningSub" formatted="false">Hanya sebentar.</string>
+    <string name="chk_foundOne" formatted="false">Kami menemukan 1 kemungkinan penyebab</string>
+    <string name="chk_foundMany" formatted="false">Kami menemukan {n} kemungkinan penyebab</string>
+    <string name="chk_foundNone" formatted="false">Kami tidak menemukan masalah</string>
+    <string name="chk_subFound" formatted="false">Kami perbaiki yang pertama dahulu. Lalu kami kirim pemberitahuan uji sungguhan untuk memastikan.</string>
+    <string name="chk_subNone" formatted="false">Ada hal yang tidak bisa dilihat aplikasi, jadi kami akan menguji dan bertanya kepada Anda.</string>
+    <string name="chk_headNotif" formatted="false">Notifikasi dimatikan untuk aplikasi ini</string>
+    <string name="chk_headSound" formatted="false">Aplikasi tidak diizinkan memutar suara</string>
+    <string name="chk_headTs" formatted="false">Time Sensitive mati, sehingga Fokus bisa menahan azan</string>
+    <string name="chk_headFocus" formatted="false">Fokus mungkin membisukan azan</string>
+    <string name="chk_headLow" formatted="false">Mode Daya Rendah mungkin menunda pemberitahuan</string>
+    <string name="chk_headNone" formatted="false">Pengaturan Anda tampak benar</string>
+    <string name="chk_fixIt" formatted="false">Perbaiki, satu langkah demi satu langkah</string>
+    <string name="chk_sendTest" formatted="false">Kirim pemberitahuan uji</string>
+    <string name="chk_stopNote" formatted="false">Anda bisa berhenti kapan saja. Tidak ada yang berubah di ponsel Anda tanpa Anda.</string>
+    <string name="chk_okSound" formatted="false">Suara aktif untuk aplikasi ini</string>
+    <string name="chk_badSound" formatted="false">Suara mati untuk aplikasi ini</string>
+    <string name="chk_badTs" formatted="false">Time Sensitive mati</string>
+    <string name="chk_okTsSub" formatted="false">Membiarkan azan lewat Fokus yang mengizinkannya</string>
+    <string name="chk_focusOn" formatted="false">Fokus sedang aktif sekarang</string>
+    <string name="chk_focusOff" formatted="false">Tidak ada Fokus yang aktif</string>
+    <string name="chk_lowOn" formatted="false">Mode Daya Rendah aktif</string>
+    <string name="chk_lowOff" formatted="false">Mode Daya Rendah mati</string>
+    <string name="chk_azanOn" formatted="false">Azan sudah dipilih</string>
+    <string name="chk_cantSee" formatted="false">Tombol samping dan volume dering</string>
+    <string name="chk_cantSeeFocus" formatted="false">Aplikasi mana yang diizinkan Fokus Anda</string>
+    <string name="chk_cantSeeSub" formatted="false">Aplikasi tidak bisa membaca ini, jadi kami bertanya</string>
+    <string name="chk_fixN" formatted="false">Perbaikan {n} dari {t}</string>
+    <string name="chk_fixCant" formatted="false">Perbaikan {n} dari {t}, kami tidak bisa melihat ini</string>
+    <string name="chk_lastStep" formatted="false">Langkah terakhir</string>
+    <string name="chk_stillOff" formatted="false">Itu masih mati. Silakan periksa lagi.</string>
+    <string name="chk_skip" formatted="false">Lewati yang ini</string>
+    <string name="chk_noThanks" formatted="false">Tidak usah, saya sudah cukup</string>
+    <string name="chk_turnOn" formatted="false">Aktifkan</string>
+    <string name="chk_whyNotif" formatted="false">Tanpa ini, tidak ada yang bisa memberi tahu Anda.</string>
+    <string name="chk_whySound" formatted="false">iPhone Anda diatur menampilkan pemberitahuan kami tanpa suara.</string>
+    <string name="chk_whyTs" formatted="false">Time Sensitive membiarkan azan lewat Fokus. Pengaturan ini mati untuk aplikasi ini.</string>
+    <string name="chk_tsS2" formatted="false">Aktifkan Time Sensitive Notifications.</string>
+    <string name="chk_badTsApp" formatted="false">Tembus Fokus mati di aplikasi</string>
+    <string name="chk_whyTsApp" formatted="false">Ini tombol milik aplikasi untuk membiarkan azan lewat Fokus. Mengaktifkannya melakukannya untuk Anda.</string>
+    <string name="chk_fixFocusOn" formatted="false">Fokus sedang aktif dan mungkin menahan azan</string>
+    <string name="chk_fixFocusAsk" formatted="false">Apakah Fokus sedang aktif?</string>
+    <string name="chk_focusWhy" formatted="false">Mode Fokus seperti Kerja menahan aplikasi yang belum Anda izinkan. Apple tidak mengizinkan aplikasi apa pun mengubahnya untuk Anda, jadi 3 ketukan ini Anda sendiri yang lakukan.</string>
+    <string name="chk_focusS1" formatted="false">Buka Pengaturan, lalu Fokus, lalu ketuk Fokus yang sedang aktif (misalnya Kerja).</string>
+    <string name="chk_focusS2" formatted="false">Ketuk Aplikasi, lalu Tambah, dan pilih Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">Ketuk Selesai.</string>
+    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications sudah aktif di setiap Fokus kecuali Anda mematikannya, jadi kebanyakan orang tidak perlu langkah keempat.</string>
+    <string name="chk_whyLow" formatted="false">Mode Daya Rendah bisa menunda pemberitahuan yang datang saat aplikasi tertutup.</string>
+    <string name="chk_askSilent" formatted="false">Apakah tombol samping pada mode senyap?</string>
+    <string name="chk_whySilent" formatted="false">Kami tidak bisa membaca tombol ini, jadi kami bertanya. Pada mode senyap, notifikasi tidak bersuara sama sekali, termasuk yang Time Sensitive.</string>
+    <string name="chk_askVolume" formatted="false">Apakah volume dering rendah?</string>
+    <string name="chk_whyVolume" formatted="false">Kami tidak bisa membaca volume dering. Pemberitahuan memakainya, bukan volume media.</string>
+    <string name="chk_volumeS1" formatted="false">Buka Pengaturan, lalu Suara &amp; Haptik.</string>
+    <string name="chk_volumeS2" formatted="false">Geser Nada Dering dan Peringatan hingga setidaknya setengah.</string>
+    <string name="chk_whyAlarm" formatted="false">Alarm tetap berbunyi pada mode senyap, volume rendah, dan Fokus. Tidak ada yang lain di iPhone yang bisa begitu.</string>
+    <string name="chk_testingSub" formatted="false">Kunci ponsel Anda dan dengarkan.</string>
+    <string name="chk_heardTitle" formatted="false">Apakah Anda mendengar azan?</string>
+    <string name="chk_heardSub" formatted="false">Bukan hanya melihat pemberitahuan. Mendengarnya.</string>
+    <string name="chk_heardNo" formatted="false">Menjawab Tidak membawa Anda ke kemungkinan penyebab berikutnya.</string>
+    <string name="chk_alarmDone" formatted="false">Selesai. {name} sekarang alarm. Alarm berbunyi walaupun mode senyap.</string>
+    <string name="chk_runAgain" formatted="false">Periksa sekali lagi</string>
+    <string name="chk_didntHear" formatted="false">Tidak terdengar? Periksa ponsel saya</string>
     <string name="hear_glanceTitle" formatted="false">Ponsel Anda sekilas</string>
     <string name="hear_glanceSub" formatted="false">Hal yang bisa membuat Anda melewatkan salat ada di atas, masing-masing dengan satu tombol.</string>
     <string name="hear_glanceClear" formatted="false">Tidak ada yang perlu diperbaiki. Ponsel Anda siap.</string>
@@ -2183,4 +2247,20 @@
     <string name="helpfix_stored_clearBody" formatted="false">Ini menghapus pengaturan, pelacak, dan sajadah Anda dari ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="helpfix_stored_clearYes" formatted="false">Hapus semuanya</string>
     <string name="helpfix_stored_keep" formatted="false">Simpan data saya</string>
+    <string name="moon_tonight" formatted="false">Malam ini</string>
+    <string name="moon_title" formatted="false">Malam melihat hilal</string>
+    <string name="moon_askRamadan" formatted="false">Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Ramadan.</string>
+    <string name="moon_askRaya" formatted="false">Hilal dicari malam ini. Kami akan memberi tahu Anda begitu {authority} mengumumkan Hari Raya.</string>
+    <string name="moon_follow" formatted="false">Beri tahu saya saat diumumkan</string>
+    <string name="moon_notNow" formatted="false">Bukan sekarang</string>
+    <string name="moon_privacy" formatted="false">Kami tidak menyimpan apa pun tentang Anda.</string>
+    <string name="moon_waiting" formatted="false">Menunggu {authority}</string>
+    <string name="moon_waitingBody" formatted="false">Pengumuman diperkirakan malam ini. Ikuti otoritas agama setempat Anda.</string>
+    <string name="moon_announcedBy" formatted="false">Diumumkan oleh {authority}</string>
+    <string name="moon_ramadanTitle" formatted="false">Ramadan telah ditetapkan! Marhaban ya Ramadan</string>
+    <string name="moon_ramadanBody" formatted="false">Puasa dimulai pada {date}. Sahur pada malam sebelumnya.</string>
+    <string name="moon_rayaTitle" formatted="false">Idulfitri telah ditetapkan! Selamat Idulfitri</string>
+    <string name="moon_rayaBody" formatted="false">Hari Raya jatuh pada {date}. Selamat Idulfitri. Takbir pada malam sebelumnya.</string>
+    <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah ditetapkan. Sahur pada malam sebelumnya.</string>
+    <string name="moon_rayaAlert" formatted="false">Hari Raya telah ditetapkan. Takbir pada malam sebelumnya.</string>
 </resources>

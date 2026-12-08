@@ -267,7 +267,7 @@
   "Yes. Ustaz Aarif Raziff and Ustazah Nasibah Hamzah build it fisabilillah. Their company,": "Ya. Ustaz Aarif Raziff dan Ustazah Nasibah Hamzah membangunnya fisabilillah. Perusahaan mereka,",
   "(Nasar Pte Ltd), pays the costs, and we earn our living from other work. There are no ads, no subscriptions and nothing to buy. You may see a small card for our own services or a halal Muslim business we picked by hand, and you can turn it off.": "(Nasar Pte Ltd), menanggung biayanya, dan kami mencari nafkah dari pekerjaan lain. Tidak ada iklan, tidak ada langganan dan tidak ada yang perlu dibeli. Anda mungkin melihat kartu kecil untuk layanan kami sendiri atau usaha Muslim halal yang kami pilih sendiri, dan Anda bisa mematikannya.",
   "_label": "ID",
-  "_appnote": "Aplikasinya masih dalam bahasa Inggris untuk saat ini.",
+  "_appnote": "",
   "Back to top": "Kembali ke atas",
   "Switch between light and dark": "Ganti antara terang dan gelap",
   "Ramadan": "Ramadhan",
@@ -499,5 +499,6 @@
   "For mosques and homes": "Untuk masjid dan rumah",
   "TV screen": "Layar TV",
   "TV": "TV",
-  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "Layar masjid di TV, menampilkan waktu salat dan sisa waktu menuju salat berikutnya"
+  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "Layar masjid di TV, menampilkan waktu salat dan sisa waktu menuju salat berikutnya",
+  "Use it in English, Malay, Indonesian, Arabic, Urdu, Bangla, Turkish or French. Choose your language in Settings.": "Gunakan dalam bahasa Inggris, Melayu, Indonesia, Arab, Urdu, Bengali, Turki atau Prancis. Pilih bahasa Anda di Pengaturan."
 }

@@ -1,6 +1,6 @@
 {
   "_label": "AR",
-  "_appnote": "التطبيق نفسه باللغة الإنجليزية حاليًا.",
+  "_appnote": "",
   "_share": "https://wa.me/?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B5%D9%84%D8%A7%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D8%A7%D8%B1%D9%81%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9%20https://prayertimes.asia/ar/",
   "Prayer Times Asia | prayer times and qibla wherever you land": "Prayer Times Asia | مواقيت الصلاة والقبلة أينما حللت",
   "Prayer Times Asia | know when to pray, wherever you land": "Prayer Times Asia | اعرف وقت الصلاة أينما حللت",
@@ -499,5 +499,6 @@
   "For mosques and homes": "للمساجد والبيوت",
   "TV screen": "شاشة التلفاز",
   "TV": "TV",
-  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "شاشة المسجد على التلفاز تعرض مواقيت الصلاة والوقت المتبقي للصلاة القادمة"
+  "The masjid screen on a TV, showing the prayer times and the time left to the next prayer": "شاشة المسجد على التلفاز تعرض مواقيت الصلاة والوقت المتبقي للصلاة القادمة",
+  "Use it in English, Malay, Indonesian, Arabic, Urdu, Bangla, Turkish or French. Choose your language in Settings.": "استخدمه بالإنجليزية أو الملايوية أو الإندونيسية أو العربية أو الأردية أو البنغالية أو التركية أو الفرنسية. اختر لغتك من الإعدادات."
 }

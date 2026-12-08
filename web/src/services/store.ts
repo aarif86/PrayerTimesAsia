@@ -20,7 +20,7 @@ import { canSetRest, cappedThreads, countRamadanDays, dayState, dayThreads, effe
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
-import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
+import { countryForTimeZone, FALLBACK_PROFILE, methodHere, namingForLanguage, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
   disagreements, jamaahTimes, mosqueAsr, mosqueMethod, mosqueNear, type MosqueDataset, type MosqueProfile,
 } from '../core/sources'
@@ -220,7 +220,7 @@ class AppStore {
   private settingsFacts(): SettingsFacts {
     const p = this.prefs
     return {
-      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto',
+      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto', languageInUse: this.appWordsLang,
       alertPrayers: p.notificationsEnabled ? p.notifyPrayers.length : 0,
       azanSound: p.azanSound, azanVoice: p.azanVoice, azanLength: p.azanFull ? 'full' : 'short', ownAzan: false,
       alarms: [p.wakeUp, p.sahurAlarm, p.dhuhrAlarm, p.asrAlarm, p.maghribAlarm, p.ishaAlarm].filter((a) => a != null).length,
@@ -270,7 +270,8 @@ class AppStore {
   }
   /** The language for the longer content (Ramadan page, hadith, alert lines), which is only in English, Malay and Indonesian so far. */
   get appLang(): Lang3 { return contentLang(this.appWordsLang) }
-  get personalNaming(): NamingStyle { return personalNaming(navigatorLocale()) }
+  /** Follows the app language (the Settings pick, else the browser's), so switching the app to Arabic gives Arabic names. English when we have no names in it. */
+  get personalNaming(): NamingStyle { return namingForLanguage(this.appWordsLang) ?? 'arabic' }
   /** Your names, from your browser's language (English unless it has names in it), not from where you are. */
   get naming(): NamingStyle { return this.prefs.namingOverride ?? this.personalNaming }
   /** The words used where you are (the masjid's signs). */
@@ -722,9 +723,22 @@ class AppStore {
     return at ? this.formatted(at) : null
   }
 
+  /**
+   * Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+   * A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+   */
+  hasStarted(p: Prayer, key: string, now = this.now()): boolean {
+    const today = this.dayKey(now)
+    if (key < today) return true
+    if (key > today) return false
+    const start = this.day(now)?.times[p]
+    return start == null || start <= now
+  }
+
   togglePrayed(p: Prayer, ms: number): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (!(this.prefs.prayedLog[key] ?? []).includes(p) && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -743,6 +757,7 @@ class AppStore {
   /** Tick or untick a prayer on a day inside the window (the month page's day sheet). */
   setPrayedKey(p: Prayer, key: string, on: boolean): void {
     if (!this.canEditDay(key)) return
+    if (on && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -765,6 +780,7 @@ class AppStore {
   setPrayed(p: Prayer, ms: number, at: number | null): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (at !== null && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const times = (prefs.prayedAt[key] ??= {})

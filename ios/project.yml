@@ -46,6 +46,7 @@ targets:
           - CFBundleURLName: com.prayertimesasia.app.masjid
             CFBundleURLSchemes:
               - prayertimesasia
+        NSFocusStatusUsageDescription: "Only if you say yes in Make sure you hear it. The app learns whether a Focus such as Work is on, so it can tell you why the azan was silent. It never learns which Focus, and nothing leaves your phone."
         NSAlarmKitUsageDescription: "Prayer Times Asia sets your Subuh wake-up alarm so it rings even in Silent mode."
         # Both reference build settings so release.yml can bump the build
         # number per run without editing this file.

@@ -358,7 +358,10 @@ final class AppModel {
     func syncAppLanguage() {
         if AppLanguage.shared.lang != appWordsLang { AppLanguage.shared.lang = appWordsLang }
     }
-    var personalNaming: NamingStyle { NamingStyle.personal() }
+    /// Prayer names when you have not picked any: they follow the app language
+    /// (your App words pick, else the phone's language), so switching the app
+    /// to Arabic gives Arabic names. English when we have no names in it.
+    var personalNaming: NamingStyle { NamingStyle.forLanguage(appWordsLang.rawValue) ?? .international }
     /// The words used where you are (the masjid's signs, the azan app locals use).
     var localNaming: NamingStyle { profile.naming }
 
@@ -584,12 +587,23 @@ final class AppModel {
         prefs.prayedLog[dayKey(date)]?.contains(prayer) ?? false
     }
 
+    /// Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+    /// A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+    func hasStarted(_ prayer: Prayer, onKey key: String, now: Date = .now) -> Bool {
+        let today = dayKey(now)
+        if key < today { return true }
+        if key > today { return false }
+        guard let start = day(containing: now)?.times[prayer] else { return true }
+        return start <= now
+    }
+
     /// Tap: ticked as prayed on time, or tap again to take the tick off (a made up tick goes too).
     func togglePrayed(_ prayer: Prayer, on date: Date) {
         let key = dayKey(date)
         guard canEditDay(key) else { return }
-        EventLog.record(.trackerTicked)
         var set = prefs.prayedLog[key] ?? []
+        guard set.contains(prayer) || hasStarted(prayer, onKey: key) else { return }
+        EventLog.record(.trackerTicked)
         var madeUp = prefs.madeUpLog[key] ?? []
         if set.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer) }
         store(set, madeUp, key)
@@ -600,6 +614,7 @@ final class AppModel {
         let key = dayKey(date)
         guard canEditDay(key) else { return }
         var set = prefs.prayedLog[key] ?? []
+        guard set.contains(prayer) || hasStarted(prayer, onKey: key) else { return }
         var madeUp = prefs.madeUpLog[key] ?? []
         if madeUp.contains(prayer) { set.remove(prayer); madeUp.remove(prayer) } else { set.insert(prayer); madeUp.insert(prayer) }
         store(set, madeUp, key)
@@ -687,6 +702,7 @@ final class AppModel {
     /// Tick or untick one prayer on a day in the window (the month page's day sheet). Made up keeps its own mark.
     func setPrayer(_ prayer: Prayer, onKey key: String, prayed: Bool, madeUp: Bool = false) {
         guard canEditDay(key) else { return }
+        if prayed && !hasStarted(prayer, onKey: key) { return }
         var set = prefs.prayedLog[key] ?? []
         var made = prefs.madeUpLog[key] ?? []
         if prayed { set.insert(prayer); if madeUp { made.insert(prayer) } else { made.remove(prayer) } }
@@ -985,14 +1001,33 @@ final class AppModel {
         scheduleNotifications()
     }
 
+    /// Adds ticks made on your other devices (through your own iCloud Keychain). Never removes any.
+    private func pullSharedTracker() {
+        let read = TrackerSync.read()
+        guard read.readable else { return }          // locked or unreadable: try again next time
+        defer { TrackerSync.markPulled() }
+        guard let found = read.record else { return }
+        let local = prefs.trackerRecord
+        // A full year already held here: older days from another device were woven into the rug already.
+        let shared = found.dropping(prayedBefore: prefs.prayedLog.count >= 399 ? prefs.prayedLog.keys.min() : nil,
+                                    sunnahBefore: prefs.sunnahLog.count >= 399 ? prefs.sunnahLog.keys.min() : nil)
+        let merged = local.merged(with: shared)
+        if merged != local { prefs.apply(merged) }
+    }
+
     func appBecameActive() {
+        pullSharedTracker()
         Task { await refreshNotificationStatus() }
         location.refresh()
         refreshOfficialTimetable()
         Task { await mosques.refreshIfStale() }
         Task {
             let h = hijri(of: .now)
+            // Around the evening the moon is looked for, look every 10 minutes (the card waits on the phone).
             await hijriCalendar.refreshIfStale(soon: (h.month == 8 || h.month == 9) && h.day >= 28)
+            #if !targetEnvironment(macCatalyst)
+            MoonFollow.sync(hijriCalendar.dataset)
+            #endif
         }
         scheduleNotifications()
         countOpen()
@@ -1034,7 +1069,7 @@ final class AppModel {
     func usageVisible(_ visible: Bool) {
         guard usageOn else { if !visible { UsageCounter.tallyStop() }; return }
         if visible {
-            UsageCounter.tallyStart(place: activePlace, settings: UsageCounter.settingsPayload(prefs, widgets: UsageCounter.widgetCount))
+            UsageCounter.tallyStart(place: activePlace, settings: UsageCounter.settingsPayload(prefs, widgets: UsageCounter.widgetCount, languageInUse: appWordsLang.rawValue))
             UsageCounter.refreshWidgetCount()
             usageScreen(selectedTab)
         } else {
@@ -1561,6 +1596,7 @@ final class AppModel {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         EventLog.clear()
         SettingsBackup.clear()
+        TrackerSync.clear()
         if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
         gpsPlace = nil
         prefs = Preferences()

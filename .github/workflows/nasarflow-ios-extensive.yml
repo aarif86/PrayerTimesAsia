@@ -23,7 +23,7 @@ on:
     inputs:
       runner:
         description: "Runner label"
-        default: "macrun-unit-17"
+        default: "macos-26"
       app_ref:
         description: "MultilingualWhisper branch or sha to test"
         default: "main"
@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 150
     env:
       RESULTS: ${{ github.workspace }}/results.md

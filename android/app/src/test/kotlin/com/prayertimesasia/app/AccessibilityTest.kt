@@ -57,7 +57,7 @@ class AccessibilityTest {
         if (fontScale != 1f) RuntimeEnvironment.setFontScale(fontScale)
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), demo.preferences(demo.now ?: night),
-            fixedNow = demo.now, sideEffects = false, locale = Locale("en", "AU"))
+            fixedNow = demo.now, sideEffects = false, localeOverride = Locale("en", "AU"))
         Demo.seed(s, demo)
         setup(s)
         compose.setContent { PrayerTimesRoot(s) }

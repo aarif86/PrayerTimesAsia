@@ -13,6 +13,7 @@ struct PrayerTimesAsiaWidgets: WidgetBundle {
         LockScreenWidget()
         #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
+        MoonLiveActivity()
         #endif
         #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {

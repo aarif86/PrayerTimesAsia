@@ -177,9 +177,11 @@ export function TrackerDaySheet({ dayKey }: { dayKey: string }) {
       <div class="glass card log-list">
         {OBLIGATORY.map((p) => {
           const on = s.prefs.prayedLog[dayKey]?.includes(p) ?? false
+          const started = s.hasStarted(p, dayKey)
           return (
-            <button type="button" class="log-item tracker-day-row" disabled={!open || excused} aria-pressed={on} onClick={() => s.setPrayedKey(p, dayKey, !on)}>
+            <button type="button" class="log-item tracker-day-row" disabled={!open || excused || (!on && !started)} aria-pressed={on} onClick={() => s.setPrayedKey(p, dayKey, !on)}>
               <b>{s.name(p, Date.now())}</b>
+              {!on && !started && open && <span class="caption secondary">{tr('tracker.notYet')}</span>}
               <span class="spacer" />
               {on ? <CircleCheck size={20} class="accent" /> : <span class="tracker-empty-tick" aria-hidden="true" />}
             </button>

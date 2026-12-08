@@ -6,6 +6,9 @@ name: Crash check
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   testflight-reports:
     runs-on: ubuntu-latest

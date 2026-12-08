@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: 'macrun-unit-17 = rented Mac (free). macos-26 = GitHub Mac (paid, about US$0.06 a minute)'
-        default: 'macrun-unit-17'
+        description: 'macos-26 = GitHub Mac (paid, about US$0.06 a minute). The rented Mac has expired.'
+        default: 'macos-26'
 
 concurrency:
   group: watch-${{ github.ref }}
@@ -19,7 +19,10 @@ concurrency:
 
 jobs:
   watch:
-    runs-on: ${{ inputs.runner || 'macrun-unit-17' }}
+    # Rented Macs expired 6 Dec 2026 and iPhone builds moved to Xcode Cloud. GitHub's Mac is paid,
+    # so this job runs only when started by hand (Actions > Run workflow).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     permissions:
       contents: write   # only to publish pictures to the `watch-screenshots` branch
     defaults:
