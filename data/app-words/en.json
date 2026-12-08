@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "Hari Raya is confirmed! Eid Mubarak",
   "moon.rayaBody": "Hari Raya is on {date}. Selamat Hari Raya. Takbir the night before.",
   "moon.ramadanAlert": "The first day of fasting is confirmed. Sahur the night before.",
-  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before."
+  "moon.rayaAlert": "Hari Raya is confirmed. Takbir the night before.",
+  "settings.groupPrayer": "Prayer",
+  "settings.groupThemes": "Themes",
+  "settings.groupTextLang": "Text and language",
+  "settings.groupWorship": "Ramadan and worship",
+  "settings.groupData": "Your data",
+  "settings.groupShareAbout": "Share and about",
+  "settings.footPrayer": "Where you are, how times are worked out, and when you hear them.",
+  "settings.footTextLang": "How the app reads on your phone.",
+  "settings.footWorship": "Ramadan help, your tracker and the daily hadith.",
+  "settings.footData": "You decide what stays on this phone.",
+  "settings.helpQuestions": "Help and questions",
+  "settings.sendNoteProblem": "Send a note or report a problem",
+  "settings.privacyStored": "Privacy and stored data"
 }

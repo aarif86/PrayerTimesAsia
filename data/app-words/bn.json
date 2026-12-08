@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "ঈদ নিশ্চিত হয়েছে! ঈদ মুবারক",
   "moon.rayaBody": "ঈদ {date}। ঈদ মুবারক। আগের রাতে তাকবীর।",
   "moon.ramadanAlert": "প্রথম রোজার দিন নিশ্চিত হয়েছে। আগের রাতে সেহরি।",
-  "moon.rayaAlert": "ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।"
+  "moon.rayaAlert": "ঈদ নিশ্চিত হয়েছে। আগের রাতে তাকবীর।",
+  "settings.groupPrayer": "নামাজ",
+  "settings.groupThemes": "থিম",
+  "settings.groupTextLang": "লেখা ও ভাষা",
+  "settings.groupWorship": "রমজান ও ইবাদত",
+  "settings.groupData": "আপনার তথ্য",
+  "settings.groupShareAbout": "শেয়ার ও পরিচিতি",
+  "settings.footPrayer": "আপনি কোথায় আছেন, সময় কীভাবে হিসাব হয়, আর কখন শুনবেন।",
+  "settings.footTextLang": "আপনার ফোনে অ্যাপ কেমন দেখায়।",
+  "settings.footWorship": "রমজানের সহায়তা, আপনার ট্র্যাকার ও প্রতিদিনের হাদিস।",
+  "settings.footData": "এই ফোনে কী থাকবে তা আপনিই ঠিক করেন।",
+  "settings.helpQuestions": "সহায়তা ও প্রশ্ন",
+  "settings.sendNoteProblem": "নোট পাঠান বা সমস্যা জানান",
+  "settings.privacyStored": "গোপনীয়তা ও জমানো তথ্য"
 }

@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "Hari Raya telah disahkan! Selamat Hari Raya",
   "moon.rayaBody": "Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.",
   "moon.ramadanAlert": "Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.",
-  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya."
+  "moon.rayaAlert": "Hari Raya telah disahkan. Takbir pada malam sebelumnya.",
+  "settings.groupPrayer": "Solat",
+  "settings.groupThemes": "Tema",
+  "settings.groupTextLang": "Teks dan bahasa",
+  "settings.groupWorship": "Ramadan dan ibadah",
+  "settings.groupData": "Data anda",
+  "settings.groupShareAbout": "Kongsi dan perihal",
+  "settings.footPrayer": "Tempat anda, cara waktu dikira, dan bila anda mendengarnya.",
+  "settings.footTextLang": "Cara aplikasi dipaparkan pada telefon anda.",
+  "settings.footWorship": "Bantuan Ramadan, penjejak anda dan hadis harian.",
+  "settings.footData": "Anda tentukan apa yang kekal pada telefon ini.",
+  "settings.helpQuestions": "Bantuan dan soalan lazim",
+  "settings.sendNoteProblem": "Hantar nota atau laporkan masalah",
+  "settings.privacyStored": "Privasi dan data tersimpan"
 }

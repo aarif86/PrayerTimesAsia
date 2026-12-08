@@ -2263,4 +2263,17 @@
     <string name="moon_rayaBody" formatted="false">L\'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d\'avant.</string>
     <string name="moon_ramadanAlert" formatted="false">Le premier jour de jeûne est confirmé. Souhour la nuit d\'avant.</string>
     <string name="moon_rayaAlert" formatted="false">L\'Aïd est confirmé. Takbir la nuit d\'avant.</string>
+    <string name="settings_groupPrayer" formatted="false">Prière</string>
+    <string name="settings_groupThemes" formatted="false">Thèmes</string>
+    <string name="settings_groupTextLang" formatted="false">Texte et langue</string>
+    <string name="settings_groupWorship" formatted="false">Ramadan et dévotion</string>
+    <string name="settings_groupData" formatted="false">Vos données</string>
+    <string name="settings_groupShareAbout" formatted="false">Partager et à propos</string>
+    <string name="settings_footPrayer" formatted="false">Où vous êtes, comment les heures sont calculées, et quand vous les entendez.</string>
+    <string name="settings_footTextLang" formatted="false">Comment l\'application s\'affiche sur votre téléphone.</string>
+    <string name="settings_footWorship" formatted="false">L\'aide du Ramadan, votre suivi et le hadith du jour.</string>
+    <string name="settings_footData" formatted="false">Vous décidez de ce qui reste sur ce téléphone.</string>
+    <string name="settings_helpQuestions" formatted="false">Aide et questions</string>
+    <string name="settings_sendNoteProblem" formatted="false">Nous écrire ou signaler un problème</string>
+    <string name="settings_privacyStored" formatted="false">Confidentialité et données gardées</string>
 </resources>

@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "Bayram kesinleşti! Bayramınız mübarek olsun",
   "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
   "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
-  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece."
+  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece.",
+  "settings.groupPrayer": "Namaz",
+  "settings.groupThemes": "Temalar",
+  "settings.groupTextLang": "Yazı ve dil",
+  "settings.groupWorship": "Ramazan ve ibadet",
+  "settings.groupData": "Verileriniz",
+  "settings.groupShareAbout": "Paylaş ve hakkında",
+  "settings.footPrayer": "Bulunduğunuz yer, vakitlerin nasıl hesaplandığı ve onları ne zaman duyacağınız.",
+  "settings.footTextLang": "Uygulamanın telefonunuzda nasıl göründüğü.",
+  "settings.footWorship": "Ramazan yardımı, takipçiniz ve günlük hadis.",
+  "settings.footData": "Bu telefonda ne kalacağına siz karar verirsiniz.",
+  "settings.helpQuestions": "Yardım ve sorular",
+  "settings.sendNoteProblem": "Not gönderin veya sorun bildirin",
+  "settings.privacyStored": "Gizlilik ve saklanan veriler"
 }

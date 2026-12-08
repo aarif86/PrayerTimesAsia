@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "تم تأكيد العيد! عيد مبارك",
   "moon.rayaBody": "العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.",
   "moon.ramadanAlert": "تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.",
-  "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة."
+  "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة.",
+  "settings.groupPrayer": "الصلاة",
+  "settings.groupThemes": "السمات",
+  "settings.groupTextLang": "النص واللغة",
+  "settings.groupWorship": "رمضان والعبادة",
+  "settings.groupData": "بياناتك",
+  "settings.groupShareAbout": "المشاركة والمعلومات",
+  "settings.footPrayer": "مكانك وطريقة حساب الأوقات ومتى تسمعها.",
+  "settings.footTextLang": "كيف يظهر التطبيق على هاتفك.",
+  "settings.footWorship": "مساعدة رمضان ومتتبعك والحديث اليومي.",
+  "settings.footData": "أنت تقرر ما يبقى على هذا الهاتف.",
+  "settings.helpQuestions": "المساعدة والأسئلة",
+  "settings.sendNoteProblem": "أرسل ملاحظة أو أبلغ عن مشكلة",
+  "settings.privacyStored": "الخصوصية والبيانات المخزنة"
 }

@@ -2260,5 +2260,18 @@
   "moon.rayaTitle": "عید کی تصدیق ہو گئی! عید مبارک",
   "moon.rayaBody": "عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔",
   "moon.ramadanAlert": "پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔",
-  "moon.rayaAlert": "عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔"
+  "moon.rayaAlert": "عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔",
+  "settings.groupPrayer": "نماز",
+  "settings.groupThemes": "تھیمز",
+  "settings.groupTextLang": "متن اور زبان",
+  "settings.groupWorship": "رمضان اور عبادت",
+  "settings.groupData": "آپ کا ڈیٹا",
+  "settings.groupShareAbout": "شیئر اور تعارف",
+  "settings.footPrayer": "آپ کہاں ہیں، اوقات کیسے نکالے جاتے ہیں، اور آپ انہیں کب سنتے ہیں۔",
+  "settings.footTextLang": "ایپ آپ کے فون پر کیسی دکھائی دیتی ہے۔",
+  "settings.footWorship": "رمضان کی مدد، آپ کا ٹریکر اور روزانہ حدیث۔",
+  "settings.footData": "آپ طے کرتے ہیں کہ اس فون پر کیا رہے۔",
+  "settings.helpQuestions": "مدد اور سوالات",
+  "settings.sendNoteProblem": "نوٹ بھیجیں یا مسئلہ بتائیں",
+  "settings.privacyStored": "رازداری اور محفوظ ڈیٹا"
 }
