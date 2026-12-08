@@ -563,9 +563,24 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
-                Stepper(value: $model.prefs.hijriAdjustment, in: -2...2) {
-                    LabeledContent(W("settings.hijriDate"),
-                                   value: model.prefs.hijriAdjustment == 0 ? W("settings.sameDay") : String(format: "%+d day", model.prefs.hijriAdjustment))
+                HStack {
+                    Text(W("settings.hijriDate"))
+                    Spacer()
+                    Text(model.prefs.hijriAdjustment == 0 ? W("settings.sameDay") : String(format: "%+d day", model.prefs.hijriAdjustment))
+                        .foregroundStyle(.secondary)
+                    // Plain light buttons so the control follows every look and both modes.
+                    Button { model.prefs.hijriAdjustment = max(-2, model.prefs.hijriAdjustment - 1) } label: {
+                        Image(systemName: "minus").frame(width: 28, height: 28)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.prefs.hijriAdjustment <= -2)
+                    .accessibilityLabel(W("settings.hijriDate") + " -1")
+                    Button { model.prefs.hijriAdjustment = min(2, model.prefs.hijriAdjustment + 1) } label: {
+                        Image(systemName: "plus").frame(width: 28, height: 28)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.prefs.hijriAdjustment >= 2)
+                    .accessibilityLabel(W("settings.hijriDate") + " +1")
                 }
             } header: {
                 Text(W("settings.dates"))
@@ -730,7 +745,7 @@ private struct LanguagePage: View {
 
 /// "Follow me when I travel": the switch, the "choose Always" help and the plain notice shown before
 /// iOS asks for Always location. It lives on the Location page, next to Musafir mode.
-private struct FollowTravelRows: View {
+struct FollowTravelRows: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     /// Plain notice shown before iOS asks for "Always" location.
