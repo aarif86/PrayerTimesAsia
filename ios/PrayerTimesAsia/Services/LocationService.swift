@@ -24,6 +24,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     var hasAlways: Bool { authorization == .authorizedAlways }
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var headingClients = 0
+    /// One extra fresh-fix request after a rough background fix, so it cannot loop.
+    @ObservationIgnored private var retryingRoughFix = false
 
     override init() {
         super.init()
@@ -90,7 +92,16 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         if latest.timestamp.timeIntervalSinceNow < -600 { return }
         // A rough cell tower guess can land across a border (Pasir Ris read as
         // Johor). Wait for a better one, unless the user chose approximate location.
-        if latest.horizontalAccuracy > 3000 && manager.accuracyAuthorization == .fullAccuracy { return }
+        if latest.horizontalAccuracy > 3000 && manager.accuracyAuthorization == .fullAccuracy {
+            // When iOS woke the app for a big move (Follow me when I travel), this may be the only
+            // signal it sends for a border crossing. Ask once for a better fix instead of losing it.
+            if following && !retryingRoughFix {
+                retryingRoughFix = true
+                manager.requestLocation()
+            }
+            return
+        }
+        retryingRoughFix = false
         location = latest
         if let onFix { Task { @MainActor in onFix(latest) } }
         // One good fix is enough for prayer times; stop to save battery.

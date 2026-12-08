@@ -110,6 +110,8 @@ final class AppModel {
     /// The country we were in before a background move, to tell if it changed.
     @ObservationIgnored private var countryBeforeBackgroundMove: String?
     @ObservationIgnored private var backgroundMovePending = false
+    @ObservationIgnored private var lastBackgroundFix: CLLocation?
+    @ObservationIgnored private var backgroundLookupRetried = false
 
     /// A fix that arrived while the app is closed or in the background. Works the place out
     /// as usual (which also rewrites alarms and widgets), then says hello in a new country.
@@ -117,6 +119,11 @@ final class AppModel {
         guard prefs.followTravel, prefs.useGPS, UIApplication.shared.applicationState != .active else { return }
         countryBeforeBackgroundMove = prefs.lastCountryCode
         backgroundMovePending = true
+        // A border can be about 1 km wide (Woodlands to Johor Bahru), so never skip this fix as
+        // "same place as before". Always work out the country.
+        forceNextFix = true
+        lastBackgroundFix = fix
+        backgroundLookupRetried = false
         handle(location: fix)
     }
 
@@ -1126,7 +1133,15 @@ final class AppModel {
             Task { @MainActor in
                 guard let self else { return }
                 self.isResolvingPlace = false
-                guard let mark = placemarks?.first else { return }
+                guard let mark = placemarks?.first else {
+                    // Weak roaming data can fail the name lookup. Try once more a few seconds later.
+                    if self.backgroundMovePending, !self.backgroundLookupRetried, let fix = self.lastBackgroundFix {
+                        self.backgroundLookupRetried = true
+                        try? await Task.sleep(for: .seconds(8))
+                        if self.backgroundMovePending { self.forceNextFix = true; self.handle(location: fix) }
+                    }
+                    return
+                }
                 let code = mark.isoCountryCode
                 let place = Place(
                     name: mark.subLocality ?? mark.locality ?? mark.administrativeArea ?? mark.country ?? "Current location",
