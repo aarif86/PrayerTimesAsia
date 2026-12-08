@@ -21,9 +21,6 @@ concurrency:
   group: asc-listing
   cancel-in-progress: false
 
-permissions:
-  contents: read   # read only. Nothing here writes to the repo.
-
 jobs:
   listing:
     runs-on: ubuntu-latest

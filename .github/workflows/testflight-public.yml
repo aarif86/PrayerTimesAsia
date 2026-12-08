@@ -20,6 +20,7 @@ permissions:
 jobs:
   public-link:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
