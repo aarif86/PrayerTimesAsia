@@ -1,0 +1,32 @@
+name: Create moon card channels
+
+# One time. Creates the Apple broadcast channels (one per authority) and prints their ids in the log.
+# Needs secrets APNS_KEY_ID, APNS_TEAM_ID, APNS_KEY_P8 and Broadcast switched on for the app.
+# Channel ids are not secret. Paste them into config/moon-watch.json "channels".
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorities:
+        description: "Names to create"
+        default: "MUIS JAKIM KEMENAG KHEU"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  channels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the channels
+        env:
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APNS_TEAM_ID }}
+          APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+          NAMES: ${{ github.event.inputs.authorities }}
+        run: |
+          pip install --quiet "httpx[http2]" pyjwt cryptography
+          python3 tools/moon_channels.py $NAMES
