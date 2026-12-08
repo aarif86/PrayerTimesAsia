@@ -110,13 +110,22 @@ final class AppModel {
     /// The country we were in before a background move, to tell if it changed.
     @ObservationIgnored private var countryBeforeBackgroundMove: String?
     @ObservationIgnored private var backgroundMovePending = false
+    @ObservationIgnored private var lastBackgroundFix: CLLocation?
+    @ObservationIgnored private var backgroundLookupRetried = false
 
     /// A fix that arrived while the app is closed or in the background. Works the place out
     /// as usual (which also rewrites alarms and widgets), then says hello in a new country.
     private func backgroundFix(_ fix: CLLocation) {
         guard prefs.followTravel, prefs.useGPS, UIApplication.shared.applicationState != .active else { return }
-        countryBeforeBackgroundMove = prefs.lastCountryCode
+        // Keep the first "before" country while a lookup is still pending (the phone's time zone
+        // guess may already have moved lastCountryCode on).
+        if !backgroundMovePending { countryBeforeBackgroundMove = prefs.lastCountryCode }
         backgroundMovePending = true
+        // A border can be about 1 km wide (Woodlands to Johor Bahru), so never skip this fix as
+        // "same place as before". Always work out the country.
+        forceNextFix = true
+        lastBackgroundFix = fix
+        backgroundLookupRetried = false
         handle(location: fix)
     }
 
@@ -1122,11 +1131,33 @@ final class AppModel {
 
         isResolvingPlace = true
         geocoder.cancelGeocode()
-        geocoder.reverseGeocodeLocation(newLocation) { [weak self] placemarks, _ in
+        geocoder.reverseGeocodeLocation(newLocation) { [weak self] placemarks, error in
             Task { @MainActor in
                 guard let self else { return }
                 self.isResolvingPlace = false
-                guard let mark = placemarks?.first else { return }
+                guard let mark = placemarks?.first else {
+                    // A newer lookup replaced this one. It will report for itself.
+                    if (error as? CLError)?.code == .geocodeCanceled { return }
+                    // Weak roaming data can fail the name lookup. Try once more a few seconds later,
+                    // only while iOS still lets the app run and the fix is fresh.
+                    if self.backgroundMovePending, let fix = self.lastBackgroundFix {
+                        if !self.backgroundLookupRetried, fix.timestamp.timeIntervalSinceNow > -120 {
+                            self.backgroundLookupRetried = true
+                            let task = UIApplication.shared.beginBackgroundTask(withName: "travel-lookup-retry")
+                            try? await Task.sleep(for: .seconds(8))
+                            if self.backgroundMovePending, UIApplication.shared.applicationState != .active {
+                                self.forceNextFix = true
+                                self.handle(location: fix)
+                            } else if UIApplication.shared.applicationState == .active {
+                                self.backgroundMovePending = false
+                            }
+                            if task != .invalid { UIApplication.shared.endBackgroundTask(task) }
+                        } else {
+                            self.backgroundMovePending = false
+                        }
+                    }
+                    return
+                }
                 let code = mark.isoCountryCode
                 let place = Place(
                     name: mark.subLocality ?? mark.locality ?? mark.administrativeArea ?? mark.country ?? "Current location",
