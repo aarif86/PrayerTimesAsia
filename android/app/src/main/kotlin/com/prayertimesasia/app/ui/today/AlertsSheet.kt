@@ -179,7 +179,8 @@ private fun AlertsMainList(state: AppState, go: (String?) -> Unit) {
     val p = state.prefs
     val context = LocalContext.current
     val offWord = tr(R.string.common_off)
-    fun count(n: Int) = if (n == 0) offWord else tr(R.string.alerts_doorOn, "n" to n)
+    val onWord = tr(R.string.alerts_doorOn)
+    fun count(n: Int) = if (n == 0) offWord else onWord.replace("{n}", n.toString())
     val on = Prayer.entries.count { p.alertMode(it) != AlertMode.OFF }
     val alarms = Prayer.entries.count { p.alertMode(it) == AlertMode.ALARM } + (if (p.sahurAlarm != null) 1 else 0)
     val reminders = EndReminder.PRAYERS.count { (p.endMinutes[it.raw] ?: 0) > 0 } + (if (p.awayReminder) 1 else 0) + (if (p.trackerEnabled && p.windowNudge) 1 else 0)
