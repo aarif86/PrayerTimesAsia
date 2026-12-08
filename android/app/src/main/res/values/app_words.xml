@@ -2329,6 +2329,7 @@
     <string name="settings_groupSource" formatted="false">Where your times come from</string>
     <string name="settings_groupWorkedOut" formatted="false">How they are worked out</string>
     <string name="settings_somethingWrong" formatted="false">Something looks wrong?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Something looks wrong? Tell us</string>
     <string name="masjid_helpMap" formatted="false">Help improve the map</string>
     <string name="masjid_fixMap" formatted="false">Fix this on the map</string>
     <string name="masjid_ourStory" formatted="false">Our story and Barakah Picks</string>

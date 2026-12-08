@@ -2300,7 +2300,7 @@
   "settings.footWorship": "مساعدة رمضان ومتتبعك والحديث اليومي.",
   "settings.footData": "أنت تقرر ما يبقى على هذا الهاتف.",
   "settings.helpQuestions": "المساعدة والأسئلة",
-  "settings.sendNoteProblem": "أرسل ملاحظة أو أبلغ عن مشكلة",
+  "settings.sendNoteProblem": "أخبرنا",
   "settings.privacyStored": "الخصوصية والبيانات المخزنة",
   "falak.tabTools": "أدوات",
   "falak.measureShadow": "قِس ظلي",
@@ -2327,6 +2327,7 @@
   "settings.groupSource": "من أين تأتي أوقاتك",
   "settings.groupWorkedOut": "كيف تُحسب",
   "settings.somethingWrong": "هل يبدو شيء خاطئًا؟",
+  "settings.looksWrongTellUs": "هل يبدو شيء خاطئًا؟ أخبرنا",
   "masjid.helpMap": "ساعد في تحسين الخريطة",
   "masjid.fixMap": "صحّح على الخريطة",
   "masjid.ourStory": "قصتنا وBarakah Picks"

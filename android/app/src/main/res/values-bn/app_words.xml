@@ -2302,7 +2302,7 @@
     <string name="settings_footWorship" formatted="false">রমজানের সহায়তা, আপনার ট্র্যাকার ও প্রতিদিনের হাদিস।</string>
     <string name="settings_footData" formatted="false">এই ফোনে কী থাকবে তা আপনিই ঠিক করেন।</string>
     <string name="settings_helpQuestions" formatted="false">সহায়তা ও প্রশ্ন</string>
-    <string name="settings_sendNoteProblem" formatted="false">নোট পাঠান বা সমস্যা জানান</string>
+    <string name="settings_sendNoteProblem" formatted="false">আমাদের জানান</string>
     <string name="settings_privacyStored" formatted="false">গোপনীয়তা ও জমানো তথ্য</string>
     <string name="falak_tabTools" formatted="false">টুলস</string>
     <string name="falak_measureShadow" formatted="false">আমার ছায়া মাপুন</string>
@@ -2329,6 +2329,7 @@
     <string name="settings_groupSource" formatted="false">আপনার সময় কোথা থেকে আসে</string>
     <string name="settings_groupWorkedOut" formatted="false">কীভাবে হিসাব করা হয়</string>
     <string name="settings_somethingWrong" formatted="false">কিছু ভুল মনে হচ্ছে?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">কিছু ভুল মনে হচ্ছে? আমাদের জানান</string>
     <string name="masjid_helpMap" formatted="false">মানচিত্র ভালো করতে সাহায্য করুন</string>
     <string name="masjid_fixMap" formatted="false">মানচিত্রে ঠিক করুন</string>
     <string name="masjid_ourStory" formatted="false">আমাদের গল্প ও Barakah Picks</string>

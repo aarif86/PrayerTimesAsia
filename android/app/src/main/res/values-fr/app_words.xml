@@ -2302,7 +2302,7 @@
     <string name="settings_footWorship" formatted="false">L\'aide du Ramadan, votre suivi et le hadith du jour.</string>
     <string name="settings_footData" formatted="false">Vous décidez de ce qui reste sur ce téléphone.</string>
     <string name="settings_helpQuestions" formatted="false">Aide et questions</string>
-    <string name="settings_sendNoteProblem" formatted="false">Nous écrire ou signaler un problème</string>
+    <string name="settings_sendNoteProblem" formatted="false">Dites-le-nous</string>
     <string name="settings_privacyStored" formatted="false">Confidentialité et données gardées</string>
     <string name="falak_tabTools" formatted="false">Outils</string>
     <string name="falak_measureShadow" formatted="false">Mesurer mon ombre</string>
@@ -2329,6 +2329,7 @@
     <string name="settings_groupSource" formatted="false">D’où viennent vos horaires</string>
     <string name="settings_groupWorkedOut" formatted="false">Comment ils sont calculés</string>
     <string name="settings_somethingWrong" formatted="false">Quelque chose semble faux ?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Quelque chose semble faux ? Dites-le-nous</string>
     <string name="masjid_helpMap" formatted="false">Aider à améliorer la carte</string>
     <string name="masjid_fixMap" formatted="false">Corriger sur la carte</string>
     <string name="masjid_ourStory" formatted="false">Notre histoire et Barakah Picks</string>

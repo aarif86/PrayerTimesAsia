@@ -2300,7 +2300,7 @@
   "settings.footWorship": "Ramazan yardımı, takipçiniz ve günlük hadis.",
   "settings.footData": "Bu telefonda ne kalacağına siz karar verirsiniz.",
   "settings.helpQuestions": "Yardım ve sorular",
-  "settings.sendNoteProblem": "Not gönderin veya sorun bildirin",
+  "settings.sendNoteProblem": "Bize söyleyin",
   "settings.privacyStored": "Gizlilik ve saklanan veriler",
   "falak.tabTools": "Araçlar",
   "falak.measureShadow": "Gölgemi ölç",
@@ -2327,6 +2327,7 @@
   "settings.groupSource": "Vakitleriniz nereden geliyor",
   "settings.groupWorkedOut": "Nasıl hesaplanıyor",
   "settings.somethingWrong": "Bir şey yanlış mı görünüyor?",
+  "settings.looksWrongTellUs": "Bir şey yanlış mı görünüyor? Bize söyleyin",
   "masjid.helpMap": "Haritanın gelişmesine yardım edin",
   "masjid.fixMap": "Haritada düzelt",
   "masjid.ourStory": "Hikâyemiz ve Barakah Picks"
