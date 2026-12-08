@@ -81,7 +81,7 @@ export function SettingsScreen() {
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.textTime'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'), fun: tr('settings.funReminders'),
-    move: tr('settings.movePhone'), privacy: tr('settings.privacy'), help: tr('settings.help'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
+    move: tr('settings.movePhone'), privacy: tr('settings.privacyStored'), help: tr('settings.helpQuestions'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
     <div class={`page settings v12s v12st st-${look}`}>
@@ -134,9 +134,9 @@ function LookStrip() {
     if (on && row.current) row.current.scrollLeft = Math.max(0, on.offsetLeft - 16)
   }, [])
   return (
-    <section class="look-strip" aria-label={tr('settings.lookFeel')}>
+    <section class="look-strip" aria-label={tr('settings.groupThemes')}>
       <div class="look-strip-head">
-        <h2 class="group-title">{tr('settings.lookFeel')}</h2>
+        <h2 class="group-title">{tr('settings.groupThemes')}</h2>
         <Segmented value={p.appearance} onChange={(v) => store.update((x) => { x.appearance = v as Appearance })}
           options={[{ value: 'system', label: tr('menu.auto') }, { value: 'light', label: tr('menu.light') }, { value: 'dark', label: tr('menu.dark') }]} />
       </div>
@@ -280,17 +280,14 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       <LookStrip />
       <AppCard onClick={() => go('about')} />
 
-      <Group>
-        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
-      </Group>
-
-      <Group>
+      <Group title={tr('settings.groupPrayer')} foot={tr('settings.footPrayer')}>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
         <NavItem icon={<Clock size={17} />} color="#2f9e8f" label={tr('settings.prayerTimes')} value={s.method.shortName} onClick={() => go('times')} />
         <NavItem icon={<AlarmClock size={17} />} color="#ff453a" label={tr('settings.alertsAlarms')} value={alertsSummary} onClick={() => openSheet({ kind: 'wakeup' })} />
+        <NavItem icon={<Sparkles size={17} />} color="#e0a526" label={tr('settings.funReminders')} value={funLabel(p.funReminders)} onClick={() => go('fun')} />
       </Group>
 
-      <Group>
+      <Group title={tr('settings.groupTextLang')} foot={tr('settings.footTextLang')}>
         <NavItem icon={<Type size={17} />} color="#bf5af2" label={tr('settings.textTime')} value={p.largeText ? tr('settings.biggerText') : ''} onClick={() => go('look')} />
         <NavItem icon={<Globe size={17} />} color="#0a84ff" label={tr('settings.language')} value={language} onClick={() => go('language')} />
         {appOffer && (
@@ -306,25 +303,26 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
 
       {isDesktopApp() && <DesktopGroup go={go} />}
 
-      <Group>
+      <Group title={tr('settings.groupWorship')} foot={tr('settings.footWorship')}>
         <NavItem icon={<MoonStar size={17} />} color="#3a3480" label={tr('settings.ramadan')}
           value={p.seasonPreview === 'off' ? tr('settings.ramadanStarts') : tr('settings.pretendOn')} onClick={() => go('ramadan')} />
         <NavItem icon={<CircleCheck size={17} />} color="#30d158" label={tr('settings.trackerOn')} value={onOff(p.trackerEnabled)} onClick={() => go('tracker')} />
         <NavItem icon={<BookOpen size={17} />} color="#a2845e" label={tr('settings.hadith')} value={onOff(p.showHadith || p.hadithInAlerts)} onClick={() => go('hadith')} />
-        <NavItem icon={<Sparkles size={17} />} color="#e0a526" label={tr('settings.funReminders')} value={funLabel(p.funReminders)} onClick={() => go('fun')} />
       </Group>
 
-      <Group>
+      <Group title={tr('settings.groupData')} foot={tr('settings.footData')}>
         <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
-        <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacy')} onClick={() => go('privacy')} />
-        <NavItem icon={<CircleHelp size={17} />} color="#ff9f0a" label={tr('settings.help')} onClick={() => go('help')} />
-        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.reportProblem')} onClick={() => openSheet({ kind: 'feedback', about: 'broke' })} />
+        <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacyStored')} onClick={() => go('privacy')} />
       </Group>
 
-      <Group id="makers">
+      <Group title={tr('settings.help')} foot={tr('helpfix.footer')}>
+        <NavItem icon={<CircleHelp size={17} />} color="#ff9f0a" label={tr('settings.helpQuestions')} onClick={() => go('help')} />
+        <NavItem icon={<Wrench size={17} />} color="#ff453a" label={tr('settings.sendNoteProblem')} onClick={() => openSheet({ kind: 'feedback' })} />
+      </Group>
+
+      <Group id="makers" title={tr('settings.groupShareAbout')}>
         <NavItem icon={<Share2 size={17} />} color="#30d158" label={tr('settings.share')} onClick={() => void share()} />
         <NavItem icon={<Star size={17} />} color="#ffb800" label={tr('settings.rateApp')} onClick={() => openSheet({ kind: 'review' })} />
-        <NavItem icon={<Mail size={17} />} color="#0a84ff" label={tr('settings.sendUsNote')} onClick={() => openSheet({ kind: 'feedback' })} />
         <NavItem icon={<Gift size={17} />} color="#e0634f" label={PICKS_NAME} value={onOff(p.showOffers)} onClick={() => go('picks')} />
         <NavItem icon={<Info size={17} />} color="#8e8e93" label={tr('settings.aboutCredits')} onClick={() => go('about')} />
       </Group>

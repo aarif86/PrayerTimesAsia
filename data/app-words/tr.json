@@ -2288,5 +2288,18 @@
   "alerts.doorQuiet": "Sessiz ve Odak",
   "alerts.doorQuietSub": "Odak, sadece titreşim, sessiz saatler",
   "alerts.doorOn": "{n} açık",
-  "alerts.doorQuietAndroidSub": "Sadece titreşim ve sessiz saatler"
+  "alerts.doorQuietAndroidSub": "Sadece titreşim ve sessiz saatler",
+  "settings.groupPrayer": "Namaz",
+  "settings.groupThemes": "Temalar",
+  "settings.groupTextLang": "Yazı ve dil",
+  "settings.groupWorship": "Ramazan ve ibadet",
+  "settings.groupData": "Verileriniz",
+  "settings.groupShareAbout": "Paylaş ve hakkında",
+  "settings.footPrayer": "Bulunduğunuz yer, vakitlerin nasıl hesaplandığı ve onları ne zaman duyacağınız.",
+  "settings.footTextLang": "Uygulamanın telefonunuzda nasıl göründüğü.",
+  "settings.footWorship": "Ramazan yardımı, takipçiniz ve günlük hadis.",
+  "settings.footData": "Bu telefonda ne kalacağına siz karar verirsiniz.",
+  "settings.helpQuestions": "Yardım ve sorular",
+  "settings.sendNoteProblem": "Not gönderin veya sorun bildirin",
+  "settings.privacyStored": "Gizlilik ve saklanan veriler"
 }

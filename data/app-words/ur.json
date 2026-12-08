@@ -2288,5 +2288,18 @@
   "alerts.doorQuiet": "خاموشی اور فوکس",
   "alerts.doorQuietSub": "فوکس، صرف تھرتھراہٹ، خاموش اوقات",
   "alerts.doorOn": "{n} چالو",
-  "alerts.doorQuietAndroidSub": "صرف تھرتھراہٹ اور خاموش اوقات"
+  "alerts.doorQuietAndroidSub": "صرف تھرتھراہٹ اور خاموش اوقات",
+  "settings.groupPrayer": "نماز",
+  "settings.groupThemes": "تھیمز",
+  "settings.groupTextLang": "متن اور زبان",
+  "settings.groupWorship": "رمضان اور عبادت",
+  "settings.groupData": "آپ کا ڈیٹا",
+  "settings.groupShareAbout": "شیئر اور تعارف",
+  "settings.footPrayer": "آپ کہاں ہیں، اوقات کیسے نکالے جاتے ہیں، اور آپ انہیں کب سنتے ہیں۔",
+  "settings.footTextLang": "ایپ آپ کے فون پر کیسی دکھائی دیتی ہے۔",
+  "settings.footWorship": "رمضان کی مدد، آپ کا ٹریکر اور روزانہ حدیث۔",
+  "settings.footData": "آپ طے کرتے ہیں کہ اس فون پر کیا رہے۔",
+  "settings.helpQuestions": "مدد اور سوالات",
+  "settings.sendNoteProblem": "نوٹ بھیجیں یا مسئلہ بتائیں",
+  "settings.privacyStored": "رازداری اور محفوظ ڈیٹا"
 }

@@ -2291,4 +2291,17 @@
     <string name="alerts_doorQuietSub" formatted="false">فوکس، صرف تھرتھراہٹ، خاموش اوقات</string>
     <string name="alerts_doorOn" formatted="false">{n} چالو</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">صرف تھرتھراہٹ اور خاموش اوقات</string>
+    <string name="settings_groupPrayer" formatted="false">نماز</string>
+    <string name="settings_groupThemes" formatted="false">تھیمز</string>
+    <string name="settings_groupTextLang" formatted="false">متن اور زبان</string>
+    <string name="settings_groupWorship" formatted="false">رمضان اور عبادت</string>
+    <string name="settings_groupData" formatted="false">آپ کا ڈیٹا</string>
+    <string name="settings_groupShareAbout" formatted="false">شیئر اور تعارف</string>
+    <string name="settings_footPrayer" formatted="false">آپ کہاں ہیں، اوقات کیسے نکالے جاتے ہیں، اور آپ انہیں کب سنتے ہیں۔</string>
+    <string name="settings_footTextLang" formatted="false">ایپ آپ کے فون پر کیسی دکھائی دیتی ہے۔</string>
+    <string name="settings_footWorship" formatted="false">رمضان کی مدد، آپ کا ٹریکر اور روزانہ حدیث۔</string>
+    <string name="settings_footData" formatted="false">آپ طے کرتے ہیں کہ اس فون پر کیا رہے۔</string>
+    <string name="settings_helpQuestions" formatted="false">مدد اور سوالات</string>
+    <string name="settings_sendNoteProblem" formatted="false">نوٹ بھیجیں یا مسئلہ بتائیں</string>
+    <string name="settings_privacyStored" formatted="false">رازداری اور محفوظ ڈیٹا</string>
 </resources>

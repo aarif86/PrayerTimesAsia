@@ -2291,4 +2291,17 @@
     <string name="alerts_doorQuietSub" formatted="false">Focus, Buzz only, Quiet hours</string>
     <string name="alerts_doorOn" formatted="false">{n} on</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">Buzz only and quiet hours</string>
+    <string name="settings_groupPrayer" formatted="false">Prayer</string>
+    <string name="settings_groupThemes" formatted="false">Themes</string>
+    <string name="settings_groupTextLang" formatted="false">Text and language</string>
+    <string name="settings_groupWorship" formatted="false">Ramadan and worship</string>
+    <string name="settings_groupData" formatted="false">Your data</string>
+    <string name="settings_groupShareAbout" formatted="false">Share and about</string>
+    <string name="settings_footPrayer" formatted="false">Where you are, how times are worked out, and when you hear them.</string>
+    <string name="settings_footTextLang" formatted="false">How the app reads on your phone.</string>
+    <string name="settings_footWorship" formatted="false">Ramadan help, your tracker and the daily hadith.</string>
+    <string name="settings_footData" formatted="false">You decide what stays on this phone.</string>
+    <string name="settings_helpQuestions" formatted="false">Help and questions</string>
+    <string name="settings_sendNoteProblem" formatted="false">Send a note or report a problem</string>
+    <string name="settings_privacyStored" formatted="false">Privacy and stored data</string>
 </resources>

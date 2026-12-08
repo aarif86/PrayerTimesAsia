@@ -2288,5 +2288,18 @@
   "alerts.doorQuiet": "Quiet and Focus",
   "alerts.doorQuietSub": "Focus, Buzz only, Quiet hours",
   "alerts.doorOn": "{n} on",
-  "alerts.doorQuietAndroidSub": "Buzz only and quiet hours"
+  "alerts.doorQuietAndroidSub": "Buzz only and quiet hours",
+  "settings.groupPrayer": "Prayer",
+  "settings.groupThemes": "Themes",
+  "settings.groupTextLang": "Text and language",
+  "settings.groupWorship": "Ramadan and worship",
+  "settings.groupData": "Your data",
+  "settings.groupShareAbout": "Share and about",
+  "settings.footPrayer": "Where you are, how times are worked out, and when you hear them.",
+  "settings.footTextLang": "How the app reads on your phone.",
+  "settings.footWorship": "Ramadan help, your tracker and the daily hadith.",
+  "settings.footData": "You decide what stays on this phone.",
+  "settings.helpQuestions": "Help and questions",
+  "settings.sendNoteProblem": "Send a note or report a problem",
+  "settings.privacyStored": "Privacy and stored data"
 }

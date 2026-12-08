@@ -1,20 +1,9 @@
 import SwiftUI
 
-/// Settings › Help us fix things. Two pages, nothing sent by itself:
+/// Problem report and what is stored on this phone. Two pages, nothing sent by itself:
 /// a problem report the person reads first, and what is stored on this phone.
-struct HelpFixRows: View {
-    var body: some View {
-        NavigationLink { ProblemReportPage() } label: {
-            SettingsRow(W("helpfix.report.title"), icon: "doc.text.magnifyingglass", slot: 6, color: .red)
-        }
-        NavigationLink { StoredDataPage() } label: {
-            SettingsRow(W("helpfix.stored.title"), icon: "internaldrive.fill", slot: 7, color: .gray)
-        }
-    }
-}
-
 /// Everything a report would hold, shown first. Sent only when the person taps.
-private struct ProblemReportPage: View {
+struct ProblemReportPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
 
@@ -51,7 +40,7 @@ private struct ProblemReportPage: View {
 }
 
 /// What lives on this phone, with a copy the person can keep and a way to clear it.
-private struct StoredDataPage: View {
+struct StoredDataPage: View {
     @Environment(AppModel.self) private var model
     @State private var copy: URL?
     @State private var askClear = false

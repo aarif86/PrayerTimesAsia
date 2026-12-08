@@ -2291,4 +2291,17 @@
     <string name="alerts_doorQuietSub" formatted="false">Concentration, vibreur seulement, heures calmes</string>
     <string name="alerts_doorOn" formatted="false">{n} activé</string>
     <string name="alerts_doorQuietAndroidSub" formatted="false">Vibreur seulement et heures calmes</string>
+    <string name="settings_groupPrayer" formatted="false">Prière</string>
+    <string name="settings_groupThemes" formatted="false">Thèmes</string>
+    <string name="settings_groupTextLang" formatted="false">Texte et langue</string>
+    <string name="settings_groupWorship" formatted="false">Ramadan et dévotion</string>
+    <string name="settings_groupData" formatted="false">Vos données</string>
+    <string name="settings_groupShareAbout" formatted="false">Partager et à propos</string>
+    <string name="settings_footPrayer" formatted="false">Où vous êtes, comment les heures sont calculées, et quand vous les entendez.</string>
+    <string name="settings_footTextLang" formatted="false">Comment l\'application s\'affiche sur votre téléphone.</string>
+    <string name="settings_footWorship" formatted="false">L\'aide du Ramadan, votre suivi et le hadith du jour.</string>
+    <string name="settings_footData" formatted="false">Vous décidez de ce qui reste sur ce téléphone.</string>
+    <string name="settings_helpQuestions" formatted="false">Aide et questions</string>
+    <string name="settings_sendNoteProblem" formatted="false">Nous écrire ou signaler un problème</string>
+    <string name="settings_privacyStored" formatted="false">Confidentialité et données gardées</string>
 </resources>
