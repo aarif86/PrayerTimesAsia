@@ -365,17 +365,23 @@ final class CameraFeed {
     private func run() {
         guard wanted else { return }
         authorized = true
-        if !configured {
-            session.beginConfiguration()
-            if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-               let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) {
-                session.addInput(input)
-            }
-            session.commitConfiguration()
-            configured = true
-        }
+        // Building the camera input and starting the session can block for a
+        // few seconds the first time, so it all happens on the camera queue.
+        // On the main thread it froze the whole screen (the close button too).
         let s = session
-        queue.async { s.startRunning() }
+        let needsSetup = !configured
+        configured = true
+        queue.async {
+            if needsSetup {
+                s.beginConfiguration()
+                if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+                   let input = try? AVCaptureDeviceInput(device: device), s.canAddInput(input) {
+                    s.addInput(input)
+                }
+                s.commitConfiguration()
+            }
+            s.startRunning()
+        }
     }
 
     func stop() {
