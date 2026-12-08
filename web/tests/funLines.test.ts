@@ -89,7 +89,7 @@ describe('fun prayer reminders', () => {
     expect(funLine('surprise', 'en', 'isha', false, true, 9, 2027, 2, 16, 'Isyak')).toBe('Warm hearts and a full plate. Isyak time, it is not late.')
     expect(funLine('rhyme', 'en', 'asr', false, false, 1, 2026, 12, 7, 'Asar')).toBe('Light is leaving, day is thin. Asar time, a calm within.')
     expect(funLine('sun', 'en', 'isha', false, false, 1, 2027, 1, 1, 'Isyak')).toBe('Moon here. Sweet dreams soon. Isyak is open.')
-    expect(funLine('surprise', 'en', 'asr', false, false, 1, 2026, 12, 8, 'Asar')).toBe('أهلا. Hello, golden light. Asar is open.')
+    expect(funLine('surprise', 'en', 'asr', false, false, 1, 2026, 12, 8, 'Asar')).toBe('\u200eأهلا · Hello, golden light. Asar is open.')
     expect(funLine('surprise', 'en', 'isha', false, false, 1, 2026, 12, 9, 'Isyak')).toBe('Quiet hour and a dimming light. Isyak time, then say goodnight.')
   })
 })
