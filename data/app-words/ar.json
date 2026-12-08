@@ -2260,5 +2260,19 @@
   "moon.rayaTitle": "تم تأكيد العيد! عيد مبارك",
   "moon.rayaBody": "العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.",
   "moon.ramadanAlert": "تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.",
-  "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة."
+  "moon.rayaAlert": "تم تأكيد العيد. التكبير في الليلة السابقة.",
+  "alerts.doorAlerts": "التنبيهات",
+  "alerts.doorAlertsSub": "اضبط لكل الصلوات ثم لكل صلاة",
+  "alerts.doorAzan": "الأذان",
+  "alerts.doorAzanSub": "الصوت، تشغيل الأذان، أذانك الخاص",
+  "alerts.doorAlarms": "المنبهات",
+  "alerts.doorAlarmsSub": "قائمة المنبهات وصوت المنبه",
+  "alerts.doorReminders": "التذكيرات",
+  "alerts.doorRemindersSub": "قبل خروج الوقت، تنبيه لطيف، عند البعد عن البيت",
+  "alerts.doorRamadan": "رمضان والصيام",
+  "alerts.doorRamadanSub": "السحور، الإمساك، الإفطار، القيام",
+  "alerts.doorQuiet": "الهدوء والتركيز",
+  "alerts.doorQuietSub": "التركيز، اهتزاز فقط، ساعات الهدوء",
+  "alerts.doorOn": "{n} مفعّل",
+  "alerts.doorQuietAndroidSub": "اهتزاز فقط وساعات الهدوء"
 }

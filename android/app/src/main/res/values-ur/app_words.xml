@@ -2263,4 +2263,18 @@
     <string name="moon_rayaBody" formatted="false">عید {date} کو ہے۔ عید مبارک۔ تکبیر پچھلی رات۔</string>
     <string name="moon_ramadanAlert" formatted="false">پہلے روزے کی تصدیق ہو گئی۔ سحری پچھلی رات۔</string>
     <string name="moon_rayaAlert" formatted="false">عید کی تصدیق ہو گئی۔ تکبیر پچھلی رات۔</string>
+    <string name="alerts_doorAlerts" formatted="false">الرٹس</string>
+    <string name="alerts_doorAlertsSub" formatted="false">تمام نمازوں کے لیے طے کریں، پھر ہر نماز</string>
+    <string name="alerts_doorAzan" formatted="false">اذان</string>
+    <string name="alerts_doorAzanSub" formatted="false">آواز، اذان چلانا، آپ کی اپنی اذان</string>
+    <string name="alerts_doorAlarms" formatted="false">الارم</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">الارم کی فہرست اور الارم کی آواز</string>
+    <string name="alerts_doorReminders" formatted="false">یاد دہانیاں</string>
+    <string name="alerts_doorRemindersSub" formatted="false">وقت ختم ہونے سے پہلے، نرم یاد دہانی، گھر سے باہر ہوں تو</string>
+    <string name="alerts_doorRamadan" formatted="false">رمضان اور روزہ</string>
+    <string name="alerts_doorRamadanSub" formatted="false">سحری، امساک، افطار، قیام</string>
+    <string name="alerts_doorQuiet" formatted="false">خاموشی اور فوکس</string>
+    <string name="alerts_doorQuietSub" formatted="false">فوکس، صرف تھرتھراہٹ، خاموش اوقات</string>
+    <string name="alerts_doorOn" formatted="false">{n} چالو</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">صرف تھرتھراہٹ اور خاموش اوقات</string>
 </resources>

@@ -2260,5 +2260,19 @@
   "moon.rayaTitle": "Bayram kesinleşti! Bayramınız mübarek olsun",
   "moon.rayaBody": "Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.",
   "moon.ramadanAlert": "İlk oruç günü kesinleşti. Sahur bir önceki gece.",
-  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece."
+  "moon.rayaAlert": "Bayram kesinleşti. Tekbir bir önceki gece.",
+  "alerts.doorAlerts": "Bildirimler",
+  "alerts.doorAlertsSub": "Tüm namazlar için ayarla, sonra her namaz",
+  "alerts.doorAzan": "Ezan",
+  "alerts.doorAzanSub": "Ses, ezanı çal, kendi ezanınız",
+  "alerts.doorAlarms": "Alarmlar",
+  "alerts.doorAlarmsSub": "Alarm listesi ve alarm sesi",
+  "alerts.doorReminders": "Hatırlatıcılar",
+  "alerts.doorRemindersSub": "Vakit çıkmadan önce, hatırlatma, evden uzaktayken",
+  "alerts.doorRamadan": "Ramazan ve oruç",
+  "alerts.doorRamadanSub": "Sahur, İmsak, İftar, Kıyam",
+  "alerts.doorQuiet": "Sessiz ve Odak",
+  "alerts.doorQuietSub": "Odak, sadece titreşim, sessiz saatler",
+  "alerts.doorOn": "{n} açık",
+  "alerts.doorQuietAndroidSub": "Sadece titreşim ve sessiz saatler"
 }

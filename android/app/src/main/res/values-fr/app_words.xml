@@ -2263,4 +2263,18 @@
     <string name="moon_rayaBody" formatted="false">L\'Aïd est le {date}. Aïd Moubarak. Takbir la nuit d\'avant.</string>
     <string name="moon_ramadanAlert" formatted="false">Le premier jour de jeûne est confirmé. Souhour la nuit d\'avant.</string>
     <string name="moon_rayaAlert" formatted="false">L\'Aïd est confirmé. Takbir la nuit d\'avant.</string>
+    <string name="alerts_doorAlerts" formatted="false">Alertes</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Régler pour toutes les prières, puis chaque prière</string>
+    <string name="alerts_doorAzan" formatted="false">Adhan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Voix, jouer l\'adhan, votre propre adhan</string>
+    <string name="alerts_doorAlarms" formatted="false">Réveils</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Liste des réveils et son du réveil</string>
+    <string name="alerts_doorReminders" formatted="false">Rappels</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Avant la fin du temps, petit rappel, loin de chez soi</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan et jeûne</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Silence et Concentration</string>
+    <string name="alerts_doorQuietSub" formatted="false">Concentration, vibreur seulement, heures calmes</string>
+    <string name="alerts_doorOn" formatted="false">{n} activé</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Vibreur seulement et heures calmes</string>
 </resources>
