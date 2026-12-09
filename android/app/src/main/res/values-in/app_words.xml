@@ -2378,4 +2378,52 @@
     <string name="masjid_helpMap" formatted="false">Bantu perbaiki peta</string>
     <string name="masjid_fixMap" formatted="false">Perbaiki di peta</string>
     <string name="masjid_ourStory" formatted="false">Kisah kami dan Barakah Picks</string>
+    <string name="journey_sectionPlan" formatted="false">Rencana Anda hari ini</string>
+    <string name="journey_sectionSetup" formatted="false">Pengaturan Anda</string>
+    <string name="journey_sectionSetupSub" formatted="false">Rumah dan jarak menentukan kapan Anda dianggap musafir</string>
+    <string name="journey_sectionTrips" formatted="false">Perjalanan Anda</string>
+    <string name="journey_sectionTripsSub" formatted="false">Setiap negara tempat Anda salat</string>
+    <string name="journey_straightLine" formatted="false">Kami mengukur dalam garis lurus. Jika Anda dekat dengan batas, periksa jarak lewat jalan dengan otoritas agama setempat Anda.</string>
+    <string name="journey_stayTitle" formatted="false">Berapa lama Anda akan tinggal di sini</string>
+    <string name="journey_stayShort" formatted="false">{max} hari atau kurang</string>
+    <string name="journey_stayLong" formatted="false">Lebih dari {max} hari</string>
+    <string name="journey_stayHelp" formatted="false">Pilih ini jika Anda tahu rencana Anda. Jika Anda akan tinggal lebih lama, keringanan musafir berakhir di sini dan Anda salat secara penuh. Hari tiba dan hari berangkat tidak dihitung.</string>
+    <string name="journey_settledChosen" formatted="false">Anda bilang akan tinggal lebih dari {max} hari, jadi salatlah secara penuh. Anda dapat mengubahnya kapan saja.</string>
+    <string name="journey_arrivalDayIn" formatted="false">Hari tiba di {place}</string>
+    <string name="journey_dayOfIn" formatted="false">Hari {n} dari {max} di {place}</string>
+    <string name="journey_leavingDayIn" formatted="false">Hari berangkat dari {place}</string>
+    <string name="journey_endsAfter" formatted="false">Keringanan musafir berakhir setelah {date}. Setelah itu salatlah secara penuh.</string>
+    <string name="journey_musafirOffTitle" formatted="false">Mode musafir mati</string>
+    <string name="journey_musafirOffBody" formatted="false">Nyalakan dan kami tunjukkan bantuan jamak dan qasar untuk setiap salat saat Anda jauh dari rumah.</string>
+    <string name="journey_musafirOffButton" formatted="false">Nyalakan mode musafir</string>
+    <string name="journey_alertShortenJoin" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.</string>
+    <string name="journey_alertShorten" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat.</string>
+    <string name="journey_alertAsrJoined" formatted="false">Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.</string>
+    <string name="journey_trackerTitle" formatted="false">Anda sedang bepergian</string>
+    <string name="journey_trackerBody" formatted="false">Centang setiap salat seperti biasa. Salat yang dijamak dihitung tepat waktu.</string>
+    <string name="journey_homeAgainTitle" formatted="false">Selamat pulang</string>
+    <string name="journey_homeAgainBody" formatted="false">Anda sudah kembali dalam jarak {km} km dari rumah. Salatlah secara penuh lagi. Ikuti otoritas agama setempat Anda.</string>
+    <string name="journey_demoTitle" formatted="false">Baru di sini? Lihat perjalanan contoh</string>
+    <string name="journey_demoSub" formatted="false">Singapura ke Johor Bahru ke Kuala Lumpur, langkah demi langkah</string>
+    <string name="journey_demoNavTitle" formatted="false">Perjalanan contoh</string>
+    <string name="journey_demoBannerTitle" formatted="false">Hanya contoh</string>
+    <string name="journey_demoBannerSub" formatted="false">Perjalanan pura-pura. Tidak ada data asli Anda di sini.</string>
+    <string name="journey_demoStep" formatted="false">Langkah {n} dari {max}. {label}</string>
+    <string name="journey_demoLabel1" formatted="false">Di rumah</string>
+    <string name="journey_demoLabel2" formatted="false">Melintasi perbatasan</string>
+    <string name="journey_demoLabel3" formatted="false">Perjalanan lebih jauh</string>
+    <string name="journey_demoLabel4" formatted="false">Pengingat</string>
+    <string name="journey_demoLabel5" formatted="false">Pelacak</string>
+    <string name="journey_demoNext" formatted="false">Langkah berikutnya</string>
+    <string name="journey_demoFinish" formatted="false">Selesai contoh</string>
+    <string name="journey_demoBack" formatted="false">Kembali</string>
+    <string name="journey_demoNotice" formatted="false">Perhatikan</string>
+    <string name="journey_demoTip1" formatted="false">Rumah diatur di Singapura. Mode musafir menyala, jadi aplikasi memantau perbatasan atau perjalanan jauh.</string>
+    <string name="journey_demoTip2" formatted="false">Anda melintasi perbatasan, jadi pengingat Selamat datang sampai kepada Anda dan waktu Anda kini mengikuti Johor Bahru. Lokasinya dekat dari rumah, jadi belum ada qasar atau jamak.</string>
+    <string name="journey_demoTip3" formatted="false">Kuala Lumpur cukup jauh dari rumah, jadi setiap salat menunjukkan apa yang diqasar dan apa yang boleh dijamak. Hari tiba dan hari berangkat tidak dihitung. Ikuti otoritas agama setempat Anda.</string>
+    <string name="journey_demoAlertZohor" formatted="false">Zuhur dimulai pukul 1.13 pm. Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan Asar.</string>
+    <string name="journey_demoAlertAsar" formatted="false">Asar dimulai pukul 4.35 pm. Jika Anda sudah menjamaknya dengan Zuhur, Anda sudah selesai.</string>
+    <string name="journey_demoTip4" formatted="false">Satu-satunya perubahan ialah satu baris pendek pada pengingat Zuhur, Asar dan Isya saat Anda bepergian. Subuh dan Magrib tetap sama.</string>
+    <string name="journey_demoTrackerLine" formatted="false">Salat Zuhur dan Asar bersama pukul 1.20 pm. Centang keduanya, dan keduanya dihitung tepat waktu.</string>
+    <string name="journey_demoTip5" formatted="false">Musafir diperbolehkan menjamak, jadi tidak pernah ditampilkan sebagai ganti atau terlewat.</string>
 </resources>

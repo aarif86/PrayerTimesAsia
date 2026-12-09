@@ -27,6 +27,7 @@ struct TrackerView: View {
         NavigationStack {
             List {
                 Section {
+                    if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true { travellingNote }
                     today
                     if let y = catchUp { catchUpRow(y) }
                     madeUpRows
@@ -73,6 +74,18 @@ struct TrackerView: View {
     }
 
     // MARK: Today
+
+    /// Only while someone is a traveller: tick as usual, joined prayers count as on time.
+    private var travellingNote: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "suitcase.rolling.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(W("journey.trackerTitle")).font(.subheadline.weight(.semibold))
+                Text(W("journey.trackerBody")).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
 
     private var todayPrayed: Int { model.trackerDay(model.dayKey(.now)).prayed }
 
