@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,6 +77,8 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
     val now = state.now
     val status = r.musafirStatus(now)
     var pickingHome by remember { mutableStateOf(false) }
+    var showingFlight by remember { mutableStateOf(false) }
+    if (showingFlight) FlightSheet(state) { showingFlight = false }
     if (pickingHome) AppSheet(onDismiss = { pickingHome = false }) { PlacesSheetContent(state, forHome = true) { pickingHome = false } }
     Box(Modifier.fillMaxSize()) {
         LivingSkyBackground(state.skyNow)
@@ -159,6 +162,14 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                         Window(state, Prayer.MAGHRIB, Prayer.ISHA, today.time(Prayer.MAGHRIB), tomorrow.time(Prayer.FAJR))
                         Text("Jamak taqdim means praying both in the first prayer's time. Jamak ta'khir means praying both in the second prayer's time. ${Prayer.FAJR.name(r.naming)} is never joined.",
                             style = Txt.footnote, color = Palette.primary.copy(alpha = 0.85f))
+                    }
+                }
+            }
+            GlassCard {
+                Row(Modifier.fillMaxWidth().clickable { showingFlight = true }, verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(tr(R.string.flight_open), style = Txt.headline, color = Palette.primary)
+                        Text(tr(R.string.flight_openSub), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
                     }
                 }
             }
