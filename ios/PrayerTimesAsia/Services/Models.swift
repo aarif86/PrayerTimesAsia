@@ -384,6 +384,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var shareLastPromptAt: TimeInterval = 0
     /// "Share suggestions" in Settings. Off stops the card, the Share my rug button stays.
     var shareSuggestions = true
+    /// "Not for me? Hide rest days": hides every haid and nifas rest day control. Off by default, never asked.
+    var restDaysHidden = false
     /// The headline and question used on the last share, so the next one differs ("2-3").
     var shareLastPair: String?
     /// The share card on the Prayer screen right now, so it stays until the person answers it.
@@ -611,6 +613,7 @@ struct Preferences: Codable, Equatable, Sendable {
         shareBaselined = v(.shareBaselined, d.shareBaselined)
         shareLastPromptAt = v(.shareLastPromptAt, d.shareLastPromptAt)
         shareSuggestions = v(.shareSuggestions, d.shareSuggestions)
+        restDaysHidden = v(.restDaysHidden, d.restDaysHidden)
         shareLastPair = v(.shareLastPair, d.shareLastPair)
         shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)

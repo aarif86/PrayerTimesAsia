@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">Terlupa tanda? Ketik mana-mana hari.</string>
     <string name="tracker_myRugs" formatted="false">Sejadah saya</string>
     <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Cara ia berfungsi</string>
+    <string name="tracker_sectionToday" formatted="false">Hari ini</string>
+    <string name="tracker_sectionMonth" formatted="false">Bulan anda</string>
+    <string name="tracker_sectionHelp" formatted="false">Bantuan dan tetapan</string>
+    <string name="tracker_restRowNot" formatted="false">Tidak berehat</string>
+    <string name="tracker_restRowNow" formatted="false">Berehat sejak {date}. Tiada yang terhutang.</string>
+    <string name="tracker_howSub" formatted="false">Menanda, solat qada, kalendar dan sejadah</string>
+    <string name="tracker_settingsTitle" formatted="false">Tetapan penjejak</string>
+    <string name="tracker_settingsSub" formatted="false">Suis penjejak, hari rehat, cadangan kongsi</string>
+    <string name="tracker_hideRest" formatted="false">Bukan untuk saya? Sembunyikan hari rehat</string>
+    <string name="tracker_hideRestSub" formatted="false">Anda boleh memaparkannya semula dalam Tetapan penjejak.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Tamatkan hari rehat anda dahulu, kemudian anda boleh menyembunyikannya.</string>
+    <string name="tracker_showRest" formatted="false">Papar hari uzur (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Apabila dimatikan, semua baris dan pilihan hari rehat disembunyikan.</string>
+    <string name="tracker_howItWorks" formatted="false">Cara penjejak berfungsi</string>
     <string name="tracker_rugThreads" formatted="false">{done} daripada {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} daripada {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Sejadah</string>

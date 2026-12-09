@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">Oublié de cocher ? Touchez n\'importe quel jour.</string>
     <string name="tracker_myRugs" formatted="false">Mes tapis</string>
     <string name="tracker_restDays" formatted="false">Jours de repos (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Comment ça marche</string>
+    <string name="tracker_sectionToday" formatted="false">Aujourd\'hui</string>
+    <string name="tracker_sectionMonth" formatted="false">Votre mois</string>
+    <string name="tracker_sectionHelp" formatted="false">Aide et réglages</string>
+    <string name="tracker_restRowNot" formatted="false">Pas au repos</string>
+    <string name="tracker_restRowNow" formatted="false">Au repos depuis le {date}. Rien n\'est dû.</string>
+    <string name="tracker_howSub" formatted="false">Cocher, prières rattrapées, calendrier et tapis</string>
+    <string name="tracker_settingsTitle" formatted="false">Réglages du suivi</string>
+    <string name="tracker_settingsSub" formatted="false">Interrupteur du suivi, jours de repos, suggestions de partage</string>
+    <string name="tracker_hideRest" formatted="false">Pas pour moi ? Masquer les jours de repos</string>
+    <string name="tracker_hideRestSub" formatted="false">Vous pouvez les réafficher dans les réglages du suivi.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Terminez d\'abord vos jours de repos, puis vous pourrez les masquer.</string>
+    <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
+    <string name="tracker_howItWorks" formatted="false">Comment fonctionne le suivi</string>
     <string name="tracker_rugThreads" formatted="false">{done} fils sur {total}</string>
     <string name="tracker_rugsOf" formatted="false">{n} sur {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Tapis</string>

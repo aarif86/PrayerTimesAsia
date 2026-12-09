@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">İşaretlemeyi mi unuttun? Herhangi bir güne dokun.</string>
     <string name="tracker_myRugs" formatted="false">Halılarım</string>
     <string name="tracker_restDays" formatted="false">Dinlenme günleri (hayız, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Nasıl çalışır</string>
+    <string name="tracker_sectionToday" formatted="false">Bugün</string>
+    <string name="tracker_sectionMonth" formatted="false">Ayınız</string>
+    <string name="tracker_sectionHelp" formatted="false">Yardım ve ayarlar</string>
+    <string name="tracker_restRowNot" formatted="false">Dinlenmede değilsin</string>
+    <string name="tracker_restRowNow" formatted="false">{date} tarihinden beri dinlenmede. Borçlu olduğun bir şey yok.</string>
+    <string name="tracker_howSub" formatted="false">İşaretleme, kaza namazları, takvim ve halılar</string>
+    <string name="tracker_settingsTitle" formatted="false">Takip ayarları</string>
+    <string name="tracker_settingsSub" formatted="false">Takip düğmesi, dinlenme günleri, paylaşım önerileri</string>
+    <string name="tracker_hideRest" formatted="false">Bana göre değil mi? Dinlenme günlerini gizle</string>
+    <string name="tracker_hideRestSub" formatted="false">Takip ayarlarından geri getirebilirsin.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Önce dinlenme günlerini bitir, sonra gizleyebilirsin.</string>
+    <string name="tracker_showRest" formatted="false">Dinlenme günlerini göster (hayız, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Kapalıyken dinlenme günleriyle ilgili tüm satırlar ve seçenekler gizlenir.</string>
+    <string name="tracker_howItWorks" formatted="false">Takip nasıl çalışır</string>
     <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
     <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>
     <string name="tracker_rugsTitle" formatted="false">Halılar</string>

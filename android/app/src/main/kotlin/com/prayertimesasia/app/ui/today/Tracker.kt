@@ -71,6 +71,8 @@ import com.prayertimesasia.app.ui.theme.tint
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.width
+import com.prayertimesasia.app.ui.settings.Section
+import com.prayertimesasia.app.ui.settings.SwitchRow
 
 /**
  * Five arcs, one for each prayer. A ticked prayer is filled, a made up prayer is drawn dashed, and the rest stay a quiet track.
@@ -109,8 +111,8 @@ fun TrackerSheetContent(state: AppState) {
     val today = LocalDate.parse(todayKey)
     LaunchedEffect(todayKey) { state.ensureTrackerStart() }
     var openDay by remember { mutableStateOf<String?>(null) }
-    // The My rugs page (the collection and the next rug) opens over the tracker and goes back to it.
-    var rugsPage by remember { mutableStateOf(false) }
+    // A page opened over the tracker (rugs, rest days, how it works, settings). Back returns to the tracker.
+    var page by remember { mutableStateOf<String?>(null) }
     var monthsBack by remember { mutableIntStateOf(0) }
     val first = today.withDayOfMonth(1).minusMonths(monthsBack.toLong())
     val since = state.prefs.trackerPausedSince
@@ -121,17 +123,60 @@ fun TrackerSheetContent(state: AppState) {
     val ofFive = tr(R.string.tracker_todayOfFive, "n" to todayTicked.size)
     val dayStreak = tr(R.string.tracker_streakLabel)
 
-    BackHandler(enabled = rugsPage) { rugsPage = false }
-    if (rugsPage) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = tr(R.string.settings_trackerOn)) { rugsPage = false }, contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.ChevronLeft, tr(R.string.settings_trackerOn), tint = Palette.primary)
+    BackHandler(enabled = page != null) { page = null }
+    if (page == "rugs") {
+        TrackerSubPage(tr(R.string.tracker_myRugs), { page = null }) { RugSection(state) }
+        return
+    }
+    if (page == "rest") {
+        TrackerSubPage(tr(R.string.tracker_restDays), { page = null }) {
+            GlassCard {
+                Text(
+                    if (since != null) tr(R.string.tracker_pausedRest, "date" to LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)))
+                    else tr(R.string.tracker_pauseHaidHelp),
+                    style = Txt.subheadline, color = Palette.secondary,
+                )
+                if (since != null) HadithView(state, HadithId.ILLNESS, line = true)
+                Spacer(Modifier.height(10.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (since != null) {
+                        Pill(tr(R.string.tracker_endPause), Icons.Filled.PlayArrow, Palette.accent, Color(0xFF1B1410)) { state.endTrackerPause(state.now) }
+                    } else {
+                        Pill(tr(R.string.tracker_pauseHaid), Icons.Filled.Pause, Palette.accent, Color(0xFF1B1410)) { state.pauseTracker(state.now) }
+                        val rest = r.isExcused(state.now)
+                        Pill(tr(if (rest) R.string.tracker_restUndo else R.string.tracker_restToday), null,
+                            if (rest) Palette.gold.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.toggleExcused(state.now) }
+                    }
                 }
-                Text(tr(R.string.tracker_myRugs), style = Txt.headline, color = Palette.primary)
             }
-            RugSection(state)
+            // For anyone who will never use this: it goes away everywhere, and comes back in Tracker settings.
+            Text(tr(R.string.tracker_hideRest), style = Txt.subheadlineSemibold,
+                color = if (since == null) Palette.accent else Palette.secondary, textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().clickable(enabled = since == null, onClickLabel = tr(R.string.tracker_hideRest)) {
+                    state.update { it.copy(restDaysHidden = true) }; page = null
+                }.padding(vertical = 14.dp))
+            Text(tr(if (since != null) R.string.tracker_hideRestEndFirst else R.string.tracker_hideRestSub), style = Txt.footnote,
+                color = Palette.secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+        return
+    }
+    if (page == "how") {
+        TrackerSubPage(tr(R.string.tracker_howItWorks), { page = null }) {
+            HadithView(state, HadithId.RIVER)
+            Text(tr(R.string.tracker_madeUpHint), style = Txt.subheadline, color = Palette.secondary)
+            Text(tr(R.string.phone_tracker_howTo), style = Txt.subheadline, color = Palette.secondary)
+            Text(tr(R.string.rug_help), style = Txt.subheadline, color = Palette.secondary)
+        }
+        return
+    }
+    if (page == "settings") {
+        TrackerSubPage(tr(R.string.tracker_settingsTitle), { page = null }) {
+            Section(null, tr(R.string.settings_trackerFootPhone)) {
+                SwitchRow(tr(R.string.settings_trackerOn), state.prefs.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
+            }
+            Section(null, tr(R.string.tracker_showRestSub)) {
+                SwitchRow(tr(R.string.tracker_showRest), !state.prefs.restDaysHidden) { on -> state.update { it.copy(restDaysHidden = !on) } }
+            }
         }
         return
     }
@@ -139,7 +184,7 @@ fun TrackerSheetContent(state: AppState) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(tr(R.string.settings_trackerOn), style = Txt.headline, color = Palette.primary)
-        HadithView(state, HadithId.RIVER)
+        SectionHeader(tr(R.string.tracker_sectionToday))
 
         GlassCard {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -156,24 +201,6 @@ fun TrackerSheetContent(state: AppState) {
             }
             if (allFive) Text(tr(R.string.tracker_allFiveToday), style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-            Spacer(Modifier.height(10.dp))
-            Text(
-                if (since != null) tr(R.string.tracker_pausedRest, "date" to LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)))
-                else tr(R.string.tracker_pauseHaidHelp),
-                style = Txt.subheadline, color = Palette.secondary,
-            )
-            if (since != null) HadithView(state, HadithId.ILLNESS, line = true)
-            Spacer(Modifier.height(10.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (since != null) {
-                    Pill(tr(R.string.tracker_endPause), Icons.Filled.PlayArrow, Palette.accent, Color(0xFF1B1410)) { state.endTrackerPause(state.now) }
-                } else {
-                    Pill(tr(R.string.tracker_pauseHaid), Icons.Filled.Pause, Palette.accent, Color(0xFF1B1410)) { state.pauseTracker(state.now) }
-                    val rest = r.isExcused(state.now)
-                    Pill(tr(if (rest) R.string.tracker_restUndo else R.string.tracker_restToday), null,
-                        if (rest) Palette.gold.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.toggleExcused(state.now) }
-                }
-            }
         }
 
         // Yesterday, when it can still be fixed, is not complete and is not a rest day. Never shown before the count started.
@@ -195,9 +222,22 @@ fun TrackerSheetContent(state: AppState) {
             }
         }
 
-        RugsHomeSection(state) { rugsPage = true }
+        if (since == null) MadeUpToday(state, todayKey)
+        // One row for haid and nifas, with what it means right now. Gone for good when the person hides rest days.
+        if (!state.prefs.restDaysHidden) {
+            GlassCard {
+                TrackerLine(
+                    tr(R.string.tracker_restDays),
+                    if (since != null) tr(R.string.tracker_restRowNow, "date" to LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)))
+                    else tr(R.string.tracker_restRowNot),
+                    if (since != null) Palette.gold else Palette.secondary,
+                ) { page = "rest" }
+            }
+        }
 
-        // The month
+        RugsHomeSection(state) { page = "rugs" }
+
+        SectionHeader(tr(R.string.tracker_sectionMonth))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = tr(R.string.tracker_prevMonth)) { monthsBack++ },
                 contentAlignment = Alignment.Center) { Icon(Icons.Filled.ChevronLeft, tr(R.string.tracker_prevMonth), tint = Palette.primary) }
@@ -210,6 +250,17 @@ fun TrackerSheetContent(state: AppState) {
         }
         val lead = first.dayOfWeek.value - 1 // Monday first
         val keys: List<String?> = List(lead) { null } + (1..first.lengthOfMonth()).map { first.withDayOfMonth(it).toString() }
+        // Days before the count started are not counted at all, so nothing reads as unticked.
+        val past = keys.filterNotNull().filter { it <= todayKey && r.fairState(it, state.now) != Rugs.DayState.BEFORE_START }
+        val rows = past.map { it to r.trackerDay(it, todayKey) }
+        val prayed = rows.filter { !it.second.second }.sumOf { it.second.first }
+        val counted = rows.count { !it.second.second } * Prayer.obligatory.size
+        val madeCount = past.sumOf { state.prefs.madeUpLog[it].orEmpty().size }
+        Text(
+            (if (counted > 0) tr(R.string.tracker_tickedOf, "n" to prayed, "total" to counted) else tr(R.string.tracker_nothing)) +
+                if (madeCount > 0) " · " + tr(R.string.tracker_madeUpCount, "n" to madeCount) else "",
+            style = Txt.footnote, color = Palette.secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+        )
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth()) {
                 listOf("M", "T", "W", "T", "F", "S", "S").forEach {
@@ -229,29 +280,20 @@ fun TrackerSheetContent(state: AppState) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
             Legend(Palette.success, tr(R.string.tracker_allFive))
             Legend(Palette.success.copy(alpha = 0.5f), tr(R.string.tracker_some))
-            Legend(Palette.gold, tr(R.string.tracker_rest))
+            if (!state.prefs.restDaysHidden) Legend(Palette.gold, tr(R.string.tracker_rest))
             Legend(Palette.accent, tr(R.string.cal_canFix))
         }
-        // The start of the count, so a late install never reads as days unticked.
-        state.prefs.trackerStart?.let { start ->
-            Text(tr(R.string.cal_startNote, "date" to LocalDate.parse(start).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH))),
-                style = Txt.footnote, color = Palette.primary,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.accent.copy(alpha = 0.14f)).padding(12.dp))
+        // One note: forgot to tick, and the start of the count, so a late install never reads as days unticked.
+        Text(tr(R.string.tracker_forgot) + (state.prefs.trackerStart?.let { " " + tr(R.string.cal_startNote, "date" to LocalDate.parse(it).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH))) } ?: ""),
+            style = Txt.footnote, color = Palette.primary,
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.accent.copy(alpha = 0.14f)).padding(12.dp))
+        Spacer(Modifier.height(6.dp))
+        SectionHeader(tr(R.string.tracker_sectionHelp))
+        GlassCard {
+            TrackerLine(tr(R.string.tracker_howItWorks), tr(R.string.tracker_howSub), Palette.secondary) { page = "how" }
+            Spacer(Modifier.height(10.dp))
+            TrackerLine(tr(R.string.tracker_settingsTitle), tr(R.string.tracker_settingsSub), Palette.secondary) { page = "settings" }
         }
-        // Days before the count started are not counted at all, so nothing reads as unticked.
-        val past = keys.filterNotNull().filter { it <= todayKey && r.fairState(it, state.now) != Rugs.DayState.BEFORE_START }
-        val rows = past.map { it to r.trackerDay(it, todayKey) }
-        val prayed = rows.filter { !it.second.second }.sumOf { it.second.first }
-        val counted = rows.count { !it.second.second } * Prayer.obligatory.size
-        val madeCount = past.sumOf { state.prefs.madeUpLog[it].orEmpty().size }
-        Text(
-            (if (counted > 0) tr(R.string.tracker_tickedOf, "n" to prayed, "total" to counted) else tr(R.string.tracker_nothing)) +
-                if (madeCount > 0) " · " + tr(R.string.tracker_madeUpCount, "n" to madeCount) else "",
-            style = Txt.subheadline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
-        )
-        Text(tr(R.string.tracker_madeUpHint), style = Txt.footnote, color = Palette.secondary)
-        if (since == null) MadeUpToday(state, todayKey)
-        Text(tr(R.string.phone_tracker_howTo), style = Txt.footnote, color = Palette.secondary)
         Spacer(Modifier.height(24.dp))
     }
     openDay?.let { k -> DaySheet(state, k) { openDay = null } }
@@ -325,7 +367,7 @@ private fun DaySheet(state: AppState, key: String, onClose: () -> Unit) {
                     }
                 }
                 if (dayState == Rugs.DayState.CLOSED) Text(tr(R.string.cal_closedNote), style = Txt.footnote, color = Palette.secondary)
-                if (open && state.prefs.trackerPausedSince == null) {
+                if (open && state.prefs.trackerPausedSince == null && !state.prefs.restDaysHidden) {
                     Pill(tr(if (excused) R.string.tracker_restUndo else R.string.tracker_restToday), null,
                         if (excused) Palette.gold.copy(alpha = 0.3f) else Palette.primary.copy(alpha = 0.1f), Palette.primary) { state.setRestOnDay(key, !excused) }
                 }
@@ -385,6 +427,33 @@ private fun Pill(label: String, icon: ImageVector?, background: Color, content: 
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(16.dp), tint = content)
         Text(label, style = Txt.subheadlineSemibold, color = content)
+    }
+}
+
+/** A page opened over the tracker, with a Back arrow. */
+@Composable
+private fun TrackerSubPage(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClickLabel = tr(R.string.settings_trackerOn)) { onBack() }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.ChevronLeft, tr(R.string.settings_trackerOn), tint = Palette.primary)
+            }
+            Text(title, style = Txt.headline, color = Palette.primary)
+        }
+        content()
+    }
+}
+
+/** A row that opens a page: a title, one plain line under it, and an arrow. */
+@Composable
+private fun TrackerLine(title: String, sub: String, subColor: Color, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClickLabel = title) { onClick() }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = Txt.subheadlineSemibold, color = Palette.primary)
+            Text(sub, style = Txt.caption, color = subColor)
+        }
+        Icon(Icons.Filled.ChevronRight, null, tint = Palette.secondary)
     }
 }
 

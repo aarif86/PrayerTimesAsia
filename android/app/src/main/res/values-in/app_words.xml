@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">Lupa mencentang? Ketuk hari mana saja.</string>
     <string name="tracker_myRugs" formatted="false">Sajadah saya</string>
     <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
+    <string name="tracker_sectionToday" formatted="false">Hari ini</string>
+    <string name="tracker_sectionMonth" formatted="false">Bulan Anda</string>
+    <string name="tracker_sectionHelp" formatted="false">Bantuan dan pengaturan</string>
+    <string name="tracker_restRowNot" formatted="false">Tidak sedang istirahat</string>
+    <string name="tracker_restRowNow" formatted="false">Istirahat sejak {date}. Tidak ada yang terutang.</string>
+    <string name="tracker_howSub" formatted="false">Menandai, salat qada, kalender dan sajadah</string>
+    <string name="tracker_settingsTitle" formatted="false">Pengaturan pencatat</string>
+    <string name="tracker_settingsSub" formatted="false">Sakelar pencatat, hari istirahat, saran berbagi</string>
+    <string name="tracker_hideRest" formatted="false">Bukan untuk saya? Sembunyikan hari istirahat</string>
+    <string name="tracker_hideRestSub" formatted="false">Anda dapat menampilkannya lagi di Pengaturan pencatat.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Akhiri hari istirahat Anda dahulu, lalu Anda dapat menyembunyikannya.</string>
+    <string name="tracker_showRest" formatted="false">Tampilkan hari uzur (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Jika dimatikan, semua baris dan pilihan hari istirahat disembunyikan.</string>
+    <string name="tracker_howItWorks" formatted="false">Cara pencatat bekerja</string>
     <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Sajadah</string>

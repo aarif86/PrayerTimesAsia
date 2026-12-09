@@ -26,21 +26,38 @@ struct TrackerView: View {
     private var trackerBody: some View {
         NavigationStack {
             List {
-                Section { today }
-                if let y = catchUp {
-                    Section { catchUpRow(y) }
+                Section {
+                    today
+                    if let y = catchUp { catchUpRow(y) }
+                    madeUpRows
+                    restRow
+                } header: {
+                    Text(W("tracker.sectionToday"))
+                } footer: {
+                    if !model.trackerPaused { Text(W("cal.madeUpHelp")) }
                 }
                 RugSections(viewing: $viewing)
                 Section {
                     month
-                } footer: {
-                    Text(W("tracker.forgot")).frame(maxWidth: .infinity)
+                } header: {
+                    Text(W("tracker.sectionMonth"))
                 }
                 Section {
-                    NavigationLink { TrackerRestPage() } label: { Text(W("tracker.restDays")) }
-                    NavigationLink { TrackerHowPage() } label: { Text(W("tracker.howItWorks")) }
+                    NavigationLink { TrackerHowPage() } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(W("tracker.howItWorks"))
+                            Text(W("tracker.howSub")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    NavigationLink { TrackerPage() } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(W("tracker.settingsTitle"))
+                            Text(W("tracker.settingsSub")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text(W("tracker.sectionHelp"))
                 }
-                madeUpSection
             }
             .task { model.ensureTrackerStart() }
             .navigationTitle(W("settings.trackerOn"))
@@ -152,6 +169,14 @@ struct TrackerView: View {
                     .accessibilityLabel(W("tracker.nextMonth"))
             }
             .buttonStyle(.borderless)
+            Group {
+                if counted > 0 {
+                    Text(W("tracker.tickedOf", ["n": prayed, "total": counted]) + (excused > 0 ? " · " + W("tracker.excusedDays", ["n": excused]) : ""))
+                } else {
+                    Text(W("tracker.nothing"))
+                }
+            }
+            .font(.caption).foregroundStyle(.secondary)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
                 ForEach(Array(["M", "T", "W", "T", "F", "S", "S"].enumerated()), id: \.offset) { _, d in
                     Text(d).font(.caption).foregroundStyle(.secondary)
@@ -160,30 +185,20 @@ struct TrackerView: View {
                     if let key { dayCell(key, today: today) } else { Color.clear.frame(height: 38) }
                 }
             }
-            HStack(spacing: 14) {
+            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], alignment: .leading, spacing: 8) {
                 Label(W("tracker.allFive"), systemImage: "circle.fill").foregroundStyle(Theme.accent)
                 Label(W("tracker.some"), systemImage: "circle.dashed").foregroundStyle(Self.amber)
-                Label(W("phone.tracker.legendRest"), systemImage: "moon.zzz.fill").foregroundStyle(Self.pink)
-            }
-            .font(.caption)
-            .lineLimit(1).minimumScaleFactor(0.8)
-            HStack(spacing: 14) {
+                if !model.prefs.restDaysHidden {
+                    Label(W("phone.tracker.legendRest"), systemImage: "moon.zzz.fill").foregroundStyle(Self.pink)
+                }
                 Label(W("cal.canFix"), systemImage: "circle").foregroundStyle(Theme.accent)
                 Label(W("cal.beforeStart"), systemImage: "circle.dotted").foregroundStyle(.secondary)
             }
             .font(.caption)
-            if let start = model.prefs.trackerStart {
-                Text(W("cal.startNote", ["date": Self.label(start)]))
-                    .font(.footnote).multilineTextAlignment(.leading)
-                    .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            }
-            if counted > 0 {
-                Text(W("tracker.tickedOf", ["n": prayed, "total": counted]) + (excused > 0 ? " · " + W("tracker.excusedDays", ["n": excused]) : ""))
-                    .font(.caption).foregroundStyle(.secondary)
-            } else {
-                Text(W("tracker.nothing")).font(.caption).foregroundStyle(.secondary)
-            }
+            Text(W("tracker.forgot") + (model.prefs.trackerStart.map { " " + W("cal.startNote", ["date": Self.label($0)]) } ?? ""))
+                .font(.footnote).multilineTextAlignment(.leading)
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .padding(.vertical, 6)
     }
@@ -242,27 +257,38 @@ struct TrackerView: View {
 
     /// "Made up today": an earlier prayer prayed today. Weaves a thread only while today has room. Never shown as missed.
     @ViewBuilder
-    private var madeUpSection: some View {
+    private var madeUpRows: some View {
         if !model.trackerPaused {
-            Section {
-                Button { withAnimation(.snappy) { model.addMadeUpToday() } } label: {
-                    Text(W("cal.madeUpButton")).font(.headline).frame(maxWidth: .infinity)
+            Button { withAnimation(.snappy) { model.addMadeUpToday() } } label: {
+                Text(W("cal.madeUpButton")).font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered).tint(Theme.accent)
+            .disabled(model.madeUpTodayCount(model.trackerToday) >= Prayer.obligatory.count)
+            let n = model.madeUpTodayCount(model.trackerToday)
+            if n > 0 {
+                HStack {
+                    Text(W("cal.madeUpCount", ["n": n])).font(.subheadline).foregroundStyle(.secondary)
+                    Spacer()
+                    Button { withAnimation(.snappy) { model.removeMadeUpToday() } } label: { Text(W("phone.tracker.madeUpUndo")) }
+                        .font(.subheadline).buttonStyle(.borderless)
                 }
-                .buttonStyle(.bordered).tint(Theme.accent)
-                .disabled(model.madeUpTodayCount(model.trackerToday) >= Prayer.obligatory.count)
-                let n = model.madeUpTodayCount(model.trackerToday)
-                if n > 0 {
-                    HStack {
-                        Text(W("cal.madeUpCount", ["n": n])).font(.subheadline).foregroundStyle(.secondary)
-                        Spacer()
-                        Button { withAnimation(.snappy) { model.removeMadeUpToday() } } label: { Text(W("phone.tracker.madeUpUndo")) }
-                            .font(.subheadline).buttonStyle(.borderless)
+            }
+        }
+    }
+
+    /// One row for haid and nifas, with what it means right now. Gone for good when the person hides rest days.
+    @ViewBuilder
+    private var restRow: some View {
+        if !model.prefs.restDaysHidden {
+            NavigationLink { TrackerRestPage() } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(W("tracker.restDays"))
+                    if let since = model.prefs.trackerPausedSince {
+                        Text(W("tracker.restRowNow", ["date": Self.label(since)])).font(.caption).foregroundStyle(Self.pink)
+                    } else {
+                        Text(W("tracker.restRowNot")).font(.caption).foregroundStyle(.secondary)
                     }
                 }
-            } header: {
-                Text(W("cal.madeUpTitle"))
-            } footer: {
-                Text(W("cal.madeUpHelp"))
             }
         }
     }
@@ -432,7 +458,7 @@ struct TrackerDaySheet: View {
                     if state == .closed { Text(W("cal.closedNote")) }
                     else if model.isExcused(key: key) { Text(W("phone.tracker.restDayLabel")) }
                 }
-                if open && !model.trackerPaused {
+                if open && !model.trackerPaused && !model.prefs.restDaysHidden {
                     Section {
                         Button { withAnimation(.snappy) { model.setRest(onKey: key, rest: !model.prefs.excusedDays.contains(key)) } } label: {
                             Label(model.prefs.excusedDays.contains(key) ? W("phone.tracker.restUndo") : W("tracker.restToday"), systemImage: "moon.zzz.fill")
@@ -475,6 +501,7 @@ struct TrackerRugsPage: View {
 /// Pause for haid or nifas, a rest day today, and the note on illness.
 struct TrackerRestPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     var body: some View {
         List {
             Section {
@@ -496,6 +523,15 @@ struct TrackerRestPage: View {
             }
             if model.trackerPaused {
                 Section { HadithView(id: .illness, style: .line).hadithRow() }
+            }
+            // For anyone who will never use this: it goes away everywhere, and comes back in Tracker settings.
+            Section {
+                Button { model.prefs.restDaysHidden = true; dismiss() } label: {
+                    Text(W("tracker.hideRest")).frame(maxWidth: .infinity)
+                }
+                .disabled(model.trackerPaused)
+            } footer: {
+                Text(model.trackerPaused ? W("tracker.hideRestEndFirst") : W("tracker.hideRestSub"))
             }
         }
         .navigationTitle(W("tracker.restDays"))

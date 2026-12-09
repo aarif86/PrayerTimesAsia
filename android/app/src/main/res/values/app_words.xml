@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">Forgot to tick? Tap any day.</string>
     <string name="tracker_myRugs" formatted="false">My rugs</string>
     <string name="tracker_restDays" formatted="false">Rest days (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">How it works</string>
+    <string name="tracker_sectionToday" formatted="false">Today</string>
+    <string name="tracker_sectionMonth" formatted="false">Your month</string>
+    <string name="tracker_sectionHelp" formatted="false">Help and settings</string>
+    <string name="tracker_restRowNot" formatted="false">Not resting</string>
+    <string name="tracker_restRowNow" formatted="false">Resting since {date}. Nothing is owed.</string>
+    <string name="tracker_howSub" formatted="false">Ticking, made up prayers, the calendar and rugs</string>
+    <string name="tracker_settingsTitle" formatted="false">Tracker settings</string>
+    <string name="tracker_settingsSub" formatted="false">Tracker switch, rest days, share suggestions</string>
+    <string name="tracker_hideRest" formatted="false">Not for me? Hide rest days</string>
+    <string name="tracker_hideRestSub" formatted="false">You can bring them back in Tracker settings.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">End your rest days first, then you can hide them.</string>
+    <string name="tracker_showRest" formatted="false">Show rest days (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Off hides every rest day row and choice.</string>
+    <string name="tracker_howItWorks" formatted="false">How the tracker works</string>
     <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
     <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Rugs</string>

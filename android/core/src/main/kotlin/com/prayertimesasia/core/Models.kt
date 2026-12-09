@@ -305,6 +305,8 @@ data class Preferences(
 
     // Prayer tracker (opt-in)
     val trackerEnabled: Boolean = true,
+    /** "Not for me? Hide rest days": hides every haid and nifas rest day control. Never asked, off by default. */
+    val restDaysHidden: Boolean = false,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */

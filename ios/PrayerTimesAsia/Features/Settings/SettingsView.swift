@@ -834,7 +834,7 @@ private struct RamadanSettingsPage: View {
     }
 }
 
-private struct TrackerPage: View {
+struct TrackerPage: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -847,6 +847,11 @@ private struct TrackerPage: View {
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
             if model.prefs.trackerEnabled {
+                Section {
+                    Toggle(W("tracker.showRest"), isOn: Binding(get: { !model.prefs.restDaysHidden }, set: { model.prefs.restDaysHidden = !$0 }))
+                } footer: {
+                    Text(W("tracker.showRestSub"))
+                }
                 Section {
                     Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
                 } footer: {

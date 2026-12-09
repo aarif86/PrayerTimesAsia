@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">টিক দিতে ভুলে গেছেন? যেকোনো দিনে ট্যাপ করুন।</string>
     <string name="tracker_myRugs" formatted="false">আমার গালিচা</string>
     <string name="tracker_restDays" formatted="false">বিশ্রামের দিন (হায়েজ, নিফাস)</string>
-    <string name="tracker_howItWorks" formatted="false">কীভাবে কাজ করে</string>
+    <string name="tracker_sectionToday" formatted="false">আজ</string>
+    <string name="tracker_sectionMonth" formatted="false">আপনার মাস</string>
+    <string name="tracker_sectionHelp" formatted="false">সাহায্য ও সেটিংস</string>
+    <string name="tracker_restRowNot" formatted="false">বিশ্রামে নেই</string>
+    <string name="tracker_restRowNow" formatted="false">{date} থেকে বিশ্রামে। কিছু বকেয়া নেই।</string>
+    <string name="tracker_howSub" formatted="false">টিক দেওয়া, কাযা নামাজ, ক্যালেন্ডার ও গালিচা</string>
+    <string name="tracker_settingsTitle" formatted="false">ট্র্যাকার সেটিংস</string>
+    <string name="tracker_settingsSub" formatted="false">ট্র্যাকার সুইচ, বিশ্রামের দিন, শেয়ারের পরামর্শ</string>
+    <string name="tracker_hideRest" formatted="false">আমার জন্য নয়? বিশ্রামের দিন লুকান</string>
+    <string name="tracker_hideRestSub" formatted="false">ট্র্যাকার সেটিংসে গিয়ে আবার ফিরিয়ে আনতে পারবেন।</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">আগে বিশ্রামের দিন শেষ করুন, তারপর লুকাতে পারবেন।</string>
+    <string name="tracker_showRest" formatted="false">বিশ্রামের দিন দেখান (হায়েজ, নিফাস)</string>
+    <string name="tracker_showRestSub" formatted="false">বন্ধ করলে বিশ্রামের দিনের সব সারি ও বিকল্প লুকানো থাকবে।</string>
+    <string name="tracker_howItWorks" formatted="false">ট্র্যাকার কীভাবে কাজ করে</string>
     <string name="tracker_rugThreads" formatted="false">{total}টির মধ্যে {done}টি সুতো</string>
     <string name="tracker_rugsOf" formatted="false">{total}টির মধ্যে {n}টি</string>
     <string name="tracker_rugsTitle" formatted="false">গালিচা</string>

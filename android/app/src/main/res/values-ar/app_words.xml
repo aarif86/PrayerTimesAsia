@@ -2212,7 +2212,20 @@
     <string name="tracker_forgot" formatted="false">نسيت التأشير؟ اضغط على أي يوم.</string>
     <string name="tracker_myRugs" formatted="false">سجاجيدي</string>
     <string name="tracker_restDays" formatted="false">أيام الراحة (الحيض، النفاس)</string>
-    <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
+    <string name="tracker_sectionToday" formatted="false">اليوم</string>
+    <string name="tracker_sectionMonth" formatted="false">شهرك</string>
+    <string name="tracker_sectionHelp" formatted="false">المساعدة والإعدادات</string>
+    <string name="tracker_restRowNot" formatted="false">لستِ في راحة</string>
+    <string name="tracker_restRowNow" formatted="false">في راحة منذ {date}. لا شيء عليك.</string>
+    <string name="tracker_howSub" formatted="false">التأشير، الصلوات المقضية، التقويم والسجاجيد</string>
+    <string name="tracker_settingsTitle" formatted="false">إعدادات المتابعة</string>
+    <string name="tracker_settingsSub" formatted="false">مفتاح المتابعة، أيام الراحة، اقتراحات المشاركة</string>
+    <string name="tracker_hideRest" formatted="false">ليست لي؟ أخفِ أيام الراحة</string>
+    <string name="tracker_hideRestSub" formatted="false">يمكنك إعادتها من إعدادات المتابعة.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">أنهِ أيام الراحة أولًا، ثم يمكنك إخفاءها.</string>
+    <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
+    <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
+    <string name="tracker_howItWorks" formatted="false">كيف تعمل المتابعة</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
     <string name="tracker_rugsTitle" formatted="false">السجاجيد</string>
