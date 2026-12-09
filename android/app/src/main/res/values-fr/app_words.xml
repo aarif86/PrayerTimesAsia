@@ -2442,7 +2442,7 @@
     <string name="flight_inTheAir" formatted="false">Falls during the flight. Pray on board.</string>
     <string name="flight_airOrLanding" formatted="false">Opens on board and is still open after you land. Pray on board or after landing.</string>
     <string name="flight_afterLanding" formatted="false">Opens after you land. Pray at your destination.</string>
-    <string name="flight_onPlaneHelp" formatted="false">On board, pray seated if you cannot stand. Face the Qibla as best you can. Follow your local religious authority.</string>
+    <string name="flight_onPlaneHelp" formatted="false">On board, most people pray at their seat, seated, facing the front so they do not disturb others. Face the Qibla as best you can. If the flight has a prayer room, you may use it to pray standing. Follow your local religious authority.</string>
     <string name="flight_windowAt" formatted="false">{start} to {end} in {city}</string>
     <string name="flight_changeTimes" formatted="false">Change flight</string>
     <string name="flight_badTimes" formatted="false">Landing must be after take off.</string>

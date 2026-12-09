@@ -2442,7 +2442,7 @@
     <string name="flight_inTheAir" formatted="false">Jatuh saat penerbangan. Salat di dalam pesawat.</string>
     <string name="flight_airOrLanding" formatted="false">Masuk di dalam pesawat dan masih ada setelah Anda mendarat. Salat di pesawat atau setelah mendarat.</string>
     <string name="flight_afterLanding" formatted="false">Masuk setelah Anda mendarat. Salat di tempat tujuan.</string>
-    <string name="flight_onPlaneHelp" formatted="false">Di dalam pesawat, salat sambil duduk jika tidak bisa berdiri. Menghadap kiblat sebisa mungkin. Ikuti otoritas agama setempat Anda.</string>
+    <string name="flight_onPlaneHelp" formatted="false">Di dalam pesawat, kebanyakan orang salat di tempat duduk sambil duduk, menghadap ke depan agar tidak mengganggu penumpang lain. Menghadap kiblat sebisa mungkin. Jika pesawat punya ruang salat, Anda boleh salat berdiri di sana. Ikuti otoritas agama setempat Anda.</string>
     <string name="flight_windowAt" formatted="false">{start} sampai {end} di {city}</string>
     <string name="flight_changeTimes" formatted="false">Ubah penerbangan</string>
     <string name="flight_badTimes" formatted="false">Waktu mendarat harus setelah waktu lepas landas.</string>

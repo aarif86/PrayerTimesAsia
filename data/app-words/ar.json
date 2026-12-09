@@ -2440,7 +2440,7 @@
   "flight.inTheAir": "Falls during the flight. Pray on board.",
   "flight.airOrLanding": "Opens on board and is still open after you land. Pray on board or after landing.",
   "flight.afterLanding": "Opens after you land. Pray at your destination.",
-  "flight.onPlaneHelp": "On board, pray seated if you cannot stand. Face the Qibla as best you can. Follow your local religious authority.",
+  "flight.onPlaneHelp": "On board, most people pray at their seat, seated, facing the front so they do not disturb others. Face the Qibla as best you can. If the flight has a prayer room, you may use it to pray standing. Follow your local religious authority.",
   "flight.windowAt": "{start} to {end} in {city}",
   "flight.changeTimes": "Change flight",
   "flight.badTimes": "Landing must be after take off.",
