@@ -2225,6 +2225,11 @@
     <string name="tracker_hideRestEndFirst" formatted="false">আগে বিশ্রামের দিন শেষ করুন, তারপর লুকাতে পারবেন।</string>
     <string name="tracker_showRest" formatted="false">বিশ্রামের দিন দেখান (হায়েজ, নিফাস)</string>
     <string name="tracker_showRestSub" formatted="false">বন্ধ করলে বিশ্রামের দিনের সব সারি ও বিকল্প লুকানো থাকবে।</string>
+    <string name="tracker_endedTitle" formatted="false">স্বাগতম</string>
+    <string name="tracker_endedBody" formatted="false">আপনার বিশ্রামের দিন শেষ হয়েছে। গোসল করুন, তারপর যে নামাজের সময় এখনও আছে তা পড়ুন। বিশ্রামের দিনগুলোর কিছু বকেয়া নেই। আরও নির্দিষ্ট বিষয়ে আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষের নির্দেশ মানুন।</string>
+    <string name="tracker_endedDone" formatted="false">ঠিক আছে, ধন্যবাদ</string>
+    <string name="tracker_reasonHaid" formatted="false">হায়েজ</string>
+    <string name="tracker_reasonNifas" formatted="false">নিফাস</string>
     <string name="tracker_restQuiet" formatted="false">অ্যালার্ট শান্ত রাখুন</string>
     <string name="tracker_restQuietSub" formatted="false">বিশ্রামের সময় নামাজের অ্যালার্ট ও মনে করিয়ে দেওয়া থেমে থাকে। আপনার সেট করা অ্যালার্ম বাজবে। বিশ্রামের দিন শেষ করলে এগুলো ফিরে আসে।</string>
     <string name="tracker_restLine" formatted="false">বিশ্রামে আছেন। আজ কিছু বকেয়া নেই।</string>

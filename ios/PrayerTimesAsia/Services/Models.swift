@@ -394,6 +394,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var restQuiet = true
     /// Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten.
     var restReason = "haid"
+    /// The day rest days ended, so a "Welcome back" card shows once on the Prayer screen. Cleared when dismissed.
+    var restEndedAt: String?
     /// The headline and question used on the last share, so the next one differs ("2-3").
     var shareLastPair: String?
     /// The share card on the Prayer screen right now, so it stays until the person answers it.
@@ -626,6 +628,7 @@ struct Preferences: Codable, Equatable, Sendable {
         fastMadeUp = v(.fastMadeUp, d.fastMadeUp)
         restQuiet = v(.restQuiet, d.restQuiet)
         restReason = v(.restReason, d.restReason)
+        restEndedAt = v(.restEndedAt, d.restEndedAt)
         shareLastPair = v(.shareLastPair, d.shareLastPair)
         shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)

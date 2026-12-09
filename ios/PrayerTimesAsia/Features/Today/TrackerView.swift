@@ -516,6 +516,14 @@ struct TrackerRestPage: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         List {
+            if !model.trackerPaused {
+                Section {
+                    Picker(W("fasts.reason"), selection: Binding(get: { model.prefs.restReason }, set: { model.prefs.restReason = $0 })) {
+                        Text(W("tracker.reasonHaid")).tag("haid")
+                        Text(W("tracker.reasonNifas")).tag("nifas")
+                    }
+                }
+            }
             Section {
                 if model.trackerPaused {
                     Button { model.endTrackerPause() } label: { Label(W("tracker.endPause"), systemImage: "play.fill") }

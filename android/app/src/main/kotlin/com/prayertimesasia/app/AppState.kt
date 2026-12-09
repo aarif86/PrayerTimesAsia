@@ -555,7 +555,7 @@ class AppState(
     /** End the pause: the paused days are kept as excused days, today included, and as "Period" fasts in Ramadan. */
     fun endTrackerPause(on: Instant) = update { p ->
         if (p.trackerPausedSince == null) return@update p
-        p.withWomensDays(womensDays(p).endPause(resolver.dayKey(on), resolver::isRamadanKey))
+        p.withWomensDays(womensDays(p).endPause(resolver.dayKey(on), resolver::isRamadanKey)).copy(restEndedAt = resolver.dayKey(on))
     }
 
     /** "Just today": in Ramadan it marks that fast "Period" too, and again undoes both. */

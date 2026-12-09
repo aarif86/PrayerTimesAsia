@@ -66,6 +66,16 @@ struct TodayView: View {
                         .padding(.horizontal, 14).padding(.vertical, 8)
                         .background(.regularMaterial, in: Capsule())
                 }
+                // Once, the day rest days end. The wording needs a scholar's read before release.
+                if model.prefs.restEndedAt == model.trackerToday && !model.trackerPaused && !model.prefs.restDaysHidden {
+                    VStack(spacing: 8) {
+                        Text(W("tracker.endedTitle")).font(.headline)
+                        Text(W("tracker.endedBody")).font(.footnote).multilineTextAlignment(.center)
+                        Button(W("tracker.endedDone")) { model.prefs.restEndedAt = nil }.buttonStyle(.borderedProminent).tint(Theme.accent)
+                    }
+                    .padding(14).frame(maxWidth: .infinity)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
                 ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
             }
             .padding(.horizontal, Theme.gutter)

@@ -135,6 +135,13 @@ fun TrackerSheetContent(state: AppState) {
     }
     if (page == "rest") {
         TrackerSubPage(tr(R.string.tracker_restDays), { page = null }) {
+            if (since == null) {
+                Section(null) {
+                    com.prayertimesasia.app.ui.settings.SwitchRow(tr(R.string.tracker_reasonNifas), state.prefs.restReason == "nifas") { on ->
+                        state.update { it.copy(restReason = if (on) "nifas" else "haid") }
+                    }
+                }
+            }
             GlassCard {
                 Text(
                     if (since != null) tr(R.string.tracker_pausedRest, "date" to LocalDate.parse(since).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)))

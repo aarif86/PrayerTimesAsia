@@ -916,6 +916,7 @@ final class AppModel {
         guard prefs.trackerPausedSince != nil else { return }
         let today = dayKey(date)
         linkWomensDays { $0.endPause(today: today, isRamadan: isRamadanKey) }
+        prefs.restEndedAt = today
     }
 
     /// The fast record and the tracker pause kept in step (Core/WomensDays.swift).

@@ -344,6 +344,8 @@ data class Preferences(
     val restQuiet: Boolean = true,
     /** Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten. */
     val restReason: String = "haid",
+    /** The day rest days ended, so a "Welcome back" card shows once on the Prayer screen. Cleared when dismissed. */
+    val restEndedAt: String? = null,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */

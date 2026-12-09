@@ -2225,6 +2225,11 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Akhiri hari istirahat Anda dahulu, lalu Anda dapat menyembunyikannya.</string>
     <string name="tracker_showRest" formatted="false">Tampilkan hari uzur (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Jika dimatikan, semua baris dan pilihan hari istirahat disembunyikan.</string>
+    <string name="tracker_endedTitle" formatted="false">Selamat datang kembali</string>
+    <string name="tracker_endedBody" formatted="false">Hari istirahat Anda telah berakhir. Mandi wajib, lalu laksanakan salat yang waktunya masih ada. Tidak ada yang terutang dari hari istirahat itu. Ikuti otoritas agama setempat Anda untuk hal yang lebih khusus.</string>
+    <string name="tracker_endedDone" formatted="false">Selesai, terima kasih</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
     <string name="tracker_restQuiet" formatted="false">Senyapkan pengingat</string>
     <string name="tracker_restQuietSub" formatted="false">Pengingat salat dan dorongan dijeda selama Anda istirahat. Alarm yang Anda atur tetap berbunyi. Semuanya kembali saat Anda mengakhiri hari istirahat.</string>
     <string name="tracker_restLine" formatted="false">Istirahat. Tidak ada yang terutang hari ini.</string>

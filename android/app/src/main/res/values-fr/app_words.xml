@@ -2225,6 +2225,11 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Terminez d\'abord vos jours de repos, puis vous pourrez les masquer.</string>
     <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
+    <string name="tracker_endedTitle" formatted="false">Bon retour</string>
+    <string name="tracker_endedBody" formatted="false">Vos jours de repos sont terminés. Faites la grande ablution, puis priez la prière dont le temps est encore ouvert. Rien n\'est dû pour les jours de repos. Pour toute question plus précise, suivez votre autorité religieuse locale.</string>
+    <string name="tracker_endedDone" formatted="false">Terminé, merci</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
     <string name="tracker_restQuiet" formatted="false">Garder les alertes silencieuses</string>
     <string name="tracker_restQuietSub" formatted="false">Les alertes de prière et les rappels sont suspendus pendant le repos. Les alarmes que vous avez réglées sonnent toujours. Ils reviennent quand vous terminez les jours de repos.</string>
     <string name="tracker_restLine" formatted="false">Au repos. Rien n\'est dû aujourd\'hui.</string>
