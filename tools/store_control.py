@@ -80,6 +80,9 @@ def apple_part():
     if state == want:
         print(f'Apple: already {want}, nothing to do.')
         return
+    # Only pause from ACTIVE and only resume from PAUSED. Never start an INACTIVE one.
+    if state != ('ACTIVE' if want == 'PAUSED' else 'PAUSED'):
+        sys.exit(f'Apple: it is {state}, so {MODE} does not apply. Nothing changed.')
     apple('PATCH', f'/v1/appStoreVersionPhasedReleases/{pid}',
           {'data': {'type': 'appStoreVersionPhasedReleases', 'id': pid,
                     'attributes': {'phasedReleaseState': want}}})
@@ -119,7 +122,7 @@ def play_part():
         live = [r for r in releases if r.get('status') in ('inProgress', 'halted')]
         for r in releases:
             print(f"Google: release {r.get('name')} codes {r.get('versionCodes')} is {r.get('status')}"
-                  + (f" at {float(r['userFraction']) * 100:.0f}%" if r.get('userFraction') else ''))
+                  + (f" at {float(r['userFraction']) * 100:g}%" if r.get('userFraction') else ''))
         if MODE not in ('play-halt', 'play-resume'):
             return
         want_from, want_to = ('inProgress', 'halted') if MODE == 'play-halt' else ('halted', 'inProgress')
@@ -144,7 +147,13 @@ def play_part():
 
 if MODE == 'status' or MODE.startswith('apple'):
     APPLE_TOKEN = apple_token()
-    apple_part()
+    if MODE == 'status':
+        try:
+            apple_part()
+        except SystemExit as e:   # show Google even if Apple fails
+            print(f'Apple: {e}')
+    else:
+        apple_part()
 if MODE == 'status' or MODE.startswith('play'):
     PLAY_TOKEN = play_token()
     play_part()

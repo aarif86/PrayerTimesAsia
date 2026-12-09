@@ -13,7 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: status, apple-pause, apple-resume, play-halt or play-resume
+        description: What to do
+        type: choice
+        options:
+          - status
+          - apple-pause
+          - apple-resume
+          - play-halt
+          - play-resume
         default: status
         required: true
 
