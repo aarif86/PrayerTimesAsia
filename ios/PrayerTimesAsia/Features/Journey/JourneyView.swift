@@ -7,6 +7,7 @@ struct JourneyView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var pickingHome = false
     @State private var showingDemo = false
+    @State private var showingFlight = false
     /// The big distance, 48 pt at the usual text size, larger when the phone asks for bigger text.
     @ScaledMetric(relativeTo: .largeTitle) private var distanceSize: CGFloat = 48
 
@@ -31,6 +32,7 @@ struct JourneyView: View {
                             if model.musafirStatus?.isTraveller == true, model.isRamadanDay(.now) { fastingCard }
                         }
                         sectionHeader("journey.sectionSetup", sub: "journey.sectionSetupSub")
+                        flightCard
                         homeCard
                         rulesCard
                         if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true || model.prefs.stayLonger { stayCard }
@@ -51,6 +53,7 @@ struct JourneyView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
             .sheet(isPresented: $showingDemo) { JourneyDemoView() }
+            .sheet(isPresented: $showingFlight) { FlightPlanView() }
         }
     }
 
@@ -244,6 +247,24 @@ struct JourneyView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(W("journey.demoSub"))
+    }
+
+    private var flightCard: some View {
+        Button { showingFlight = true } label: {
+            GlassCard {
+                HStack(spacing: 12) {
+                    Image(systemName: "airplane.departure").font(.system(size: 26)).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("flight.open")).font(.headline)
+                        Text(W("flight.openSub")).font(.footnote).opacity(0.75)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.5)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(W("flight.openSub"))
     }
 
     private func sectionHeader(_ key: String, sub: String?) -> some View {

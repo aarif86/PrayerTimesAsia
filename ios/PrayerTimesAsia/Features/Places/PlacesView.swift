@@ -52,6 +52,8 @@ struct PlacesView: View {
     /// What the picked place is for: where to show times, or where home is.
     enum Purpose { case location, home }
     var purpose: Purpose = .location
+    /// When set, the picked place goes here and nothing else changes (the flight planner's destination).
+    var onPick: ((Place) -> Void)? = nil
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -64,7 +66,9 @@ struct PlacesView: View {
         @Bindable var search = search
         NavigationStack {
             List {
-                if search.query.isEmpty, purpose == .home {
+                if search.query.isEmpty, onPick != nil {
+                    Section { Text(W("flight.searchHint")).font(.footnote).foregroundStyle(.secondary) }
+                } else if search.query.isEmpty, purpose == .home {
                     homeSuggestions
                 } else if search.query.isEmpty {
                     Section {
@@ -149,7 +153,7 @@ struct PlacesView: View {
             .sheet(isPresented: $showPlan) { JourneyView() }
             .searchable(text: $search.query, placement: .navigationBarDrawer(displayMode: .always), prompt: W("phone.cityOrPlace"))
             .onChange(of: search.query) { search.update() }
-            .navigationTitle(purpose == .home ? W("places.whereHome") : W("settings.location"))
+            .navigationTitle(onPick != nil ? W("flight.to") : (purpose == .home ? W("places.whereHome") : W("settings.location")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
@@ -260,6 +264,7 @@ struct PlacesView: View {
     }
 
     private func pick(_ place: Place) {
+        if let onPick { onPick(place); dismiss(); return }
         switch purpose {
         case .location: model.choose(manual: place)
         case .home: model.setHome(place)

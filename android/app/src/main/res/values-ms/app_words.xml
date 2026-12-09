@@ -2426,4 +2426,33 @@
     <string name="journey_demoTip4" formatted="false">Satu-satunya perubahan ialah satu baris pendek pada amaran Zohor, Asar dan Isyak semasa anda bermusafir. Subuh dan Maghrib kekal sama.</string>
     <string name="journey_demoTrackerLine" formatted="false">Solat Zohor dan Asar bersama pada 1.20 pm. Tandakan kedua-duanya, dan kedua-duanya dikira tepat pada waktunya.</string>
     <string name="journey_demoTip5" formatted="false">Musafir dibenarkan menjamak, jadi ia tidak pernah ditunjukkan sebagai ganti atau terlepas.</string>
+    <string name="flight_open" formatted="false">Rancang solat penerbangan saya</string>
+    <string name="flight_openSub" formatted="false">Masukkan penerbangan anda dan lihat setiap solat sebelum, semasa dan selepas mendarat</string>
+    <string name="flight_title" formatted="false">Solat penerbangan</string>
+    <string name="flight_from" formatted="false">Dari</string>
+    <string name="flight_to" formatted="false">Ke</string>
+    <string name="flight_searchHint" formatted="false">Cari bandar tempat anda mendarat</string>
+    <string name="flight_chooseTo" formatted="false">Tempat anda mendarat</string>
+    <string name="flight_leaves" formatted="false">Berlepas</string>
+    <string name="flight_arrives" formatted="false">Mendarat</string>
+    <string name="flight_privacy" formatted="false">Ditaip di sini sahaja. Tiada apa disimpan atau dihantar.</string>
+    <string name="flight_show" formatted="false">Tunjuk solat saya</string>
+    <string name="flight_planTitle" formatted="false">Solat anda untuk penerbangan ini</string>
+    <string name="flight_beforeOrAir" formatted="false">Sudah masuk sebelum berlepas. Solat di lapangan terbang atau di dalam pesawat.</string>
+    <string name="flight_inTheAir" formatted="false">Jatuh semasa penerbangan. Solat di dalam pesawat.</string>
+    <string name="flight_airOrLanding" formatted="false">Masuk di dalam pesawat dan masih ada selepas anda mendarat. Solat di dalam pesawat atau selepas mendarat.</string>
+    <string name="flight_afterLanding" formatted="false">Masuk selepas anda mendarat. Solat di destinasi anda.</string>
+    <string name="flight_onPlaneHelp" formatted="false">Di dalam pesawat, kebanyakan orang solat di tempat duduk sambil duduk, menghadap ke hadapan supaya tidak mengganggu penumpang lain. Menghadap kiblat sebaik mungkin. Jika penerbangan ada bilik solat, anda boleh solat berdiri di situ. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="flight_windowAt" formatted="false">{start} hingga {end} di {city}</string>
+    <string name="flight_changeTimes" formatted="false">Ubah penerbangan</string>
+    <string name="flight_badTimes" formatted="false">Waktu mendarat mesti selepas waktu berlepas.</string>
+    <string name="flight_empty" formatted="false">Tiada solat jatuh dalam penerbangan ini.</string>
+    <string name="flight_qiblaOpen" formatted="false">Kiblat di dalam pesawat</string>
+    <string name="flight_qiblaTitle" formatted="false">Kiblat di dalam pesawat</string>
+    <string name="flight_qiblaClock" formatted="false">Kiblat di arah pukul {hour}</string>
+    <string name="flight_qiblaFront" formatted="false">Pukul 12 ialah bahagian depan pesawat. Pukul 3 ialah kanan anda, pukul 9 kiri anda dan pukul 6 di belakang anda.</string>
+    <string name="flight_qiblaEstimate" formatted="false">Anggaran daripada waktu penerbangan anda. Ini bukan kompas. Pesawat membelok, jadi semak semula nanti.</string>
+    <string name="flight_qiblaSlider" formatted="false">Sejauh mana penerbangan</string>
+    <string name="flight_qiblaNotFlying" formatted="false">Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.</string>
+    <string name="flight_qiblaDegrees" formatted="false">{deg} darjah ke kanan dari hidung pesawat</string>
 </resources>
