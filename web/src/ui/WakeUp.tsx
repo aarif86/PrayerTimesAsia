@@ -968,15 +968,6 @@ function awayWord(n: number): string {
   return n === 60 ? tr('early.hour') : tr('early.min', { n })
 }
 
-/** One line under "Remind me earlier" on the main page. */
-function earlySummary(p: Preferences): string {
-  const parts: string[] = []
-  const mins = AWAY_PRAYERS.map((x) => p.awayMinutes[x] ?? 0).filter((m) => m > 0)
-  if (p.awayReminder && mins.length) parts.push(tr('early.rowAway', { when: awayWord(Math.max(...mins)) }))
-  if (p.reminderMinutesBefore > 0) parts.push(tr('alerts.headsUpN', { n: p.reminderMinutesBefore }))
-  return parts.length ? parts.join(' · ') : tr('early.rowOff')
-}
-
 /** Early reminders: how early each prayer reminds you when you are away from home, and at home. */
 function EarlyPage({ back }: { back: () => void }) {
   const s = useStore()
