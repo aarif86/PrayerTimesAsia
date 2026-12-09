@@ -306,14 +306,17 @@ class AppStore {
   }
 
   daysHere(now = this.now()): number {
-    return this.prefs.arrivedAt ? Math.max(0, Math.floor((now - this.prefs.arrivedAt) / 86_400_000)) : 0
+    // Calendar days, so the day you arrive is day 0 and does not count.
+    if (!this.prefs.arrivedAt) return 0
+    const day = (t: number) => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) }
+    return Math.max(0, Math.round((day(now) - day(this.prefs.arrivedAt)) / 86_400_000))
   }
 
   musafirStatus(now = this.now()): MusafirStatus | null {
     const place = this.activePlace
     // A guessed home never says "traveller" or "home" until the user confirms it.
     if (!place || !this.prefs.homeConfirmed) return null
-    return musafirStatus(this.prefs.home?.coordinates, place.coordinates, this.daysHere(now), this.musafirRules)
+    return musafirStatus(this.prefs.home?.coordinates, place.coordinates, this.daysHere(now), this.musafirRules, this.prefs.stayLonger)
   }
 
   get officialSource(): OfficialSource | null {
@@ -1028,6 +1031,8 @@ class AppStore {
         p.lastCountryCode = code
         p.arrivedAt = this.now()
         p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
         p.arrivalBannerDismissed = firstEver
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
       }
@@ -1249,6 +1254,8 @@ function demoPreferences(demo: Demo): Preferences {
     p.musafirEnabled = true
     p.arrivedAt = now
     p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
     p.arrivalBannerDismissed = false
     p.trip = [
       { countryCode: 'VN', countryName: 'Vietnam', placeName: 'Hoàn Kiếm', arrived: now },
@@ -1263,6 +1270,8 @@ function demoPreferences(demo: Demo): Preferences {
     p.musafirEnabled = true
     p.arrivedAt = now
     p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
     p.arrivalBannerDismissed = false
   }
   return p

@@ -6,7 +6,7 @@ import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
 } from '../core/calendarSanad'
 import type { PrayerDay } from '../core/engine'
-import { musafirDistanceCheck, musafirGuidance, musafirPlan } from '../core/musafir'
+import { musafirDayLine, musafirDistanceCheck, musafirGuidance, musafirLastDay, musafirPlan } from '../core/musafir'
 import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../core/place'
 import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
@@ -351,13 +351,21 @@ export function JourneySheet() {
   const now = useNow(60_000)
   const status = s.musafirStatus(now)
   const rules = s.musafirRules
-  const g = status ? musafirGuidance(status, rules, s.naming) : null
+  const g = status ? musafirGuidance(status, rules, s.naming, s.prefs.stayLonger) : null
+  const on = s.prefs.musafirEnabled
   const km = status && status.kind !== 'home' ? status.distanceKm : null
   const today = s.day(now), tomorrow = s.day(noonDaysAfter(now, 1, s.timeZone))
   const home = s.prefs.home
   return (
     <Sheet title={tr('settings.journey')} full>
-      {home && !s.prefs.homeConfirmed ? <HomeQuestion /> : <div class="glass card" style={{ marginTop: '10px' }}>
+      <h3 class="journey-section">{tr('journey.sectionPlan')}</h3>
+      {!on ? (
+        <div class="glass card" style={{ marginTop: '10px' }}>
+          <div style={{ fontSize: '20px', fontWeight: 700 }}>{tr('journey.musafirOffTitle')}</div>
+          <p style={{ opacity: 0.9 }}>{tr('journey.musafirOffBody')}</p>
+          <button class="pill-btn" onClick={() => store.update((x) => { x.musafirEnabled = true })}>{tr('journey.musafirOffButton')}</button>
+        </div>
+      ) : home && !s.prefs.homeConfirmed ? <HomeQuestion /> : <div class="glass card" style={{ marginTop: '10px' }}>
         {g && status ? (
           <>
             <div class="row" style={{ gap: '10px' }}>{status.kind === 'traveller' ? <span class="journey-badge"><TabJourney size={18} /></span> : <House size={28} />}<span style={{ fontSize: '22px', fontWeight: 700 }}>{g.title}</span></div>
@@ -373,21 +381,22 @@ export function JourneySheet() {
                 ))}
               </div>
             )}
-            {s.prefs.arrivedAt != null && (status.kind === 'traveller' || status.kind === 'settled') && <div class="subhead" style={{ fontWeight: 600, opacity: 0.8 }}>{tr('journey.day', { n: s.daysHere(now) + 1 })} · {s.profile.name || tr('journey.thisPlace')}</div>}
+            {s.prefs.arrivedAt != null && (status.kind === 'traveller' || status.kind === 'settled') && <div class="subhead" style={{ fontWeight: 600, opacity: 0.8 }}>{musafirDayLine(s.daysHere(now), rules, s.profile.name || tr('journey.thisPlace'))}</div>}
+            {s.prefs.arrivedAt != null && status.kind === 'traveller' && <div class="footnote" style={{ opacity: 0.8 }}>{tr('journey.endsAfter', { date: fmtDate(musafirLastDay(s.prefs.arrivedAt, rules).getTime(), { weekday: 'short', day: 'numeric', month: 'short' }) })}</div>}
           </>
         ) : (
           <><div style={{ fontSize: '22px', fontWeight: 700 }}>{tr('journey.setHome')}</div><p style={{ opacity: 0.85 }}>{tr('journey.setHomeHelp')}</p>
             <button class="pill-btn" onClick={() => openSheet({ kind: 'places', forHome: true })}><House size={16} /> {tr('journey.setHomeButton')}</button></>
         )}
       </div>}
-      {status?.kind === 'traveller' && s.isRamadanDay(now) && (
+      {on && status?.kind === 'traveller' && s.isRamadanDay(now) && (
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="caps" style={{ opacity: 0.7 }}>{tr('journey.fasting')}</div>
           <p class="footnote" style={{ opacity: 0.9, margin: '8px 0 0' }}>{tr('journey.fastingHelp')}</p>
           <button class="pill-btn" style={{ marginTop: '10px' }} onClick={() => openSheet({ kind: 'ramadan' })}>{tr('journey.openRamadan')}</button>
         </div>
       )}
-      {status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && today && tomorrow && (
+      {on && status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && today && tomorrow && (
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="row"><span class="caps" style={{ opacity: 0.7 }}>{tr('journey.combined')}</span><span class="spacer" /><span class="caption" style={{ opacity: 0.6, fontWeight: 600 }}>{tr('falak.pendingReview')}</span></div>
           <div class="row headline" style={{ marginTop: '10px' }}><span>{s.name('dhuhr')} + {s.name('asr')}</span><span class="spacer" /><span class="mono">{s.formatted(today.times.dhuhr)} – {s.formatted(today.times.maghrib)}</span></div>
@@ -395,7 +404,9 @@ export function JourneySheet() {
           <p class="footnote" style={{ opacity: 0.85 }}>{tr('journey.jamakExplain')} {tr('journey.neverJoined', { name: s.name('fajr') })}</p>
         </div>
       )}
-      <div class="glass card row" style={{ marginTop: '16px' }}>
+      <h3 class="journey-section">{tr('journey.sectionSetup')}</h3>
+      <p class="footnote" style={{ opacity: 0.75, margin: '0 0 6px' }}>{tr('journey.sectionSetupSub')}</p>
+      <div class="glass card row" style={{ marginTop: '10px' }}>
         <div style={{ flex: 1 }}>
           <div class="caps" style={{ opacity: 0.7 }}>{tr('journey.home')}</div>
           <div class="headline">{home ? `${flag(placeProfile(home).code)} ${home.name}` : tr('settings.notSet')}</div>
@@ -413,6 +424,7 @@ export function JourneySheet() {
             <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{tr('journey.distanceHelp')}</div>
             <div class="subhead" style={{ opacity: 0.85, marginTop: '8px' }}>{tr('journey.shafii')}</div>
           </>}
+        <div class="footnote" style={{ opacity: 0.75, marginTop: '10px' }}>{tr('journey.straightLine')}</div>
         {status && (() => {
           const c = musafirDistanceCheck(status, rules)
           // Keyed on the chosen distance so switching 81 km and 89 km replays the fade and the answer visibly refreshes.
@@ -423,9 +435,19 @@ export function JourneySheet() {
           )
         })()}
       </div>
+      {on && (status?.kind === 'traveller' || s.prefs.stayLonger) && (
+        <div class="glass card" style={{ marginTop: '16px' }}>
+          <div class="caps" style={{ opacity: 0.7, marginBottom: '10px' }}>{tr('journey.stayTitle')}</div>
+          <Segmented value={s.prefs.stayLonger ? 'long' : 'short'} onChange={(v) => store.update((x) => { x.stayLonger = v === 'long' })}
+            options={[{ value: 'short', label: tr('journey.stayShort', { max: rules.school === 'hanafi' ? 15 : 3 }) }, { value: 'long', label: tr('journey.stayLong', { max: rules.school === 'hanafi' ? 15 : 3 }) }]} />
+          <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{tr('journey.stayHelp')}</div>
+        </div>
+      )}
+      <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={s.prefs.musafirEnabled} onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />
       {s.prefs.trip.length > 0 && (
         <div class="glass card" style={{ marginTop: '16px' }}>
-          <div class="caps" style={{ opacity: 0.7, marginBottom: '10px' }}>{tr('journey.prayedAt')}</div>
+          <h3 class="journey-section" style={{ marginTop: 0 }}>{tr('journey.sectionTrips')}</h3>
+          <p class="footnote" style={{ opacity: 0.75, margin: '0 0 8px' }}>{tr('journey.sectionTripsSub')}</p>
           {s.prefs.trip.slice(0, 12).map((t) => (
             <div class="row" style={{ gap: '10px', marginBottom: '8px' }}>
               <span>{profileFor(t.countryCode) ? flag(t.countryCode) : '🌏'}</span>

@@ -85,6 +85,10 @@ export interface Preferences {
   arrivalBannerDismissed: boolean
   /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
   musafirChipDismissed: boolean
+  /** "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival. */
+  stayLonger: boolean
+  /** Was a traveller last time we checked, so coming home can say Welcome home once. */
+  wasTraveller: boolean
   /** Long summer days notes closed, one per place and summer (core/longDays.ts longDaysKey). Stays on this device. */
   longDaysClosed: string[]
   /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this device. */
@@ -253,6 +257,8 @@ export const DEFAULT_PREFS: Preferences = {
   arrivedAt: null,
   arrivalBannerDismissed: true,
   musafirChipDismissed: false,
+  stayLonger: false,
+  wasTraveller: false,
   longDaysClosed: [],
   sourceAwayClosed: [],
   trip: [],
