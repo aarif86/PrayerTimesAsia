@@ -58,9 +58,18 @@ struct TodayView: View {
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .bottom) {
-            ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
-                .padding(.horizontal, Theme.gutter)
-                .padding(.bottom, 8)
+            VStack(spacing: 8) {
+                // One plain line only while resting. Never shown to anyone who has hidden rest days.
+                if model.trackerPaused && !model.prefs.restDaysHidden {
+                    Text(W(model.restQuietNow ? "tracker.restLineQuiet" : "tracker.restLine"))
+                        .font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.regularMaterial, in: Capsule())
+                }
+                ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
+            }
+            .padding(.horizontal, Theme.gutter)
+            .padding(.bottom, 8)
         }
         .overlay(alignment: .top) {
             if let styleToast {

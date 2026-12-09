@@ -1654,16 +1654,23 @@ final class AppModel {
         prefs = Preferences()
     }
 
+    /// Prayer alerts stay quiet while resting. Never for longer than 15 days (haid) or 40 (nifas), so forgetting to end rest days cannot silence them for good.
+    var restQuietNow: Bool {
+        guard prefs.restQuiet, let since = prefs.trackerPausedSince, let start = CivilDay(since) else { return false }
+        return start.adding(prefs.restReason == "nifas" ? 40 : 15).key >= trackerToday
+    }
+
     func scheduleNotifications(then done: (@Sendable () -> Void)? = nil) {
         guard let place = activePlace else { done?(); return }
         var alerts: [NotificationScheduler.Alert] = []
-        let atHome = prefs.reminderMinutesBefore
+        let quiet = restQuietNow
+        let atHome = quiet ? 0 : prefs.reminderMinutesBefore
         let away = AwayReminder.isAway(home: prefs.home, homeConfirmed: prefs.homeConfirmed, here: place)
-        let anyEarly = atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 })
-        let onTime = prefs.notificationsEnabled
+        let anyEarly = !quiet && (atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 }))
+        let onTime = prefs.notificationsEnabled && !quiet
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
-        let endOn = prefs.endMinutes.values.contains { $0 > 0 }
-        let jumuah = prefs.jumuahReminderMinutes
+        let endOn = !quiet && prefs.endMinutes.values.contains { $0 > 0 }
+        let jumuah = quiet ? 0 : prefs.jumuahReminderMinutes
         let inSingapore = MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode)
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
@@ -1707,7 +1714,7 @@ final class AppModel {
                 }
             }
             guard offset >= 0 else { continue }
-            if offset < 6 { ramadan += ramadanAlerts(pd, here: here, maghribAlertOn: maghribAlertOn) }
+            if offset < 6 && !quiet { ramadan += ramadanAlerts(pd, here: here, maghribAlertOn: maghribAlertOn) }
             // Rung as an alarm instead (wakeUpPlan) when Ring as an alarm is on.
             if jumuah > 0 && !prefs.jumuahLeaveAlarm && isFriday(pd.time(.dhuhr)) {
                 let j = jumuahStart(pd)

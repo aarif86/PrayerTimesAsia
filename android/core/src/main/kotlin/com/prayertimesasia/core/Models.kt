@@ -256,6 +256,18 @@ data class FastsToMakeUp(val record: Int, val added: Int, val madeUp: Int) {
     val total: Int get() = maxOf(0, record + added - madeUp)
 }
 
+/**
+ * Prayer alerts stay quiet while resting. Never for longer than 15 days (haid) or 40 (nifas), so forgetting to end
+ * rest days cannot silence them for good. [todayKey] is "yyyy-MM-dd".
+ */
+fun Preferences.restQuietAt(todayKey: String): Boolean {
+    val since = trackerPausedSince ?: return false
+    if (!restQuiet) return false
+    val start = runCatching { java.time.LocalDate.parse(since) }.getOrNull() ?: return false
+    val today = runCatching { java.time.LocalDate.parse(todayKey) }.getOrNull() ?: return false
+    return !today.isAfter(start.plusDays(if (restReason == "nifas") 40L else 15L))
+}
+
 fun Preferences.fastsToMakeUp(): FastsToMakeUp = FastsToMakeUp(
     record = fastLog.values.count { it.isMissed },
     added = fastOwed.sumOf { maxOf(0, it.days) },
@@ -328,6 +340,10 @@ data class Preferences(
     val fastOwed: List<FastOwed> = emptyList(),
     /** Fasts made up with "I made up a fast today". Made up days marked in the Ramadan record count too. */
     val fastMadeUp: Int = 0,
+    /** While resting, prayer alerts and nudges pause (alarms the person set still ring). On by default. */
+    val restQuiet: Boolean = true,
+    /** Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten. */
+    val restReason: String = "haid",
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */

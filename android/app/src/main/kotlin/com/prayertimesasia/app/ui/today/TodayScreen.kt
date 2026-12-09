@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import com.prayertimesasia.core.restQuietAt
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -160,7 +161,23 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
         // The little spinner only needs to show that the pull was heard.
         LaunchedEffect(pulling) { if (pulling) { delay(1200); pulling = false } }
         StyleToast(state)
+        RestLine(state, Modifier.align(Alignment.BottomCenter))
     }
+}
+
+/** One plain line only while resting. Never shown to anyone who has hidden rest days. */
+@Composable
+private fun RestLine(state: AppState, modifier: Modifier) {
+    val p = state.prefs
+    if (p.trackerPausedSince == null || p.restDaysHidden) return
+    val quiet = p.restQuietAt(state.resolver.trackerToday(state.now))
+    Text(
+        com.prayertimesasia.app.ui.components.tr(if (quiet) R.string.tracker_restLineQuiet else R.string.tracker_restLine),
+        style = Txt.footnote, color = Palette.primary, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = modifier.padding(horizontal = Dims.gutter, vertical = 12.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape).background(Palette.primary.copy(alpha = 0.12f))
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+    )
 }
 
 /** The new style's (or appearance's) name, shown for a moment after switching. */

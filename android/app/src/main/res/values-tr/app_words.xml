@@ -2225,6 +2225,10 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Önce dinlenme günlerini bitir, sonra gizleyebilirsin.</string>
     <string name="tracker_showRest" formatted="false">Dinlenme günlerini göster (hayız, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Kapalıyken dinlenme günleriyle ilgili tüm satırlar ve seçenekler gizlenir.</string>
+    <string name="tracker_restQuiet" formatted="false">Bildirimleri sessiz tut</string>
+    <string name="tracker_restQuietSub" formatted="false">Dinlenirken namaz bildirimleri ve hatırlatmalar durur. Kurduğun alarmlar çalmaya devam eder. Dinlenme günlerini bitirince geri gelir.</string>
+    <string name="tracker_restLine" formatted="false">Dinlenmede. Bugün borçlu olduğun bir şey yok.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Dinlenmede. Bugün borçlu olduğun bir şey yok. Bildirimler sessiz.</string>
     <string name="fasts_title" formatted="false">Kaza orucu</string>
     <string name="fasts_rowNone" formatted="false">Kaza edilecek bir şey yok</string>
     <string name="fasts_rowSome" formatted="false">{n} gün kaza edilecek</string>

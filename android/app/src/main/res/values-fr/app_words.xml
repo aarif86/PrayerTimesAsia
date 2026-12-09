@@ -2225,6 +2225,10 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Terminez d\'abord vos jours de repos, puis vous pourrez les masquer.</string>
     <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
+    <string name="tracker_restQuiet" formatted="false">Garder les alertes silencieuses</string>
+    <string name="tracker_restQuietSub" formatted="false">Les alertes de prière et les rappels sont suspendus pendant le repos. Les alarmes que vous avez réglées sonnent toujours. Ils reviennent quand vous terminez les jours de repos.</string>
+    <string name="tracker_restLine" formatted="false">Au repos. Rien n\'est dû aujourd\'hui.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Au repos. Rien n\'est dû aujourd\'hui. Les alertes sont silencieuses.</string>
     <string name="fasts_title" formatted="false">Jeûnes à rattraper</string>
     <string name="fasts_rowNone" formatted="false">Rien à rattraper</string>
     <string name="fasts_rowSome" formatted="false">{n} jours à rattraper</string>

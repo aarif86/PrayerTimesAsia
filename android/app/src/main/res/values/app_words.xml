@@ -2225,6 +2225,10 @@
     <string name="tracker_hideRestEndFirst" formatted="false">End your rest days first, then you can hide them.</string>
     <string name="tracker_showRest" formatted="false">Show rest days (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Off hides every rest day row and choice.</string>
+    <string name="tracker_restQuiet" formatted="false">Keep alerts quiet</string>
+    <string name="tracker_restQuietSub" formatted="false">Prayer alerts and nudges pause while you rest. Alarms you set still ring. They come back when you end rest days.</string>
+    <string name="tracker_restLine" formatted="false">Resting. Nothing is owed today.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Resting. Nothing is owed today. Alerts are quiet.</string>
     <string name="fasts_title" formatted="false">Fasts to make up</string>
     <string name="fasts_rowNone" formatted="false">Nothing to make up</string>
     <string name="fasts_rowSome" formatted="false">{n} days to make up</string>

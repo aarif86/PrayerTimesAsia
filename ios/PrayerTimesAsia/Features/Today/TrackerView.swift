@@ -536,6 +536,11 @@ struct TrackerRestPage: View {
             if model.trackerPaused {
                 Section { HadithView(id: .illness, style: .line).hadithRow() }
             }
+            Section {
+                Toggle(W("tracker.restQuiet"), isOn: Binding(get: { model.prefs.restQuiet }, set: { model.prefs.restQuiet = $0 }))
+            } footer: {
+                Text(W("tracker.restQuietSub"))
+            }
             // For anyone who will never use this: it goes away everywhere, and comes back in Tracker settings.
             Section {
                 Button { model.prefs.restDaysHidden = true; dismiss() } label: {

@@ -2225,6 +2225,10 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Tamatkan hari rehat anda dahulu, kemudian anda boleh menyembunyikannya.</string>
     <string name="tracker_showRest" formatted="false">Papar hari uzur (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Apabila dimatikan, semua baris dan pilihan hari rehat disembunyikan.</string>
+    <string name="tracker_restQuiet" formatted="false">Senyapkan peringatan</string>
+    <string name="tracker_restQuietSub" formatted="false">Peringatan solat dan peringatan lembut dijeda semasa anda berehat. Penggera yang anda tetapkan masih berbunyi. Ia kembali apabila anda menamatkan hari rehat.</string>
+    <string name="tracker_restLine" formatted="false">Berehat. Tiada yang terhutang hari ini.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Berehat. Tiada yang terhutang hari ini. Peringatan senyap.</string>
     <string name="fasts_title" formatted="false">Puasa untuk diganti</string>
     <string name="fasts_rowNone" formatted="false">Tiada yang perlu diganti</string>
     <string name="fasts_rowSome" formatted="false">{n} hari untuk diganti</string>

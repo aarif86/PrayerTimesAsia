@@ -154,6 +154,9 @@ fun TrackerSheetContent(state: AppState) {
                     }
                 }
             }
+            Section(null, tr(R.string.tracker_restQuietSub)) {
+                SwitchRow(tr(R.string.tracker_restQuiet), state.prefs.restQuiet) { on -> state.update { it.copy(restQuiet = on) } }
+            }
             // For anyone who will never use this: it goes away everywhere, and comes back in Tracker settings.
             Text(tr(R.string.tracker_hideRest), style = Txt.subheadlineSemibold,
                 color = if (since == null) Palette.accent else Palette.secondary, textAlign = TextAlign.Center,

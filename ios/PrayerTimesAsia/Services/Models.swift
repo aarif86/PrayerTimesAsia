@@ -390,6 +390,10 @@ struct Preferences: Codable, Equatable, Sendable {
     var fastOwed: [FastOwed] = []
     /// Fasts made up with "I made up a fast today". Made up days marked in the Ramadan record count too.
     var fastMadeUp = 0
+    /// While resting, prayer alerts and nudges pause (alarms the person set still ring). On by default.
+    var restQuiet = true
+    /// Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten.
+    var restReason = "haid"
     /// The headline and question used on the last share, so the next one differs ("2-3").
     var shareLastPair: String?
     /// The share card on the Prayer screen right now, so it stays until the person answers it.
@@ -620,6 +624,8 @@ struct Preferences: Codable, Equatable, Sendable {
         restDaysHidden = v(.restDaysHidden, d.restDaysHidden)
         fastOwed = v(.fastOwed, d.fastOwed)
         fastMadeUp = v(.fastMadeUp, d.fastMadeUp)
+        restQuiet = v(.restQuiet, d.restQuiet)
+        restReason = v(.restReason, d.restReason)
         shareLastPair = v(.shareLastPair, d.shareLastPair)
         shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)

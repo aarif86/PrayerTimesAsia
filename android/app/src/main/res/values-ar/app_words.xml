@@ -2225,6 +2225,10 @@
     <string name="tracker_hideRestEndFirst" formatted="false">أنهِ أيام الراحة أولًا، ثم يمكنك إخفاءها.</string>
     <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
     <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
+    <string name="tracker_restQuiet" formatted="false">إبقاء التنبيهات هادئة</string>
+    <string name="tracker_restQuietSub" formatted="false">تتوقف تنبيهات الصلاة والتذكيرات أثناء الراحة. المنبهات التي ضبطتها تبقى تعمل. وتعود عند إنهاء أيام الراحة.</string>
+    <string name="tracker_restLine" formatted="false">في راحة. لا شيء عليك اليوم.</string>
+    <string name="tracker_restLineQuiet" formatted="false">في راحة. لا شيء عليك اليوم. التنبيهات هادئة.</string>
     <string name="fasts_title" formatted="false">صيام للقضاء</string>
     <string name="fasts_rowNone" formatted="false">لا شيء للقضاء</string>
     <string name="fasts_rowSome" formatted="false">{n} أيام للقضاء</string>
