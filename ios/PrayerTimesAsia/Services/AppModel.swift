@@ -135,6 +135,11 @@ final class AppModel {
         backgroundMovePending = false
         guard let code = place.countryCode, let before = countryBeforeBackgroundMove, before != code,
               place.name != "Current location" else { return }
+        // Someone who crosses every day for work hears the Welcome once per country per day.
+        let welcomeKey = "travel.welcomeDay." + code
+        let today = Calendar.current.startOfDay(for: .now).timeIntervalSince1970
+        if UserDefaults.standard.double(forKey: welcomeKey) == today { return }
+        UserDefaults.standard.set(today, forKey: welcomeKey)
         let content = UNMutableNotificationContent()
         let name = place.countryName ?? place.name
         content.title = W("travel.welcomeTitle", ["place": name])
@@ -393,8 +398,10 @@ final class AppModel {
     }
 
     var daysHere: Int {
+        // Calendar days, so the day you arrive is day 0 and does not count.
         guard let arrived = prefs.arrivedAt else { return 0 }
-        return max(0, Calendar.current.dateComponents([.day], from: arrived, to: .now).day ?? 0)
+        let cal = Calendar.current
+        return max(0, cal.dateComponents([.day], from: cal.startOfDay(for: arrived), to: cal.startOfDay(for: .now)).day ?? 0)
     }
 
     /// Nil until home is set and the user has said it is home, so a guessed
@@ -402,7 +409,7 @@ final class AppModel {
     var musafirStatus: Musafir.Status? {
         guard let place = activePlace, prefs.homeConfirmed else { return nil }
         return Musafir.status(home: prefs.home?.coordinates, current: place.coordinates,
-                              daysHere: daysHere, rules: musafirRules)
+                              daysHere: daysHere, rules: musafirRules, stayLonger: prefs.stayLonger)
     }
 
     // MARK: Times
@@ -1245,12 +1252,15 @@ final class AppModel {
             p.lastCountryCode = code
             p.arrivedAt = .now
             p.musafirChipDismissed = false
+            p.stayLonger = false
+            p.wasTraveller = false
             p.arrivalBannerDismissed = isFirstEver
             p.trip.insert(TripStop(countryCode: code, countryName: place.countryName ?? code,
                                    placeName: place.name, arrived: .now), at: 0)
             if p.trip.count > 30 { p.trip.removeLast(p.trip.count - 30) }
         }
         prefs = p
+        checkWelcomeHome()
         // Fetch this area's masjid list now, while there's signal, so the
         // Masjid tab works at once (and offline) later. Tiny, and only once a week.
         if !Self.isDemo {
@@ -1259,6 +1269,31 @@ final class AppModel {
         }
         refreshOfficialTimetable()
         scheduleNotifications()
+    }
+
+    /// The short traveller line on a Zohor, Asar or Isyak alert, only while the concession can still hold at that time.
+    private func travellerAlertLine(_ prayer: Prayer, at time: Date) -> String? {
+        guard prefs.musafirEnabled, !prefs.stayLonger, let status = musafirStatus, status.isTraveller,
+              let arrived = prefs.arrivedAt, let last = Musafir.lastDay(arrivedAt: arrived, rules: musafirRules),
+              time < Calendar.current.date(byAdding: .day, value: 1, to: last) ?? last else { return nil }
+        return Musafir.alertLine(for: prayer, rules: musafirRules, naming: naming)
+    }
+
+    /// A traveller who is back within the travel distance of home hears it once: pray in full again.
+    private func checkWelcomeHome() {
+        guard !Self.isDemo, prefs.musafirEnabled, let status = musafirStatus else { return }
+        if status.isTraveller { prefs.wasTraveller = true; return }
+        guard prefs.wasTraveller else { return }
+        switch status {
+        case .home, .nearby: break
+        default: return
+        }
+        prefs.wasTraveller = false
+        let content = UNMutableNotificationContent()
+        content.title = W("journey.homeAgainTitle")
+        content.body = W("journey.homeAgainBody", ["km": Int(musafirRules.thresholdKm)])
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "travel-home-again", content: content, trigger: nil))
     }
 
     // MARK: Ramadan and Syawal
@@ -1750,10 +1785,11 @@ final class AppModel {
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
+                let travelLine = travellerAlertLine(prayer, at: time)
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
-                                    body: FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
+                                    body: (FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
                                                         year: pd.year, month: pd.month, day: pd.day, name: name)
-                                        ?? AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name), fireDate: time,
+                                        ?? AlertLines.line(lineLang, prayer: prayer, friday: isFriday(time), year: pd.year, month: pd.month, day: pd.day, name: name)) + (travelLine.map { "\n" + $0 } ?? ""), fireDate: time,
                                     sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: prayer == .fajr) : .standard, silent: silent, essential: true,
                                     remind: remindInfo(prayer, name: name, pd: pd, inSingapore: inSingapore)))
             }
