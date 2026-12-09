@@ -55,3 +55,23 @@ describe('journey and musafir', () => {
     expect(musafirPlan(shafii, 'urdu')[0].name).toBe(musafirPlan(shafii, 'arabic')[0].name)
   })
 })
+
+import { joinPlan } from '../src/core/musafir'
+describe('joining two prayers', () => {
+  it('does nothing unless chosen', () => { expect(joinPlan('dhuhr', 'none', false, false)).toBeNull() })
+  it('early keeps the first alert and drops the second', () => {
+    expect(joinPlan('dhuhr', 'early', false, false)).toEqual({ drop: false, line: 'early' })
+    expect(joinPlan('asr', 'early', false, false)).toEqual({ drop: true, line: null })
+    expect(joinPlan('maghrib', 'early', false, false)).toEqual({ drop: false, line: 'early' })
+    expect(joinPlan('isha', 'early', false, false)).toEqual({ drop: true, line: null })
+  })
+  it('later drops the first alert and keeps the second', () => {
+    expect(joinPlan('dhuhr', 'later', false, false)).toEqual({ drop: true, line: null })
+    expect(joinPlan('asr', 'later', false, false)).toEqual({ drop: false, line: 'later' })
+  })
+  it('never touches Fajr, Friday Zohor or Maghrib in Ramadan', () => {
+    expect(joinPlan('fajr', 'later', false, false)).toBeNull()
+    expect(joinPlan('dhuhr', 'later', true, false)).toBeNull()
+    expect(joinPlan('maghrib', 'later', false, true)).toEqual({ drop: false, line: null })
+  })
+})

@@ -46,6 +46,8 @@ internal object NotifyWordsData {
             "notify.laterBody" to "Still open until {time}.",
             "notify.jumuah30Title" to "{name} in 30 min",
             "notify.jumuah30Body" to "Starts at {time}.",
+            "notify.joinEarly" to "Joined early. Pray {first} and {second} together now.",
+            "notify.joinLater" to "Joined later. Pray {first} and {second} together now.",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
@@ -89,6 +91,8 @@ internal object NotifyWordsData {
             "notify.laterBody" to "Waktu masih berterusan hingga {time}.",
             "notify.jumuah30Title" to "{name} dalam 30 minit",
             "notify.jumuah30Body" to "Bermula pada {time}.",
+            "notify.joinEarly" to "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
+            "notify.joinLater" to "Jamak takhir. Solat {first} dan {second} bersama sekarang.",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
@@ -132,6 +136,8 @@ internal object NotifyWordsData {
             "notify.laterBody" to "Waktunya masih berlangsung sampai {time}.",
             "notify.jumuah30Title" to "{name} 30 menit lagi",
             "notify.jumuah30Body" to "Dimulai pukul {time}.",
+            "notify.joinEarly" to "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
+            "notify.joinLater" to "Jamak takhir. Salat {first} dan {second} bersama sekarang.",
         ),
     )
 }

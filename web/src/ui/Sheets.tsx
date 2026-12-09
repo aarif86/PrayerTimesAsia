@@ -6,6 +6,7 @@ import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
 } from '../core/calendarSanad'
 import type { PrayerDay } from '../core/engine'
+import type { JoinChoice } from '../core/musafir'
 import { musafirDayLine, musafirDistanceCheck, musafirGuidance, musafirLastDay, musafirPlan } from '../core/musafir'
 import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../core/place'
 import { OBLIGATORY } from '../core/prayer'
@@ -441,6 +442,15 @@ export function JourneySheet() {
           <Segmented value={s.prefs.stayLonger ? 'long' : 'short'} onChange={(v) => store.update((x) => { x.stayLonger = v === 'long' })}
             options={[{ value: 'short', label: tr('journey.stayShort', { max: rules.school === 'hanafi' ? 15 : 3 }) }, { value: 'long', label: tr('journey.stayLong', { max: rules.school === 'hanafi' ? 15 : 3 }) }]} />
           <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{tr('journey.stayHelp')}</div>
+        </div>
+      )}
+      {on && status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && (
+        <div class="glass card" style={{ marginTop: '16px' }}>
+          <div class="caps" style={{ opacity: 0.7, marginBottom: '6px' }}>{tr('join.title')}</div>
+          <p class="footnote" style={{ opacity: 0.85, margin: '0 0 10px' }}>{tr('join.sub')}</p>
+          <Segmented value={s.prefs.joinChoice} onChange={(v) => store.update((x) => { x.joinChoice = v as JoinChoice })}
+            options={[{ value: 'none', label: tr('join.none') }, { value: 'early', label: tr('join.early') }, { value: 'later', label: tr('join.later') }]} />
+          <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{s.prefs.joinChoice === 'early' ? tr('join.earlyHelp') : s.prefs.joinChoice === 'later' ? tr('join.laterHelp') : tr('join.noneHelp')}</div>
         </div>
       )}
       <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={s.prefs.musafirEnabled} onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />

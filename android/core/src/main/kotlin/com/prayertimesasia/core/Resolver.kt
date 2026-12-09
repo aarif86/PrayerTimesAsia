@@ -202,6 +202,16 @@ class Resolver(
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
     }
 
+    /** The join choice for this prayer at this time, only while the traveller concession can hold (Shafi'i, not Hanafi). */
+    fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinPlan? {
+        if (prefs.joinChoice == JoinChoice.NONE || !prefs.musafirEnabled || prefs.stayLonger || asrSchool == AsrSchool.HANAFI) return null
+        if (musafirStatus(now)?.isTraveller != true) return null
+        val arrived = prefs.arrivedAt ?: return null
+        val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(zone).toLocalDate(), musafirRules)
+        if (!time.isBefore(last.plusDays(1).atStartOfDay(zone).toInstant())) return null
+        return Musafir.joinPlan(prayer, prefs.joinChoice, isFriday(time), isRamadanDay(time))
+    }
+
     fun isFriday(instant: Instant): Boolean = instant.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
 
     /** Singapore's choice of the second Friday session applies only while the place shown is in Singapore. */

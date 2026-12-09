@@ -47,4 +47,18 @@ class MusafirTest {
         assertEquals(false, counts)
         assertTrue(text, text.startsWith("You are 80 km from home. That is less than 81 km"))
     }
+
+    @Test fun joinChoiceChangesAlertsOnlyWhenChosen() {
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.NONE, friday = false, ramadan = false))
+        assertEquals(Musafir.JoinPlan(false, true), Musafir.joinPlan(Prayer.DHUHR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinPlan(true, null), Musafir.joinPlan(Prayer.ASR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinPlan(true, null), Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinPlan(false, false), Musafir.joinPlan(Prayer.ISHA, JoinChoice.LATER, false, false))
+    }
+
+    @Test fun joinNeverTouchesFajrFridayZohorOrRamadanMaghrib() {
+        assertNull(Musafir.joinPlan(Prayer.FAJR, JoinChoice.LATER, false, false))
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, friday = true, ramadan = false))
+        assertEquals(Musafir.JoinPlan(false, null), Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, ramadan = true))
+    }
 }

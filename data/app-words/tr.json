@@ -2461,6 +2461,6 @@
   "join.noneHelp": "Alerts stay as usual, one for each prayer.",
   "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
   "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-  "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-  "join.alertLater": "Joined later. Pray {first} and {second} together now."
+  "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+  "notify.joinLater": "Joined later. Pray {first} and {second} together now."
 }

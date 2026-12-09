@@ -9,6 +9,7 @@ import com.prayertimesasia.core.hasAlarm
 import com.prayertimesasia.core.AlertLines
 import com.prayertimesasia.core.FunLines
 import com.prayertimesasia.core.FunMode
+import com.prayertimesasia.core.JoinChoice
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.JumuahLeave
 import com.prayertimesasia.core.Hadith
@@ -81,6 +82,8 @@ object AlarmScheduler {
                             continue
                         }
                         if (!nudges) continue
+                        // Joined later: the first prayer is prayed with the second, so no "running out" for it.
+                        if (p.joinChoice == JoinChoice.LATER && r.joinPlanFor(w.prayer, w.start, now)?.drop == true) continue
                         // Isyak is open until Subuh: a nudge then would only disturb sleep.
                         if (w.prayer == Prayer.ISHA || w.prayer !in p.notifyPrayers) continue
                         if (r.isPrayed(w.prayer, w.start) || r.isExcused(w.start)) continue
@@ -110,9 +113,10 @@ object AlarmScheduler {
                     val time = day.time(prayer)
                     val name = r.prayerName(prayer, time)
                     val id = "$key-${prayer.raw}"
+                    val join = r.joinPlanFor(prayer, time, now)
                     // One early reminder per prayer: the away choice when away from home, else the at-home choice.
                     val early = AwayReminder.minutes(prayer, away, p.awayReminder, p.awayMinutes, atHome, p.hasAlarm(prayer))
-                    if (early > 0) {
+                    if (early > 0 && join?.drop != true) {
                         // The heads-up before the prayer, on its own switch: for when a
                         // meeting or work would otherwise run past the time.
                         val title = if (prayer == Prayer.SUNRISE) NotifyWords.line(r.appLang, "notify.endsIn", "name" to Prayer.FAJR.name(r.naming), "n" to early)
@@ -143,8 +147,13 @@ object AlarmScheduler {
                             silent = r.isSilent(time, prayer))
                         continue
                     }
-                    out += Alert(id, "$name · ${r.formatted(time)}", FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
-                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name), time, Kind.PRAYER, sound,
+                    if (join?.drop == true) continue
+                    val pair = if (prayer == Prayer.DHUHR || prayer == Prayer.ASR) Prayer.DHUHR to Prayer.ASR else Prayer.MAGHRIB to Prayer.ISHA
+                    val joinLine = join?.early?.let {
+                        NotifyWords.line(r.appLang, if (it) "notify.joinEarly" else "notify.joinLater", "first" to pair.first.name(r.naming), "second" to pair.second.name(r.naming))
+                    }
+                    out += Alert(id, "$name · ${r.formatted(time)}", (FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
+                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name)) + (joinLine?.let { "\n" + it } ?: ""), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }
             }

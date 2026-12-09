@@ -2464,8 +2464,8 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let msLines: [String: String] = [
@@ -4931,8 +4931,8 @@ extension AppWords {
         "join.noneHelp": "Makluman kekal seperti biasa, satu untuk setiap solat.",
         "join.earlyHelp": "Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.",
         "join.laterHelp": "Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.",
-        "join.alertEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
-        "join.alertLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang.",
+        "notify.joinEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
+        "notify.joinLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang.",
     ]
 
     static let idLines: [String: String] = [
@@ -7398,8 +7398,8 @@ extension AppWords {
         "join.noneHelp": "Pengingat tetap seperti biasa, satu untuk setiap salat.",
         "join.earlyHelp": "Salat keduanya pada waktu salat pertama. Anda menerima satu pengingat untuk pasangan itu.",
         "join.laterHelp": "Salat keduanya pada waktu salat kedua. Anda menerima satu pengingat untuk pasangan itu.",
-        "join.alertEarly": "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
-        "join.alertLater": "Jamak takhir. Salat {first} dan {second} bersama sekarang.",
+        "notify.joinEarly": "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
+        "notify.joinLater": "Jamak takhir. Salat {first} dan {second} bersama sekarang.",
     ]
 
     static let arLines: [String: String] = [
@@ -9865,8 +9865,8 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let urLines: [String: String] = [
@@ -12332,8 +12332,8 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let bnLines: [String: String] = [
@@ -14799,8 +14799,8 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let trLines: [String: String] = [
@@ -17266,8 +17266,8 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let frLines: [String: String] = [
@@ -19733,7 +19733,7 @@ extension AppWords {
         "join.noneHelp": "Alerts stay as usual, one for each prayer.",
         "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
         "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
-        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
-        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
+        "notify.joinEarly": "Joined early. Pray {first} and {second} together now.",
+        "notify.joinLater": "Joined later. Pray {first} and {second} together now.",
     ]
 }

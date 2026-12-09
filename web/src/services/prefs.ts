@@ -1,3 +1,5 @@
+import type { JoinChoice } from '../core/musafir'
+import { JOIN_CHOICES } from '../core/musafir'
 import { unifyAlerts } from '../core/alertMode'
 import { FUN_MODES, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
@@ -89,6 +91,8 @@ export interface Preferences {
   stayLonger: boolean
   /** Was a traveller last time we checked, so coming home can say Welcome home once. */
   wasTraveller: boolean
+  /** How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen. */
+  joinChoice: JoinChoice
   /** Long summer days notes closed, one per place and summer (core/longDays.ts longDaysKey). Stays on this device. */
   longDaysClosed: string[]
   /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this device. */
@@ -259,6 +263,7 @@ export const DEFAULT_PREFS: Preferences = {
   musafirChipDismissed: false,
   stayLonger: false,
   wasTraveller: false,
+  joinChoice: 'none',
   longDaysClosed: [],
   sourceAwayClosed: [],
   trip: [],
@@ -409,6 +414,7 @@ export function decodePreferences(raw: unknown): Preferences {
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
   if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
+  if (!JOIN_CHOICES.includes(out.joinChoice)) out.joinChoice = 'none'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).

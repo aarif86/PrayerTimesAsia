@@ -2463,6 +2463,6 @@
     <string name="join_noneHelp" formatted="false">Makluman kekal seperti biasa, satu untuk setiap solat.</string>
     <string name="join_earlyHelp" formatted="false">Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.</string>
     <string name="join_laterHelp" formatted="false">Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.</string>
-    <string name="join_alertEarly" formatted="false">Jamak takdim. Solat {first} dan {second} bersama sekarang.</string>
-    <string name="join_alertLater" formatted="false">Jamak takhir. Solat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinEarly" formatted="false">Jamak takdim. Solat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinLater" formatted="false">Jamak takhir. Solat {first} dan {second} bersama sekarang.</string>
 </resources>

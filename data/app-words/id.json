@@ -2461,6 +2461,6 @@
   "join.noneHelp": "Pengingat tetap seperti biasa, satu untuk setiap salat.",
   "join.earlyHelp": "Salat keduanya pada waktu salat pertama. Anda menerima satu pengingat untuk pasangan itu.",
   "join.laterHelp": "Salat keduanya pada waktu salat kedua. Anda menerima satu pengingat untuk pasangan itu.",
-  "join.alertEarly": "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
-  "join.alertLater": "Jamak takhir. Salat {first} dan {second} bersama sekarang."
+  "notify.joinEarly": "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
+  "notify.joinLater": "Jamak takhir. Salat {first} dan {second} bersama sekarang."
 }

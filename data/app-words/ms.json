@@ -2461,6 +2461,6 @@
   "join.noneHelp": "Makluman kekal seperti biasa, satu untuk setiap solat.",
   "join.earlyHelp": "Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.",
   "join.laterHelp": "Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.",
-  "join.alertEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
-  "join.alertLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang."
+  "notify.joinEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
+  "notify.joinLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang."
 }

@@ -1304,11 +1304,11 @@ final class AppModel {
         let early = prefs.joinChoice == .early
         let args: [String: CustomStringConvertible] = ["first": pair.first.name(naming), "second": pair.second.name(naming)]
         if isFirst {
-            if early { return (false, W("join.alertEarly", args)) }
+            if early { return (false, W("notify.joinEarly", args)) }
             return (!(prayer == .maghrib && isRamadanDay(time)), nil)
         }
         if early { return (true, nil) }
-        return (false, W("join.alertLater", args))
+        return (false, W("notify.joinLater", args))
     }
 
     /// A traveller who is back within the travel distance of home hears it once: pray in full again.

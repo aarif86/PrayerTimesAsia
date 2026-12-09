@@ -2463,6 +2463,6 @@
     <string name="join_noneHelp" formatted="false">Pengingat tetap seperti biasa, satu untuk setiap salat.</string>
     <string name="join_earlyHelp" formatted="false">Salat keduanya pada waktu salat pertama. Anda menerima satu pengingat untuk pasangan itu.</string>
     <string name="join_laterHelp" formatted="false">Salat keduanya pada waktu salat kedua. Anda menerima satu pengingat untuk pasangan itu.</string>
-    <string name="join_alertEarly" formatted="false">Jamak takdim. Salat {first} dan {second} bersama sekarang.</string>
-    <string name="join_alertLater" formatted="false">Jamak takhir. Salat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinEarly" formatted="false">Jamak takdim. Salat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinLater" formatted="false">Jamak takhir. Salat {first} dan {second} bersama sekarang.</string>
 </resources>

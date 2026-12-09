@@ -55,6 +55,7 @@ import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.app.ui.theme.display
 import com.prayertimesasia.core.AsiaRegions
 import com.prayertimesasia.core.AsrSchool
+import com.prayertimesasia.core.JoinChoice
 import com.prayertimesasia.core.Musafir
 import com.prayertimesasia.core.Prayer
 import java.text.NumberFormat
@@ -211,6 +212,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                 }
             }
             if (state.prefs.musafirEnabled && (status?.isTraveller == true || state.prefs.stayLonger)) StayCard(state)
+            if (state.prefs.musafirEnabled && r.asrSchool != AsrSchool.HANAFI && status?.isTraveller == true) JoinCard(state)
             GlassCard {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f)) {
@@ -286,6 +288,31 @@ private fun StayCard(state: AppState) {
                 }
             }
             Text(tr(R.string.journey_stayHelp), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+        }
+    }
+}
+
+@Composable
+private fun JoinCard(state: AppState) {
+    val choices = listOf(JoinChoice.NONE to tr(R.string.join_none), JoinChoice.EARLY to tr(R.string.join_early), JoinChoice.LATER to tr(R.string.join_later))
+    GlassCard {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(tr(R.string.join_title).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+            Text(tr(R.string.join_sub), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                choices.forEachIndexed { i, (choice, label) ->
+                    SegmentedButton(state.prefs.joinChoice == choice, { state.update { it.copy(joinChoice = choice) } },
+                        SegmentedButtonDefaults.itemShape(i, 3),
+                        colors = SegmentedButtonDefaults.colors(activeContainerColor = Palette.primary.copy(alpha = 0.18f),
+                            activeContentColor = Palette.primary, inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary),
+                        icon = {}) { Text(label) }
+                }
+            }
+            Text(tr(when (state.prefs.joinChoice) {
+                JoinChoice.NONE -> R.string.join_noneHelp
+                JoinChoice.EARLY -> R.string.join_earlyHelp
+                JoinChoice.LATER -> R.string.join_laterHelp
+            }), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
         }
     }
 }

@@ -2463,6 +2463,6 @@
     <string name="join_noneHelp" formatted="false">Alerts stay as usual, one for each prayer.</string>
     <string name="join_earlyHelp" formatted="false">Pray both at the time of the first prayer. You get one alert for the pair.</string>
     <string name="join_laterHelp" formatted="false">Pray both at the time of the second prayer. You get one alert for the pair.</string>
-    <string name="join_alertEarly" formatted="false">Joined early. Pray {first} and {second} together now.</string>
-    <string name="join_alertLater" formatted="false">Joined later. Pray {first} and {second} together now.</string>
+    <string name="notify_joinEarly" formatted="false">Joined early. Pray {first} and {second} together now.</string>
+    <string name="notify_joinLater" formatted="false">Joined later. Pray {first} and {second} together now.</string>
 </resources>
