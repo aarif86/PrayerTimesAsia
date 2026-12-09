@@ -327,6 +327,10 @@ struct Preferences: Codable, Equatable, Sendable {
     var arrivalBannerDismissed = true
     /// The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival.
     var musafirChipDismissed = false
+    /// "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival.
+    var stayLonger = false
+    /// Was a traveller last time we checked, so coming home can say Welcome home once.
+    var wasTraveller = false
     /// Long summer days notes closed, one per place and summer (Core/LongDays.swift). Stays on this phone.
     var longDaysClosed: [String] = []
     /// "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone.
@@ -586,6 +590,8 @@ struct Preferences: Codable, Equatable, Sendable {
         arrivedAt = v(.arrivedAt, d.arrivedAt)
         arrivalBannerDismissed = v(.arrivalBannerDismissed, d.arrivalBannerDismissed)
         musafirChipDismissed = v(.musafirChipDismissed, d.musafirChipDismissed)
+        stayLonger = v(.stayLonger, d.stayLonger)
+        wasTraveller = v(.wasTraveller, d.wasTraveller)
         longDaysClosed = v(.longDaysClosed, d.longDaysClosed)
         sourceAwayClosed = v(.sourceAwayClosed, d.sourceAwayClosed)
         trip = v(.trip, d.trip)
