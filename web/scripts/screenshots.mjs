@@ -106,16 +106,19 @@ const shots = [
   // Alerts and alarms: the time and Change under a prayer, its page, and the Ramadan switches in plain words.
   ['49-alert-change', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Fajr"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-chip[aria-label^="Fajr"]'); await p.waitForTimeout(400)
   }],
   ['49b-alert-list', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Fajr"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-switch[aria-label="Dhuhr"] .mode-notify'); await p.waitForTimeout(200)
   }],
   ['50-alert-extras', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="ramadan"]'); await p.waitForTimeout(300)
     await p.evaluate(() => document.getElementById('demo-extras')?.scrollIntoView({ block: 'start' }))
   }],
   // Hijri calendar: tap the date on the Prayer screen.

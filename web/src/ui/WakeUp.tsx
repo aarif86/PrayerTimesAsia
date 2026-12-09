@@ -1,4 +1,4 @@
-import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Volume2, Check, ChevronLeft, ChevronRight, ChevronsUpDown, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
+import { AlarmClock, AlarmClockCheck, Bell, BellOff, BellRing, Hourglass, Mic, Moon, MoonStar, Volume2, Check, ChevronLeft, ChevronRight, ChevronsUpDown, CircleAlert, CircleCheck, Download, Play, Smartphone, Square } from 'lucide-preact'
 import { createPortal } from 'preact/compat'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { alertChoice, alertMode, ALL_LEVELS, applyToAllFive, choicesFor, fridayMode, type AllLevel, nextAlertChoice, notifies, setAlertChoice, setFridayMode, setNotify, type AlertChoice, type AlertMode } from '../core/alertMode'
@@ -277,7 +277,10 @@ function ModeCards({ modes, value, pick, alarmHelp = tr(MODE_HELP.alarm) }: { mo
   )
 }
 
-type View = { kind: 'main' } | { kind: 'prayer'; prayer: Prayer } | { kind: 'friday' } | { kind: 'check' } | { kind: 'early' } | { kind: 'all' }
+type View = { kind: 'main' } | { kind: 'prayer'; prayer: Prayer } | { kind: 'friday' } | { kind: 'check' } | { kind: 'early' } | { kind: 'all' } | { kind: 'topic'; topic: Topic }
+
+/** The six doors on the main page. Each opens one short page. Reminders opens the Early reminders page. */
+type Topic = 'alerts' | 'azan' | 'alarms' | 'ramadan' | 'quiet'
 
 /**
  * Alerts and alarms: one screen for every sound the app makes. Each prayer is
@@ -288,18 +291,20 @@ export function WakeUpSheet({ start, view: startView }: { start?: Prayer | 'frid
   const [view, setView] = useState<View>(
     startView === 'check' ? { kind: 'check' } : start === 'friday' ? { kind: 'friday' } : start ? { kind: 'prayer', prayer: start } : { kind: 'main' })
   const back = () => setView({ kind: 'main' })
-  if (view.kind === 'prayer') return <PrayerPage prayer={view.prayer} back={back} />
-  if (view.kind === 'friday') return <FridayPage back={back} />
+  // A prayer, Friday and Set for all prayers go back to the Alerts page they came from.
+  const backToAlerts = () => setView({ kind: 'topic', topic: 'alerts' })
+  if (view.kind === 'prayer') return <PrayerPage prayer={view.prayer} back={backToAlerts} />
+  if (view.kind === 'friday') return <FridayPage back={backToAlerts} />
   if (view.kind === 'check') return <CheckPage back={back} />
   if (view.kind === 'early') return <EarlyPage back={back} />
-  if (view.kind === 'all') return <AllPage back={back} />
-  return <MainPage open={setView} />
+  if (view.kind === 'all') return <AllPage back={backToAlerts} />
+  return <MainPage open={setView} topic={view.kind === 'topic' ? view.topic : undefined} />
 }
 
-function BackBar({ back }: { back: () => void }) {
+function BackBar({ back, label = tr('alerts.title') }: { back: () => void; label?: string }) {
   return (
     <button class="item sheet-back" onClick={back}>
-      <ChevronLeft size={18} /><span class="label">{tr('alerts.title')}</span>
+      <ChevronLeft size={18} /><span class="label">{label}</span>
     </button>
   )
 }
@@ -320,7 +325,7 @@ function prayerSub(now: number, prayer: Prayer): string | undefined {
   return t ? store.formatted(t) : undefined
 }
 
-function MainPage({ open }: { open: (v: View) => void }) {
+function MainPage({ open, topic }: { open: (v: View) => void; topic?: Topic }) {
   const s = useStore()
   const now = useNow(30_000)
   const p = s.prefs
@@ -357,8 +362,25 @@ function MainPage({ open }: { open: (v: View) => void }) {
     <ToggleItem label={label} sub={sub} on={p[key]} onChange={(v) => { store.update((x) => { x[key] = v }); if (v) void ask() }} />
   )
 
-  return (
-    <Sheet title={tr('alerts.title')} full>
+  const titles: Record<Topic, string> = { alerts: tr('alerts.doorAlerts'), azan: tr('alerts.doorAzan'), alarms: tr('alerts.doorAlarms'), ramadan: tr('alerts.doorRamadan'), quiet: tr('settings.quietHours') }
+  const door = (kind: View, topicName: string, Icon: typeof Bell, title: string, sub: string, value = '') => (
+    <button class="item" data-topic={topicName} onClick={() => open(kind)}>
+      <Icon size={20} />
+      <span class="label">{title}<span class="sub">{sub}</span></span>
+      {value && <span class="secondary">{value}</span>}
+      <ChevronRight size={18} />
+    </button>
+  )
+  const count = (n: number) => (n === 0 ? tr('common.off') : tr('alerts.doorOn', { n }))
+  const onCount = PRAYERS.filter((x) => alertMode(p, x) !== 'off').length
+  const alarmCount = PRAYERS.filter((x) => alertMode(p, x) === 'alarm').length + (p.sahurAlarm ? 1 : 0)
+
+  if (topic) {
+    return (
+      <Sheet title={titles[topic]} full>
+        <BackBar back={() => open({ kind: 'main' })} />
+        {topic === 'alerts' && (
+          <>
       {justSet && justAt !== null && (
         <div class="alarm-set-toast" role="status">
           <AlarmClock size={18} />
@@ -366,15 +388,6 @@ function MainPage({ open }: { open: (v: View) => void }) {
           <button onClick={() => { const pr = justSet; setJustSet(null); open({ kind: 'prayer', prayer: pr }) }}>{tr('alerts.changeTime')}</button>
         </div>
       )}
-      <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
-        <span class="check-card-head">
-          {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
-          <b>{issues.length ? issues[0] : isDesktopApp() ? tr('desktop.alertsOk') : tr('alerts.nfTitle')}</b>
-        </span>
-        <span class="sub">{issues.length ? tr('alerts.tapFix') : isDesktopApp() ? tr('desktop.alertsOkSub') : tr('alerts.nfCardSub')}</span>
-        <span class="check-card-btn">{isDesktopApp() ? tr('desktop.checkPc') : tr('alerts.checkPhone')}</span>
-      </button>
-
       <section>
         <h2 class="group-title">{tr('alerts.eachPrayer')}</h2>
         <div class="group">
@@ -390,14 +403,23 @@ function MainPage({ open }: { open: (v: View) => void }) {
           <ModeBlock name={tr('alerts.fridayLeave', { friday })} mode={fridayMode(p)} modes={['notify', 'alarm', 'off']}
             words={[modeWord(fridayMode(p)), tr('alerts.fridayStarts', { when: leaveChoiceLabel(p.jumuahReminderMinutes).toLocaleLowerCase(appLocale()) })]}
             open={() => open({ kind: 'friday' })} pick={(m) => pickFriday(m === 'azan' ? 'notify' : m)} />
-          <button class="item" onClick={() => open({ kind: 'early' })}>
-            <span class="label">{tr('early.row')}<span class="sub">{earlySummary(p)}</span></span>
-            <ChevronRight size={18} />
-          </button>
         </div>
         <p class="group-foot">{tr('alerts.eachFoot')}</p>
       </section>
 
+          </>
+        )}
+        {topic === 'azan' && (
+          <section>
+            <div class="group">
+          {azanAvailable() && <ToggleItem label={tr('settings.azan')} sub={tr('alerts.azanSub', { name: s.name('fajr') })} on={p.azanSound} onChange={(v) => store.update((x) => { x.azanSound = v })} />}
+          {azanAvailable() && p.azanSound && <AzanChoice voice={voiceOrDefault(p.azanVoice)!} full={p.azanFull} fajr={s.name('fajr')} />}
+            </div>
+            <p class="group-foot">{tr('alerts.soundFoot')}</p>
+          </section>
+        )}
+        {topic === 'alarms' && (
+          <>
       <section>
         <div class="group">
           <p class="item">
@@ -409,79 +431,6 @@ function MainPage({ open }: { open: (v: View) => void }) {
             <button class="item" onClick={turnOffAll}><span class="label">{tr('wake.allOff')}</span></button>
           )}
         </div>
-      </section>
-
-      <section>
-        <h2 class="group-title" id="demo-extras">{tr('alerts.fasting')}</h2>
-        <div class="group">
-          <ToggleItem label={tr('wake.sahur')} sub={tr('wake.sahurSub', { name: s.name('fajr') })} on={!!p.sahurAlarm} onChange={(v) => setSahur(v ? SAHUR_TIMINGS[0] : null)} />
-          {p.sahurAlarm && SAHUR_TIMINGS.map((t) => (
-            <Choice label={sahurLabel(t, s.naming)} detail={soon(now, (d) => sahurTime(t, d))} on={p.sahurAlarm === t} pick={() => setSahur(t)} />
-          ))}
-        </div>
-      </section>
-      {p.sahurAlarm && (
-        <section>
-          <h2 class="group-title">{tr('wake.sahurOn')}</h2>
-          <div class="group">
-            {SAHUR_DAYS.map((d) => {
-              const everyDay = p.sahurDays.includes('everyDay') && d !== 'everyDay'
-              return (
-                <ToggleItem label={sahurDayLabel(d)} on={p.sahurDays.includes(d) || everyDay}
-                  onChange={(v) => {
-                    if (everyDay) return
-                    store.update((x) => {
-                      const days = v ? [...x.sahurDays, d] : x.sahurDays.filter((y) => y !== d)
-                      x.sahurDays = days.length ? SAHUR_DAYS.filter((y) => days.includes(y)) : ['everyDay']
-                    })
-                  }} />
-              )
-            })}
-          </div>
-          <p class="group-foot">{tr('wake.hijriNote')}</p>
-        </section>
-      )}
-      <section>
-        <h2 class="group-title">{tr('alerts.ramadanOnly')}</h2>
-        <div class="group">
-          {ramadanSwitch(tr('settings.imsakAlert'), withAbout(tr('settings.imsakAlertSub'), soon(now, (d) => store.imsak(d) - 10 * 60_000)), 'imsakAlert')}
-          {ramadanSwitch(tr('settings.berbukaAlert'), withAbout(tr('settings.berbukaAlertSub', { name: s.name('maghrib') }), soon(now, (d) => d.times.maghrib)), 'berbukaAlert')}
-          {ramadanSwitch(tr('settings.qiyam'), withAbout(tr('settings.qiyamSub'), soon(now, (d) => store.blessed(d).find(([b]) => b === 'lastThird')?.[1] ?? 0)), 'qiyamAlert')}
-        </div>
-        <p class="group-foot">{tr('alerts.ramadanFoot')}</p>
-      </section>
-      {p.trackerEnabled && (
-        <section>
-          <div class="group">
-            <ToggleItem label={tr('settings.nudge')} on={p.windowNudge} onChange={(v) => store.update((x) => { x.windowNudge = v })}
-              sub={tr('alerts.nudgeSub', { name: s.name('isha') })} />
-          </div>
-        </section>
-      )}
-
-      <section>
-        <h2 class="group-title" id="demo-sound">{tr('alerts.sound')}</h2>
-        <div class="group">
-          {azanAvailable() && <ToggleItem label={tr('settings.azan')} sub={tr('alerts.azanSub', { name: s.name('fajr') })} on={p.azanSound} onChange={(v) => store.update((x) => { x.azanSound = v })} />}
-          {azanAvailable() && p.azanSound && <AzanChoice voice={voiceOrDefault(p.azanVoice)!} full={p.azanFull} fajr={s.name('fajr')} />}
-          <ToggleItem label={tr('settings.buzzOnly')} sub={tr('alerts.buzzSub')} on={p.buzzOnly} onChange={(v) => store.update((x) => { x.buzzOnly = v })} />
-          <ToggleItem label={tr('settings.quietHours')} sub={tr('alerts.quietSub', { name: s.name('fajr') })} on={p.quietHours} onChange={(v) => store.update((x) => { x.quietHours = v })} />
-          {p.quietHours && (
-            <>
-              <label class="item"><span class="label">{tr('settings.from')}</span>
-                <select class="inline-select" value={String(p.quietFrom)} onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.quietFrom = v }) }}>
-                  {HALF_HOURS.map((m) => <option value={String(m)}>{s.clock(m)}</option>)}
-                </select>
-              </label>
-              <label class="item"><span class="label">{tr('settings.until')}</span>
-                <select class="inline-select" value={String(p.quietTo)} onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.quietTo = v }) }}>
-                  {HALF_HOURS.map((m) => <option value={String(m)}>{s.clock(m)}</option>)}
-                </select>
-              </label>
-            </>
-          )}
-        </div>
-        <p class="group-foot">{tr('alerts.soundFoot')}</p>
       </section>
 
       <section>
@@ -521,12 +470,109 @@ function MainPage({ open }: { open: (v: View) => void }) {
         <p class="quote">“{tr('alerts.morningsHadith')}”</p>
         <p class="caption secondary">{tr('alerts.morningsSource')}</p>
       </div>
+          </>
+        )}
+        {topic === 'ramadan' && (
+          <>
+      <section>
+        <h2 class="group-title" id="demo-extras">{tr('alerts.fasting')}</h2>
+        <div class="group">
+          <ToggleItem label={tr('wake.sahur')} sub={tr('wake.sahurSub', { name: s.name('fajr') })} on={!!p.sahurAlarm} onChange={(v) => setSahur(v ? SAHUR_TIMINGS[0] : null)} />
+          {p.sahurAlarm && SAHUR_TIMINGS.map((t) => (
+            <Choice label={sahurLabel(t, s.naming)} detail={soon(now, (d) => sahurTime(t, d))} on={p.sahurAlarm === t} pick={() => setSahur(t)} />
+          ))}
+        </div>
+      </section>
+      {p.sahurAlarm && (
+        <section>
+          <h2 class="group-title">{tr('wake.sahurOn')}</h2>
+          <div class="group">
+            {SAHUR_DAYS.map((d) => {
+              const everyDay = p.sahurDays.includes('everyDay') && d !== 'everyDay'
+              return (
+                <ToggleItem label={sahurDayLabel(d)} on={p.sahurDays.includes(d) || everyDay}
+                  onChange={(v) => {
+                    if (everyDay) return
+                    store.update((x) => {
+                      const days = v ? [...x.sahurDays, d] : x.sahurDays.filter((y) => y !== d)
+                      x.sahurDays = days.length ? SAHUR_DAYS.filter((y) => days.includes(y)) : ['everyDay']
+                    })
+                  }} />
+              )
+            })}
+          </div>
+          <p class="group-foot">{tr('wake.hijriNote')}</p>
+        </section>
+      )}
+      <section>
+        <h2 class="group-title">{tr('alerts.ramadanOnly')}</h2>
+        <div class="group">
+          {ramadanSwitch(tr('settings.imsakAlert'), withAbout(tr('settings.imsakAlertSub'), soon(now, (d) => store.imsak(d) - 10 * 60_000)), 'imsakAlert')}
+          {ramadanSwitch(tr('settings.berbukaAlert'), withAbout(tr('settings.berbukaAlertSub', { name: s.name('maghrib') }), soon(now, (d) => d.times.maghrib)), 'berbukaAlert')}
+          {ramadanSwitch(tr('settings.qiyam'), withAbout(tr('settings.qiyamSub'), soon(now, (d) => store.blessed(d).find(([b]) => b === 'lastThird')?.[1] ?? 0)), 'qiyamAlert')}
+        </div>
+        <p class="group-foot">{tr('alerts.ramadanFoot')}</p>
+      </section>
       {p.sahurAlarm && (
         <div class="hadith-after-group">
           <Hadith id="monThu" variant="line" />
           <Hadith id="whiteDays" variant="line" />
         </div>
       )}
+          </>
+        )}
+        {topic === 'quiet' && (
+          <section>
+            <div class="group">
+          <ToggleItem label={tr('settings.buzzOnly')} sub={tr('alerts.buzzSub')} on={p.buzzOnly} onChange={(v) => store.update((x) => { x.buzzOnly = v })} />
+          <ToggleItem label={tr('settings.quietHours')} sub={tr('alerts.quietSub', { name: s.name('fajr') })} on={p.quietHours} onChange={(v) => store.update((x) => { x.quietHours = v })} />
+          {p.quietHours && (
+            <>
+              <label class="item"><span class="label">{tr('settings.from')}</span>
+                <select class="inline-select" value={String(p.quietFrom)} onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.quietFrom = v }) }}>
+                  {HALF_HOURS.map((m) => <option value={String(m)}>{s.clock(m)}</option>)}
+                </select>
+              </label>
+              <label class="item"><span class="label">{tr('settings.until')}</span>
+                <select class="inline-select" value={String(p.quietTo)} onChange={(e) => { const v = parseInt((e.target as HTMLSelectElement).value, 10); store.update((x) => { x.quietTo = v }) }}>
+                  {HALF_HOURS.map((m) => <option value={String(m)}>{s.clock(m)}</option>)}
+                </select>
+              </label>
+            </>
+          )}
+            </div>
+            <p class="group-foot">{tr('alerts.soundFoot')}</p>
+          </section>
+        )}
+      </Sheet>
+    )
+  }
+
+  return (
+    <Sheet title={tr('alerts.title')} full>
+      <button class={`glass card check-card ${issues.length ? 'warn' : ''}`} onClick={() => open({ kind: 'check' })}>
+        <span class="check-card-head">
+          {issues.length ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
+          <b>{issues.length ? issues[0] : isDesktopApp() ? tr('desktop.alertsOk') : tr('alerts.nfTitle')}</b>
+        </span>
+        <span class="sub">{issues.length ? tr('alerts.tapFix') : isDesktopApp() ? tr('desktop.alertsOkSub') : tr('alerts.nfCardSub')}</span>
+        <span class="check-card-btn">{isDesktopApp() ? tr('desktop.checkPc') : tr('alerts.checkPhone')}</span>
+      </button>
+
+      <section>
+        <div class="group">
+          {door({ kind: 'topic', topic: 'alerts' }, 'alerts', Bell, tr('alerts.doorAlerts'), tr('alerts.doorAlertsSub'), count(onCount))}
+          {azanAvailable() && door({ kind: 'topic', topic: 'azan' }, 'azan', Mic, tr('alerts.doorAzan'), tr('alerts.doorAzanSub'), p.azanSound ? '' : tr('common.off'))}
+          {door({ kind: 'topic', topic: 'alarms' }, 'alarms', AlarmClock, tr('alerts.doorAlarms'), tr('alerts.doorAlarmsSub'), count(alarmCount))}
+          {door({ kind: 'early' }, 'reminders', Hourglass, tr('alerts.doorReminders'), tr('alerts.doorRemindersSub'))}
+        </div>
+      </section>
+      <section>
+        <div class="group">
+          {door({ kind: 'topic', topic: 'ramadan' }, 'ramadan', MoonStar, tr('alerts.doorRamadan'), tr('alerts.doorRamadanSub'))}
+          {door({ kind: 'topic', topic: 'quiet' }, 'quiet', Moon, tr('settings.quietHours'), tr('alerts.doorQuietAndroidSub'))}
+        </div>
+      </section>
     </Sheet>
   )
 }
@@ -549,7 +595,7 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
 
   return (
     <Sheet title={name} full>
-      <BackBar back={back} />
+      <BackBar back={back} label={tr('alerts.doorAlerts')} />
       {mode !== 'off' && nextAt !== null && (
         <div class="glass card alert-big">
           <ModeIcon mode={mode} size={28} />
@@ -644,7 +690,7 @@ function FridayPage({ back }: { back: () => void }) {
 
   return (
     <Sheet title={tr('jumuah.leaveFor', { friday })} full>
-      <BackBar back={back} />
+      <BackBar back={back} label={tr('alerts.doorAlerts')} />
       <h2 class="group-title">{tr('alerts.howReminder')}</h2>
       <ModeCards modes={['notify', 'alarm', 'off']} value={mode} pick={pick} />
       {mode !== 'off' && (
@@ -870,7 +916,7 @@ function AllPage({ back }: { back: () => void }) {
   }
   return (
     <Sheet title={tr('all.row')} full>
-      <BackBar back={back} />
+      <BackBar back={back} label={tr('alerts.doorAlerts')} />
       <section>
         <h2 class="group-title">{tr('all.step1')}</h2>
         <div class="group">
@@ -939,7 +985,7 @@ function EarlyPage({ back }: { back: () => void }) {
   const on = p.awayReminder || p.reminderMinutesBefore > 0
   const num = (e: Event) => parseInt((e.target as HTMLSelectElement).value, 10)
   return (
-    <Sheet title={tr('early.title')} full>
+    <Sheet title={tr('alerts.doorReminders')} full>
       <BackBar back={back} />
       <section>
         <div class="group">
@@ -1000,6 +1046,15 @@ function EarlyPage({ back }: { back: () => void }) {
           </section>
         </>
       )}
+      {p.trackerEnabled && (
+        <section>
+          <div class="group">
+            <ToggleItem label={tr('settings.nudge')} on={p.windowNudge} onChange={(v) => store.update((x) => { x.windowNudge = v })}
+              sub={tr('alerts.nudgeSub', { name: s.name('isha') })} />
+          </div>
+        </section>
+      )}
+
       <p class="group-foot">{tr('early.privacy')}</p>
     </Sheet>
   )
