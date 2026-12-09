@@ -31,6 +31,7 @@ struct TrackerView: View {
                     if let y = catchUp { catchUpRow(y) }
                     madeUpRows
                     restRow
+                    fastsRow
                 } header: {
                     Text(W("tracker.sectionToday"))
                 } footer: {
@@ -272,6 +273,17 @@ struct TrackerView: View {
                     Button { withAnimation(.snappy) { model.removeMadeUpToday() } } label: { Text(W("phone.tracker.madeUpUndo")) }
                         .font(.subheadline).buttonStyle(.borderless)
                 }
+            }
+        }
+    }
+
+    /// Fasts still to make up, one number. Open to everyone, since travel and illness owe fasts too.
+    private var fastsRow: some View {
+        let n = model.fastsToMakeUp.total
+        return NavigationLink { TrackerFastsPage() } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(W("fasts.title"))
+                Text(n == 0 ? W("fasts.rowNone") : W(n == 1 ? "fasts.rowSome_one" : "fasts.rowSome", ["n": n])).font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -551,6 +563,77 @@ struct TrackerHowPage: View {
             }
         }
         .navigationTitle(W("tracker.howItWorks"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// One number for the fasts still to make up, carried across years. Only on this phone.
+struct TrackerFastsPage: View {
+    @Environment(AppModel.self) private var model
+    @State private var reason = "other"
+    @State private var days = 1
+
+    private func name(_ r: String) -> String {
+        switch r {
+        case "haid": W("fasts.reasonHaid")
+        case "pregnant": W("fasts.reasonPregnant")
+        case "nursing": W("fasts.reasonNursing")
+        case "ill": W("fasts.reasonIll")
+        case "travel": W("fasts.reasonTravel")
+        default: W("fasts.reasonOther")
+        }
+    }
+
+    private var reasons: [String] { FastOwed.reasons.filter { !(model.prefs.restDaysHidden && $0 == "haid") } }
+
+    var body: some View {
+        let s = model.fastsToMakeUp
+        List {
+            Section {
+                VStack(spacing: 2) {
+                    Text("\(s.total)").font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(Theme.accent)
+                    Text(W("fasts.toMakeUp")).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .combine)
+                Button { withAnimation(.snappy) { model.prefs.fastMadeUp += 1 } } label: {
+                    Text(W("fasts.madeUpToday")).font(.headline).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered).tint(Theme.accent)
+                .disabled(s.total == 0)
+                if model.prefs.fastMadeUp > 0 {
+                    Button { withAnimation(.snappy) { model.prefs.fastMadeUp = max(0, model.prefs.fastMadeUp - 1) } } label: { Text(W("fasts.takeOff")) }
+                        .font(.subheadline).buttonStyle(.borderless)
+                }
+            }
+            Section {
+                Picker(W("fasts.reason"), selection: $reason) {
+                    ForEach(reasons, id: \.self) { Text(name($0)).tag($0) }
+                }
+                Stepper(value: $days, in: 1...1000) { Text("\(W("fasts.days")) \(days)") }
+                Button {
+                    withAnimation(.snappy) { model.prefs.fastOwed.append(FastOwed(id: UUID().uuidString, reason: reason, days: days)) }
+                    days = 1
+                } label: { Text(W("fasts.add")).frame(maxWidth: .infinity) }
+            } header: {
+                Text(W("fasts.addTitle"))
+            }
+            Section {
+                if s.record > 0 {
+                    HStack { Text(W("fasts.fromRecord")); Spacer(); Text("\(s.record)").foregroundStyle(.secondary) }
+                }
+                ForEach(model.prefs.fastOwed) { e in
+                    HStack { Text(name(e.reason)); Spacer(); Text("\(e.days)").foregroundStyle(.secondary) }
+                        .swipeActions { Button(role: .destructive) { model.prefs.fastOwed.removeAll { $0.id == e.id } } label: { Text(W("fasts.remove")) } }
+                }
+                HStack { Text(W("fasts.madeUpSoFar")); Spacer(); Text("\(s.madeUp)").foregroundStyle(.secondary) }
+            } header: {
+                Text(W("fasts.inside"))
+            } footer: {
+                Text(W("fasts.private") + "\n\n" + W("fasts.authority"))
+            }
+        }
+        .navigationTitle(W("fasts.title"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

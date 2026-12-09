@@ -2225,6 +2225,29 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Tamatkan hari rehat anda dahulu, kemudian anda boleh menyembunyikannya.</string>
     <string name="tracker_showRest" formatted="false">Papar hari uzur (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Apabila dimatikan, semua baris dan pilihan hari rehat disembunyikan.</string>
+    <string name="fasts_title" formatted="false">Puasa untuk diganti</string>
+    <string name="fasts_rowNone" formatted="false">Tiada yang perlu diganti</string>
+    <string name="fasts_rowSome" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_toMakeUp" formatted="false">untuk diganti</string>
+    <string name="fasts_madeUpToday" formatted="false">Saya telah mengganti puasa hari ini</string>
+    <string name="fasts_takeOff" formatted="false">Kurangkan satu</string>
+    <string name="fasts_addTitle" formatted="false">Tambah hari yang saya hutang</string>
+    <string name="fasts_inside" formatted="false">Apa yang ada di dalamnya</string>
+    <string name="fasts_fromRecord" formatted="false">Daripada rekod Ramadan anda</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Sudah diganti setakat ini</string>
+    <string name="fasts_private" formatted="false">Hanya anda yang melihat ini. Ia kekal dalam telefon anda.</string>
+    <string name="fasts_authority" formatted="false">Sama ada anda perlu mengganti hari tersebut, membayar fidyah, atau kedua-duanya bergantung pada keadaan anda. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="fasts_reason" formatted="false">Sebab</string>
+    <string name="fasts_days" formatted="false">Hari</string>
+    <string name="fasts_add" formatted="false">Tambah</string>
+    <string name="fasts_remove" formatted="false">Buang</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid atau nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Hamil</string>
+    <string name="fasts_reasonNursing" formatted="false">Menyusukan bayi</string>
+    <string name="fasts_reasonIll" formatted="false">Sakit</string>
+    <string name="fasts_reasonTravel" formatted="false">Bermusafir</string>
+    <string name="fasts_reasonOther" formatted="false">Lain-lain</string>
     <string name="tracker_howItWorks" formatted="false">Cara penjejak berfungsi</string>
     <string name="tracker_rugThreads" formatted="false">{done} daripada {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} daripada {total}</string>

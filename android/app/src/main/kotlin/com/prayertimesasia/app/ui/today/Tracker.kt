@@ -71,6 +71,11 @@ import com.prayertimesasia.app.ui.theme.tint
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.width
+import com.prayertimesasia.core.FastOwed
+import com.prayertimesasia.core.fastsToMakeUp
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import java.util.UUID
 import com.prayertimesasia.app.ui.settings.Section
 import com.prayertimesasia.app.ui.settings.SwitchRow
 
@@ -160,6 +165,10 @@ fun TrackerSheetContent(state: AppState) {
         }
         return
     }
+    if (page == "fasts") {
+        TrackerSubPage(tr(R.string.fasts_title), { page = null }) { FastsPage(state) }
+        return
+    }
     if (page == "how") {
         TrackerSubPage(tr(R.string.tracker_howItWorks), { page = null }) {
             HadithView(state, HadithId.RIVER)
@@ -233,6 +242,14 @@ fun TrackerSheetContent(state: AppState) {
                     if (since != null) Palette.gold else Palette.secondary,
                 ) { page = "rest" }
             }
+        }
+
+        // Fasts still to make up, one number. Open to everyone, since travel and illness owe fasts too.
+        val owed = state.prefs.fastsToMakeUp().total
+        GlassCard {
+            TrackerLine(tr(R.string.fasts_title),
+                if (owed == 0) tr(R.string.fasts_rowNone) else tr(if (owed == 1) R.string.fasts_rowSome_one else R.string.fasts_rowSome, "n" to owed),
+                Palette.secondary) { page = "fasts" }
         }
 
         RugsHomeSection(state) { page = "rugs" }
@@ -427,6 +444,82 @@ private fun Pill(label: String, icon: ImageVector?, background: Color, content: 
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(16.dp), tint = content)
         Text(label, style = Txt.subheadlineSemibold, color = content)
+    }
+}
+
+@Composable
+private fun fastReasonName(r: String): String = tr(when (r) {
+    "haid" -> R.string.fasts_reasonHaid
+    "pregnant" -> R.string.fasts_reasonPregnant
+    "nursing" -> R.string.fasts_reasonNursing
+    "ill" -> R.string.fasts_reasonIll
+    "travel" -> R.string.fasts_reasonTravel
+    else -> R.string.fasts_reasonOther
+})
+
+/** One number for the fasts still to make up, carried across years. Only on this phone. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FastsPage(state: AppState) {
+    val p = state.prefs
+    val s = p.fastsToMakeUp()
+    var reason by remember { mutableStateOf("other") }
+    var days by remember { mutableIntStateOf(1) }
+    val reasons = FastOwed.REASONS.filter { !(p.restDaysHidden && it == "haid") }
+    GlassCard {
+        Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("${s.total}", style = Txt.largeTitle.copy(fontSize = cappedSp(48f), fontWeight = FontWeight.ExtraBold), color = Palette.accent)
+            Text(tr(R.string.fasts_toMakeUp), style = Txt.subheadline, color = Palette.secondary)
+        }
+        Spacer(Modifier.height(10.dp))
+        Pill(tr(R.string.fasts_madeUpToday), null, if (s.total > 0) Palette.accent else Palette.primary.copy(alpha = 0.1f),
+            if (s.total > 0) Color(0xFF1B1410) else Palette.secondary) { if (s.total > 0) state.update { it.copy(fastMadeUp = it.fastMadeUp + 1) } }
+        if (p.fastMadeUp > 0) {
+            Text(tr(R.string.fasts_takeOff), style = Txt.subheadlineSemibold, color = Palette.accent,
+                modifier = Modifier.clickable(onClickLabel = tr(R.string.fasts_takeOff)) { state.update { it.copy(fastMadeUp = maxOf(0, it.fastMadeUp - 1)) } }.padding(vertical = 12.dp))
+        }
+    }
+    SectionHeader(tr(R.string.fasts_addTitle))
+    GlassCard {
+        Text(tr(R.string.fasts_reason), style = Txt.caption, color = Palette.secondary)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            reasons.forEach { r ->
+                Pill(fastReasonName(r), null, if (reason == r) Palette.accent else Palette.primary.copy(alpha = 0.1f),
+                    if (reason == r) Color(0xFF1B1410) else Palette.primary) { reason = r }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Pill("-", null, Palette.primary.copy(alpha = 0.1f), Palette.primary) { days = maxOf(1, days - 1) }
+            Text("${tr(R.string.fasts_days)} $days", style = Txt.headline, color = Palette.primary)
+            Pill("+", null, Palette.primary.copy(alpha = 0.1f), Palette.primary) { days = minOf(1000, days + 1) }
+        }
+        Spacer(Modifier.height(10.dp))
+        Pill(tr(R.string.fasts_add), null, Palette.accent, Color(0xFF1B1410)) {
+            state.update { it.copy(fastOwed = it.fastOwed + FastOwed(UUID.randomUUID().toString(), reason, days)) }
+            days = 1
+        }
+    }
+    SectionHeader(tr(R.string.fasts_inside))
+    GlassCard {
+        if (s.record > 0) FastLine(tr(R.string.fasts_fromRecord), "${s.record}", null)
+        p.fastOwed.forEach { e ->
+            FastLine(fastReasonName(e.reason), "${e.days}", tr(R.string.fasts_remove)) { state.update { it.copy(fastOwed = it.fastOwed.filter { x -> x.id != e.id }) } }
+        }
+        FastLine(tr(R.string.fasts_madeUpSoFar), "${s.madeUp}", null)
+    }
+    Text(tr(R.string.fasts_private), style = Txt.footnote, color = Palette.secondary)
+    Text(tr(R.string.fasts_authority), style = Txt.footnote, color = Palette.secondary)
+}
+
+@Composable
+private fun FastLine(label: String, value: String, removeLabel: String?, onRemove: () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(label, style = Txt.subheadline, color = Palette.primary, modifier = Modifier.weight(1f))
+        Text(value, style = Txt.subheadline, color = Palette.secondary)
+        if (removeLabel != null) {
+            Text(removeLabel, style = Txt.caption, color = Palette.accent, modifier = Modifier.clickable(onClickLabel = removeLabel) { onRemove() }.padding(8.dp))
+        }
     }
 }
 

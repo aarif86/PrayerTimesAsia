@@ -245,6 +245,23 @@ enum class TodayStyle {
  * "automatic for the country I'm in" - the travel-mode behaviour. Every field
  * has a default, so adding a preference never throws away the ones already set.
  */
+/** Days of fasting owed for one reason, added by hand. The reason is one of haid, pregnant, nursing, ill, travel, other. */
+@Serializable
+data class FastOwed(val id: String, val reason: String, val days: Int) {
+    companion object { val REASONS = listOf("haid", "pregnant", "nursing", "ill", "travel", "other") }
+}
+
+/** Fasts still to make up: the missed ones in the Ramadan record, days added by hand, less those made up. Never below zero. */
+data class FastsToMakeUp(val record: Int, val added: Int, val madeUp: Int) {
+    val total: Int get() = maxOf(0, record + added - madeUp)
+}
+
+fun Preferences.fastsToMakeUp(): FastsToMakeUp = FastsToMakeUp(
+    record = fastLog.values.count { it.isMissed },
+    added = fastOwed.sumOf { maxOf(0, it.days) },
+    madeUp = fastMadeUp + fastLog.values.count { it == FastMark.QADHA },
+)
+
 @Serializable
 data class Preferences(
     val hasOnboarded: Boolean = false,
@@ -307,6 +324,10 @@ data class Preferences(
     val trackerEnabled: Boolean = true,
     /** "Not for me? Hide rest days": hides every haid and nifas rest day control. Never asked, off by default. */
     val restDaysHidden: Boolean = false,
+    /** Fasts owed from before the app, added by hand (for example three years of nursing). Only on this phone. */
+    val fastOwed: List<FastOwed> = emptyList(),
+    /** Fasts made up with "I made up a fast today". Made up days marked in the Ramadan record count too. */
+    val fastMadeUp: Int = 0,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */

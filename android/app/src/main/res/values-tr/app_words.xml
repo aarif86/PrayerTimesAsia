@@ -2225,6 +2225,29 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Önce dinlenme günlerini bitir, sonra gizleyebilirsin.</string>
     <string name="tracker_showRest" formatted="false">Dinlenme günlerini göster (hayız, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Kapalıyken dinlenme günleriyle ilgili tüm satırlar ve seçenekler gizlenir.</string>
+    <string name="fasts_title" formatted="false">Kaza orucu</string>
+    <string name="fasts_rowNone" formatted="false">Kaza edilecek bir şey yok</string>
+    <string name="fasts_rowSome" formatted="false">{n} gün kaza edilecek</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} gün kaza edilecek</string>
+    <string name="fasts_toMakeUp" formatted="false">kaza</string>
+    <string name="fasts_madeUpToday" formatted="false">Bugün bir oruç kaza ettim</string>
+    <string name="fasts_takeOff" formatted="false">Birini düş</string>
+    <string name="fasts_addTitle" formatted="false">Borçlu olduğum günleri ekle</string>
+    <string name="fasts_inside" formatted="false">İçinde neler var</string>
+    <string name="fasts_fromRecord" formatted="false">Ramazan kaydından</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Şimdiye kadar kaza edilen</string>
+    <string name="fasts_private" formatted="false">Bunu yalnızca sen görürsün. Telefonunda kalır.</string>
+    <string name="fasts_authority" formatted="false">Günleri kaza etmek, fidye vermek ya da ikisini birden yapmak durumuna göre değişebilir. Bulunduğun yerdeki dinî otoriteye uy.</string>
+    <string name="fasts_reason" formatted="false">Neden</string>
+    <string name="fasts_days" formatted="false">Gün</string>
+    <string name="fasts_add" formatted="false">Ekle</string>
+    <string name="fasts_remove" formatted="false">Kaldır</string>
+    <string name="fasts_reasonHaid" formatted="false">Hayız veya nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Hamile</string>
+    <string name="fasts_reasonNursing" formatted="false">Emziriyor</string>
+    <string name="fasts_reasonIll" formatted="false">Hasta</string>
+    <string name="fasts_reasonTravel" formatted="false">Yolculuk</string>
+    <string name="fasts_reasonOther" formatted="false">Diğer</string>
     <string name="tracker_howItWorks" formatted="false">Takip nasıl çalışır</string>
     <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
     <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>

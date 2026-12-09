@@ -2225,6 +2225,29 @@
     <string name="tracker_hideRestEndFirst" formatted="false">پہلے آرام کے دن ختم کریں، پھر انہیں چھپا سکتے ہیں۔</string>
     <string name="tracker_showRest" formatted="false">آرام کے دن دکھائیں (حیض، نفاس)</string>
     <string name="tracker_showRestSub" formatted="false">بند کرنے پر آرام کے دنوں کی تمام قطاریں اور اختیارات چھپ جاتے ہیں۔</string>
+    <string name="fasts_title" formatted="false">قضا روزے</string>
+    <string name="fasts_rowNone" formatted="false">کوئی روزہ قضا نہیں</string>
+    <string name="fasts_rowSome" formatted="false">{n} دن قضا کرنے ہیں</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} دن قضا کرنا ہے</string>
+    <string name="fasts_toMakeUp" formatted="false">قضا کرنے ہیں</string>
+    <string name="fasts_madeUpToday" formatted="false">آج میں نے ایک روزہ قضا کیا</string>
+    <string name="fasts_takeOff" formatted="false">ایک کم کریں</string>
+    <string name="fasts_addTitle" formatted="false">اپنے ذمے کے دن شامل کریں</string>
+    <string name="fasts_inside" formatted="false">اس میں کیا ہے</string>
+    <string name="fasts_fromRecord" formatted="false">آپ کے رمضان ریکارڈ سے</string>
+    <string name="fasts_madeUpSoFar" formatted="false">اب تک قضا ہوئے</string>
+    <string name="fasts_private" formatted="false">یہ صرف آپ کو نظر آتا ہے۔ یہ آپ کے فون میں رہتا ہے۔</string>
+    <string name="fasts_authority" formatted="false">دن قضا کرنے ہیں، فدیہ دینا ہے یا دونوں، یہ آپ کی صورتِ حال پر منحصر ہو سکتا ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="fasts_reason" formatted="false">وجہ</string>
+    <string name="fasts_days" formatted="false">دن</string>
+    <string name="fasts_add" formatted="false">شامل کریں</string>
+    <string name="fasts_remove" formatted="false">ہٹائیں</string>
+    <string name="fasts_reasonHaid" formatted="false">حیض یا نفاس</string>
+    <string name="fasts_reasonPregnant" formatted="false">حمل</string>
+    <string name="fasts_reasonNursing" formatted="false">دودھ پلانا</string>
+    <string name="fasts_reasonIll" formatted="false">بیماری</string>
+    <string name="fasts_reasonTravel" formatted="false">سفر</string>
+    <string name="fasts_reasonOther" formatted="false">دیگر</string>
     <string name="tracker_howItWorks" formatted="false">ٹریکر کیسے کام کرتا ہے</string>
     <string name="tracker_rugThreads" formatted="false">{total} میں سے {done} دھاگے</string>
     <string name="tracker_rugsOf" formatted="false">{total} میں سے {n}</string>

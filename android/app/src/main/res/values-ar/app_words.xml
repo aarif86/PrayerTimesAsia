@@ -2225,6 +2225,29 @@
     <string name="tracker_hideRestEndFirst" formatted="false">أنهِ أيام الراحة أولًا، ثم يمكنك إخفاءها.</string>
     <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
     <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
+    <string name="fasts_title" formatted="false">صيام للقضاء</string>
+    <string name="fasts_rowNone" formatted="false">لا شيء للقضاء</string>
+    <string name="fasts_rowSome" formatted="false">{n} أيام للقضاء</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} يوم للقضاء</string>
+    <string name="fasts_toMakeUp" formatted="false">للقضاء</string>
+    <string name="fasts_madeUpToday" formatted="false">قضيتُ صيام يوم اليوم</string>
+    <string name="fasts_takeOff" formatted="false">أنقص واحدًا</string>
+    <string name="fasts_addTitle" formatted="false">إضافة أيام عليّ</string>
+    <string name="fasts_inside" formatted="false">ما يتضمنه</string>
+    <string name="fasts_fromRecord" formatted="false">من سجل رمضان لديك</string>
+    <string name="fasts_madeUpSoFar" formatted="false">ما قُضي حتى الآن</string>
+    <string name="fasts_private" formatted="false">أنت وحدك ترى هذا. يبقى على هاتفك.</string>
+    <string name="fasts_authority" formatted="false">قد يختلف الحكم بين القضاء أو الفدية أو كليهما بحسب حالتك. اتبع الجهة الدينية المحلية لديك.</string>
+    <string name="fasts_reason" formatted="false">السبب</string>
+    <string name="fasts_days" formatted="false">الأيام</string>
+    <string name="fasts_add" formatted="false">إضافة</string>
+    <string name="fasts_remove" formatted="false">حذف</string>
+    <string name="fasts_reasonHaid" formatted="false">الحيض أو النفاس</string>
+    <string name="fasts_reasonPregnant" formatted="false">حامل</string>
+    <string name="fasts_reasonNursing" formatted="false">مرضعة</string>
+    <string name="fasts_reasonIll" formatted="false">مريض</string>
+    <string name="fasts_reasonTravel" formatted="false">سفر</string>
+    <string name="fasts_reasonOther" formatted="false">أخرى</string>
     <string name="tracker_howItWorks" formatted="false">كيف تعمل المتابعة</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>

@@ -1442,6 +1442,16 @@ final class AppModel {
         return FastSummary(days: days, fasted: fasted, missed: missed, replaced: replaced, owed: max(0, missed - replaced), syawal: syawal)
     }
 
+    struct FastsToMakeUp { var record: Int; var added: Int; var madeUp: Int; var total: Int }
+
+    /// Every missed Ramadan fast in the record, plus days added by hand, less the fasts made up. Never below zero.
+    var fastsToMakeUp: FastsToMakeUp {
+        let record = prefs.fastLog.values.filter { $0.isMissed }.count
+        let added = prefs.fastOwed.reduce(0) { $0 + max(0, $1.days) }
+        let madeUp = prefs.fastMadeUp + prefs.fastLog.values.filter { $0 == .qadha }.count
+        return FastsToMakeUp(record: record, added: added, madeUp: madeUp, total: max(0, record + added - madeUp))
+    }
+
     /// How a fast day went. An unmarked Ramadan day inside a tracker pause reads as "Period".
     func fastMark(_ key: String) -> FastMark? {
         WomensDays(fastLog: prefs.fastLog, excusedDays: prefs.excusedDays, trackerPausedSince: prefs.trackerPausedSince)

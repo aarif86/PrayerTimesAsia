@@ -2225,6 +2225,29 @@
     <string name="tracker_hideRestEndFirst" formatted="false">Terminez d\'abord vos jours de repos, puis vous pourrez les masquer.</string>
     <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
+    <string name="fasts_title" formatted="false">Jeûnes à rattraper</string>
+    <string name="fasts_rowNone" formatted="false">Rien à rattraper</string>
+    <string name="fasts_rowSome" formatted="false">{n} jours à rattraper</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} jour à rattraper</string>
+    <string name="fasts_toMakeUp" formatted="false">à rattraper</string>
+    <string name="fasts_madeUpToday" formatted="false">J\'ai rattrapé un jeûne aujourd\'hui</string>
+    <string name="fasts_takeOff" formatted="false">En retirer un</string>
+    <string name="fasts_addTitle" formatted="false">Ajouter des jours dus</string>
+    <string name="fasts_inside" formatted="false">Ce qu\'il contient</string>
+    <string name="fasts_fromRecord" formatted="false">De votre suivi du Ramadan</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Rattrapés jusqu\'ici</string>
+    <string name="fasts_private" formatted="false">Personne d\'autre ne voit ceci. Cela reste sur votre téléphone.</string>
+    <string name="fasts_authority" formatted="false">Rattraper les jours, donner la fidya ou les deux peut dépendre de votre situation. Suivez votre autorité religieuse locale.</string>
+    <string name="fasts_reason" formatted="false">Raison</string>
+    <string name="fasts_days" formatted="false">Jours</string>
+    <string name="fasts_add" formatted="false">Ajouter</string>
+    <string name="fasts_remove" formatted="false">Retirer</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid ou nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Enceinte</string>
+    <string name="fasts_reasonNursing" formatted="false">Allaitement</string>
+    <string name="fasts_reasonIll" formatted="false">Malade</string>
+    <string name="fasts_reasonTravel" formatted="false">En voyage</string>
+    <string name="fasts_reasonOther" formatted="false">Autre</string>
     <string name="tracker_howItWorks" formatted="false">Comment fonctionne le suivi</string>
     <string name="tracker_rugThreads" formatted="false">{done} fils sur {total}</string>
     <string name="tracker_rugsOf" formatted="false">{n} sur {total}</string>
