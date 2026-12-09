@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import com.prayertimesasia.core.restQuietAt
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -160,6 +162,41 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
         // The little spinner only needs to show that the pull was heard.
         LaunchedEffect(pulling) { if (pulling) { delay(1200); pulling = false } }
         StyleToast(state)
+        RestLine(state, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/** One plain line only while resting, and once, the day rest days end, a welcome back card. Neither shows to anyone who has hidden rest days. */
+@Composable
+private fun RestLine(state: AppState, modifier: Modifier) {
+    val p = state.prefs
+    if (p.restDaysHidden) return
+    val today = state.resolver.trackerToday(state.now)
+    androidx.compose.foundation.layout.Column(modifier.padding(horizontal = Dims.gutter, vertical = 12.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        if (p.restEndedAt == today && p.trackerPausedSince == null) {
+            // The wording needs a scholar's read before release.
+            androidx.compose.foundation.layout.Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.primary.copy(alpha = 0.12f)).padding(14.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedTitle), style = Txt.headline, color = Palette.primary)
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedBody), style = Txt.footnote, color = Palette.primary,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedDone), style = Txt.subheadlineSemibold, color = Palette.accent,
+                    modifier = Modifier.clickable { state.update { it.copy(restEndedAt = null) } }.padding(12.dp))
+            }
+        }
+        if (p.trackerPausedSince != null) {
+            val quiet = p.restQuietAt(state.resolver.trackerToday(state.now))
+            Text(
+                com.prayertimesasia.app.ui.components.tr(if (quiet) R.string.tracker_restLineQuiet else R.string.tracker_restLine),
+                style = Txt.footnote, color = Palette.primary, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.clip(androidx.compose.foundation.shape.CircleShape).background(Palette.primary.copy(alpha = 0.12f))
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+        }
     }
 }
 

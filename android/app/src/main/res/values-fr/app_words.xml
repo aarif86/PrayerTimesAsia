@@ -2212,7 +2212,52 @@
     <string name="tracker_forgot" formatted="false">Oublié de cocher ? Touchez n\'importe quel jour.</string>
     <string name="tracker_myRugs" formatted="false">Mes tapis</string>
     <string name="tracker_restDays" formatted="false">Jours de repos (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Comment ça marche</string>
+    <string name="tracker_sectionToday" formatted="false">Aujourd\'hui</string>
+    <string name="tracker_sectionMonth" formatted="false">Votre mois</string>
+    <string name="tracker_sectionHelp" formatted="false">Aide et réglages</string>
+    <string name="tracker_restRowNot" formatted="false">Pas au repos</string>
+    <string name="tracker_restRowNow" formatted="false">Au repos depuis le {date}. Rien n\'est dû.</string>
+    <string name="tracker_howSub" formatted="false">Cocher, prières rattrapées, calendrier et tapis</string>
+    <string name="tracker_settingsTitle" formatted="false">Réglages du suivi</string>
+    <string name="tracker_settingsSub" formatted="false">Interrupteur du suivi, jours de repos, suggestions de partage</string>
+    <string name="tracker_hideRest" formatted="false">Pas pour moi ? Masquer les jours de repos</string>
+    <string name="tracker_hideRestSub" formatted="false">Vous pouvez les réafficher dans les réglages du suivi.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Terminez d\'abord vos jours de repos, puis vous pourrez les masquer.</string>
+    <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
+    <string name="tracker_endedTitle" formatted="false">Bon retour</string>
+    <string name="tracker_endedBody" formatted="false">Vos jours de repos sont terminés. Faites la grande ablution, puis priez la prière dont le temps est encore ouvert. Aucune prière n\'est due pour les jours de repos. Pour toute question plus précise, suivez votre autorité religieuse locale.</string>
+    <string name="tracker_endedDone" formatted="false">Terminé, merci</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
+    <string name="tracker_restQuiet" formatted="false">Garder les alertes silencieuses</string>
+    <string name="tracker_restQuietSub" formatted="false">Les alertes de prière et les rappels sont suspendus pendant le repos. Les alarmes que vous avez réglées sonnent toujours. Ils reviennent quand vous terminez les jours de repos.</string>
+    <string name="tracker_restLine" formatted="false">Au repos. Rien n\'est dû aujourd\'hui.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Au repos. Rien n\'est dû aujourd\'hui. Les alertes sont silencieuses.</string>
+    <string name="fasts_title" formatted="false">Jeûnes à rattraper</string>
+    <string name="fasts_rowNone" formatted="false">Rien à rattraper</string>
+    <string name="fasts_rowSome" formatted="false">{n} jours à rattraper</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} jour à rattraper</string>
+    <string name="fasts_toMakeUp" formatted="false">à rattraper</string>
+    <string name="fasts_madeUpToday" formatted="false">J\'ai rattrapé un jeûne aujourd\'hui</string>
+    <string name="fasts_takeOff" formatted="false">En retirer un</string>
+    <string name="fasts_addTitle" formatted="false">Ajouter des jours dus</string>
+    <string name="fasts_inside" formatted="false">Ce qu\'il contient</string>
+    <string name="fasts_fromRecord" formatted="false">De votre suivi du Ramadan</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Rattrapés jusqu\'ici</string>
+    <string name="fasts_private" formatted="false">Personne d\'autre ne voit ceci. Cela reste sur votre téléphone.</string>
+    <string name="fasts_authority" formatted="false">Rattraper les jours, donner la fidya ou les deux peut dépendre de votre situation. Suivez votre autorité religieuse locale.</string>
+    <string name="fasts_reason" formatted="false">Raison</string>
+    <string name="fasts_days" formatted="false">Jours</string>
+    <string name="fasts_add" formatted="false">Ajouter</string>
+    <string name="fasts_remove" formatted="false">Retirer</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid ou nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Enceinte</string>
+    <string name="fasts_reasonNursing" formatted="false">Allaitement</string>
+    <string name="fasts_reasonIll" formatted="false">Malade</string>
+    <string name="fasts_reasonTravel" formatted="false">En voyage</string>
+    <string name="fasts_reasonOther" formatted="false">Autre</string>
+    <string name="tracker_howItWorks" formatted="false">Comment fonctionne le suivi</string>
     <string name="tracker_rugThreads" formatted="false">{done} fils sur {total}</string>
     <string name="tracker_rugsOf" formatted="false">{n} sur {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Tapis</string>

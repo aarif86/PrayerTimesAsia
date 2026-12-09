@@ -2212,7 +2212,52 @@
     <string name="tracker_forgot" formatted="false">نشان لگانا بھول گئے؟ کسی بھی دن پر دبائیں۔</string>
     <string name="tracker_myRugs" formatted="false">میرے قالین</string>
     <string name="tracker_restDays" formatted="false">آرام کے دن (حیض، نفاس)</string>
-    <string name="tracker_howItWorks" formatted="false">یہ کیسے کام کرتا ہے</string>
+    <string name="tracker_sectionToday" formatted="false">آج</string>
+    <string name="tracker_sectionMonth" formatted="false">آپ کا مہینہ</string>
+    <string name="tracker_sectionHelp" formatted="false">مدد اور ترتیبات</string>
+    <string name="tracker_restRowNot" formatted="false">آرام میں نہیں</string>
+    <string name="tracker_restRowNow" formatted="false">{date} سے آرام میں۔ کچھ واجب نہیں۔</string>
+    <string name="tracker_howSub" formatted="false">نشان لگانا، قضا نمازیں، کیلنڈر اور قالین</string>
+    <string name="tracker_settingsTitle" formatted="false">ٹریکر کی ترتیبات</string>
+    <string name="tracker_settingsSub" formatted="false">ٹریکر کا بٹن، آرام کے دن، شیئر کی تجاویز</string>
+    <string name="tracker_hideRest" formatted="false">میرے لیے نہیں؟ آرام کے دن چھپائیں</string>
+    <string name="tracker_hideRestSub" formatted="false">آپ انہیں ٹریکر کی ترتیبات میں واپس لا سکتے ہیں۔</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">پہلے آرام کے دن ختم کریں، پھر انہیں چھپا سکتے ہیں۔</string>
+    <string name="tracker_showRest" formatted="false">آرام کے دن دکھائیں (حیض، نفاس)</string>
+    <string name="tracker_showRestSub" formatted="false">بند کرنے پر آرام کے دنوں کی تمام قطاریں اور اختیارات چھپ جاتے ہیں۔</string>
+    <string name="tracker_endedTitle" formatted="false">خوش آمدید</string>
+    <string name="tracker_endedBody" formatted="false">آپ کے آرام کے دن ختم ہو گئے ہیں۔ غسل کریں، پھر وہ نماز پڑھیں جس کا وقت ابھی باقی ہے۔ آرام کے دنوں کی کوئی نماز آپ کے ذمے نہیں۔ مزید خاص باتوں کے لیے اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="tracker_endedDone" formatted="false">ٹھیک ہے، شکریہ</string>
+    <string name="tracker_reasonHaid" formatted="false">حیض</string>
+    <string name="tracker_reasonNifas" formatted="false">نفاس</string>
+    <string name="tracker_restQuiet" formatted="false">الرٹس خاموش رکھیں</string>
+    <string name="tracker_restQuietSub" formatted="false">آرام کے دوران نماز کے الرٹس اور یاد دہانیاں رک جاتی ہیں۔ آپ کے لگائے ہوئے الارم بجتے رہتے ہیں۔ آرام کے دن ختم کرنے پر یہ واپس آ جاتے ہیں۔</string>
+    <string name="tracker_restLine" formatted="false">آرام میں۔ آج کچھ واجب نہیں۔</string>
+    <string name="tracker_restLineQuiet" formatted="false">آرام میں۔ آج کچھ واجب نہیں۔ الرٹس خاموش ہیں۔</string>
+    <string name="fasts_title" formatted="false">قضا روزے</string>
+    <string name="fasts_rowNone" formatted="false">کوئی روزہ قضا نہیں</string>
+    <string name="fasts_rowSome" formatted="false">{n} دن قضا کرنے ہیں</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} دن قضا کرنا ہے</string>
+    <string name="fasts_toMakeUp" formatted="false">قضا کرنے ہیں</string>
+    <string name="fasts_madeUpToday" formatted="false">آج میں نے ایک روزہ قضا کیا</string>
+    <string name="fasts_takeOff" formatted="false">ایک کم کریں</string>
+    <string name="fasts_addTitle" formatted="false">اپنے ذمے کے دن شامل کریں</string>
+    <string name="fasts_inside" formatted="false">اس میں کیا ہے</string>
+    <string name="fasts_fromRecord" formatted="false">آپ کے رمضان ریکارڈ سے</string>
+    <string name="fasts_madeUpSoFar" formatted="false">اب تک قضا ہوئے</string>
+    <string name="fasts_private" formatted="false">یہ صرف آپ کو نظر آتا ہے۔ یہ آپ کے فون میں رہتا ہے۔</string>
+    <string name="fasts_authority" formatted="false">دن قضا کرنے ہیں، فدیہ دینا ہے یا دونوں، یہ آپ کی صورتِ حال پر منحصر ہو سکتا ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="fasts_reason" formatted="false">وجہ</string>
+    <string name="fasts_days" formatted="false">دن</string>
+    <string name="fasts_add" formatted="false">شامل کریں</string>
+    <string name="fasts_remove" formatted="false">ہٹائیں</string>
+    <string name="fasts_reasonHaid" formatted="false">حیض یا نفاس</string>
+    <string name="fasts_reasonPregnant" formatted="false">حمل</string>
+    <string name="fasts_reasonNursing" formatted="false">دودھ پلانا</string>
+    <string name="fasts_reasonIll" formatted="false">بیماری</string>
+    <string name="fasts_reasonTravel" formatted="false">سفر</string>
+    <string name="fasts_reasonOther" formatted="false">دیگر</string>
+    <string name="tracker_howItWorks" formatted="false">ٹریکر کیسے کام کرتا ہے</string>
     <string name="tracker_rugThreads" formatted="false">{total} میں سے {done} دھاگے</string>
     <string name="tracker_rugsOf" formatted="false">{total} میں سے {n}</string>
     <string name="tracker_rugsTitle" formatted="false">قالین</string>

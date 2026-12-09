@@ -2212,7 +2212,52 @@
     <string name="tracker_forgot" formatted="false">Forgot to tick? Tap any day.</string>
     <string name="tracker_myRugs" formatted="false">My rugs</string>
     <string name="tracker_restDays" formatted="false">Rest days (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">How it works</string>
+    <string name="tracker_sectionToday" formatted="false">Today</string>
+    <string name="tracker_sectionMonth" formatted="false">Your month</string>
+    <string name="tracker_sectionHelp" formatted="false">Help and settings</string>
+    <string name="tracker_restRowNot" formatted="false">Not resting</string>
+    <string name="tracker_restRowNow" formatted="false">Resting since {date}. Nothing is owed.</string>
+    <string name="tracker_howSub" formatted="false">Ticking, made up prayers, the calendar and rugs</string>
+    <string name="tracker_settingsTitle" formatted="false">Tracker settings</string>
+    <string name="tracker_settingsSub" formatted="false">Tracker switch, rest days, share suggestions</string>
+    <string name="tracker_hideRest" formatted="false">Not for me? Hide rest days</string>
+    <string name="tracker_hideRestSub" formatted="false">You can bring them back in Tracker settings.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">End your rest days first, then you can hide them.</string>
+    <string name="tracker_showRest" formatted="false">Show rest days (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Off hides every rest day row and choice.</string>
+    <string name="tracker_endedTitle" formatted="false">Welcome back</string>
+    <string name="tracker_endedBody" formatted="false">Your rest days have ended. Take ghusl, then pray the prayer whose time is still open. No prayers are owed for the days of rest. Follow your local religious authority for anything more specific.</string>
+    <string name="tracker_endedDone" formatted="false">Done, thank you</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
+    <string name="tracker_restQuiet" formatted="false">Keep alerts quiet</string>
+    <string name="tracker_restQuietSub" formatted="false">Prayer alerts and nudges pause while you rest. Alarms you set still ring. They come back when you end rest days.</string>
+    <string name="tracker_restLine" formatted="false">Resting. Nothing is owed today.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Resting. Nothing is owed today. Alerts are quiet.</string>
+    <string name="fasts_title" formatted="false">Fasts to make up</string>
+    <string name="fasts_rowNone" formatted="false">Nothing to make up</string>
+    <string name="fasts_rowSome" formatted="false">{n} days to make up</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} day to make up</string>
+    <string name="fasts_toMakeUp" formatted="false">to make up</string>
+    <string name="fasts_madeUpToday" formatted="false">I made up a fast today</string>
+    <string name="fasts_takeOff" formatted="false">Take one off</string>
+    <string name="fasts_addTitle" formatted="false">Add days I owe</string>
+    <string name="fasts_inside" formatted="false">What is in it</string>
+    <string name="fasts_fromRecord" formatted="false">From your Ramadan record</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Made up so far</string>
+    <string name="fasts_private" formatted="false">Only you see this. It stays on your phone.</string>
+    <string name="fasts_authority" formatted="false">Whether to make up the days, give fidyah, or both can depend on your situation. Follow your local religious authority.</string>
+    <string name="fasts_reason" formatted="false">Reason</string>
+    <string name="fasts_days" formatted="false">Days</string>
+    <string name="fasts_add" formatted="false">Add</string>
+    <string name="fasts_remove" formatted="false">Remove</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid or nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Pregnant</string>
+    <string name="fasts_reasonNursing" formatted="false">Nursing</string>
+    <string name="fasts_reasonIll" formatted="false">Ill</string>
+    <string name="fasts_reasonTravel" formatted="false">Travelling</string>
+    <string name="fasts_reasonOther" formatted="false">Other</string>
+    <string name="tracker_howItWorks" formatted="false">How the tracker works</string>
     <string name="tracker_rugThreads" formatted="false">{done} of {total} threads</string>
     <string name="tracker_rugsOf" formatted="false">{n} of {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Rugs</string>

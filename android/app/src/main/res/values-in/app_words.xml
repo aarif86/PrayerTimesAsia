@@ -2212,7 +2212,52 @@
     <string name="tracker_forgot" formatted="false">Lupa mencentang? Ketuk hari mana saja.</string>
     <string name="tracker_myRugs" formatted="false">Sajadah saya</string>
     <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Cara kerjanya</string>
+    <string name="tracker_sectionToday" formatted="false">Hari ini</string>
+    <string name="tracker_sectionMonth" formatted="false">Bulan Anda</string>
+    <string name="tracker_sectionHelp" formatted="false">Bantuan dan pengaturan</string>
+    <string name="tracker_restRowNot" formatted="false">Tidak sedang istirahat</string>
+    <string name="tracker_restRowNow" formatted="false">Istirahat sejak {date}. Tidak ada yang terutang.</string>
+    <string name="tracker_howSub" formatted="false">Menandai, salat qada, kalender dan sajadah</string>
+    <string name="tracker_settingsTitle" formatted="false">Pengaturan pencatat</string>
+    <string name="tracker_settingsSub" formatted="false">Sakelar pencatat, hari istirahat, saran berbagi</string>
+    <string name="tracker_hideRest" formatted="false">Bukan untuk saya? Sembunyikan hari istirahat</string>
+    <string name="tracker_hideRestSub" formatted="false">Anda dapat menampilkannya lagi di Pengaturan pencatat.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Akhiri hari istirahat Anda dahulu, lalu Anda dapat menyembunyikannya.</string>
+    <string name="tracker_showRest" formatted="false">Tampilkan hari uzur (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Jika dimatikan, semua baris dan pilihan hari istirahat disembunyikan.</string>
+    <string name="tracker_endedTitle" formatted="false">Selamat datang kembali</string>
+    <string name="tracker_endedBody" formatted="false">Hari istirahat Anda telah berakhir. Mandi wajib, lalu laksanakan salat yang waktunya masih ada. Tidak ada salat yang terutang untuk hari istirahat itu. Ikuti otoritas agama setempat Anda untuk hal yang lebih khusus.</string>
+    <string name="tracker_endedDone" formatted="false">Selesai, terima kasih</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
+    <string name="tracker_restQuiet" formatted="false">Senyapkan pengingat</string>
+    <string name="tracker_restQuietSub" formatted="false">Pengingat salat dan dorongan dijeda selama Anda istirahat. Alarm yang Anda atur tetap berbunyi. Semuanya kembali saat Anda mengakhiri hari istirahat.</string>
+    <string name="tracker_restLine" formatted="false">Istirahat. Tidak ada yang terutang hari ini.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Istirahat. Tidak ada yang terutang hari ini. Pengingat disenyapkan.</string>
+    <string name="fasts_title" formatted="false">Puasa yang perlu diganti</string>
+    <string name="fasts_rowNone" formatted="false">Tidak ada yang perlu diganti</string>
+    <string name="fasts_rowSome" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_toMakeUp" formatted="false">untuk diganti</string>
+    <string name="fasts_madeUpToday" formatted="false">Saya mengganti puasa hari ini</string>
+    <string name="fasts_takeOff" formatted="false">Kurangi satu</string>
+    <string name="fasts_addTitle" formatted="false">Tambah hari yang saya tanggung</string>
+    <string name="fasts_inside" formatted="false">Isinya</string>
+    <string name="fasts_fromRecord" formatted="false">Dari catatan Ramadan Anda</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Sudah diganti sejauh ini</string>
+    <string name="fasts_private" formatted="false">Hanya Anda yang melihat ini. Tersimpan di ponsel Anda.</string>
+    <string name="fasts_authority" formatted="false">Apakah hari itu harus diganti, dibayar fidyah, atau keduanya dapat bergantung pada keadaan Anda. Ikuti otoritas agama setempat Anda.</string>
+    <string name="fasts_reason" formatted="false">Alasan</string>
+    <string name="fasts_days" formatted="false">Hari</string>
+    <string name="fasts_add" formatted="false">Tambah</string>
+    <string name="fasts_remove" formatted="false">Hapus</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid atau nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Hamil</string>
+    <string name="fasts_reasonNursing" formatted="false">Menyusui</string>
+    <string name="fasts_reasonIll" formatted="false">Sakit</string>
+    <string name="fasts_reasonTravel" formatted="false">Bepergian</string>
+    <string name="fasts_reasonOther" formatted="false">Lainnya</string>
+    <string name="tracker_howItWorks" formatted="false">Cara pencatat bekerja</string>
     <string name="tracker_rugThreads" formatted="false">{done} dari {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} dari {total}</string>
     <string name="tracker_rugsTitle" formatted="false">Sajadah</string>

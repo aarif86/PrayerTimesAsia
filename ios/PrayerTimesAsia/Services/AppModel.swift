@@ -923,6 +923,7 @@ final class AppModel {
         guard prefs.trackerPausedSince != nil else { return }
         let today = dayKey(date)
         linkWomensDays { $0.endPause(today: today, isRamadan: isRamadanKey) }
+        prefs.restEndedAt = today
     }
 
     /// The fast record and the tracker pause kept in step (Core/WomensDays.swift).
@@ -1004,13 +1005,18 @@ final class AppModel {
         a.shareActiveID = nil; b.shareActiveID = nil
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
+        a.fastOwed = []; b.fastOwed = []
+        a.fastMadeUp = 0; b.fastMadeUp = 0
+        a.restEndedAt = nil; b.restEndedAt = nil
+        a.restReason = ""; b.restReason = ""
         a.tarawihLog = []; b.tarawihLog = []
         a.tarawihRakaat = nil; b.tarawihRakaat = nil
         a.quranLog = []; b.quranLog = []
         a.zakatPaid = []; b.zakatPaid = []
         guard a != b else {
             // ...unless a nudge is waiting on that tick (or the pause) to be dropped.
-            if prefs.trackerEnabled && prefs.windowNudge { scheduleNotifications() }
+            // Starting or ending rest days changes which alerts are quiet.
+            if (prefs.trackerEnabled && prefs.windowNudge) || prefs.trackerPausedSince != old.trackerPausedSince { scheduleNotifications() }
             return
         }
         refreshOfficialTimetable()
@@ -1477,6 +1483,16 @@ final class AppModel {
         return FastSummary(days: days, fasted: fasted, missed: missed, replaced: replaced, owed: max(0, missed - replaced), syawal: syawal)
     }
 
+    struct FastsToMakeUp { var record: Int; var added: Int; var madeUp: Int; var total: Int }
+
+    /// Every missed Ramadan fast in the record, plus days added by hand, less the fasts made up. Never below zero.
+    var fastsToMakeUp: FastsToMakeUp {
+        let record = prefs.fastLog.values.filter { $0.isMissed }.count
+        let added = prefs.fastOwed.reduce(0) { $0 + max(0, $1.days) }
+        let madeUp = prefs.fastMadeUp + prefs.fastLog.values.filter { $0 == .qadha }.count
+        return FastsToMakeUp(record: record, added: added, madeUp: madeUp, total: max(0, record + added - madeUp))
+    }
+
     /// How a fast day went. An unmarked Ramadan day inside a tracker pause reads as "Period".
     func fastMark(_ key: String) -> FastMark? {
         WomensDays(fastLog: prefs.fastLog, excusedDays: prefs.excusedDays, trackerPausedSince: prefs.trackerPausedSince)
@@ -1679,16 +1695,23 @@ final class AppModel {
         prefs = Preferences()
     }
 
+    /// Prayer alerts stay quiet while resting. Never for longer than 15 days (haid) or 40 (nifas), so forgetting to end rest days cannot silence them for good.
+    var restQuietNow: Bool {
+        guard prefs.restQuiet, let since = prefs.trackerPausedSince, let start = CivilDay(since) else { return false }
+        return start.adding(prefs.restReason == "nifas" ? 40 : 15).key >= trackerToday
+    }
+
     func scheduleNotifications(then done: (@Sendable () -> Void)? = nil) {
         guard let place = activePlace else { done?(); return }
         var alerts: [NotificationScheduler.Alert] = []
-        let atHome = prefs.reminderMinutesBefore
+        let quiet = restQuietNow
+        let atHome = quiet ? 0 : prefs.reminderMinutesBefore
         let away = AwayReminder.isAway(home: prefs.home, homeConfirmed: prefs.homeConfirmed, here: place)
-        let anyEarly = atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 })
-        let onTime = prefs.notificationsEnabled
+        let anyEarly = !quiet && (atHome > 0 || (away && prefs.awayReminder && prefs.awayMinutes.values.contains { $0 > 0 }))
+        let onTime = prefs.notificationsEnabled && !quiet
         let nudges = prefs.trackerEnabled && prefs.windowNudge && !trackerPaused
-        let endOn = prefs.endMinutes.values.contains { $0 > 0 }
-        let jumuah = prefs.jumuahReminderMinutes
+        let endOn = !quiet && prefs.endMinutes.values.contains { $0 > 0 }
+        let jumuah = quiet ? 0 : prefs.jumuahReminderMinutes
         let inSingapore = MasjidExtras.inSingapore(place.coordinates, countryCode: place.countryCode)
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
@@ -1732,7 +1755,7 @@ final class AppModel {
                 }
             }
             guard offset >= 0 else { continue }
-            if offset < 6 { ramadan += ramadanAlerts(pd, here: here, maghribAlertOn: maghribAlertOn) }
+            if offset < 6 && !quiet { ramadan += ramadanAlerts(pd, here: here, maghribAlertOn: maghribAlertOn) }
             // Rung as an alarm instead (wakeUpPlan) when Ring as an alarm is on.
             if jumuah > 0 && !prefs.jumuahLeaveAlarm && isFriday(pd.time(.dhuhr)) {
                 let j = jumuahStart(pd)

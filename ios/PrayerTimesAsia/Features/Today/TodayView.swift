@@ -58,9 +58,28 @@ struct TodayView: View {
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .bottom) {
-            ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
-                .padding(.horizontal, Theme.gutter)
-                .padding(.bottom, 8)
+            VStack(spacing: 8) {
+                // One plain line only while resting. Never shown to anyone who has hidden rest days.
+                if model.trackerPaused && !model.prefs.restDaysHidden {
+                    Text(W(model.restQuietNow ? "tracker.restLineQuiet" : "tracker.restLine"))
+                        .font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.regularMaterial, in: Capsule())
+                }
+                // Once, the day rest days end. The wording needs a scholar's read before release.
+                if model.prefs.restEndedAt == model.trackerToday && !model.trackerPaused && !model.prefs.restDaysHidden {
+                    VStack(spacing: 8) {
+                        Text(W("tracker.endedTitle")).font(.headline)
+                        Text(W("tracker.endedBody")).font(.footnote).multilineTextAlignment(.center)
+                        Button(W("tracker.endedDone")) { model.prefs.restEndedAt = nil }.buttonStyle(.borderedProminent).tint(Theme.accent)
+                    }
+                    .padding(14).frame(maxWidth: .infinity)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
+            }
+            .padding(.horizontal, Theme.gutter)
+            .padding(.bottom, 8)
         }
         .overlay(alignment: .top) {
             if let styleToast {

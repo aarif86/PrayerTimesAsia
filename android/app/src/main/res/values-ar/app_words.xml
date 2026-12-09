@@ -2212,7 +2212,52 @@
     <string name="tracker_forgot" formatted="false">نسيت التأشير؟ اضغط على أي يوم.</string>
     <string name="tracker_myRugs" formatted="false">سجاجيدي</string>
     <string name="tracker_restDays" formatted="false">أيام الراحة (الحيض، النفاس)</string>
-    <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
+    <string name="tracker_sectionToday" formatted="false">اليوم</string>
+    <string name="tracker_sectionMonth" formatted="false">شهرك</string>
+    <string name="tracker_sectionHelp" formatted="false">المساعدة والإعدادات</string>
+    <string name="tracker_restRowNot" formatted="false">لستِ في راحة</string>
+    <string name="tracker_restRowNow" formatted="false">في راحة منذ {date}. لا شيء عليك.</string>
+    <string name="tracker_howSub" formatted="false">التأشير، الصلوات المقضية، التقويم والسجاجيد</string>
+    <string name="tracker_settingsTitle" formatted="false">إعدادات المتابعة</string>
+    <string name="tracker_settingsSub" formatted="false">مفتاح المتابعة، أيام الراحة، اقتراحات المشاركة</string>
+    <string name="tracker_hideRest" formatted="false">ليست لي؟ أخفِ أيام الراحة</string>
+    <string name="tracker_hideRestSub" formatted="false">يمكنك إعادتها من إعدادات المتابعة.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">أنهِ أيام الراحة أولًا، ثم يمكنك إخفاءها.</string>
+    <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
+    <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
+    <string name="tracker_endedTitle" formatted="false">أهلًا بعودتك</string>
+    <string name="tracker_endedBody" formatted="false">انتهت أيام راحتك. اغتسلي ثم صلّي الصلاة التي لا يزال وقتها قائمًا. لا صلاة عليك عن أيام الراحة. اتبعي الجهة الدينية المحلية لديك فيما هو أخص.</string>
+    <string name="tracker_endedDone" formatted="false">تم، شكرًا</string>
+    <string name="tracker_reasonHaid" formatted="false">الحيض</string>
+    <string name="tracker_reasonNifas" formatted="false">النفاس</string>
+    <string name="tracker_restQuiet" formatted="false">إبقاء التنبيهات هادئة</string>
+    <string name="tracker_restQuietSub" formatted="false">تتوقف تنبيهات الصلاة والتذكيرات أثناء الراحة. المنبهات التي ضبطتها تبقى تعمل. وتعود عند إنهاء أيام الراحة.</string>
+    <string name="tracker_restLine" formatted="false">في راحة. لا شيء عليك اليوم.</string>
+    <string name="tracker_restLineQuiet" formatted="false">في راحة. لا شيء عليك اليوم. التنبيهات هادئة.</string>
+    <string name="fasts_title" formatted="false">صيام للقضاء</string>
+    <string name="fasts_rowNone" formatted="false">لا شيء للقضاء</string>
+    <string name="fasts_rowSome" formatted="false">{n} أيام للقضاء</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} يوم للقضاء</string>
+    <string name="fasts_toMakeUp" formatted="false">للقضاء</string>
+    <string name="fasts_madeUpToday" formatted="false">قضيتُ صيام يوم اليوم</string>
+    <string name="fasts_takeOff" formatted="false">أنقص واحدًا</string>
+    <string name="fasts_addTitle" formatted="false">إضافة أيام عليّ</string>
+    <string name="fasts_inside" formatted="false">ما يتضمنه</string>
+    <string name="fasts_fromRecord" formatted="false">من سجل رمضان لديك</string>
+    <string name="fasts_madeUpSoFar" formatted="false">ما قُضي حتى الآن</string>
+    <string name="fasts_private" formatted="false">أنت وحدك ترى هذا. يبقى على هاتفك.</string>
+    <string name="fasts_authority" formatted="false">قد يختلف الحكم بين القضاء أو الفدية أو كليهما بحسب حالتك. اتبع الجهة الدينية المحلية لديك.</string>
+    <string name="fasts_reason" formatted="false">السبب</string>
+    <string name="fasts_days" formatted="false">الأيام</string>
+    <string name="fasts_add" formatted="false">إضافة</string>
+    <string name="fasts_remove" formatted="false">حذف</string>
+    <string name="fasts_reasonHaid" formatted="false">الحيض أو النفاس</string>
+    <string name="fasts_reasonPregnant" formatted="false">حامل</string>
+    <string name="fasts_reasonNursing" formatted="false">مرضعة</string>
+    <string name="fasts_reasonIll" formatted="false">مريض</string>
+    <string name="fasts_reasonTravel" formatted="false">سفر</string>
+    <string name="fasts_reasonOther" formatted="false">أخرى</string>
+    <string name="tracker_howItWorks" formatted="false">كيف تعمل المتابعة</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
     <string name="tracker_rugsTitle" formatted="false">السجاجيد</string>

@@ -399,7 +399,7 @@ struct RamadanView: View {
         }
         if showMissed {
             rowOrColumn(typeSize.isAccessibilitySize, spacing: 6).callAsFunction {
-                ForEach(FastMark.missed, id: \.self) { m in
+                ForEach(FastMark.missed.filter { !(model.prefs.restDaysHidden && $0 == .period) }, id: \.self) { m in
                     SeasonChip(title: t.mark(m), icon: m == .travel ? "car" : m == .sick ? "cross.case" : m == .period ? "drop" : "ellipsis", on: mark == m, tint: pink) {
                         model.setFast(key, mark == m ? nil : m); showMissed = false
                     }
@@ -409,7 +409,11 @@ struct RamadanView: View {
         if mark == .period { Text(t(.pauseTrackerToo)).font(.footnote).foregroundStyle(.secondary) }
     }
 
-    private static let cycle: [FastMark?] = [nil, .fasted, .period, .sick, .travel, .other]
+    /// The day cycle. "Period" is left out for anyone who has hidden rest days.
+    private var cycle: [FastMark?] {
+        let all: [FastMark?] = [nil, .fasted, .period, .sick, .travel, .other]
+        return model.prefs.restDaysHidden ? all.filter { $0 != .period } : all
+    }
 
     @ViewBuilder private func monthSection(_ now: Date, year: Int) -> some View {
         let days = model.monthDays(hijriYear: year, month: 9)
@@ -421,8 +425,8 @@ struct RamadanView: View {
                     ForEach(Array(days.enumerated()), id: \.offset) { i, d in
                         let m = model.fastMark(d.key)
                         Button {
-                            let at = Self.cycle.firstIndex(where: { $0 == m }) ?? 0
-                            model.setFast(d.key, Self.cycle[(at + 1) % Self.cycle.count])
+                            let at = cycle.firstIndex(where: { $0 == m }) ?? 0
+                            model.setFast(d.key, cycle[(at + 1) % cycle.count])
                         } label: {
                             ZStack(alignment: .bottomTrailing) {
                                 Text("\(i + 1)").font(.callout.weight(.semibold)).monospacedDigit()
