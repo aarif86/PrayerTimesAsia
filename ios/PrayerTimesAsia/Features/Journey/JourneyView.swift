@@ -36,6 +36,7 @@ struct JourneyView: View {
                         homeCard
                         rulesCard
                         if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true || model.prefs.stayLonger { stayCard }
+                        if model.prefs.musafirEnabled, model.asrSchool != .hanafi, model.musafirStatus?.isTraveller == true { joinCard }
                         musafirSwitchCard
                         if !model.prefs.trip.isEmpty {
                             sectionHeader("journey.sectionTrips", sub: "journey.sectionTripsSub")
@@ -314,6 +315,30 @@ struct JourneyView: View {
                 }
                 .pickerStyle(.segmented)
                 Text(W("journey.stayHelp")).font(.subheadline).opacity(0.85)
+            }
+        }
+    }
+
+    private var joinCard: some View {
+        @Bindable var model = model
+        let help: String = {
+            switch model.prefs.joinChoice {
+            case .none: return W("join.noneHelp")
+            case .early: return W("join.earlyHelp")
+            case .later: return W("join.laterHelp")
+            }
+        }()
+        return GlassCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(W("join.title").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
+                Text(W("join.sub")).font(.subheadline).opacity(0.85)
+                Picker(W("join.title"), selection: $model.prefs.joinChoice.animation(.spring(duration: 0.35))) {
+                    Text(W("join.none")).tag(JoinChoice.none)
+                    Text(W("join.early")).tag(JoinChoice.early)
+                    Text(W("join.later")).tag(JoinChoice.later)
+                }
+                .pickerStyle(.segmented)
+                Text(help).font(.subheadline).opacity(0.85)
             }
         }
     }

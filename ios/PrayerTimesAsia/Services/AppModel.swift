@@ -1277,12 +1277,38 @@ final class AppModel {
         scheduleNotifications()
     }
 
+    /// The concession (shorten and join) can still hold at this time.
+    private func concessionHolds(at time: Date) -> Bool {
+        guard prefs.musafirEnabled, !prefs.stayLonger, let status = musafirStatus, status.isTraveller,
+              let arrived = prefs.arrivedAt, let last = Musafir.lastDay(arrivedAt: arrived, rules: musafirRules) else { return false }
+        return time < Calendar.current.date(byAdding: .day, value: 1, to: last) ?? last
+    }
+
     /// The short traveller line on a Zohor, Asar or Isyak alert, only while the concession can still hold at that time.
     private func travellerAlertLine(_ prayer: Prayer, at time: Date) -> String? {
-        guard prefs.musafirEnabled, !prefs.stayLonger, let status = musafirStatus, status.isTraveller,
-              let arrived = prefs.arrivedAt, let last = Musafir.lastDay(arrivedAt: arrived, rules: musafirRules),
-              time < Calendar.current.date(byAdding: .day, value: 1, to: last) ?? last else { return nil }
+        guard concessionHolds(at: time) else { return nil }
         return Musafir.alertLine(for: prayer, rules: musafirRules, naming: naming)
+    }
+
+    /// What a joined pair does to the alerts. Early: one alert at the first prayer, none at the second.
+    /// Later: none at the first, one at the second. Maghrib in Ramadan always keeps its alert (breaking the fast).
+    /// The "time is running out" reminder for the last prayer is never dropped, so a prayer is not missed by mistake.
+    private func joinPlan(_ prayer: Prayer, at time: Date) -> (drop: Bool, line: String?)? {
+        guard prefs.joinChoice != .none, asrSchool != .hanafi, concessionHolds(at: time) else { return nil }
+        let pairs: [Prayer: (first: Prayer, second: Prayer)] = [
+            .dhuhr: (.dhuhr, .asr), .asr: (.dhuhr, .asr), .maghrib: (.maghrib, .isha), .isha: (.maghrib, .isha)]
+        guard let pair = pairs[prayer] else { return nil }
+        // Friday Zohor is the Jumaat alert's day: never changed here.
+        if prayer == .dhuhr, isFriday(time) { return nil }
+        let isFirst = prayer == pair.first
+        let early = prefs.joinChoice == .early
+        let args: [String: CustomStringConvertible] = ["first": pair.first.name(naming), "second": pair.second.name(naming)]
+        if isFirst {
+            if early { return (false, W("join.alertEarly", args)) }
+            return (!(prayer == .maghrib && isRamadanDay(time)), nil)
+        }
+        if early { return (true, nil) }
+        return (false, W("join.alertLater", args))
     }
 
     /// A traveller who is back within the travel distance of home hears it once: pray in full again.
@@ -1742,6 +1768,8 @@ final class AppModel {
                         continue
                     }
                     guard nudges, prefs.notifyPrayers.contains(w.prayer) else { continue }
+                    // Joined later: the first prayer of the pair is prayed with the second, so no "running out" for it.
+                    if prefs.joinChoice == .later, joinPlan(w.prayer, at: w.start)?.drop == true { continue }
                     if isPrayed(w.prayer, on: w.start) || isExcused(w.start) { continue }
                     // Open until Subuh: a nudge then would only disturb sleep.
                     if w.prayer == .isha { continue }
@@ -1781,9 +1809,10 @@ final class AppModel {
                 let name = prayer.name(naming, isFriday: isFriday(time))
                 let id = "\(pd.year)-\(pd.month)-\(pd.day)-\(prayer.rawValue)"
                 let silent = isSilent(time, prayer: prayer)
+                let join = joinPlan(prayer, at: time)
                 // One early reminder per prayer: the away choice when away from home, else the at-home choice.
                 let early = AwayReminder.minutes(prayer, away: away, awayOn: prefs.awayReminder, awayMinutes: prefs.awayMinutes, atHome: atHome, hasAlarm: prefs.hasAlarm(prayer))
-                if early > 0 {
+                if early > 0, join?.drop != true {
                     // The heads-up before the prayer, on its own switch: for when a
                     // meeting or work would otherwise run past the time.
                     let title = prayer == .sunrise ? W("notify.endsIn", ["name": Prayer.fajr.name(naming), "n": early]) : (early == 60 ? W("notify.nameInHour", ["name": name]) : W("notify.nameIn", ["name": name, "n": early]))
@@ -1808,7 +1837,8 @@ final class AppModel {
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
-                let travelLine = travellerAlertLine(prayer, at: time)
+                if join?.drop == true { continue }
+                let travelLine = join?.line ?? travellerAlertLine(prayer, at: time)
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
                                     body: (FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
                                                         year: pd.year, month: pd.month, day: pd.day, name: name)

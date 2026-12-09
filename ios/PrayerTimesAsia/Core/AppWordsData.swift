@@ -2456,6 +2456,16 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let msLines: [String: String] = [
@@ -4913,6 +4923,16 @@ extension AppWords {
         "flight.qiblaSlider": "Sejauh mana penerbangan",
         "flight.qiblaNotFlying": "Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.",
         "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat",
+        "join.title": "Menghimpun solat",
+        "join.sub": "Sebagai musafir, anda boleh menjamak Zohor dengan Asar, dan Maghrib dengan Isyak. Pilih bila anda solat dan anda menerima lebih sedikit makluman.",
+        "join.none": "Satu demi satu",
+        "join.early": "Jamak takdim",
+        "join.later": "Jamak takhir",
+        "join.noneHelp": "Makluman kekal seperti biasa, satu untuk setiap solat.",
+        "join.earlyHelp": "Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.",
+        "join.laterHelp": "Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.",
+        "join.alertEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
+        "join.alertLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang.",
     ]
 
     static let idLines: [String: String] = [
@@ -7370,6 +7390,16 @@ extension AppWords {
         "flight.qiblaSlider": "Sejauh mana penerbangan",
         "flight.qiblaNotFlying": "Penerbangan Anda sedang tidak berlangsung, jadi geser penggeser ke posisi Anda.",
         "flight.qiblaDegrees": "{deg} derajat ke kanan dari hidung pesawat",
+        "join.title": "Menjamak salat",
+        "join.sub": "Sebagai musafir, Anda boleh menjamak Zuhur dengan Asar, dan Magrib dengan Isya. Pilih kapan Anda salat dan Anda menerima lebih sedikit pengingat.",
+        "join.none": "Satu per satu",
+        "join.early": "Jamak takdim",
+        "join.later": "Jamak takhir",
+        "join.noneHelp": "Pengingat tetap seperti biasa, satu untuk setiap salat.",
+        "join.earlyHelp": "Salat keduanya pada waktu salat pertama. Anda menerima satu pengingat untuk pasangan itu.",
+        "join.laterHelp": "Salat keduanya pada waktu salat kedua. Anda menerima satu pengingat untuk pasangan itu.",
+        "join.alertEarly": "Jamak takdim. Salat {first} dan {second} bersama sekarang.",
+        "join.alertLater": "Jamak takhir. Salat {first} dan {second} bersama sekarang.",
     ]
 
     static let arLines: [String: String] = [
@@ -9827,6 +9857,16 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let urLines: [String: String] = [
@@ -12284,6 +12324,16 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let bnLines: [String: String] = [
@@ -14741,6 +14791,16 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let trLines: [String: String] = [
@@ -17198,6 +17258,16 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 
     static let frLines: [String: String] = [
@@ -19655,5 +19725,15 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "join.title": "Joining prayers",
+        "join.sub": "As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.",
+        "join.none": "Each on its own",
+        "join.early": "Join early",
+        "join.later": "Join later",
+        "join.noneHelp": "Alerts stay as usual, one for each prayer.",
+        "join.earlyHelp": "Pray both at the time of the first prayer. You get one alert for the pair.",
+        "join.laterHelp": "Pray both at the time of the second prayer. You get one alert for the pair.",
+        "join.alertEarly": "Joined early. Pray {first} and {second} together now.",
+        "join.alertLater": "Joined later. Pray {first} and {second} together now.",
     ]
 }

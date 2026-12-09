@@ -2455,4 +2455,14 @@
     <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
     <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
+    <string name="join_title" formatted="false">Joining prayers</string>
+    <string name="join_sub" formatted="false">As a traveller you may join Zohor with Asar, and Maghrib with Isyak. Choose when you pray them and you get fewer alerts.</string>
+    <string name="join_none" formatted="false">Each on its own</string>
+    <string name="join_early" formatted="false">Join early</string>
+    <string name="join_later" formatted="false">Join later</string>
+    <string name="join_noneHelp" formatted="false">Alerts stay as usual, one for each prayer.</string>
+    <string name="join_earlyHelp" formatted="false">Pray both at the time of the first prayer. You get one alert for the pair.</string>
+    <string name="join_laterHelp" formatted="false">Pray both at the time of the second prayer. You get one alert for the pair.</string>
+    <string name="join_alertEarly" formatted="false">Joined early. Pray {first} and {second} together now.</string>
+    <string name="join_alertLater" formatted="false">Joined later. Pray {first} and {second} together now.</string>
 </resources>

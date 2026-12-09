@@ -2455,4 +2455,14 @@
     <string name="flight_qiblaSlider" formatted="false">Sejauh mana penerbangan</string>
     <string name="flight_qiblaNotFlying" formatted="false">Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} darjah ke kanan dari hidung pesawat</string>
+    <string name="join_title" formatted="false">Menghimpun solat</string>
+    <string name="join_sub" formatted="false">Sebagai musafir, anda boleh menjamak Zohor dengan Asar, dan Maghrib dengan Isyak. Pilih bila anda solat dan anda menerima lebih sedikit makluman.</string>
+    <string name="join_none" formatted="false">Satu demi satu</string>
+    <string name="join_early" formatted="false">Jamak takdim</string>
+    <string name="join_later" formatted="false">Jamak takhir</string>
+    <string name="join_noneHelp" formatted="false">Makluman kekal seperti biasa, satu untuk setiap solat.</string>
+    <string name="join_earlyHelp" formatted="false">Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.</string>
+    <string name="join_laterHelp" formatted="false">Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.</string>
+    <string name="join_alertEarly" formatted="false">Jamak takdim. Solat {first} dan {second} bersama sekarang.</string>
+    <string name="join_alertLater" formatted="false">Jamak takhir. Solat {first} dan {second} bersama sekarang.</string>
 </resources>

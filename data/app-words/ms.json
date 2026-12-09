@@ -2452,5 +2452,15 @@
   "flight.qiblaEstimate": "Anggaran daripada waktu penerbangan anda. Ini bukan kompas. Pesawat membelok, jadi semak semula nanti.",
   "flight.qiblaSlider": "Sejauh mana penerbangan",
   "flight.qiblaNotFlying": "Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.",
-  "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat"
+  "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat",
+  "join.title": "Menghimpun solat",
+  "join.sub": "Sebagai musafir, anda boleh menjamak Zohor dengan Asar, dan Maghrib dengan Isyak. Pilih bila anda solat dan anda menerima lebih sedikit makluman.",
+  "join.none": "Satu demi satu",
+  "join.early": "Jamak takdim",
+  "join.later": "Jamak takhir",
+  "join.noneHelp": "Makluman kekal seperti biasa, satu untuk setiap solat.",
+  "join.earlyHelp": "Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.",
+  "join.laterHelp": "Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.",
+  "join.alertEarly": "Jamak takdim. Solat {first} dan {second} bersama sekarang.",
+  "join.alertLater": "Jamak takhir. Solat {first} dan {second} bersama sekarang."
 }
