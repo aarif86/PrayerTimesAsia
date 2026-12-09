@@ -18,17 +18,23 @@ export type MusafirStatus =
   | { kind: 'traveller'; distanceKm: number }
   | { kind: 'settled'; distanceKm: number; days: number }
 
+/**
+ * `daysHere` counts calendar days since arriving. Day 0 is the day you arrive and does not count. Days 1 to
+ * maxStayDays are the full days of the stay. The day you leave does not count either, so the concession still
+ * holds on day maxStayDays + 1 (5 calendar days in all in the Shafi'i school). `stayLonger` is the traveller
+ * saying they will stay longer, which ends the concession at once.
+ */
 export function musafirStatus(home: Coordinates | null | undefined, current: Coordinates, daysHere: number,
-  rules: MusafirRules): MusafirStatus | null {
+  rules: MusafirRules, stayLonger = false): MusafirStatus | null {
   if (!home) return null
   const km = distanceKm(home, current)
   if (km < 2) return { kind: 'home' }
   if (km < rules.thresholdKm) return { kind: 'nearby', distanceKm: km }
-  if (daysHere > maxStayDays(rules)) return { kind: 'settled', distanceKm: km, days: daysHere }
+  if (stayLonger || daysHere > maxStayDays(rules) + 1) return { kind: 'settled', distanceKm: km, days: daysHere }
   return { kind: 'traveller', distanceKm: km }
 }
 
-export function musafirGuidance(status: MusafirStatus, rules: MusafirRules, _naming: NamingStyle): { title: string; body: string } {
+export function musafirGuidance(status: MusafirStatus, rules: MusafirRules, _naming: NamingStyle, stayLonger = false): { title: string; body: string } {
   switch (status.kind) {
     case 'home':
       return { title: tr('journey.homeTitle'), body: tr('journey.homeBody', { km: Math.trunc(rules.thresholdKm) }) }
@@ -37,6 +43,7 @@ export function musafirGuidance(status: MusafirStatus, rules: MusafirRules, _nam
     case 'traveller':
       return { title: tr('journey.travellerTitle'), body: tr(allowsJamak(rules) ? 'journey.travellerBody' : 'journey.travellerHanafi') }
     case 'settled':
+      if (stayLonger) return { title: tr('journey.settledTitle'), body: tr('journey.settledChosen', { max: maxStayDays(rules) }) }
       return { title: tr('journey.settledTitle'), body: tr('journey.settledBody', { n: status.days, max: maxStayDays(rules) }) }
   }
 }
@@ -71,4 +78,18 @@ export function musafirDistanceCheck(status: MusafirStatus, rules: MusafirRules)
   const shortKm = Math.floor(status.distanceKm).toLocaleString(appLocale())
   if (status.kind === 'nearby') return { counts: false, text: tr('journey.notTravel', { km: shortKm, limit }) }
   return { counts: true, text: tr('journey.isTravel', { km, limit }) }
+}
+
+/** The last day the concession can hold: the day after the last full day, when you may be leaving. */
+export function musafirLastDay(arrivedAt: number, rules: MusafirRules): Date {
+  const d = new Date(arrivedAt)
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + maxStayDays(rules) + 1)
+}
+
+/** "Arrival day in X", "Day 2 of 3 in X" or "Leaving day in X". */
+export function musafirDayLine(daysHere: number, rules: MusafirRules, place: string): string {
+  const max = maxStayDays(rules)
+  if (daysHere <= 0) return tr('journey.arrivalDayIn', { place })
+  if (daysHere > max) return tr('journey.leavingDayIn', { place })
+  return tr('journey.dayOfIn', { n: daysHere, max, place })
 }

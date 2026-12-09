@@ -326,6 +326,10 @@ data class Preferences(
     val arrivalBannerDismissed: Boolean = true,
     /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
     val musafirChipDismissed: Boolean = false,
+    /** "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival. */
+    val stayLonger: Boolean = false,
+    /** Was a traveller last time we checked, so coming home can say Welcome home once. */
+    val wasTraveller: Boolean = false,
     /** Long summer days notes closed, one per place and summer ([LongDays.key]). Stays on this phone. */
     val longDaysClosed: List<String> = emptyList(),
     /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone. */

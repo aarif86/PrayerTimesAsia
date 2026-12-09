@@ -26,10 +26,14 @@ describe('journey and musafir', () => {
   })
 
   it('ends the concession after 3 days (Shafi\'i) or 15 days (Hanafi)', () => {
+    // The day you arrive (0) and the day you leave (4) are not counted, so day 4 still holds.
     expect(musafirStatus(SG, KL, 3, shafii)?.kind).toBe('traveller')
-    expect(musafirStatus(SG, KL, 4, shafii)?.kind).toBe('settled')
-    expect(musafirStatus(SG, KL, 15, hanafi)?.kind).toBe('traveller')
-    expect(musafirStatus(SG, KL, 16, hanafi)?.kind).toBe('settled')
+    expect(musafirStatus(SG, KL, 4, shafii)?.kind).toBe('traveller')
+    expect(musafirStatus(SG, KL, 5, shafii)?.kind).toBe('settled')
+    expect(musafirStatus(SG, KL, 16, hanafi)?.kind).toBe('traveller')
+    expect(musafirStatus(SG, KL, 17, hanafi)?.kind).toBe('settled')
+    // Saying you will stay longer ends the concession at once.
+    expect(musafirStatus(SG, KL, 1, shafii, true)?.kind).toBe('settled')
   })
 
   it('never reads "81 km, less than 81 km" just short of the limit', () => {
