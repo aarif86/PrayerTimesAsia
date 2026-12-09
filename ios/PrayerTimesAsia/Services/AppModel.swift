@@ -998,13 +998,18 @@ final class AppModel {
         a.shareActiveID = nil; b.shareActiveID = nil
         a.hiddenHadith = []; b.hiddenHadith = []
         a.fastLog = [:]; b.fastLog = [:]
+        a.fastOwed = []; b.fastOwed = []
+        a.fastMadeUp = 0; b.fastMadeUp = 0
+        a.restEndedAt = nil; b.restEndedAt = nil
+        a.restReason = ""; b.restReason = ""
         a.tarawihLog = []; b.tarawihLog = []
         a.tarawihRakaat = nil; b.tarawihRakaat = nil
         a.quranLog = []; b.quranLog = []
         a.zakatPaid = []; b.zakatPaid = []
         guard a != b else {
             // ...unless a nudge is waiting on that tick (or the pause) to be dropped.
-            if prefs.trackerEnabled && prefs.windowNudge { scheduleNotifications() }
+            // Starting or ending rest days changes which alerts are quiet.
+            if (prefs.trackerEnabled && prefs.windowNudge) || prefs.trackerPausedSince != old.trackerPausedSince { scheduleNotifications() }
             return
         }
         refreshOfficialTimetable()

@@ -2224,7 +2224,7 @@
   "tracker.showRest": "Show rest days (haid, nifas)",
   "tracker.showRestSub": "Off hides every rest day row and choice.",
   "tracker.endedTitle": "Welcome back",
-  "tracker.endedBody": "Your rest days have ended. Take ghusl, then pray the prayer whose time is still open. Nothing from the days of rest is owed. Follow your local religious authority for anything more specific.",
+  "tracker.endedBody": "Your rest days have ended. Take ghusl, then pray the prayer whose time is still open. No prayers are owed for the days of rest. Follow your local religious authority for anything more specific.",
   "tracker.endedDone": "Done, thank you",
   "tracker.reasonHaid": "Haid",
   "tracker.reasonNifas": "Nifas",

@@ -849,8 +849,9 @@ struct TrackerPage: View {
             if model.prefs.trackerEnabled {
                 Section {
                     Toggle(W("tracker.showRest"), isOn: Binding(get: { !model.prefs.restDaysHidden }, set: { model.prefs.restDaysHidden = !$0 }))
+                        .disabled(model.trackerPaused)
                 } footer: {
-                    Text(W("tracker.showRestSub"))
+                    Text(model.trackerPaused ? W("tracker.hideRestEndFirst") : W("tracker.showRestSub"))
                 }
                 Section {
                     Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)

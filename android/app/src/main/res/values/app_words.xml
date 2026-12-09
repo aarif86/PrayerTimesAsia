@@ -2226,7 +2226,7 @@
     <string name="tracker_showRest" formatted="false">Show rest days (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Off hides every rest day row and choice.</string>
     <string name="tracker_endedTitle" formatted="false">Welcome back</string>
-    <string name="tracker_endedBody" formatted="false">Your rest days have ended. Take ghusl, then pray the prayer whose time is still open. Nothing from the days of rest is owed. Follow your local religious authority for anything more specific.</string>
+    <string name="tracker_endedBody" formatted="false">Your rest days have ended. Take ghusl, then pray the prayer whose time is still open. No prayers are owed for the days of rest. Follow your local religious authority for anything more specific.</string>
     <string name="tracker_endedDone" formatted="false">Done, thank you</string>
     <string name="tracker_reasonHaid" formatted="false">Haid</string>
     <string name="tracker_reasonNifas" formatted="false">Nifas</string>

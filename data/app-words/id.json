@@ -2224,7 +2224,7 @@
   "tracker.showRest": "Tampilkan hari uzur (haid, nifas)",
   "tracker.showRestSub": "Jika dimatikan, semua baris dan pilihan hari istirahat disembunyikan.",
   "tracker.endedTitle": "Selamat datang kembali",
-  "tracker.endedBody": "Hari istirahat Anda telah berakhir. Mandi wajib, lalu laksanakan salat yang waktunya masih ada. Tidak ada yang terutang dari hari istirahat itu. Ikuti otoritas agama setempat Anda untuk hal yang lebih khusus.",
+  "tracker.endedBody": "Hari istirahat Anda telah berakhir. Mandi wajib, lalu laksanakan salat yang waktunya masih ada. Tidak ada salat yang terutang untuk hari istirahat itu. Ikuti otoritas agama setempat Anda untuk hal yang lebih khusus.",
   "tracker.endedDone": "Selesai, terima kasih",
   "tracker.reasonHaid": "Haid",
   "tracker.reasonNifas": "Nifas",

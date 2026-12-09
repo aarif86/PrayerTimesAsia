@@ -199,3 +199,503 @@ private fun RestLine(state: AppState, modifier: Modifier) {
         }
     }
 }
+
+/** The new style's (or appearance's) name, shown for a moment after switching. */
+@Composable
+private fun StyleToast(state: AppState) {
+    var toast by remember { mutableStateOf<String?>(null) }
+    var first by remember { mutableStateOf(true) }
+    val style = state.prefs.todayStyle
+    val appearance = state.prefs.appearance
+    val fajrSet = state.fajrSetCount
+    val fajrLine = tr(R.string.alerts_fajrSet, "name" to Prayer.FAJR.name(state.resolver.naming))
+    // Only a new switch-on speaks, not the screen coming back with the count already above zero.
+    var fajrSeen by remember { mutableStateOf(fajrSet) }
+    LaunchedEffect(fajrSet) {
+        if (fajrSet == fajrSeen) return@LaunchedEffect
+        fajrSeen = fajrSet
+        toast = fajrLine
+        delay(2200)
+        if (toast == fajrLine) toast = null
+    }
+    LaunchedEffect(style) {
+        if (first) return@LaunchedEffect
+        toast = style.label
+        delay(1400)
+        if (toast == style.label) toast = null
+    }
+    LaunchedEffect(appearance) {
+        if (first) { first = false; return@LaunchedEffect }
+        val label = if (appearance == Appearance.SYSTEM) "Automatic: follows the sky" else appearance.label
+        toast = label
+        delay(1400)
+        if (toast == label) toast = null
+    }
+    Box(Modifier.fillMaxWidth().padding(top = 52.dp), contentAlignment = Alignment.TopCenter) {
+        AnimatedVisibility(toast != null, enter = fadeIn(), exit = fadeOut()) {
+            Text(toast ?: "", style = Txt.subheadlineSemibold, color = Palette.primary,
+                modifier = Modifier.clip(CircleShape).background(Palette.materialStrong).padding(horizontal = 16.dp, vertical = 8.dp))
+        }
+    }
+}
+
+/** Swipe left or right to move a day. */
+fun Modifier.daySwipe(offset: Int, onOffset: (Int) -> Unit): Modifier = pointerInput(offset) {
+    var total = 0f
+    detectHorizontalDragGestures(
+        onDragStart = { total = 0f },
+        onDragEnd = { if (kotlin.math.abs(total) > 30.dp.toPx()) onOffset(if (total < 0) offset + 1 else offset - 1) },
+    ) { _, dx -> total += dx }
+}
+
+@Composable
+internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
+    val p = f.state.prefs
+    // One first-run card at a time: alerts, then arrival, then the tour tip.
+    val alertsDue = !p.notificationsEnabled && !p.alertsPromptDismissed
+    val arrivalDue = !alertsDue && !p.arrivalBannerDismissed
+    if (alertsDue) AlertsPrompt(f.state)
+    // Before Subuh and before Asar: the hadith of the two cool prayers. Today only, and only on the list pages.
+    val next = f.next?.first
+    if (hadith && f.isToday && (next == Prayer.FAJR || next == Prayer.ASR)) {
+        HadithView(f.state, HadithId.COOL_PRAYERS, tag = "Before ${next!!.name(f.state.resolver.naming)}")
+    }
+    if (arrivalDue) ArrivalCard(f.state)
+    WrongPlaceLines(f.state)
+    if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
+    if (f.offset == 0) LongDaysNote(f.state, f.now)
+    if (f.offset == 0) SourceAwayNote(f.state)
+    if (f.offset == 0) SelangorNote(f.state, f.now)
+    if (f.offset == 0) SeasonCard(f.state, f.now)
+    if (f.offset == 0) MoonInviteCard(f.state)
+    // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
+    if (f.offset == 0 && p.littleSurprises) {
+        if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))
+        if (f.state.resolver.season(f.now).oddNight) QuietLine(tr(R.string.today_qadrLine))
+    }
+}
+
+@Composable
+private fun QuietLine(text: String) {
+    Text(text, style = Txt.footnote, color = Palette.accent, textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+}
+
+/** Today's one community card, below the times and only with Show more open (docs/community-cards.md). */
+@Composable
+internal fun Makers(f: TodayFrame) {
+    if (f.offset == 0) ReviewLine(f.state, f.now, f.current?.second, f.next?.second)
+    if (!f.state.prefs.showOffers || !f.state.prefs.showMore) return
+    val r = f.state.resolver
+    // Never in the half hour before Berbuka in Ramadan.
+    val next = f.next
+    if (next != null && next.first == Prayer.MAGHRIB && Duration.between(f.now, next.second).toMinutes() < 30 &&
+        r.season(f.now).phase == Season.Phase.RAMADAN) return
+    val card = CommunityCard.ofTheDay(f.state.offerCountry, f.now.atZone(r.zone).toLocalDate()) ?: return
+    MakersCard(card, "prayer", compact = true, state = f.state)
+}
+
+/**
+ * Lays out [top], the list and [bottom] to fill the screen when they fit - the
+ * rows stretch so the day breathes - and scrolls when they don't (small phones,
+ * Show more open), like the iOS ViewThatFits.
+ */
+@Composable
+private fun FillOrScroll(
+    f: TodayFrame,
+    setOffset: (Int) -> Unit,
+    spacing: Dp,
+    top: @Composable ColumnScope.() -> Unit,
+    bottom: @Composable ColumnScope.() -> Unit,
+    contentPadding: PaddingValues = PaddingValues(start = Dims.gutter, end = Dims.gutter, top = 4.dp, bottom = 8.dp),
+) {
+    val density = LocalDensity.current
+    var topH by remember { mutableStateOf(0.dp) }
+    var bottomH by remember { mutableStateOf(0.dp) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val extra = contentPadding.calculateTopPadding() + contentPadding.calculateBottomPadding() + spacing * 2
+        val avail = maxHeight - topH - bottomH - extra
+        val blessed = f.state.resolver.blessedTimes(f.shown).count { f.state.prefs.showMore || it.first == com.prayertimesasia.core.BlessedTime.IMSAK }
+        // Six rows share what's left (the list's own padding and gaps come off first).
+        val perRow = (avail - 16.dp - 6.dp * (5 + blessed) - 58.dp * blessed) / 6
+        val rowHeight = if (perRow >= 60.dp) minOf(perRow, 92.dp) else null
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding),
+            verticalArrangement = Arrangement.spacedBy(spacing),
+        ) {
+            Column(Modifier.onSizeChanged { topH = with(density) { it.height.toDp() } }, verticalArrangement = Arrangement.spacedBy(spacing)) { top() }
+            PrayerList(f.state, f.shown, f.now, f.currentPrayer, f.nextForList, f.state.prefs.showMore, rowHeight,
+                Modifier.daySwipe(f.offset, setOffset))
+            Column(Modifier.onSizeChanged { bottomH = with(density) { it.height.toDp() } }, verticalArrangement = Arrangement.spacedBy(spacing)) { bottom() }
+        }
+    }
+}
+
+/** Lets a child be wider than its padded parent by [h] on each side (full-bleed). */
+fun Modifier.bleed(h: Dp): Modifier = layout { measurable, constraints ->
+    val extra = h.roundToPx() * 2
+    val w = constraints.maxWidth + extra
+    val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w))
+    layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+}
+
+// MARK: Side Dial
+
+@Composable
+private fun ClassicPage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
+    FillOrScroll(f, setOffset, 12.dp, top = {
+        // The buttons get their own line, so each keeps a full touch area.
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { HeaderButtons(f.state) }
+        // The Day Dial on the left; where, when and the source on the right.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            val cur = f.lead
+            val nxt = f.next
+            if (cur != null && nxt != null) {
+                DayDial(f.now, f.day, f.tomorrowFajr, f.state.resolver.zone, f.name(cur.prayer, cur.time), cur.prayer,
+                    Countdown.of(f.state, f.now, nxt).count, Countdown.of(f.state, f.now, nxt).label, 172.dp, isNext = cur.isNext, warm = f.iftarWarm)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                PlaceChip(f.state, openPlaces)
+                DateBlock(f.state, f.shown, f.offset, setOffset, openCalendar)
+                SourceBadge(f.state, f.shown, onClick = { openSanad(f.shown) })
+            }
+        }
+        Prompts(f, hadith = true)
+    }, bottom = {
+        ShowMoreButton(f.state, Modifier.fillMaxWidth())
+        Makers(f)
+    })
+}
+
+// MARK: Centre Dial
+
+@Composable
+private fun CentrePage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
+    FillOrScroll(f, setOffset, 8.dp, top = {
+        Box(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+            val cur = f.lead
+            val nxt = f.next
+            if (cur != null && nxt != null) {
+                DayDial(f.now, f.day, f.tomorrowFajr, f.state.resolver.zone, f.name(cur.prayer, cur.time), cur.prayer,
+                    Countdown.of(f.state, f.now, nxt).count, Countdown.of(f.state, f.now, nxt).label, 148.dp,
+                    Modifier.align(Alignment.Center), isNext = cur.isNext, warm = f.iftarWarm)
+            }
+            // Each button has a 48 dp touch area, so they stack with no extra gap.
+            Column(Modifier.align(Alignment.TopEnd), verticalArrangement = Arrangement.spacedBy(0.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                if (f.state.prefs.musafirEnabled && f.state.prefs.musafirChipDismissed && f.state.resolver.musafirStatus(f.now)?.isTraveller == true) {
+                    MusafirButton(f.state)
+                }
+                StyleButton(f.state)
+                AppearanceButton(f.state)
+                WakeChip(f.state)
+                StreakChip(f.state)
+            }
+        }
+        DayPlaceChip(f.state, f.offset, openPlaces)
+        Prompts(f, hadith = true)
+        if (f.state.prefs.musafirEnabled && !f.state.prefs.musafirChipDismissed && f.state.resolver.musafirStatus(f.now)?.isTraveller == true) MusafirChip(f.state)
+        DayNavigator(f.state, f.shown, f.offset, setOffset, openCalendar)
+    }, bottom = {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SourceBadge(f.state, f.shown, onClick = { openSanad(f.shown) })
+            Spacer(Modifier.weight(1f))
+            ShowMoreButton(f.state)
+        }
+        Makers(f)
+    })
+}
+
+// MARK: Day Dial
+
+@Composable
+private fun DialPage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
+    val state = f.state
+    val density = LocalDensity.current
+    var topH by remember { mutableStateOf(0.dp) }
+    var bottomH by remember { mutableStateOf(0.dp) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val dialHeight = (maxHeight - topH - bottomH - 14.dp * 2 - 12.dp).coerceAtLeast(300.dp)
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = Dims.gutter, end = Dims.gutter, top = 4.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Column(Modifier.onSizeChanged { topH = with(density) { it.height.toDp() } }, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    PlaceChip(state, openPlaces)
+                    Spacer(Modifier.weight(1f))
+                    HeaderButtons(state)
+                }
+                Prompts(f)
+                DateHeader(state, f.shown, f.offset, setOffset, openCalendar)
+            }
+            HeroDialFor(f, Modifier.bleed(Dims.gutter - 8.dp).height(dialHeight).daySwipe(f.offset, setOffset))
+            Column(Modifier.onSizeChanged { bottomH = with(density) { it.height.toDp() } }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                DayRow(state, f.shown, f.offset, setOffset) { openSanad(f.shown) }
+                ShowMoreButton(state, Modifier.fillMaxWidth())
+                Makers(f)
+            }
+        }
+    }
+}
+
+/** The Day Dial with every time of the day inside it, and the day in its centre. */
+@Composable
+private fun HeroDialFor(f: TodayFrame, modifier: Modifier) {
+    val state = f.state
+    val r = state.resolver
+    val blessed = r.blessedTimes(f.shown).filter { state.prefs.showMore || it.first == com.prayertimesasia.core.BlessedTime.IMSAK }
+    val marks = Prayer.all.map { p ->
+        DialMark(p.raw, f.shown.time(p), extraLine = f.shown.jamaah[p] != null || f.shown.alternate[p] != null, tint = p.tint)
+    } + blessed.map { DialMark(it.first.raw, it.second, minor = true) }
+    HeroDial(
+        f.now, f.shown, f.shownNextFajr, r.zone, if (f.isToday) f.lead?.prayer else null, marks, modifier,
+        label = { mark, size ->
+            val prayer = Prayer.fromRaw(mark.id)
+            if (prayer != null) {
+                PrayerMark(state, f.shown, prayer, mark.date, f.now, size, prayer == f.currentPrayer)
+            } else {
+                blessed.firstOrNull { it.first.raw == mark.id }?.let { BlessedMark(state, it.first, it.second, f.now, size) }
+            }
+        },
+        centre = { size -> DialCentre(f, size) },
+    )
+}
+
+/** One prayer inside the dial: its name and time, tinted when it is now. Tap for its alert. */
+@Composable
+private fun PrayerMark(state: AppState, day: PrayerDay, prayer: Prayer, time: Instant, now: Instant, size: Dp, isCurrent: Boolean) {
+    val r = state.resolver
+    val p = state.prefs
+    val passed = time <= now && !isCurrent
+    val trackable = p.trackerEnabled && prayer.isObligatory && time <= now
+    val prayed = trackable && r.isPrayed(prayer, time)
+    var menu by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(size * 0.035f)
+    Box(
+        Modifier.fillMaxSize()
+            .then(if (isCurrent) Modifier.clip(shape).background(prayer.tint.copy(alpha = 0.16f)).border(1.dp, prayer.tint.copy(alpha = 0.5f), shape) else Modifier)
+            .quietClick { menu = true },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 4.dp)
+            .alpha(if (passed && !prayed) 0.55f else 1f)) {
+            val own = r.prayerName(prayer, time)
+            val name = r.localName(prayer, time)?.let { "$own · $it" } ?: own
+            Text(name, fontSize = (size.value * 0.034f).sp, lineHeight = (size.value * 0.04f).sp, fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
+                color = if (isCurrent) prayer.textTint else Palette.primary.copy(alpha = 0.75f), maxLines = 1, textAlign = TextAlign.Center,
+                fontFamily = com.prayertimesasia.app.ui.theme.Rounded)
+            com.prayertimesasia.app.ui.components.TimeText(r.timeParts(time), size = (size.value * 0.05f).sp,
+                weight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold)
+            val jamaah = day.jamaah[prayer]
+            val other = day.alternate[prayer]
+            if (jamaah != null) {
+                Text(jamaahLine(r, day, prayer, jamaah, now), fontSize = (size.value * 0.027f).sp, color = Palette.primary.copy(alpha = 0.75f))
+            } else if (other != null && day.alternateSource != null) {
+                Text("${day.alternateSource} ${r.formatted(other)}", fontSize = (size.value * 0.027f).sp, maxLines = 1,
+                    color = com.prayertimesasia.core.SourceGrade.MASJID.tint)
+            }
+        }
+        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            AlertMenuItems(state, prayer) { menu = false }
+            if (trackable) {
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(if (prayed) "Mark as not prayed" else "Mark as prayed") },
+                    onClick = { menu = false; state.togglePrayed(prayer, time) })
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(tr(R.string.tracker_markMadeUp)) },
+                    onClick = { menu = false; state.toggleMadeUp(prayer, time) })
+            }
+        }
+    }
+}
+
+
+/** A blessed time inside the dial, smaller and quieter than the prayers. */
+@Composable
+private fun BlessedMark(state: AppState, blessed: com.prayertimesasia.core.BlessedTime, time: Instant, now: Instant, size: Dp) {
+    val r = state.resolver
+    Column(Modifier.fillMaxSize().alpha(if (time <= now) 0.55f else 1f),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Icon(blessed.icon, null, Modifier.size((size.value * 0.03f).dp), tint = Palette.secondary)
+            Text(blessed.shortName, fontSize = (size.value * 0.028f).sp, lineHeight = (size.value * 0.034f).sp, fontWeight = FontWeight.SemiBold, color = Palette.secondary, maxLines = 1)
+        }
+        com.prayertimesasia.app.ui.components.TimeText(r.timeParts(time), size = (size.value * 0.04f).sp, weight = FontWeight.Medium,
+            color = Palette.primary.copy(alpha = 0.85f))
+    }
+}
+
+/** The dial's centre: the prayer we are in and the time left until the next. From Syuruk to Zohor, the next prayer. */
+@Composable
+private fun DialCentre(f: TodayFrame, size: Dp) {
+    val cur = if (f.isToday) f.lead else null
+    val nxt = f.next
+    if (cur != null && nxt != null) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy((size.value * 0.006f).dp)) {
+            Text(if (cur.isNext) tr(R.string.today_next) else tr(R.string.today_now), fontSize = (size.value * 0.028f).sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp, color = cur.prayer.textTint)
+            Text(f.name(cur.prayer, cur.time), style = display((size.value * 0.085f).sp, FontWeight.Bold), color = Palette.primary, maxLines = 1)
+            val count = Countdown.of(f.state, f.now, nxt)
+            Text(count.count, style = display((size.value * 0.066f).sp, FontWeight.SemiBold),
+                color = Palette.accentText, maxLines = 1)
+            if (count.label.isNotEmpty()) Text(count.label, fontSize = (size.value * 0.034f).sp, fontWeight = FontWeight.Medium,
+                color = Palette.secondary, maxLines = 1)
+        }
+    } else {
+        Icon(Icons.Filled.Brightness2, null, Modifier.size((size.value * 0.08f).dp), tint = Palette.primary.copy(alpha = 0.5f))
+    }
+}
+
+// MARK: Sun Path
+
+@Composable
+private fun SunPathPage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
+    val state = f.state
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = Dims.gutter, end = Dims.gutter, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        // Left: where we are in the day. Right: streak and buttons. One row.
+        Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.Top) {
+            val cur = f.lead
+            val nxt = f.next
+            if (cur != null && nxt != null) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(9.dp).clip(CircleShape).background(cur.prayer.tint))
+                        Text(f.name(cur.prayer, cur.time), style = display(30.sp, FontWeight.Bold), color = Palette.primary)
+                    }
+                    val count = Countdown.of(state, f.now, nxt)
+                    Text(
+                        count.text,
+                        style = Txt.subheadlineSemibold.copy(fontFeatureSettings = "tnum"), color = if (count.urgent) Palette.accent else Palette.primary,
+                        modifier = Modifier.clip(CircleShape).background(Palette.primary.copy(alpha = 0.1f)).padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+            HeaderButtons(state, showMusafir = state.prefs.musafirChipDismissed)
+        }
+        SunPath(f.now, f.day, state.resolver.zone, Palette.sunArc, Modifier.bleed(Dims.gutter).height(96.dp))
+        Box(Modifier.offset(y = (-6).dp)) { DayPlaceChip(state, f.offset, openPlaces) }
+        Prompts(f, hadith = true)
+        if (state.prefs.musafirEnabled && !state.prefs.musafirChipDismissed && state.resolver.musafirStatus(f.now)?.isTraveller == true) MusafirChip(state)
+        DayNavigator(state, f.shown, f.offset, setOffset, openCalendar)
+        PrayerList(state, f.shown, f.now, f.currentPrayer, f.nextForList, state.prefs.showMore, null, Modifier.daySwipe(f.offset, setOffset))
+        ShowMoreButton(state, Modifier.fillMaxWidth())
+        SourceBadge(state, f.shown, compact = false, onClick = { openSanad(f.shown) }, modifier = Modifier.fillMaxWidth())
+        Makers(f)
+    }
+}
+
+// MARK: Colour Bands
+
+@Composable
+private fun BandsPage(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> Unit, openCalendar: () -> Unit, openSanad: (PrayerDay) -> Unit) {
+    val state = f.state
+    val density = LocalDensity.current
+    var headerH by remember { mutableStateOf(0.dp) }
+    var footerH by remember { mutableStateOf(0.dp) }
+    val buttonBg = Color.White.copy(alpha = 0.12f)
+    androidx.compose.runtime.CompositionLocalProvider(LocalSkyScheme provides LocalSkyScheme.current.copy(dark = true, softNight = false)) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val blessed = state.resolver.blessedTimes(f.shown).filter { state.prefs.showMore || it.first == com.prayertimesasia.core.BlessedTime.IMSAK }
+            val bandsNatural = 64.dp * 6 + 52.dp * blessed.size + 48.dp
+            val fill = maxHeight - headerH - footerH >= bandsNatural
+            Column(Modifier.fillMaxSize().then(if (fill) Modifier else Modifier.verticalScroll(rememberScrollState()))) {
+                Column(
+                    Modifier.onSizeChanged { headerH = with(density) { it.height.toDp() } }
+                        .padding(start = Dims.gutter, end = Dims.gutter, top = 4.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        PlaceChip(state, openPlaces, big = true, outlined = false)
+                        Spacer(Modifier.weight(1f))
+                        HeaderButtons(state, background = buttonBg)
+                    }
+                    val cur = f.lead
+                    val nxt = f.next
+                    if (cur != null && nxt != null && f.isToday) {
+                        Text("${f.name(cur.prayer, cur.time)}${if (cur.isNext) "" else " now ·"} ${Countdown.of(f.state, f.now, nxt).text}",
+                            style = Txt.subheadlineSemibold.copy(fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.75f))
+                    }
+                    Prompts(f)
+                }
+                BandsDateBar(f, setOffset, openCalendar)
+                Column(Modifier.fillMaxWidth().then(if (fill) Modifier.weight(1f) else Modifier).daySwipe(f.offset, setOffset)) {
+                    Prayer.all.forEach { p ->
+                        PrayerBand(state, p, f.shown.time(p), f.now, isCurrent = p == f.currentPrayer,
+                            next = if (f.isToday && p == f.next?.first) f.next else null, fill = fill)
+                    }
+                    blessed.forEach { BlessedBand(state, it.first, it.second, f.now) }
+                }
+                Column(
+                    Modifier.onSizeChanged { footerH = with(density) { it.height.toDp() } }
+                        .padding(start = Dims.gutter, end = Dims.gutter, top = 12.dp, bottom = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SourceBadge(state, f.shown, onClick = { openSanad(f.shown) })
+                        Spacer(Modifier.weight(1f))
+                        ShowMoreButton(state)
+                    }
+                    Makers(f)
+                }
+            }
+        }
+    }
+}
+
+/** "‹  25 Oct 2026 · 14 Jamadilawal 1448  ›" on a darker strip. */
+@Composable
+private fun BandsDateBar(f: TodayFrame, setOffset: (Int) -> Unit, openCalendar: () -> Unit) {
+    val hijri = f.state.resolver.hijri(f.shown.time(Prayer.DHUHR))
+    // 48 dp arrows laid over the ends of the bar, so the full date with the Hijri year keeps its room.
+    Box(Modifier.fillMaxWidth().background(BandsPalette.dateBar).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 40.dp).heightIn(min = 48.dp).quietClick { if (f.offset == 0) openCalendar() else setOffset(0) },
+            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            if (f.offset != 0) Icon(Icons.Filled.Undo, null, Modifier.size(14.dp).padding(end = 4.dp), tint = Color.White)
+            Text("${dateText(f.state, f.shown, "d MMM yyyy")} · $hijri", style = Txt.headline, color = Color.White, maxLines = 1)
+        }
+        Box(Modifier.align(Alignment.CenterStart).size(48.dp).quietClick { setOffset(f.offset - 1) }, contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.ChevronLeft, "Previous day", Modifier.size(28.dp), tint = Color.White)
+        }
+        Box(Modifier.align(Alignment.CenterEnd).size(48.dp).quietClick { setOffset(f.offset + 1) }, contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.ChevronRight, "Next day", Modifier.size(28.dp), tint = Color.White)
+        }
+    }
+}
+
+// MARK: No place yet
+
+@Composable
+private fun NoPlace(state: AppState, openPlaces: () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        LivingSkyBackground(SkyColors.preDawn)
+        Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Filled.MyLocation, null, Modifier.size(54.dp), tint = Palette.primary)
+            Spacer(Modifier.height(16.dp))
+            Text(if (state.locationRequested && !state.location.hasPermission) "Location is off" else "Finding where you are…",
+                style = Txt.title2, color = Palette.primary)
+            Spacer(Modifier.height(16.dp))
+            Text(tr(R.string.today_whereExplain), style = Txt.body,
+                color = Palette.primary.copy(alpha = 0.85f), textAlign = TextAlign.Center)
+            Spacer(Modifier.height(16.dp))
+            CapsuleButton("Choose a city", background = Palette.primary.copy(alpha = 0.25f), onClick = openPlaces)
+        }
+    }
+}
+
+
+/** The Jumuah line shows only until Jumaat starts: your masjid's time or Zohor, or 2 PM when the second Jumaat is chosen in Singapore. */
+private fun jumuahLineEnds(state: AppState, day: PrayerDay): Instant {
+    val r = state.resolver
+    val sg = r.activePlace?.let { com.prayertimesasia.core.MasjidExtras.inSingapore(it.coordinates, it.countryCode) } == true
+    if (sg && state.prefs.jumuahSession == com.prayertimesasia.core.JumuahSession.SECOND) {
+        val hm = com.prayertimesasia.core.JumuahLeave.SECOND_SESSION_FROM.split(":").mapNotNull { it.toIntOrNull() }
+        if (hm.size == 2) return day.time(Prayer.DHUHR).atZone(r.zone).toLocalDate()
+            .atTime(hm[0], hm[1]).atZone(r.zone).toInstant()
+    }
+    return day.jamaah[Prayer.DHUHR] ?: day.time(Prayer.DHUHR)
+}

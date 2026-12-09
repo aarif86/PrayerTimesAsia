@@ -2226,7 +2226,7 @@
     <string name="tracker_showRest" formatted="false">Afficher les jours de repos (haid, nifas)</string>
     <string name="tracker_showRestSub" formatted="false">Désactivé, toutes les lignes et choix des jours de repos sont masqués.</string>
     <string name="tracker_endedTitle" formatted="false">Bon retour</string>
-    <string name="tracker_endedBody" formatted="false">Vos jours de repos sont terminés. Faites la grande ablution, puis priez la prière dont le temps est encore ouvert. Rien n\'est dû pour les jours de repos. Pour toute question plus précise, suivez votre autorité religieuse locale.</string>
+    <string name="tracker_endedBody" formatted="false">Vos jours de repos sont terminés. Faites la grande ablution, puis priez la prière dont le temps est encore ouvert. Aucune prière n\'est due pour les jours de repos. Pour toute question plus précise, suivez votre autorité religieuse locale.</string>
     <string name="tracker_endedDone" formatted="false">Terminé, merci</string>
     <string name="tracker_reasonHaid" formatted="false">Haid</string>
     <string name="tracker_reasonNifas" formatted="false">Nifas</string>

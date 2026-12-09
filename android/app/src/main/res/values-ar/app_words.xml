@@ -2226,7 +2226,7 @@
     <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
     <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
     <string name="tracker_endedTitle" formatted="false">أهلًا بعودتك</string>
-    <string name="tracker_endedBody" formatted="false">انتهت أيام راحتك. اغتسلي ثم صلّي الصلاة التي لا يزال وقتها قائمًا. لا شيء عليك من أيام الراحة. اتبعي الجهة الدينية المحلية لديك فيما هو أخص.</string>
+    <string name="tracker_endedBody" formatted="false">انتهت أيام راحتك. اغتسلي ثم صلّي الصلاة التي لا يزال وقتها قائمًا. لا صلاة عليك عن أيام الراحة. اتبعي الجهة الدينية المحلية لديك فيما هو أخص.</string>
     <string name="tracker_endedDone" formatted="false">تم، شكرًا</string>
     <string name="tracker_reasonHaid" formatted="false">الحيض</string>
     <string name="tracker_reasonNifas" formatted="false">النفاس</string>

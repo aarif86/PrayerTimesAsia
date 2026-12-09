@@ -193,8 +193,9 @@ fun TrackerSheetContent(state: AppState) {
             Section(null, tr(R.string.settings_trackerFootPhone)) {
                 SwitchRow(tr(R.string.settings_trackerOn), state.prefs.trackerEnabled) { on -> state.update { it.copy(trackerEnabled = on) } }
             }
-            Section(null, tr(R.string.tracker_showRestSub)) {
-                SwitchRow(tr(R.string.tracker_showRest), !state.prefs.restDaysHidden) { on -> state.update { it.copy(restDaysHidden = !on) } }
+            Section(null, tr(if (since != null) R.string.tracker_hideRestEndFirst else R.string.tracker_showRestSub)) {
+                // Not while resting, so rest days can always be ended.
+                SwitchRow(tr(R.string.tracker_showRest), !state.prefs.restDaysHidden) { on -> if (since == null) state.update { it.copy(restDaysHidden = !on) } }
             }
         }
         return
