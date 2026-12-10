@@ -112,25 +112,26 @@ object Musafir {
         }
     }
 
-    /** What a joined pair does to the alerts: [drop] the alert, and which "pray both together" [line] goes on it. */
-    data class JoinPlan(val drop: Boolean, val early: Boolean?)
+    /** What a joined pair does to one prayer's alert, once the traveller has chosen. */
+    enum class JoinKind { EARLY, NIAT, DROP, LATER }
 
     /**
-     * Early: one alert at the first prayer (Zohor, Maghrib), none at the second. Later: none at the first, one at the
-     * second. The caller only asks while the traveller concession holds and the school is not Hanafi. Friday Zohor and
-     * Maghrib in Ramadan (breaking the fast) are never dropped. The "time is running out" reminder is not part of
-     * this, so a prayer is not missed by mistake.
+     * Early: one "joined early" alert at the first prayer (Zohor, Maghrib), none at the second. Later: a "make your niat
+     * to delay" alert at the first prayer, then the "pray both now" alert at the second. The caller only asks while the
+     * traveller concession holds and the school is not Hanafi. Friday Zohor and Maghrib and Isyak in Ramadan (breaking
+     * the fast) keep their own alert. The "time is running out" reminder is not part of this, so a prayer is not missed
+     * by mistake.
      */
-    fun joinPlan(prayer: Prayer, choice: JoinChoice, friday: Boolean, ramadan: Boolean): JoinPlan? {
+    fun joinPlan(prayer: Prayer, choice: JoinChoice, friday: Boolean, ramadan: Boolean): JoinKind? {
         if (choice == JoinChoice.NONE) return null
         if (prayer != Prayer.DHUHR && prayer != Prayer.ASR && prayer != Prayer.MAGHRIB && prayer != Prayer.ISHA) return null
         if (prayer == Prayer.DHUHR && friday) return null
+        if ((prayer == Prayer.MAGHRIB || prayer == Prayer.ISHA) && ramadan) return null
         val first = prayer == Prayer.DHUHR || prayer == Prayer.MAGHRIB
         return if (first) {
-            if (choice == JoinChoice.EARLY) JoinPlan(drop = false, early = true)
-            else JoinPlan(drop = !(prayer == Prayer.MAGHRIB && ramadan), early = null)
+            if (choice == JoinChoice.EARLY) JoinKind.EARLY else JoinKind.NIAT
         } else {
-            if (choice == JoinChoice.EARLY) JoinPlan(drop = true, early = null) else JoinPlan(drop = false, early = false)
+            if (choice == JoinChoice.EARLY) JoinKind.DROP else JoinKind.LATER
         }
     }
 }

@@ -203,7 +203,7 @@ class Resolver(
     }
 
     /** The join choice for this prayer at this time, only while the traveller concession can hold (Shafi'i, not Hanafi). */
-    fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinPlan? {
+    fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinKind? {
         if (prefs.joinChoice == JoinChoice.NONE || !prefs.musafirEnabled || prefs.stayLonger || asrSchool == AsrSchool.HANAFI) return null
         if (musafirStatus(now)?.isTraveller != true) return null
         val arrived = prefs.arrivedAt ?: return null

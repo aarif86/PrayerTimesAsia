@@ -9,7 +9,7 @@ import com.prayertimesasia.core.hasAlarm
 import com.prayertimesasia.core.AlertLines
 import com.prayertimesasia.core.FunLines
 import com.prayertimesasia.core.FunMode
-import com.prayertimesasia.core.JoinChoice
+import com.prayertimesasia.core.Musafir
 import com.prayertimesasia.core.HadithId
 import com.prayertimesasia.core.JumuahLeave
 import com.prayertimesasia.core.Hadith
@@ -83,7 +83,7 @@ object AlarmScheduler {
                         }
                         if (!nudges) continue
                         // Joined later: the first prayer is prayed with the second, so no "running out" for it.
-                        if (p.joinChoice == JoinChoice.LATER && r.joinPlanFor(w.prayer, w.start, now)?.drop == true) continue
+                        if (r.joinPlanFor(w.prayer, w.start, now) == Musafir.JoinKind.NIAT) continue
                         // Isyak is open until Subuh: a nudge then would only disturb sleep.
                         if (w.prayer == Prayer.ISHA || w.prayer !in p.notifyPrayers) continue
                         if (r.isPrayed(w.prayer, w.start) || r.isExcused(w.start)) continue
@@ -116,7 +116,7 @@ object AlarmScheduler {
                     val join = r.joinPlanFor(prayer, time, now)
                     // One early reminder per prayer: the away choice when away from home, else the at-home choice.
                     val early = AwayReminder.minutes(prayer, away, p.awayReminder, p.awayMinutes, atHome, p.hasAlarm(prayer))
-                    if (early > 0 && join?.drop != true) {
+                    if (early > 0 && join != Musafir.JoinKind.DROP) {
                         // The heads-up before the prayer, on its own switch: for when a
                         // meeting or work would otherwise run past the time.
                         val title = if (prayer == Prayer.SUNRISE) NotifyWords.line(r.appLang, "notify.endsIn", "name" to Prayer.FAJR.name(r.naming), "n" to early)
@@ -147,13 +147,31 @@ object AlarmScheduler {
                             silent = r.isSilent(time, prayer))
                         continue
                     }
-                    if (join?.drop == true) continue
-                    val pair = if (prayer == Prayer.DHUHR || prayer == Prayer.ASR) Prayer.DHUHR to Prayer.ASR else Prayer.MAGHRIB to Prayer.ISHA
-                    val joinLine = join?.early?.let {
-                        NotifyWords.line(r.appLang, if (it) "notify.joinEarly" else "notify.joinLater", "first" to pair.first.name(r.naming), "second" to pair.second.name(r.naming))
+                    if (join == Musafir.JoinKind.DROP) continue
+                    if (join != null) {
+                        // A traveller who chose to join gets a smarter alert, and none for a prayer already ticked.
+                        val pair = if (prayer == Prayer.DHUHR || prayer == Prayer.ASR) Prayer.DHUHR to Prayer.ASR else Prayer.MAGHRIB to Prayer.ISHA
+                        val trackerOn = p.trackerEnabled && p.trackerPausedSince == null
+                        if (trackerOn && r.isPrayed(prayer, time)) continue
+                        val firstEnd = if (pair.first == Prayer.DHUHR) day.time(Prayer.ASR) else day.time(Prayer.ISHA)
+                        val secondEnd = if (pair.second == Prayer.ASR) day.time(Prayer.MAGHRIB) else r.day(now, offset + 1)?.time(Prayer.FAJR)
+                        val names = arrayOf("first" to pair.first.name(r.naming), "second" to pair.second.name(r.naming))
+                        val body = when {
+                            join == Musafir.JoinKind.NIAT -> NotifyWords.line(r.appLang, "notify.joinNiat", *names, "end" to r.formatted(firstEnd))
+                            secondEnd != null -> {
+                                val n = maxOf(1L, Math.round((secondEnd.epochSecond - time.epochSecond) / 60.0))
+                                NotifyWords.line(r.appLang, if (join == Musafir.JoinKind.EARLY) "notify.joinEarly" else "notify.joinLater", *names, "end" to r.formatted(secondEnd), "n" to n)
+                            }
+                            else -> null
+                        }
+                        if (body != null) {
+                            out += Alert(id, "$name · ${r.formatted(time)}", body, time, Kind.PRAYER, sound, silent = r.isSilent(time, prayer),
+                                unlessPrayed = if (trackerOn) prayer to time else null)
+                            continue
+                        }
                     }
                     out += Alert(id, "$name · ${r.formatted(time)}", (FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
-                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name)) + (joinLine?.let { "\n" + it } ?: ""), time, Kind.PRAYER, sound,
+                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name)), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }
             }

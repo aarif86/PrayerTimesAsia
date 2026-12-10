@@ -7,6 +7,10 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +60,7 @@ import com.prayertimesasia.app.ui.theme.display
 import com.prayertimesasia.core.AsiaRegions
 import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.JoinChoice
+import com.prayertimesasia.core.Niat
 import com.prayertimesasia.core.Musafir
 import com.prayertimesasia.core.Prayer
 import java.text.NumberFormat
@@ -294,25 +299,76 @@ private fun StayCard(state: AppState) {
 
 @Composable
 private fun JoinCard(state: AppState) {
-    val choices = listOf(JoinChoice.NONE to tr(R.string.join_none), JoinChoice.EARLY to tr(R.string.join_early), JoinChoice.LATER to tr(R.string.join_later))
+    val choices = listOf(JoinChoice.EARLY to tr(R.string.join_early), JoinChoice.LATER to tr(R.string.join_later))
+    var niat by remember { mutableStateOf(false) }
+    val chosen = state.prefs.joinChoice
     GlassCard {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(tr(R.string.join_title).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
             Text(tr(R.string.join_sub), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                choices.forEachIndexed { i, (choice, label) ->
-                    SegmentedButton(state.prefs.joinChoice == choice, { state.update { it.copy(joinChoice = choice) } },
-                        SegmentedButtonDefaults.itemShape(i, 3),
-                        colors = SegmentedButtonDefaults.colors(activeContainerColor = Palette.primary.copy(alpha = 0.18f),
-                            activeContentColor = Palette.primary, inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary),
-                        icon = {}) { Text(label) }
+            // Two buttons. Neither is on until chosen, and tapping the chosen one again switches it off.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                choices.forEach { (choice, label) ->
+                    val on = chosen == choice
+                    Box(
+                        Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
+                            .background(Palette.primary.copy(alpha = if (on) 0.18f else 0.06f))
+                            .border(2.dp, if (on) Palette.primary else Color.Transparent, RoundedCornerShape(14.dp))
+                            .clickable { state.update { it.copy(joinChoice = if (on) JoinChoice.NONE else choice) } },
+                        contentAlignment = Alignment.Center,
+                    ) { Text(label, style = Txt.subheadlineSemibold, color = Palette.primary) }
                 }
             }
-            Text(tr(when (state.prefs.joinChoice) {
+            Text(tr(when (chosen) {
                 JoinChoice.NONE -> R.string.join_noneHelp
                 JoinChoice.EARLY -> R.string.join_earlyHelp
                 JoinChoice.LATER -> R.string.join_laterHelp
             }), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+            if (chosen != JoinChoice.NONE) {
+                Text(tr(R.string.join_done), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.85f))
+                CapsuleButton(tr(R.string.join_niatOpen), style = Txt.subheadlineSemibold, background = Palette.primary.copy(alpha = 0.12f)) { niat = true }
+            }
+        }
+    }
+    if (niat) AppSheet(onDismiss = { niat = false }) { NiatSheetContent(state) }
+}
+
+/** The niat for both pairs, words only. Shown from the Joining prayers card. */
+@Composable
+private fun NiatSheetContent(state: AppState) {
+    val r = state.resolver
+    val choice = state.prefs.joinChoice
+    Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(tr(R.string.niat_title), style = Txt.title3, color = Palette.primary)
+        if (choice == JoinChoice.NONE) {
+            Text(tr(R.string.niat_none), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+        } else {
+            listOf(Niat.Duo.ZUHR, Niat.Duo.MAGHRIB).forEach { duo ->
+                val (a, b) = Niat.prayers(duo, choice)
+                val names = "first" to a.prayer.name(r.naming)
+                GlassCard {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (choice == JoinChoice.LATER) {
+                            val (ar, rumi) = Niat.delay(duo)
+                            Text(tr(R.string.niat_delayTitle).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+                            Text(tr(R.string.niat_delayHint, names, "second" to b.prayer.name(r.naming)), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.8f))
+                            Text(ar, fontSize = 22.sp, color = Palette.primary, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                            Text(rumi, style = Txt.subheadline, color = Palette.primary)
+                            Text(tr(R.string.niat_delayMeaning, names, "second" to b.prayer.name(r.naming)), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
+                        }
+                        Text(tr(R.string.niat_prayersTitle).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+                        listOf(a to R.string.niat_first, b to R.string.niat_second).forEach { (line, label) ->
+                            Text(tr(label, "name" to line.prayer.name(r.naming)), style = Txt.subheadlineSemibold, color = Palette.primary)
+                            Text(line.arabic, fontSize = 22.sp, color = Palette.primary, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                            Text(line.rumi, style = Txt.subheadline, color = Palette.primary)
+                            Text(tr(R.string.niat_meaning, "prayer" to line.prayer.name(r.naming), "rakaat" to line.rakaat,
+                                "when" to tr(if (choice == JoinChoice.EARLY) R.string.niat_whenEarly else R.string.niat_whenLater)),
+                                style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
+                        }
+                    }
+                }
+            }
+            Text(tr(R.string.niat_heart), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.7f))
         }
     }
 }
