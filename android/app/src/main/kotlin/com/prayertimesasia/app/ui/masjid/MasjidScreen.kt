@@ -78,6 +78,8 @@ import com.prayertimesasia.app.ui.components.lookCard
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.LineIcons
 import com.prayertimesasia.app.ui.components.tr
+import com.prayertimesasia.app.ui.makers.TellUsLine
+import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.app.ui.components.trCount
 import com.prayertimesasia.app.ui.theme.AppIcons
 import com.prayertimesasia.app.ui.theme.LocalLook
@@ -461,6 +463,7 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
                     }, fontSize = 13.sp, lineHeight = 18.sp, color = c.tx2,
                         modifier = Modifier.padding(top = 14.dp).clickable(onClickLabel = tell) { open(context, MasjidExtras.reportUrl(here)) })
                     SuggestButton(look) { suggesting = true }
+                    TellUsLine(state, Reviews.NoteKind.BROKE, c.accentText)
                 }
             }
         }

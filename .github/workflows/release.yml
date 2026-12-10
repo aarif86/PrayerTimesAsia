@@ -24,6 +24,7 @@ jobs:
   # instead of spending macOS minutes.
   preflight:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 5
     steps:
       - name: Check signing secrets are set
@@ -195,6 +196,7 @@ jobs:
   testflight-words:
     needs: release
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

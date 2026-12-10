@@ -70,7 +70,7 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.primary)
                     NavigationLink { FunRemindersPage() } label: {
-                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
+                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: Theme.calmTile, value: funModeName(model.prefs.funReminders))
                     }
                 } header: {
                     Text(W("settings.groupPrayer"))
@@ -147,7 +147,7 @@ struct SettingsView: View {
 
                 Section {
                     NavigationLink { HelpPage() } label: {
-                        SettingsRow(W("settings.helpQuestions"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
+                        SettingsRow(W("settings.helpQuestions"), icon: "questionmark.circle.fill", slot: 5, color: Theme.calmTile)
                     }
                     NavigationLink { NoteOrProblemPage() } label: {
                         SettingsRow(W("settings.sendNoteProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
@@ -543,10 +543,10 @@ private struct PrayerTimesPage: View {
                 Section {
                     ForEach(Nudge.prayers) { prayer in
                         let value = model.prefs.prayerNudge[prayer.rawValue] ?? 0
-                        Stepper(value: Binding(
+                        CalmStepper(value: Binding(
                             get: { model.prefs.prayerNudge[prayer.rawValue] ?? 0 },
                             set: { model.prefs.prayerNudge = Nudge.clean(model.prefs.prayerNudge.merging([prayer.rawValue: $0]) { $1 }) }
-                        ), in: -Nudge.maxMinutes...Nudge.maxMinutes) {
+                        ), range: -Nudge.maxMinutes...Nudge.maxMinutes) {
                             LabeledContent(prayer.name(model.naming),
                                            value: value == 0 ? W("nudge.zero") : W("nudge.min", ["n": Nudge.label(value)]))
                         }
@@ -1011,7 +1011,7 @@ private struct NoteOrProblemPage: View {
         Form {
             Section {
                 Button { showTime = true } label: {
-                    SettingsRow(W("feedback.time"), icon: "clock.fill", slot: 6, color: .orange)
+                    SettingsRow(W("feedback.time"), icon: "clock.fill", slot: 6, color: Theme.calmTile)
                 }
                 .foregroundStyle(.primary)
                 Button { showProblem = true } label: {
@@ -1260,7 +1260,7 @@ private struct SettingsSearchResults: View {
             hit("settings.privacy", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "data analytics permission"),
             hit("phone.settings.shareCounts", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "anonymous usage counts analytics telemetry switch off"),
             hit("settings.phonePermissions", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "location notifications allowed access"),
-            hit("settings.help", page: "settings.help", "questionmark.circle.fill", .orange, .help, "faq questions answers"),
+            hit("settings.help", page: "settings.help", "questionmark.circle.fill", Theme.calmTile, .help, "faq questions answers"),
             hit("settings.aboutCredits", page: "settings.aboutCredits", "info.circle.fill", .gray, .about, "version credits thanks terms privacy policy")
         ]
     }

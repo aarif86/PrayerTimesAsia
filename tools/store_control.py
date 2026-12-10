@@ -7,7 +7,9 @@ Modes:
   apple-resume  resumes it
   play-halt     halts the Google Play production staged rollout
   play-resume   resumes the halted rollout at the same share it had
-Nothing here can submit, release to everyone, or change a rollout share.
+  play-raise-50  raises the live (in progress) rollout to 50%, only if it is lower now
+  play-raise-100 releases the live (in progress) rollout to everyone
+Nothing here can submit a build or lower a share.
 Secrets come from the environment, never printed.
 """
 import base64
@@ -20,7 +22,7 @@ import urllib.request
 
 MODE = os.environ.get('MODE', 'status')
 BUNDLE = 'com.prayertimesasia.app'
-MODES = {'status', 'apple-pause', 'apple-resume', 'play-halt', 'play-resume'}
+MODES = {'status', 'apple-pause', 'apple-resume', 'play-halt', 'play-resume', 'play-raise-50', 'play-raise-100'}
 if MODE not in MODES:
     sys.exit(f'Unknown mode {MODE!r}. Use one of: {", ".join(sorted(MODES))}')
 
@@ -123,6 +125,29 @@ def play_part():
         for r in releases:
             print(f"Google: release {r.get('name')} codes {r.get('versionCodes')} is {r.get('status')}"
                   + (f" at {float(r['userFraction']) * 100:g}%" if r.get('userFraction') else ''))
+        if MODE.startswith('play-raise'):
+            target = 0.5 if MODE == 'play-raise-50' else 1.0
+            prog = [r for r in releases if r.get('status') == 'inProgress']
+            if len(prog) != 1:
+                sys.exit(f'Google: expected exactly one release in progress, found {len(prog)}. Nothing changed.')
+            r = prog[0]
+            now = float(r.get('userFraction') or 0)
+            if now >= target:
+                print(f'Google: already at {now * 100:g}%, nothing to do.')
+                return
+            if target >= 1.0:
+                r['status'] = 'completed'
+                r.pop('userFraction', None)
+                # Completing a release replaces the older completed one, so send only this one
+                # plus anything halted or draft. Two completed releases can be refused.
+                releases = [r] + [x for x in releases if x is not r and x.get('status') in ('halted', 'draft')]
+            else:
+                r['userFraction'] = target
+            play('PUT', f'/edits/{edit}/tracks/production', {'track': 'production', 'releases': releases})
+            play('POST', f'/edits/{edit}:commit')
+            print(f'Google: raised to {target * 100:g}%.')
+            edit = None
+            return
         if MODE not in ('play-halt', 'play-resume'):
             return
         want_from, want_to = ('inProgress', 'halted') if MODE == 'play-halt' else ('halted', 'inProgress')

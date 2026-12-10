@@ -1,13 +1,14 @@
 name: Store control
 
 # Run from GitHub mobile (Actions, Store control, Run workflow) to look at or pause a rollout
-# without a laptop. It can only look, pause or resume. It cannot submit, release to everyone
-# or raise a share. Anything that changes a store waits for the owner's tap first.
+# without a laptop. It can look, pause, resume or raise a live rollout. It cannot submit a build
+# or lower a share. Every mode, even status, waits for the owner's tap first.
 #   status        read only, shows Apple phased release and Google rollout
 #   apple-pause   pause the Apple phased release
 #   apple-resume  resume it
 #   play-halt     halt the Google staged rollout
 #   play-resume   resume the halted Google rollout at the same share
+#   play-raise-50 / play-raise-100  raise the live Google rollout to 50% or to everyone
 
 on:
   workflow_dispatch:
@@ -21,6 +22,8 @@ on:
           - apple-resume
           - play-halt
           - play-resume
+          - play-raise-50
+          - play-raise-100
         default: status
         required: true
 
@@ -28,35 +31,18 @@ permissions:
   contents: read   # read only. Nothing here writes to the repo.
 
 concurrency:
-  group: store-control
+  group: store-control-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
-  look:
-    if: inputs.mode == 'status'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install --quiet pyjwt cryptography google-auth requests
-      - name: Read both stores
-        env:
-          MODE: status
-          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
-          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: python3 tools/store_control.py
-
-  change:
-    if: inputs.mode != 'status'
+  run:
     runs-on: ubuntu-latest
     environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pyjwt cryptography google-auth requests
-      - name: Pause or resume
+      - name: Look, pause, resume or raise
         env:
           MODE: ${{ inputs.mode }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}

@@ -70,10 +70,10 @@ struct JourneyView: View {
                         Group {
                             if status.isTraveller {
                                 Image("Tab-journey").resizable().scaledToFit().frame(width: 18, height: 18)
-                                    .foregroundStyle(.background).frame(width: 30, height: 30)
-                                    .background(Circle().fill(.primary))
+                                    .foregroundStyle(Theme.onCalm).frame(width: 30, height: 30)
+                                    .background(Circle().fill(Theme.calm))
                             } else {
-                                Image(systemName: "house.circle.fill").font(.system(size: 30))
+                                CalmHomeBadge(size: 30)
                             }
                         }
                         Text(g.title).font(.title2.weight(.bold))
@@ -103,9 +103,7 @@ struct JourneyView: View {
                     Button { pickingHome = true } label: {
                         Label(W("journey.setHomeButton"), systemImage: "house.fill").font(.headline)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.primary)
-                    .foregroundStyle(.background)
+                    .buttonStyle(CalmButtonStyle())
                 }
             }
         }
@@ -188,8 +186,7 @@ struct JourneyView: View {
                     Label(model.prefs.home == nil ? W("journey.setHomeButton") : W("journey.changeHome"), systemImage: "house")
                         .font(.subheadline.weight(.semibold))
                 }
-                .buttonStyle(.bordered)
-                .tint(.primary)
+                .buttonStyle(CalmSoftButtonStyle())
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -219,7 +216,7 @@ struct JourneyView: View {
                 if let status = model.musafirStatus, let check = Musafir.distanceCheck(for: status, rules: model.musafirRules) {
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: check.counts ? "checkmark.circle.fill" : "xmark.circle.fill")
-                            .foregroundStyle(check.counts ? Color.green : Color.orange)
+                            .foregroundStyle(check.counts ? Color.green : Theme.calm)
                         Text(check.text).font(.subheadline.weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
                             .contentTransition(.numericText())
@@ -238,7 +235,7 @@ struct JourneyView: View {
         Button { showingDemo = true } label: {
             GlassCard {
                 HStack(spacing: 12) {
-                    Image(systemName: "play.circle.fill").font(.system(size: 30)).foregroundStyle(.orange)
+                    Image(systemName: "play.circle.fill").font(.system(size: 30)).foregroundStyle(Theme.calm)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("journey.demoTitle")).font(.headline)
                         Text(W("journey.demoSub")).font(.footnote).opacity(0.75)
@@ -256,7 +253,7 @@ struct JourneyView: View {
         Button { showingFlight = true } label: {
             GlassCard {
                 HStack(spacing: 12) {
-                    Image(systemName: "airplane.departure").font(.system(size: 26)).foregroundStyle(.orange)
+                    Image(systemName: "airplane.departure").font(.system(size: 26)).foregroundStyle(Theme.calm)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("flight.open")).font(.headline)
                         Text(W("flight.openSub")).font(.footnote).opacity(0.75)
@@ -286,7 +283,7 @@ struct JourneyView: View {
                 Text(W("journey.musafirOffTitle")).font(.title3.weight(.bold))
                 Text(W("journey.musafirOffBody")).font(.body).opacity(0.9)
                 Button(W("journey.musafirOffButton")) { model.prefs.musafirEnabled = true }
-                    .buttonStyle(.bordered).tint(.primary)
+                    .buttonStyle(CalmSoftButtonStyle())
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -412,7 +409,7 @@ struct HomeQuestionCard: View {
             GlassCard(padding: 20) {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 10) {
-                        Image(systemName: "house.circle.fill").font(.system(size: 30))
+                        CalmHomeBadge(size: 30)
                         Text(W("places.isHome", ["place": home.name])).font(.title3.weight(.bold))
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -423,14 +420,11 @@ struct HomeQuestionCard: View {
                         Button { withAnimation { model.confirmHome() } } label: {
                             Text(W("places.yesHome")).font(.subheadline.weight(.semibold))
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.primary)
-                        .foregroundStyle(.background)
+                        .buttonStyle(CalmButtonStyle())
                         Button { pickingHome = true } label: {
                             Text(W("journey.changeHome")).font(.subheadline.weight(.semibold))
                         }
-                        .buttonStyle(.bordered)
-                        .tint(.primary)
+                        .buttonStyle(CalmSoftButtonStyle())
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

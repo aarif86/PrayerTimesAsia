@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -49,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -238,6 +240,20 @@ private fun SwitchLine(label: String, sub: String, checked: Boolean, onChange: (
         }
         Switch(checked, onChange)
     }
+}
+
+/**
+ * One small quiet line at the bottom of Prayer, Qibla and Masjid. It opens the same note form as
+ * Settings, Tell us, already pointed at the right choice.
+ */
+@Composable
+fun TellUsLine(state: AppState, kind: Reviews.NoteKind, color: Color = Palette.primary.copy(alpha = 0.75f)) {
+    var show by remember { mutableStateOf(false) }
+    val label = tr(R.string.settings_looksWrongTellUs)
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = label) { show = true }, contentAlignment = Alignment.Center) {
+        Text(label, style = Txt.footnote.copy(fontWeight = FontWeight.SemiBold), color = color, textAlign = TextAlign.Center)
+    }
+    if (show) AppSheet({ show = false }) { NoteContent(state, kind) }
 }
 
 /**

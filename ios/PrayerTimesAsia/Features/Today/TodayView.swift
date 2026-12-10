@@ -144,6 +144,7 @@ struct TodayView: View {
             )
             AnyView(showMoreButton)
             if dayOffset == 0 { AnyView(ReviewLine(now: now)) }
+            AnyView(TellUsLine(kind: .time))
             if model.prefs.showOffers && showMore {
                 AnyView(CommunityCardSlot(now: now, next: next))
             }
@@ -313,6 +314,7 @@ struct TodayView: View {
             dayRow(shown)
             showMoreButton
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore {
                 CommunityCardSlot(now: now, next: next)
             }
@@ -555,6 +557,7 @@ struct TodayView: View {
                     showMoreButton.fixedSize()
                 }
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore {
                     CommunityCardSlot(now: now, next: next)
                 }
@@ -651,6 +654,7 @@ struct TodayView: View {
                 showMoreButton.fixedSize()
             }
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore {
                 CommunityCardSlot(now: now, next: next)
             }
@@ -694,6 +698,7 @@ struct TodayView: View {
                 showMoreButton
                 SourceBadge(day: shown)
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore {
                     CommunityCardSlot(now: now, next: next)
                 }
@@ -1875,6 +1880,7 @@ extension TodayView {
                             .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
                                 .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
                         if dayOffset == 0 { ReviewLine(now: now) }
+                        TellUsLine(kind: .time)
                         if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
                     }
                 }
@@ -1919,6 +1925,7 @@ extension TodayView {
                 .frame(maxHeight: fill && lookStyle == .simple ? .infinity : nil, alignment: .top)
             if lookStyle != .simple { V12SourceLine(day: shown, look: lookStyle).frame(maxWidth: .infinity) }
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
             if fill && lookStyle != .simple { Spacer(minLength: 0) }
         }
@@ -2238,6 +2245,7 @@ extension TodayView {
                     V12MoreLink(showMore: $showMore, look: .bands).fixedSize()
                 }
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
                 V12AllFiveLine(look: .bands)
                 Text(W("bands.credit"))
@@ -3025,7 +3033,7 @@ private struct V12BlessedBand: View {
 private extension View {
     /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
     func iftarGlow(_ on: Bool) -> some View {
-        self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
+        self.saturation(on ? 1.3 : 1).shadow(color: Theme.sunArc.opacity(on ? 0.5 : 0), radius: 18)
     }
 }
 

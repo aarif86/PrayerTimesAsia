@@ -91,6 +91,8 @@ import com.prayertimesasia.core.secondsSince
 import kotlinx.coroutines.delay
 import java.time.Instant
 import com.prayertimesasia.app.ui.makers.ReviewLine
+import com.prayertimesasia.app.ui.makers.TellUsLine
+import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.app.ui.makers.StarBoxAsker
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.R
@@ -285,6 +287,7 @@ private fun QuietLine(text: String) {
 @Composable
 internal fun Makers(f: TodayFrame) {
     if (f.offset == 0) ReviewLine(f.state, f.now, f.current?.second, f.next?.second)
+    TellUsLine(f.state, Reviews.NoteKind.TIME)
     if (!f.state.prefs.showOffers || !f.state.prefs.showMore) return
     val r = f.state.resolver
     // Never in the half hour before Berbuka in Ramadan.

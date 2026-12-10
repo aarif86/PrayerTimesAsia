@@ -50,7 +50,7 @@ struct PlaneQiblaView: View {
                                 .position(clockPoint(hour: Double(h), radius: 0.82, size: 220))
                         }
                         Image(systemName: "airplane").font(.system(size: 28)).rotationEffect(.degrees(-90)).opacity(0.5)
-                        Capsule().fill(.orange).frame(width: 5, height: 80)
+                        Capsule().fill(Theme.gold).frame(width: 5, height: 80)
                             .offset(y: -40).rotationEffect(.degrees(angle))
                     }
                     .frame(width: 220, height: 220)
