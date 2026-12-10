@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Chooses between the pairing screen and the times. The place comes from the phone (see TVPairing).
 struct TVRoot: View {
-    @State private var place: TVPlace? = TVStore.load()
+    /// `-tv-demo` (screenshot job only) shows Singapore straight away, with no pairing.
+    @State private var place: TVPlace? = ProcessInfo.processInfo.arguments.contains("-tv-demo") ? .singapore : TVStore.load()
     @State private var pairing = false
 
     var body: some View {
