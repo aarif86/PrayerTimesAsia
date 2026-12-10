@@ -297,13 +297,11 @@ struct NoteView: View {
     }
 }
 
-/// Once ever, after ten separate days of use and never close to a prayer: one quiet line
-/// asking for a review. Closing it or using it ends it.
 /// One small quiet line at the bottom of Prayer, Qibla and Masjid. It opens the same note form as
 /// Settings, Tell us, already pointed at the right choice.
 struct TellUsLine: View {
     let kind: NoteView.Kind
-    var color: Color = Theme.accentText
+    var color: Color = Color.primary.opacity(0.65)
     @State private var show = false
 
     var body: some View {
@@ -319,6 +317,8 @@ struct TellUsLine: View {
     }
 }
 
+/// Once ever, after ten separate days of use and never close to a prayer: one quiet line
+/// asking for a review. Closing it or using it ends it.
 struct ReviewLine: View {
     @Environment(AppModel.self) private var model
     let now: Date
