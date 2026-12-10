@@ -90,6 +90,7 @@ import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.PrayerDay
 import com.prayertimesasia.core.LongDays
 import com.prayertimesasia.core.Prayer
+import com.prayertimesasia.core.RajabDua
 import com.prayertimesasia.core.RamadanContent
 import java.time.Instant
 import com.prayertimesasia.core.TodayStyle
@@ -425,6 +426,26 @@ fun LongDaysNote(state: AppState, now: Instant) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(w.title, style = Txt.headline, color = Palette.primary)
                 Text(w.body(Prayer.FAJR.name(r.naming), Prayer.ISHA.name(r.naming)), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+            }
+            Icon(Icons.Filled.Close, w.close, Modifier.size(48.dp).clip(CircleShape)
+                .clickable { state.update { p -> p.copy(longDaysClosed = (p.longDaysClosed - key + key).takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
+        }
+    }
+}
+
+/** 1 Rajab only: the dua many Muslims make, closable. */
+@Composable
+fun RajabNote(state: AppState, now: Instant) {
+    val r = state.resolver
+    val key = r.rajabNote(now) ?: return
+    val w = RajabDua.words(r.appLang)
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(w.title, style = Txt.headline, color = Palette.primary)
+                Text(RajabDua.ARABIC, fontSize = 24.sp, lineHeight = 40.sp, textAlign = TextAlign.Center, color = Palette.primary)
+                Text(w.meaning, style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.9f), textAlign = TextAlign.Center)
+                Text(w.weak, style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center)
             }
             Icon(Icons.Filled.Close, w.close, Modifier.size(48.dp).clip(CircleShape)
                 .clickable { state.update { p -> p.copy(longDaysClosed = (p.longDaysClosed - key + key).takeLast(30)) } }.padding(16.dp), tint = Palette.primary)

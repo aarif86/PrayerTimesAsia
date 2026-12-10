@@ -1509,6 +1509,7 @@ private struct TodayNotes: View {
     var body: some View {
         TourTip()
         LongDaysNote(now: now)
+        RajabNote(now: now)
         SourceAwayNote()
         SelangorNote(now: now)
         SeasonCard(now: now)
@@ -1577,6 +1578,35 @@ private struct LongDaysNote: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeLongDaysNote(key) } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(w.close)
+                }
+            }
+        }
+    }
+}
+
+/// 1 Rajab only: the dua many Muslims make, closable.
+private struct RajabNote: View {
+    @Environment(AppModel.self) private var model
+    let now: Date
+
+    var body: some View {
+        if let key = model.rajabNote(now) {
+            let w = RajabDua.words(model.appLang)
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(spacing: 6) {
+                        Text(w.title).font(.headline)
+                        Text(RajabDua.arabic).font(.title2).multilineTextAlignment(.center)
+                            .environment(\.layoutDirection, .rightToLeft)
+                        Text(w.meaning).font(.subheadline).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        Text(w.weak).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity)
                     Button { withAnimation(.snappy) { model.closeLongDaysNote(key) } } label: {
                         Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
                     }

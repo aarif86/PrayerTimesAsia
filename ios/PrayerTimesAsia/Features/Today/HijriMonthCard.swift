@@ -72,6 +72,13 @@ struct HijriMonthCard: View {
                         ForEach(IslamicDays.of(sel.h), id: \.self) { k in
                             Text(IslamicDays.name(k.kind, lang: model.appLang)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accentText)
                         }
+                        if IslamicDays.of(sel.h).contains(where: { $0.kind == .rejabStart }) {
+                            let rw = RajabDua.words(model.appLang)
+                            Text(RajabDua.arabic).font(.title3).padding(.top, 6)
+                                .environment(\.layoutDirection, .rightToLeft)
+                            Text(rw.meaning).font(.subheadline)
+                            Text(rw.weak).font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     Spacer()
                     if let onShowDay {
