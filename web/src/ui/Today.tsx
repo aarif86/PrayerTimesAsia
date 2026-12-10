@@ -344,7 +344,7 @@ function LongDaysNote({ now }: { now: number }) {
   )
 }
 
-/** 1 Rajab only: the dua many Muslims make, closable, with an Open calendar button. */
+/** 1 Rajab only: the dua many Muslims make, closable,. */
 function RajabNote({ now }: { now: number }) {
   const key = store.rajabNote(now)
   if (!key) return null
