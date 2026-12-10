@@ -134,6 +134,9 @@ struct HijriMonthCard: View {
             .accessibilityElement(children: .contain)
         }
         .padding(.vertical, 6)
+        // Always take full height. Inside a List row the card was measured too short for one frame
+        // (text cut to "Ramad...") whenever the sheet refreshed, so it blinked small once a second.
+        .fixedSize(horizontal: false, vertical: true)
         // Inside a List row: only the buttons themselves take taps, not the whole card.
         .buttonStyle(.borderless)
     }

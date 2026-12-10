@@ -25,7 +25,7 @@ struct TodayView: View {
             }
         }
         .sheet(isPresented: $showPlaces) { PlacesView() }
-        .sheet(isPresented: $showCalendar) { CalendarSanadView { days in withAnimation(.snappy) { dayOffset = days } } }
+        .sheet(isPresented: $showCalendar) { CalendarSanadView(dayOffset: $dayOffset) }
         .sheet(isPresented: $showTracker) { TrackerView() }
         .asksForStarsWhenCalm()
         .task { model.checkJumuahAsk() }
