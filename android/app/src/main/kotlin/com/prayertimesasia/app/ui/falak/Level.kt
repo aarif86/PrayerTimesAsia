@@ -101,7 +101,7 @@ fun LevelScreen(state: AppState? = null) {
             Canvas(Modifier.fillMaxSize()) {
                 drawCircle(primary.copy(alpha = 0.25f), size.minDimension / 2 - 1.dp.toPx(), style = Stroke(2.dp.toPx()))
                 drawCircle(primary.copy(alpha = 0.4f), 30.dp.toPx(), style = Stroke(1.dp.toPx()))
-                drawCircle(if (level) green else Color(0xFFFF9F0A), 22.dp.toPx(), center + Offset(ax * 110.dp.toPx(), ay * 110.dp.toPx()))
+                drawCircle(if (level) green else Color(0xFFB8800A), 22.dp.toPx(), center + Offset(ax * 110.dp.toPx(), ay * 110.dp.toPx()))
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {

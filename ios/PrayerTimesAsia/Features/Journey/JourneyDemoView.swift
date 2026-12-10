@@ -16,15 +16,15 @@ struct JourneyDemoView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         banner
                         Text(W("journey.demoStep", ["n": step, "max": steps, "label": W("journey.demoLabel\(step)")]))
-                            .font(.subheadline.weight(.bold)).foregroundStyle(.orange)
+                            .font(.subheadline.weight(.bold)).foregroundStyle(Theme.calm)
                         content
                         HStack {
-                            if step > 1 { Button(W("journey.demoBack")) { withAnimation { step -= 1 } }.buttonStyle(.bordered).tint(.primary) }
+                            if step > 1 { Button(W("journey.demoBack")) { withAnimation { step -= 1 } }.buttonStyle(CalmSoftButtonStyle()) }
                             Spacer()
                             Button(step < steps ? W("journey.demoNext") : W("journey.demoFinish")) {
                                 if step < steps { withAnimation { step += 1 } } else { dismiss() }
                             }
-                            .buttonStyle(.borderedProminent).tint(.orange)
+                            .buttonStyle(CalmButtonStyle())
                         }
                         .padding(.top, 6)
                     }
@@ -47,7 +47,7 @@ struct JourneyDemoView: View {
             Spacer()
             HStack(spacing: 5) {
                 ForEach(1...steps, id: \.self) { i in
-                    Circle().fill(i == step ? Color.orange : Color.white.opacity(0.35)).frame(width: 8, height: 8)
+                    Circle().fill(i == step ? Theme.calm : Color.white.opacity(0.35)).frame(width: 8, height: 8)
                 }
             }
         }
@@ -101,7 +101,7 @@ struct JourneyDemoView: View {
     private func card(title: String, body: String, icon: String) -> some View {
         GlassCard(padding: 20) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 10) { Image(systemName: icon).font(.system(size: 26)); Text(title).font(.title3.weight(.bold)) }
+                HStack(spacing: 10) { if icon == "house.circle.fill" { CalmHomeBadge(size: 30) } else { Image(systemName: icon).font(.system(size: 26)) }; Text(title).font(.title3.weight(.bold)) }
                 Text(body).font(.body).opacity(0.9)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -111,7 +111,7 @@ struct JourneyDemoView: View {
     private func notice(title: String, body: String) -> some View {
         GlassCard {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "bell.fill").foregroundStyle(.orange)
+                Image(systemName: "bell.fill").foregroundStyle(Theme.calm)
                 VStack(alignment: .leading, spacing: 2) { Text(title).font(.subheadline.weight(.bold)); Text(body).font(.footnote).opacity(0.85) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -125,6 +125,6 @@ struct JourneyDemoView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.14)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.calmTint))
     }
 }

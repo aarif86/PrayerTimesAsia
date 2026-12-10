@@ -73,7 +73,7 @@ struct FlightPlanView: View {
                 }
                 Text(W("flight.privacy")).font(.footnote).opacity(0.7)
                 Button(W("flight.show")) { compute() }
-                    .buttonStyle(.borderedProminent).tint(.orange)
+                    .buttonStyle(CalmButtonStyle())
                     .disabled(fromPlace == nil || to == nil || arrives <= departs)
             }
         }
@@ -103,7 +103,7 @@ struct FlightPlanView: View {
                 Button { showQibla = true } label: {
                     Label(W("flight.qiblaOpen"), systemImage: "location.north.line")
                 }
-                .buttonStyle(.bordered).tint(.primary)
+                .buttonStyle(CalmSoftButtonStyle())
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

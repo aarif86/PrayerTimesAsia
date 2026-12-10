@@ -1602,7 +1602,7 @@ private struct CheckRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                .foregroundStyle(ok ? look.palette.actx : Color.orange)
+                .foregroundStyle(ok ? look.palette.actx : Theme.gold)
                 .font(.title3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -1843,7 +1843,7 @@ private struct TestStep: View {
             ForEach(checkRows(), id: \.title) { r in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: r.ok == nil ? "questionmark.circle" : (r.ok == true ? "checkmark.circle.fill" : "exclamationmark.circle.fill"))
-                        .foregroundStyle(r.ok == nil ? Color.secondary : (r.ok == true ? look.palette.actx : Color.orange))
+                        .foregroundStyle(r.ok == nil ? Color.secondary : (r.ok == true ? look.palette.actx : Theme.gold))
                         .font(.title3).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(r.title).font(.subheadline.weight(.semibold))
@@ -1877,7 +1877,7 @@ private struct TestStep: View {
                 .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(look.palette.actx)
             heading(t.title, t.why)
             if stillOff {
-                Text(W("chk.stillOff")).font(.footnote.weight(.semibold)).foregroundStyle(Color.orange)
+                Text(W("chk.stillOff")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold)
             }
             ForEach(Array(t.steps.enumerated()), id: \.offset) { n, s in
                 Text("\(n + 1). \(s)").font(.subheadline).fixedSize(horizontal: false, vertical: true)

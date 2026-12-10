@@ -276,7 +276,7 @@ struct TrackerView: View {
             Button { withAnimation(.snappy) { model.addMadeUpToday() } } label: {
                 Text(W("cal.madeUpButton")).font(.headline).frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered).tint(Theme.accent)
+            .buttonStyle(CalmButtonStyle())
             .disabled(model.madeUpTodayCount(model.trackerToday) >= Prayer.obligatory.count)
             let n = model.madeUpTodayCount(model.trackerToday)
             if n > 0 {
@@ -617,7 +617,7 @@ struct TrackerFastsPage: View {
         List {
             Section {
                 VStack(spacing: 2) {
-                    Text("\(s.total)").font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(Theme.accent)
+                    Text("\(s.total)").font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(Theme.calm)
                     Text(W("fasts.toMakeUp")).font(.subheadline).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -625,7 +625,7 @@ struct TrackerFastsPage: View {
                 Button { withAnimation(.snappy) { model.prefs.fastMadeUp += 1 } } label: {
                     Text(W("fasts.madeUpToday")).font(.headline).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered).tint(Theme.accent)
+                .buttonStyle(CalmButtonStyle())
                 .disabled(s.total == 0)
                 if model.prefs.fastMadeUp > 0 {
                     Button { withAnimation(.snappy) { model.prefs.fastMadeUp = max(0, model.prefs.fastMadeUp - 1) } } label: { Text(W("fasts.takeOff")) }
@@ -636,11 +636,12 @@ struct TrackerFastsPage: View {
                 Picker(W("fasts.reason"), selection: $reason) {
                     ForEach(reasons, id: \.self) { Text(name($0)).tag($0) }
                 }
-                Stepper(value: $days, in: 1...1000) { Text("\(W("fasts.days")) \(days)") }
+                CalmStepper(value: $days, range: 1...1000) { Text("\(W("fasts.days")) \(days)") }
                 Button {
                     withAnimation(.snappy) { model.prefs.fastOwed.append(FastOwed(id: UUID().uuidString, reason: reason, days: days)) }
                     days = 1
                 } label: { Text(W("fasts.add")).frame(maxWidth: .infinity) }
+                .buttonStyle(CalmSoftButtonStyle())
             } header: {
                 Text(W("fasts.addTitle"))
             }
