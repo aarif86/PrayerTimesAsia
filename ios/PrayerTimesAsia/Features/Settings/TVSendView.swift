@@ -45,7 +45,7 @@ struct TVSendView: View {
                         guard let place else { return }
                         busy = true
                         Task {
-                            let r = await TVSend.send(place, code: code)
+                            let r = await TVSend.send(place, hijriAdjustment: model.prefs.hijriAdjustment, code: code)
                             busy = false
                             switch r {
                             case .sent: sent = true

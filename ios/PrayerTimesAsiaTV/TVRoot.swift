@@ -31,7 +31,7 @@ struct TVTimes: View {
             let days = place.days(at: now)
             let lead = TVLead(days, at: now)
             // In Ramadan the Maghrib countdown is the family's Iftar countdown.
-            let iftar = lead.prayer == .maghrib && Hijri.isRamadan(now, timeZone: place.timeZone)
+            let iftar = lead.prayer == .maghrib && Hijri.isRamadan(now, timeZone: place.timeZone, adjustment: place.hijriAdjust)
             HStack(alignment: .center, spacing: 120) {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(place.name)

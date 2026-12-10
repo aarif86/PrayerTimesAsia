@@ -66,7 +66,9 @@ enum TVPairing {
               abs(lat) <= 90, abs(lng) <= 180,
               let tzID = p["tz"] as? String, let tz = TimeZone(identifier: tzID) else { return nil }
         let name = (p["name"] as? String).map { String($0.prefix(60)) } ?? ""
-        return TVPlace(name: name.isEmpty ? "Your place" : name, lat: lat, lng: lng, timeZone: tz, countryCode: p["cc"] as? String)
+        var place = TVPlace(name: name.isEmpty ? "Your place" : name, lat: lat, lng: lng, timeZone: tz, countryCode: p["cc"] as? String)
+        if let hj = json["hj"] as? Int, abs(hj) <= 2 { place.hijriAdjust = hj }
+        return place
     }
 }
 
@@ -75,7 +77,7 @@ enum TVStore {
     private static let placeKey = "tv.place.v1"
     static func save(_ p: TVPlace) {
         let d: [String: Any] = ["name": p.name, "lat": p.coordinates.latitude, "lng": p.coordinates.longitude,
-                                "tz": p.timeZone.identifier, "cc": p.countryCode ?? ""]
+                                "tz": p.timeZone.identifier, "cc": p.countryCode ?? "", "hj": p.hijriAdjust]
         UserDefaults.standard.set(d, forKey: placeKey)
     }
     static func load() -> TVPlace? {
@@ -83,7 +85,9 @@ enum TVStore {
               let lat = d["lat"] as? Double, let lng = d["lng"] as? Double,
               let tz = (d["tz"] as? String).flatMap(TimeZone.init(identifier:)) else { return nil }
         let cc = d["cc"] as? String
-        return TVPlace(name: d["name"] as? String ?? "", lat: lat, lng: lng, timeZone: tz, countryCode: (cc?.isEmpty ?? true) ? nil : cc)
+        var place = TVPlace(name: d["name"] as? String ?? "", lat: lat, lng: lng, timeZone: tz, countryCode: (cc?.isEmpty ?? true) ? nil : cc)
+        place.hijriAdjust = d["hj"] as? Int ?? 0
+        return place
     }
     static func forget() { UserDefaults.standard.removeObject(forKey: placeKey) }
 }

@@ -10,6 +10,8 @@ struct TVPlace {
     let countryCode: String?
     /// Who sets the times here, in plain words, when the country has one.
     let authority: String?
+    /// The phone's "shift Hijri day" setting (sighting differences), so Iftar is announced on the same days.
+    var hijriAdjust = 0
 
     /// The country's own method and Asr rule, same table the phone app uses. Unknown country: international method.
     init(name: String, lat: Double, lng: Double, timeZone: TimeZone, countryCode: String?) {

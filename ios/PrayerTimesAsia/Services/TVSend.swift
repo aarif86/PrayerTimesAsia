@@ -19,23 +19,24 @@ enum TVSend {
     }
 
     /// The settings text the TV reads: base64url of {"v":1,"place":{name,lat,lng,tz,cc}}.
-    static func payload(for place: Place) -> String {
+    static func payload(for place: Place, hijriAdjustment: Int = 0) -> String {
         var p: [String: Any] = ["name": String(place.name.prefix(60)),
                                 "lat": place.coordinates.latitude, "lng": place.coordinates.longitude,
                                 "tz": place.timeZoneID]
         if let cc = place.countryCode { p["cc"] = cc }
-        let json = (try? JSONSerialization.data(withJSONObject: ["v": 1, "place": p], options: [.sortedKeys])) ?? Data()
+        // The phone's "shift Hijri day" setting, so the TV says Iftar on the same days as the phone.
+        let json = (try? JSONSerialization.data(withJSONObject: ["v": 1, "place": p, "hj": hijriAdjustment], options: [.sortedKeys])) ?? Data()
         return json.base64EncodedString()
             .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
     }
 
-    static func send(_ place: Place, code: String) async -> Result {
+    static func send(_ place: Place, hijriAdjustment: Int = 0, code: String) async -> Result {
         guard isValid(code), let url = URL(string: claimURL) else { return .badCode }
         var req = URLRequest(url: url, timeoutInterval: 15)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.httpBody = try? JSONSerialization.data(withJSONObject: ["code": code, "c": payload(for: place)])
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["code": code, "c": payload(for: place, hijriAdjustment: hijriAdjustment)])
         guard let (_, resp) = try? await URLSession.shared.data(for: req),
               let http = resp as? HTTPURLResponse else { return .offline }
         switch http.statusCode {
