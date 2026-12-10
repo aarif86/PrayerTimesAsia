@@ -160,3 +160,33 @@ struct SimpleTimes: View {
         .accessibilityLabel("\(prayer.name(model.naming)) \(model.formatted(time))\(prayed ? ", prayed" : "")")
     }
 }
+
+/// The next prayer on every tab but Prayer: one quiet line, tap to go back to Prayer.
+/// "Zohor 19m left to pray", "1h 05m until Asar", "Zohor in 53m". Same words as the Prayer screen.
+struct NowPill: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            let now = context.date
+            if let next = model.next(after: now), let lead = PrayerLead(current: model.current(at: now), next: next) {
+                let count = PrayerCountdown(now: now, next: next, model: model)
+                // The text already names the prayer after "until"; otherwise the name leads.
+                let name = (!count.inWindow && !count.label.isEmpty) ? "" : lead.prayer.name(model.naming, isFriday: model.isFriday(lead.time))
+                let line = name.isEmpty ? count.text : "\(name) \(count.text)"
+                Button { model.selectedTab = .today } label: {
+                    HStack(spacing: 8) {
+                        Circle().fill(Theme.gold).frame(width: 10, height: 10)
+                        Text(line).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    .padding(.vertical, 7).padding(.horizontal, 14)
+                    .background(.thinMaterial, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(line)
+            }
+        }
+    }
+}

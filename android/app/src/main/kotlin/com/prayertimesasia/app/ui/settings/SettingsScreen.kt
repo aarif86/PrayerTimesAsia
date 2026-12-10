@@ -636,6 +636,7 @@ private fun LookPage(state: AppState) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
     }
     Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
+        SwitchRow(tr(R.string.settings_showNowPill), p.showNowPill, tr(R.string.settings_showNowPillSub)) { on -> state.update { it.copy(showNowPill = on) } }
         SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }

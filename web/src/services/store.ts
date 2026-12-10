@@ -565,6 +565,14 @@ class AppStore {
     return null
   }
 
+  /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+  fastingStep(now: number): 'sahur' | 'fasting' | 'iftar' | null {
+    const today = this.day(now)
+    if (!today || !this.isRamadanDay(now)) return null
+    if (now < this.imsak(today)) return 'sahur'
+    return now < today.times.maghrib ? 'fasting' : 'iftar'
+  }
+
   // Fasting log, kept on this device only.
 
   /** How a fast day went. An unmarked Ramadan day inside a tracker pause reads as "Period" (core/womensDays.ts). */

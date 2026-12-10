@@ -483,6 +483,16 @@ class Resolver(
 
     enum class FastingKind { IMSAK, BERBUKA }
 
+    /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+    enum class FastingStep { SAHUR, FASTING, IFTAR }
+
+    fun fastingStep(now: Instant): FastingStep? {
+        val today = day(now) ?: return null
+        if (!isRamadanDay(now)) return null
+        if (now < imsak(today)) return FastingStep.SAHUR
+        return if (now < today.time(Prayer.MAGHRIB)) FastingStep.FASTING else FastingStep.IFTAR
+    }
+
     /** In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it, then tomorrow's Imsak. */
     fun fastingMoment(now: Instant): Pair<FastingKind, Instant>? {
         val today = day(now) ?: return null

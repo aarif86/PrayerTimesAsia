@@ -176,3 +176,31 @@ fun SimplePage(state: AppState, day: PrayerDay, current: Pair<Prayer, Instant>?,
         }
     }
 }
+
+/**
+ * The next prayer on every tab but Prayer: one quiet line, tap to go back to Prayer.
+ * "Zohor 19m left to pray", "1h 05m until Asar", "Zohor in 53m". Same words as the Prayer screen.
+ */
+@Composable
+fun NowPill(state: AppState) {
+    val now = state.now
+    val r = state.resolver
+    val next = r.next(now) ?: return
+    val lead = PrayerLead.of(r.current(now), next) ?: return
+    val count = Countdown.of(state, now, next)
+    // The text already names the prayer after "until"; otherwise the name leads.
+    val name = if (count.toNext && count.label.isNotEmpty()) "" else r.prayerName(lead.prayer, lead.time)
+    val line = if (name.isEmpty()) count.text else "$name ${count.text}"
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalArrangement = Arrangement.Center) {
+        Row(
+            Modifier.clip(RoundedCornerShape(50)).background(Palette.gold.copy(alpha = 0.16f))
+                .clickable { state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
+                .padding(horizontal = 14.dp, vertical = 7.dp)
+                .semantics { contentDescription = line },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Spacer(Modifier.size(10.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Palette.gold))
+            Text(line, style = Txt.subheadlineSemibold, color = Palette.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}

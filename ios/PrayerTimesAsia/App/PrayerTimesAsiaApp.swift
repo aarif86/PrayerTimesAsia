@@ -156,6 +156,10 @@ struct RootView: View {
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
+            // The next prayer on every tab but Prayer. Off in Settings, Next prayer on other tabs.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.prefs.showNowPill && model.selectedTab != .today { NowPill() }
+            }
             // The web app's tab bar: outline icons, the look's accent on the open tab.
             // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)

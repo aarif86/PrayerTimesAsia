@@ -678,6 +678,10 @@ private struct LookPage: View {
                 Text(W("settings.groupTime"))
             }
             Section {
+                Toggle(isOn: $model.prefs.showNowPill) {
+                    Text(W("settings.showNowPill"))
+                    Text(W("settings.showNowPillSub"))
+                }
                 Toggle(isOn: $model.prefs.showSunnah) {
                     Text(W("settings.showSunnah"))
                     Text(W("settings.showSunnahSub"))

@@ -213,9 +213,9 @@ class AppState(
         if (!sideEffects) return
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
-        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
             fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
         if (a == b) {
             // Starting or ending rest days changes which alerts are quiet (the pause itself is blanked above).

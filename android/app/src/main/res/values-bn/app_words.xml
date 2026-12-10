@@ -2484,4 +2484,6 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="settings_showNowPill" formatted="false">অন্য ট্যাবে পরের নামাজ</string>
+    <string name="settings_showNowPillSub" formatted="false">অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।</string>
 </resources>
