@@ -1,3 +1,4 @@
+import { rajabDuaWords, RAJAB_DUA_ARABIC } from '../core/rajabDua'
 import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
@@ -343,6 +344,26 @@ function LongDaysNote({ now }: { now: number }) {
   )
 }
 
+/** 1 Rajab only: the dua many Muslims make, closable, with an Open calendar button. */
+function RajabNote({ now }: { now: number }) {
+  const key = store.rajabNote(now)
+  if (!key) return null
+  const w = rajabDuaWords(store.appLang)
+  return (
+    <div class="glass card arrival rajab-note" role="note">
+      <div class="row" style={{ alignItems: 'flex-start', gap: '12px' }}>
+        <div style={{ flex: 1, textAlign: 'center' }}>
+          <div class="headline">{w.title}</div>
+          <p class="arabic" dir="rtl" lang="ar" style={{ margin: '8px 0 4px' }}>{RAJAB_DUA_ARABIC}</p>
+          <div class="subhead" style={{ opacity: 0.9 }}>{w.meaning}</div>
+          <div class="caption secondary" style={{ marginTop: '8px' }}>{w.weak}</div>
+        </div>
+        <button aria-label={w.close} onClick={() => store.closeLongDaysNote(key)} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
+      </div>
+    </div>
+  )
+}
+
 /** One quiet line when the city changes. Fades after about 10 seconds. Tapping it opens the Location card. */
 function CityNotice() {
   const n = store.cityNotice
@@ -644,6 +665,7 @@ function SimplePage({ c }: { c: Ctx }) {
       <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <RajabNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
@@ -702,6 +724,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <RajabNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
@@ -749,6 +772,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <RajabNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
@@ -788,6 +812,7 @@ function BandsPage({ c }: { c: Ctx }) {
         <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <LongDaysNote now={c.now} />}
+      {c.offset === 0 && <RajabNote now={c.now} />}
       {c.offset === 0 && <SourceAwayNote />}
       {c.offset === 0 && <SelangorNote now={c.now} />}
       {c.offset === 0 && <SeasonCard now={c.now} />}
