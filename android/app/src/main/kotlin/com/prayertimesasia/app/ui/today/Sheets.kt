@@ -342,9 +342,13 @@ private fun CalendarRow(title: String, date: String, detail: String, status: Cal
 
 /** Current location, saved places and search (built-in cities worldwide, then the phone's geocoder). */
 @Composable
-fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> Unit) {
-    // Home: the picked place becomes home. Otherwise it is where times are shown.
-    val pick: (Place) -> Unit = { place -> if (forHome) state.setHome(place) else state.choose(place); onDone() }
+fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onPickPlace: ((Place) -> Unit)? = null, onDone: () -> Unit) {
+    // Home: the picked place becomes home. onPickPlace: the place only goes to the caller (the flight planner's destination).
+    // Otherwise it is where times are shown.
+    val pick: (Place) -> Unit = { place ->
+        if (onPickPlace != null) onPickPlace(place) else if (forHome) state.setHome(place) else state.choose(place)
+        onDone()
+    }
     var query by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<Place>>(emptyList()) }
     LaunchedEffect(query) {
@@ -353,7 +357,7 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
         results = state.location.search(query)
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter)) {
-        Text(if (forHome) "Where is home?" else "Location", style = Txt.headline, color = Palette.primary)
+        Text(if (onPickPlace != null) tr(R.string.flight_chooseTo) else if (forHome) "Where is home?" else "Location", style = Txt.headline, color = Palette.primary)
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
@@ -365,7 +369,9 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
             modifier = Modifier.fillMaxWidth(),
         )
         LazyColumn(Modifier.fillMaxWidth()) {
-            if (query.isBlank() && forHome) {
+            if (query.isBlank() && onPickPlace != null) {
+                item { Text(tr(R.string.flight_searchHint), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(vertical = 16.dp)) }
+            } else if (query.isBlank() && forHome) {
                 (state.gpsPlace ?: state.resolver.activePlace)?.let { here ->
                     item {
                         Row(Modifier.fillMaxWidth().clickable { pick(here) }.padding(vertical = 14.dp),

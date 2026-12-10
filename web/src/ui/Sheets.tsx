@@ -19,6 +19,7 @@ import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
 import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet, ToggleItem } from './common'
 import { TabJourney } from './icons'
+import { setFlightDestination } from './Flight'
 import { HijriMonthCard } from './HijriCalendar'
 import { MakersAbout } from './Makers'
 import { canInstall, install, isIOS } from './pwa'
@@ -86,7 +87,7 @@ function HomeAndTravel() {
 }
 
 /** Pick where times are shown, or (forHome) where home is. Picking home goes back to Journey. */
-export function PlacesSheet({ forHome = false, back = false }: { forHome?: boolean; back?: boolean } = {}) {
+export function PlacesSheet({ forHome = false, back = false, forFlight = false }: { forHome?: boolean; back?: boolean; forFlight?: boolean } = {}) {
   const s = useStore()
   const [query, setQuery] = useState('')
   const [online, setOnline] = useState<Place[] | null>(null)
@@ -94,6 +95,7 @@ export function PlacesSheet({ forHome = false, back = false }: { forHome?: boole
   const builtIn = useMemo(() => searchCities(query), [query])
   useEffect(() => { setOnline(null) }, [query])
   const pick = (p: Place) => {
+    if (forFlight) { setFlightDestination(p); openSheet({ kind: 'flight' }); return }
     if (forHome) { store.setHome(p); openSheet(back ? { kind: 'places' } : { kind: 'journey' }) } else { store.choose(p); closeSheet() }
   }
   const here = s.gpsPlace ?? s.activePlace
@@ -116,13 +118,15 @@ export function PlacesSheet({ forHome = false, back = false }: { forHome?: boole
     </div>
   )
   return (
-    <Sheet title={forHome ? tr('places.whereHome') : tr('settings.location')} full>
+    <Sheet title={forFlight ? tr('flight.to') : forHome ? tr('places.whereHome') : tr('settings.location')} full>
       <label class="search-box">
         <Search size={17} class="secondary" />
         <input type="search" placeholder={tr('places.search')} value={query} autoFocus={!s.demo}
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)} aria-label={tr('places.search')} />
       </label>
-      {!query && forHome ? (
+      {!query && forFlight ? (
+        <p class="group-foot">{tr('flight.searchHint')}</p>
+      ) : !query && forHome ? (
         <>
           {here && (
             <div class="group" style={{ marginTop: '14px' }}>
@@ -404,6 +408,9 @@ export function JourneySheet() {
           <p class="footnote" style={{ opacity: 0.85 }}>{tr('journey.jamakExplain')} {tr('journey.neverJoined', { name: s.name('fajr') })}</p>
         </div>
       )}
+      <button class="glass card row" style={{ marginTop: '16px', width: '100%', textAlign: 'left' }} onClick={() => openSheet({ kind: 'flight' })}>
+        <div style={{ flex: 1 }}><div class="headline">{tr('flight.open')}</div><div class="footnote" style={{ opacity: 0.75 }}>{tr('flight.openSub')}</div></div>
+      </button>
       <h3 class="journey-section">{tr('journey.sectionSetup')}</h3>
       <p class="footnote" style={{ opacity: 0.75, margin: '0 0 6px' }}>{tr('journey.sectionSetupSub')}</p>
       <div class="glass card row" style={{ marginTop: '10px' }}>
