@@ -6,6 +6,8 @@ struct JourneyView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var pickingHome = false
+    @State private var showingDemo = false
+    @State private var showingFlight = false
     /// The big distance, 48 pt at the usual text size, larger when the phone asks for bigger text.
     @ScaledMetric(relativeTo: .largeTitle) private var distanceSize: CGFloat = 48
 
@@ -15,17 +17,30 @@ struct JourneyView: View {
                 SkyNow()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text(W("settings.journey")).font(Theme.screenTitle).accessibilityAddTraits(.isHeader).padding(.top, 8)
-                        if model.prefs.home != nil, !model.prefs.homeConfirmed {
+                        Text(W("settings.myJourneys")).font(Theme.screenTitle).accessibilityAddTraits(.isHeader).padding(.top, 8)
+                        demoCard
+                        sectionHeader("journey.sectionPlan", sub: nil)
+                        if !model.prefs.musafirEnabled {
+                            musafirOffCard
+                        } else if model.prefs.home != nil, !model.prefs.homeConfirmed {
                             HomeQuestionCard()
                         } else {
                             statusCard
                         }
-                        if model.musafirStatus?.isTraveller == true, model.asrSchool != .hanafi { combinedCard }
-                        if model.musafirStatus?.isTraveller == true, model.isRamadanDay(.now) { fastingCard }
+                        if model.prefs.musafirEnabled {
+                            if model.musafirStatus?.isTraveller == true, model.asrSchool != .hanafi { combinedCard }
+                            if model.musafirStatus?.isTraveller == true, model.isRamadanDay(.now) { fastingCard }
+                        }
+                        sectionHeader("journey.sectionSetup", sub: "journey.sectionSetupSub")
+                        flightCard
                         homeCard
                         rulesCard
-                        if !model.prefs.trip.isEmpty { tripCard }
+                        if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true || model.prefs.stayLonger { stayCard }
+                        musafirSwitchCard
+                        if !model.prefs.trip.isEmpty {
+                            sectionHeader("journey.sectionTrips", sub: "journey.sectionTripsSub")
+                            tripCard
+                        }
                         Text(W("journey.notFatwa"))
                             .font(.caption).opacity(0.7)
                     }
@@ -37,6 +52,8 @@ struct JourneyView: View {
             .foregroundStyle(.primary)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
+            .sheet(isPresented: $showingDemo) { JourneyDemoView() }
+            .sheet(isPresented: $showingFlight) { FlightPlanView() }
         }
     }
 
@@ -44,7 +61,7 @@ struct JourneyView: View {
     private var statusCard: some View {
         GlassCard(padding: 20) {
             if let status = model.musafirStatus {
-                let g = Musafir.guidance(for: status, rules: model.musafirRules, naming: model.naming)
+                let g = Musafir.guidance(for: status, rules: model.musafirRules, naming: model.naming, stayLonger: model.prefs.stayLonger)
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 10) {
                         Group {
@@ -66,8 +83,13 @@ struct JourneyView: View {
                     Text(g.body).font(.body).opacity(0.9).fixedSize(horizontal: false, vertical: true)
                     if status.isTraveller { planTable }
                     if model.prefs.arrivedAt != nil, status.isTraveller || isSettled(status) {
-                        Text(W("phone.journey.dayIn", ["n": model.daysHere + 1, "place": model.profile.name.isEmpty ? W("journey.thisPlace") : model.profile.name]))
+                        let place = model.profile.name.isEmpty ? W("journey.thisPlace") : model.profile.name
+                        Text(Musafir.dayLine(daysHere: model.daysHere, rules: model.musafirRules, place: place))
                             .font(.subheadline.weight(.semibold)).opacity(0.8)
+                        if status.isTraveller, let arrived = model.prefs.arrivedAt, let last = Musafir.lastDay(arrivedAt: arrived, rules: model.musafirRules) {
+                            Text(W("journey.endsAfter", ["date": last.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))]))
+                                .font(.footnote).opacity(0.8)
+                        }
                     }
                 }
             } else {
@@ -190,6 +212,7 @@ struct JourneyView: View {
                     Text(W("journey.shafii"))
                         .font(.subheadline).opacity(0.85)
                 }
+                Text(W("journey.straightLine")).font(.footnote).opacity(0.75)
                 if let status = model.musafirStatus, let check = Musafir.distanceCheck(for: status, rules: model.musafirRules) {
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: check.counts ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -204,6 +227,93 @@ struct JourneyView: View {
                     .id(model.prefs.musafirThresholdKm)
                     .transition(.opacity.combined(with: .scale(scale: 0.97)))
                 }
+            }
+        }
+    }
+
+    private var demoCard: some View {
+        Button { showingDemo = true } label: {
+            GlassCard {
+                HStack(spacing: 12) {
+                    Image(systemName: "play.circle.fill").font(.system(size: 30)).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("journey.demoTitle")).font(.headline)
+                        Text(W("journey.demoSub")).font(.footnote).opacity(0.75)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.5)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(W("journey.demoSub"))
+    }
+
+    private var flightCard: some View {
+        Button { showingFlight = true } label: {
+            GlassCard {
+                HStack(spacing: 12) {
+                    Image(systemName: "airplane.departure").font(.system(size: 26)).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("flight.open")).font(.headline)
+                        Text(W("flight.openSub")).font(.footnote).opacity(0.75)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.5)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(W("flight.openSub"))
+    }
+
+    private func sectionHeader(_ key: String, sub: String?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(W(key)).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
+            if let sub { Text(W(sub)).font(.footnote).opacity(0.75) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 8)
+    }
+
+    /// With the switch off the page says so plainly and offers to turn it on.
+    private var musafirOffCard: some View {
+        GlassCard(padding: 20) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(W("journey.musafirOffTitle")).font(.title3.weight(.bold))
+                Text(W("journey.musafirOffBody")).font(.body).opacity(0.9)
+                Button(W("journey.musafirOffButton")) { model.prefs.musafirEnabled = true }
+                    .buttonStyle(.bordered).tint(.primary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var musafirSwitchCard: some View {
+        @Bindable var model = model
+        return GlassCard {
+            Toggle(isOn: $model.prefs.musafirEnabled) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(W("settings.musafirMode")).font(.headline)
+                    Text(W("settings.musafirModeSub")).font(.footnote).opacity(0.75)
+                }
+            }
+        }
+    }
+
+    /// How long they will stay, so the 3 day rule follows their plan and not just a guess.
+    private var stayCard: some View {
+        @Bindable var model = model
+        let max = model.musafirRules.maxStayDays
+        return GlassCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(W("journey.stayTitle").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
+                Picker(W("journey.stayTitle"), selection: $model.prefs.stayLonger.animation(.spring(duration: 0.35))) {
+                    Text(W("journey.stayShort", ["max": max])).tag(false)
+                    Text(W("journey.stayLong", ["max": max])).tag(true)
+                }
+                .pickerStyle(.segmented)
+                Text(W("journey.stayHelp")).font(.subheadline).opacity(0.85)
             }
         }
     }

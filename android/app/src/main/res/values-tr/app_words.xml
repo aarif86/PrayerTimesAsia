@@ -2212,9 +2212,57 @@
     <string name="tracker_forgot" formatted="false">İşaretlemeyi mi unuttun? Herhangi bir güne dokun.</string>
     <string name="tracker_myRugs" formatted="false">Halılarım</string>
     <string name="tracker_restDays" formatted="false">Dinlenme günleri (hayız, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Nasıl çalışır</string>
+    <string name="tracker_sectionToday" formatted="false">Bugün</string>
+    <string name="tracker_sectionMonth" formatted="false">Ayınız</string>
+    <string name="tracker_sectionHelp" formatted="false">Yardım ve ayarlar</string>
+    <string name="tracker_restRowNot" formatted="false">Dinlenmede değilsin</string>
+    <string name="tracker_restRowNow" formatted="false">{date} tarihinden beri dinlenmede. Borçlu olduğun bir şey yok.</string>
+    <string name="tracker_howSub" formatted="false">İşaretleme, kaza namazları, takvim ve halılar</string>
+    <string name="tracker_settingsTitle" formatted="false">Takip ayarları</string>
+    <string name="tracker_settingsSub" formatted="false">Takip düğmesi, dinlenme günleri, paylaşım önerileri</string>
+    <string name="tracker_hideRest" formatted="false">Bana göre değil mi? Dinlenme günlerini gizle</string>
+    <string name="tracker_hideRestSub" formatted="false">Takip ayarlarından geri getirebilirsin.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Önce dinlenme günlerini bitir, sonra gizleyebilirsin.</string>
+    <string name="tracker_showRest" formatted="false">Dinlenme günlerini göster (hayız, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Kapalıyken dinlenme günleriyle ilgili tüm satırlar ve seçenekler gizlenir.</string>
+    <string name="tracker_endedTitle" formatted="false">Tekrar hoş geldin</string>
+    <string name="tracker_endedBody" formatted="false">Dinlenme günlerin sona erdi. Gusül abdesti al, sonra vakti hâlâ devam eden namazı kıl. Dinlenme günlerinden borçlu olduğun bir namaz yok. Daha ayrıntılı konular için bulunduğun yerdeki dinî otoriteye uy.</string>
+    <string name="tracker_endedDone" formatted="false">Tamam, teşekkürler</string>
+    <string name="tracker_reasonHaid" formatted="false">Hayız</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
+    <string name="tracker_restQuiet" formatted="false">Bildirimleri sessiz tut</string>
+    <string name="tracker_restQuietSub" formatted="false">Dinlenirken namaz bildirimleri ve hatırlatmalar durur. Kurduğun alarmlar çalmaya devam eder. Dinlenme günlerini bitirince geri gelir.</string>
+    <string name="tracker_restLine" formatted="false">Dinlenmede. Bugün borçlu olduğun bir şey yok.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Dinlenmede. Bugün borçlu olduğun bir şey yok. Bildirimler sessiz.</string>
+    <string name="fasts_title" formatted="false">Kaza orucu</string>
+    <string name="fasts_rowNone" formatted="false">Kaza edilecek bir şey yok</string>
+    <string name="fasts_rowSome" formatted="false">{n} gün kaza edilecek</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} gün kaza edilecek</string>
+    <string name="fasts_toMakeUp" formatted="false">kaza</string>
+    <string name="fasts_madeUpToday" formatted="false">Bugün bir oruç kaza ettim</string>
+    <string name="fasts_takeOff" formatted="false">Birini düş</string>
+    <string name="fasts_addTitle" formatted="false">Borçlu olduğum günleri ekle</string>
+    <string name="fasts_inside" formatted="false">İçinde neler var</string>
+    <string name="fasts_fromRecord" formatted="false">Ramazan kaydından</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Şimdiye kadar kaza edilen</string>
+    <string name="fasts_private" formatted="false">Bunu yalnızca sen görürsün. Telefonunda kalır.</string>
+    <string name="fasts_authority" formatted="false">Günleri kaza etmek, fidye vermek ya da ikisini birden yapmak durumuna göre değişebilir. Bulunduğun yerdeki dinî otoriteye uy.</string>
+    <string name="fasts_reason" formatted="false">Neden</string>
+    <string name="fasts_days" formatted="false">Gün</string>
+    <string name="fasts_add" formatted="false">Ekle</string>
+    <string name="fasts_remove" formatted="false">Kaldır</string>
+    <string name="fasts_reasonHaid" formatted="false">Hayız veya nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Hamile</string>
+    <string name="fasts_reasonNursing" formatted="false">Emziriyor</string>
+    <string name="fasts_reasonIll" formatted="false">Hasta</string>
+    <string name="fasts_reasonTravel" formatted="false">Yolculuk</string>
+    <string name="fasts_reasonOther" formatted="false">Diğer</string>
+    <string name="tracker_howItWorks" formatted="false">Takip nasıl çalışır</string>
     <string name="tracker_rugThreads" formatted="false">{total} ilmekten {done}</string>
     <string name="tracker_rugsOf" formatted="false">{total} içinden {n}</string>
+    <string name="tracker_rugsTitle" formatted="false">Halılar</string>
+    <string name="tracker_myRugsHint" formatted="false">Biten halılar burada saklanır</string>
+    <string name="tracker_rugIntro" formatted="false">İşaretlediğiniz her namaz bir iplik ekler, vaktinde ya da kaza. Bir dinlenme günü yumuşak altın bir iplik ekler. {total} iplikte halı biter ve Halılarım içinde saklanır. Kaçan bir namaz dokumayı asla sökmez.</string>
     <string name="tracker_restThisDay" formatted="false">Dinlenme günü yap</string>
     <string name="tracker_restThisDayUndo" formatted="false">Dinlenme gününü kaldır</string>
     <string name="tracker_seeShareRug" formatted="false">Halımı gör ve paylaş</string>
@@ -2263,4 +2311,148 @@
     <string name="moon_rayaBody" formatted="false">Bayram {date} günü. Bayramınız mübarek olsun. Tekbir bir önceki gece.</string>
     <string name="moon_ramadanAlert" formatted="false">İlk oruç günü kesinleşti. Sahur bir önceki gece.</string>
     <string name="moon_rayaAlert" formatted="false">Bayram kesinleşti. Tekbir bir önceki gece.</string>
+    <string name="home_homeAndTravel" formatted="false">Ev ve yolculuk</string>
+    <string name="home_planEach" formatted="false">Her namaz için plan</string>
+    <string name="home_needHome" formatted="false">Önce evinizi belirleyin, böylece evden ne kadar uzakta olduğunuzu hesaplayabiliriz.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Namaz ekranı, Konum</string>
+    <string name="search_settings" formatted="false">Ayarlarda ara</string>
+    <string name="search_try" formatted="false">Şunları aramayı deneyin</string>
+    <string name="search_help" formatted="false">Bir ayarın ne yaptığına göre, örneğin hatırlatma, ya da neyi değiştirmek istediğinize göre, örneğin koyu, arayın.</string>
+    <string name="search_none" formatted="false">{q} için sonuç yok</string>
+    <string name="search_noneHelp" formatted="false">Daha kısa bir kelime ya da bunlardan birini deneyin.</string>
+    <string name="search_found" formatted="false">{n} ayar bulundu</string>
+    <string name="search_found_one" formatted="false">1 ayar bulundu</string>
+    <string name="alerts_doorAlerts" formatted="false">Bildirimler</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Tüm namazlar için ayarla, sonra her namaz</string>
+    <string name="alerts_doorAzan" formatted="false">Ezan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Ses, ezanı çal, kendi ezanınız</string>
+    <string name="alerts_doorAlarms" formatted="false">Alarmlar</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Alarm listesi ve alarm sesi</string>
+    <string name="alerts_doorReminders" formatted="false">Hatırlatıcılar</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Vakit çıkmadan önce, hatırlatma, evden uzaktayken</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramazan ve oruç</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, İmsak, İftar, Kıyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Sessiz ve Odak</string>
+    <string name="alerts_doorQuietSub" formatted="false">Odak, sadece titreşim, sessiz saatler</string>
+    <string name="alerts_doorOn" formatted="false">{n} açık</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Sadece titreşim ve sessiz saatler</string>
+    <string name="settings_groupPrayer" formatted="false">Namaz</string>
+    <string name="settings_groupThemes" formatted="false">Temalar</string>
+    <string name="settings_groupTextLang" formatted="false">Yazı ve dil</string>
+    <string name="settings_groupWorship" formatted="false">Ramazan ve ibadet</string>
+    <string name="settings_groupData" formatted="false">Verileriniz</string>
+    <string name="settings_groupShareAbout" formatted="false">Paylaş ve hakkında</string>
+    <string name="settings_footPrayer" formatted="false">Bulunduğunuz yer, vakitlerin nasıl hesaplandığı ve onları ne zaman duyacağınız.</string>
+    <string name="settings_footTextLang" formatted="false">Uygulamanın telefonunuzda nasıl göründüğü.</string>
+    <string name="settings_footWorship" formatted="false">Ramazan yardımı, takipçiniz ve günlük hadis.</string>
+    <string name="settings_footData" formatted="false">Bu telefonda ne kalacağına siz karar verirsiniz.</string>
+    <string name="settings_helpQuestions" formatted="false">Yardım ve sorular</string>
+    <string name="settings_sendNoteProblem" formatted="false">Bize söyleyin</string>
+    <string name="settings_privacyStored" formatted="false">Gizlilik ve saklanan veriler</string>
+    <string name="falak_tabTools" formatted="false">Araçlar</string>
+    <string name="falak_measureShadow" formatted="false">Gölgemi ölç</string>
+    <string name="falak_measureShadowSub" formatted="false">Kamerayı gölgenize doğrultun</string>
+    <string name="falak_qiblaFloor" formatted="false">Yerde kıble</string>
+    <string name="falak_qiblaFloorSub" formatted="false">Kamera çevrenizdeki kıbleyi gösterir</string>
+    <string name="falak_spiritLevel" formatted="false">Su terazisi</string>
+    <string name="falak_fullDetails" formatted="false">Tüm ayrıntılar</string>
+    <string name="falak_fullDetailsSub" formatted="false">Her ölçüm, hesabıyla birlikte</string>
+    <string name="falak_groupShadow" formatted="false">Gölgenizle deneyin</string>
+    <string name="falak_groupQibla" formatted="false">Kıbleyi bulun</string>
+    <string name="falak_groupCheck" formatted="false">Kontrol edin ve öğrenin</string>
+    <string name="falak_sectionSun" formatted="false">Şu anda güneş</string>
+    <string name="falak_sectionTimes" formatted="false">Namaz vakitlerini kontrol edin</string>
+    <string name="falak_learnOnly" formatted="false">Yalnızca öğrenmek içindir ve âlimlerin incelemesini bekliyor. Her zaman yerel dinî otoritenizi izleyin.</string>
+    <string name="falak_openTools" formatted="false">Araçlar bölümünde kendiniz deneyin</string>
+    <string name="qibla_statQibla" formatted="false">Kıble şurada</string>
+    <string name="qibla_statFace" formatted="false">Şuraya bakıyorsunuz</string>
+    <string name="qibla_statDistance" formatted="false">Mesafe</string>
+    <string name="qibla_sunButtonSub" formatted="false">Falak, Araçlar açılır</string>
+    <string name="settings_groupText" formatted="false">Metin</string>
+    <string name="settings_groupTime" formatted="false">Saat</string>
+    <string name="settings_groupOnScreen" formatted="false">Namaz ekranında</string>
+    <string name="settings_groupSource" formatted="false">Vakitleriniz nereden geliyor</string>
+    <string name="settings_groupWorkedOut" formatted="false">Nasıl hesaplanıyor</string>
+    <string name="settings_somethingWrong" formatted="false">Bir şey yanlış mı görünüyor?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Bir şey yanlış mı görünüyor? Bize söyleyin</string>
+    <string name="masjid_helpMap" formatted="false">Haritanın gelişmesine yardım edin</string>
+    <string name="masjid_fixMap" formatted="false">Haritada düzelt</string>
+    <string name="masjid_ourStory" formatted="false">Hikâyemiz ve Barakah Picks</string>
+    <string name="journey_sectionPlan" formatted="false">Your plan today</string>
+    <string name="journey_sectionSetup" formatted="false">Your setup</string>
+    <string name="journey_sectionSetupSub" formatted="false">Home and distance decide when you count as a traveller</string>
+    <string name="journey_sectionTrips" formatted="false">Your trips</string>
+    <string name="journey_sectionTripsSub" formatted="false">Every country where you prayed</string>
+    <string name="journey_straightLine" formatted="false">We measure in a straight line. If you are close to the limit, check your road distance with your local religious authority.</string>
+    <string name="journey_stayTitle" formatted="false">How long will you stay here</string>
+    <string name="journey_stayShort" formatted="false">{max} days or less</string>
+    <string name="journey_stayLong" formatted="false">More than {max} days</string>
+    <string name="journey_stayHelp" formatted="false">Choose this if you know your plan. If you will stay longer, the travel concession ends here and you pray in full. The day you arrive and the day you leave are not counted.</string>
+    <string name="journey_settledChosen" formatted="false">You said you will stay more than {max} days, so pray in full. You can change this any time.</string>
+    <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
+    <string name="journey_dayOfIn" formatted="false">Day {n} of {max} in {place}</string>
+    <string name="journey_leavingDayIn" formatted="false">Leaving day in {place}</string>
+    <string name="journey_endsAfter" formatted="false">Travel concession ends after {date}. Then pray in full.</string>
+    <string name="journey_musafirOffTitle" formatted="false">Musafir mode is off</string>
+    <string name="journey_musafirOffBody" formatted="false">Turn it on and we show jamak and qasar help for each prayer when you are away from home.</string>
+    <string name="journey_musafirOffButton" formatted="false">Turn on Musafir mode</string>
+    <string name="journey_alertShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
+    <string name="journey_alertShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
+    <string name="journey_alertAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="journey_trackerTitle" formatted="false">You are travelling</string>
+    <string name="journey_trackerBody" formatted="false">Tick each prayer as usual. Joined prayers count as on time.</string>
+    <string name="journey_homeAgainTitle" formatted="false">Welcome home</string>
+    <string name="journey_homeAgainBody" formatted="false">You are back within {km} km of home. Pray in full again. Follow your local religious authority.</string>
+    <string name="journey_demoTitle" formatted="false">New here? See a pretend journey</string>
+    <string name="journey_demoSub" formatted="false">Singapore to Johor Bahru to Kuala Lumpur, step by step</string>
+    <string name="journey_demoNavTitle" formatted="false">Example journey</string>
+    <string name="journey_demoBannerTitle" formatted="false">Example only</string>
+    <string name="journey_demoBannerSub" formatted="false">Pretend journey. Nothing here is your real data.</string>
+    <string name="journey_demoStep" formatted="false">Step {n} of {max}. {label}</string>
+    <string name="journey_demoLabel1" formatted="false">At home</string>
+    <string name="journey_demoLabel2" formatted="false">Crossing the border</string>
+    <string name="journey_demoLabel3" formatted="false">A longer trip</string>
+    <string name="journey_demoLabel4" formatted="false">Alerts</string>
+    <string name="journey_demoLabel5" formatted="false">Tracker</string>
+    <string name="journey_demoNext" formatted="false">Next step</string>
+    <string name="journey_demoFinish" formatted="false">Finish example</string>
+    <string name="journey_demoBack" formatted="false">Back</string>
+    <string name="journey_demoNotice" formatted="false">What to notice</string>
+    <string name="journey_demoTip1" formatted="false">Home is set to Singapore. Musafir mode is on, so the app watches for a border or a long trip.</string>
+    <string name="journey_demoTip2" formatted="false">You crossed a border, so the Welcome alert reached you and your times now follow Johor Bahru. It is close to home, so there is no shortening or joining yet.</string>
+    <string name="journey_demoTip3" formatted="false">Kuala Lumpur is far enough from home, so each prayer shows what to shorten and what you may join. The day you arrive and the day you leave are not counted. Follow your local religious authority.</string>
+    <string name="journey_demoAlertZohor" formatted="false">Zohor begins at 1.13 pm. Traveller, you may shorten to 2 rakaat and join with Asar.</string>
+    <string name="journey_demoAlertAsar" formatted="false">Asar begins at 4.35 pm. If you joined it with Zohor, you are done.</string>
+    <string name="journey_demoTip4" formatted="false">The only change is one short line on Zohor, Asar and Isyak alerts while you are a traveller. Subuh and Maghrib stay the same.</string>
+    <string name="journey_demoTrackerLine" formatted="false">Pray Zohor and Asar together at 1.20 pm. Tick both, and both count as on time.</string>
+    <string name="journey_demoTip5" formatted="false">Joining is allowed for a traveller, so it is never shown as made up or missed.</string>
+    <string name="flight_open" formatted="false">Plan my flight prayers</string>
+    <string name="flight_openSub" formatted="false">Type your flight and see each prayer before, in the air and after landing</string>
+    <string name="flight_title" formatted="false">Flight prayers</string>
+    <string name="flight_from" formatted="false">From</string>
+    <string name="flight_to" formatted="false">To</string>
+    <string name="flight_searchHint" formatted="false">Search the city where you land</string>
+    <string name="flight_chooseTo" formatted="false">Where you land</string>
+    <string name="flight_leaves" formatted="false">Take off</string>
+    <string name="flight_arrives" formatted="false">Landing</string>
+    <string name="flight_privacy" formatted="false">Typed here only. Nothing is saved or sent.</string>
+    <string name="flight_show" formatted="false">Show my prayers</string>
+    <string name="flight_planTitle" formatted="false">Your prayers for this flight</string>
+    <string name="flight_beforeOrAir" formatted="false">Open before take off. Pray at the airport or on board.</string>
+    <string name="flight_inTheAir" formatted="false">Falls during the flight. Pray on board.</string>
+    <string name="flight_airOrLanding" formatted="false">Opens on board and is still open after you land. Pray on board or after landing.</string>
+    <string name="flight_afterLanding" formatted="false">Opens after you land. Pray at your destination.</string>
+    <string name="flight_onPlaneHelp" formatted="false">On board, most people pray at their seat, seated, facing the front so they do not disturb others. Face the Qibla as best you can. If the flight has a prayer room, you may use it to pray standing. Follow your local religious authority.</string>
+    <string name="flight_windowAt" formatted="false">{start} to {end} in {city}</string>
+    <string name="flight_changeTimes" formatted="false">Change flight</string>
+    <string name="flight_badTimes" formatted="false">Landing must be after take off.</string>
+    <string name="flight_empty" formatted="false">No prayer falls in this flight.</string>
+    <string name="flight_qiblaOpen" formatted="false">Qibla on the plane</string>
+    <string name="flight_qiblaTitle" formatted="false">Qibla on the plane</string>
+    <string name="flight_qiblaClock" formatted="false">Qibla is at {hour} o\'clock</string>
+    <string name="flight_qiblaFront" formatted="false">12 o\'clock is the front of the plane. 3 is your right, 9 is your left and 6 is behind you.</string>
+    <string name="flight_qiblaEstimate" formatted="false">Estimated from your flight times. It is not a compass. Planes turn, so check again later.</string>
+    <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
+    <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
+    <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
 </resources>

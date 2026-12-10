@@ -142,11 +142,11 @@ fun FalakScreen(state: AppState, open: (FalakTool) -> Unit) {
             when (part) {
                 FalakPart.SKY -> {
                     SkySliderCard(state, place, now)
-                    ToolRows(state, place, now, full = false, open = open)
+                    ToolsLink { part = FalakPart.NOW }
                 }
                 FalakPart.THEN -> ThenStory(state)
                 FalakPart.NOW -> {
-                    ToolRows(state, place, now, full = true, open = open)
+                    ToolRows(state, place, now, open = open)
                     SunSafetyCard()
                 }
                 FalakPart.WHY -> WhyItHelps()
@@ -162,7 +162,7 @@ fun FalakScreen(state: AppState, open: (FalakTool) -> Unit) {
 private fun PartPicker(selected: FalakPart, onPick: (FalakPart) -> Unit) {
     val look = LocalLook.current
     val labels = listOf(FalakPart.SKY to tr(R.string.falak_tabSky), FalakPart.THEN to tr(R.string.falak_tabThen),
-        FalakPart.NOW to tr(R.string.falak_tabNow), FalakPart.WHY to tr(R.string.falak_tabWhy))
+        FalakPart.NOW to tr(R.string.falak_tabTools), FalakPart.WHY to tr(R.string.falak_tabWhy))
     val outer = RoundedCornerShape(if (look.bands) 0.dp else 10.dp)
     val inner = RoundedCornerShape(if (look.bands) 0.dp else 8.dp)
     val on = if (look.dark) look.c.card else Color.White
@@ -182,8 +182,19 @@ private fun PartPicker(selected: FalakPart, onPick: (FalakPart) -> Unit) {
     }
 }
 
+/** The Sky tab keeps only the sun slider. One line leads on to the tools. */
 @Composable
-private fun ToolRows(state: AppState, place: Place, now: Instant, full: Boolean, open: (FalakTool) -> Unit) {
+private fun ToolsLink(onClick: () -> Unit) {
+    val look = LocalLook.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+        Text(tr(R.string.falak_openTools), style = lookText(16.sp, FontWeight.SemiBold), color = look.c.accentText)
+    }
+}
+
+/** Tools in three named groups: your shadow, the qibla, and checking and learning. */
+@Composable
+private fun ToolRows(state: AppState, place: Place, now: Instant, open: (FalakTool) -> Unit) {
     val look = LocalLook.current
     val r = state.resolver
     val d = now.atZone(r.zone).toLocalDate()
@@ -197,29 +208,43 @@ private fun ToolRows(state: AppState, place: Place, now: Instant, full: Boolean,
         later != null -> tr(R.string.falak_qiblaSunNext, "date" to DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH).format(later.time.atZone(r.zone)))
         else -> tr(R.string.falak_qiblaSunNone)
     }
-    val rows = mutableListOf<ToolRowData>()
-    rows += ToolRowData("footprints", tr(R.string.falak_stepsTitle), tr(R.string.falak_stepsSub, "name" to asr),
-        Falak.stepsText(Falak.asrSteps(plan, r.asrSchool))) { open(FalakTool.STEPS) }
-    rows += ToolRowData("camera", tr(R.string.falak_cameraTitle), tr(R.string.falak_cameraTitleSub)) { open(FalakTool.SHADOW_CAMERA) }
-    rows += ToolRowData("compass", tr(R.string.falak_qiblaSunTitle), qiblaLine) { open(FalakTool.EXPERT) }
-    if (full) {
-        val qd = Falak.nextQiblaDay(now)
-        rows += ToolRowData("sun", tr(R.string.falak_sunOverKaaba),
-            "${DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH).format(qd.atZone(r.zone))} · ${r.formatted(qd)}") { open(FalakTool.EXPERT) }
+    val shadow = listOf(
+        ToolRowData("footprints", tr(R.string.falak_stepsTitle), tr(R.string.falak_stepsSub, "name" to asr),
+            Falak.stepsText(Falak.asrSteps(plan, r.asrSchool))) { open(FalakTool.STEPS) },
+        ToolRowData("camera", tr(R.string.falak_measureShadow), tr(R.string.falak_measureShadowSub)) { open(FalakTool.SHADOW_CAMERA) },
+    )
+    val qd = Falak.nextQiblaDay(now)
+    val qibla = listOf(
+        ToolRowData("compass", tr(R.string.falak_qiblaSunTitle), qiblaLine) { open(FalakTool.EXPERT) },
+        ToolRowData("sun", tr(R.string.falak_qiblaDay),
+            "${DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH).format(qd.atZone(r.zone))} · ${r.formatted(qd)}") { open(FalakTool.EXPERT) },
+        ToolRowData("scanEye", tr(R.string.falak_qiblaFloor), tr(R.string.falak_qiblaFloorSub)) { open(FalakTool.CAMERA) },
+    )
+    val check = buildList {
         r.day(now)?.let { official ->
-            rows += ToolRowData("moonStar", tr(R.string.falak_skyTonight),
-                tr(R.string.falak_skyTonightSub, "name" to Prayer.MAGHRIB.name(r.naming), "time" to r.formatted(official.time(Prayer.MAGHRIB)))) { open(FalakTool.EXPERT) }
+            add(ToolRowData("moonStar", tr(R.string.falak_skyTonight),
+                tr(R.string.falak_skyTonightSub, "name" to Prayer.MAGHRIB.name(r.naming), "time" to r.formatted(official.time(Prayer.MAGHRIB)))) { open(FalakTool.EXPERT) })
         }
-        rows += ToolRowData("scanEye", tr(R.string.falak_camera), tr(R.string.falak_cameraSub)) { open(FalakTool.CAMERA) }
-        rows += ToolRowData("level", tr(R.string.falak_level), tr(R.string.falak_levelSub)) { open(FalakTool.LEVEL) }
-        rows += ToolRowData("ruler", tr(R.string.falak_expert), tr(R.string.falak_expertSub)) { open(FalakTool.EXPERT) }
+        add(ToolRowData("level", tr(R.string.falak_spiritLevel), tr(R.string.falak_levelSub)) { open(FalakTool.LEVEL) })
+        add(ToolRowData("ruler", tr(R.string.falak_fullDetails), tr(R.string.falak_fullDetailsSub)) { open(FalakTool.EXPERT) })
     }
-    // Colour Bands: each tool a full width band (deeper band tones, so white words pass 4.5:1).
-    val group = if (look.bands) Modifier.wideBy(Dims.gutter) else Modifier.fillMaxWidth().lookCard(look)
-    Column(group) {
-        rows.forEachIndexed { i, row ->
-            if (i > 0 && !look.bands) Box(Modifier.fillMaxWidth().height(1.dp).background(look.c.sep))
-            ToolRow(row, if (look.bands) ToolBands[i % ToolBands.size] else null)
+    val groups = listOf(tr(R.string.falak_groupShadow) to shadow, tr(R.string.falak_groupQibla) to qibla, tr(R.string.falak_groupCheck) to check)
+    var index = 0
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        groups.forEach { (heading, rows) ->
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(heading.uppercase(), style = lookText(13.sp, FontWeight.SemiBold), color = look.c.tx2,
+                    modifier = Modifier.padding(horizontal = if (look.bands) 24.dp else 6.dp).semantics { markHeading() })
+                // Colour Bands: each tool a full width band (deeper band tones, so white words pass 4.5:1).
+                val group = if (look.bands) Modifier.wideBy(Dims.gutter) else Modifier.fillMaxWidth().lookCard(look)
+                Column(group) {
+                    rows.forEachIndexed { i, row ->
+                        if (i > 0 && !look.bands) Box(Modifier.fillMaxWidth().height(1.dp).background(look.c.sep))
+                        ToolRow(row, if (look.bands) ToolBands[index % ToolBands.size] else null)
+                        index++
+                    }
+                }
+            }
         }
     }
 }
@@ -271,19 +296,27 @@ fun FalakExpertContent(state: AppState) {
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Dims.gutter).padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(tr(R.string.falak_expert), style = Txt.headline, color = Palette.primary)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Chip(tr(R.string.falak_grade), Icons.Filled.WbSunny)
-            Chip(tr(R.string.falak_pendingReview), Icons.Filled.HourglassEmpty)
-        }
+        Text(tr(R.string.falak_fullDetails), style = Txt.headline, color = Palette.primary)
+        Text(tr(R.string.falak_learnOnly), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.85f))
         SunSafetyCard()
+        ExpertHeading(tr(R.string.falak_sectionSun))
         ShadowCompassCard(place, now)
+        ExpertHeading(tr(R.string.falak_groupQibla))
         QiblaDayCard(state, place, now)
         RashdulCard(state, place, now)
+        ExpertHeading(tr(R.string.falak_sectionTimes))
         ShadowStickCard(state, place)
+        ExpertHeading(tr(R.string.falak_skySigns))
         SkySignsCard(state, now)
         Text(Falak.REVIEW_NOTE, style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
     }
+}
+
+/** A small heading above a group of cards on the Full details page. */
+@Composable
+private fun ExpertHeading(text: String) {
+    Text(text.uppercase(), style = Txt.footnote.copy(fontWeight = FontWeight.SemiBold), color = Palette.primary.copy(alpha = 0.75f),
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp).semantics { markHeading() })
 }
 
 @Composable

@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.alarms
 
+import com.prayertimesasia.core.restQuietAt
 import com.prayertimesasia.core.EndReminder
 import com.prayertimesasia.core.azanPlays
 import com.prayertimesasia.core.AwayReminder
@@ -57,11 +58,12 @@ object AlarmScheduler {
         val p = r.prefs
         val here = if (place.isInAsia) "${place.name} ${place.profile.flag}" else place.name
         val out = mutableListOf<Alert>()
+        val quiet = p.restQuietAt(r.trackerToday(now))
         val nudges = p.trackerEnabled && p.windowNudge && p.trackerPausedSince == null
         for (offset in -1..2) {
             val day = r.day(now, offset) ?: continue
             val key = "${day.year}-${day.month}-${day.day}"
-            val endOn = p.endMinutes.values.any { it > 0 }
+            val endOn = !quiet && p.endMinutes.values.any { it > 0 }
             if (nudges || endOn) {
                 r.day(now, offset + 1)?.let { next ->
                     for (w in PrayerWindow.windowsOf(day, next)) {
@@ -91,7 +93,7 @@ object AlarmScheduler {
                 }
             }
             if (offset < 0) continue
-            val jumuah = p.jumuahReminderMinutes
+            val jumuah = if (quiet) 0 else p.jumuahReminderMinutes
             // Rung as an alarm instead (wakeUps) when Ring as an alarm is on.
             if (jumuah > 0 && !p.jumuahLeaveAlarm && r.isFriday(day.time(Prayer.DHUHR))) {
                 val j = r.jumuahStart(day)
@@ -103,7 +105,7 @@ object AlarmScheduler {
             val atHome = p.reminderMinutesBefore
             val away = AwayReminder.isAway(p.home, p.homeConfirmed, place)
             val anyEarly = atHome > 0 || (away && p.awayReminder && p.awayMinutes.values.any { it > 0 })
-            if (p.notificationsEnabled || anyEarly) {
+            if (!quiet && (p.notificationsEnabled || anyEarly)) {
                 for (prayer in Prayer.all.filter { it in p.notifyPrayers }) {
                     val time = day.time(prayer)
                     val name = r.prayerName(prayer, time)
@@ -146,7 +148,7 @@ object AlarmScheduler {
                         silent = r.isSilent(time, prayer))
                 }
             }
-            out += ramadanAlerts(r, day, key, here, maghribAlertOn = p.notificationsEnabled && Prayer.MAGHRIB in p.notifyPrayers)
+            if (!quiet) out += ramadanAlerts(r, day, key, here, maghribAlertOn = p.notificationsEnabled && Prayer.MAGHRIB in p.notifyPrayers)
             out += wakeUps(r, day, key, place.name)
         }
         // Widgets move on at each prayer even with alerts off.

@@ -52,17 +52,23 @@ struct PlacesView: View {
     /// What the picked place is for: where to show times, or where home is.
     enum Purpose { case location, home }
     var purpose: Purpose = .location
+    /// When set, the picked place goes here and nothing else changes (the flight planner's destination).
+    var onPick: ((Place) -> Void)? = nil
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var search = PlaceSearch()
     @State private var resolving = false
+    @State private var pickingHome = false
+    @State private var showPlan = false
 
     var body: some View {
         @Bindable var search = search
         NavigationStack {
             List {
-                if search.query.isEmpty, purpose == .home {
+                if search.query.isEmpty, onPick != nil {
+                    Section { Text(W("flight.searchHint")).font(.footnote).foregroundStyle(.secondary) }
+                } else if search.query.isEmpty, purpose == .home {
                     homeSuggestions
                 } else if search.query.isEmpty {
                     Section {
@@ -78,23 +84,25 @@ struct PlacesView: View {
                             } icon: { Image(systemName: "location.fill") }
                         }
                         .badge(model.prefs.useGPS ? Text(W("common.on")) : nil)
-                    }
-                    if !model.location.isDenied {
-                        Section {
+                        // Checking the location again belongs with the current location, not with the nearest cities.
+                        if !model.location.isDenied {
                             Button { model.recheckLocation() } label: {
                                 Label(W("places.checkAgain"), systemImage: "arrow.clockwise")
                                     .frame(minHeight: 44, alignment: .leading)
                             }
-                            if let here = model.gpsPlace {
-                                ForEach(Array(NearbyCities.nearest(to: here).enumerated()), id: \.offset) { _, item in
-                                    Button { pick(item.place) } label: {
-                                        HStack {
-                                            placeRow(item.place)
-                                            Text(W("places.kmAway", ["km": max(1, Int(item.km.rounded()))]))
-                                                .font(.caption).foregroundStyle(.secondary)
-                                        }
-                                        .frame(minHeight: 44)
+                        }
+                    }
+                    homeAndTravel
+                    if !model.location.isDenied, let here = model.gpsPlace {
+                        Section {
+                            ForEach(Array(NearbyCities.nearest(to: here).enumerated()), id: \.offset) { _, item in
+                                Button { pick(item.place) } label: {
+                                    HStack {
+                                        placeRow(item.place)
+                                        Text(W("places.kmAway", ["km": max(1, Int(item.km.rounded()))]))
+                                            .font(.caption).foregroundStyle(.secondary)
                                     }
+                                    .frame(minHeight: 44)
                                 }
                             }
                         } header: {
@@ -141,13 +149,71 @@ struct PlacesView: View {
             }
             .tint(.primary)
             .overlay { if resolving { ProgressView() } }
+            .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
+            .sheet(isPresented: $showPlan) { JourneyView() }
             .searchable(text: $search.query, placement: .navigationBarDrawer(displayMode: .always), prompt: W("phone.cityOrPlace"))
             .onChange(of: search.query) { search.update() }
-            .navigationTitle(purpose == .home ? W("places.whereHome") : W("settings.location"))
+            .navigationTitle(onPick != nil ? W("flight.to") : (purpose == .home ? W("places.whereHome") : W("settings.location")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
             }
+        }
+    }
+
+    /// Home and Musafir mode, right here in the Location sheet so they are not buried in Settings.
+    @ViewBuilder
+    private var homeAndTravel: some View {
+        let home = model.prefs.home
+        Section {
+            HStack(spacing: 12) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("journey.home"))
+                        Text(home.map { "\($0.profile.flag) \($0.name)" } ?? W("settings.notSet"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: { Image(systemName: "house.fill") }
+                Spacer(minLength: 8)
+                Button { pickingHome = true } label: {
+                    Text(home == nil ? W("journey.setHomeButton") : W("journey.changeHome")).font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .frame(minHeight: 44)
+            }
+            if home != nil, !model.prefs.homeConfirmed {
+                HomeQuestionCard()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            }
+            Toggle(isOn: Binding(get: { model.prefs.musafirEnabled }, set: { model.prefs.musafirEnabled = $0 })) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("settings.musafirMode"))
+                        Text(W("settings.musafirModeSub")).font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: { Image("Tab-journey").resizable().scaledToFit().frame(width: 20, height: 20) }
+            }
+            .disabled(home == nil)
+            .frame(minHeight: 44)
+            if home == nil {
+                Text(W("home.needHome")).font(.footnote).foregroundStyle(.secondary)
+            } else if let status = model.musafirStatus, let check = Musafir.distanceCheck(for: status, rules: model.musafirRules) {
+                Text(check.text).font(.footnote).foregroundStyle(.secondary)
+            }
+            if home != nil {
+                Button { showPlan = true } label: {
+                    HStack {
+                        Label(W("settings.myJourneys"), systemImage: "clock")
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .frame(minHeight: 44)
+                }
+            }
+            FollowTravelRows()
+        } header: {
+            Text(W("home.homeAndTravel"))
         }
     }
 
@@ -198,6 +264,7 @@ struct PlacesView: View {
     }
 
     private func pick(_ place: Place) {
+        if let onPick { onPick(place); dismiss(); return }
         switch purpose {
         case .location: model.choose(manual: place)
         case .home: model.setHome(place)

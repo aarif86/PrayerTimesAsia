@@ -21,7 +21,8 @@ def main():
     import jwt
     token = jwt.encode({'iss': os.environ['APNS_TEAM_ID'], 'iat': int(time.time())}, os.environ['APNS_KEY_P8'],
                        algorithm='ES256', headers={'kid': os.environ['APNS_KEY_ID']})
-    host = 'https://api-manage-broadcast.push.apple.com:2195'
+    # Production management port is 2196 (sandbox is 2195), per Apple docs.
+    host = 'https://api-manage-broadcast.push.apple.com:2196'
     with httpx.Client(http2=True, timeout=30) as c:
         for name in sys.argv[1:]:
             r = c.post(f'{host}/1/apps/{BUNDLE}/channels', headers={'authorization': f'bearer {token}'},

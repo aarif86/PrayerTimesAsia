@@ -78,14 +78,15 @@ class Resolver(
 
     fun daysHere(now: Instant): Int {
         val arrived = prefs.arrivedAt ?: return 0
-        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone), now.atZone(systemZone)).toInt())
+        // Calendar days, so the day you arrive is day 0 and does not count.
+        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone).toLocalDate(), now.atZone(systemZone).toLocalDate()).toInt())
     }
 
     /** Null until home is set and confirmed, so a guessed home never says "traveller" or "home" by mistake. */
     fun musafirStatus(now: Instant): Musafir.Status? {
         val place = activePlace ?: return null
         if (!prefs.homeConfirmed) return null
-        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules)
+        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules, prefs.stayLonger)
     }
 
     /** The official table that applies here (MUIS / JAKIM / Kemenag), if any. */

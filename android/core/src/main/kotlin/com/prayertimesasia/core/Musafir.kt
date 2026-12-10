@@ -35,17 +35,22 @@ object Musafir {
             }
     }
 
-    /** [daysHere] counts full days since arriving at the current destination. */
-    fun status(home: Coordinates?, current: Coordinates, daysHere: Int, rules: Rules): Status? {
+    /**
+     * [daysHere] counts calendar days since arriving. Day 0 is the day you arrive and does not count.
+     * Days 1 to maxStayDays are the full days of the stay. The day you leave does not count either, so the
+     * concession still holds on day maxStayDays + 1 (5 calendar days in all in the Shafi'i school).
+     * [stayLonger] is the traveller saying they will stay longer, which ends the concession at once.
+     */
+    fun status(home: Coordinates?, current: Coordinates, daysHere: Int, rules: Rules, stayLonger: Boolean = false): Status? {
         if (home == null) return null
         val km = Geo.distanceKm(home, current)
         if (km < 2) return Status.Home
         if (km < rules.thresholdKm) return Status.Nearby(km)
-        if (daysHere > rules.maxStayDays) return Status.Settled(km, daysHere)
+        if (stayLonger || daysHere > rules.maxStayDays + 1) return Status.Settled(km, daysHere)
         return Status.Traveller(km)
     }
 
-    fun guidance(status: Status, rules: Rules, naming: NamingStyle): Pair<String, String> {
+    fun guidance(status: Status, rules: Rules, naming: NamingStyle, stayLonger: Boolean = false): Pair<String, String> {
         val km = rules.thresholdKm.toInt()
         return when (status) {
             Status.Home -> "You're home" to "Pray in full. Travel concessions apply once you journey at least $km km."
@@ -56,7 +61,9 @@ object Musafir {
                 } else {
                     "You are a musafir" to "You may shorten (qasr) your prayers. In the Hanafi school prayers are not joined outside Hajj. Here is what changes for each one."
                 }
-            is Status.Settled -> "Settled here" to
+            is Status.Settled -> "Settled here" to if (stayLonger)
+                "You said you will stay more than ${rules.maxStayDays} days, so pray in full. You can change this any time."
+            else
                 "You've been here ${status.days} days. Staying longer than ${rules.maxStayDays} days ends the travel concession, so pray in full."
         }
     }
@@ -89,6 +96,9 @@ object Musafir {
             PlanRow(Prayer.ISHA, n[Prayer.ISHA]!!, "2 rakaat", shortened, join(Prayer.ISHA)),
         )
     }
+
+    /** The last day the concession can hold: the day after the last full day, when you may be leaving. */
+    fun lastDay(arrivedAt: java.time.LocalDate, rules: Rules): java.time.LocalDate = arrivedAt.plusDays(rules.maxStayDays + 1L)
 
     /** Plain words on how the chosen travel distance decides the result, so switching 81 km and 89 km visibly does something. */
     fun distanceCheck(status: Status, rules: Rules): Pair<Boolean, String>? {

@@ -74,6 +74,7 @@ import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.data.Http
 import com.prayertimesasia.app.data.MasjidListStore
+import com.prayertimesasia.app.ui.components.lookCard
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.LineIcons
 import com.prayertimesasia.app.ui.components.tr
@@ -440,8 +441,17 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
             }
             Column(Modifier.padding(horizontal = Dims.gutter)) {
                 if (singapore && !friday && here != null) FridayCard(look, here, false, mode, h24, dhuhr, focus)
+                if (mine == null && here != null) {
+                    // A masjid with a Prayer Times Asia screen: this is where its iqamah times come from.
+                    Column(Modifier.fillMaxWidth().padding(top = 14.dp).lookCard(look).padding(14.dp)) {
+                        Text(tr(R.string.myMasjid_title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.tx)
+                        Text(tr(R.string.phone_masjid_scanQr), fontSize = 13.sp, lineHeight = 18.sp, color = c.tx2, modifier = Modifier.padding(top = 4.dp))
+                    }
+                }
                 if (here != null) {
-                    val tell = tr(R.string.masjid_tellMap)
+                    Text(tr(R.string.masjid_helpMap).uppercase(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = c.tx2,
+                        modifier = Modifier.padding(top = 18.dp).semantics { heading() })
+                    val tell = tr(R.string.masjid_fixMap)
                     val credit = tr(R.string.masjid_mapCredit, "link" to "\u0000")
                     val (before, after) = credit.split("\u0000").let { it[0] to it.getOrElse(1) { "" } }
                     Text(buildAnnotatedString {
@@ -452,7 +462,6 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
                         modifier = Modifier.padding(top = 14.dp).clickable(onClickLabel = tell) { open(context, MasjidExtras.reportUrl(here)) })
                     SuggestButton(look) { suggesting = true }
                 }
-                if (mine == null) Text(tr(R.string.myMasjid_scanHelp), fontSize = 13.sp, color = c.tx2, modifier = Modifier.padding(top = 14.dp))
             }
         }
     }
@@ -478,7 +487,7 @@ private fun TitleBar(look: Look, canRefresh: Boolean, onRefresh: () -> Unit, ope
         }
         Text(tr(R.string.masjid_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() })
-        val about = tr(R.string.masjid_about)
+        val about = tr(R.string.masjid_ourStory)
         Box(Modifier.align(Alignment.CenterEnd).size(48.dp).clip(CircleShape).clickable(onClickLabel = about, onClick = openAbout)
             .semantics { contentDescription = about; role = Role.Button },
             contentAlignment = Alignment.Center) {

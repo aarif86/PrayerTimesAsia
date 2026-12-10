@@ -8,14 +8,21 @@ struct SettingsView: View {
     @AppStorage("macSidebarRight") private var sidebarRight = false
     @Environment(AppModel.self) private var model
     @State private var showReview = false
-    @State private var showNote = false
-    @State private var showProblem = false
+    @State private var searchText = ""
+    @State private var searching = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.look) private var look
     /// A main tab (no Done button) rather than a sheet.
     var isTab = false
     /// Every half hour of the day, in minutes past midnight.
     static let halfHours = Array(stride(from: 0, to: 1440, by: 30))
+
+    @State private var showRamadanPage = false
+
+    private var ramadanRow: some View {
+        SettingsRow(W("alerts.dayRamadan"), icon: "moon.stars.fill", slot: 0, color: Brand.duskIndigo,
+                    value: model.prefs.seasonPreview == .off ? W("settings.ramadanStarts") : W("settings.pretendOn"))
+    }
 
     /// "2 notify, 1 alarm", or "Nothing is on".
     private var alertsCount: String {
@@ -62,9 +69,13 @@ struct SettingsView: View {
                         }
                     }
                     .foregroundStyle(.primary)
-                    NavigationLink { OwnAzanView() } label: {
-                        SettingsRow(W("phone.azan.own"), icon: "music.note", color: .teal, value: OwnAzan.isSet ? W("common.on") : W("common.off"))
+                    NavigationLink { FunRemindersPage() } label: {
+                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
                     }
+                } header: {
+                    Text(W("settings.groupPrayer"))
+                } footer: {
+                    Text(W("settings.footPrayer"))
                 }
                 .lookRows(look)
 
@@ -85,13 +96,26 @@ struct SettingsView: View {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
                                     value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
                     }
+                } header: {
+                    Text(W("settings.groupTextLang"))
+                } footer: {
+                    Text(W("settings.footTextLang"))
                 }
                 .lookRows(look)
 
                 Section {
-                    NavigationLink { RamadanSettingsPage() } label: {
-                        SettingsRow(W("alerts.dayRamadan"), icon: "moon.stars.fill", slot: 0, color: Brand.duskIndigo,
-                                    value: model.prefs.seasonPreview == .off ? W("settings.ramadanStarts") : W("settings.pretendOn"))
+                    // One door, not two: the row opens the Ramadan page itself. The extra page only exists for
+                    // tester builds, which have the pretend date switch.
+                    if SettingsLinks.isTesterBuild || model.prefs.seasonPreview != .off {
+                        NavigationLink { RamadanSettingsPage() } label: { ramadanRow }
+                    } else {
+                        Button { showRamadanPage = true } label: {
+                            HStack {
+                                ramadanRow
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
+                        }
+                        .foregroundStyle(.primary)
                     }
                     NavigationLink { TrackerPage() } label: {
                         SettingsRow(W("settings.trackerOn"), icon: "checkmark.circle.fill", slot: 1, color: .green, value: model.prefs.trackerEnabled ? W("common.on") : W("common.off"))
@@ -100,9 +124,10 @@ struct SettingsView: View {
                         SettingsRow(W("hadith.title"), icon: "book.fill", slot: 2, color: .brown,
                                     value: model.prefs.showHadith || model.prefs.hadithInAlerts ? W("common.on") : W("common.off"))
                     }
-                    NavigationLink { FunRemindersPage() } label: {
-                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: .orange, value: funModeName(model.prefs.funReminders))
-                    }
+                } header: {
+                    Text(W("settings.groupWorship"))
+                } footer: {
+                    Text(W("settings.footWorship"))
                 }
                 .lookRows(look)
 
@@ -111,22 +136,24 @@ struct SettingsView: View {
                         SettingsRow(W("settings.movePhone"), icon: "arrow.left.arrow.right", slot: 3, color: .cyan)
                     }
                     NavigationLink { PrivacyPage() } label: {
-                        SettingsRow(W("settings.privacy"), icon: "hand.raised.fill", slot: 4, color: .blue)
+                        SettingsRow(W("settings.privacyStored"), icon: "hand.raised.fill", slot: 4, color: .blue)
                     }
-                    NavigationLink { HelpPage() } label: {
-                        SettingsRow(W("settings.help"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
-                    }
+                } header: {
+                    Text(W("settings.groupData"))
+                } footer: {
+                    Text(W("settings.footData"))
                 }
                 .lookRows(look)
 
                 Section {
-                    HelpFixRows()
-                    Button { showProblem = true } label: {
-                        SettingsRow(W("settings.reportProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                    NavigationLink { HelpPage() } label: {
+                        SettingsRow(W("settings.helpQuestions"), icon: "questionmark.circle.fill", slot: 5, color: .orange)
                     }
-                    .foregroundStyle(.primary)
+                    NavigationLink { NoteOrProblemPage() } label: {
+                        SettingsRow(W("settings.sendNoteProblem"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                    }
                 } header: {
-                    Text(W("settings.helpFix"))
+                    Text(W("settings.help"))
                 } footer: {
                     Text(W("helpfix.footer"))
                 }
@@ -142,10 +169,6 @@ struct SettingsView: View {
                         SettingsRow(W("settings.rateApp"), icon: "star.fill", slot: 1, color: .yellow)
                     }
                     .foregroundStyle(.primary)
-                    Button { showNote = true } label: {
-                        SettingsRow(W("settings.sendUsNote"), icon: "envelope.fill", slot: 2, color: .blue)
-                    }
-                    .foregroundStyle(.primary)
                     NavigationLink { PicksPage() } label: {
                         SettingsRow(picksName, icon: "gift.fill", slot: 3, color: .pink, value: model.prefs.showOffers ? W("common.on") : W("common.off"))
                     }
@@ -153,6 +176,8 @@ struct SettingsView: View {
                         SettingsRow(W("settings.aboutCredits"), icon: "info.circle.fill", slot: 4, color: .gray)
                     }
                     .id("makers")
+                } header: {
+                    Text(W("settings.groupShareAbout"))
                 } footer: {
                     Text(W("settings.versionN", ["v": Bundle.main.appVersion]))
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -168,9 +193,12 @@ struct SettingsView: View {
             }
             }
             .settingsPage(W("tab.settings"), inline: false)
+            .searchable(text: $searchText, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: W("search.settings"))
+            .overlay {
+                if searching { SettingsSearchResults(query: searchText) { searchText = $0 } }
+            }
             .sheet(isPresented: $showReview) { ReviewView() }
-            .sheet(isPresented: $showNote) { NoteView() }
-            .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
+            .sheet(isPresented: $showRamadanPage) { RamadanView() }
             .toolbar {
                 if !isTab { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
             }
@@ -417,10 +445,11 @@ private struct LocationPage: View {
                         Label(W("settings.myJourneys"), image: "Tab-journey")
                     }
                 }
+                FollowTravelRows()
             } header: {
                 Text(W("settings.travel"))
             } footer: {
-                Text(W("settings.travelAsk"))
+                Text(W("settings.travelAsk") + " " + W("travel.followRecommend"))
             }
         }
         .settingsPage(W("settings.location"))
@@ -432,6 +461,7 @@ private struct LocationPage: View {
 
 private struct PrayerTimesPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var downloading = false
     @State private var showTimeNote = false
 
@@ -451,6 +481,8 @@ private struct PrayerTimesPage: View {
                     .disabled(downloading)
                 }
                 NavigationLink(W("settings.howAccurate")) { AccuracyPage() }
+            } header: {
+                Text(W("settings.groupSource"))
             } footer: {
                 Text(W("phone.settings.followAuthority", ["source": model.sourceShort]))
             }
@@ -502,7 +534,7 @@ private struct PrayerTimesPage: View {
                     }
                 }
             } header: {
-                Text(W("settings.calculation"))
+                Text(W("settings.groupWorkedOut"))
             } footer: {
                 Text(CalculationMethod.customAngles(id: model.prefs.methodOverrideID) != nil ? W("settings.customFoot") : W("settings.calcFootShort"))
             }
@@ -531,26 +563,29 @@ private struct PrayerTimesPage: View {
             }
 
             Section {
-                Stepper(value: $model.prefs.hijriAdjustment, in: -2...2) {
-                    LabeledContent(W("settings.hijriDate"),
-                                   value: model.prefs.hijriAdjustment == 0 ? W("settings.sameDay") : String(format: "%+d day", model.prefs.hijriAdjustment))
+                HStack {
+                    Text(W("settings.hijriDate"))
+                    Spacer()
+                    Text(model.prefs.hijriAdjustment == 0 ? W("settings.sameDay") : String(format: "%+d day", model.prefs.hijriAdjustment))
+                        .foregroundStyle(.secondary)
+                    // Plain light buttons so the control follows every look and both modes.
+                    Button { model.prefs.hijriAdjustment = max(-2, model.prefs.hijriAdjustment - 1) } label: {
+                        Image(systemName: "minus").frame(width: 28, height: 28)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.prefs.hijriAdjustment <= -2)
+                    .accessibilityLabel(W("settings.hijriDate") + " -1")
+                    Button { model.prefs.hijriAdjustment = min(2, model.prefs.hijriAdjustment + 1) } label: {
+                        Image(systemName: "plus").frame(width: 28, height: 28)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.prefs.hijriAdjustment >= 2)
+                    .accessibilityLabel(W("settings.hijriDate") + " +1")
                 }
             } header: {
                 Text(W("settings.dates"))
             } footer: {
                 Text(W("settings.hijriFoot"))
-            }
-
-            Section {
-                Toggle(W("settings.showSunnah"), isOn: $model.prefs.showSunnah)
-            } footer: {
-                Text(W("settings.showSunnahSub"))
-            }
-
-            Section {
-                Button { showTimeNote = true } label: {
-                    Label(W("settings.timeWrong"), systemImage: "clock")
-                }
             }
 
             Section {
@@ -572,6 +607,20 @@ private struct PrayerTimesPage: View {
                 }
             } header: {
                 Text(W("settings.addToCalendar"))
+            }
+
+            Section {
+                Button { showTimeNote = true } label: {
+                    Label(W("settings.timeWrong"), systemImage: "clock")
+                }
+                Button {
+                    model.usageAction("tapVerify")
+                    openURL(SettingsLinks.verify)
+                } label: {
+                    Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
+                }
+            } header: {
+                Text(W("settings.somethingWrong"))
             }
         }
         .settingsPage(W("today.title"))
@@ -620,7 +669,19 @@ private struct LookPage: View {
         Form {
             Section {
                 Toggle(W("settings.biggerText"), isOn: $model.prefs.largeText)
+            } header: {
+                Text(W("settings.groupText"))
+            }
+            Section {
                 Toggle(W("settings.hour24"), isOn: $model.prefs.use24Hour)
+            } header: {
+                Text(W("settings.groupTime"))
+            }
+            Section {
+                Toggle(isOn: $model.prefs.showSunnah) {
+                    Text(W("settings.showSunnah"))
+                    Text(W("settings.showSunnahSub"))
+                }
                 Toggle(isOn: $model.prefs.showOpening) {
                     Text(W("settings.openingDial"))
                     Text(W("settings.openingDialSub"))
@@ -629,6 +690,8 @@ private struct LookPage: View {
                     Text(W("settings.surprises"))
                     Text(W("settings.surprisesSub"))
                 }
+            } header: {
+                Text(W("settings.groupOnScreen"))
             } footer: {
                 Text(W("settings.lookTip"))
             }
@@ -680,40 +743,47 @@ private struct LanguagePage: View {
 
 // MARK: - Home and Lock Screen
 
-private struct LockScreenPage: View {
+/// "Follow me when I travel": the switch, the "choose Always" help and the plain notice shown before
+/// iOS asks for Always location. It lives on the Location page, next to Musafir mode.
+struct FollowTravelRows: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     /// Plain notice shown before iOS asks for "Always" location.
     @State private var showTravelNotice = false
 
     var body: some View {
-        @Bindable var model = model
         let followBinding = Binding<Bool>(
             get: { model.prefs.followTravel },
             set: { on in
                 if on && !model.location.hasAlways { showTravelNotice = true } else { model.prefs.followTravel = on }
             })
+        Group {
+            Toggle(isOn: followBinding) {
+                Text(W("travel.followTitle"))
+                Text(W("travel.followSub"))
+            }
+            if model.prefs.followTravel && !model.location.hasAlways {
+                Text(W("travel.followNeedsAlways")).font(.footnote)
+                Button(W("travel.openSettings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            }
+        }
+        .alert(W("travel.followTitle"), isPresented: $showTravelNotice) {
+            Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
+            Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
+        } message: {
+            Text(W("travel.iphoneDisclosure"))
+        }
+    }
+}
+
+private struct LockScreenPage: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
         Form {
-            Section {
-                Toggle(isOn: followBinding) {
-                    Text(W("travel.followTitle"))
-                    Text(W("travel.followSub"))
-                }
-                if model.prefs.followTravel && !model.location.hasAlways {
-                    Text(W("travel.followNeedsAlways")).font(.footnote)
-                    Button(W("travel.openSettings")) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                }
-            } footer: {
-                Text(W("travel.followRecommend"))
-            }
-            .alert(W("travel.followTitle"), isPresented: $showTravelNotice) {
-                Button(W("travel.iphoneDisclosureYes")) { model.prefs.followTravel = true }
-                Button(W("travel.iphoneDisclosureNo"), role: .cancel) {}
-            } message: {
-                Text(W("travel.iphoneDisclosure"))
-            }
             Section {
                 Toggle(isOn: $model.prefs.liveActivityEnabled) {
                     Text(W("phone.settings.countdownTitle"))
@@ -764,7 +834,7 @@ private struct RamadanSettingsPage: View {
     }
 }
 
-private struct TrackerPage: View {
+struct TrackerPage: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -777,6 +847,12 @@ private struct TrackerPage: View {
                      + (model.prefs.trackerEnabled ? W("settings.trackerNudgeNote") : ""))
             }
             if model.prefs.trackerEnabled {
+                Section {
+                    Toggle(W("tracker.showRest"), isOn: Binding(get: { !model.prefs.restDaysHidden }, set: { model.prefs.restDaysHidden = !$0 }))
+                        .disabled(model.trackerPaused)
+                } footer: {
+                    Text(model.trackerPaused ? W("tracker.hideRestEndFirst") : W("tracker.showRestSub"))
+                }
                 Section {
                     Toggle(W("share.settingSwitch"), isOn: $model.prefs.shareSuggestions)
                 } footer: {
@@ -873,6 +949,11 @@ private struct PrivacyPage: View {
         @Bindable var model = model
         Form {
             Section {
+                NavigationLink { StoredDataPage() } label: {
+                    Label(W("helpfix.stored.title"), systemImage: "internaldrive.fill")
+                }
+            }
+            Section {
                 Label(W("phone.settings.noAds"), systemImage: "hand.raised.fill")
                 Label(W("settings.privacyPhone"), systemImage: "location.slash.fill")
                 Label(W("settings.privacyMasjid"), systemImage: "map.fill")
@@ -899,7 +980,7 @@ private struct PrivacyPage: View {
                 Link(W("settings.privacyPolicy"), destination: SettingsLinks.privacy)
             }
         }
-        .settingsPage(W("settings.privacy"))
+        .settingsPage(W("settings.privacyStored"))
         .task {
             notifications = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }
@@ -920,6 +1001,41 @@ private struct PrivacyPage: View {
     }
 }
 
+/// One door for everything that sends us a message: a note, a problem, or a problem report.
+private struct NoteOrProblemPage: View {
+    @State private var showNote = false
+    @State private var showProblem = false
+    @State private var showTime = false
+
+    var body: some View {
+        Form {
+            Section {
+                Button { showTime = true } label: {
+                    SettingsRow(W("feedback.time"), icon: "clock.fill", slot: 6, color: .orange)
+                }
+                .foregroundStyle(.primary)
+                Button { showProblem = true } label: {
+                    SettingsRow(W("feedback.broke"), icon: "exclamationmark.bubble.fill", slot: 8, color: .red)
+                }
+                .foregroundStyle(.primary)
+                NavigationLink { ProblemReportPage() } label: {
+                    SettingsRow(W("helpfix.report.title"), icon: "doc.text.magnifyingglass", slot: 6, color: .red)
+                }
+                Button { showNote = true } label: {
+                    SettingsRow(W("settings.sendUsNote"), icon: "envelope.fill", slot: 2, color: .blue)
+                }
+                .foregroundStyle(.primary)
+            } footer: {
+                Text(W("helpfix.footer"))
+            }
+        }
+        .settingsPage(W("settings.sendNoteProblem"))
+        .sheet(isPresented: $showNote) { NoteView() }
+        .sheet(isPresented: $showProblem) { NoteView(kind: .broke) }
+        .sheet(isPresented: $showTime) { NoteView(kind: .time) }
+    }
+}
+
 private struct HelpPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -933,12 +1049,6 @@ private struct HelpPage: View {
                 }
                 Link(destination: SettingsLinks.faq) {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
-                }
-                Button {
-                    model.usageAction("tapVerify")
-                    openURL(SettingsLinks.verify)
-                } label: {
-                    Label(W("phone.settings.helpCheck"), systemImage: "checkmark.seal")
                 }
             } footer: {
                 Text(W("phone.settings.quickGuide"))
@@ -987,7 +1097,6 @@ struct AboutPage: View {
             Section {
                 NavigationLink(W("settings.sources")) { CreditsView() }
                 Link(W("settings.whatsNew"), destination: SettingsLinks.whatsNew)
-                Link(W("settings.designLook"), destination: SettingsLinks.newLook)
             } footer: {
                 Text(W("phone.settings.builtAsia"))
             }
@@ -996,6 +1105,7 @@ struct AboutPage: View {
                     model.usageAction("tapJoin")
                     openURL(SettingsLinks.join)
                 }
+                Link(W("settings.designLook"), destination: SettingsLinks.newLook)
                 Link(W("settings.instagram"), destination: SettingsLinks.instagram)
                 Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
@@ -1036,7 +1146,7 @@ struct LookPictureStrip: View {
     }
 
     private var lookTitle: some View {
-        Text(W("settings.lookFeel")).font(.headline).lineLimit(1)
+        Text(W("settings.groupThemes")).font(.headline).lineLimit(1)
     }
 
     private var appearancePicker: some View {
@@ -1091,5 +1201,204 @@ struct LookPictureStrip: View {
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
+    }
+}
+
+
+// MARK: - Search
+
+/// One searchable setting: what it is called, which page it lives on, and the words people
+/// might type for it. `words` are plain English extras (Malay and Indonesian people type the
+/// screen words they see, which are matched too).
+private struct SettingsHit: Identifiable {
+    enum Dest { case location, prayerTimes, look, language, lockScreen, ramadan, tracker, hadith, move, privacy, help, about, ownAzan, alerts, places }
+    let id: String
+    let title: String
+    let page: String
+    let icon: String
+    let color: Color
+    let words: String
+    let dest: Dest
+}
+
+private struct SettingsSearchResults: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    let query: String
+    let pick: (String) -> Void
+    @State private var showPlaces = false
+
+    private var index: [SettingsHit] {
+        func hit(_ key: String, page pageKey: String, _ icon: String, _ color: Color, _ dest: SettingsHit.Dest, _ words: String = "") -> SettingsHit {
+            SettingsHit(id: key + pageKey, title: W(key), page: W(pageKey), icon: icon, color: color, words: words, dest: dest)
+        }
+        let loc = "settings.location", times = "today.title", alerts = "settings.alertsAlarms", lookKey = "settings.textTime"
+        let lock = "phone.settings.homeLock", track = "settings.trackerOn"
+        return [
+            hit("settings.alertsAlarms", page: alerts, "alarm.fill", .red, .alerts, "azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur"),
+            hit("settings.azan", page: alerts, "alarm.fill", .red, .alerts, "azan adhan athan sound voice tone muezzin"),
+            hit("phone.azan.own", page: alerts, "music.note", .teal, .ownAzan, "azan adhan own recording voice sound"),
+            hit("settings.location", page: loc, "location.fill", .blue, .location, "place city gps auto"),
+            hit("journey.home", page: "phone.settings.prayerScreenLocation", "house.fill", .blue, .places, "where is my home postcode set change travel distance"),
+            hit("settings.musafirMode", page: "phone.settings.prayerScreenLocation", "suitcase.fill", .blue, .places, "travel traveller shorten jamak qasar journey 81 89 km marhalah"),
+            hit("today.title", page: times, "clock.fill", .teal, .prayerTimes, "calculation method authority jakim muis kemenag asr shafii hanafi timetable download"),
+            hit("settings.method", page: times, "clock.fill", .teal, .prayerTimes, "calculation authority angles rules country"),
+            hit("settings.names", page: times, "clock.fill", .teal, .prayerTimes, "subuh fajr zohor dhuhr asar isyak"),
+            hit("settings.hijriAdjust", page: times, "clock.fill", .teal, .prayerTimes, "islamic calendar date moon sighting day"),
+            hit("settings.addToCalendar", page: times, "clock.fill", .teal, .prayerTimes, "calendar export"),
+            hit("settings.textTime", page: lookKey, "textformat.size", .purple, .look, "look style picture theme"),
+            hit("settings.appearance", page: lookKey, "textformat.size", .purple, .look, "dark mode light auto night theme"),
+            hit("settings.biggerText", page: lookKey, "textformat.size", .purple, .look, "font size large readable accessibility"),
+            hit("settings.hour24", page: lookKey, "textformat.size", .purple, .look, "time format 12 hour am pm military"),
+            hit("settings.language", page: "settings.language", "globe", .blue, .language, "english malay bahasa indonesia french turkish arabic urdu bengali"),
+            hit(lock, page: lock, "iphone", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity"),
+            hit("travel.followTitle", page: loc, "location.fill", .blue, .location, "location update border johor singapore automatic city change travel"),
+            hit("alerts.dayRamadan", page: "alerts.dayRamadan", "moon.stars.fill", Brand.duskIndigo, .ramadan, "fasting puasa sahur suhoor iftar berbuka imsak"),
+            hit(track, page: track, "checkmark.circle.fill", .green, .tracker, "tick log prayed streak ring rest days rug haid nifas"),
+            hit("hadith.title", page: "hadith.title", "book.fill", .brown, .hadith, "hadith"),
+            hit("settings.movePhone", page: "settings.movePhone", "arrow.left.arrow.right", .cyan, .move, "transfer backup restore qr export import new phone"),
+            hit("settings.privacy", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "data analytics permission"),
+            hit("phone.settings.shareCounts", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "anonymous usage counts analytics telemetry switch off"),
+            hit("settings.phonePermissions", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "location notifications allowed access"),
+            hit("settings.help", page: "settings.help", "questionmark.circle.fill", .orange, .help, "faq questions answers"),
+            hit("settings.aboutCredits", page: "settings.aboutCredits", "info.circle.fill", .gray, .about, "version credits thanks terms privacy policy")
+        ]
+    }
+
+    private static func fold(_ s: String) -> String {
+        s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+    }
+
+    private var results: [SettingsHit] {
+        let q = Self.fold(query).trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return [] }
+        let tokens = q.split(separator: " ").map(String.init)
+        var seen = Set<String>()
+        return index.compactMap { h -> (Int, SettingsHit)? in
+            let name = Self.fold(h.title), words = Self.fold(h.words + " " + h.page)
+            var score = 0
+            for t in tokens {
+                if name.hasPrefix(t) { score += 6 }
+                else if name.contains(" " + t) { score += 5 }
+                else if name.contains(t) { score += 4 }
+                else if words.split(separator: " ").contains(where: { $0.hasPrefix(t) }) { score += 2 }
+                else if words.contains(t) { score += 1 }
+                else { return nil }
+            }
+            guard seen.insert(name + h.page).inserted else { return nil }
+            return (score, h)
+        }
+        .sorted { $0.0 > $1.0 }
+        .map { $0.1 }
+    }
+
+    private let suggestions = ["settings.azan", "settings.appearance", "journey.home", "settings.language", "settings.hour24", "settings.widgets"]
+
+    var body: some View {
+        List {
+            if query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Section {
+                    FlowChips(items: suggestions.map { W($0) }, pick: pick)
+                } header: { Text(W("search.try")) }
+                Section { Text(W("search.help")).font(.footnote).foregroundStyle(.secondary) }
+            } else if results.isEmpty {
+                Section {
+                    VStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").font(.largeTitle).foregroundStyle(.secondary)
+                        Text(W("search.none", ["q": query])).font(.headline).multilineTextAlignment(.center)
+                        Text(W("search.noneHelp")).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 20)
+                    .listRowBackground(Color.clear)
+                }
+                Section { FlowChips(items: suggestions.map { W($0) }, pick: pick) }
+            } else {
+                Section {
+                    ForEach(results) { hit in row(hit) }
+                } header: {
+                    Text(W("search.found", ["n": results.count]))
+                }
+                .lookRows(look)
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(SkyNow())
+        .scrollDismissesKeyboard(.interactively)
+        .sheet(isPresented: $showPlaces) { PlacesView() }
+    }
+
+    @ViewBuilder
+    private func row(_ hit: SettingsHit) -> some View {
+        let label = VStack(alignment: .leading, spacing: 2) {
+            SettingsRow(hit.title, icon: hit.icon, color: hit.color)
+            Text(hit.page).font(.caption).foregroundStyle(.secondary).padding(.leading, 46)
+        }
+        .frame(minHeight: 44)
+        switch hit.dest {
+        case .alerts: Button { model.openAlerts() } label: { label }.foregroundStyle(.primary)
+        case .places: Button { showPlaces = true } label: { label }.foregroundStyle(.primary)
+        case .location: NavigationLink { LocationPage() } label: { label }
+        case .prayerTimes: NavigationLink { PrayerTimesPage() } label: { label }
+        case .look: NavigationLink { LookPage() } label: { label }
+        case .language: NavigationLink { LanguagePage() } label: { label }
+        case .lockScreen: NavigationLink { LockScreenPage() } label: { label }
+        case .ramadan: NavigationLink { RamadanSettingsPage() } label: { label }
+        case .tracker: NavigationLink { TrackerPage() } label: { label }
+        case .hadith: NavigationLink { HadithPage() } label: { label }
+        case .move: NavigationLink { MovePhonePage() } label: { label }
+        case .privacy: NavigationLink { PrivacyPage() } label: { label }
+        case .help: NavigationLink { HelpPage() } label: { label }
+        case .about: NavigationLink { AboutPage() } label: { label }
+        case .ownAzan: NavigationLink { OwnAzanView() } label: { label }
+        }
+    }
+}
+
+/// Little rounded words that fill the search box when tapped.
+private struct FlowChips: View {
+    let items: [String]
+    let pick: (String) -> Void
+    var body: some View {
+        FlexibleWrap(items: items) { item in
+            Button { pick(item) } label: {
+                Text(item).font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14).frame(minHeight: 44)
+                    .background(Capsule().fill(.primary.opacity(0.08)))
+            }
+            .buttonStyle(.plain)
+        }
+        .listRowBackground(Color.clear)
+    }
+}
+
+private struct FlexibleWrap<Content: View>: View {
+    let items: [String]
+    let content: (String) -> Content
+    var body: some View {
+        // Words are short, so a wrapping HStack built from a Layout keeps them on as few lines as fit.
+        WrapLayout(spacing: 8) { ForEach(items, id: \.self) { content($0) } }
+    }
+}
+
+private struct WrapLayout: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 320
+        var x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > width, x > 0 { x = 0; y += row + spacing; row = 0 }
+            x += s.width + spacing; row = max(row, s.height)
+        }
+        return CGSize(width: width, height: y + row)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX, y = bounds.minY, row: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > bounds.maxX, x > bounds.minX { x = bounds.minX; y += row + spacing; row = 0 }
+            v.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
+            x += s.width + spacing; row = max(row, s.height)
+        }
     }
 }
