@@ -1,13 +1,14 @@
 name: Store control
 
 # Run from GitHub mobile (Actions, Store control, Run workflow) to look at or pause a rollout
-# without a laptop. It can only look, pause or resume. It cannot submit, release to everyone
-# or raise a share. Anything that changes a store waits for the owner's tap first.
+# without a laptop. It can look, pause, resume or raise a live rollout. It cannot submit a build
+# or lower a share. Anything that changes a store waits for the owner's tap first.
 #   status        read only, shows Apple phased release and Google rollout
 #   apple-pause   pause the Apple phased release
 #   apple-resume  resume it
 #   play-halt     halt the Google staged rollout
 #   play-resume   resume the halted Google rollout at the same share
+#   play-raise-50 / play-raise-100  raise the live Google rollout to 50% or to everyone
 
 on:
   workflow_dispatch:
@@ -21,6 +22,8 @@ on:
           - apple-resume
           - play-halt
           - play-resume
+          - play-raise-50
+          - play-raise-100
         default: status
         required: true
 
