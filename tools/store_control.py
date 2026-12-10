@@ -138,6 +138,9 @@ def play_part():
             if target >= 1.0:
                 r['status'] = 'completed'
                 r.pop('userFraction', None)
+                # Completing a release replaces the older completed one, so send only this one
+                # plus anything halted or draft. Two completed releases can be refused.
+                releases = [r] + [x for x in releases if x is not r and x.get('status') in ('halted', 'draft')]
             else:
                 r['userFraction'] = target
             play('PUT', f'/edits/{edit}/tracks/production', {'track': 'production', 'releases': releases})
