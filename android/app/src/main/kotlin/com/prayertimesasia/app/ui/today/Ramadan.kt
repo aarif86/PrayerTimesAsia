@@ -337,7 +337,7 @@ private fun RamadanToday(state: AppState, s: Season.Info) {
     }
     if (showMissed) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            FastMark.MISSED.forEach { m ->
+            FastMark.MISSED.filter { !(state.prefs.restDaysHidden && it == FastMark.PERIOD) }.forEach { m ->
                 SeasonChip(t.mark(m), Icons.Filled.Check, mark == m, RamadanPink) { state.setFast(key, if (mark == m) null else m); showMissed = false }
             }
         }
@@ -359,7 +359,7 @@ private fun DayGrid(days: List<LocalDate>, today: LocalDate, cell: @Composable (
     }
 }
 
-private val ramadanCycle = listOf(null, FastMark.FASTED, FastMark.PERIOD, FastMark.SICK, FastMark.TRAVEL, FastMark.OTHER)
+private val ramadanCycleAll = listOf(null, FastMark.FASTED, FastMark.PERIOD, FastMark.SICK, FastMark.TRAVEL, FastMark.OTHER)
 private val syawalCycle = listOf(null, FastMark.SYAWAL, FastMark.QADHA)
 
 @Composable
@@ -370,6 +370,7 @@ private fun RamadanMonth(state: AppState, year: Int) {
     if (days.isEmpty() || days.first() > today) return
     val sum = r.fastSummary(year, today)
     val t = words(state)
+    val ramadanCycle = if (state.prefs.restDaysHidden) ramadanCycleAll.filter { it != FastMark.PERIOD } else ramadanCycleAll
     SectionHeader(t(RamadanWordKey.yourFastsThisMonth))
     DayGrid(days, today) { i, d, modifier ->
         val m = r.fastMark(d.toString(), state.now)

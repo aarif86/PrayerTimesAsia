@@ -2212,9 +2212,57 @@
     <string name="tracker_forgot" formatted="false">Terlupa tanda? Ketik mana-mana hari.</string>
     <string name="tracker_myRugs" formatted="false">Sejadah saya</string>
     <string name="tracker_restDays" formatted="false">Hari uzur (haid, nifas)</string>
-    <string name="tracker_howItWorks" formatted="false">Cara ia berfungsi</string>
+    <string name="tracker_sectionToday" formatted="false">Hari ini</string>
+    <string name="tracker_sectionMonth" formatted="false">Bulan anda</string>
+    <string name="tracker_sectionHelp" formatted="false">Bantuan dan tetapan</string>
+    <string name="tracker_restRowNot" formatted="false">Tidak berehat</string>
+    <string name="tracker_restRowNow" formatted="false">Berehat sejak {date}. Tiada yang terhutang.</string>
+    <string name="tracker_howSub" formatted="false">Menanda, solat qada, kalendar dan sejadah</string>
+    <string name="tracker_settingsTitle" formatted="false">Tetapan penjejak</string>
+    <string name="tracker_settingsSub" formatted="false">Suis penjejak, hari rehat, cadangan kongsi</string>
+    <string name="tracker_hideRest" formatted="false">Bukan untuk saya? Sembunyikan hari rehat</string>
+    <string name="tracker_hideRestSub" formatted="false">Anda boleh memaparkannya semula dalam Tetapan penjejak.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">Tamatkan hari rehat anda dahulu, kemudian anda boleh menyembunyikannya.</string>
+    <string name="tracker_showRest" formatted="false">Papar hari uzur (haid, nifas)</string>
+    <string name="tracker_showRestSub" formatted="false">Apabila dimatikan, semua baris dan pilihan hari rehat disembunyikan.</string>
+    <string name="tracker_endedTitle" formatted="false">Selamat kembali</string>
+    <string name="tracker_endedBody" formatted="false">Hari rehat anda telah tamat. Mandi wajib, kemudian tunaikan solat yang waktunya masih ada. Tiada solat yang terhutang untuk hari rehat itu. Ikut pihak berkuasa agama tempatan anda untuk perkara yang lebih khusus.</string>
+    <string name="tracker_endedDone" formatted="false">Selesai, terima kasih</string>
+    <string name="tracker_reasonHaid" formatted="false">Haid</string>
+    <string name="tracker_reasonNifas" formatted="false">Nifas</string>
+    <string name="tracker_restQuiet" formatted="false">Senyapkan peringatan</string>
+    <string name="tracker_restQuietSub" formatted="false">Peringatan solat dan peringatan lembut dijeda semasa anda berehat. Penggera yang anda tetapkan masih berbunyi. Ia kembali apabila anda menamatkan hari rehat.</string>
+    <string name="tracker_restLine" formatted="false">Berehat. Tiada yang terhutang hari ini.</string>
+    <string name="tracker_restLineQuiet" formatted="false">Berehat. Tiada yang terhutang hari ini. Peringatan senyap.</string>
+    <string name="fasts_title" formatted="false">Puasa untuk diganti</string>
+    <string name="fasts_rowNone" formatted="false">Tiada yang perlu diganti</string>
+    <string name="fasts_rowSome" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} hari untuk diganti</string>
+    <string name="fasts_toMakeUp" formatted="false">untuk diganti</string>
+    <string name="fasts_madeUpToday" formatted="false">Saya telah mengganti puasa hari ini</string>
+    <string name="fasts_takeOff" formatted="false">Kurangkan satu</string>
+    <string name="fasts_addTitle" formatted="false">Tambah hari yang saya hutang</string>
+    <string name="fasts_inside" formatted="false">Apa yang ada di dalamnya</string>
+    <string name="fasts_fromRecord" formatted="false">Daripada rekod Ramadan anda</string>
+    <string name="fasts_madeUpSoFar" formatted="false">Sudah diganti setakat ini</string>
+    <string name="fasts_private" formatted="false">Hanya anda yang melihat ini. Ia kekal dalam telefon anda.</string>
+    <string name="fasts_authority" formatted="false">Sama ada anda perlu mengganti hari tersebut, membayar fidyah, atau kedua-duanya bergantung pada keadaan anda. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="fasts_reason" formatted="false">Sebab</string>
+    <string name="fasts_days" formatted="false">Hari</string>
+    <string name="fasts_add" formatted="false">Tambah</string>
+    <string name="fasts_remove" formatted="false">Buang</string>
+    <string name="fasts_reasonHaid" formatted="false">Haid atau nifas</string>
+    <string name="fasts_reasonPregnant" formatted="false">Hamil</string>
+    <string name="fasts_reasonNursing" formatted="false">Menyusukan bayi</string>
+    <string name="fasts_reasonIll" formatted="false">Sakit</string>
+    <string name="fasts_reasonTravel" formatted="false">Bermusafir</string>
+    <string name="fasts_reasonOther" formatted="false">Lain-lain</string>
+    <string name="tracker_howItWorks" formatted="false">Cara penjejak berfungsi</string>
     <string name="tracker_rugThreads" formatted="false">{done} daripada {total} benang</string>
     <string name="tracker_rugsOf" formatted="false">{n} daripada {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">Sejadah</string>
+    <string name="tracker_myRugsHint" formatted="false">Sejadah yang siap disimpan di sini</string>
+    <string name="tracker_rugIntro" formatted="false">Setiap solat yang anda tandakan menambah satu benang, tepat waktu atau diqada. Hari uzur menambah benang emas lembut. Pada {total} benang sejadah siap dan disimpan di Sejadah saya. Solat yang tertinggal tidak merungkai tenunan.</string>
     <string name="tracker_restThisDay" formatted="false">Tandakan sebagai hari uzur</string>
     <string name="tracker_restThisDayUndo" formatted="false">Batalkan hari uzur</string>
     <string name="tracker_seeShareRug" formatted="false">Lihat dan kongsi sejadah saya</string>
@@ -2263,4 +2311,161 @@
     <string name="moon_rayaBody" formatted="false">Hari Raya pada {date}. Selamat Hari Raya. Takbir pada malam sebelumnya.</string>
     <string name="moon_ramadanAlert" formatted="false">Hari pertama puasa telah disahkan. Sahur pada malam sebelumnya.</string>
     <string name="moon_rayaAlert" formatted="false">Hari Raya telah disahkan. Takbir pada malam sebelumnya.</string>
+    <string name="home_homeAndTravel" formatted="false">Rumah dan perjalanan</string>
+    <string name="home_planEach" formatted="false">Rancangan bagi setiap solat</string>
+    <string name="home_needHome" formatted="false">Tetapkan rumah anda dahulu, supaya kami dapat mengira jarak anda dari rumah.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">Skrin solat, Lokasi</string>
+    <string name="search_settings" formatted="false">Cari tetapan</string>
+    <string name="search_try" formatted="false">Cuba cari</string>
+    <string name="search_help" formatted="false">Cari mengikut fungsi tetapan, seperti peringatan, atau apa yang mahu diubah, seperti gelap.</string>
+    <string name="search_none" formatted="false">Tiada hasil untuk {q}</string>
+    <string name="search_noneHelp" formatted="false">Cuba perkataan yang lebih pendek, atau salah satu daripada ini.</string>
+    <string name="search_found" formatted="false">{n} tetapan ditemui</string>
+    <string name="search_found_one" formatted="false">1 tetapan ditemui</string>
+    <string name="alerts_doorAlerts" formatted="false">Makluman</string>
+    <string name="alerts_doorAlertsSub" formatted="false">Tetapkan untuk semua solat, kemudian setiap solat</string>
+    <string name="alerts_doorAzan" formatted="false">Azan</string>
+    <string name="alerts_doorAzanSub" formatted="false">Suara, mainkan azan, azan anda sendiri</string>
+    <string name="alerts_doorAlarms" formatted="false">Penggera</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">Senarai penggera dan bunyi penggera</string>
+    <string name="alerts_doorReminders" formatted="false">Peringatan</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu tamat, ingatan lembut, apabila jauh dari rumah</string>
+    <string name="alerts_doorRamadan" formatted="false">Ramadan dan puasa</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorQuiet" formatted="false">Senyap dan Fokus</string>
+    <string name="alerts_doorQuietSub" formatted="false">Fokus, getar sahaja, waktu senyap</string>
+    <string name="alerts_doorOn" formatted="false">{n} aktif</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">Getar sahaja dan waktu senyap</string>
+    <string name="settings_groupPrayer" formatted="false">Solat</string>
+    <string name="settings_groupThemes" formatted="false">Tema</string>
+    <string name="settings_groupTextLang" formatted="false">Teks dan bahasa</string>
+    <string name="settings_groupWorship" formatted="false">Ramadan dan ibadah</string>
+    <string name="settings_groupData" formatted="false">Data anda</string>
+    <string name="settings_groupShareAbout" formatted="false">Kongsi dan perihal</string>
+    <string name="settings_footPrayer" formatted="false">Tempat anda, cara waktu dikira, dan bila anda mendengarnya.</string>
+    <string name="settings_footTextLang" formatted="false">Cara aplikasi dipaparkan pada telefon anda.</string>
+    <string name="settings_footWorship" formatted="false">Bantuan Ramadan, penjejak anda dan hadis harian.</string>
+    <string name="settings_footData" formatted="false">Anda tentukan apa yang kekal pada telefon ini.</string>
+    <string name="settings_helpQuestions" formatted="false">Bantuan dan soalan lazim</string>
+    <string name="settings_sendNoteProblem" formatted="false">Beritahu kami</string>
+    <string name="settings_privacyStored" formatted="false">Privasi dan data tersimpan</string>
+    <string name="falak_tabTools" formatted="false">Alat</string>
+    <string name="falak_measureShadow" formatted="false">Ukur bayang saya</string>
+    <string name="falak_measureShadowSub" formatted="false">Halakan kamera ke bayang anda</string>
+    <string name="falak_qiblaFloor" formatted="false">Kiblat di atas lantai</string>
+    <string name="falak_qiblaFloorSub" formatted="false">Kamera menunjukkan arah kiblat di sekeliling anda</string>
+    <string name="falak_spiritLevel" formatted="false">Alat paras air</string>
+    <string name="falak_fullDetails" formatted="false">Butiran penuh</string>
+    <string name="falak_fullDetailsSub" formatted="false">Setiap bacaan, bersama cara pengiraan</string>
+    <string name="falak_groupShadow" formatted="false">Cuba dengan bayang anda</string>
+    <string name="falak_groupQibla" formatted="false">Cari kiblat</string>
+    <string name="falak_groupCheck" formatted="false">Semak dan belajar</string>
+    <string name="falak_sectionSun" formatted="false">Matahari sekarang</string>
+    <string name="falak_sectionTimes" formatted="false">Semak waktu solat</string>
+    <string name="falak_learnOnly" formatted="false">Untuk pembelajaran sahaja, dan masih menunggu semakan para ulama. Sentiasa ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="falak_openTools" formatted="false">Cuba sendiri dalam Alat</string>
+    <string name="qibla_statQibla" formatted="false">Kiblat di</string>
+    <string name="qibla_statFace" formatted="false">Anda menghadap</string>
+    <string name="qibla_statDistance" formatted="false">Jarak</string>
+    <string name="qibla_sunButtonSub" formatted="false">Membuka Falak, Alat</string>
+    <string name="settings_groupText" formatted="false">Teks</string>
+    <string name="settings_groupTime" formatted="false">Masa</string>
+    <string name="settings_groupOnScreen" formatted="false">Pada skrin Solat</string>
+    <string name="settings_groupSource" formatted="false">Dari mana waktu anda datang</string>
+    <string name="settings_groupWorkedOut" formatted="false">Cara waktu dikira</string>
+    <string name="settings_somethingWrong" formatted="false">Ada yang nampak salah?</string>
+    <string name="settings_looksWrongTellUs" formatted="false">Ada yang nampak salah? Beritahu kami</string>
+    <string name="masjid_helpMap" formatted="false">Bantu baiki peta</string>
+    <string name="masjid_fixMap" formatted="false">Betulkan di peta</string>
+    <string name="masjid_ourStory" formatted="false">Kisah kami dan Barakah Picks</string>
+    <string name="journey_sectionPlan" formatted="false">Pelan anda hari ini</string>
+    <string name="journey_sectionSetup" formatted="false">Tetapan anda</string>
+    <string name="journey_sectionSetupSub" formatted="false">Rumah dan jarak menentukan bila anda dikira musafir</string>
+    <string name="journey_sectionTrips" formatted="false">Perjalanan anda</string>
+    <string name="journey_sectionTripsSub" formatted="false">Setiap negara tempat anda bersolat</string>
+    <string name="journey_straightLine" formatted="false">Kami mengukur dalam garis lurus. Jika anda hampir dengan had, semak jarak jalan raya dengan pihak berkuasa agama tempatan anda.</string>
+    <string name="journey_stayTitle" formatted="false">Berapa lama anda akan tinggal di sini</string>
+    <string name="journey_stayShort" formatted="false">{max} hari atau kurang</string>
+    <string name="journey_stayLong" formatted="false">Lebih daripada {max} hari</string>
+    <string name="journey_stayHelp" formatted="false">Pilih ini jika anda tahu rancangan anda. Jika anda akan tinggal lebih lama, kelonggaran musafir tamat di sini dan anda bersolat sepenuhnya. Hari tiba dan hari bertolak tidak dikira.</string>
+    <string name="journey_settledChosen" formatted="false">Anda berkata anda akan tinggal lebih daripada {max} hari, jadi solatlah sepenuhnya. Anda boleh mengubahnya bila-bila masa.</string>
+    <string name="journey_arrivalDayIn" formatted="false">Hari tiba di {place}</string>
+    <string name="journey_dayOfIn" formatted="false">Hari {n} daripada {max} di {place}</string>
+    <string name="journey_leavingDayIn" formatted="false">Hari bertolak dari {place}</string>
+    <string name="journey_endsAfter" formatted="false">Kelonggaran musafir tamat selepas {date}. Selepas itu solatlah sepenuhnya.</string>
+    <string name="journey_musafirOffTitle" formatted="false">Mod musafir dimatikan</string>
+    <string name="journey_musafirOffBody" formatted="false">Hidupkannya dan kami tunjukkan bantuan jamak dan qasar untuk setiap solat apabila anda jauh dari rumah.</string>
+    <string name="journey_musafirOffButton" formatted="false">Hidupkan mod musafir</string>
+    <string name="journey_alertShortenJoin" formatted="false">Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.</string>
+    <string name="journey_alertShorten" formatted="false">Musafir, anda boleh qasar kepada 2 rakaat.</string>
+    <string name="journey_alertAsrJoined" formatted="false">Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.</string>
+    <string name="journey_trackerTitle" formatted="false">Anda sedang bermusafir</string>
+    <string name="journey_trackerBody" formatted="false">Tandakan setiap solat seperti biasa. Solat yang dijamak dikira tepat pada waktunya.</string>
+    <string name="journey_homeAgainTitle" formatted="false">Selamat pulang</string>
+    <string name="journey_homeAgainBody" formatted="false">Anda sudah kembali dalam lingkungan {km} km dari rumah. Solatlah sepenuhnya semula. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="journey_demoTitle" formatted="false">Baru di sini? Lihat perjalanan contoh</string>
+    <string name="journey_demoSub" formatted="false">Singapura ke Johor Bahru ke Kuala Lumpur, langkah demi langkah</string>
+    <string name="journey_demoNavTitle" formatted="false">Perjalanan contoh</string>
+    <string name="journey_demoBannerTitle" formatted="false">Contoh sahaja</string>
+    <string name="journey_demoBannerSub" formatted="false">Perjalanan olok-olok. Tiada data sebenar anda di sini.</string>
+    <string name="journey_demoStep" formatted="false">Langkah {n} daripada {max}. {label}</string>
+    <string name="journey_demoLabel1" formatted="false">Di rumah</string>
+    <string name="journey_demoLabel2" formatted="false">Merentas sempadan</string>
+    <string name="journey_demoLabel3" formatted="false">Perjalanan lebih jauh</string>
+    <string name="journey_demoLabel4" formatted="false">Amaran</string>
+    <string name="journey_demoLabel5" formatted="false">Penjejak</string>
+    <string name="journey_demoNext" formatted="false">Langkah seterusnya</string>
+    <string name="journey_demoFinish" formatted="false">Tamat contoh</string>
+    <string name="journey_demoBack" formatted="false">Kembali</string>
+    <string name="journey_demoNotice" formatted="false">Perhatikan</string>
+    <string name="journey_demoTip1" formatted="false">Rumah ditetapkan di Singapura. Mod musafir dihidupkan, jadi aplikasi memerhati sempadan atau perjalanan jauh.</string>
+    <string name="journey_demoTip2" formatted="false">Anda merentas sempadan, jadi amaran Selamat datang sampai kepada anda dan waktu anda kini mengikut Johor Bahru. Ia dekat dengan rumah, jadi belum ada qasar atau jamak.</string>
+    <string name="journey_demoTip3" formatted="false">Kuala Lumpur cukup jauh dari rumah, jadi setiap solat menunjukkan apa yang diqasarkan dan apa yang boleh dijamak. Hari tiba dan hari bertolak tidak dikira. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="journey_demoAlertZohor" formatted="false">Zohor bermula pada 1.13 pm. Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan Asar.</string>
+    <string name="journey_demoAlertAsar" formatted="false">Asar bermula pada 4.35 pm. Jika anda sudah menjamakkannya dengan Zohor, anda sudah selesai.</string>
+    <string name="journey_demoTip4" formatted="false">Satu-satunya perubahan ialah satu baris pendek pada amaran Zohor, Asar dan Isyak semasa anda bermusafir. Subuh dan Maghrib kekal sama.</string>
+    <string name="journey_demoTrackerLine" formatted="false">Solat Zohor dan Asar bersama pada 1.20 pm. Tandakan kedua-duanya, dan kedua-duanya dikira tepat pada waktunya.</string>
+    <string name="journey_demoTip5" formatted="false">Musafir dibenarkan menjamak, jadi ia tidak pernah ditunjukkan sebagai ganti atau terlepas.</string>
+    <string name="flight_open" formatted="false">Rancang solat penerbangan saya</string>
+    <string name="flight_openSub" formatted="false">Masukkan penerbangan anda dan lihat setiap solat sebelum, semasa dan selepas mendarat</string>
+    <string name="flight_title" formatted="false">Solat penerbangan</string>
+    <string name="flight_from" formatted="false">Dari</string>
+    <string name="flight_to" formatted="false">Ke</string>
+    <string name="flight_searchHint" formatted="false">Cari bandar tempat anda mendarat</string>
+    <string name="flight_chooseTo" formatted="false">Tempat anda mendarat</string>
+    <string name="flight_leaves" formatted="false">Berlepas</string>
+    <string name="flight_arrives" formatted="false">Mendarat</string>
+    <string name="flight_privacy" formatted="false">Ditaip di sini sahaja. Tiada apa disimpan atau dihantar.</string>
+    <string name="flight_show" formatted="false">Tunjuk solat saya</string>
+    <string name="flight_planTitle" formatted="false">Solat anda untuk penerbangan ini</string>
+    <string name="flight_beforeOrAir" formatted="false">Sudah masuk sebelum berlepas. Solat di lapangan terbang atau di dalam pesawat.</string>
+    <string name="flight_inTheAir" formatted="false">Jatuh semasa penerbangan. Solat di dalam pesawat.</string>
+    <string name="flight_airOrLanding" formatted="false">Masuk di dalam pesawat dan masih ada selepas anda mendarat. Solat di dalam pesawat atau selepas mendarat.</string>
+    <string name="flight_afterLanding" formatted="false">Masuk selepas anda mendarat. Solat di destinasi anda.</string>
+    <string name="flight_onPlaneHelp" formatted="false">Di dalam pesawat, kebanyakan orang solat di tempat duduk sambil duduk, menghadap ke hadapan supaya tidak mengganggu penumpang lain. Menghadap kiblat sebaik mungkin. Jika penerbangan ada bilik solat, anda boleh solat berdiri di situ. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="flight_windowAt" formatted="false">{start} hingga {end} di {city}</string>
+    <string name="flight_changeTimes" formatted="false">Ubah penerbangan</string>
+    <string name="flight_badTimes" formatted="false">Waktu mendarat mesti selepas waktu berlepas.</string>
+    <string name="flight_empty" formatted="false">Tiada solat jatuh dalam penerbangan ini.</string>
+    <string name="flight_qiblaOpen" formatted="false">Kiblat di dalam pesawat</string>
+    <string name="flight_qiblaTitle" formatted="false">Kiblat di dalam pesawat</string>
+    <string name="flight_qiblaClock" formatted="false">Kiblat di arah pukul {hour}</string>
+    <string name="flight_qiblaFront" formatted="false">Pukul 12 ialah bahagian depan pesawat. Pukul 3 ialah kanan anda, pukul 9 kiri anda dan pukul 6 di belakang anda.</string>
+    <string name="flight_qiblaEstimate" formatted="false">Anggaran daripada waktu penerbangan anda. Ini bukan kompas. Pesawat membelok, jadi semak semula nanti.</string>
+    <string name="flight_qiblaSlider" formatted="false">Sejauh mana penerbangan</string>
+    <string name="flight_qiblaNotFlying" formatted="false">Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.</string>
+    <string name="flight_qiblaDegrees" formatted="false">{deg} darjah ke kanan dari hidung pesawat</string>
+    <string name="phone_tv_row" formatted="false">Papar waktu di TV saya</string>
+    <string name="phone_tv_help" formatted="false">Buka Prayer Times Asia pada Apple TV anda. Taip kod 6 huruf yang anda lihat pada TV.</string>
+    <string name="phone_tv_codeLabel" formatted="false">Kod dari TV anda</string>
+    <string name="phone_tv_placeLabel" formatted="false">Tempat untuk dihantar</string>
+    <string name="phone_tv_send" formatted="false">Hantar tempat saya ke TV</string>
+    <string name="phone_tv_privacy" formatted="false">TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.</string>
+    <string name="phone_tv_sentTitle" formatted="false">Dihantar ke TV anda</string>
+    <string name="phone_tv_sentBody" formatted="false">TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila-bila masa.</string>
+    <string name="phone_tv_badCode" formatted="false">Kod itu tidak berjaya. Semak huruf pada TV anda, atau buka semula aplikasi pada TV anda untuk kod baharu.</string>
+    <string name="phone_tv_offline" formatted="false">Tiada internet sekarang. Cuba lagi sebentar nanti.</string>
+    <string name="phone_tv_noPlace" formatted="false">Pilih tempat dahulu, kemudian kembali ke sini.</string>
+    <string name="phone_tv_done" formatted="false">Selesai</string>
+    <string name="phone_tv_busy" formatted="false">Terlalu banyak percubaan hari ini. Sila cuba lagi esok.</string>
 </resources>

@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -85,11 +86,13 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
             Box(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 CapsuleButton("Done", Modifier.align(Alignment.CenterEnd), style = Txt.headline, onClick = onDone)
             }
-            Text(tr(R.string.settings_journey), style = display(34.sp, FontWeight.Bold), color = Palette.primary)
-            if (state.prefs.home != null && !state.prefs.homeConfirmed) HomeQuestionCard(state)
+            Text(tr(R.string.settings_myJourneys), style = display(34.sp, FontWeight.Bold), color = Palette.primary)
+            SectionHeader(tr(R.string.journey_sectionPlan), null)
+            if (!state.prefs.musafirEnabled) MusafirOffCard(state)
+            else if (state.prefs.home != null && !state.prefs.homeConfirmed) HomeQuestionCard(state)
             else GlassCard(padding = 20.dp) {
                 if (status != null) {
-                    val (title, body) = Musafir.guidance(status, r.musafirRules, r.naming)
+                    val (title, body) = Musafir.guidance(status, r.musafirRules, r.naming, state.prefs.stayLonger)
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Icon(if (status.isTraveller) AppIcons.journey else Icons.Filled.Home, null, Modifier.size(30.dp), tint = Palette.primary)
@@ -105,8 +108,22 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                         Text(body, style = Txt.body, color = Palette.primary.copy(alpha = 0.9f))
                         if (status.isTraveller) PlanTable(state)
                         if (state.prefs.arrivedAt != null && (status.isTraveller || status is Musafir.Status.Settled)) {
-                            Text("Day ${r.daysHere(now) + 1} in ${r.profile.name.ifEmpty { "this place" }}", style = Txt.subheadlineSemibold,
-                                color = Palette.primary.copy(alpha = 0.8f))
+                            val place = r.profile.name.ifEmpty { tr(R.string.journey_thisPlace) }
+                            val d = r.daysHere(now)
+                            val max = r.musafirRules.maxStayDays
+                            Text(
+                                when {
+                                    d <= 0 -> tr(R.string.journey_arrivalDayIn, "place" to place)
+                                    d > max -> tr(R.string.journey_leavingDayIn, "place" to place)
+                                    else -> tr(R.string.journey_dayOfIn, "n" to d, "max" to max, "place" to place)
+                                },
+                                style = Txt.subheadlineSemibold, color = Palette.primary.copy(alpha = 0.8f))
+                            val arrived = state.prefs.arrivedAt
+                            if (status.isTraveller && arrived != null) {
+                                val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(r.zone).toLocalDate(), r.musafirRules)
+                                Text(tr(R.string.journey_endsAfter, "date" to DateTimeFormatter.ofPattern("EEE d MMM", Locale.ENGLISH).format(last)),
+                                    style = Txt.footnote, color = Palette.primary.copy(alpha = 0.8f))
+                            }
                         }
                     }
                 } else {
@@ -118,7 +135,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                     }
                 }
             }
-            if (status?.isTraveller == true && r.isRamadanDay(now)) {
+            if (state.prefs.musafirEnabled && status?.isTraveller == true && r.isRamadanDay(now)) {
                 GlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("FASTING ON THIS JOURNEY", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
@@ -130,7 +147,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
             }
             val today = r.day(now)
             val tomorrow = r.day(now, 1)
-            if (status?.isTraveller == true && r.asrSchool != AsrSchool.HANAFI && today != null && tomorrow != null) {
+            if (state.prefs.musafirEnabled && status?.isTraveller == true && r.asrSchool != AsrSchool.HANAFI && today != null && tomorrow != null) {
                 GlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row {
@@ -145,6 +162,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                     }
                 }
             }
+            SectionHeader(tr(R.string.journey_sectionSetup), tr(R.string.journey_sectionSetupSub))
             GlassCard {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -176,6 +194,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                         Text(tr(R.string.journey_shafii),
                             style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
                     }
+                    Text(tr(R.string.journey_straightLine), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
                     status?.let { Musafir.distanceCheck(it, r.musafirRules) }?.let { (counts, text) ->
                         // Re-key on the chosen distance so switching 81 km and 89 km visibly refreshes the answer.
                         AnimatedContent(targetState = counts to text, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "distance-check") { (ok, msg) ->
@@ -191,7 +210,18 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                     }
                 }
             }
+            if (state.prefs.musafirEnabled && (status?.isTraveller == true || state.prefs.stayLonger)) StayCard(state)
+            GlassCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr(R.string.settings_musafirMode), style = Txt.headline, color = Palette.primary)
+                        Text(tr(R.string.settings_musafirModeSub), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
+                    }
+                    Switch(state.prefs.musafirEnabled, { on -> state.update { it.copy(musafirEnabled = on) } })
+                }
+            }
             if (state.prefs.trip.isNotEmpty()) {
+                SectionHeader(tr(R.string.journey_sectionTrips), tr(R.string.journey_sectionTripsSub))
                 GlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("WHERE YOU'VE PRAYED", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
@@ -212,6 +242,50 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
             Text(tr(R.string.journey_notFatwa),
                 style = Txt.caption, color = Palette.primary.copy(alpha = 0.7f))
             Spacer(Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(title: String, sub: String?) {
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        Text(title, style = Txt.title3, color = Palette.primary)
+        if (sub != null) Text(sub, style = Txt.footnote, color = Palette.primary.copy(alpha = 0.75f))
+    }
+}
+
+/** With the switch off the page says so plainly and offers to turn it on. */
+@Composable
+private fun MusafirOffCard(state: AppState) {
+    GlassCard(padding = 20.dp) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(tr(R.string.journey_musafirOffTitle), style = Txt.title3, color = Palette.primary)
+            Text(tr(R.string.journey_musafirOffBody), style = Txt.body, color = Palette.primary.copy(alpha = 0.9f))
+            CapsuleButton(tr(R.string.journey_musafirOffButton), style = Txt.subheadlineSemibold, background = Palette.primary.copy(alpha = 0.12f)) {
+                state.update { it.copy(musafirEnabled = true) }
+            }
+        }
+    }
+}
+
+/** How long they will stay, so the 3 day rule follows their plan and not just a guess. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun StayCard(state: AppState) {
+    val max = state.resolver.musafirRules.maxStayDays
+    GlassCard {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(tr(R.string.journey_stayTitle).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                listOf(false to tr(R.string.journey_stayShort, "max" to max), true to tr(R.string.journey_stayLong, "max" to max)).forEachIndexed { i, (longer, label) ->
+                    SegmentedButton(state.prefs.stayLonger == longer, { state.update { it.copy(stayLonger = longer) } },
+                        SegmentedButtonDefaults.itemShape(i, 2),
+                        colors = SegmentedButtonDefaults.colors(activeContainerColor = Palette.primary.copy(alpha = 0.18f),
+                            activeContentColor = Palette.primary, inactiveContainerColor = Color.Transparent, inactiveContentColor = Palette.primary),
+                        icon = {}) { Text(label) }
+                }
+            }
+            Text(tr(R.string.journey_stayHelp), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
         }
     }
 }

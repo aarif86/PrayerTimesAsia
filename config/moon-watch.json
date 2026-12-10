@@ -94,9 +94,9 @@
   },
   "channels": {
     "_about": "Apple broadcast channel ids, one per authority. Filled in after the owner enables Broadcast in the Apple portal and creates the channels with tools/moon_channels.py.",
-    "MUIS": "",
-    "JAKIM": "",
-    "KEMENAG": "",
-    "KHEU": ""
+    "MUIS": "fFeYLvMwEfEAAI4J1WWtqA==",
+    "JAKIM": "fGymz/MwEfEAAI4J1WWtqA==",
+    "KEMENAG": "fIIDkPMwEfEAAI4J1WWtqA==",
+    "KHEU": "fJcSMfMwEfEAAI4J1WWtqA=="
   }
 }

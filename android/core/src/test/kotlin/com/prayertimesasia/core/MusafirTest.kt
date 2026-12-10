@@ -31,9 +31,13 @@ class MusafirTest {
 
     @Test fun concessionEndsAfterThreeOrFifteenDays() {
         assertTrue(Musafir.status(sg, kl, 3, shafii) is Musafir.Status.Traveller)
-        assertTrue(Musafir.status(sg, kl, 4, shafii) is Musafir.Status.Settled)
-        assertTrue(Musafir.status(sg, kl, 15, hanafi) is Musafir.Status.Traveller)
-        assertTrue(Musafir.status(sg, kl, 16, hanafi) is Musafir.Status.Settled)
+        // The day you arrive (0) and the day you leave (4) are not counted, so day 4 still holds.
+        assertTrue(Musafir.status(sg, kl, 4, shafii) is Musafir.Status.Traveller)
+        assertTrue(Musafir.status(sg, kl, 5, shafii) is Musafir.Status.Settled)
+        assertTrue(Musafir.status(sg, kl, 16, hanafi) is Musafir.Status.Traveller)
+        assertTrue(Musafir.status(sg, kl, 17, hanafi) is Musafir.Status.Settled)
+        // Saying you will stay longer ends the concession at once.
+        assertTrue(Musafir.status(sg, kl, 1, shafii, stayLonger = true) is Musafir.Status.Settled)
     }
 
     @Test fun neverSaysEightyOneKmIsLessThanEightyOne() {

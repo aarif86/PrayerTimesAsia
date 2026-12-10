@@ -23,6 +23,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,6 +49,10 @@ import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.HourglassBottom
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
@@ -118,33 +123,53 @@ import com.prayertimesasia.core.withNotify
 fun WakeUpSheetContent(state: AppState) {
     var page by remember { mutableStateOf(state.alertsPage) }
     val go: (String?) -> Unit = { page = it; state.alertsPage = it }
-    BackHandler(enabled = page != null) { go(null) }
+    // Back goes up one level: a prayer or Set for all goes back to Alerts, Your own azan back to Azan, the rest to the main list.
+    val up: (String?) -> String? = { p ->
+        when {
+            p == null -> null
+            p == "all" || p == "friday" || Prayer.entries.any { it.raw == p } -> "t_alerts"
+            p == "ownAzan" -> "t_azan"
+            else -> null
+        }
+    }
+    BackHandler(enabled = page != null) { go(up(page)) }
+    // A prayer just switched to Alarm on the Alerts page: a short line says when it rings, with Change time.
+    var justSet by remember { mutableStateOf<Prayer?>(null) }
+    Box(Modifier.fillMaxWidth()) {
     when (val now = page) {
         null -> AlertsMainList(state, go)
-        "all" -> SubPage(tr(R.string.all_row), go) { AllFivePage(state) }
-        "check" -> SubPage(tr(R.string.alerts_checkPhone), go) { CheckPhonePage(state) }
-        "ownAzan" -> SubPage("Your own azan", go) { Column { OwnAzanPage(state) } }
-        "friday" -> SubPage(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(state.resolver.naming, true)), go) { FridayAlertPage(state) }
+        "t_alerts" -> SubPage(tr(R.string.alerts_doorAlerts), go, null) { EachPrayerSection(state, go) { justSet = it } }
+        "t_azan" -> SubPage(tr(R.string.alerts_doorAzan), go, null) { AzanSection(state, go) }
+        "t_alarms" -> SubPage(tr(R.string.alerts_doorAlarms), go, null) { NextAlarmSection(state); AlarmSoundSection(state); WakeHadith() }
+        "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { EndReminderSection(state); NudgeSection(state); AwayReminderSection(state) }
+        "t_ramadan" -> SubPage(tr(R.string.alerts_doorRamadan), go, null) { ExtrasSection(state) }
+        "t_quiet" -> SubPage(tr(R.string.settings_quietHours), go, null) { QuietSection(state) }
+        "all" -> SubPage(tr(R.string.all_row), go, "t_alerts") { AllFivePage(state) }
+        "check" -> SubPage(tr(R.string.alerts_checkPhone), go, null) { CheckPhonePage(state) }
+        "ownAzan" -> SubPage(tr(R.string.phone_azan_own), go, "t_azan") { Column { OwnAzanPage(state) } }
+        "friday" -> SubPage(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(state.resolver.naming, true)), go, "t_alerts") { FridayAlertPage(state) }
         else -> {
             val prayer = Prayer.entries.firstOrNull { it.raw == now }
             if (prayer == null) AlertsMainList(state, go)
-            else SubPage(prayer.name(state.resolver.naming), go) { PrayerAlertPage(state, prayer) }
+            else SubPage(prayer.name(state.resolver.naming), go, "t_alerts") { PrayerAlertPage(state, prayer) }
         }
+    }
+    if (page == "t_alerts") JustSetBar(state, justSet, { justSet = null }, go)
     }
 }
 
-/** A page inside the sheet, with a way back to the list. */
+/** A page inside the sheet, with a way back (to the main list, or to the page it came from). */
 @Composable
-private fun SubPage(title: String, go: (String?) -> Unit, content: @Composable () -> Unit) {
-    val back = tr(R.string.phone_alerts_back)
+private fun SubPage(title: String, go: (String?) -> Unit, back: String?, content: @Composable () -> Unit) {
+    val backWord = tr(R.string.phone_alerts_back)
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(48.dp).clip(CircleShape).clickable { go(null) }
-                    .semantics { contentDescription = back },
+                Modifier.size(48.dp).clip(CircleShape).clickable { go(back) }
+                    .semantics { contentDescription = backWord },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Palette.primary) }
             Text(title, style = Txt.title3, color = Palette.primary, modifier = Modifier.padding(start = 4.dp))
@@ -157,36 +182,67 @@ private fun SubPage(title: String, go: (String?) -> Unit, content: @Composable (
 
 @Composable
 private fun AlertsMainList(state: AppState, go: (String?) -> Unit) {
-    // A prayer just switched to Alarm here: a short line says when it rings, with Change time.
-    var justSet by remember { mutableStateOf<Prayer?>(null) }
-    Box(Modifier.fillMaxWidth()) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-            Text(tr(R.string.alerts_title), style = Txt.title3, color = Palette.primary, modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp))
-            CheckCard { go("check") }
-            EachPrayerSection(state, go) { justSet = it }
-            NextAlarmSection(state)
-            ExtrasSection(state)
-            SoundSection(state, go)
-            AlarmSoundSection(state)
-            WakeHadith()
+    val p = state.prefs
+    val context = LocalContext.current
+    val offWord = tr(R.string.common_off)
+    val onWord = tr(R.string.alerts_doorOn)
+    fun count(n: Int) = if (n == 0) offWord else onWord.replace("{n}", n.toString())
+    val on = Prayer.entries.count { p.alertMode(it) != AlertMode.OFF }
+    val alarms = Prayer.entries.count { p.alertMode(it) == AlertMode.ALARM } + (if (p.sahurAlarm != null) 1 else 0)
+    val reminders = EndReminder.PRAYERS.count { (p.endMinutes[it.raw] ?: 0) > 0 } + (if (p.awayReminder) 1 else 0) + (if (p.trackerEnabled && p.windowNudge) 1 else 0)
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+        Text(tr(R.string.alerts_title), style = Txt.title3, color = Palette.primary, modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp))
+        Section(null) {
+            DoorRow(Icons.Filled.NotificationsActive, tr(R.string.alerts_checkPhone), tr(R.string.alerts_nfTitle), "") { go("check") }
         }
-        val prayer = justSet
-        val at = prayer?.let { alertNext(state, it) }
-        if (prayer != null && at != null) {
-            LaunchedEffect(prayer) { kotlinx.coroutines.delay(6000); justSet = null }
-            Row(
-                Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp)).background(Palette.materialStrong).padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(Icons.Filled.Alarm, null, Modifier.size(18.dp), tint = Palette.sunArc)
-                Text(tr(R.string.alerts_alarmSet, "name" to prayer.name(state.resolver.naming), "time" to state.resolver.formatted(at)),
-                    style = Txt.subheadlineSemibold, color = Palette.primary, modifier = Modifier.weight(1f))
-                Text(tr(R.string.alerts_changeTime), style = Txt.footnoteSemibold, color = Palette.sunArc,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { justSet = null; go(prayer.raw) }.padding(8.dp))
-            }
+        Section(null) {
+            DoorRow(Icons.Filled.Notifications, tr(R.string.alerts_doorAlerts), tr(R.string.alerts_doorAlertsSub), count(on)) { go("t_alerts") }
+            DoorRow(Icons.Filled.Mic, tr(R.string.alerts_doorAzan), tr(R.string.alerts_doorAzanSub), if (p.azanSound && Azan.isAvailable(context)) "" else offWord) { go("t_azan") }
+            DoorRow(Icons.Filled.Alarm, tr(R.string.alerts_doorAlarms), tr(R.string.alerts_doorAlarmsSub), count(alarms)) { go("t_alarms") }
+            DoorRow(Icons.Filled.HourglassBottom, tr(R.string.alerts_doorReminders), tr(R.string.alerts_doorRemindersSub), count(reminders)) { go("t_reminders") }
         }
+        Section(null) {
+            DoorRow(Icons.Filled.NightsStay, tr(R.string.alerts_doorRamadan), tr(R.string.alerts_doorRamadanSub), "") { go("t_ramadan") }
+            DoorRow(Icons.Filled.Bedtime, tr(R.string.settings_quietHours), tr(R.string.alerts_doorQuietAndroidSub), "") { go("t_quiet") }
+        }
+    }
+}
+
+/** One door on the main page: icon, name, one line about it, what is set now, and an arrow. */
+@Composable
+private fun DoorRow(icon: ImageVector, title: String, sub: String, value: String, open: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = open).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(icon, null, Modifier.size(24.dp), tint = Palette.sunArc)
+        Column(Modifier.weight(1f)) {
+            Text(title, style = Txt.body, color = Palette.primary)
+            Text(sub, style = Txt.footnote, color = Palette.secondary)
+        }
+        if (value.isNotEmpty()) Text(value, style = Txt.body, color = Palette.secondary)
+        Icon(Icons.Filled.ChevronRight, null, Modifier.size(20.dp), tint = Palette.secondary)
+    }
+}
+
+/** The short line pinned at the bottom of the sheet after a prayer is set to Alarm, with Change time. */
+@Composable
+private fun BoxScope.JustSetBar(state: AppState, prayer: Prayer?, clear: () -> Unit, go: (String?) -> Unit) {
+    val at = prayer?.let { alertNext(state, it) }
+    if (prayer == null || at == null) return
+    LaunchedEffect(prayer) { kotlinx.coroutines.delay(6000); clear() }
+    Row(
+        Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp)).background(Palette.materialStrong).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Filled.Alarm, null, Modifier.size(18.dp), tint = Palette.sunArc)
+        Text(tr(R.string.alerts_alarmSet, "name" to prayer.name(state.resolver.naming), "time" to state.resolver.formatted(at)),
+            style = Txt.subheadlineSemibold, color = Palette.primary, modifier = Modifier.weight(1f))
+        Text(tr(R.string.alerts_changeTime), style = Txt.footnoteSemibold, color = Palette.sunArc,
+            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { clear(); go(prayer.raw) }.padding(8.dp))
     }
 }
 
@@ -246,24 +302,6 @@ private fun AllFivePage(state: AppState) {
             state.setAllFive(level, if (level == AllLevel.NOTIFY || level == AllLevel.AZAN) early else null, fajrToo)
             done = true
         }
-    }
-}
-
-@Composable
-private fun CheckCard(open: () -> Unit) {
-    Column(
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp)).background(Palette.sunArc.copy(alpha = 0.14f))
-            .clickable(onClick = open).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Filled.NotificationsActive, null, Modifier.size(18.dp), tint = Palette.primary)
-            Text(tr(R.string.alerts_nfTitle), style = Txt.subheadlineSemibold, color = Palette.primary)
-        }
-        Text(tr(R.string.alerts_nfCardSubAndroid), style = Txt.footnote, color = Palette.secondary)
-        Text(tr(R.string.alerts_checkPhone), style = Txt.footnoteSemibold, color = Color.Black,
-            modifier = Modifier.clip(CircleShape).background(Palette.sunArc).padding(horizontal = 12.dp, vertical = 6.dp))
     }
 }
 
@@ -350,7 +388,14 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
             if (m > 0) state.enableReminder(m) else state.update { it.copy(reminderMinutesBefore = 0) }
         }
     }
-    // Early reminders when away from home: one choice per prayer. Home and the check stay on the phone.
+}
+
+/** Reminders page, part one: early reminders when away from home. Home and the check stay on the phone. */
+@Composable
+private fun AwayReminderSection(state: AppState) {
+    val r = state.resolver
+    val p = state.prefs
+    val offWord = tr(R.string.common_off)
     Section(tr(R.string.early_awayHead), tr(R.string.early_privacy)) {
         SwitchRow(tr(R.string.early_awaySwitch), p.awayReminder, sub = tr(R.string.early_awaySwitchSub)) { state.setAwayReminder(it) }
         if (p.home == null) {
@@ -369,7 +414,14 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
             Text(tr(R.string.early_howEarlyFoot), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         }
     }
-    // "Before time ends": one quiet reminder per prayer, Off until chosen.
+}
+
+/** Reminders page, part two: "Before time ends", one quiet reminder per prayer, Off until chosen. */
+@Composable
+private fun EndReminderSection(state: AppState) {
+    val r = state.resolver
+    val p = state.prefs
+    val offWord = tr(R.string.common_off)
     Section(tr(R.string.alerts_endReminder), tr(R.string.alerts_endReminderSub)) {
         EndReminder.PRAYERS.forEach { prayer ->
             val mins = p.endMinutes[prayer.raw] ?: 0
@@ -528,6 +580,12 @@ private fun ExtrasSection(state: AppState) {
         SwitchRow(tr(R.string.settings_berbukaAlert), p.berbukaAlert, sub = tr(R.string.settings_berbukaAlertSub, "name" to Prayer.MAGHRIB.name(r.naming)) + about { it.time(Prayer.MAGHRIB) }) { on -> state.setRamadanAlert(on) { q, v -> q.copy(berbukaAlert = v) } }
         SwitchRow(tr(R.string.settings_qiyam), p.qiyamAlert, sub = tr(R.string.settings_qiyamSub) + lastThird) { on -> state.setRamadanAlert(on) { q, v -> q.copy(qiyamAlert = v) } }
     }
+}
+
+/** Reminders page: the tracker nudge before time runs out. */
+@Composable
+private fun NudgeSection(state: AppState) {
+    val p = state.prefs
     if (p.trackerEnabled) {
         Section(null) {
             SwitchRow(tr(R.string.settings_nudge), p.windowNudge, sub = tr(R.string.phone_alerts_nudgeSub)) { on ->
@@ -538,18 +596,44 @@ private fun ExtrasSection(state: AppState) {
 }
 
 @Composable
-private fun SoundSection(state: AppState, go: (String?) -> Unit) {
-    val r = state.resolver
+private fun AzanSection(state: AppState, go: (String?) -> Unit) {
     val p = state.prefs
     val context = LocalContext.current
-    Section(tr(R.string.alerts_sound), tr(R.string.phone_alerts_soundFoot)) {
+    Section(null, tr(R.string.phone_alerts_soundFoot)) {
         if (Azan.isAvailable(context)) {
             SwitchRow(tr(R.string.settings_azan), p.azanSound, sub = tr(R.string.phone_alerts_azanSub)) { on -> state.update { it.copy(azanSound = on) } }
-            // Short call or full azan. Their own azan (Settings, Your own azan) replaces both, so the choice hides then.
+            // Short call or full azan. Their own azan (the last row here) replaces both, so the choice hides then.
             if (p.azanSound && Azan.voices(context).isNotEmpty()) {
                 AzanChoiceRows(state, go)
+            } else {
+                OwnAzanRow(OwnAzan.isSet(context)) { go("ownAzan") }
             }
+        } else {
+            OwnAzanRow(OwnAzan.isSet(context)) { go("ownAzan") }
         }
+    }
+}
+
+@Composable
+private fun OwnAzanRow(ownSet: Boolean, open: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = open).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(tr(R.string.phone_azan_own), style = Txt.body, color = Palette.primary)
+            Text(if (ownSet) tr(R.string.phone_alerts_yourFile) else "Pick an audio file on this phone", style = Txt.footnote, color = Palette.secondary)
+        }
+        Text(if (ownSet) tr(R.string.common_on) else tr(R.string.common_off), style = Txt.body, color = Palette.secondary)
+        Icon(Icons.Filled.ChevronRight, null, Modifier.size(20.dp), tint = Palette.secondary)
+    }
+}
+
+@Composable
+private fun QuietSection(state: AppState) {
+    val r = state.resolver
+    val p = state.prefs
+    Section(null) {
         SwitchRow(tr(R.string.settings_buzzOnly), p.buzzOnly, sub = tr(R.string.alerts_buzzSub)) { on -> state.update { it.copy(buzzOnly = on) } }
         SwitchRow(tr(R.string.settings_quietHours), p.quietHours, sub = tr(R.string.alerts_quietSub, "name" to Prayer.FAJR.name(r.naming))) { on -> state.update { it.copy(quietHours = on) } }
         if (p.quietHours) {
