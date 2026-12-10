@@ -302,9 +302,8 @@ struct RugSections: View {
             VStack(spacing: 4) {
                 ZStack {
                     RugImage(rug: r)
-                        .blur(radius: open ? 0 : 7)
-                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(isCurrent || r.id == chosenNext ? Theme.accent : .clear, lineWidth: 3))
-                    if !open { Image(systemName: "lock.fill").foregroundStyle(Theme.accent).font(.title3) }
+                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(isCurrent || r.id == chosenNext ? RugMark.colour : .clear, lineWidth: 3))
+                        .overlay(alignment: .topTrailing) { if !open { RugLockBadge() } }
                 }
                 Text(r.name).font(.caption2.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
                 Text(status).font(.caption2).foregroundStyle(.secondary)
@@ -331,10 +330,7 @@ struct RugSections: View {
                             Button { viewing = RugViewing(rug: r, year: nil, fraction: 1, note: ownDrawing, allowShare: false) } label: {
                                 VStack(spacing: 4) {
                                     RugImage(rug: r)
-                                        .overlay(alignment: .topTrailing) {
-                                            Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.black)
-                                                .padding(5).background(Theme.accent, in: Circle()).padding(5)
-                                        }
+                                        .overlay(alignment: .topTrailing) { RugLockBadge() }
                                     Text(r.name).font(.caption2.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
                                 }
                             }
@@ -444,5 +440,25 @@ extension View {
                 }
             }
         }
+    }
+}
+
+
+/// One look for every locked rug: a small quiet lock in the corner, the rug itself always clear.
+/// Muted colours only (no orange), readable in light and dark.
+enum RugMark {
+    /// Dusk Indigo on light, Kiswah Gold on dark: outline for the rug being woven or chosen next.
+    static let colour = Color(UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0.886, green: 0.714, blue: 0.353, alpha: 1)
+        : UIColor(red: 0.227, green: 0.204, blue: 0.502, alpha: 1) })
+}
+
+struct RugLockBadge: View {
+    var body: some View {
+        Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)
+            .padding(5).background(.regularMaterial, in: Circle())
+            .overlay(Circle().strokeBorder(Color.secondary.opacity(0.4), lineWidth: 1))
+            .padding(4)
+            .accessibilityHidden(true)
     }
 }
