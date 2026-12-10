@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
@@ -235,9 +235,8 @@ fun RugSection(state: AppState) {
                             ) {
                                 Box {
                                     RugPicture(rug, Modifier.fillMaxWidth()
-                                        .then(if (mark) Modifier.border(3.dp, Palette.accent, RoundedCornerShape(6.dp)) else Modifier)
-                                        .then(if (openRug) Modifier else Modifier.blur(6.dp)))
-                                    if (!openRug) Icon(Icons.Filled.Lock, null, Modifier.align(Alignment.Center).size(24.dp), tint = Palette.accent)
+                                        .then(if (mark) Modifier.border(3.dp, rugMarkColour(), RoundedCornerShape(6.dp)) else Modifier))
+                                    if (!openRug) RugLockBadge(Modifier.align(Alignment.TopEnd))
                                 }
                                 Text(rug.name, style = Txt.caption2, color = Palette.primary, textAlign = TextAlign.Center)
                                 Text(status, style = Txt.caption2, color = Palette.secondary, textAlign = TextAlign.Center)
@@ -262,9 +261,7 @@ fun RugSection(state: AppState) {
                         ) {
                             Box {
                                 RugPicture(rug, Modifier.fillMaxWidth())
-                                Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(20.dp).clip(CircleShape).background(Palette.accent), contentAlignment = Alignment.Center) {
-                                    Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = Color(0xFF1B1410))
-                                }
+                                RugLockBadge(Modifier.align(Alignment.TopEnd))
                             }
                             Text(rug.name, style = Txt.caption2, color = Palette.primary, textAlign = TextAlign.Center)
                         }
@@ -379,5 +376,19 @@ private fun RugViewer(rug: Rugs.Rug, note: String?, onWeave: (() -> Unit)?, onCl
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.Close, tr(R.string.rug_close), tint = Color.White) }
         }
+    }
+}
+
+
+/** Dusk Indigo on light, Kiswah Gold on dark: outline for the rug being woven or chosen next. No orange. */
+@Composable
+private fun rugMarkColour(): Color = if (isSystemInDarkTheme()) Color(0xFFE2B65A) else Color(0xFF3A3480)
+
+/** One look for every locked rug: a small quiet lock in the corner, the rug itself always clear. */
+@Composable
+private fun RugLockBadge(modifier: Modifier = Modifier) {
+    Box(modifier.padding(4.dp).size(20.dp).clip(CircleShape).background(if (isSystemInDarkTheme()) Color(0xFF23232A) else Color.White).border(1.dp, Palette.secondary.copy(alpha = 0.4f), CircleShape),
+        contentAlignment = Alignment.Center) {
+        Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = Palette.secondary)
     }
 }
