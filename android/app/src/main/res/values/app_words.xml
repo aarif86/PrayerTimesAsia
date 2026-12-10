@@ -717,15 +717,15 @@
     <string name="phone_searchCity" formatted="false">Search any city, like Hanoi, Istanbul, London or Toronto. Times are calculated on your phone, so they keep working offline.</string>
     <string name="phone_cityOrPlace" formatted="false">City or place</string>
     <string name="phone_homeGuess" formatted="false">We guessed it from where your phone was when you first opened the app. Home is used to work out when you count as a traveller, so please check it.</string>
-    <string name="phone_trackerKept" formatted="false">Tap a prayer on the Prayer screen once its time has come to tick it off. Your tracker is kept only on this phone. It is never uploaded, and it moves to a new phone only through Move my settings.</string>
-    <string name="phone_trackerFoot" formatted="false">Tap a prayer on the Prayer screen once it has passed to tick it off, and keep a streak. Tap the streak to mark a day as excused (haid, illness) so it carries on. Kept only on this phone.</string>
+    <string name="phone_trackerKept" formatted="false">Tap a prayer on the Prayer screen once its time has come to tick it off. Your tracker stays on your phone and we never see it. On Apple devices it also syncs through your own iCloud, which we cannot read. To use a new phone, open Move to a new phone in Settings.</string>
+    <string name="phone_trackerFoot" formatted="false">Tap a prayer on the Prayer screen once it has passed to tick it off, and keep a streak. Tap the streak to mark a day as excused (haid, illness) so it carries on. Stays on your phone. On Apple devices it syncs through your own iCloud.</string>
     <string name="phone_namesFoot" formatted="false">Automatic shows English names like Fajr and Isha, or your phone\'s language if we have it. Pick Malay for Subuh and Isyak. Your names stay the same wherever you go. When you travel somewhere that uses other words, the local name shows small underneath, like Subuh in Kuala Lumpur, so the masjid\'s signs make sense. Spellings follow each authority\'s own timetable.</string>
     <string name="phone_accuracyFoot" formatted="false">Every day shows its source grade. A is official, B is confirmed by a masjid, C is checked by the community, D is calculated. F (falak) marks a reading from your own shadow stick, which only checks the times. In Singapore, Malaysia and Indonesia the app downloads the official MUIS, JAKIM or Kemenag timetable for the year (only the year, zone code or regency name is sent) and keeps it for offline use. Everywhere else, and before that download, times are calculated on your phone with the country\'s own method. That calculation is checked against every day of the 2026 MUIS, JAKIM and Kemenag timetables. For Singapore it is never earlier than the official time (at most 2 minutes later). For Malaysia and Indonesia it is within about 2 minutes.</string>
     <string name="phone_usageSub" formatted="false">Usage counts tell us how many people use the app and in which city and country, so we know where to add official timetables. A random number stands in for you. No name, no exact location, no IP address kept.</string>
-    <string name="phone_alertsEachPhone" formatted="false">Prayer alerts need permission on each phone. Turn them on in Settings › Alerts.</string>
+    <string name="phone_alertsEachPhone" formatted="false">Prayer alerts need permission on each phone. Turn them on in Settings › Alerts and alarms.</string>
     <string name="phone_movingFoot" formatted="false">Your places, choices and tracker history travel inside a QR code or link. No account, nothing uploaded. Works between iPhone, Android and the web. Restoring a new iPhone from an iCloud backup brings them too.</string>
     <string name="phone_settingsBack" formatted="false">Your settings are back, just as you left them. Your phone keeps a private copy, so deleting the app never loses them.</string>
-    <string name="phone_bringHow" formatted="false">On your other phone or browser, open Settings › Move my settings. It shows a QR code and a link.</string>
+    <string name="phone_bringHow" formatted="false">On your other phone or browser, open Settings › Move to a new phone › Move my settings. It shows a QR code and a link.</string>
     <string name="phone_scanQr" formatted="false">Scan the QR code</string>
     <string name="phone_orPaste" formatted="false">Or type or paste the link</string>
     <string name="phone_cameraForScan" formatted="false">Bring in settings needs the camera to scan the QR code. Nothing is recorded. You can paste the link instead.</string>
@@ -1182,7 +1182,7 @@
     <string name="settings_namesFootPhone" formatted="false">Pick Malay for Subuh and Isyak. When you travel, the local name shows small beside it, so the masjid\'s signs make sense.</string>
     <string name="settings_pretendFoot" formatted="false">Shows a pretend Ramadan or Eid date so you can try it early.</string>
     <string name="settings_pretendOnFoot" formatted="false">Pretend mode is on. The app shows a pretend date, not today\'s. Turn it off before you rely on the times.</string>
-    <string name="settings_trackerFootPhone" formatted="false">Tick off each prayer on the Prayer screen once it has passed, and keep a streak. Tap the streak to mark a day as excused, like haid or illness, so it carries on. Kept only on this phone.</string>
+    <string name="settings_trackerFootPhone" formatted="false">Tick off each prayer on the Prayer screen once it has passed, and keep a streak. Tap the streak to mark a day as excused, like haid or illness, so it carries on. Stays on your phone. On Apple devices it syncs through your own iCloud.</string>
     <string name="settings_trackerNudgeNote" formatted="false">The nudge before time runs out is in Alerts and alarms.</string>
     <string name="settings_movingFootPhone" formatted="false">A QR code or link carries your places, choices and tracker. No account and nothing uploaded. Works with Android, iPhone and the web. Setting up a new Android phone from your Google backup brings them too.</string>
     <string name="settings_privacyPhone" formatted="false">Your exact location stays on your phone</string>
@@ -1451,7 +1451,7 @@
     <string name="phone_suggest_send" formatted="false">Send your suggestion</string>
     <string name="phone_onboard_title" formatted="false">Prayer Times\nAsia</string>
     <string name="phone_credits_also" formatted="false">Also</string>
-    <string name="phone_move_otherPhone" formatted="false">On the other phone, open Prayer Times Asia › Settings › Bring in settings and scan this code. No app there? Point its camera at the code and it opens the web app with your settings.</string>
+    <string name="phone_move_otherPhone" formatted="false">On the other phone, open Prayer Times Asia › Settings › Move to a new phone › Bring in settings and scan this code. No app there? Point its camera at the code and it opens the web app with your settings.</string>
     <string name="phone_azan_yours" formatted="false">Your azan</string>
     <string name="phone_azan_goBack" formatted="false">Go back to the app\'s azan</string>
     <string name="phone_azan_pick" formatted="false">Pick an azan recording saved on this iPhone or in Files. We use the start of it, up to {n} seconds, with a soft fade at the end, and even out the volume. iPhone does not play alert sounds longer than 30 seconds. The file stays on this phone. We never upload it or share it.</string>
@@ -1516,7 +1516,7 @@
     <string name="phone_a11y_menuLook" formatted="false">Menu, look {name}</string>
     <string name="phone_a11y_menuHint" formatted="false">Light or dark, the five looks and the prayer tracker.</string>
     <string name="phone_a11y_sourceGrade" formatted="false">Source grade {grade}, {a}</string>
-    <string name="phone_tracker_howTo" formatted="false">Tap a prayer on the Prayer screen once its time has come to tick it off. Your tracker is kept only on this phone, never uploaded, and it moves to a new phone only through Move my settings.</string>
+    <string name="phone_tracker_howTo" formatted="false">Tap a prayer on the Prayer screen once its time has come to tick it off. Your tracker stays on your phone and we never see it. On Apple devices it also syncs through your own iCloud, which we cannot read. To use a new phone, open Move to a new phone in Settings.</string>
     <string name="phone_tracker_markNot" formatted="false">Mark as not prayed</string>
     <string name="phone_tracker_mark" formatted="false">Mark as prayed</string>
     <string name="phone_tracker_excusedUndo" formatted="false">Excused today (tap to undo)</string>

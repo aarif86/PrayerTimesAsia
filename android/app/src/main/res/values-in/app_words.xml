@@ -717,15 +717,15 @@
     <string name="phone_searchCity" formatted="false">Cari kota mana pun, seperti Hanoi, Istanbul, London atau Toronto. Waktu dihitung di ponsel Anda, jadi tetap berfungsi tanpa internet.</string>
     <string name="phone_cityOrPlace" formatted="false">Kota atau tempat</string>
     <string name="phone_homeGuess" formatted="false">Kami menebaknya dari lokasi ponsel Anda saat pertama membuka aplikasi. Rumah dipakai untuk menentukan kapan Anda terhitung musafir, jadi mohon periksa.</string>
-    <string name="phone_trackerKept" formatted="false">Ketuk salat di layar Salat setelah waktunya tiba untuk mencentangnya. Pencatat Anda hanya disimpan di ponsel ini. Tidak pernah diunggah, dan hanya pindah ke ponsel baru lewat Pindahkan pengaturan saya.</string>
-    <string name="phone_trackerFoot" formatted="false">Ketuk salat di layar Salat setelah waktunya lewat untuk mencentangnya, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur (haid, sakit) agar tetap berlanjut. Hanya disimpan di ponsel ini.</string>
+    <string name="phone_trackerKept" formatted="false">Ketuk salat di layar Salat setelah waktunya tiba untuk mencentangnya. Pelacak Anda tetap di ponsel Anda dan kami tidak pernah melihatnya. Di perangkat Apple, data ini juga tersinkron lewat iCloud Anda sendiri, yang tidak bisa kami baca. Untuk memakai ponsel baru, buka Pindah ke ponsel baru di Pengaturan.</string>
+    <string name="phone_trackerFoot" formatted="false">Ketuk salat di layar Salat setelah waktunya lewat untuk mencentangnya, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur (haid, sakit) agar tetap berlanjut. Tetap di ponsel Anda. Di perangkat Apple, data ini tersinkron lewat iCloud Anda sendiri.</string>
     <string name="phone_namesFoot" formatted="false">Otomatis menampilkan nama bahasa Inggris seperti Fajr dan Isha, atau bahasa ponsel Anda jika tersedia. Pilih bahasa Indonesia untuk Subuh dan Isya. Nama pilihan Anda tetap sama ke mana pun Anda pergi. Saat Anda bepergian ke tempat yang memakai kata lain, nama setempat tampil kecil di bawahnya, seperti Subuh di Kuala Lumpur, agar papan masjid mudah dipahami. Ejaan mengikuti jadwal setiap otoritas.</string>
     <string name="phone_accuracyFoot" formatted="false">Setiap hari menampilkan tingkat sumbernya. A resmi, B dikonfirmasi masjid, C diperiksa komunitas, D dihitung. F (falak) menandai pembacaan dari tongkat bayangan Anda sendiri, yang hanya memeriksa waktu. Di Singapura, Malaysia dan Indonesia, aplikasi mengunduh jadwal resmi MUIS, JAKIM atau Kemenag untuk tahun itu (hanya tahun, kode zona atau nama kabupaten yang dikirim) dan menyimpannya untuk dipakai tanpa internet. Di tempat lain, dan sebelum unduhan itu, waktu dihitung di ponsel Anda dengan metode negara itu sendiri. Hitungan itu diperiksa terhadap setiap hari jadwal MUIS, JAKIM dan Kemenag 2026. Untuk Singapura, tidak pernah lebih awal dari waktu resmi (paling lambat 2 menit). Untuk Malaysia dan Indonesia, selisihnya sekitar 2 menit.</string>
     <string name="phone_usageSub" formatted="false">Hitungan pemakaian memberi tahu kami berapa banyak orang yang memakai aplikasi dan di kota serta negara mana, agar kami tahu di mana perlu menambah jadwal resmi. Angka acak dipakai sebagai pengganti Anda. Tanpa nama, tanpa lokasi tepat, tanpa alamat IP yang disimpan.</string>
-    <string name="phone_alertsEachPhone" formatted="false">Pemberitahuan salat memerlukan izin di setiap ponsel. Aktifkan di Pengaturan › Pemberitahuan.</string>
+    <string name="phone_alertsEachPhone" formatted="false">Pemberitahuan salat memerlukan izin di setiap ponsel. Aktifkan di Pengaturan › Pemberitahuan dan alarm.</string>
     <string name="phone_movingFoot" formatted="false">Tempat, pilihan dan riwayat pencatat Anda pindah di dalam kode QR atau tautan. Tanpa akun, tanpa unggahan. Berfungsi di iPhone, Android dan web. Memulihkan iPhone baru dari cadangan iCloud juga membawanya.</string>
     <string name="phone_settingsBack" formatted="false">Pengaturan Anda sudah kembali, persis seperti sebelumnya. Ponsel Anda menyimpan salinan pribadi, jadi menghapus aplikasi tidak menghilangkannya.</string>
-    <string name="phone_bringHow" formatted="false">Di ponsel atau peramban lain, buka Pengaturan › Pindahkan pengaturan saya. Akan tampil kode QR dan tautan.</string>
+    <string name="phone_bringHow" formatted="false">Di ponsel atau peramban lain, buka Pengaturan › Pindah ke ponsel baru › Pindahkan pengaturan saya. Akan tampil kode QR dan tautan.</string>
     <string name="phone_scanQr" formatted="false">Pindai kode QR</string>
     <string name="phone_orPaste" formatted="false">Atau ketik atau tempel tautannya</string>
     <string name="phone_cameraForScan" formatted="false">Ambil pengaturan memerlukan kamera untuk memindai kode QR. Tidak ada yang direkam. Anda juga dapat menempel tautannya.</string>
@@ -1182,7 +1182,7 @@
     <string name="settings_namesFootPhone" formatted="false">Pilih bahasa Indonesia untuk Subuh dan Isya. Saat Anda bepergian, nama setempat tampil kecil di sampingnya, agar papan masjid mudah dipahami.</string>
     <string name="settings_pretendFoot" formatted="false">Menampilkan tanggal Ramadan atau Idulfitri sebagai contoh agar Anda bisa mencobanya lebih awal.</string>
     <string name="settings_pretendOnFoot" formatted="false">Mode uji coba sedang aktif. Aplikasi menampilkan tanggal contoh, bukan tanggal hari ini. Matikan sebelum Anda mengandalkan waktu salat.</string>
-    <string name="settings_trackerFootPhone" formatted="false">Centang setiap salat di layar Salat setelah waktunya lewat, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur, seperti haid atau sakit, agar tetap berlanjut. Hanya disimpan di ponsel ini.</string>
+    <string name="settings_trackerFootPhone" formatted="false">Centang setiap salat di layar Salat setelah waktunya lewat, dan jaga rangkaian beruntun. Ketuk rangkaian beruntun untuk menandai hari uzur, seperti haid atau sakit, agar tetap berlanjut. Tetap di ponsel Anda. Di perangkat Apple, data ini tersinkron lewat iCloud Anda sendiri.</string>
     <string name="settings_trackerNudgeNote" formatted="false">Pengingat sebelum waktu habis ada di Pemberitahuan dan alarm.</string>
     <string name="settings_movingFootPhone" formatted="false">Kode QR atau tautan membawa tempat, pilihan dan pencatat Anda. Tanpa akun dan tanpa unggahan. Berfungsi di Android, iPhone dan web. Menyiapkan ponsel Android baru dari cadangan Google Anda juga ikut membawanya.</string>
     <string name="settings_privacyPhone" formatted="false">Lokasi tepat Anda tetap di ponsel Anda</string>
@@ -1451,7 +1451,7 @@
     <string name="phone_suggest_send" formatted="false">Kirim saran Anda</string>
     <string name="phone_onboard_title" formatted="false">Prayer Times\nAsia</string>
     <string name="phone_credits_also" formatted="false">Juga</string>
-    <string name="phone_move_otherPhone" formatted="false">Di ponsel lain, buka Prayer Times Asia › Pengaturan › Bawa masuk pengaturan lalu pindai kode ini. Tidak ada aplikasinya? Arahkan kamera ke kode itu dan aplikasi web terbuka dengan pengaturan Anda.</string>
+    <string name="phone_move_otherPhone" formatted="false">Di ponsel lain, buka Prayer Times Asia › Pengaturan › Pindah ke ponsel baru › Bawa masuk pengaturan lalu pindai kode ini. Tidak ada aplikasinya? Arahkan kamera ke kode itu dan aplikasi web terbuka dengan pengaturan Anda.</string>
     <string name="phone_azan_yours" formatted="false">Azan Anda</string>
     <string name="phone_azan_goBack" formatted="false">Kembali ke azan aplikasi</string>
     <string name="phone_azan_pick" formatted="false">Pilih rekaman azan yang tersimpan di iPhone ini atau di Berkas. Kami memakai bagian awalnya, hingga {n} detik, dengan pemudaran lembut di akhir, dan menyamakan volume. iPhone tidak memutar suara peringatan lebih dari 30 detik. Berkas tetap di ponsel ini. Kami tidak pernah mengunggah atau membagikannya.</string>
@@ -1516,7 +1516,7 @@
     <string name="phone_a11y_menuLook" formatted="false">Menu, tampilan {name}</string>
     <string name="phone_a11y_menuHint" formatted="false">Terang atau gelap, lima tampilan, dan pelacak salat.</string>
     <string name="phone_a11y_sourceGrade" formatted="false">Sumber tingkat {grade}, {a}</string>
-    <string name="phone_tracker_howTo" formatted="false">Ketuk salat di layar Salat saat waktunya tiba untuk menandainya. Pelacak Anda hanya disimpan di ponsel ini, tidak pernah diunggah, dan hanya pindah ke ponsel baru lewat Pindahkan pengaturan saya.</string>
+    <string name="phone_tracker_howTo" formatted="false">Ketuk salat di layar Salat saat waktunya tiba untuk menandainya. Pelacak Anda tetap di ponsel Anda dan kami tidak pernah melihatnya. Di perangkat Apple, data ini juga tersinkron lewat iCloud Anda sendiri, yang tidak bisa kami baca. Untuk memakai ponsel baru, buka Pindah ke ponsel baru di Pengaturan.</string>
     <string name="phone_tracker_markNot" formatted="false">Tandai belum salat</string>
     <string name="phone_tracker_mark" formatted="false">Tandai sudah salat</string>
     <string name="phone_tracker_excusedUndo" formatted="false">Uzur hari ini (ketuk untuk batal)</string>

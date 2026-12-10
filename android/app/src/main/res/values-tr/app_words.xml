@@ -717,15 +717,15 @@
     <string name="phone_searchCity" formatted="false">Hanoi, İstanbul, Londra ya da Toronto gibi herhangi bir şehri arayın. Vakitler telefonunuzda hesaplanır, internetsiz de çalışır.</string>
     <string name="phone_cityOrPlace" formatted="false">Şehir ya da yer</string>
     <string name="phone_homeGuess" formatted="false">Uygulamayı ilk açtığınızda telefonunuzun bulunduğu yerden tahmin ettik. Ev, ne zaman yolcu sayılacağınızı hesaplamak için kullanılır, lütfen kontrol edin.</string>
-    <string name="phone_trackerKept" formatted="false">Vakti girince Namaz ekranında namaza dokunarak işaretleyin. Takibiniz sadece bu telefonda tutulur. Asla yüklenmez ve yeni bir telefona yalnızca Ayarlarımı taşı ile geçer.</string>
-    <string name="phone_trackerFoot" formatted="false">Vakti geçen bir namazı işaretlemek için Namaz ekranında ona dokunun ve serinizi sürdürün. Seri devam etsin diye bir günü mazeretli (hayız, hastalık) yapmak için seriye dokunun. Sadece bu telefonda tutulur.</string>
+    <string name="phone_trackerKept" formatted="false">Vakti girince Namaz ekranında namaza dokunarak işaretleyin. Takibiniz telefonunuzda kalır ve onu hiç görmeyiz. Apple cihazlarda ayrıca kendi iCloud hesabınız üzerinden eşitlenir, bunu biz okuyamayız. Yeni telefon kullanmak için Ayarlar\'da Yeni telefona taşı\'yı açın.</string>
+    <string name="phone_trackerFoot" formatted="false">Vakti geçen bir namazı işaretlemek için Namaz ekranında ona dokunun ve serinizi sürdürün. Seri devam etsin diye bir günü mazeretli (hayız, hastalık) yapmak için seriye dokunun. Telefonunuzda kalır. Apple cihazlarda kendi iCloud hesabınız üzerinden eşitlenir.</string>
     <string name="phone_namesFoot" formatted="false">Otomatik, Fajr ve Isha gibi İngilizce adları ya da varsa telefonunuzun dilini gösterir. Subuh ve Isyak için Malayca\'yı seçin. Adlarınız nereye giderseniz gidin aynı kalır. Başka kelimeler kullanılan bir yere gittiğinizde, caminin tabelaları anlaşılsın diye yerel ad altta küçük gösterilir, Kuala Lumpur\'da Subuh gibi. Yazımlar her kurumun kendi cetveline göredir.</string>
     <string name="phone_accuracyFoot" formatted="false">Her gün kaynak derecesini gösterir. A resmî, B bir cami tarafından onaylanmış, C topluluk tarafından kontrol edilmiş, D hesaplanmıştır. F (falak) kendi gölge çubuğunuzdan bir ölçümdür ve yalnızca vakitleri kontrol eder. Singapur, Malezya ve Endonezya\'da uygulama yılın resmî MUIS, JAKIM ya da Kemenag cetvelini indirir (yalnızca yıl, bölge kodu ya da ilçe adı gönderilir) ve çevrimdışı kullanım için saklar. Diğer her yerde ve o indirmeden önce, vakitler telefonunuzda ülkenin kendi yöntemiyle hesaplanır. Bu hesap 2026 MUIS, JAKIM ve Kemenag cetvellerinin her günüyle karşılaştırılmıştır. Singapur\'da resmî vakitten asla erken değildir (en fazla 2 dakika geç). Malezya ve Endonezya\'da yaklaşık 2 dakika içindedir.</string>
     <string name="phone_usageSub" formatted="false">Kullanım sayıları uygulamayı kaç kişinin hangi şehir ve ülkede kullandığını söyler, böylece resmî cetvelleri nereye ekleyeceğimizi biliriz. Sizin yerinize rastgele bir sayı kullanılır. Ad, tam konum ya da IP adresi tutulmaz.</string>
-    <string name="phone_alertsEachPhone" formatted="false">Namaz bildirimleri her telefonda izin ister. Ayarlar › Bildirimler\'den açın.</string>
+    <string name="phone_alertsEachPhone" formatted="false">Namaz bildirimleri her telefonda izin ister. Ayarlar › Bildirimler ve alarmlar\'dan açın.</string>
     <string name="phone_movingFoot" formatted="false">Yerleriniz, seçimleriniz ve takip geçmişiniz bir QR kod ya da bağlantı içinde taşınır. Hesap yok, yükleme yok. iPhone, Android ve web arasında çalışır. Yeni bir iPhone\'u iCloud yedeğinden geri yüklemek de bunları getirir.</string>
     <string name="phone_settingsBack" formatted="false">Ayarlarınız bıraktığınız gibi geri geldi. Telefonunuz özel bir kopya tutar, uygulamayı silmek onları asla kaybettirmez.</string>
-    <string name="phone_bringHow" formatted="false">Diğer telefonunuzda ya da tarayıcınızda Ayarlar › Ayarlarımı taşı\'yı açın. Bir QR kod ve bağlantı gösterir.</string>
+    <string name="phone_bringHow" formatted="false">Diğer telefonunuzda ya da tarayıcınızda Ayarlar › Yeni telefona taşı › Ayarlarımı taşı\'yı açın. Bir QR kod ve bağlantı gösterir.</string>
     <string name="phone_scanQr" formatted="false">QR kodu tara</string>
     <string name="phone_orPaste" formatted="false">Ya da bağlantıyı yazın veya yapıştırın</string>
     <string name="phone_cameraForScan" formatted="false">Ayarları getir, QR kodu taramak için kameraya ihtiyaç duyar. Hiçbir şey kaydedilmez. Bunun yerine bağlantıyı yapıştırabilirsiniz.</string>
@@ -1182,7 +1182,7 @@
     <string name="settings_namesFootPhone" formatted="false">Subuh ve Isyak için Malayca seçin. Seyahatte yerel ad yanında küçük görünür, böylece mescidin tabelaları anlaşılır.</string>
     <string name="settings_pretendFoot" formatted="false">Erken denemeniz için deneme bir Ramazan veya Bayram tarihi gösterir.</string>
     <string name="settings_pretendOnFoot" formatted="false">Deneme modu açık. Uygulama bugünün değil deneme tarihini gösteriyor. Vakitlere güvenmeden önce kapatın.</string>
-    <string name="settings_trackerFootPhone" formatted="false">Her namazı vakti geçince Namaz ekranında işaretleyin ve serinizi sürdürün. Hayız veya hastalık gibi mazeretli bir günü işaretlemek için seriye dokunun, böylece devam eder. Yalnızca bu telefonda tutulur.</string>
+    <string name="settings_trackerFootPhone" formatted="false">Her namazı vakti geçince Namaz ekranında işaretleyin ve serinizi sürdürün. Hayız veya hastalık gibi mazeretli bir günü işaretlemek için seriye dokunun, böylece devam eder. Telefonunuzda kalır. Apple cihazlarda kendi iCloud hesabınız üzerinden eşitlenir.</string>
     <string name="settings_trackerNudgeNote" formatted="false">Vakit bitmeden önceki hatırlatma Uyarılar ve alarmlar bölümündedir.</string>
     <string name="settings_movingFootPhone" formatted="false">Bir QR kodu veya bağlantı yerlerinizi, seçimlerinizi ve takipçinizi taşır. Hesap yok, hiçbir şey yüklenmez. Android, iPhone ve web ile çalışır. Yeni bir Android telefonu Google yedeğinizden kurmak da bunları getirir.</string>
     <string name="settings_privacyPhone" formatted="false">Tam konumunuz telefonunuzda kalır</string>
@@ -1451,7 +1451,7 @@
     <string name="phone_suggest_send" formatted="false">Önerini gönder</string>
     <string name="phone_onboard_title" formatted="false">Prayer Times\nAsia</string>
     <string name="phone_credits_also" formatted="false">Ayrıca</string>
-    <string name="phone_move_otherPhone" formatted="false">Diğer telefonda Prayer Times Asia › Ayarlar › Ayarları içe al\'ı açın ve bu kodu tarayın. Orada uygulama yok mu? Kamerayı koda tutun, web uygulaması ayarlarınızla açılır.</string>
+    <string name="phone_move_otherPhone" formatted="false">Diğer telefonda Prayer Times Asia › Ayarlar › Yeni telefona taşı › Ayarları içe al\'ı açın ve bu kodu tarayın. Orada uygulama yok mu? Kamerayı koda tutun, web uygulaması ayarlarınızla açılır.</string>
     <string name="phone_azan_yours" formatted="false">Senin ezanın</string>
     <string name="phone_azan_goBack" formatted="false">Uygulamanın ezanına dön</string>
     <string name="phone_azan_pick" formatted="false">Bu iPhone\'da veya Dosyalar\'da kayıtlı bir ezan kaydı seçin. Başından en fazla {n} saniye kullanırız, sonunda yumuşak bir kısılma ile ve sesi dengeleriz. iPhone 30 saniyeden uzun uyarı sesleri çalmaz. Dosya bu telefonda kalır. Asla yüklemez veya paylaşmayız.</string>
@@ -1516,7 +1516,7 @@
     <string name="phone_a11y_menuLook" formatted="false">Menü, görünüm {name}</string>
     <string name="phone_a11y_menuHint" formatted="false">Açık veya koyu, beş görünüm ve namaz takipçisi.</string>
     <string name="phone_a11y_sourceGrade" formatted="false">Kaynak notu {grade}, {a}</string>
-    <string name="phone_tracker_howTo" formatted="false">Vakti gelince işaretlemek için Namaz ekranında bir namaza dokunun. Takipçiniz yalnızca bu telefonda tutulur, asla yüklenmez ve yeni telefona yalnızca Ayarlarımı taşı ile geçer.</string>
+    <string name="phone_tracker_howTo" formatted="false">Vakti gelince işaretlemek için Namaz ekranında bir namaza dokunun. Takibiniz telefonunuzda kalır ve onu hiç görmeyiz. Apple cihazlarda ayrıca kendi iCloud hesabınız üzerinden eşitlenir, bunu biz okuyamayız. Yeni telefon kullanmak için Ayarlar\'da Yeni telefona taşı\'yı açın.</string>
     <string name="phone_tracker_markNot" formatted="false">Kılınmadı olarak işaretle</string>
     <string name="phone_tracker_mark" formatted="false">Kılındı olarak işaretle</string>
     <string name="phone_tracker_excusedUndo" formatted="false">Bugün mazeretli (geri almak için dokun)</string>
