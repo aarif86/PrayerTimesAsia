@@ -22,6 +22,7 @@ struct TVRoot: View {
 struct TVTimes: View {
     let place: TVPlace
     let onChange: () -> Void
+    @State private var look = TVLook.load()
     private let style = NamingStyle.international
 
     var body: some View {
@@ -44,8 +45,11 @@ struct TVTimes: View {
                         .minimumScaleFactor(0.5)
                     Text(TVWords.t("until") + " " + format(lead.time))
                         .font(.system(size: 42)).foregroundStyle(.secondary)
-                    Button(TVWords.t("change"), action: onChange)
-                        .padding(.top, 24)
+                    HStack(spacing: 40) {
+                        Button(TVWords.t("change"), action: onChange)
+                        Button(look.title) { look = look.next; look.save() }
+                    }
+                    .padding(.top, 24)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -54,15 +58,15 @@ struct TVTimes: View {
                         let isLead = item.prayer == lead.prayer && lead.time == item.time
                         HStack {
                             Text(item.prayer.name(style, isFriday: isFriday(now)))
-                                .font(.system(size: 44, weight: isLead ? .bold : .regular))
+                                .font(.system(size: 44, weight: isLead ? .bold : look.rowWeight))
                             Spacer()
                             Text(format(item.time))
-                                .font(.system(size: 44, weight: isLead ? .bold : .regular))
+                                .font(.system(size: 44, weight: isLead ? .bold : look.rowWeight))
                                 .monospacedDigit()
                         }
                         .foregroundStyle(isLead ? gold : .primary)
                         .padding(.horizontal, 28).padding(.vertical, 12)
-                        .background(RoundedRectangle(cornerRadius: 18).fill(isLead ? gold.opacity(0.16) : .clear))
+                        .background(RoundedRectangle(cornerRadius: look.corner).fill(isLead ? gold.opacity(0.16) : .clear))
                     }
                     Text(TVWords.footer(method: place.method.shortName))
                         .font(.system(size: 30)).foregroundStyle(.secondary)
@@ -75,13 +79,12 @@ struct TVTimes: View {
             .padding(.vertical, 60)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
-                LinearGradient(colors: [Color(red: 0.04, green: 0.09, blue: 0.2), Color(red: 0.02, green: 0.04, blue: 0.1)],
-                               startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+                LinearGradient(colors: look.background, startPoint: .top, endPoint: .bottom).ignoresSafeArea())
             .environment(\.colorScheme, .dark)
         }
     }
 
-    private var gold: Color { Color(red: 0.86, green: 0.7, blue: 0.3) }
+    private var gold: Color { look.accent }
 
     private func isFriday(_ date: Date) -> Bool {
         var cal = Calendar(identifier: .gregorian)
