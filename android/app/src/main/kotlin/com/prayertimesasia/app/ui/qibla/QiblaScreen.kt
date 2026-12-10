@@ -56,10 +56,12 @@ import com.prayertimesasia.app.ui.components.green
 import com.prayertimesasia.app.ui.components.lookCard
 import com.prayertimesasia.app.ui.components.lookText
 import com.prayertimesasia.app.ui.components.tr
+import com.prayertimesasia.app.ui.makers.TellUsLine
 import com.prayertimesasia.app.ui.theme.LocalLook
 import com.prayertimesasia.core.Astro
 import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Place
+import com.prayertimesasia.core.Reviews
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
@@ -233,6 +235,7 @@ private fun QiblaContent(state: AppState, place: Place) {
         }
         Steps(compass || state.demoAligned || fixedHeading != null, live, sunPath = look.sunPath, bearing = bearing,
             modifier = Modifier.padding(top = 22.dp).padding(horizontal = if (look.bands) 24.dp else 0.dp))
+        TellUsLine(state, Reviews.NoteKind.BROKE, look.c.tx2)
     }
 }
 

@@ -114,6 +114,8 @@ struct QiblaView: View {
             steps(location: location)
                 .padding(.top, 22)
                 .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
+            TellUsLine(kind: .broke, color: look.palette.tx2)
+                .padding(.top, 8)
         }
         .padding(.bottom, 24)
     }

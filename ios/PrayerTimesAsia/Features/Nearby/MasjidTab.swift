@@ -425,6 +425,7 @@ struct NearbyView: View {
                             .font(.footnote.weight(.semibold)).foregroundStyle(p.actx)
                     }
                     Text(W("phone.masjid.placesFrom")).font(.footnote).foregroundStyle(p.tx2)
+                    TellUsLine(kind: .broke, color: p.actx)
                 }
                 .padding(.horizontal)
                 .padding(.top, 6)
