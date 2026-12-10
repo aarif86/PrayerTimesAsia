@@ -18,8 +18,9 @@ on:
         required: false
 
 permissions:
-  contents: write   # only to commit data/calendar.json and its two bundled copies
-  issues: write     # the alert to the owner
+  contents: write        # only to push the branch moon-watch-pending (main is locked, so never main)
+  pull-requests: write   # opens the pull request the owner merges
+  issues: write          # the alert to the owner
 
 concurrency:
   group: moon-watch
@@ -39,6 +40,11 @@ jobs:
           LIVE_VAR: ${{ vars.MOON_WATCH_LIVE }}
         run: |
           set +e
+          # main is locked, so an announced date waits on the branch moon-watch-pending until the owner
+          # merges it. Read that branch's calendar first so the same announcement is not sent twice.
+          if git fetch -q origin moon-watch-pending 2>/dev/null; then
+            git checkout -q origin/moon-watch-pending -- data/calendar.json
+          fi
           LIVE=false
           if [ "$LIVE_VAR" = "true" ] && [ -z "$NOW_INPUT" ]; then LIVE=true; fi
           ARGS=""
@@ -59,15 +65,23 @@ jobs:
         run: |
           python3 tools/check_calendar.py
           python3 tools/build_bundled_calendar.py
-      - name: Commit the announced date
+      - name: Save the announced date on a branch and open the pull request
         if: steps.look.outputs.live == 'true' && steps.look.outputs.sent != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "moon-watch"
           git config user.email "moon-watch@users.noreply.github.com"
+          git switch -q -C moon-watch-pending
           git add data/calendar.json ios/PrayerTimesAsia/Core/BundledCalendar.swift android/core/src/main/kotlin/com/prayertimesasia/core/BundledCalendar.kt
           git commit -m "Moon watch: record the announced date from the official source"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" moon-watch-pending
+          if [ -z "$(gh pr list --head moon-watch-pending --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head moon-watch-pending \
+              --title "Moon watch: announced date, merge to update the apps" \
+              --body "An official announcement was found and checked. Merging this updates data/calendar.json and the bundled copies. The lock screen card is sent separately." \
+              --assignee aarif86 || echo "Could not open the pull request. Open it from the branch moon-watch-pending."
+          fi
       - name: Send the lock screen card (iPhone)
         id: send
         continue-on-error: true
@@ -103,6 +117,8 @@ jobs:
               print("- The iPhone card could not be sent (the date IS recorded). Check the Apple key and channel ids, then run this workflow again.")
           elif o['sent'] and live:
               print("- iPhone broadcast sent where an Apple channel id is set. Without one, only phones that open the app will update.")
+          if live and o['sent']:
+              print("- The date is saved on the branch moon-watch-pending. MERGE its pull request to update the apps: https://github.com/" + os.environ.get('GITHUB_REPOSITORY', '') + "/pulls")
           print("\nTo correct a card, tell Claude in the project.")
           PY
           KIND=announcement-sent
