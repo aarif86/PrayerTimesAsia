@@ -31,7 +31,7 @@ permissions:
   contents: read   # read only. Nothing here writes to the repo.
 
 concurrency:
-  group: store-control
+  group: store-control-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
