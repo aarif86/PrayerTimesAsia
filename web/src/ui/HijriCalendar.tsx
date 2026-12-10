@@ -1,3 +1,4 @@
+import { rajabDuaWords, RAJAB_DUA_ARABIC } from '../core/rajabDua'
 import { useMemo, useState } from 'preact/hooks'
 import { ChevronLeft, ChevronRight, Printer } from 'lucide-preact'
 import { authorityName } from '../core/calendarSanad'
@@ -101,6 +102,13 @@ export function HijriMonthCard() {
             <div class="subhead" style={{ fontWeight: 600 }}>{sel.h.day} {hMonths[sel.h.month - 1]} {sel.h.year}</div>
             <div class="caption secondary">{fmtCivil(sel.g)}</div>
             {islamicDaysOf(sel.h).map((k) => <div class="caption accent" style={{ fontWeight: 600 }}>{islamicDayNameIn(k.kind, s.appLang)}</div>)}
+            {islamicDaysOf(sel.h).some((k) => k.kind === 'rejabStart') && (
+              <div class="rajab-dua" style={{ marginTop: '8px' }}>
+                <p class="arabic" dir="rtl" lang="ar" style={{ margin: '0 0 4px' }}>{RAJAB_DUA_ARABIC}</p>
+                <div class="subhead">{rajabDuaWords(s.appLang).meaning}</div>
+                <div class="caption secondary" style={{ marginTop: '6px' }}>{rajabDuaWords(s.appLang).weak}</div>
+              </div>
+            )}
           </div>
           <button class="pill-btn quiet" onClick={() => goTo(sel.g)}>{tr('today.title')}</button>
         </div>

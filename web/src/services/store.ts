@@ -487,6 +487,14 @@ class AppStore {
     this.update((p) => { p.sourceAwayClosed = [...p.sourceAwayClosed.filter((k) => k !== key), key].slice(-30) })
   }
 
+  /** The 1 Rajab dua note: its key (one per Hijri year) on 1 Rajab, unless it was closed. */
+  rajabNote(now: number): string | null {
+    const h = this.hijriOf(now)
+    if (h.month !== 7 || h.day !== 1) return null
+    const key = `rajab-${h.year}`
+    return this.prefs.longDaysClosed.includes(key) ? null : key
+  }
+
   closeLongDaysNote(key: string): void {
     this.update((p) => { p.longDaysClosed = [...p.longDaysClosed.filter((k) => k !== key), key].slice(-30) })
   }
