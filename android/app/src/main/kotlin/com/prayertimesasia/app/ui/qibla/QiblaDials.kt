@@ -161,7 +161,7 @@ fun BezelCompass(d: DialInput) {
     val bez = if (look.dark) Color(0xFF262B5E) else Color(0xFF2D3573)
     val face = if (look.dark) Color(0xFF1B1F4A) else Color(0xFFE9F0F8)
     val glow = if (look.dark) Color(0xFFF7BD8F) else Color(0xFFFFD6A8)
-    val arrow = if (d.aligned) look.green else if (look.dark) Color(0xFFF7BD8F) else Color(0xFFE8924A)
+    val arrow = if (d.aligned) look.green else if (look.dark) Color(0xFFF7BD8F) else Color(0xFFB8800A)
     DialBox(size, d.aligned) {
         Canvas(Modifier.fillMaxSize()) {
             inUnits(340f) {

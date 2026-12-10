@@ -122,9 +122,10 @@ struct HijriMonthCard: View {
                         Text(W("hijriFix.note")).font(.footnote).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
-                        Stepper(w.adjust, value: Binding(get: { model.prefs.hijriAdjustment },
-                                                          set: { model.prefs.hijriAdjustment = max(-2, min(2, $0)) }), in: -2...2)
-                            .labelsHidden()
+                        CalmStepper(value: Binding(get: { model.prefs.hijriAdjustment },
+                                                   set: { model.prefs.hijriAdjustment = max(-2, min(2, $0)) }), range: -2...2) { EmptyView() }
+                            .fixedSize()
+                            .accessibilityLabel(w.adjust)
                     }
                     Text(adj == 0 ? w.adjustNone : "\(adj > 0 ? "+" : "")\(adj) \(w.dayOff)")
                         .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)

@@ -257,7 +257,7 @@ private fun Steps(hasCompass: Boolean, heading: Heading?, sunPath: Boolean, bear
             Step(2, text = tr(if (sunPath) R.string.qibla_sunStep2 else R.string.qibla_step2))
             Step(3, text = tr(if (sunPath) R.string.qibla_sunStep3 else R.string.qibla_step3))
             if (heading != null && (heading.unreliable || heading.accuracy > 25)) {
-                Step(icon = LookIcons.get("warn"), tint = Color(0xFFFF9F0A), text = tr(R.string.qibla_calibrate))
+                Step(icon = LookIcons.get("warn"), tint = Color(0xFFB8800A), text = tr(R.string.qibla_calibrate))
             }
         }
     }

@@ -3033,7 +3033,7 @@ private struct V12BlessedBand: View {
 private extension View {
     /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
     func iftarGlow(_ on: Bool) -> some View {
-        self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
+        self.saturation(on ? 1.3 : 1).shadow(color: Theme.sunArc.opacity(on ? 0.5 : 0), radius: 18)
     }
 }
 

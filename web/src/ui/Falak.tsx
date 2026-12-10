@@ -233,7 +233,7 @@ function ToolRows({ place, now, short }: { place: Place; now: number; short?: bo
   return (
     <div class="group falak-tools">
       <button class="item" onClick={() => openSheet({ kind: 'shadow-steps' })}>
-        <Ico bg="#FF9F0A"><Footprints size={17} color="#fff" strokeWidth={2.4} /></Ico>
+        <Ico bg="var(--calm-tile)"><Footprints size={17} color="#fff" strokeWidth={2.4} /></Ico>
         <span class="label">{tr('falak.stepsTitle')}<span class="sub">{tr('falak.stepsSub', { name: asrName })}</span></span>
         <span class="value mono">{steps}</span><ChevronRight size={16} class="secondary" />
       </button>
@@ -329,7 +329,7 @@ function WhyItHelps() {
       <div class="group">
         {row('#0A84FF', <Eye size={17} color="#fff" strokeWidth={2.4} />, tr('falak.why1Title'), tr('falak.why1'))}
         {row('#30D158', <Compass size={17} color="#fff" strokeWidth={2.4} />, tr('falak.why2Title'), tr('falak.why2'))}
-        {row('#FF9F0A', <CalendarDays size={17} color="#fff" strokeWidth={2.4} />, tr('falak.why3Title'), tr('falak.why3'))}
+        {row('var(--calm-tile)', <CalendarDays size={17} color="#fff" strokeWidth={2.4} />, tr('falak.why3Title'), tr('falak.why3'))}
         {row('#5E5CE6', <Landmark size={17} color="#fff" strokeWidth={2.4} />, tr('falak.why4Title'), tr('falak.why4'))}
       </div>
       <div class="authority-card">

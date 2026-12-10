@@ -200,7 +200,7 @@ export function ShadowCamera() {
       </svg>
       <button class="round-btn sc-close glass-dark" aria-label={tr('common.close')} onClick={(e) => { e.stopPropagation(); closeSheet() }}><X size={18} /></button>
       {reading && sunAlt > 2 && <div class={`sc-pill ${begun ? 'begun' : 'glass-dark'}`} role="status">
-        {!begun && <span class="dot" style={{ background: morning ? '#8E8E93' : '#FF9F0A' }} />}{begun && '✓ '}{status}
+        {!begun && <span class="dot" style={{ background: morning ? '#8E8E93' : '#FFD680' }} />}{begun && '✓ '}{status}
       </div>}
       <div class="sc-sheet glass-dark" onClick={(e) => e.stopPropagation()}>
         {compass.state === 'needs-permission' ? <>
@@ -219,7 +219,7 @@ export function ShadowCamera() {
         </> : <>
           <div class="sc-k">{tr('falak.camYourShadow')}</div>
           <div class="sc-big mono">{(Math.round(reading.steps * 10) / 10).toLocaleString(appLocale())} <span>{tr('falak.camOf', { n: stepsText(target) })}</span></div>
-          <div class="sc-bar"><i style={{ width: `${progress * 100}%`, background: begun ? '#30D158' : '#FF9F0A' }} /></div>
+          <div class="sc-bar"><i style={{ width: `${progress * 100}%`, background: begun ? '#30D158' : '#FFD680' }} /></div>
           <div class="sc-scale"><span>{tr('falak.camNoon')}</span><span>{begun
             ? tr('falak.camTimetable', { time: store.day(now) ? store.formatted(store.day(now)!.times.asr) : '' })
             : minsLeft ? tr('falak.camInAbout', { name: asr, n: minsLeft }) : ''}</span></div>
