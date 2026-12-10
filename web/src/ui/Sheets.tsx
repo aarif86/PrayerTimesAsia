@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import {
   BadgeCheck, Building2, Check, Globe, House, Navigation, RefreshCw, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
+  ChevronRight,
 } from 'lucide-preact'
 import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
 } from '../core/calendarSanad'
 import type { PrayerDay } from '../core/engine'
-import type { JoinChoice } from '../core/musafir'
 import { musafirDayLine, musafirDistanceCheck, musafirGuidance, musafirLastDay, musafirPlan } from '../core/musafir'
 import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../core/place'
 import { OBLIGATORY } from '../core/prayer'
@@ -448,9 +448,17 @@ export function JourneySheet() {
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="caps" style={{ opacity: 0.7, marginBottom: '6px' }}>{tr('join.title')}</div>
           <p class="footnote" style={{ opacity: 0.85, margin: '0 0 10px' }}>{tr('join.sub')}</p>
-          <Segmented value={s.prefs.joinChoice} onChange={(v) => store.update((x) => { x.joinChoice = v as JoinChoice })}
-            options={[{ value: 'none', label: tr('join.none') }, { value: 'early', label: tr('join.early') }, { value: 'later', label: tr('join.later') }]} />
+          <div class="row" style={{ gap: '8px' }}>
+            {(['early', 'later'] as const).map((c) => (
+              <button class="chip" style={{ flex: 1, justifyContent: 'center', minHeight: '44px', border: '2px solid ' + (s.prefs.joinChoice === c ? 'var(--accent)' : 'transparent'), background: s.prefs.joinChoice === c ? 'color-mix(in srgb, var(--accent) 22%, transparent)' : undefined }} aria-pressed={s.prefs.joinChoice === c}
+                onClick={() => store.update((x) => { x.joinChoice = x.joinChoice === c ? 'none' : c })}>{c === 'early' ? tr('join.early') : tr('join.later')}</button>
+            ))}
+          </div>
           <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{s.prefs.joinChoice === 'early' ? tr('join.earlyHelp') : s.prefs.joinChoice === 'later' ? tr('join.laterHelp') : tr('join.noneHelp')}</div>
+          {s.prefs.joinChoice !== 'none' && (<>
+            <div class="caption" style={{ opacity: 0.85, marginTop: '6px' }}>{tr('join.done')}</div>
+            <button class="item" style={{ marginTop: '8px' }} onClick={() => openSheet({ kind: 'niat' })}><span class="label">{tr('join.niatOpen')}</span><ChevronRight size={16} class="secondary" /></button>
+          </>)}
         </div>
       )}
       <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={s.prefs.musafirEnabled} onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />

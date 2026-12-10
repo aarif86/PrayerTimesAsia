@@ -2456,13 +2456,29 @@
     <string name="flight_qiblaNotFlying" formatted="false">Penerbangan Anda sedang tidak berlangsung, jadi geser penggeser ke posisi Anda.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} derajat ke kanan dari hidung pesawat</string>
     <string name="join_title" formatted="false">Menjamak salat</string>
-    <string name="join_sub" formatted="false">Sebagai musafir, Anda boleh menjamak Zuhur dengan Asar, dan Magrib dengan Isya. Pilih kapan Anda salat dan Anda menerima lebih sedikit pengingat.</string>
-    <string name="join_none" formatted="false">Satu per satu</string>
+    <string name="join_sub" formatted="false">Pilih cara Anda menjamak salat dan kami akan menyesuaikan pengingat Anda. Sebelum memilih, Anda menerima pengingat musafir yang biasa.</string>
     <string name="join_early" formatted="false">Jamak takdim</string>
     <string name="join_later" formatted="false">Jamak takhir</string>
-    <string name="join_noneHelp" formatted="false">Pengingat tetap seperti biasa, satu untuk setiap salat.</string>
+    <string name="join_noneHelp" formatted="false">Belum dipilih. Anda menerima pengingat musafir yang biasa sampai Anda memilih.</string>
     <string name="join_earlyHelp" formatted="false">Salat keduanya pada waktu salat pertama. Anda menerima satu pengingat untuk pasangan itu.</string>
     <string name="join_laterHelp" formatted="false">Salat keduanya pada waktu salat kedua. Anda menerima satu pengingat untuk pasangan itu.</string>
-    <string name="notify_joinEarly" formatted="false">Jamak takdim. Salat {first} dan {second} bersama sekarang.</string>
-    <string name="notify_joinLater" formatted="false">Jamak takhir. Salat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinEarly" formatted="false">Jamak takdim. Salat {first} dan {second} bersama sekarang. Waktu {second} berakhir pukul {end}, tersisa {n} menit.</string>
+    <string name="notify_joinLater" formatted="false">Salat {first} dan {second} bersama sekarang. Waktu {second} berakhir pukul {end}, tersisa {n} menit.</string>
+    <string name="join_done" formatted="false">Selesai. Pengingat berikutnya mengikuti pilihan Anda. Anda bisa mengubahnya kapan saja.</string>
+    <string name="join_niatOpen" formatted="false">Lihat niat saya</string>
+    <string name="notify_joinNiat" formatted="false">Berencana menjamak takhir {first} ke {second}? Berniatlah sekarang. Waktu {first} berakhir pukul {end}.</string>
+    <string name="notify_joinChoose" formatted="false">Ketuk untuk memilih takdim atau takhir.</string>
+    <string name="notify_joinWelcome" formatted="false">Anda sekarang seorang musafir. Ketuk untuk memilih cara Anda menjamak, dan kami akan mengingatkan Anda pada waktu yang tepat.</string>
+    <string name="niat_title" formatted="false">Niat</string>
+    <string name="niat_heart" formatted="false">Niat itu ada di dalam hati. Melafalkannya hanya untuk membantu. Ikuti otoritas agama setempat Anda.</string>
+    <string name="niat_delayTitle" formatted="false">Niat untuk menunda</string>
+    <string name="niat_delayHint" formatted="false">Berniatlah di dalam hati selagi waktu {first} masih ada. Lalu salat keduanya pada waktu {second}.</string>
+    <string name="niat_delayMeaning" formatted="false">Saya berniat menunda {first} ke {second}, karena Allah Taala.</string>
+    <string name="niat_prayersTitle" formatted="false">Niat untuk salat</string>
+    <string name="niat_first" formatted="false">1. {name}, lalu</string>
+    <string name="niat_second" formatted="false">2. {name}, langsung sesudahnya</string>
+    <string name="niat_meaning" formatted="false">Saya berniat salat fardu {prayer}, {rakaat} rakaat, jamak {when}, karena Allah Taala.</string>
+    <string name="niat_whenEarly" formatted="false">takdim</string>
+    <string name="niat_whenLater" formatted="false">takhir</string>
+    <string name="niat_none" formatted="false">Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat Anda di sini.</string>
 </resources>

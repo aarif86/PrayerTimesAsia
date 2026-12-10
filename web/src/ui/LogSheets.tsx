@@ -4,6 +4,7 @@ import { OBLIGATORY, type Prayer } from '../core/prayer'
 import { tr } from '../core/appWords'
 import { store, useNow, useStore } from '../services/store'
 import { closeSheet, Sheet } from './common'
+import { NiatForPrayer } from './Niat'
 
 /** "13:05" for a time input, in the shown place's time zone. */
 function hhmm(ms: number): string {
@@ -45,6 +46,7 @@ export function LogPrayerSheet({ prayer, t }: { prayer: Prayer; t: number }) {
     <Sheet title={s.name(prayer, t)}>
       <p class="secondary log-ask">{tr('log.ask')}</p>
       <Choices p={prayer} t={t} done={closeSheet} />
+      <NiatForPrayer prayer={prayer} />
       {prayed && <button class="log-remove" onClick={() => { s.setPrayed(prayer, t, null); closeSheet() }}>{tr('log.remove')}</button>}
     </Sheet>
   )

@@ -171,7 +171,7 @@ export function upcomingAlerts(now: number): Alert[] {
         }
         if (!nudges || !prefs.notifyPrayers.includes(w.prayer)) continue
         // Joined later: the first prayer is prayed with the second, so no "running out" for it.
-        if (prefs.joinChoice === 'later' && joinFor(w.prayer, w.start)?.drop) continue
+        if (joinFor(w.prayer, w.start) === 'niat') continue
         if (w.prayer === 'isha') continue // open until Subuh: a nudge then would only disturb sleep
         const at = nudgeAt(w)
         const left = Math.round((w.end - at) / 60_000)
@@ -212,7 +212,7 @@ export function upcomingAlerts(now: number): Alert[] {
       const join = joinFor(prayer, time)
       // One early reminder per prayer: the away choice when away from home, else the at-home choice.
       const early = earlyMinutes(prayer, away, prefs.awayReminder, prefs.awayMinutes, atHome, hasAlarm(prefs, prayer))
-      if (early > 0 && !join?.drop) {
+      if (early > 0 && join !== 'drop') {
         // The heads-up before the prayer, on its own switch: for when a meeting
         // or work would otherwise run past the time.
         out.push({
@@ -232,10 +232,26 @@ export function upcomingAlerts(now: number): Alert[] {
         out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body: fun ?? tr('notify.breakFast'), at: time, prayer, silent })
         continue
       }
-      if (join?.drop) continue
-      const pair = prayer === 'dhuhr' || prayer === 'asr' ? ['dhuhr', 'asr'] as const : ['maghrib', 'isha'] as const
-      const joinLine = join?.line ? (join.line === 'early' ? tr('notify.joinEarly', { first: store.name(pair[0]), second: store.name(pair[1]) }) : tr('notify.joinLater', { first: store.name(pair[0]), second: store.name(pair[1]) })) : ''
-      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (joinLine ? `\n${joinLine}` : ''), at: time, prayer, silent })
+      if (join === 'drop') continue
+      if (join) {
+        // A traveller who chose to join gets a smarter alert, and none for a prayer already ticked.
+        const pair = prayer === 'dhuhr' || prayer === 'asr' ? ['dhuhr', 'asr'] as const : ['maghrib', 'isha'] as const
+        const firstEnd = pair[0] === 'dhuhr' ? day.times.asr : day.times.isha
+        const secondEnd = pair[1] === 'asr' ? day.times.maghrib : nextDay?.times.fajr
+        const names = { first: store.name(pair[0], time), second: store.name(pair[1], time) }
+        let body: string | null = null
+        if (join === 'niat') body = tr('notify.joinNiat', { ...names, end: store.formatted(firstEnd) })
+        else if (secondEnd) {
+          const n = Math.max(1, Math.round((secondEnd - time) / 60_000))
+          const words = { ...names, end: store.formatted(secondEnd), n }
+          body = join === 'early' ? tr('notify.joinEarly', words) : tr('notify.joinLater', words)
+        }
+        if (body) {
+          out.push({ id, title: `${name} · ${store.formatted(time)}`, body, at: time, prayer, silent, ...(trackerOn ? { unlessPrayed: { prayer, at: time } } : {}) })
+          continue
+        }
+      }
+      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)), at: time, prayer, silent })
     }
   }
   return [...out, ...wake].filter((a) => a.at > now).sort((a, b) => a.at - b.at)

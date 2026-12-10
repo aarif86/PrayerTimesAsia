@@ -2456,13 +2456,29 @@
     <string name="flight_qiblaNotFlying" formatted="false">Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} darjah ke kanan dari hidung pesawat</string>
     <string name="join_title" formatted="false">Menghimpun solat</string>
-    <string name="join_sub" formatted="false">Sebagai musafir, anda boleh menjamak Zohor dengan Asar, dan Maghrib dengan Isyak. Pilih bila anda solat dan anda menerima lebih sedikit makluman.</string>
-    <string name="join_none" formatted="false">Satu demi satu</string>
+    <string name="join_sub" formatted="false">Pilih cara anda menghimpun solat dan kami akan sesuaikan peringatan anda. Selagi belum memilih, anda menerima peringatan musafir yang biasa.</string>
     <string name="join_early" formatted="false">Jamak takdim</string>
     <string name="join_later" formatted="false">Jamak takhir</string>
-    <string name="join_noneHelp" formatted="false">Makluman kekal seperti biasa, satu untuk setiap solat.</string>
+    <string name="join_noneHelp" formatted="false">Belum dipilih. Anda menerima peringatan musafir yang biasa sehingga anda memilih.</string>
     <string name="join_earlyHelp" formatted="false">Solat kedua-duanya pada waktu solat pertama. Anda menerima satu makluman untuk pasangan itu.</string>
     <string name="join_laterHelp" formatted="false">Solat kedua-duanya pada waktu solat kedua. Anda menerima satu makluman untuk pasangan itu.</string>
-    <string name="notify_joinEarly" formatted="false">Jamak takdim. Solat {first} dan {second} bersama sekarang.</string>
-    <string name="notify_joinLater" formatted="false">Jamak takhir. Solat {first} dan {second} bersama sekarang.</string>
+    <string name="notify_joinEarly" formatted="false">Jamak takdim. Solat {first} dan {second} bersama sekarang. Waktu {second} tamat pada {end}, tinggal {n} minit.</string>
+    <string name="notify_joinLater" formatted="false">Solat {first} dan {second} bersama sekarang. Waktu {second} tamat pada {end}, tinggal {n} minit.</string>
+    <string name="join_done" formatted="false">Selesai. Peringatan seterusnya mengikut pilihan anda. Anda boleh mengubahnya bila-bila masa.</string>
+    <string name="join_niatOpen" formatted="false">Lihat niat saya</string>
+    <string name="notify_joinNiat" formatted="false">Mahu menjamak takhir {first} ke {second}? Berniatlah sekarang. Waktu {first} tamat pada {end}.</string>
+    <string name="notify_joinChoose" formatted="false">Ketik untuk memilih takdim atau takhir.</string>
+    <string name="notify_joinWelcome" formatted="false">Anda kini seorang musafir. Ketik untuk memilih cara anda menjamak, dan kami akan mengingatkan anda pada masa yang sesuai.</string>
+    <string name="niat_title" formatted="false">Niat</string>
+    <string name="niat_heart" formatted="false">Niat itu di dalam hati. Melafazkannya hanya untuk membantu. Ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="niat_delayTitle" formatted="false">Niat untuk melewatkan</string>
+    <string name="niat_delayHint" formatted="false">Berniatlah di dalam hati ketika waktu {first} masih ada. Kemudian solat kedua-duanya pada waktu {second}.</string>
+    <string name="niat_delayMeaning" formatted="false">Saya berniat melewatkan {first} ke {second}, kerana Allah Taala.</string>
+    <string name="niat_prayersTitle" formatted="false">Niat untuk solat</string>
+    <string name="niat_first" formatted="false">1. {name}, kemudian</string>
+    <string name="niat_second" formatted="false">2. {name}, terus selepas itu</string>
+    <string name="niat_meaning" formatted="false">Saya berniat solat fardu {prayer}, {rakaat} rakaat, jamak {when}, kerana Allah Taala.</string>
+    <string name="niat_whenEarly" formatted="false">takdim</string>
+    <string name="niat_whenLater" formatted="false">takhir</string>
+    <string name="niat_none" formatted="false">Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat anda di sini.</string>
 </resources>
