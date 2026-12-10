@@ -144,6 +144,10 @@ final class AppModel {
         let name = place.countryName ?? place.name
         content.title = W("travel.welcomeTitle", ["place": name])
         content.body = W("travel.welcomeBody", ["place": name])
+        // A traveller who has not chosen how to join yet is asked once, in the same alert.
+        if prefs.musafirEnabled, prefs.joinChoice == .none, asrSchool != .hanafi, musafirStatus?.isTraveller == true {
+            content.body += " " + W("notify.joinWelcome")
+        }
         content.sound = .default
         let request = UNNotificationRequest(identifier: "travel-welcome", content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
@@ -1287,28 +1291,48 @@ final class AppModel {
     /// The short traveller line on a Zohor, Asar or Isyak alert, only while the concession can still hold at that time.
     private func travellerAlertLine(_ prayer: Prayer, at time: Date) -> String? {
         guard concessionHolds(at: time) else { return nil }
-        return Musafir.alertLine(for: prayer, rules: musafirRules, naming: naming)
+        guard let line = Musafir.alertLine(for: prayer, rules: musafirRules, naming: naming) else { return nil }
+        // Not chosen yet: ask once more, in the same alert, how they join.
+        if prefs.joinChoice == .none, asrSchool != .hanafi { return line + " " + W("notify.joinChoose") }
+        return line
     }
 
-    /// What a joined pair does to the alerts. Early: one alert at the first prayer, none at the second.
-    /// Later: none at the first, one at the second. Maghrib in Ramadan always keeps its alert (breaking the fast).
-    /// The "time is running out" reminder for the last prayer is never dropped, so a prayer is not missed by mistake.
-    private func joinPlan(_ prayer: Prayer, at time: Date) -> (drop: Bool, line: String?)? {
+    /// What a joined pair does to one prayer's alert, once the traveller has chosen.
+    enum JoinKind { case early, niat, drop, later }
+
+    /// Early: one "joined early" alert at the first prayer, none at the second. Later: a "make your niat to delay"
+    /// alert at the first prayer, then the "pray both now" alert at the second. Friday Zohor and Maghrib and Isyak in
+    /// Ramadan keep their own alert. The "time is running out" reminder for the last prayer is never dropped, so a
+    /// prayer is not missed by mistake.
+    private func joinPlan(_ prayer: Prayer, at time: Date) -> JoinKind? {
         guard prefs.joinChoice != .none, asrSchool != .hanafi, concessionHolds(at: time) else { return nil }
-        let pairs: [Prayer: (first: Prayer, second: Prayer)] = [
-            .dhuhr: (.dhuhr, .asr), .asr: (.dhuhr, .asr), .maghrib: (.maghrib, .isha), .isha: (.maghrib, .isha)]
-        guard let pair = pairs[prayer] else { return nil }
+        guard prayer == .dhuhr || prayer == .asr || prayer == .maghrib || prayer == .isha else { return nil }
         // Friday Zohor is the Jumaat alert's day: never changed here.
         if prayer == .dhuhr, isFriday(time) { return nil }
-        let isFirst = prayer == pair.first
+        if prayer == .maghrib || prayer == .isha, isRamadanDay(time) { return nil }
+        let isFirst = prayer == .dhuhr || prayer == .maghrib
         let early = prefs.joinChoice == .early
+        if isFirst { return early ? .early : .niat }
+        return early ? .drop : .later
+    }
+
+    /// The words for a joined alert, or nil when it cannot be worked out. `second end` is when the second prayer's time ends.
+    private func joinAlertBody(_ kind: JoinKind, prayer: Prayer, pd: PrayerDay, at time: Date) -> String? {
+        let pair: (first: Prayer, second: Prayer) = (prayer == .dhuhr || prayer == .asr) ? (.dhuhr, .asr) : (.maghrib, .isha)
+        let firstEnd = pair.first == .dhuhr ? pd.time(.asr) : pd.time(.isha)
         let args: [String: CustomStringConvertible] = ["first": pair.first.name(naming), "second": pair.second.name(naming)]
-        if isFirst {
-            if early { return (false, W("notify.joinEarly", args)) }
-            return (!(prayer == .maghrib && isRamadanDay(time)), nil)
+        if kind == .niat {
+            var a = args; a["end"] = formatted(firstEnd)
+            return W("notify.joinNiat", a)
         }
-        if early { return (true, nil) }
-        return (false, W("notify.joinLater", args))
+        let secondEnd: Date?
+        if pair.second == .asr { secondEnd = pd.time(.maghrib) }
+        else { secondEnd = day(containing: pd.time(.dhuhr).addingTimeInterval(86_400))?.time(.fajr) }
+        guard let end = secondEnd else { return nil }
+        var a = args
+        a["end"] = formatted(end)
+        a["n"] = max(1, Int((end.timeIntervalSince(time) / 60).rounded()))
+        return W(kind == .early ? "notify.joinEarly" : "notify.joinLater", a)
     }
 
     /// A traveller who is back within the travel distance of home hears it once: pray in full again.
@@ -1769,7 +1793,7 @@ final class AppModel {
                     }
                     guard nudges, prefs.notifyPrayers.contains(w.prayer) else { continue }
                     // Joined later: the first prayer of the pair is prayed with the second, so no "running out" for it.
-                    if prefs.joinChoice == .later, joinPlan(w.prayer, at: w.start)?.drop == true { continue }
+                    if joinPlan(w.prayer, at: w.start) == .niat { continue }
                     if isPrayed(w.prayer, on: w.start) || isExcused(w.start) { continue }
                     // Open until Subuh: a nudge then would only disturb sleep.
                     if w.prayer == .isha { continue }
@@ -1812,7 +1836,7 @@ final class AppModel {
                 let join = joinPlan(prayer, at: time)
                 // One early reminder per prayer: the away choice when away from home, else the at-home choice.
                 let early = AwayReminder.minutes(prayer, away: away, awayOn: prefs.awayReminder, awayMinutes: prefs.awayMinutes, atHome: atHome, hasAlarm: prefs.hasAlarm(prayer))
-                if early > 0, join?.drop != true {
+                if early > 0, join != .drop {
                     // The heads-up before the prayer, on its own switch: for when a
                     // meeting or work would otherwise run past the time.
                     let title = prayer == .sunrise ? W("notify.endsIn", ["name": Prayer.fajr.name(naming), "n": early]) : (early == 60 ? W("notify.nameInHour", ["name": name]) : W("notify.nameIn", ["name": name, "n": early]))
@@ -1837,8 +1861,17 @@ final class AppModel {
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }
-                if join?.drop == true { continue }
-                let travelLine = join?.line ?? travellerAlertLine(prayer, at: time)
+                if join == .drop { continue }
+                if let join {
+                    // A traveller who chose to join gets a smarter alert, and none for a prayer already ticked.
+                    if prefs.trackerEnabled, !trackerPaused, isPrayed(prayer, on: time) { continue }
+                    if let body = joinAlertBody(join, prayer: prayer, pd: pd, at: time) {
+                        alerts.append(.init(id: id, title: "\(name) · \(formatted(time))", body: body, fireDate: time,
+                                            sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
+                        continue
+                    }
+                }
+                let travelLine = travellerAlertLine(prayer, at: time)
                 alerts.append(.init(id: id, title: "\(name) · \(formatted(time))",
                                     body: (FunLines.line(prefs.funReminders, lang: lineLang, prayer: prayer, friday: isFriday(time), ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
                                                         year: pd.year, month: pd.month, day: pd.day, name: name)
