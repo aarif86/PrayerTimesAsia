@@ -140,12 +140,27 @@ export function upcomingAlerts(now: number): Alert[] {
   const here = isInAsia(place) ? `${place.name} ${flag(placeProfile(place).code)}` : place.name
   const out: Alert[] = []
   // A traveller who chose to join: only while the concession can hold at that time (Shafi'i, not Hanafi).
-  const joinFor = (prayer: Prayer, time: number) => {
-    if (prefs.joinChoice === 'none' || !prefs.musafirEnabled || prefs.stayLonger || store.asrSchool === 'hanafi') return null
+  // The concession can still hold at that time: a traveller, not staying longer, within the day rule.
+  const concessionHolds = (time: number) => {
+    if (!prefs.musafirEnabled || prefs.stayLonger) return false
     const status = store.musafirStatus(now)
-    if (status?.kind !== 'traveller' || prefs.arrivedAt == null) return null
-    if (time >= musafirLastDay(prefs.arrivedAt, store.musafirRules).getTime() + 86_400_000) return null
+    if (status?.kind !== 'traveller' || prefs.arrivedAt == null) return false
+    return time < musafirLastDay(prefs.arrivedAt, store.musafirRules).getTime() + 86_400_000
+  }
+  const joinFor = (prayer: Prayer, time: number) => {
+    if (prefs.joinChoice === 'none' || store.asrSchool === 'hanafi' || !concessionHolds(time)) return null
     return joinPlan(prayer, prefs.joinChoice, store.isFriday(time), store.isRamadanDay(time))
+  }
+  // The short traveller line on a Zohor, Asar or Isyak alert. Not chosen yet: it also asks how they join.
+  const travellerLine = (prayer: Prayer, time: number): string => {
+    if (!concessionHolds(time)) return ''
+    const joins = store.asrSchool !== 'hanafi'
+    let line = ''
+    if (prayer === 'dhuhr') line = joins ? tr('notify.travShortenJoin', { name: store.name('asr') }) : tr('notify.travShorten')
+    else if (prayer === 'isha') line = joins ? tr('notify.travShortenJoin', { name: store.name('maghrib') }) : tr('notify.travShorten')
+    else if (prayer === 'asr') line = joins ? tr('notify.travAsrJoined', { name: store.name('dhuhr') }) : tr('notify.travShorten')
+    if (!line) return ''
+    return prefs.joinChoice === 'none' && joins ? `${line} ${tr('notify.joinChoose')}` : line
   }
   for (let offset = -1; offset < 2; offset++) {
     const day = store.day(noonDaysAfter(now, offset, tz))
@@ -251,7 +266,8 @@ export function upcomingAlerts(now: number): Alert[] {
           continue
         }
       }
-      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)), at: time, prayer, silent })
+      const travel = travellerLine(prayer, time)
+      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (travel ? `\n${travel}` : ''), at: time, prayer, silent })
     }
   }
   return [...out, ...wake].filter((a) => a.at > now).sort((a, b) => a.at - b.at)

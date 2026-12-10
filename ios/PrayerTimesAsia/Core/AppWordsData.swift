@@ -2482,6 +2482,9 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 
     static let msLines: [String: String] = [
@@ -4965,6 +4968,9 @@ extension AppWords {
         "niat.whenEarly": "takdim",
         "niat.whenLater": "takhir",
         "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat anda di sini.",
+        "notify.travShortenJoin": "Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.",
+        "notify.travShorten": "Musafir, anda boleh qasar kepada 2 rakaat.",
+        "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
     ]
 
     static let idLines: [String: String] = [
@@ -7448,6 +7454,9 @@ extension AppWords {
         "niat.whenEarly": "takdim",
         "niat.whenLater": "takhir",
         "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat Anda di sini.",
+        "notify.travShortenJoin": "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
+        "notify.travShorten": "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
+        "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
     ]
 
     static let arLines: [String: String] = [
@@ -9931,6 +9940,9 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 
     static let urLines: [String: String] = [
@@ -12414,6 +12426,9 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 
     static let bnLines: [String: String] = [
@@ -14897,6 +14912,9 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 
     static let trLines: [String: String] = [
@@ -17380,6 +17398,9 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 
     static let frLines: [String: String] = [
@@ -19863,5 +19884,8 @@ extension AppWords {
         "niat.whenEarly": "early",
         "niat.whenLater": "late",
         "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+        "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+        "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+        "notify.travAsrJoined": "If you joined it with {name}, you are done.",
     ]
 }

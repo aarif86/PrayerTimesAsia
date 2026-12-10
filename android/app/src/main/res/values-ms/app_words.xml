@@ -2481,4 +2481,7 @@
     <string name="niat_whenEarly" formatted="false">takdim</string>
     <string name="niat_whenLater" formatted="false">takhir</string>
     <string name="niat_none" formatted="false">Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat anda di sini.</string>
+    <string name="notify_travShortenJoin" formatted="false">Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.</string>
+    <string name="notify_travShorten" formatted="false">Musafir, anda boleh qasar kepada 2 rakaat.</string>
+    <string name="notify_travAsrJoined" formatted="false">Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.</string>
 </resources>

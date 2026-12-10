@@ -2478,5 +2478,8 @@
   "niat.meaning": "Saya berniat salat fardu {prayer}, {rakaat} rakaat, jamak {when}, karena Allah Taala.",
   "niat.whenEarly": "takdim",
   "niat.whenLater": "takhir",
-  "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat Anda di sini."
+  "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat Anda di sini.",
+  "notify.travShortenJoin": "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
+  "notify.travShorten": "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
+  "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai."
 }

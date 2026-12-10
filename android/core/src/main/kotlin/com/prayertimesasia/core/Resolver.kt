@@ -202,14 +202,32 @@ class Resolver(
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
     }
 
+    /** The traveller concession (shorten and join) can still hold at this time. */
+    fun concessionHolds(time: Instant, now: Instant): Boolean {
+        if (!prefs.musafirEnabled || prefs.stayLonger) return false
+        if (musafirStatus(now)?.isTraveller != true) return false
+        val arrived = prefs.arrivedAt ?: return false
+        val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(zone).toLocalDate(), musafirRules)
+        return time.isBefore(last.plusDays(1).atStartOfDay(zone).toInstant())
+    }
+
     /** The join choice for this prayer at this time, only while the traveller concession can hold (Shafi'i, not Hanafi). */
     fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinKind? {
-        if (prefs.joinChoice == JoinChoice.NONE || !prefs.musafirEnabled || prefs.stayLonger || asrSchool == AsrSchool.HANAFI) return null
-        if (musafirStatus(now)?.isTraveller != true) return null
-        val arrived = prefs.arrivedAt ?: return null
-        val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(zone).toLocalDate(), musafirRules)
-        if (!time.isBefore(last.plusDays(1).atStartOfDay(zone).toInstant())) return null
+        if (prefs.joinChoice == JoinChoice.NONE || asrSchool == AsrSchool.HANAFI || !concessionHolds(time, now)) return null
         return Musafir.joinPlan(prayer, prefs.joinChoice, isFriday(time), isRamadanDay(time))
+    }
+
+    /** The short traveller line on a Zohor, Asar or Isyak alert. Not chosen yet: it also asks how they join. */
+    fun travellerAlertLine(prayer: Prayer, time: Instant, now: Instant): String? {
+        if (!concessionHolds(time, now)) return null
+        val joins = asrSchool != AsrSchool.HANAFI
+        val line = when (prayer) {
+            Prayer.DHUHR -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.ASR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ISHA -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.MAGHRIB.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ASR -> if (joins) NotifyWords.line(appLang, "notify.travAsrJoined", "name" to Prayer.DHUHR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            else -> return null
+        }
+        return if (prefs.joinChoice == JoinChoice.NONE && joins) line + " " + NotifyWords.line(appLang, "notify.joinChoose") else line
     }
 
     fun isFriday(instant: Instant): Boolean = instant.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY

@@ -51,6 +51,9 @@ internal object NotifyWordsData {
             "notify.joinNiat" to "Planning to delay {first} to {second}? Make your niat now. {first} time ends at {end}.",
             "notify.joinChoose" to "Tap to choose early or later.",
             "notify.joinWelcome" to "You are now a traveller. Tap to choose how you join, and we will remind you at the right time.",
+            "notify.travShortenJoin" to "Traveller, you may shorten to 2 rakaat and join with {name}.",
+            "notify.travShorten" to "Traveller, you may shorten to 2 rakaat.",
+            "notify.travAsrJoined" to "If you joined it with {name}, you are done.",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
@@ -99,6 +102,9 @@ internal object NotifyWordsData {
             "notify.joinNiat" to "Mahu menjamak takhir {first} ke {second}? Berniatlah sekarang. Waktu {first} tamat pada {end}.",
             "notify.joinChoose" to "Ketik untuk memilih takdim atau takhir.",
             "notify.joinWelcome" to "Anda kini seorang musafir. Ketik untuk memilih cara anda menjamak, dan kami akan mengingatkan anda pada masa yang sesuai.",
+            "notify.travShortenJoin" to "Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.",
+            "notify.travShorten" to "Musafir, anda boleh qasar kepada 2 rakaat.",
+            "notify.travAsrJoined" to "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
@@ -147,6 +153,9 @@ internal object NotifyWordsData {
             "notify.joinNiat" to "Berencana menjamak takhir {first} ke {second}? Berniatlah sekarang. Waktu {first} berakhir pukul {end}.",
             "notify.joinChoose" to "Ketuk untuk memilih takdim atau takhir.",
             "notify.joinWelcome" to "Anda sekarang seorang musafir. Ketuk untuk memilih cara Anda menjamak, dan kami akan mengingatkan Anda pada waktu yang tepat.",
+            "notify.travShortenJoin" to "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
+            "notify.travShorten" to "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
+            "notify.travAsrJoined" to "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
         ),
     )
 }

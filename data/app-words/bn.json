@@ -2478,5 +2478,8 @@
   "niat.meaning": "I intend to pray the fard of {prayer}, {rakaat} rakaat, joined {when}, for Allah Ta'ala.",
   "niat.whenEarly": "early",
   "niat.whenLater": "late",
-  "niat.none": "Choose Join early or Join later in My journeys to see your niat here."
+  "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
+  "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
+  "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
+  "notify.travAsrJoined": "If you joined it with {name}, you are done."
 }

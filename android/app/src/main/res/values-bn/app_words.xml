@@ -2481,4 +2481,7 @@
     <string name="niat_whenEarly" formatted="false">early</string>
     <string name="niat_whenLater" formatted="false">late</string>
     <string name="niat_none" formatted="false">Choose Join early or Join later in My journeys to see your niat here.</string>
+    <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
+    <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
+    <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
 </resources>

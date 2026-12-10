@@ -171,7 +171,7 @@ object AlarmScheduler {
                         }
                     }
                     out += Alert(id, "$name · ${r.formatted(time)}", (FunLines.line(p.funReminders, r.appLang, prayer, r.isFriday(time), r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name)
-                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name)), time, Kind.PRAYER, sound,
+                        ?: AlertLines.line(r.appLang, prayer, r.isFriday(time), day.year, day.month, day.day, name)) + (r.travellerAlertLine(prayer, time, now)?.let { "\n" + it } ?: ""), time, Kind.PRAYER, sound,
                         silent = r.isSilent(time, prayer))
                 }
             }
