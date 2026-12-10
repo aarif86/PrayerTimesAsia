@@ -2461,8 +2461,9 @@
   "phone.tv.privacy": "TV hanya menerima tempat Anda, tanpa nama dan tanpa detail perangkat.",
   "phone.tv.sentTitle": "Terkirim ke TV Anda",
   "phone.tv.sentBody": "TV Anda akan menampilkan {place} dalam beberapa detik. Anda dapat mengganti tempat kapan saja.",
-  "phone.tv.badCode": "Kode itu tidak berhasil. Periksa huruf di TV Anda dan coba lagi.",
+  "phone.tv.badCode": "Kode itu tidak berhasil. Periksa huruf di TV Anda, atau buka lagi aplikasi di TV Anda untuk kode baru.",
   "phone.tv.offline": "Tidak ada internet saat ini. Coba lagi sebentar lagi.",
   "phone.tv.noPlace": "Pilih tempat terlebih dahulu, lalu kembali ke sini.",
-  "phone.tv.done": "Selesai"
+  "phone.tv.done": "Selesai",
+  "phone.tv.busy": "Terlalu banyak percobaan hari ini. Silakan coba lagi besok."
 }

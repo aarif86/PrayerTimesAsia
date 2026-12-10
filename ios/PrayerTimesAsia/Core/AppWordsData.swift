@@ -2464,10 +2464,11 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 
     static let msLines: [String: String] = [
@@ -4932,11 +4933,12 @@ extension AppWords {
         "phone.tv.send": "Hantar tempat saya ke TV",
         "phone.tv.privacy": "TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.",
         "phone.tv.sentTitle": "Dihantar ke TV anda",
-        "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.",
-        "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.",
+        "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila-bila masa.",
+        "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda, atau buka semula aplikasi pada TV anda untuk kod baharu.",
         "phone.tv.offline": "Tiada internet sekarang. Cuba lagi sebentar nanti.",
         "phone.tv.noPlace": "Pilih tempat dahulu, kemudian kembali ke sini.",
         "phone.tv.done": "Selesai",
+        "phone.tv.busy": "Terlalu banyak percubaan hari ini. Sila cuba lagi esok.",
     ]
 
     static let idLines: [String: String] = [
@@ -7402,10 +7404,11 @@ extension AppWords {
         "phone.tv.privacy": "TV hanya menerima tempat Anda, tanpa nama dan tanpa detail perangkat.",
         "phone.tv.sentTitle": "Terkirim ke TV Anda",
         "phone.tv.sentBody": "TV Anda akan menampilkan {place} dalam beberapa detik. Anda dapat mengganti tempat kapan saja.",
-        "phone.tv.badCode": "Kode itu tidak berhasil. Periksa huruf di TV Anda dan coba lagi.",
+        "phone.tv.badCode": "Kode itu tidak berhasil. Periksa huruf di TV Anda, atau buka lagi aplikasi di TV Anda untuk kode baru.",
         "phone.tv.offline": "Tidak ada internet saat ini. Coba lagi sebentar lagi.",
         "phone.tv.noPlace": "Pilih tempat terlebih dahulu, lalu kembali ke sini.",
         "phone.tv.done": "Selesai",
+        "phone.tv.busy": "Terlalu banyak percobaan hari ini. Silakan coba lagi besok.",
     ]
 
     static let arLines: [String: String] = [
@@ -9871,10 +9874,11 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 
     static let urLines: [String: String] = [
@@ -12340,10 +12344,11 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 
     static let bnLines: [String: String] = [
@@ -14809,10 +14814,11 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 
     static let trLines: [String: String] = [
@@ -17278,10 +17284,11 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 
     static let frLines: [String: String] = [
@@ -19747,9 +19754,10 @@ extension AppWords {
         "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
         "phone.tv.sentTitle": "Sent to your TV",
         "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
         "phone.tv.offline": "No internet right now. Try again in a moment.",
         "phone.tv.noPlace": "Choose a place first, then come back.",
         "phone.tv.done": "Done",
+        "phone.tv.busy": "Too many tries today. Please try again tomorrow.",
     ]
 }

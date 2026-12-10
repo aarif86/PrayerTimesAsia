@@ -2462,9 +2462,10 @@
     <string name="phone_tv_send" formatted="false">Hantar tempat saya ke TV</string>
     <string name="phone_tv_privacy" formatted="false">TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.</string>
     <string name="phone_tv_sentTitle" formatted="false">Dihantar ke TV anda</string>
-    <string name="phone_tv_sentBody" formatted="false">TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.</string>
-    <string name="phone_tv_badCode" formatted="false">Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.</string>
+    <string name="phone_tv_sentBody" formatted="false">TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila-bila masa.</string>
+    <string name="phone_tv_badCode" formatted="false">Kod itu tidak berjaya. Semak huruf pada TV anda, atau buka semula aplikasi pada TV anda untuk kod baharu.</string>
     <string name="phone_tv_offline" formatted="false">Tiada internet sekarang. Cuba lagi sebentar nanti.</string>
     <string name="phone_tv_noPlace" formatted="false">Pilih tempat dahulu, kemudian kembali ke sini.</string>
     <string name="phone_tv_done" formatted="false">Selesai</string>
+    <string name="phone_tv_busy" formatted="false">Terlalu banyak percubaan hari ini. Sila cuba lagi esok.</string>
 </resources>

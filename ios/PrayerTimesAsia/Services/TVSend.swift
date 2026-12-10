@@ -5,9 +5,9 @@ import Foundation
 /// Only the place goes. No name, no device id.
 enum TVSend {
     static let claimURL = "https://asia-southeast1-prayertimes-asia.cloudfunctions.net/screenPairClaim"
-    private static let alphabet = Set("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+    private static let alphabet = Set("ABCDEFGHJKMNPQRSTUVWXYZ23456789")
 
-    enum Result: Equatable { case sent, badCode, offline }
+    enum Result: Equatable { case sent, badCode, offline, busy }
 
     /// What a person typed, tidied: capitals, no spaces or dashes.
     static func tidy(_ text: String) -> String {
@@ -40,7 +40,8 @@ enum TVSend {
               let http = resp as? HTTPURLResponse else { return .offline }
         switch http.statusCode {
         case 200: return .sent
-        case 429, 500...599: return .offline
+        case 429: return .busy
+        case 500...599: return .offline
         default: return .badCode
         }
     }

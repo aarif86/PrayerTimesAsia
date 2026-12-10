@@ -51,12 +51,13 @@ struct TVSendView: View {
                             case .sent: sent = true
                             case .badCode: error = W("phone.tv.badCode")
                             case .offline: error = W("phone.tv.offline")
+                            case .busy: error = W("phone.tv.busy")
                             }
                         }
                     } label: {
                         Text(W("phone.tv.send")).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent).tint(Brand.duskIndigo)
+                    .buttonStyle(.bordered).tint(Brand.duskIndigo)
                     .disabled(busy || place == nil || !TVSend.isValid(code))
                 }
             }

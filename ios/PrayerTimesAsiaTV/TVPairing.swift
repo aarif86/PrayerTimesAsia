@@ -18,7 +18,7 @@ enum TVPairing {
     static func phoneLink(code: String) -> String { "https://prayertimes.asia/tv#pair=\(code)" }
 
     static func isValid(code: String) -> Bool {
-        code.count == 6 && code.allSatisfy { "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".contains($0) }
+        code.count == 6 && code.allSatisfy { "ABCDEFGHJKMNPQRSTUVWXYZ23456789".contains($0) }
     }
 
     /// The TV asks for a code to show. Nil when offline.

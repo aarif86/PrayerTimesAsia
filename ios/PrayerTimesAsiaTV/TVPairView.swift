@@ -21,7 +21,7 @@ struct TVPairView: View {
                 Text(TVWords.t("step2"))
                 Text(TVWords.t("step3"))
                 if offline {
-                    Text(TVWords.t("offline")).foregroundStyle(.orange)
+                    Text(TVWords.t("offline")).foregroundStyle(gold)
                 }
                 HStack(spacing: 40) {
                     if canSkip { Button(TVWords.t("useSG"), action: onSkip) }

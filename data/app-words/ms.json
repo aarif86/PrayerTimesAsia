@@ -2460,9 +2460,10 @@
   "phone.tv.send": "Hantar tempat saya ke TV",
   "phone.tv.privacy": "TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.",
   "phone.tv.sentTitle": "Dihantar ke TV anda",
-  "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.",
-  "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.",
+  "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila-bila masa.",
+  "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda, atau buka semula aplikasi pada TV anda untuk kod baharu.",
   "phone.tv.offline": "Tiada internet sekarang. Cuba lagi sebentar nanti.",
   "phone.tv.noPlace": "Pilih tempat dahulu, kemudian kembali ke sini.",
-  "phone.tv.done": "Selesai"
+  "phone.tv.done": "Selesai",
+  "phone.tv.busy": "Terlalu banyak percubaan hari ini. Sila cuba lagi esok."
 }

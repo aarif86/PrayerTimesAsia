@@ -18,13 +18,10 @@ enum TVLook: String, CaseIterable {
     var accent: Color {
         switch self {
         case .gold: Color(hex: 0xE2B65A)
-        case .bands: Color(hex: 0xF2A65A)
-        default: Color(hex: 0xF7BD8F)
+        case .bands: Color(hex: 0xD9B26A)
+        default: Color(hex: 0xF0D9A8)
         }
     }
-
-    var text: Color { self == .bands ? Color(hex: 0xF4F2EE) : (self == .simple ? .white : Color(hex: 0xEEF0FA)) }
-    var secondary: Color { self == .bands ? Color(hex: 0xC7C7CC) : (self == .simple ? Color(hex: 0xDDE0F2) : Color(hex: 0xB9C0E2)) }
 
     var background: [Color] {
         switch self {

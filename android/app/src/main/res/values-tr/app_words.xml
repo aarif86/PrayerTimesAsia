@@ -2463,8 +2463,9 @@
     <string name="phone_tv_privacy" formatted="false">The TV gets only your place, no name and no device details.</string>
     <string name="phone_tv_sentTitle" formatted="false">Sent to your TV</string>
     <string name="phone_tv_sentBody" formatted="false">Your TV will show {place} in a few seconds. You can change the place any time.</string>
-    <string name="phone_tv_badCode" formatted="false">That code did not work. Check the letters on your TV and try again.</string>
+    <string name="phone_tv_badCode" formatted="false">That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.</string>
     <string name="phone_tv_offline" formatted="false">No internet right now. Try again in a moment.</string>
     <string name="phone_tv_noPlace" formatted="false">Choose a place first, then come back.</string>
     <string name="phone_tv_done" formatted="false">Done</string>
+    <string name="phone_tv_busy" formatted="false">Too many tries today. Please try again tomorrow.</string>
 </resources>

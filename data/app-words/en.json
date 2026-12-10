@@ -2461,8 +2461,9 @@
   "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
   "phone.tv.sentTitle": "Sent to your TV",
   "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
-  "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+  "phone.tv.badCode": "That code did not work. Check the letters on your TV, or open the app on your TV again for a new code.",
   "phone.tv.offline": "No internet right now. Try again in a moment.",
   "phone.tv.noPlace": "Choose a place first, then come back.",
-  "phone.tv.done": "Done"
+  "phone.tv.done": "Done",
+  "phone.tv.busy": "Too many tries today. Please try again tomorrow."
 }

@@ -19,7 +19,7 @@ enum TVWords {
         "step2": ("2. Choose your place.", "2. Pilih tempat anda.", "2. Pilih tempat Anda."),
         "step3": ("3. Tap send. This screen will change by itself.", "3. Tekan hantar. Skrin ini akan berubah sendiri.", "3. Ketuk kirim. Layar ini akan berubah sendiri."),
         "offline": ("No internet right now. Trying again.", "Tiada internet sekarang. Mencuba lagi.", "Tidak ada internet saat ini. Mencoba lagi."),
-        "useSG": ("Use Singapore for now", "Guna Singapura buat sementara", "Pakai Singapura dulu"),
+        "useSG": ("Use Singapore for now", "Guna Singapura dahulu", "Gunakan Singapura dulu"),
         "back": ("Back", "Kembali", "Kembali"),
         "orType": ("or open prayertimes.asia/tv and type this code", "atau buka prayertimes.asia/tv dan taip kod ini", "atau buka prayertimes.asia/tv dan ketik kode ini"),
         "until": ("until", "sehingga", "hingga"),

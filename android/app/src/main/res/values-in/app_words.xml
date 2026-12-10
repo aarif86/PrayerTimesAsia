@@ -2463,8 +2463,9 @@
     <string name="phone_tv_privacy" formatted="false">TV hanya menerima tempat Anda, tanpa nama dan tanpa detail perangkat.</string>
     <string name="phone_tv_sentTitle" formatted="false">Terkirim ke TV Anda</string>
     <string name="phone_tv_sentBody" formatted="false">TV Anda akan menampilkan {place} dalam beberapa detik. Anda dapat mengganti tempat kapan saja.</string>
-    <string name="phone_tv_badCode" formatted="false">Kode itu tidak berhasil. Periksa huruf di TV Anda dan coba lagi.</string>
+    <string name="phone_tv_badCode" formatted="false">Kode itu tidak berhasil. Periksa huruf di TV Anda, atau buka lagi aplikasi di TV Anda untuk kode baru.</string>
     <string name="phone_tv_offline" formatted="false">Tidak ada internet saat ini. Coba lagi sebentar lagi.</string>
     <string name="phone_tv_noPlace" formatted="false">Pilih tempat terlebih dahulu, lalu kembali ke sini.</string>
     <string name="phone_tv_done" formatted="false">Selesai</string>
+    <string name="phone_tv_busy" formatted="false">Terlalu banyak percobaan hari ini. Silakan coba lagi besok.</string>
 </resources>
