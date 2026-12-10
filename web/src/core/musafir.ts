@@ -93,3 +93,27 @@ export function musafirDayLine(daysHere: number, rules: MusafirRules, place: str
   if (daysHere > max) return tr('journey.leavingDayIn', { place })
   return tr('journey.dayOfIn', { n: daysHere, max, place })
 }
+
+// ---------- Joining two prayers (jamak): fewer alerts ----------
+
+export type JoinChoice = 'none' | 'early' | 'later'
+export const JOIN_CHOICES: readonly JoinChoice[] = ['none', 'early', 'later']
+
+/**
+ * What a joined pair does to the alerts, once the traveller has chosen (the caller only asks while the concession holds
+ * and the school is not Hanafi).
+ * Early: one "joined early" alert at the first prayer (Zohor, Maghrib), none at the second.
+ * Later: a "make your niat to delay" alert at the first prayer, then the "pray both now" alert at the second.
+ * Friday Zohor and Maghrib in Ramadan (breaking the fast) keep their own alert. The "time is running out" reminder is
+ * not part of this, so a prayer is not missed by mistake.
+ */
+export type JoinKind = 'early' | 'niat' | 'drop' | 'later'
+export function joinPlan(prayer: string, choice: JoinChoice, friday: boolean, ramadan: boolean): JoinKind | null {
+  if (choice === 'none') return null
+  if (prayer !== 'dhuhr' && prayer !== 'asr' && prayer !== 'maghrib' && prayer !== 'isha') return null
+  if (prayer === 'dhuhr' && friday) return null
+  if ((prayer === 'maghrib' || prayer === 'isha') && ramadan) return null
+  const first = prayer === 'dhuhr' || prayer === 'maghrib'
+  if (first) return choice === 'early' ? 'early' : 'niat'
+  return choice === 'early' ? 'drop' : 'later'
+}

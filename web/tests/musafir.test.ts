@@ -55,3 +55,26 @@ describe('journey and musafir', () => {
     expect(musafirPlan(shafii, 'urdu')[0].name).toBe(musafirPlan(shafii, 'arabic')[0].name)
   })
 })
+
+import { joinPlan } from '../src/core/musafir'
+describe('joining two prayers', () => {
+  it('does nothing unless chosen', () => { expect(joinPlan('dhuhr', 'none', false, false)).toBeNull() })
+  it('early: joined alert at the first prayer, none at the second', () => {
+    expect(joinPlan('dhuhr', 'early', false, false)).toBe('early')
+    expect(joinPlan('asr', 'early', false, false)).toBe('drop')
+    expect(joinPlan('maghrib', 'early', false, false)).toBe('early')
+    expect(joinPlan('isha', 'early', false, false)).toBe('drop')
+  })
+  it('later: niat reminder at the first prayer, then the pray-now alert at the second', () => {
+    expect(joinPlan('dhuhr', 'later', false, false)).toBe('niat')
+    expect(joinPlan('asr', 'later', false, false)).toBe('later')
+    expect(joinPlan('maghrib', 'later', false, false)).toBe('niat')
+    expect(joinPlan('isha', 'later', false, false)).toBe('later')
+  })
+  it('never touches Fajr, Friday Zohor or Maghrib and Isyak in Ramadan', () => {
+    expect(joinPlan('fajr', 'later', false, false)).toBeNull()
+    expect(joinPlan('dhuhr', 'later', true, false)).toBeNull()
+    expect(joinPlan('maghrib', 'later', false, true)).toBeNull()
+    expect(joinPlan('isha', 'early', false, true)).toBeNull()
+  })
+})

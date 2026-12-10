@@ -8,6 +8,7 @@ struct JourneyView: View {
     @State private var pickingHome = false
     @State private var showingDemo = false
     @State private var showingFlight = false
+    @State private var showingNiat = false
     /// The big distance, 48 pt at the usual text size, larger when the phone asks for bigger text.
     @ScaledMetric(relativeTo: .largeTitle) private var distanceSize: CGFloat = 48
 
@@ -36,6 +37,7 @@ struct JourneyView: View {
                         homeCard
                         rulesCard
                         if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true || model.prefs.stayLonger { stayCard }
+                        if model.prefs.musafirEnabled, model.asrSchool != .hanafi, model.musafirStatus?.isTraveller == true { joinCard }
                         musafirSwitchCard
                         if !model.prefs.trip.isEmpty {
                             sectionHeader("journey.sectionTrips", sub: "journey.sectionTripsSub")
@@ -54,6 +56,7 @@ struct JourneyView: View {
             .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
             .sheet(isPresented: $showingDemo) { JourneyDemoView() }
             .sheet(isPresented: $showingFlight) { FlightPlanView() }
+            .sheet(isPresented: $showingNiat) { NiatView() }
         }
     }
 
@@ -313,6 +316,51 @@ struct JourneyView: View {
                 Text(W("journey.stayHelp")).font(.subheadline).opacity(0.85)
             }
         }
+    }
+
+    private var joinCard: some View {
+        let chosen = model.prefs.joinChoice
+        let help: String = {
+            switch chosen {
+            case .none: return W("join.noneHelp")
+            case .early: return W("join.earlyHelp")
+            case .later: return W("join.laterHelp")
+            }
+        }()
+        return GlassCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(W("join.title").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
+                Text(W("join.sub")).font(.subheadline).opacity(0.85)
+                // Two buttons. Neither is on until chosen, and tapping the chosen one again switches it off.
+                HStack(spacing: 8) {
+                    joinButton(.early, W("join.early"))
+                    joinButton(.later, W("join.later"))
+                }
+                Text(help).font(.subheadline).opacity(0.85)
+                if chosen != .none {
+                    Text(W("join.done")).font(.footnote).opacity(0.85)
+                    Button { showingNiat = true } label: {
+                        Text(W("join.niatOpen")).font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(Theme.calm.opacity(0.12), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func joinButton(_ choice: JoinChoice, _ label: String) -> some View {
+        let on = model.prefs.joinChoice == choice
+        return Button {
+            withAnimation(.spring(duration: 0.35)) { model.prefs.joinChoice = on ? .none : choice }
+        } label: {
+            Text(label).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 48)
+                .background(Theme.calm.opacity(on ? 0.18 : 0.06), in: RoundedRectangle(cornerRadius: 14))
+                .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? Theme.calm : Color.clear, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private var tripCard: some View {

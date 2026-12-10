@@ -2455,4 +2455,33 @@
     <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
     <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
+    <string name="join_title" formatted="false">Joining prayers</string>
+    <string name="join_sub" formatted="false">Choose how you join your prayers and we will tailor your reminders. Until you choose, you get the standard traveller reminder.</string>
+    <string name="join_early" formatted="false">Join early</string>
+    <string name="join_later" formatted="false">Join later</string>
+    <string name="join_noneHelp" formatted="false">Not chosen yet. You get the standard traveller reminder until you choose.</string>
+    <string name="join_earlyHelp" formatted="false">Pray both at the time of the first prayer. You get one alert for the pair.</string>
+    <string name="join_laterHelp" formatted="false">Pray both at the time of the second prayer. You get one alert for the pair.</string>
+    <string name="notify_joinEarly" formatted="false">Joined early. Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
+    <string name="notify_joinLater" formatted="false">Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
+    <string name="join_done" formatted="false">Done. Your next reminders follow your choice. You can change it any time.</string>
+    <string name="join_niatOpen" formatted="false">See my niat</string>
+    <string name="notify_joinNiat" formatted="false">Planning to delay {first} to {second}? Make your niat now. {first} time ends at {end}.</string>
+    <string name="notify_joinChoose" formatted="false">Tap to choose early or later.</string>
+    <string name="notify_joinWelcome" formatted="false">You are now a traveller. Tap to choose how you join, and we will remind you at the right time.</string>
+    <string name="niat_title" formatted="false">Niat</string>
+    <string name="niat_heart" formatted="false">The niat is in the heart. Saying it is only to help. Follow your local religious authority.</string>
+    <string name="niat_delayTitle" formatted="false">Niat to delay</string>
+    <string name="niat_delayHint" formatted="false">Make this niat in your heart while {first} time is open. Then pray both in {second} time.</string>
+    <string name="niat_delayMeaning" formatted="false">I intend to delay {first} to {second}, for Allah Ta\'ala.</string>
+    <string name="niat_prayersTitle" formatted="false">Niat for the prayers</string>
+    <string name="niat_first" formatted="false">1. {name}, then</string>
+    <string name="niat_second" formatted="false">2. {name}, right after</string>
+    <string name="niat_meaning" formatted="false">I intend to pray the fard of {prayer}, {rakaat} rakaat, joined {when}, for Allah Ta\'ala.</string>
+    <string name="niat_whenEarly" formatted="false">early</string>
+    <string name="niat_whenLater" formatted="false">late</string>
+    <string name="niat_none" formatted="false">Choose Join early or Join later in My journeys to see your niat here.</string>
+    <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
+    <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
+    <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
 </resources>

@@ -47,4 +47,23 @@ class MusafirTest {
         assertEquals(false, counts)
         assertTrue(text, text.startsWith("You are 80 km from home. That is less than 81 km"))
     }
+
+    @Test fun joinChoiceChangesAlertsOnlyWhenChosen() {
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.NONE, friday = false, ramadan = false))
+        assertEquals(Musafir.JoinKind.EARLY, Musafir.joinPlan(Prayer.DHUHR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.DROP, Musafir.joinPlan(Prayer.ASR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.EARLY, Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.DROP, Musafir.joinPlan(Prayer.ISHA, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.NIAT, Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.LATER, Musafir.joinPlan(Prayer.ASR, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.NIAT, Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.LATER, Musafir.joinPlan(Prayer.ISHA, JoinChoice.LATER, false, false))
+    }
+
+    @Test fun joinNeverTouchesFajrFridayZohorOrRamadanMaghribAndIsyak() {
+        assertNull(Musafir.joinPlan(Prayer.FAJR, JoinChoice.LATER, false, false))
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, friday = true, ramadan = false))
+        assertNull(Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, ramadan = true))
+        assertNull(Musafir.joinPlan(Prayer.ISHA, JoinChoice.EARLY, false, ramadan = true))
+    }
 }

@@ -8,6 +8,7 @@ import { leaveWords, SECOND_SESSION_FROM } from '../core/jumuahLeave'
 import { ALARM_KEY, ALARM_PRAYERS, prayerAlarmTime, sahurRings, sahurTime, wakeUpTime, type AlarmPrayer } from '../core/wakeup'
 import { inQuietHours, nudgeAt, windowsOf } from '../core/window'
 import { endReminder } from '../core/endReminder'
+import { joinPlan, musafirLastDay } from '../core/musafir'
 import { azanUrl, playAzan } from './azan'
 import { desktopNotify, isDesktopApp, syncAlerts } from './desktop'
 import { playAlarm } from './alarmSound'
@@ -138,6 +139,29 @@ export function upcomingAlerts(now: number): Alert[] {
   const tz = place.timeZoneID
   const here = isInAsia(place) ? `${place.name} ${flag(placeProfile(place).code)}` : place.name
   const out: Alert[] = []
+  // A traveller who chose to join: only while the concession can hold at that time (Shafi'i, not Hanafi).
+  // The concession can still hold at that time: a traveller, not staying longer, within the day rule.
+  const concessionHolds = (time: number) => {
+    if (!prefs.musafirEnabled || prefs.stayLonger) return false
+    const status = store.musafirStatus(now)
+    if (status?.kind !== 'traveller' || prefs.arrivedAt == null) return false
+    return time < musafirLastDay(prefs.arrivedAt, store.musafirRules).getTime() + 86_400_000
+  }
+  const joinFor = (prayer: Prayer, time: number) => {
+    if (prefs.joinChoice === 'none' || store.asrSchool === 'hanafi' || !concessionHolds(time)) return null
+    return joinPlan(prayer, prefs.joinChoice, store.isFriday(time), store.isRamadanDay(time))
+  }
+  // The short traveller line on a Zohor, Asar or Isyak alert. Not chosen yet: it also asks how they join.
+  const travellerLine = (prayer: Prayer, time: number): string => {
+    if (!concessionHolds(time)) return ''
+    const joins = store.asrSchool !== 'hanafi'
+    let line = ''
+    if (prayer === 'dhuhr') line = joins ? tr('notify.travShortenJoin', { name: store.name('asr') }) : tr('notify.travShorten')
+    else if (prayer === 'isha') line = joins ? tr('notify.travShortenJoin', { name: store.name('maghrib') }) : tr('notify.travShorten')
+    else if (prayer === 'asr') line = joins ? tr('notify.travAsrJoined', { name: store.name('dhuhr') }) : tr('notify.travShorten')
+    if (!line) return ''
+    return prefs.joinChoice === 'none' && joins ? `${line} ${tr('notify.joinChoose')}` : line
+  }
   for (let offset = -1; offset < 2; offset++) {
     const day = store.day(noonDaysAfter(now, offset, tz))
     const nextDay = store.day(noonDaysAfter(now, offset + 1, tz))
@@ -161,6 +185,8 @@ export function upcomingAlerts(now: number): Alert[] {
           continue
         }
         if (!nudges || !prefs.notifyPrayers.includes(w.prayer)) continue
+        // Joined later: the first prayer is prayed with the second, so no "running out" for it.
+        if (joinFor(w.prayer, w.start) === 'niat') continue
         if (w.prayer === 'isha') continue // open until Subuh: a nudge then would only disturb sleep
         const at = nudgeAt(w)
         const left = Math.round((w.end - at) / 60_000)
@@ -198,9 +224,10 @@ export function upcomingAlerts(now: number): Alert[] {
       const name = store.name(prayer, time)
       const id = `${day.year}-${day.month}-${day.day}-${prayer}`
       const silent = isSilent(time, prayer, tz)
+      const join = joinFor(prayer, time)
       // One early reminder per prayer: the away choice when away from home, else the at-home choice.
       const early = earlyMinutes(prayer, away, prefs.awayReminder, prefs.awayMinutes, atHome, hasAlarm(prefs, prayer))
-      if (early > 0) {
+      if (early > 0 && join !== 'drop') {
         // The heads-up before the prayer, on its own switch: for when a meeting
         // or work would otherwise run past the time.
         out.push({
@@ -220,7 +247,27 @@ export function upcomingAlerts(now: number): Alert[] {
         out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body: fun ?? tr('notify.breakFast'), at: time, prayer, silent })
         continue
       }
-      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name), at: time, prayer, silent })
+      if (join === 'drop') continue
+      if (join) {
+        // A traveller who chose to join gets a smarter alert, and none for a prayer already ticked.
+        const pair = prayer === 'dhuhr' || prayer === 'asr' ? ['dhuhr', 'asr'] as const : ['maghrib', 'isha'] as const
+        const firstEnd = pair[0] === 'dhuhr' ? day.times.asr : day.times.isha
+        const secondEnd = pair[1] === 'asr' ? day.times.maghrib : nextDay?.times.fajr
+        const names = { first: store.name(pair[0], time), second: store.name(pair[1], time) }
+        let body: string | null = null
+        if (join === 'niat') body = tr('notify.joinNiat', { ...names, end: store.formatted(firstEnd) })
+        else if (secondEnd) {
+          const n = Math.max(1, Math.round((secondEnd - time) / 60_000))
+          const words = { ...names, end: store.formatted(secondEnd), n }
+          body = join === 'early' ? tr('notify.joinEarly', words) : tr('notify.joinLater', words)
+        }
+        if (body) {
+          out.push({ id, title: `${name} · ${store.formatted(time)}`, body, at: time, prayer, silent, ...(trackerOn ? { unlessPrayed: { prayer, at: time } } : {}) })
+          continue
+        }
+      }
+      const travel = travellerLine(prayer, time)
+      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (travel ? `\n${travel}` : ''), at: time, prayer, silent })
     }
   }
   return [...out, ...wake].filter((a) => a.at > now).sort((a, b) => a.at - b.at)

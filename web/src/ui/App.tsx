@@ -34,6 +34,7 @@ const ShadowStepsSheet = later(() => import('./FalakShadow').then((m) => m.Shado
 const ShadowCamera = later(() => import('./FalakShadow').then((m) => m.ShadowCamera))
 const TrackerSheet = later(() => import('./Tracker').then((m) => m.TrackerSheet))
 const TrackerDaySheet = later(() => import('./Tracker').then((m) => m.TrackerDaySheet))
+const NiatSheet = later(() => import('./Niat').then((m) => m.NiatSheet))
 const LogPrayerSheet = later(() => import('./LogSheets').then((m) => m.LogPrayerSheet))
 const CatchUpSheet = later(() => import('./LogSheets').then((m) => m.CatchUpSheet))
 const MasjidLinkSheet = later(() => import('./MyMasjid').then((m) => m.MasjidLinkSheet))
@@ -225,6 +226,7 @@ export function App() {
       {sheet?.kind === 'calendar' && <CalendarSheet />}
       {sheet?.kind === 'makers' && <MakersSheet placement={sheet.placement} />}
       {sheet?.kind === 'journey' && <JourneySheet />}
+      {sheet?.kind === 'niat' && <NiatSheet />}
       {sheet?.kind === 'tracker' && <TrackerSheet />}
       {sheet?.kind === 'log-prayer' && <LogPrayerSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'log-catchup' && <CatchUpSheet />}

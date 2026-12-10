@@ -95,6 +95,14 @@ enum class SahurTiming(val minutes: Int) {
     fun date(day: PrayerDay): java.time.Instant = day.time(Prayer.FAJR).minusSeconds(minutes * 60L)
 }
 
+/** A traveller's way of joining prayers (jamak). Early is takdim, later is takhir. */
+@Serializable
+enum class JoinChoice {
+    @SerialName("none") NONE,
+    @SerialName("early") EARLY,
+    @SerialName("later") LATER,
+}
+
 /**
  * Alarms for the other four prayers (Subuh has [WakeUpTiming]): for heavy
  * sleepers, a nap before Asar, or someone who keeps putting a prayer off.
@@ -330,6 +338,8 @@ data class Preferences(
     val stayLonger: Boolean = false,
     /** Was a traveller last time we checked, so coming home can say Welcome home once. */
     val wasTraveller: Boolean = false,
+    /** How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen. */
+    val joinChoice: JoinChoice = JoinChoice.NONE,
     /** Long summer days notes closed, one per place and summer ([LongDays.key]). Stays on this phone. */
     val longDaysClosed: List<String> = emptyList(),
     /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone. */

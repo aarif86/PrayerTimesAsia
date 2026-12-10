@@ -36,6 +36,12 @@ struct TripStop: Codable, Hashable, Identifiable, Sendable {
 
 /// When the Subuh wake-up alarm rings, relative to Subuh or Syuruk.
 /// Declared in the order of the night, so the list reads earliest first.
+/// A traveller's way of joining prayers (jamak). Early is takdim, later is takhir.
+enum JoinChoice: String, Codable, CaseIterable, Identifiable, Sendable {
+    case none, early, later
+    var id: String { rawValue }
+}
+
 enum WakeUpTiming: String, Codable, CaseIterable, Identifiable, Sendable {
     case fajrMinus30
     case atFajr, fajrPlus5, fajrPlus10, fajrPlus15, fajrPlus30
@@ -331,6 +337,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var stayLonger = false
     /// Was a traveller last time we checked, so coming home can say Welcome home once.
     var wasTraveller = false
+    /// How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen.
+    var joinChoice: JoinChoice = .none
     /// Long summer days notes closed, one per place and summer (Core/LongDays.swift). Stays on this phone.
     var longDaysClosed: [String] = []
     /// "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone.
@@ -603,6 +611,7 @@ struct Preferences: Codable, Equatable, Sendable {
         arrivalBannerDismissed = v(.arrivalBannerDismissed, d.arrivalBannerDismissed)
         musafirChipDismissed = v(.musafirChipDismissed, d.musafirChipDismissed)
         stayLonger = v(.stayLonger, d.stayLonger)
+        joinChoice = v(.joinChoice, d.joinChoice)
         wasTraveller = v(.wasTraveller, d.wasTraveller)
         longDaysClosed = v(.longDaysClosed, d.longDaysClosed)
         sourceAwayClosed = v(.sourceAwayClosed, d.sourceAwayClosed)
