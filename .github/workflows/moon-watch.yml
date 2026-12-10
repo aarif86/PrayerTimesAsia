@@ -36,14 +36,18 @@ jobs:
       - name: Look for an announcement
         id: look
         env:
+          GH_TOKEN: ${{ github.token }}
           NOW_INPUT: ${{ github.event.inputs.now }}
           LIVE_VAR: ${{ vars.MOON_WATCH_LIVE }}
         run: |
           set +e
           # main is locked, so an announced date waits on the branch moon-watch-pending until the owner
-          # merges it. Read that branch's calendar first so the same announcement is not sent twice.
-          if git fetch -q origin moon-watch-pending 2>/dev/null; then
-            git checkout -q origin/moon-watch-pending -- data/calendar.json
+          # merges it. While that pull request is OPEN, read the branch's calendar so the same
+          # announcement is not sent twice. Once it is merged or gone, main is the only truth.
+          OPEN_PR=$(gh pr list --head moon-watch-pending --state open --json number --jq '.[0].number')
+          if [ -n "$OPEN_PR" ]; then
+            git fetch -q --depth=1 origin moon-watch-pending && git checkout -q FETCH_HEAD -- data/calendar.json \
+              || { echo "Could not read the pending branch, stopping so nothing is sent twice."; exit 1; }
           fi
           LIVE=false
           if [ "$LIVE_VAR" = "true" ] && [ -z "$NOW_INPUT" ]; then LIVE=true; fi
@@ -75,12 +79,12 @@ jobs:
           git switch -q -C moon-watch-pending
           git add data/calendar.json ios/PrayerTimesAsia/Core/BundledCalendar.swift android/core/src/main/kotlin/com/prayertimesasia/core/BundledCalendar.kt
           git commit -m "Moon watch: record the announced date from the official source"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" moon-watch-pending
+          git push -f origin moon-watch-pending
           if [ -z "$(gh pr list --head moon-watch-pending --state open --json number --jq '.[0].number')" ]; then
             gh pr create --base main --head moon-watch-pending \
               --title "Moon watch: announced date, merge to update the apps" \
               --body "An official announcement was found and checked. Merging this updates data/calendar.json and the bundled copies. The lock screen card is sent separately." \
-              --assignee aarif86 || echo "Could not open the pull request. Open it from the branch moon-watch-pending."
+              --assignee aarif86 || echo "Could not open the pull request. Open one from the branch moon-watch-pending into main."
           fi
       - name: Send the lock screen card (iPhone)
         id: send
@@ -118,7 +122,7 @@ jobs:
           elif o['sent'] and live:
               print("- iPhone broadcast sent where an Apple channel id is set. Without one, only phones that open the app will update.")
           if live and o['sent']:
-              print("- The date is saved on the branch moon-watch-pending. MERGE its pull request to update the apps: https://github.com/" + os.environ.get('GITHUB_REPOSITORY', '') + "/pulls")
+              print("- If the date was saved, it is on the branch moon-watch-pending. MERGE its pull request to update the apps (if there is none, open one from that branch into main): https://github.com/" + os.environ.get('GITHUB_REPOSITORY', '') + "/pulls")
           print("\nTo correct a card, tell Claude in the project.")
           PY
           KIND=announcement-sent
