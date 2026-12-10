@@ -2455,4 +2455,16 @@
     <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
     <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
+    <string name="phone_tv_row" formatted="false">Show times on my TV</string>
+    <string name="phone_tv_help" formatted="false">Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.</string>
+    <string name="phone_tv_codeLabel" formatted="false">Code from your TV</string>
+    <string name="phone_tv_placeLabel" formatted="false">Place to send</string>
+    <string name="phone_tv_send" formatted="false">Send my place to the TV</string>
+    <string name="phone_tv_privacy" formatted="false">The TV gets only your place, no name and no device details.</string>
+    <string name="phone_tv_sentTitle" formatted="false">Sent to your TV</string>
+    <string name="phone_tv_sentBody" formatted="false">Your TV will show {place} in a few seconds. You can change the place any time.</string>
+    <string name="phone_tv_badCode" formatted="false">That code did not work. Check the letters on your TV and try again.</string>
+    <string name="phone_tv_offline" formatted="false">No internet right now. Try again in a moment.</string>
+    <string name="phone_tv_noPlace" formatted="false">Choose a place first, then come back.</string>
+    <string name="phone_tv_done" formatted="false">Done</string>
 </resources>

@@ -2452,5 +2452,17 @@
   "flight.qiblaEstimate": "Estimated from your flight times. It is not a compass. Planes turn, so check again later.",
   "flight.qiblaSlider": "How far along the flight",
   "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
-  "flight.qiblaDegrees": "{deg} degrees to the right of the nose"
+  "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+  "phone.tv.row": "Show times on my TV",
+  "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+  "phone.tv.codeLabel": "Code from your TV",
+  "phone.tv.placeLabel": "Place to send",
+  "phone.tv.send": "Send my place to the TV",
+  "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+  "phone.tv.sentTitle": "Sent to your TV",
+  "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+  "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+  "phone.tv.offline": "No internet right now. Try again in a moment.",
+  "phone.tv.noPlace": "Choose a place first, then come back.",
+  "phone.tv.done": "Done"
 }

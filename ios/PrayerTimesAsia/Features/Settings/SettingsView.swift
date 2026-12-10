@@ -96,6 +96,9 @@ struct SettingsView: View {
                         SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
                                     value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
                     }
+                    NavigationLink { TVSendView() } label: {
+                        SettingsRow(W("phone.tv.row"), icon: "tv", slot: 0, color: .indigo)
+                    }
                 } header: {
                     Text(W("settings.groupTextLang"))
                 } footer: {

@@ -2456,6 +2456,18 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 
     static let msLines: [String: String] = [
@@ -4913,6 +4925,18 @@ extension AppWords {
         "flight.qiblaSlider": "Sejauh mana penerbangan",
         "flight.qiblaNotFlying": "Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.",
         "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat",
+        "phone.tv.row": "Papar waktu di TV saya",
+        "phone.tv.help": "Buka Prayer Times Asia pada Apple TV anda. Taip kod 6 huruf yang anda lihat pada TV.",
+        "phone.tv.codeLabel": "Kod dari TV anda",
+        "phone.tv.placeLabel": "Tempat untuk dihantar",
+        "phone.tv.send": "Hantar tempat saya ke TV",
+        "phone.tv.privacy": "TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.",
+        "phone.tv.sentTitle": "Dihantar ke TV anda",
+        "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.",
+        "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.",
+        "phone.tv.offline": "Tiada internet sekarang. Cuba lagi sebentar nanti.",
+        "phone.tv.noPlace": "Pilih tempat dahulu, kemudian kembali ke sini.",
+        "phone.tv.done": "Selesai",
     ]
 
     static let idLines: [String: String] = [
@@ -7370,6 +7394,18 @@ extension AppWords {
         "flight.qiblaSlider": "Sejauh mana penerbangan",
         "flight.qiblaNotFlying": "Penerbangan Anda sedang tidak berlangsung, jadi geser penggeser ke posisi Anda.",
         "flight.qiblaDegrees": "{deg} derajat ke kanan dari hidung pesawat",
+        "phone.tv.row": "Tampilkan waktu di TV saya",
+        "phone.tv.help": "Buka Prayer Times Asia di Apple TV Anda. Ketik kode 6 huruf yang Anda lihat di TV.",
+        "phone.tv.codeLabel": "Kode dari TV Anda",
+        "phone.tv.placeLabel": "Tempat yang dikirim",
+        "phone.tv.send": "Kirim tempat saya ke TV",
+        "phone.tv.privacy": "TV hanya menerima tempat Anda, tanpa nama dan tanpa detail perangkat.",
+        "phone.tv.sentTitle": "Terkirim ke TV Anda",
+        "phone.tv.sentBody": "TV Anda akan menampilkan {place} dalam beberapa detik. Anda dapat mengganti tempat kapan saja.",
+        "phone.tv.badCode": "Kode itu tidak berhasil. Periksa huruf di TV Anda dan coba lagi.",
+        "phone.tv.offline": "Tidak ada internet saat ini. Coba lagi sebentar lagi.",
+        "phone.tv.noPlace": "Pilih tempat terlebih dahulu, lalu kembali ke sini.",
+        "phone.tv.done": "Selesai",
     ]
 
     static let arLines: [String: String] = [
@@ -9827,6 +9863,18 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 
     static let urLines: [String: String] = [
@@ -12284,6 +12332,18 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 
     static let bnLines: [String: String] = [
@@ -14741,6 +14801,18 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 
     static let trLines: [String: String] = [
@@ -17198,6 +17270,18 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 
     static let frLines: [String: String] = [
@@ -19655,5 +19739,17 @@ extension AppWords {
         "flight.qiblaSlider": "How far along the flight",
         "flight.qiblaNotFlying": "Your flight is not in progress now, so move the slider to where you are.",
         "flight.qiblaDegrees": "{deg} degrees to the right of the nose",
+        "phone.tv.row": "Show times on my TV",
+        "phone.tv.help": "Open Prayer Times Asia on your Apple TV. Type the 6 letter code you see on the TV.",
+        "phone.tv.codeLabel": "Code from your TV",
+        "phone.tv.placeLabel": "Place to send",
+        "phone.tv.send": "Send my place to the TV",
+        "phone.tv.privacy": "The TV gets only your place, no name and no device details.",
+        "phone.tv.sentTitle": "Sent to your TV",
+        "phone.tv.sentBody": "Your TV will show {place} in a few seconds. You can change the place any time.",
+        "phone.tv.badCode": "That code did not work. Check the letters on your TV and try again.",
+        "phone.tv.offline": "No internet right now. Try again in a moment.",
+        "phone.tv.noPlace": "Choose a place first, then come back.",
+        "phone.tv.done": "Done",
     ]
 }

@@ -2455,4 +2455,16 @@
     <string name="flight_qiblaSlider" formatted="false">Sejauh mana penerbangan</string>
     <string name="flight_qiblaNotFlying" formatted="false">Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.</string>
     <string name="flight_qiblaDegrees" formatted="false">{deg} darjah ke kanan dari hidung pesawat</string>
+    <string name="phone_tv_row" formatted="false">Papar waktu di TV saya</string>
+    <string name="phone_tv_help" formatted="false">Buka Prayer Times Asia pada Apple TV anda. Taip kod 6 huruf yang anda lihat pada TV.</string>
+    <string name="phone_tv_codeLabel" formatted="false">Kod dari TV anda</string>
+    <string name="phone_tv_placeLabel" formatted="false">Tempat untuk dihantar</string>
+    <string name="phone_tv_send" formatted="false">Hantar tempat saya ke TV</string>
+    <string name="phone_tv_privacy" formatted="false">TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.</string>
+    <string name="phone_tv_sentTitle" formatted="false">Dihantar ke TV anda</string>
+    <string name="phone_tv_sentBody" formatted="false">TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.</string>
+    <string name="phone_tv_badCode" formatted="false">Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.</string>
+    <string name="phone_tv_offline" formatted="false">Tiada internet sekarang. Cuba lagi sebentar nanti.</string>
+    <string name="phone_tv_noPlace" formatted="false">Pilih tempat dahulu, kemudian kembali ke sini.</string>
+    <string name="phone_tv_done" formatted="false">Selesai</string>
 </resources>

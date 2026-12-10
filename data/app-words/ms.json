@@ -2452,5 +2452,17 @@
   "flight.qiblaEstimate": "Anggaran daripada waktu penerbangan anda. Ini bukan kompas. Pesawat membelok, jadi semak semula nanti.",
   "flight.qiblaSlider": "Sejauh mana penerbangan",
   "flight.qiblaNotFlying": "Penerbangan anda tidak sedang berlangsung, jadi gerakkan peluncur ke tempat anda berada.",
-  "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat"
+  "flight.qiblaDegrees": "{deg} darjah ke kanan dari hidung pesawat",
+  "phone.tv.row": "Papar waktu di TV saya",
+  "phone.tv.help": "Buka Prayer Times Asia pada Apple TV anda. Taip kod 6 huruf yang anda lihat pada TV.",
+  "phone.tv.codeLabel": "Kod dari TV anda",
+  "phone.tv.placeLabel": "Tempat untuk dihantar",
+  "phone.tv.send": "Hantar tempat saya ke TV",
+  "phone.tv.privacy": "TV hanya menerima tempat anda, tanpa nama dan tanpa butiran peranti.",
+  "phone.tv.sentTitle": "Dihantar ke TV anda",
+  "phone.tv.sentBody": "TV anda akan memaparkan {place} dalam beberapa saat. Anda boleh menukar tempat pada bila bila masa.",
+  "phone.tv.badCode": "Kod itu tidak berjaya. Semak huruf pada TV anda dan cuba lagi.",
+  "phone.tv.offline": "Tiada internet sekarang. Cuba lagi sebentar nanti.",
+  "phone.tv.noPlace": "Pilih tempat dahulu, kemudian kembali ke sini.",
+  "phone.tv.done": "Selesai"
 }
