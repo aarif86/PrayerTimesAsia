@@ -103,6 +103,8 @@
   "today.nextDay": "Hari berikutnya",
   "today.backToToday": "Kembali ke hari ini",
   "today.datesSources": "Tarikh Ramadan dan Hari Raya dengan sumbernya",
+  "calendar.hint": "Ketik tarikh untuk membuka kalendar, dengan Ramadan, Hari Raya dan hari istimewa.",
+  "calendar.hintGot": "Faham",
   "today.leftToPray": "Tinggal {time} untuk solat",
   "today.leftLabel": "lagi untuk solat",
   "today.untilName": "sebelum {name}",
@@ -2481,5 +2483,7 @@
   "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat anda di sini.",
   "notify.travShortenJoin": "Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.",
   "notify.travShorten": "Musafir, anda boleh qasar kepada 2 rakaat.",
-  "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai."
+  "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
+  "settings.showNowPill": "Solat seterusnya di tab lain",
+  "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat."
 }

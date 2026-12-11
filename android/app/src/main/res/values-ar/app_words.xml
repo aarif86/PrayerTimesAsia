@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">اليوم التالي</string>
     <string name="today_backToToday" formatted="false">العودة إلى اليوم</string>
     <string name="today_datesSources" formatted="false">تواريخ رمضان والعيد مع مصادرها</string>
+    <string name="calendar_hint" formatted="false">اضغط على التاريخ لفتح التقويم، وفيه رمضان والعيد والأيام المميزة.</string>
+    <string name="calendar_hintGot" formatted="false">حسنًا</string>
     <string name="today_leftToPray" formatted="false">بقي {time} للصلاة</string>
     <string name="today_leftLabel" formatted="false">متبقٍّ للصلاة</string>
     <string name="today_untilName" formatted="false">حتى {name}</string>
@@ -2484,4 +2486,6 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
+    <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
 </resources>

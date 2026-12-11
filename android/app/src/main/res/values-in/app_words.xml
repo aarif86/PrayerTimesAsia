@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">Hari berikutnya</string>
     <string name="today_backToToday" formatted="false">Kembali ke hari ini</string>
     <string name="today_datesSources" formatted="false">Tanggal Ramadan dan Idulfitri beserta sumbernya</string>
+    <string name="calendar_hint" formatted="false">Ketuk tanggal untuk membuka kalender, dengan Ramadan, Lebaran dan hari istimewa.</string>
+    <string name="calendar_hintGot" formatted="false">Mengerti</string>
     <string name="today_leftToPray" formatted="false">Sisa {time} untuk salat</string>
     <string name="today_leftLabel" formatted="false">tersisa untuk salat</string>
     <string name="today_untilName" formatted="false">sampai {name}</string>
@@ -2484,4 +2486,6 @@
     <string name="notify_travShortenJoin" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.</string>
     <string name="notify_travShorten" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.</string>
+    <string name="settings_showNowPill" formatted="false">Salat berikutnya di tab lain</string>
+    <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.</string>
 </resources>

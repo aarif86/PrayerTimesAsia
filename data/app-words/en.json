@@ -103,6 +103,8 @@
   "today.nextDay": "Next day",
   "today.backToToday": "Back to today",
   "today.datesSources": "Ramadan and Eid dates with their sources",
+  "calendar.hint": "Tap the date to open the calendar, with Ramadan, Eid and special days.",
+  "calendar.hintGot": "Got it",
   "today.leftToPray": "{time} left to pray",
   "today.leftLabel": "left to pray",
   "today.untilName": "until {name}",
@@ -2481,5 +2483,7 @@
   "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
   "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
-  "notify.travAsrJoined": "If you joined it with {name}, you are done."
+  "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+  "settings.showNowPill": "Next prayer on other tabs",
+  "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer."
 }

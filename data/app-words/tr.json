@@ -103,6 +103,8 @@
   "today.nextDay": "Sonraki gün",
   "today.backToToday": "Bugüne dön",
   "today.datesSources": "Ramazan ve bayram tarihleri kaynaklarıyla",
+  "calendar.hint": "Takvimi açmak için tarihe dokunun. Ramazan, bayram ve özel günler orada.",
+  "calendar.hintGot": "Tamam",
   "today.leftToPray": "Kılmak için {time} kaldı",
   "today.leftLabel": "kılmak için kaldı",
   "today.untilName": "{name} vaktine kadar",
@@ -2481,5 +2483,7 @@
   "niat.none": "Choose Join early or Join later in My journeys to see your niat here.",
   "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
-  "notify.travAsrJoined": "If you joined it with {name}, you are done."
+  "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+  "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
+  "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun."
 }

@@ -4,15 +4,16 @@ import SwiftUI
 struct CalendarSanadView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    /// Shows a day picked in the month calendar on the Prayer screen (days from today).
-    var onShowDay: ((Int) -> Void)?
+    /// Days from today shown on the Prayer screen. A binding (not a closure) so the sheet is not
+    /// rebuilt every time the Prayer screen's one-second clock ticks, which made the card jerk.
+    @Binding var dayOffset: Int
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
             List {
                 Section {
-                    HijriMonthCard(onShowDay: onShowDay.map { show in { days in show(days); dismiss() } })
+                    HijriMonthCard(onShowDay: { days in withAnimation(.snappy) { dayOffset = days }; dismiss() })
                 }
 
                 Section {

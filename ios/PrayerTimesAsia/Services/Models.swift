@@ -371,6 +371,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var sunnahLog: [String: Set<Sunnah.ID>] = [:]
     /// The quiet sunnah line under each prayer when Show more is open.
     var showSunnah = true
+    /// The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings).
+    var showNowPill = true
     /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
     /// Half threads come from sunnah ticks.
     var rugArchived = 0.0
@@ -626,6 +628,7 @@ struct Preferences: Codable, Equatable, Sendable {
         madeUpLog = v(.madeUpLog, d.madeUpLog)
         sunnahLog = v(.sunnahLog, d.sunnahLog)
         showSunnah = v(.showSunnah, d.showSunnah)
+        showNowPill = v(.showNowPill, d.showNowPill)
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)

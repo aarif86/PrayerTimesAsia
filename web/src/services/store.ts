@@ -487,6 +487,14 @@ class AppStore {
     this.update((p) => { p.sourceAwayClosed = [...p.sourceAwayClosed.filter((k) => k !== key), key].slice(-30) })
   }
 
+  /** The 1 Rajab dua note: its key (one per Hijri year) on 1 Rajab, unless it was closed. */
+  rajabNote(now: number): string | null {
+    const h = this.hijriOf(now)
+    if (h.month !== 7 || h.day !== 1) return null
+    const key = `rajab-${h.year}`
+    return this.prefs.longDaysClosed.includes(key) ? null : key
+  }
+
   closeLongDaysNote(key: string): void {
     this.update((p) => { p.longDaysClosed = [...p.longDaysClosed.filter((k) => k !== key), key].slice(-30) })
   }
@@ -563,6 +571,14 @@ class AppStore {
     const tomorrow = this.day(noonDaysAfter(now, 1, this.timeZone))
     if (tomorrow && this.isRamadanDay(tomorrow.times.dhuhr)) return { kind: 'imsak', time: this.imsak(tomorrow) }
     return null
+  }
+
+  /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+  fastingStep(now: number): 'sahur' | 'fasting' | 'iftar' | null {
+    const today = this.day(now)
+    if (!today || !this.isRamadanDay(now)) return null
+    if (now < this.imsak(today)) return 'sahur'
+    return now < today.times.maghrib ? 'fasting' : 'iftar'
   }
 
   // Fasting log, kept on this device only.

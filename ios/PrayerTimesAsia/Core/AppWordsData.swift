@@ -106,6 +106,8 @@ extension AppWords {
         "today.nextDay": "Next day",
         "today.backToToday": "Back to today",
         "today.datesSources": "Ramadan and Eid dates with their sources",
+        "calendar.hint": "Tap the date to open the calendar, with Ramadan, Eid and special days.",
+        "calendar.hintGot": "Got it",
         "today.leftToPray": "{time} left to pray",
         "today.leftLabel": "left to pray",
         "today.untilName": "until {name}",
@@ -2485,6 +2487,8 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "Next prayer on other tabs",
+        "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
     ]
 
     static let msLines: [String: String] = [
@@ -2592,6 +2596,8 @@ extension AppWords {
         "today.nextDay": "Hari berikutnya",
         "today.backToToday": "Kembali ke hari ini",
         "today.datesSources": "Tarikh Ramadan dan Hari Raya dengan sumbernya",
+        "calendar.hint": "Ketik tarikh untuk membuka kalendar, dengan Ramadan, Hari Raya dan hari istimewa.",
+        "calendar.hintGot": "Faham",
         "today.leftToPray": "Tinggal {time} untuk solat",
         "today.leftLabel": "lagi untuk solat",
         "today.untilName": "sebelum {name}",
@@ -4971,6 +4977,8 @@ extension AppWords {
         "notify.travShortenJoin": "Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.",
         "notify.travShorten": "Musafir, anda boleh qasar kepada 2 rakaat.",
         "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
+        "settings.showNowPill": "Solat seterusnya di tab lain",
+        "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.",
     ]
 
     static let idLines: [String: String] = [
@@ -5078,6 +5086,8 @@ extension AppWords {
         "today.nextDay": "Hari berikutnya",
         "today.backToToday": "Kembali ke hari ini",
         "today.datesSources": "Tanggal Ramadan dan Idulfitri beserta sumbernya",
+        "calendar.hint": "Ketuk tanggal untuk membuka kalender, dengan Ramadan, Lebaran dan hari istimewa.",
+        "calendar.hintGot": "Mengerti",
         "today.leftToPray": "Sisa {time} untuk salat",
         "today.leftLabel": "tersisa untuk salat",
         "today.untilName": "sampai {name}",
@@ -7457,6 +7467,8 @@ extension AppWords {
         "notify.travShortenJoin": "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
         "notify.travShorten": "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
         "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
+        "settings.showNowPill": "Salat berikutnya di tab lain",
+        "settings.showNowPillSub": "Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.",
     ]
 
     static let arLines: [String: String] = [
@@ -7564,6 +7576,8 @@ extension AppWords {
         "today.nextDay": "اليوم التالي",
         "today.backToToday": "العودة إلى اليوم",
         "today.datesSources": "تواريخ رمضان والعيد مع مصادرها",
+        "calendar.hint": "اضغط على التاريخ لفتح التقويم، وفيه رمضان والعيد والأيام المميزة.",
+        "calendar.hintGot": "حسنًا",
         "today.leftToPray": "بقي {time} للصلاة",
         "today.leftLabel": "متبقٍّ للصلاة",
         "today.untilName": "حتى {name}",
@@ -9943,6 +9957,8 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
+        "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
     ]
 
     static let urLines: [String: String] = [
@@ -10050,6 +10066,8 @@ extension AppWords {
         "today.nextDay": "اگلا دن",
         "today.backToToday": "آج پر واپس",
         "today.datesSources": "رمضان اور عید کی تاریخیں ان کے ماخذ کے ساتھ",
+        "calendar.hint": "کیلنڈر کھولنے کے لیے تاریخ پر ٹیپ کریں، جس میں رمضان، عید اور خاص دن ہیں۔",
+        "calendar.hintGot": "سمجھ گیا",
         "today.leftToPray": "نماز کے لیے {time} باقی",
         "today.leftLabel": "نماز کے لیے باقی",
         "today.untilName": "{name} تک",
@@ -12429,6 +12447,8 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "دوسرے ٹیبز پر اگلی نماز",
+        "settings.showNowPillSub": "دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔",
     ]
 
     static let bnLines: [String: String] = [
@@ -12536,6 +12556,8 @@ extension AppWords {
         "today.nextDay": "পরের দিন",
         "today.backToToday": "আজকে ফিরুন",
         "today.datesSources": "রমজান ও ঈদের তারিখ উৎসসহ",
+        "calendar.hint": "ক্যালেন্ডার খুলতে তারিখে ট্যাপ করুন। সেখানে রমজান, ঈদ ও বিশেষ দিনগুলো আছে।",
+        "calendar.hintGot": "বুঝেছি",
         "today.leftToPray": "নামাজের জন্য {time} বাকি",
         "today.leftLabel": "নামাজের জন্য বাকি",
         "today.untilName": "{name} পর্যন্ত",
@@ -14915,6 +14937,8 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "অন্য ট্যাবে পরের নামাজ",
+        "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।",
     ]
 
     static let trLines: [String: String] = [
@@ -15022,6 +15046,8 @@ extension AppWords {
         "today.nextDay": "Sonraki gün",
         "today.backToToday": "Bugüne dön",
         "today.datesSources": "Ramazan ve bayram tarihleri kaynaklarıyla",
+        "calendar.hint": "Takvimi açmak için tarihe dokunun. Ramazan, bayram ve özel günler orada.",
+        "calendar.hintGot": "Tamam",
         "today.leftToPray": "Kılmak için {time} kaldı",
         "today.leftLabel": "kılmak için kaldı",
         "today.untilName": "{name} vaktine kadar",
@@ -17401,6 +17427,8 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
+        "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.",
     ]
 
     static let frLines: [String: String] = [
@@ -17508,6 +17536,8 @@ extension AppWords {
         "today.nextDay": "Jour suivant",
         "today.backToToday": "Revenir à aujourd'hui",
         "today.datesSources": "Dates du Ramadan et de l'Aïd avec leurs sources",
+        "calendar.hint": "Touchez la date pour ouvrir le calendrier, avec le Ramadan, l'Aïd et les jours spéciaux.",
+        "calendar.hintGot": "Compris",
         "today.leftToPray": "Il reste {time} pour prier",
         "today.leftLabel": "pour prier",
         "today.untilName": "jusqu'à {name}",
@@ -19887,5 +19917,7 @@ extension AppWords {
         "notify.travShortenJoin": "Traveller, you may shorten to 2 rakaat and join with {name}.",
         "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
+        "settings.showNowPill": "Prochaine prière sur les autres onglets",
+        "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.",
     ]
 }

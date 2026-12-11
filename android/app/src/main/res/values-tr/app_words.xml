@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">Sonraki gün</string>
     <string name="today_backToToday" formatted="false">Bugüne dön</string>
     <string name="today_datesSources" formatted="false">Ramazan ve bayram tarihleri kaynaklarıyla</string>
+    <string name="calendar_hint" formatted="false">Takvimi açmak için tarihe dokunun. Ramazan, bayram ve özel günler orada.</string>
+    <string name="calendar_hintGot" formatted="false">Tamam</string>
     <string name="today_leftToPray" formatted="false">Kılmak için {time} kaldı</string>
     <string name="today_leftLabel" formatted="false">kılmak için kaldı</string>
     <string name="today_untilName" formatted="false">{name} vaktine kadar</string>
@@ -2484,4 +2486,6 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="settings_showNowPill" formatted="false">Diğer sekmelerde sıradaki namaz</string>
+    <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.</string>
 </resources>

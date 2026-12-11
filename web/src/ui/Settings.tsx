@@ -462,6 +462,7 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
       </Group>
 
       <Group>
+        <ToggleItem label={tr('settings.showNowPill')} sub={tr('settings.showNowPillSub')} on={p.showNowPill} onChange={(v) => store.update((x) => { x.showNowPill = v })} />
         <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
       </Group>
 
