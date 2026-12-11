@@ -10,7 +10,8 @@ import androidx.compose.ui.res.stringResource
 
 /**
  * The shared app words (data/app-words), written into app_words.xml in res/values,
- * values-ms and values-in by tools/build_android_words.py. A line can have {holes}, filled in here:
+ * values-ms, values-in, values-ar, values-ur, values-bn, values-tr and values-fr by
+ * tools/build_android_words.py. A line can have {holes}, filled in here:
  * `tr(R.string.today_leftToPray, "time" to "19m")`.
  */
 object AppWords {
@@ -24,7 +25,10 @@ object AppWords {
     }
 
     /** The app languages, in the order Settings shows them. Each name is written in its own language. */
-    val LANGUAGES: List<Pair<String, String>> = listOf("en" to "English", "ms" to "Bahasa Melayu", "id" to "Bahasa Indonesia")
+    val LANGUAGES: List<Pair<String, String>> = listOf(
+        "en" to "English", "ms" to "Bahasa Melayu", "id" to "Bahasa Indonesia",
+        "ar" to "العربية", "ur" to "اردو", "bn" to "বাংলা", "tr" to "Türkçe", "fr" to "Français",
+    )
 
     /** The language picked for this app in Settings (Android 13 and later), or null when it follows the phone. */
     fun picked(context: Context): String? {
@@ -33,6 +37,12 @@ object AppWords {
         if (locales.size() == 0) return null
         val tag = locales[0].language
         return when (tag) { "in" -> "id"; else -> tag }.takeIf { t -> LANGUAGES.any { it.first == t } }
+    }
+
+    /** The language the app screens are really in right now: the pick, else the phone's, else English. */
+    fun inUse(context: Context): String {
+        val tag = context.resources.configuration.locales[0].language.let { if (it == "in") "id" else it }
+        return tag.takeIf { t -> LANGUAGES.any { it.first == t } } ?: "en"
     }
 
     /** Pick the app language (null = follow the phone). Android 13 and later only; the app restarts its screen in that language. */

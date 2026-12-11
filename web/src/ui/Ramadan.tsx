@@ -109,6 +109,7 @@ export function SeasonCard({ now }: { now: number }) {
           )}
           <ChevronRight size={16} class="secondary" />
         </button>
+        <FastSteps now={now} />
         {season.sightingTonight && (
           <p class="season-note"><MoonStar size={14} /> {season.nextStart?.announced
             ? t('rayaAnnounced', { w: whenWords(today, season.nextStart.day, lang), a: authorityName(authority ?? '') })
@@ -625,3 +626,20 @@ export function daysToRamadan(now: number): number | null {
 }
 
 export { addDays }
+
+/** Sahur, Fasting, Iftar: the whole fasting day in three soft steps, the one we are in bold. No counts. */
+function FastSteps({ now }: { now: number }) {
+  const { t } = useWords()
+  const step = store.fastingStep(now)
+  if (!step) return null
+  const order = ['sahur', 'fasting', 'iftar'] as const
+  const names = { sahur: t('stepSahur'), fasting: t('stepFasting'), iftar: t('stepIftar') }
+  const at = order.indexOf(step)
+  return (
+    <ol class="fast-steps" aria-label={t('stepsAria', { step: names[step] })}>
+      {order.map((k, i) => (
+        <li class={i < at ? 'done' : i === at ? 'on' : ''} aria-current={i === at ? 'step' : undefined}><i aria-hidden="true" />{names[k]}</li>
+      ))}
+    </ol>
+  )
+}

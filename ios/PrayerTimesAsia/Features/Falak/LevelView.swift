@@ -23,7 +23,7 @@ struct LevelView: View {
                     Circle().strokeBorder(Color.primary.opacity(0.25), lineWidth: 2)
                     Circle().strokeBorder(Color.primary.opacity(0.4), lineWidth: 1).frame(width: 60, height: 60)
                     Circle()
-                        .fill(motion.isLevel ? Color.green : Color.orange)
+                        .fill(motion.isLevel ? Color.green : Theme.gold)
                         .frame(width: 44, height: 44)
                         .offset(x: motion.bubble.width * 110, y: motion.bubble.height * 110)
                         .animation(.interpolatingSpring(stiffness: 120, damping: 14), value: motion.bubble)

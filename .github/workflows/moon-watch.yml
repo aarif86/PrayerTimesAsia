@@ -1,0 +1,137 @@
+name: Moon sighting watch
+
+# Looks for the official Ramadan and Raya announcements on sighting evenings and, when every
+# safety check in tools/moon_watch.py passes, records the date in data/calendar.json (the apps
+# read that file) and sends the lock screen card. Runs every 10 minutes but does nothing
+# unless a sighting evening is near. It only changes anything when the repository variable
+# MOON_WATCH_LIVE is "true". Without it, it is a dry run that only reports.
+#   Secrets (owner sets, all optional until Ramadan): APNS_KEY_ID, APNS_TEAM_ID, APNS_KEY_P8.
+#   If a source is unclear or two sources disagree, nothing is sent and an issue asks the owner.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "Pretend it is this time, e.g. 2027-02-06T19:00:00+08:00 (dry run only)"
+        required: false
+
+permissions:
+  contents: write        # only to push the branch moon-watch-pending (main is locked, so never main)
+  pull-requests: write   # opens the pull request the owner merges
+  issues: write          # the alert to the owner
+
+concurrency:
+  group: moon-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Look for an announcement
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOW_INPUT: ${{ github.event.inputs.now }}
+          LIVE_VAR: ${{ vars.MOON_WATCH_LIVE }}
+        run: |
+          set +e
+          # main is locked, so an announced date waits on the branch moon-watch-pending until the owner
+          # merges it. While that pull request is OPEN, read the branch's calendar so the same
+          # announcement is not sent twice. Once it is merged or gone, main is the only truth.
+          OPEN_PR=$(gh pr list --head moon-watch-pending --state open --json number --jq '.[0].number')
+          if [ -n "$OPEN_PR" ]; then
+            git fetch -q --depth=1 origin moon-watch-pending && git checkout -q FETCH_HEAD -- data/calendar.json \
+              || { echo "Could not read the pending branch, stopping so nothing is sent twice."; exit 1; }
+          fi
+          LIVE=false
+          if [ "$LIVE_VAR" = "true" ] && [ -z "$NOW_INPUT" ]; then LIVE=true; fi
+          ARGS=""
+          if [ "$LIVE" = "true" ]; then ARGS="--apply"; fi
+          NOWARG=()
+          if [ -n "$NOW_INPUT" ]; then
+            case "$NOW_INPUT" in
+              [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]+[0-9][0-9]:[0-9][0-9]) NOWARG=(--now "$NOW_INPUT") ;;
+              *) echo "now must look like 2027-02-06T19:00:00+08:00"; exit 1 ;;
+            esac
+          fi
+          python3 tools/moon_watch.py $ARGS "${NOWARG[@]}" --json-out moon-out.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          echo "live=$LIVE" >> "$GITHUB_OUTPUT"
+          echo "sent=$(python3 -c "import json;print(len(json.load(open('moon-out.json'))['sent']))" 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+      - name: Keep the apps' copies in step and check the file
+        if: steps.look.outputs.live == 'true' && steps.look.outputs.sent != '0'
+        run: |
+          python3 tools/check_calendar.py
+          python3 tools/build_bundled_calendar.py
+      - name: Save the announced date on a branch and open the pull request
+        if: steps.look.outputs.live == 'true' && steps.look.outputs.sent != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "moon-watch"
+          git config user.email "moon-watch@users.noreply.github.com"
+          git switch -q -C moon-watch-pending
+          git add data/calendar.json ios/PrayerTimesAsia/Core/BundledCalendar.swift android/core/src/main/kotlin/com/prayertimesasia/core/BundledCalendar.kt
+          git commit -m "Moon watch: record the announced date from the official source"
+          git push -f origin moon-watch-pending
+          if [ -z "$(gh pr list --head moon-watch-pending --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head moon-watch-pending \
+              --title "Moon watch: announced date, merge to update the apps" \
+              --body "An official announcement was found and checked. Merging this updates data/calendar.json and the bundled copies. The lock screen card is sent separately." \
+              --assignee aarif86 || echo "Could not open the pull request. Open one from the branch moon-watch-pending into main."
+          fi
+      - name: Send the lock screen card (iPhone)
+        id: send
+        continue-on-error: true
+        if: steps.look.outputs.sent != '0'
+        env:
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APNS_TEAM_ID }}
+          APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+        run: |
+          pip install --quiet "httpx[http2]" pyjwt cryptography
+          if [ "${{ steps.look.outputs.live }}" = "true" ]; then python3 tools/moon_send.py moon-out.json; else APNS_KEY_P8= python3 tools/moon_send.py moon-out.json; fi
+      - name: Tell the owner
+        if: always() && (steps.look.outputs.sent != '0' || steps.look.outputs.code != '0')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > moon-issue.md
+          import json, os
+          code = "${{ steps.look.outputs.code }}"
+          try:
+              o = json.load(open('moon-out.json'))
+          except Exception:
+              o = {'now': '?', 'sent': [], 'hold': [], 'key': ''}
+          live = "${{ steps.look.outputs.live }}" == "true"
+          print(f"Checked at {o['now']} (Singapore time). Mode: {'LIVE' if live else 'dry run, nothing was changed or sent'}.\n")
+          for s in o['sent']:
+              print(f"- CONFIRMED {s['authority']} {s['event']} on {s['date']}. Sources: {', '.join(s['sources'])}")
+          for h in o['hold']:
+              print(f"- NEEDS YOU, nothing sent: {h['authority']} {h['event']}. {h['why']}")
+          if code not in ('0', '3'):
+              print("- The watcher itself failed. Open the run log and tell Claude.")
+          if "${{ steps.send.outcome }}" == "failure":
+              print("- The iPhone card could not be sent (the date IS recorded). Check the Apple key and channel ids, then run this workflow again.")
+          elif o['sent'] and live:
+              print("- iPhone broadcast sent where an Apple channel id is set. Without one, only phones that open the app will update.")
+          if live and o['sent']:
+              print("- If the date was saved, it is on the branch moon-watch-pending. MERGE its pull request to update the apps (if there is none, open one from that branch into main): https://github.com/" + os.environ.get('GITHUB_REPOSITORY', '') + "/pulls")
+          print("\nTo correct a card, tell Claude in the project.")
+          PY
+          KIND=announcement-sent
+          [ "${{ steps.look.outputs.code }}" = "3" ] && KIND=needs-you
+          [ "${{ steps.look.outputs.code }}" != "0" ] && [ "${{ steps.look.outputs.code }}" != "3" ] && KIND=watcher-failed
+          KEY=$(python3 -c "import json;print(json.load(open('moon-out.json')).get('key',''))" 2>/dev/null)
+          TITLE="Moon sighting $KEY: $KIND"
+          [ "$KIND" = "watcher-failed" ] && TITLE="Moon sighting watcher failed $(date -u +%F)"
+          # one issue per title (open or closed), so a 10 minute schedule and a closed issue do not repeat it
+          if [ -z "$(gh issue list --state all --search "\"$TITLE\" in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$TITLE" --body-file moon-issue.md --assignee aarif86
+          fi

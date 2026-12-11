@@ -6,9 +6,13 @@ name: TestFlight status
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   status:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

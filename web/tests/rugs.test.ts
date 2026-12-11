@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ramadanPickLocked, countRamadanDays, ramadanDayCounts, ramadanGrant, RAMADAN_REQUIRED_DAYS, buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
+import { canSetRest, cappedThreads, chooseRugAt, dayState, effectiveToday, isRugOpen, nextLastSeen, rugAtChosen, startDay, surpriseRug, ramadanPickLocked, countRamadanDays, ramadanDayCounts, ramadanGrant, RAMADAN_REQUIRED_DAYS, buildRugs, dayThreads, rugAt, rugOrder, rugProgress, THREADS_PER_RUG } from '../src/core/rugs'
 import { decodePreferences } from '../src/services/prefs'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -93,5 +93,70 @@ describe('Prayer rugs', () => {
     expect(ramadanPickLocked('ramadan', null)).toBe(true)
     expect(ramadanPickLocked('raya', null)).toBe(true)
     expect(ramadanPickLocked('syawal', null)).toBe(true)
+  })
+})
+
+describe('Fair calendar', () => {
+  it('opens today and the 2 days before, closes older days, greys days before the start', () => {
+    const start = '2026-11-28', today = '2026-12-05'
+    expect(dayState('2026-12-06', today, start)).toBe('future')
+    for (const k of ['2026-12-05', '2026-12-04', '2026-12-03']) expect(dayState(k, today, start)).toBe('open')
+    expect(dayState('2026-12-02', today, start)).toBe('closed')
+    expect(dayState('2026-11-28', today, start)).toBe('closed')
+    expect(dayState('2026-11-27', today, start)).toBe('beforeStart')
+    expect(dayState('2026-12-04', today, today)).toBe('beforeStart')
+    expect(dayState('2026-11-29', '2026-12-01', '2026-11-01')).toBe('open')
+    expect(dayState('2026-11-28', '2026-12-01', '2026-11-01')).toBe('closed')
+    expect(canSetRest('open')).toBe(true)
+    expect(canSetRest('closed')).toBe(false)
+  })
+  it('ignores a clock set back and does not let one wrong clock lock real days', () => {
+    expect(effectiveToday('2026-12-04', '2026-12-05')).toBe('2026-12-05')
+    expect(effectiveToday('2026-12-05', '2027-01-05')).toBe('2026-12-05')
+    expect(nextLastSeen('2026-12-05', '2027-01-05')).toBe('2026-12-05')
+    expect(nextLastSeen('2027-01-05', '2026-12-05')).toBe('2027-01-05')
+  })
+  it('starts existing people from their first tick', () => {
+    expect(startDay(['2026-11-25', '2026-11-20'], '2026-12-05')).toBe('2026-11-20')
+    expect(startDay([], '2026-12-05')).toBe('2026-12-05')
+  })
+  it('caps a day at 5 threads only from the fair day', () => {
+    expect(cappedThreads(7.5, '2026-12-05', '2026-12-05')).toBe(5)
+    expect(cappedThreads(7.5, '2026-12-01', '2026-12-05')).toBe(7.5)
+    expect(cappedThreads(7.5, '2026-12-06', '')).toBe(7.5)
+  })
+  it('reads new settings with safe defaults', () => {
+    const d = decodePreferences({})
+    expect(d.trackerStart).toBe(''); expect(d.rugChosen).toEqual([]); expect(d.madeUpToday).toEqual({})
+    expect(decodePreferences({ trackerStart: '2026-11-28', rugChosen: ['sg/heritage'] }).rugChosen).toEqual(['sg/heritage'])
+  })
+})
+
+describe('Choosing the next rug', () => {
+  const rugs = buildRugs([
+    { country: 'SG', rugs: [{ file: 'heritage', name: 'Heritage' }, { file: 'marina', name: 'Marina' }] },
+    { country: 'MY', rugs: [{ file: 'modern', name: 'Modern' }] },
+    { country: 'BN', rugs: [{ file: 'abode', name: 'Abode' }] },
+  ])
+  const order = rugOrder(rugs, 'SG')
+  it('keeps the usual order with no choices', () => {
+    for (let i = 0; i < 5; i++) expect(rugAtChosen(i, order, [], rugs)?.id).toBe(order[i % order.length].id)
+  })
+  it('freezes what was woven when a pick is made', () => {
+    const chosen = chooseRugAt('bn/abode', 1, order, [], rugs)
+    expect(chosen).toEqual(['sg/heritage', 'bn/abode'])
+    expect(rugAtChosen(1, order, chosen, rugs)?.id).toBe('bn/abode')
+    expect(rugAtChosen(2, order, chosen, rugs)?.id).toBe('sg/marina')
+  })
+  it('opens every country once a home rug is finished', () => {
+    const brunei = rugs.find((r) => r.id === 'bn/abode')!
+    const heritage = rugs.find((r) => r.id === 'sg/heritage')!
+    expect(isRugOpen(brunei, 'SG', [], order)).toBe(false)
+    expect(isRugOpen(brunei, 'SG', [heritage], order)).toBe(true)
+    expect(isRugOpen(brunei, 'JP', [], order)).toBe(true)
+  })
+  it('surprises only with open, unfinished rugs', () => {
+    expect(surpriseRug(order.slice(0, 3), [order[0]], order[1], () => 0)?.id).toBe(order[2].id)
+    expect(surpriseRug(order.slice(0, 2), [order[0]], order[1], () => 0)).toBeNull()
   })
 })

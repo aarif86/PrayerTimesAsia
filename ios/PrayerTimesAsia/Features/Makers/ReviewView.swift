@@ -201,7 +201,10 @@ struct NoteView: View {
     }
 
     /// The lines shown and sent. Plain facts only.
-    private var lines: [DetailLine] {
+    private var lines: [DetailLine] { Self.deviceLines(model: model, withCity: withCity) }
+
+    /// Also used by Settings › Help us fix things, so the report shows the very same lines.
+    static func deviceLines(model: AppModel, withCity: Bool) -> [DetailLine] {
         let p = model.prefs
         func yn(_ b: Bool) -> String { b ? "Yes" : "No" }
         #if targetEnvironment(macCatalyst)
@@ -291,6 +294,26 @@ struct NoteView: View {
         fields["note_reply_line"] = reply ? DeviceDetails.replyYes : DeviceDetails.replyNo
         model.usageAction("tapNote")
         if let url = Reviews.noteURL(about: kind.subject, note: mail.body, fields: fields) { openURL(url) }
+    }
+}
+
+/// One small quiet line at the bottom of Prayer, Qibla and Masjid. It opens the same note form as
+/// Settings, Tell us, already pointed at the right choice.
+struct TellUsLine: View {
+    let kind: NoteView.Kind
+    var color: Color = Color.primary.opacity(0.65)
+    @State private var show = false
+
+    var body: some View {
+        Button { show = true } label: {
+            Text(W("settings.looksWrongTellUs"))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $show) { NoteView(kind: kind) }
     }
 }
 

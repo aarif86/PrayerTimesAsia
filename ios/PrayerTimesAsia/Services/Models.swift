@@ -36,6 +36,12 @@ struct TripStop: Codable, Hashable, Identifiable, Sendable {
 
 /// When the Subuh wake-up alarm rings, relative to Subuh or Syuruk.
 /// Declared in the order of the night, so the list reads earliest first.
+/// A traveller's way of joining prayers (jamak). Early is takdim, later is takhir.
+enum JoinChoice: String, Codable, CaseIterable, Identifiable, Sendable {
+    case none, early, later
+    var id: String { rawValue }
+}
+
 enum WakeUpTiming: String, Codable, CaseIterable, Identifiable, Sendable {
     case fajrMinus30
     case atFajr, fajrPlus5, fajrPlus10, fajrPlus15, fajrPlus30
@@ -327,6 +333,12 @@ struct Preferences: Codable, Equatable, Sendable {
     var arrivalBannerDismissed = true
     /// The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival.
     var musafirChipDismissed = false
+    /// "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival.
+    var stayLonger = false
+    /// Was a traveller last time we checked, so coming home can say Welcome home once.
+    var wasTraveller = false
+    /// How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen.
+    var joinChoice: JoinChoice = .none
     /// Long summer days notes closed, one per place and summer (Core/LongDays.swift). Stays on this phone.
     var longDaysClosed: [String] = []
     /// "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone.
@@ -359,6 +371,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var sunnahLog: [String: Set<Sunnah.ID>] = [:]
     /// The quiet sunnah line under each prayer when Show more is open.
     var showSunnah = true
+    /// The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings).
+    var showNowPill = true
     /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
     /// Half threads come from sunnah ticks.
     var rugArchived = 0.0
@@ -366,6 +380,16 @@ struct Preferences: Codable, Equatable, Sendable {
     var ramadanPicks: [String: String] = [:]
     /// Ramadan rugs earned, by Hijri year.
     var ramadanEarned: [String: String] = [:]
+    /// Fair calendar: the day the count starts ("yyyy-MM-dd"), the first use of the tracker. Nothing before it can be ticked.
+    var trackerStart: String?
+    /// The latest day the phone clock has shown the tracker, so setting the clock back cannot reopen closed days.
+    var trackerLastSeen: String?
+    /// From this day on a day weaves at most 5 threads in total. Earlier days keep what they wove.
+    var fairFrom: String?
+    /// Earlier prayers made up on a day with "Made up today", by day. Never shown as missed.
+    var madeUpToday: [String: Int] = [:]
+    /// Rugs picked to weave, in order, by id. Empty until the person first chooses; then the choices come first.
+    var rugChosen: [String] = []
     /// "Share your rug" cards: the moments seen so far (Core/ShareNudge.swift). Stays on this phone.
     var shareNudges: [String: ShareNudge] = [:]
     /// The first run has set every earlier finished rug aside, so an old rug is never offered.
@@ -374,6 +398,18 @@ struct Preferences: Codable, Equatable, Sendable {
     var shareLastPromptAt: TimeInterval = 0
     /// "Share suggestions" in Settings. Off stops the card, the Share my rug button stays.
     var shareSuggestions = true
+    /// "Not for me? Hide rest days": hides every haid and nifas rest day control. Off by default, never asked.
+    var restDaysHidden = false
+    /// Fasts the person owes from before the app, added by hand (for example three years of nursing). Only on this phone.
+    var fastOwed: [FastOwed] = []
+    /// Fasts made up with "I made up a fast today". Made up days marked in the Ramadan record count too.
+    var fastMadeUp = 0
+    /// While resting, prayer alerts and nudges pause (alarms the person set still ring). On by default.
+    var restQuiet = true
+    /// Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten.
+    var restReason = "haid"
+    /// The day rest days ended, so a "Welcome back" card shows once on the Prayer screen. Cleared when dismissed.
+    var restEndedAt: String?
     /// The headline and question used on the last share, so the next one differs ("2-3").
     var shareLastPair: String?
     /// The share card on the Prayer screen right now, so it stays until the person answers it.
@@ -510,6 +546,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var showHadith = true
     /// One hadith line under prayer alerts and the Subuh alarm.
     var hadithInAlerts = true
+    /// Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (Core/FunLines.swift).
+    var funReminders: FunMode = .surprise
     /// Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back.
     var hiddenHadith: [String] = []
     /// Separate days the app was opened, for the one gentle review line and Apple's star box.
@@ -574,6 +612,9 @@ struct Preferences: Codable, Equatable, Sendable {
         arrivedAt = v(.arrivedAt, d.arrivedAt)
         arrivalBannerDismissed = v(.arrivalBannerDismissed, d.arrivalBannerDismissed)
         musafirChipDismissed = v(.musafirChipDismissed, d.musafirChipDismissed)
+        stayLonger = v(.stayLonger, d.stayLonger)
+        joinChoice = v(.joinChoice, d.joinChoice)
+        wasTraveller = v(.wasTraveller, d.wasTraveller)
         longDaysClosed = v(.longDaysClosed, d.longDaysClosed)
         sourceAwayClosed = v(.sourceAwayClosed, d.sourceAwayClosed)
         trip = v(.trip, d.trip)
@@ -587,13 +628,25 @@ struct Preferences: Codable, Equatable, Sendable {
         madeUpLog = v(.madeUpLog, d.madeUpLog)
         sunnahLog = v(.sunnahLog, d.sunnahLog)
         showSunnah = v(.showSunnah, d.showSunnah)
+        showNowPill = v(.showNowPill, d.showNowPill)
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
+        trackerStart = v(.trackerStart, d.trackerStart)
+        trackerLastSeen = v(.trackerLastSeen, d.trackerLastSeen)
+        fairFrom = v(.fairFrom, d.fairFrom)
+        madeUpToday = v(.madeUpToday, d.madeUpToday)
+        rugChosen = v(.rugChosen, d.rugChosen)
         shareNudges = v(.shareNudges, d.shareNudges)
         shareBaselined = v(.shareBaselined, d.shareBaselined)
         shareLastPromptAt = v(.shareLastPromptAt, d.shareLastPromptAt)
         shareSuggestions = v(.shareSuggestions, d.shareSuggestions)
+        restDaysHidden = v(.restDaysHidden, d.restDaysHidden)
+        fastOwed = v(.fastOwed, d.fastOwed)
+        fastMadeUp = v(.fastMadeUp, d.fastMadeUp)
+        restQuiet = v(.restQuiet, d.restQuiet)
+        restReason = v(.restReason, d.restReason)
+        restEndedAt = v(.restEndedAt, d.restEndedAt)
         shareLastPair = v(.shareLastPair, d.shareLastPair)
         shareActiveID = v(.shareActiveID, d.shareActiveID)
         wakeUp = v(.wakeUp, d.wakeUp)
@@ -651,6 +704,7 @@ struct Preferences: Codable, Equatable, Sendable {
         jumuahLeaveAlarm = v(.jumuahLeaveAlarm, d.jumuahLeaveAlarm)
         showHadith = v(.showHadith, d.showHadith)
         hadithInAlerts = v(.hadithInAlerts, d.hadithInAlerts)
+        funReminders = v(.funReminders, d.funReminders)
         hiddenHadith = v(.hiddenHadith, d.hiddenHadith)
         openDayCount = v(.openDayCount, d.openDayCount)
         lastOpenDay = v(.lastOpenDay, d.lastOpenDay)
@@ -686,6 +740,15 @@ struct Preferences: Codable, Equatable, Sendable {
         if let data = try? JSONEncoder().encode(self) {
             UserDefaults.standard.set(data, forKey: Self.key)
             SettingsBackup.save(data)
+            TrackerSync.push(trackerRecord)
         }
     }
+}
+
+/// Days of fasting owed for one reason, added by hand. The reason is one of haid, pregnant, nursing, ill, travel, other.
+struct FastOwed: Codable, Hashable, Identifiable, Sendable {
+    var id: String
+    var reason: String
+    var days: Int
+    static let reasons = ["haid", "pregnant", "nursing", "ill", "travel", "other"]
 }

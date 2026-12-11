@@ -13,6 +13,7 @@ struct PrayerTimesAsiaWidgets: WidgetBundle {
         LockScreenWidget()
         #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
+        MoonLiveActivity()
         #endif
         #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
         if #available(iOS 26.0, *) {
@@ -48,15 +49,25 @@ struct PrayerProvider: TimelineProvider {
 }
 
 extension WidgetSnapshot {
-    /// Now, every minute for 3 hours (the countdown is in whole minutes, like the Prayer screen),
-    /// then every 15 minutes up to 12 hours, and each prayer in between.
+    /// Now, every 5 minutes for 3 hours, then every 15 minutes up to 12 hours, and each prayer in
+    /// between. The last hour before a prayer ticks by itself (a live timer), so it needs no
+    /// per-minute entries. Fewer entries matter: iPhone draws every entry up front, and 230 big
+    /// cards used 16 s of CPU and left the widget blank (10 Dec 2026 report, build 1029).
     static func entryDates(_ snapshot: WidgetSnapshot?, from now: Date = .now) -> [Date] {
         var dates = Set<Date>([now])
         let minuteStart = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60)
-        for i in 0..<180 { dates.insert(minuteStart.addingTimeInterval(Double(i) * 60)) }
+        for i in 0..<36 { dates.insert(minuteStart.addingTimeInterval(Double(i) * 300)) }
         for i in 1...36 { dates.insert(minuteStart.addingTimeInterval(10_800 + Double(i) * 900)) }
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             dates.insert(item.time)
+        }
+        // The big widget draws its countdown as plain text (live timers made it go blank), so in the
+        // last hour before each prayer it gets a fresh entry every minute to stay exact.
+        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
+            for m in 1...60 {
+                let t = item.time.addingTimeInterval(-Double(m) * 60)
+                if t > now { dates.insert(t) }
+            }
         }
         // Singapore: the second Jumaat the person chose, so the countdown moves on right at it.
         if let second = SecondJumuah.at(now: now) { dates.insert(second) }

@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import com.prayertimesasia.core.restQuietAt
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -89,6 +91,8 @@ import com.prayertimesasia.core.secondsSince
 import kotlinx.coroutines.delay
 import java.time.Instant
 import com.prayertimesasia.app.ui.makers.ReviewLine
+import com.prayertimesasia.app.ui.makers.TellUsLine
+import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.app.ui.makers.StarBoxAsker
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.R
@@ -148,14 +152,10 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
     val setOffset: (Int) -> Unit = { offset = it }
     StarBoxAsker(state, f.current?.second, f.next?.second)
     val style = state.prefs.todayStyle.look
-    val backdrop = LocalLook.current.backdrop
 
     Box(Modifier.fillMaxSize()) {
-        if (backdrop != null) {
-            Box(Modifier.fillMaxSize().background(backdrop))
-        } else {
-            LivingSkyBackground(SkyColors.at(now, day))
-        }
+        // No page background of our own here: Root draws the same sky or flat page edge to edge behind the
+        // column. A second one inside the column showed as a hard seam (and a doubled sun) on an unfolded Fold.
         var pulling by remember { mutableStateOf(false) }
         androidx.compose.material3.pulltorefresh.PullToRefreshBox(
             isRefreshing = pulling,
@@ -164,6 +164,41 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
         // The little spinner only needs to show that the pull was heard.
         LaunchedEffect(pulling) { if (pulling) { delay(1200); pulling = false } }
         StyleToast(state)
+        RestLine(state, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/** One plain line only while resting, and once, the day rest days end, a welcome back card. Neither shows to anyone who has hidden rest days. */
+@Composable
+private fun RestLine(state: AppState, modifier: Modifier) {
+    val p = state.prefs
+    if (p.restDaysHidden) return
+    val today = state.resolver.trackerToday(state.now)
+    androidx.compose.foundation.layout.Column(modifier.padding(horizontal = Dims.gutter, vertical = 12.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        if (p.restEndedAt == today && p.trackerPausedSince == null) {
+            // The wording needs a scholar's read before release.
+            androidx.compose.foundation.layout.Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.primary.copy(alpha = 0.12f)).padding(14.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedTitle), style = Txt.headline, color = Palette.primary)
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedBody), style = Txt.footnote, color = Palette.primary,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(com.prayertimesasia.app.ui.components.tr(R.string.tracker_endedDone), style = Txt.subheadlineSemibold, color = Palette.accent,
+                    modifier = Modifier.clickable { state.update { it.copy(restEndedAt = null) } }.padding(12.dp))
+            }
+        }
+        if (p.trackerPausedSince != null) {
+            val quiet = p.restQuietAt(state.resolver.trackerToday(state.now))
+            Text(
+                com.prayertimesasia.app.ui.components.tr(if (quiet) R.string.tracker_restLineQuiet else R.string.tracker_restLine),
+                style = Txt.footnote, color = Palette.primary, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.clip(androidx.compose.foundation.shape.CircleShape).background(Palette.primary.copy(alpha = 0.12f))
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+        }
     }
 }
 
@@ -218,19 +253,23 @@ fun Modifier.daySwipe(offset: Int, onOffset: (Int) -> Unit): Modifier = pointerI
 @Composable
 internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     val p = f.state.prefs
-    if (!p.notificationsEnabled && !p.alertsPromptDismissed) AlertsPrompt(f.state)
+    // One first-run card at a time: alerts, then arrival, then the tour tip.
+    val alertsDue = !p.notificationsEnabled && !p.alertsPromptDismissed
+    val arrivalDue = !alertsDue && !p.arrivalBannerDismissed
+    if (alertsDue) AlertsPrompt(f.state)
     // Before Subuh and before Asar: the hadith of the two cool prayers. Today only, and only on the list pages.
     val next = f.next?.first
     if (hadith && f.isToday && (next == Prayer.FAJR || next == Prayer.ASR)) {
         HadithView(f.state, HadithId.COOL_PRAYERS, tag = "Before ${next!!.name(f.state.resolver.naming)}")
     }
-    if (!p.arrivalBannerDismissed) ArrivalCard(f.state)
+    if (arrivalDue) ArrivalCard(f.state)
     WrongPlaceLines(f.state)
-    if (f.offset == 0) TourTip(f.state)
+    if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
     if (f.offset == 0) LongDaysNote(f.state, f.now)
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
     if (f.offset == 0) SeasonCard(f.state, f.now)
+    if (f.offset == 0) MoonInviteCard(f.state)
     // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
     if (f.offset == 0 && p.littleSurprises) {
         if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))
@@ -248,13 +287,14 @@ private fun QuietLine(text: String) {
 @Composable
 internal fun Makers(f: TodayFrame) {
     if (f.offset == 0) ReviewLine(f.state, f.now, f.current?.second, f.next?.second)
+    TellUsLine(f.state, Reviews.NoteKind.TIME)
     if (!f.state.prefs.showOffers || !f.state.prefs.showMore) return
     val r = f.state.resolver
     // Never in the half hour before Berbuka in Ramadan.
     val next = f.next
     if (next != null && next.first == Prayer.MAGHRIB && Duration.between(f.now, next.second).toMinutes() < 30 &&
         r.season(f.now).phase == Season.Phase.RAMADAN) return
-    val card = CommunityCard.ofTheDay(f.state.offerCountry, LocalDate.ofInstant(f.now, r.zone)) ?: return
+    val card = CommunityCard.ofTheDay(f.state.offerCountry, f.now.atZone(r.zone).toLocalDate()) ?: return
     MakersCard(card, "prayer", compact = true, state = f.state)
 }
 

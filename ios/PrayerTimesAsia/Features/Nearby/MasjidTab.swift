@@ -109,7 +109,7 @@ struct NearbyView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showAbout = true } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel(W("masjid.about"))
+                        .accessibilityLabel(W("masjid.ourStory"))
                 }
             }
             .sheet(isPresented: $showAbout) { MakersSheet(placement: "masjid") }
@@ -404,20 +404,29 @@ struct NearbyView: View {
             }
 
             if here != nil {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(W("phone.masjid.placesFrom"))
-                    if let here, let url = MasjidExtras.reportURL(here) {
-                        Button { openURL(url) } label: { Label(W("masjid.tellMap"), systemImage: "flag") }
-                            .font(.footnote.weight(.semibold))
-                    }
-                    Button { suggesting = true } label: { Label(W("suggestRoom.button"), systemImage: "plus.circle") }
-                        .font(.footnote.weight(.semibold))
+                VStack(alignment: .leading, spacing: 14) {
                     if model.prefs.myMasjid == nil {
-                        Text(W("phone.masjid.scanQr"))
-                            .padding(.top, 6)
+                        // A masjid with a Prayer Times Asia screen: this is where its iqamah times come from.
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(W("myMasjid.title")).font(.subheadline.weight(.semibold)).foregroundStyle(p.tx)
+                            Text(W("phone.masjid.scanQr")).font(.footnote).foregroundStyle(p.tx2)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .lookCard(padding: 14)
                     }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(W("masjid.helpMap")).font(.footnote.weight(.semibold)).textCase(.uppercase).foregroundStyle(p.tx2)
+                            .accessibilityAddTraits(.isHeader)
+                        if let here, let url = MasjidExtras.reportURL(here) {
+                            Button { openURL(url) } label: { Label(W("masjid.fixMap"), systemImage: "flag") }
+                                .font(.footnote.weight(.semibold)).foregroundStyle(p.actx)
+                        }
+                        Button { suggesting = true } label: { Label(W("suggestRoom.button"), systemImage: "plus.circle") }
+                            .font(.footnote.weight(.semibold)).foregroundStyle(p.actx)
+                    }
+                    Text(W("phone.masjid.placesFrom")).font(.footnote).foregroundStyle(p.tx2)
+                    TellUsLine(kind: .broke, color: p.actx)
                 }
-                .font(.footnote).foregroundStyle(p.tx2)
                 .padding(.horizontal)
                 .padding(.top, 6)
             }

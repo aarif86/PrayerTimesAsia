@@ -431,6 +431,11 @@ struct AlertGuideView: View {
                 GuideBigRow(symbol: "bell.fill", title: W("guide.tryNotification"), detail: sampleNote ?? W("guide.tryNotificationSub"), showsChevron: false) {
                     Task { sampleNote = await sendSampleAlert(model: model) ? W("guide.tryNotificationSub") : W("guide.tryAllowFirst") }
                 }
+                Button { path.append(.check) } label: {
+                    Text(W("chk.didntHear")).font(.system(size: 16, weight: .semibold)).foregroundStyle(look.palette.actx)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.plain)
                 GuideButton(title: W("guide.finish")) { finish() }.padding(.top, 8)
             }
             .padding(.horizontal, 16).padding(.bottom, 28)

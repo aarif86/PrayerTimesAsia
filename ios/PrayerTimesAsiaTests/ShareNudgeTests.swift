@@ -64,7 +64,7 @@ final class ShareNudgeTests: XCTestCase {
     }
 
     func testWordsHaveNoColonsOrDashesAndTheButtonIsExact() {
-        for lang in [RamadanContent.Lang.en, .ms, .id] {
+        for lang in AppLang.allCases {
             for key in AppWords.enLines.keys where key.hasPrefix("shareCard.") {
                 let t = AppWords.text(key, lang, [:])
                 XCTAssertFalse(t.contains(":") || t.contains("—") || t.contains("–") || t.contains(" - "), key)

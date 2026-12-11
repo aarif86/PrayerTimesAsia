@@ -136,7 +136,7 @@ struct ShadowCameraView: View {
             let h = geo.size.height
             let focal = Double(h / 2) / tan(verticalFOV / 2 * .pi / 180)
             ZStack {
-                if camera.authorized {
+                if camera.authorized && camera.ready {
                     CameraPreview(session: camera.session).ignoresSafeArea()
                 } else {
                     Color.black.ignoresSafeArea()
@@ -343,15 +343,21 @@ final class PitchMotion {
 @Observable
 final class CameraFeed {
     private(set) var authorized = false
-    @ObservationIgnored let session = AVCaptureSession()
-    @ObservationIgnored private var configured = false
+    /// True only once the camera has really started. The preview is attached after this,
+    /// because attaching it to a session that is still starting blocks the main thread.
+    private(set) var ready = false
+    /// One session and one queue for the whole app. Each time the screen opened it used to
+    /// build a new session while the old one was still shutting down on its own queue, so
+    /// the new start waited for the old camera and the screen hung for a few seconds.
+    @ObservationIgnored var session: AVCaptureSession { CameraHub.shared.session }
     /// False once the screen has closed, so a late permission answer can't turn the camera on.
     @ObservationIgnored private var wanted = false
-    /// One queue, so starting and stopping always happen in order.
-    @ObservationIgnored private let queue = DispatchQueue(label: "falak.camera")
+    /// Counts opens, so a start that finishes after a close is ignored.
+    @ObservationIgnored private var generation = 0
 
     func start() {
         wanted = true
+        generation += 1
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: run()
         case .notDetermined:
@@ -365,23 +371,50 @@ final class CameraFeed {
     private func run() {
         guard wanted else { return }
         authorized = true
-        if !configured {
-            session.beginConfiguration()
-            if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-               let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) {
-                session.addInput(input)
+        let gen = generation
+        // Building the camera input and starting the session can block for a
+        // few seconds, so it all happens on the camera queue, in order with stop().
+        CameraHub.shared.start {
+            Task { @MainActor in
+                if self.wanted && self.generation == gen { self.ready = true }
             }
-            session.commitConfiguration()
-            configured = true
         }
-        let s = session
-        queue.async { s.startRunning() }
     }
 
     func stop() {
         wanted = false
-        let s = session
-        queue.async { s.stopRunning() }
+        ready = false
+        CameraHub.shared.stop()
+    }
+}
+
+/// The one camera session and the one queue it is driven from. Only ever touched on `queue`.
+private final class CameraHub: @unchecked Sendable {
+    static let shared = CameraHub()
+    let session = AVCaptureSession()
+    private let queue = DispatchQueue(label: "falak.camera")
+    private var configured = false
+
+    func start(done: @escaping @Sendable () -> Void) {
+        queue.async { [self] in
+            if !configured {
+                configured = true
+                session.beginConfiguration()
+                if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+                   let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) {
+                    session.addInput(input)
+                }
+                session.commitConfiguration()
+            }
+            if !session.isRunning { session.startRunning() }
+            done()
+        }
+    }
+
+    func stop() {
+        queue.async { [self] in
+            if session.isRunning { session.stopRunning() }
+        }
     }
 }
 

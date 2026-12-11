@@ -53,7 +53,11 @@ final class QiblaAndTravellerTests: XCTestCase {
         XCTAssertEqual(Musafir.status(home: home, current: home, daysHere: 0, rules: rules), .home)
         if case .nearby = Musafir.status(home: home, current: near, daysHere: 0, rules: rules)! {} else { XCTFail("near") }
         XCTAssertTrue(Musafir.status(home: home, current: far, daysHere: 3, rules: rules)!.isTraveller)
-        if case .settled = Musafir.status(home: home, current: far, daysHere: 4, rules: rules)! {} else { XCTFail("settled after 3 days") }
+        // The day you arrive (0) and the day you leave (4) are not counted, so day 4 still holds.
+        XCTAssertTrue(Musafir.status(home: home, current: far, daysHere: 4, rules: rules)!.isTraveller)
+        if case .settled = Musafir.status(home: home, current: far, daysHere: 5, rules: rules)! {} else { XCTFail("settled after the leaving day") }
+        // Saying you will stay longer ends the concession at once.
+        if case .settled = Musafir.status(home: home, current: far, daysHere: 1, rules: rules, stayLonger: true)! {} else { XCTFail("stay longer") }
     }
 
     func testHanafiStaysLongerAndNeverJoins() {

@@ -181,13 +181,14 @@ enum UsageCounter {
 
     /// How the app is set up, as short words and yes or no (never anything typed by the person,
     /// never a place). Sent once a day inside App.daySummary; the same keys as the web and Android apps.
-    static func settingsPayload(_ p: Preferences, widgets: Int) -> [String: String] {
+    static func settingsPayload(_ p: Preferences, widgets: Int, languageInUse: String = "en") -> [String: String] {
         let alerts = p.notificationsEnabled ? p.notifyPrayers.count : 0
         let alarms = [p.wakeUp != nil, p.sahurAlarm != nil, p.dhuhrAlarm != nil, p.asrAlarm != nil, p.maghribAlarm != nil, p.ishaAlarm != nil].filter { $0 }.count
         return [
             "Pref.look": p.todayStyle.rawValue,
             "Pref.theme": p.appearance.rawValue,
             "Pref.language": p.appLanguageOverride?.rawValue ?? "auto",
+            "Pref.languageInUse": languageInUse,
             "Pref.alertPrayers": String(alerts),
             "Pref.alertsOn": String(alerts > 0),
             "Pref.azanSound": String(p.azanSound),

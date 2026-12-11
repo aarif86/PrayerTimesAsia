@@ -9,6 +9,7 @@ import com.prayertimesasia.app.alarms.AlarmScheduler
 import com.prayertimesasia.app.data.Directories
 import com.prayertimesasia.app.data.LocationService
 import com.prayertimesasia.app.data.OfficialRepository
+import com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE
 import com.prayertimesasia.app.data.PrefsStore
 import com.prayertimesasia.app.data.UsageCounter
 import com.prayertimesasia.app.ui.theme.SkyColors
@@ -67,7 +68,8 @@ class AppState(
     val fixedNow: Instant? = null,
     /** Alarms, widgets, downloads and GPS. Off for screenshots. */
     val sideEffects: Boolean = true,
-    private val locale: Locale = Locale.getDefault(),
+    /** Fixed locale for tests and screenshots. Null follows the app language pick, else the phone. */
+    private val localeOverride: Locale? = null,
 ) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val location = LocationService(context)
@@ -100,7 +102,17 @@ class AppState(
     private var tab by mutableStateOf(Tab.PRAYER)
     var selectedTab: Tab
         get() = tab
-        set(value) { tab = value; usageScreen(value) }
+        set(value) {
+            tab = value
+            usageScreen(value)
+            if (sideEffects) when (value) {
+                Tab.PRAYER -> com.prayertimesasia.app.data.EventLog.Event.PRAYER_SCREEN
+                Tab.QIBLA -> com.prayertimesasia.app.data.EventLog.Event.QIBLA_SCREEN
+                Tab.FALAK -> com.prayertimesasia.app.data.EventLog.Event.FALAK_SCREEN
+                Tab.MASJID -> com.prayertimesasia.app.data.EventLog.Event.MASJID_SCREEN
+                Tab.SETTINGS -> com.prayertimesasia.app.data.EventLog.Event.SETTINGS_SCREEN
+            }?.let { com.prayertimesasia.app.data.EventLog.record(context, it) }
+        }
     var showJourney by mutableStateOf(false)
     /** The Prayer screen tip asks the root view to open the quick guide. */
     var showTourRequest by mutableStateOf(false)
@@ -136,8 +148,12 @@ class AppState(
     /** The rules and times for right now. Cheap to build; read it fresh each time. */
     val resolver: Resolver get() = resolverFor(prefs, gpsPlace)
 
+    /** The app language picked in Settings (read fresh, so a change shows at once), else the phone's. */
+    private fun currentLocale(): Locale =
+        com.prayertimesasia.app.ui.components.AppWords.picked(context)?.let { Locale.forLanguageTag(it) } ?: Locale.getDefault()
+
     private fun resolverFor(prefs: Preferences, gps: Place?) =
-        Resolver(prefs, gps, { s, y, m, d -> official.times(s, y, m, d) }, directories.mosques, locale,
+        Resolver(prefs, gps, { s, y, m, d -> official.times(s, y, m, d) }, directories.mosques, localeOverride ?: currentLocale(),
             announcements = directories.calendar.announcements, monthStarts = directories.calendar.monthStarts)
 
     /**
@@ -154,7 +170,7 @@ class AppState(
     }
 
     fun tick() {
-        if (fixedNow == null) now = Instant.now()
+        if (fixedNow == null) { now = Instant.now(); ensureTrackerStart() }
     }
 
     /** Applies a change to the preferences, saves, and reschedules what depends on them. */
@@ -186,15 +202,26 @@ class AppState(
 
     fun closeTourTip() = update { it.copy(tourTipClosedDay = LocalDate.now().toString()) }
 
+    /** Settings, Help us fix things, Clear my data: back to a fresh install on this phone. */
+    fun clearAllData() {
+        store?.clearExtras()
+        gpsPlace = null
+        update { Preferences() }
+    }
+
     private fun preferencesChanged(old: Preferences) {
         if (!sideEffects) return
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
-        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
-            fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
-            fastLog = emptyMap(), tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
-        if (a == b) return
+        val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
+        val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
+            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
+        if (a == b) {
+            // Starting or ending rest days changes which alerts are quiet (the pause itself is blanked above).
+            if (old.trackerPausedSince != prefs.trackerPausedSince) rescheduleAlerts()
+            return
+        }
         refreshOfficialTimetable()
         rescheduleAlerts()
     }
@@ -218,16 +245,17 @@ class AppState(
 
     // MARK: Follow me when I travel
 
-    init { if (sideEffects) applyFollowing() }
+    init { ensureTrackerStart(); if (sideEffects) applyFollowing() }
 
     /** Watches for big moves when the switch is on and the phone allows it; stops otherwise. */
     fun applyFollowing() {
-        if (prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
+        if (TRAVEL_FOLLOW_AVAILABLE && prefs.followTravel && location.hasPermission && location.hasBackgroundPermission) location.startFollowing()
         else location.stopFollowing()
     }
 
     /** The Settings switch. Turning on asks for location, then for "Allow all the time". */
     fun setFollowTravel(on: Boolean) {
+        if (!TRAVEL_FOLLOW_AVAILABLE) return
         scope.launch {
             if (on) {
                 if (!location.hasPermission && permissions?.location() != true) return@launch
@@ -372,23 +400,109 @@ class AppState(
                 val stop = TripStop(countryCode = code, countryName = place.countryName ?: code, placeName = place.name,
                     arrived = System.currentTimeMillis())
                 p = p.copy(lastCountryCode = code, arrivedAt = System.currentTimeMillis(), musafirChipDismissed = false,
-                    arrivalBannerDismissed = firstEver, trip = (listOf(stop) + p.trip).take(30))
+                    stayLonger = false, wasTraveller = false, arrivalBannerDismissed = firstEver, trip = (listOf(stop) + p.trip).take(30))
             }
             p
         }
     }
 
+    // MARK: Fair calendar (core Rugs.kt)
+
+    fun canEditDay(key: String): Boolean = resolver.fairState(key, now) == Rugs.DayState.OPEN
+
+    /** Sets the first day of the count, the day the 5 threads a day cap starts, and the latest day seen. Safe to call any time. */
+    fun ensureTrackerStart() = update { p ->
+        val today = resolver.dayKey(now)
+        val start = p.trackerStart ?: Rugs.startDay(p.prayedLog.keys + p.excusedDays + p.sunnahLog.keys, today)
+        val from = p.fairFrom ?: today
+        val seen = Rugs.nextLastSeen(today, p.trackerLastSeen)
+        if (start == p.trackerStart && from == p.fairFrom && seen == p.trackerLastSeen) p
+        else p.copy(trackerStart = start, fairFrom = from, trackerLastSeen = seen)
+    }
+
+    /**
+     * Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+     * A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+     */
+    fun hasStarted(prayer: Prayer, key: String, at: Instant = now): Boolean {
+        val today = resolver.dayKey(at)
+        if (key < today) return true
+        if (key > today) return false
+        val start = resolver.day(at, 0)?.times?.get(prayer) ?: return true
+        return !start.isAfter(at)
+    }
+
+    /** Tick or untick a prayer on a day inside the window (the month page's day sheet). [madeUp] keeps the made up mark. */
+    fun setPrayerOnDay(prayer: Prayer, key: String, prayed: Boolean, madeUp: Boolean) = update { p ->
+        if (!canEditDay(key)) return@update p
+        if (prayed && !hasStarted(prayer, key)) return@update p
+        val ticked = p.prayedLog[key] ?: emptySet()
+        val set = if (prayed) ticked + prayer else ticked - prayer
+        val made = (p.madeUpLog[key] ?: emptySet()).let { if (prayed && madeUp) it + prayer else it - prayer }
+        p.copy(
+            prayedLog = if (set.isEmpty()) p.prayedLog - key else p.prayedLog + (key to set),
+            madeUpLog = if (made.isEmpty()) p.madeUpLog - key else p.madeUpLog + (key to made),
+        )
+    }
+
+    /** Set or clear a rest day on a day inside the window. */
+    fun setRestOnDay(key: String, rest: Boolean) = update { p ->
+        if (!Rugs.canSetRest(resolver.fairState(key, now)) || (key in p.excusedDays) == rest) return@update p
+        p.withWomensDays(womensDays(p).toggleExcused(key, resolver::isRamadanKey))
+    }
+
+    /** "Made up today": one earlier prayer made up today. Weaves a thread only while today has room. Never shown as missed. */
+    fun addMadeUpToday() = update { p ->
+        val key = resolver.trackerToday(now)
+        if (!canEditDay(key)) return@update p
+        p.copy(madeUpToday = p.madeUpToday + (key to ((p.madeUpToday[key] ?: 0) + 1).coerceAtMost(Prayer.obligatory.size)))
+    }
+
+    fun removeMadeUpToday() = update { p ->
+        val key = resolver.trackerToday(now)
+        val n = p.madeUpToday[key] ?: return@update p
+        p.copy(madeUpToday = if (n > 1) p.madeUpToday + (key to n - 1) else p.madeUpToday - key)
+    }
+
+    // MARK: Choosing the next rug
+
+    /** Pick the rug that comes after the one weaving now. The rug weaving now never changes. */
+    fun chooseRug(id: String) = update { p ->
+        val r = Rugs.byId(id) ?: return@update p
+        val order = resolver.rugOrder()
+        val finished = Rugs.progress(resolver.rugThreads(now)).finished
+        val done = resolver.finishedRugs(now)
+        val current = resolver.rugAt(finished)
+        if (r.ramadan || r.id == current?.id || r in done || !Rugs.isOpen(r, p.home?.countryCode ?: resolver.activePlace?.countryCode, done, order)) return@update p
+        p.copy(rugChosen = Rugs.choosing(id, finished + 1, order, p.rugChosen))
+    }
+
+    fun surpriseRug() {
+        val order = resolver.rugOrder()
+        val done = resolver.finishedRugs(now)
+        val home = prefs.home?.countryCode ?: resolver.activePlace?.countryCode
+        val finished = Rugs.progress(resolver.rugThreads(now)).finished
+        val r = Rugs.surprise(order.filter { Rugs.isOpen(it, home, done, order) }, done, resolver.rugAt(finished)) { (0 until it).random() } ?: return
+        chooseRug(r.id)
+    }
+
     // MARK: Tracker
 
     /** A tap ticks a prayer as prayed on time, or takes the tick away (made up or not). */
-    fun togglePrayed(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = false)
+    fun togglePrayed(prayer: Prayer, on: Instant) {
+        if (prayer !in prefs.prayedLog[resolver.dayKey(on)].orEmpty() && !hasStarted(prayer, resolver.dayKey(on))) return
+        if (sideEffects) com.prayertimesasia.app.data.EventLog.record(context, com.prayertimesasia.app.data.EventLog.Event.TRACKER_TICKED)
+        setPrayed(prayer, on, madeUp = false)
+    }
 
     /** Press and hold: ticks a prayer as made up (qada). On a made up prayer it takes the tick away. */
     fun toggleMadeUp(prayer: Prayer, on: Instant) = setPrayed(prayer, on, madeUp = true)
 
     private fun setPrayed(prayer: Prayer, on: Instant, madeUp: Boolean) = update { p ->
         val key = resolver.dayKey(on)
+        if (!canEditDay(key)) return@update p
         val ticked = (p.prayedLog[key] ?: emptySet())
+        if (prayer !in ticked && !hasStarted(prayer, key)) return@update p
         val wasMadeUp = prayer in (p.madeUpLog[key] ?: emptySet())
         // Tap on a ticked prayer unticks it. Hold on a made up prayer unticks it. Hold on an on time tick turns it into made up.
         val remove = prayer in ticked && (!madeUp || wasMadeUp)
@@ -410,6 +524,7 @@ class AppState(
     /** Tick or untick a sunnah. Only used while the tracker is on. Kept apart from the five so streaks and the Ramadan count never see it. */
     fun setSunnah(id: Sunnah.Id, on: Instant, done: Boolean) = update { p ->
         val key = resolver.dayKey(on)
+        if (!canEditDay(key)) return@update p
         val set = (p.sunnahLog[key] ?: emptySet()).let { if (done) it + id.key else it - id.key }
         var log = if (set.isEmpty()) p.sunnahLog - key else p.sunnahLog + (key to set)
         var archived = p.sunnahArchived
@@ -423,6 +538,7 @@ class AppState(
 
     /** Pick the Ramadan rug to work toward. Locked from the 21st night, and once one is earned. */
     fun pickRamadanRug(rugId: String) = update { p ->
+        if (!Rugs.RAMADAN_EARNING_ENABLED) return@update p
         val r = resolver.ramadanRug(now) ?: return@update p
         if (!r.canPick || r.earned != null) return@update p
         p.copy(ramadanPicks = p.ramadanPicks + (r.year to rugId))
@@ -430,6 +546,7 @@ class AppState(
 
     /** On the last day of Ramadan the picked rug is added to the collection if enough days counted. Safe to call any time. */
     fun settleRamadanRug() = update { p ->
+        if (!Rugs.RAMADAN_EARNING_ENABLED) return@update p
         val r = resolver.ramadanRug(now) ?: return@update p
         val grant = Rugs.grant(r) ?: return@update p
         p.copy(ramadanEarned = p.ramadanEarned + (r.year to grant))
@@ -442,11 +559,13 @@ class AppState(
     /** End the pause: the paused days are kept as excused days, today included, and as "Period" fasts in Ramadan. */
     fun endTrackerPause(on: Instant) = update { p ->
         if (p.trackerPausedSince == null) return@update p
-        p.withWomensDays(womensDays(p).endPause(resolver.dayKey(on), resolver::isRamadanKey))
+        p.withWomensDays(womensDays(p).endPause(resolver.dayKey(on), resolver::isRamadanKey)).copy(restEndedAt = resolver.dayKey(on))
     }
 
     /** "Just today": in Ramadan it marks that fast "Period" too, and again undoes both. */
     fun toggleExcused(on: Instant) = update { p ->
+        // A rest day can only be set inside the window or from today on, never far back.
+        if (!Rugs.canSetRest(resolver.fairState(resolver.dayKey(on), now))) return@update p
         p.withWomensDays(womensDays(p).toggleExcused(resolver.dayKey(on), resolver::isRamadanKey))
     }
 
@@ -510,7 +629,7 @@ class AppState(
 
     /** Once after setup, ask about "Follow me when I travel" (Turn on is the main button). It stays in Settings either way. */
     fun askTravelOnce() {
-        if (!sideEffects || !prefs.hasOnboarded || prefs.followTravel) return
+        if (!TRAVEL_FOLLOW_AVAILABLE || !sideEffects || !prefs.hasOnboarded || prefs.followTravel) return
         val install = context.getSharedPreferences("install", Context.MODE_PRIVATE)
         if (install.getBoolean("travelAsked", false)) return
         install.edit().putBoolean("travelAsked", true).apply()

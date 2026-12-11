@@ -37,6 +37,8 @@ struct PrayerTimesAsiaApp: App {
                 .environment(model)
                 .preferredColorScheme(model.colorScheme)
                 .environment(\.look, model.prefs.todayStyle)
+                // Arabic and Urdu app words mirror every screen, right to left.
+                .environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
                 // Grey notes a step stronger than the system's, so footnotes, place
                 // names and distances stay easy to read on the sky in every look.
                 .foregroundStyle(Color.primary, Color.primary.opacity(0.82), Color.primary.opacity(0.62))
@@ -50,10 +52,20 @@ struct PrayerTimesAsiaApp: App {
                     }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { model.appBecameActive(); model.tickSky() }
+                    if phase == .active { EventLog.record(.appOpened); model.appBecameActive(); model.tickSky() }
                     if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
                 }
-                .onChange(of: model.selectedTab) { _, tab in model.usageScreen(tab) }
+                .onChange(of: model.selectedTab) { _, tab in
+                    model.usageScreen(tab)
+                    switch tab {
+                    case .today: EventLog.record(.prayerScreen)
+                    case .qibla: EventLog.record(.qiblaScreen)
+                    case .falak: EventLog.record(.falakScreen)
+                    case .nearby: EventLog.record(.masjidScreen)
+                    case .settings: EventLog.record(.settingsScreen)
+                    default: break
+                    }
+                }
                 .onChange(of: model.location.location) { _, location in
                     if let location { model.handle(location: location) }
                     model.tickSky()
@@ -97,6 +109,11 @@ struct RootView: View {
     var body: some View {
         ZStack {
             content
+                // Changing direction while screens are open left the old ones half mirrored
+                // (letters flipped like a mirror image after Arabic back to English). A new
+                // identity per direction rebuilds every screen cleanly, no restart needed.
+                // Only the screens are rebuilt, not the opening screen. The tab is kept in the model.
+                .id(model.appWordsLang.isRightToLeft)
             if opening ?? Self.showOpening(model.prefs) {
                 OpeningView(isShowing: Binding(get: { opening ?? true }, set: { opening = $0 }))
                     .transition(.opacity).zIndex(1)
@@ -139,6 +156,10 @@ struct RootView: View {
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
+            // The next prayer on every tab but Prayer. Off in Settings, Next prayer on other tabs.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.prefs.showNowPill && model.selectedTab != .today { NowPill() }
+            }
             // The web app's tab bar: outline icons, the look's accent on the open tab.
             // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
@@ -208,9 +229,10 @@ private struct MacSidebar: ViewModifier {
 
 /// Put on each tab's screen so only the side bar, not the screen, is mirrored.
 private struct MacKeepReading: ViewModifier {
+    @Environment(AppModel.self) private var model
     func body(content: Content) -> some View {
         if Device.isMac {
-            content.environment(\.layoutDirection, .leftToRight)
+            content.environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
         } else {
             content
         }

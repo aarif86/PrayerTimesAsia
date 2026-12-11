@@ -16,6 +16,7 @@
   --t-maghrib: rgb(222, 92, 84);
   --t-isha: rgb(107, 94, 194);
   --north: rgb(224, 99, 79);
+  --calm-tile: #6B5EC2; /* icon tiles with a white glyph: indigo, never orange */
   --warning: rgb(237, 168, 61);
   --grade-a: rgb(115, 219, 158);
   --grade-b: rgb(140, 199, 255);
@@ -48,6 +49,7 @@
 }
 
 :root[data-theme="light"] {
+  --calm-tile: #3A3480;
   --fg: #111114;
   --fg2: rgba(40, 40, 46, 0.78);
   --fg3: rgba(60, 60, 67, 0.55);
@@ -69,7 +71,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) { --fg: #111114; --fg2: rgba(40, 40, 46, 0.78); --fill: rgba(0, 0, 0, 0.07); --glass: rgba(255, 255, 255, 0.46); --accent: rgb(178, 84, 31); --on-accent: #fff; color-scheme: light; }
+  :root:not([data-theme]) { --calm-tile: #3A3480; --fg: #111114; --fg2: rgba(40, 40, 46, 0.78); --fill: rgba(0, 0, 0, 0.07); --glass: rgba(255, 255, 255, 0.46); --accent: rgb(178, 84, 31); --on-accent: #fff; color-scheme: light; }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -313,6 +315,15 @@ input, select, textarea { font: inherit; color: inherit; }
 .tracker-day.full::before, .tracker-day.excused::before, .tracker-day.future::before { display: none; }
 .tracker-day.future { opacity: 0.35; }
 .tracker-day.is-today { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tracker-day.can-fix { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+.tracker-day.before-start { opacity: 0.4; border: 1px dashed currentColor; }
+.tracker-day.before-start::before { display: none; }
+.tracker-key.fix { border: 1.5px solid var(--accent); background: transparent; }
+.tracker-key.before { border: 1px dashed currentColor; background: transparent; opacity: 0.6; }
+.tracker-start-note { margin: 12px 4px 0; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); font-size: 0.9em; }
+.tracker-madeup { padding: 16px; display: grid; gap: 10px; }
+.tracker-madeup h3 { margin: 0; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; }
 .tracker-legend { display: flex; gap: 14px; justify-content: center; margin-top: 12px; }
 .tracker-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .tracker-key { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -385,7 +396,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .check-card.warn .check-card-head svg { color: var(--accent); }
 .sheet-back { color: var(--accent); margin-bottom: 8px; }
 .check-row { align-items: flex-start; }
-.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: #fff; background: #E0634F; }
+.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: #fff; background: #8A6410; }
 .check-dot.ok { background: #2E8B6A; }
 .check-fix { margin-top: 8px; font-size: 14px; padding: 7px 12px; }
 .bell.bell-alarm { color: var(--gold, #E2B65A); }
@@ -486,3 +497,27 @@ input, select, textarea { font: inherit; color: inherit; }
 .device-see summary { cursor: pointer; color: var(--accent, #f2c063); padding: 6px 0; }
 .device-lines { list-style: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.12); line-height: 1.7; }
 .device-lines b { margin-right: 6px; }
+
+button.tracker-day { border: 0; font: inherit; color: inherit; cursor: pointer; }
+.tracker-day-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 6px; background: none; border: 0; border-bottom: 1px solid var(--hairline, rgba(128,128,128,.2)); font: inherit; color: inherit; text-align: start; }
+.tracker-day-row:disabled { opacity: 0.7; }
+.tracker-empty-tick { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; opacity: 0.35; }
+
+.rug-kicker { text-transform: uppercase; letter-spacing: .06em; display: block; padding: 0 0 8px; }
+.rug-next-card, .rug-ramadan { display: grid; gap: 10px; }
+.rug-country { display: grid; gap: 6px; padding-top: 6px; }
+.rug-country-head { display: flex; justify-content: space-between; align-items: baseline; }
+.rug-pick .rug { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+.rug.locked { filter: blur(6px); }
+.rug-empty-frame { border: 1px dashed currentColor; border-radius: 8px; width: 88px; min-height: 134px; display: grid; place-items: center; text-align: center; padding: 6px; opacity: .6; }
+.rug-view-note { max-width: 320px; text-align: center; color: #fff; opacity: .8; }
+.rug-item.rug-big { width: 150px; }
+.rug-lockwrap { position: relative; display: block; width: 100%; }
+.rug-lockbadge { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #000; display: grid; place-items: center; }
+
+/* Right to left (Arabic, Urdu app words). Clock times always read 5:31 AM, and lines that are still
+   in English (hadith, Hijri dates, place names) take their own direction from their first letter. */
+[dir="rtl"] .time { direction: ltr; }
+[dir="rtl"] :is(.hadith-card .quote, .hadith-card .caption, .day-nav-hijri) { unicode-bidi: plaintext; }
+/* Arrows that mean back and forward point the other way when the screen is mirrored. */
+[dir="rtl"] :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-chevrons-left, .lucide-chevrons-right, .lucide-arrow-left, .lucide-arrow-right) { transform: scaleX(-1); }

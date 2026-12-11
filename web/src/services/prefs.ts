@@ -1,4 +1,7 @@
+import type { JoinChoice } from '../core/musafir'
+import { JOIN_CHOICES } from '../core/musafir'
 import { unifyAlerts } from '../core/alertMode'
+import { FUN_MODES, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
 import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../core/jumuahLeave'
 import { TARAWIH_RAKAAT } from '../core/tarawih'
@@ -15,8 +18,8 @@ import {
   type AlarmSound, type PrayerAlarmTiming, type SahurDay, type SahurTiming, type WakeUpTiming,
 } from '../core/wakeup'
 
-export type AppLanguage = 'en' | 'ms' | 'id'
-export const APP_LANGUAGES: readonly AppLanguage[] = ['en', 'ms', 'id']
+export type AppLanguage = 'en' | 'ms' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
+export const APP_LANGUAGES: readonly AppLanguage[] = ['en', 'ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
 
 export type Appearance = 'system' | 'light' | 'dark'
 export const APPEARANCES: Appearance[] = ['system', 'light', 'dark']
@@ -84,6 +87,12 @@ export interface Preferences {
   arrivalBannerDismissed: boolean
   /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
   musafirChipDismissed: boolean
+  /** "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival. */
+  stayLonger: boolean
+  /** Was a traveller last time we checked, so coming home can say Welcome home once. */
+  wasTraveller: boolean
+  /** How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen. */
+  joinChoice: JoinChoice
   /** Long summer days notes closed, one per place and summer (core/longDays.ts longDaysKey). Stays on this device. */
   longDaysClosed: string[]
   /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this device. */
@@ -100,12 +109,24 @@ export interface Preferences {
   sunnahLog: Record<string, string[]>
   /** The quiet sunnah line under each prayer when Show more is open. */
   showSunnah: boolean
+  /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
+  showNowPill: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
   ramadanPicks: Record<string, string>
   /** Ramadan rugs earned, by Hijri year. Kept on this device like the rest of the tracker. */
   ramadanEarned: Record<string, string>
+  /** Fair calendar: the day the count starts ("yyyy-MM-dd"), "" until the tracker is first used. See core/rugs.ts. */
+  trackerStart: string
+  /** The latest day the clock has shown the tracker, so a clock set back cannot reopen closed days. "" until set. */
+  trackerLastSeen: string
+  /** From this day on a day weaves at most 5 threads in all. Earlier days keep what they wove. "" until set. */
+  fairFrom: string
+  /** Earlier prayers made up on a day with "Made up today", by day. */
+  madeUpToday: Record<string, number>
+  /** Rugs the person picked to weave, in order, by id. Empty until the first pick. */
+  rugChosen: string[]
   /** Share cards for happy moments (rug finished, Ramadan rug, 30 and 100 days), by moment. See core/shareNudge.ts. */
   shareNudges: Record<string, ShareNudge>
   /** When a share card was last put in front of the person (ms). */
@@ -192,6 +213,8 @@ export interface Preferences {
   showHadith: boolean
   /** One hadith line under prayer alerts and the Subuh alarm. */
   hadithInAlerts: boolean
+  /** Fun reminder lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme. */
+  funReminders: FunMode
   /** Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back. */
   hiddenHadith: string[]
   /** Separate days the app was opened, for the one gentle "note to the makers" card. */
@@ -240,6 +263,9 @@ export const DEFAULT_PREFS: Preferences = {
   arrivedAt: null,
   arrivalBannerDismissed: true,
   musafirChipDismissed: false,
+  stayLonger: false,
+  wasTraveller: false,
+  joinChoice: 'none',
   longDaysClosed: [],
   sourceAwayClosed: [],
   trip: [],
@@ -250,9 +276,15 @@ export const DEFAULT_PREFS: Preferences = {
   prayedAt: {},
   sunnahLog: {},
   showSunnah: true,
+  showNowPill: true,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
+  trackerStart: '',
+  trackerLastSeen: '',
+  fairFrom: '',
+  madeUpToday: {},
+  rugChosen: [],
   shareNudges: {},
   shareLastPromptAt: 0,
   shareSuggestions: true,
@@ -303,6 +335,7 @@ export const DEFAULT_PREFS: Preferences = {
   jumuahLeaveAlarm: false,
   showHadith: true,
   hadithInAlerts: true,
+  funReminders: 'surprise',
   hiddenHadith: [],
   openDayCount: 0,
   lastOpenDay: '',
@@ -383,6 +416,8 @@ export function decodePreferences(raw: unknown): Preferences {
   for (const k of ['quietFrom', 'quietTo'] as const) if (!Number.isInteger(out[k]) || out[k] < 0 || out[k] >= 1440) out[k] = DEFAULT_PREFS[k]
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
+  if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
+  if (!JOIN_CHOICES.includes(out.joinChoice)) out.joinChoice = 'none'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).

@@ -11,9 +11,13 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   words:
     runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

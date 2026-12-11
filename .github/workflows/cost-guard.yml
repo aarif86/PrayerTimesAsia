@@ -1,0 +1,23 @@
+name: Cost guard
+
+# Fails if any automatic workflow would run on a paid GitHub Mac. See .github/cost_guard.py.
+on:
+  pull_request:
+    paths: ['.github/**']
+  push:
+    paths: ['.github/**']
+
+concurrency:
+  group: cost-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml && python3 .github/cost_guard.py

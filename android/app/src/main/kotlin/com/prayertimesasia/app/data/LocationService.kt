@@ -31,6 +31,13 @@ import kotlin.coroutines.resume
  * so it works on any Android. One good fix is enough for prayer times; the
  * position never leaves the phone.
  */
+/**
+ * "Follow me when I travel" needs "Allow all the time" location, which Google Play must approve first.
+ * Until that is approved this stays false: no background permission is asked for, the switch and the
+ * one-time question are hidden, and the place still updates whenever the app is opened.
+ */
+const val TRAVEL_FOLLOW_AVAILABLE = false
+
 class LocationService(private val context: Context) {
     private val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager?
     private var listener: LocationListener? = null
@@ -53,7 +60,7 @@ class LocationService(private val context: Context) {
     @SuppressLint("MissingPermission")
     fun startFollowing() {
         val lm = manager ?: return
-        if (!hasPermission || !hasBackgroundPermission) return
+        if (!TRAVEL_FOLLOW_AVAILABLE || !hasPermission || !hasBackgroundPermission) return
         val provider = if (LocationManager.NETWORK_PROVIDER in lm.getProviders(true)) LocationManager.NETWORK_PROVIDER else LocationManager.PASSIVE_PROVIDER
         runCatching { lm.requestLocationUpdates(provider, 10 * 60_000L, 2000f, travelIntent()) }
     }

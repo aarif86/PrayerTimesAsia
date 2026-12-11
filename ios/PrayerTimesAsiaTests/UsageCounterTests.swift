@@ -69,6 +69,7 @@ final class UsageCounterTests: XCTestCase {
         XCTAssertEqual(p["Did.falakShadow"], "false")
         XCTAssertEqual(p["Pref.look"], "centre")
         XCTAssertEqual(p["Pref.language"], "auto")
+        XCTAssertEqual(p["Pref.languageInUse"], "en")
         XCTAssertEqual(p["Pref.azanLength"], "full")
         XCTAssertEqual(p["Pref.tracker"], "true")
         XCTAssertEqual(p["Pref.widgets"], "2")

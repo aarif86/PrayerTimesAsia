@@ -27,7 +27,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 - [ ] **Selangor nine districts, 1 January 2027** - JAKIM has not published the new zone codes (checked 29 Nov). Ask JAKIM or the Selangor Mufti Department which codes e-Solat will use, then follow [docs/selangor-2027.md](docs/selangor-2027.md). Until then the apps show a plain notice from 1 January.
 - [ ] **Falak committee review** - send [docs/falak-review.md](docs/falak-review.md) to the MUIS Falak Committee. Their notes go on the board.
 - [ ] **Worldwide sources** - read [docs/worldwide-times.md](docs/worldwide-times.md) (ideally with the falak committee) and tell Claude anything to change.
-- [ ] **Native speakers** - Malay and Indonesian for the app, website and store text; Arabic, Urdu, Bangla, Turkish and French for the website pages and prayer names.
+- [ ] **Native speakers** - Malay and Indonesian for the app, website and store text; Arabic, Urdu, Bangla, Turkish and French for the website pages and prayer names. New Tell us lines (settings.sendNoteProblem and settings.looksWrongTellUs) in all eight app languages also need a native read.
 - [x] **prayertimes.sg & my designer** - both Ustaz Shahib Amin and Nur Iman Izam (Awsam Tech LLP) said yes to the design style with credit (21 Nov 2026). Credit now says built by a team at Awsam Tech LLP and redesigned by Ustaz Shahib. Keep "shared with the blessing of its maker" off unless they say it.
 
 ### Information Claude needs

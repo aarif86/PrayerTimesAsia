@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VerifiedUser
@@ -341,9 +342,13 @@ private fun CalendarRow(title: String, date: String, detail: String, status: Cal
 
 /** Current location, saved places and search (built-in cities worldwide, then the phone's geocoder). */
 @Composable
-fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> Unit) {
-    // Home: the picked place becomes home. Otherwise it is where times are shown.
-    val pick: (Place) -> Unit = { place -> if (forHome) state.setHome(place) else state.choose(place); onDone() }
+fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onPickPlace: ((Place) -> Unit)? = null, onDone: () -> Unit) {
+    // Home: the picked place becomes home. onPickPlace: the place only goes to the caller (the flight planner's destination).
+    // Otherwise it is where times are shown.
+    val pick: (Place) -> Unit = { place ->
+        if (onPickPlace != null) onPickPlace(place) else if (forHome) state.setHome(place) else state.choose(place)
+        onDone()
+    }
     var query by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<Place>>(emptyList()) }
     LaunchedEffect(query) {
@@ -352,7 +357,7 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
         results = state.location.search(query)
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter)) {
-        Text(if (forHome) "Where is home?" else "Location", style = Txt.headline, color = Palette.primary)
+        Text(if (onPickPlace != null) tr(R.string.flight_chooseTo) else if (forHome) "Where is home?" else "Location", style = Txt.headline, color = Palette.primary)
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
@@ -364,7 +369,9 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
             modifier = Modifier.fillMaxWidth(),
         )
         LazyColumn(Modifier.fillMaxWidth()) {
-            if (query.isBlank() && forHome) {
+            if (query.isBlank() && onPickPlace != null) {
+                item { Text(tr(R.string.flight_searchHint), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(vertical = 16.dp)) }
+            } else if (query.isBlank() && forHome) {
                 (state.gpsPlace ?: state.resolver.activePlace)?.let { here ->
                     item {
                         Row(Modifier.fillMaxWidth().clickable { pick(here) }.padding(vertical = 14.dp),
@@ -401,9 +408,8 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                         if (state.prefs.useGPS) Text(tr(R.string.common_on), style = Txt.subheadline, color = Palette.secondary)
                     }
                     HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
-                }
-                if (state.location.hasPermission) {
-                    item {
+                    // Checking the location again belongs with the current location, not with the nearest cities.
+                    if (state.location.hasPermission) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { state.recheckLocation() }.padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Icon(Icons.Filled.Refresh, null, tint = Palette.accent)
@@ -411,6 +417,9 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
                         }
                         HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
                     }
+                }
+                item { HomeAndTravelCard(state) }
+                if (state.location.hasPermission) {
                     state.gpsPlace?.let { here ->
                         item { SectionHeader(tr(R.string.places_nearby)) }
                         items(com.prayertimesasia.core.Cities.all
@@ -448,6 +457,58 @@ fun PlacesSheetContent(state: AppState, forHome: Boolean = false, onDone: () -> 
             }
             item { Spacer(Modifier.height(40.dp)) }
         }
+    }
+}
+
+/** Home and Musafir mode, right in the Location sheet so they are not buried in Settings. */
+@Composable
+private fun HomeAndTravelCard(state: AppState) {
+    var pickingHome by remember { mutableStateOf(false) }
+    val home = state.prefs.home
+    val status = state.resolver.musafirStatus(state.now)
+    val check = status?.let { com.prayertimesasia.core.Musafir.distanceCheck(it, state.resolver.musafirRules) }
+    if (pickingHome) AppSheet(onDismiss = { pickingHome = false }) { PlacesSheetContent(state, forHome = true) { pickingHome = false } }
+    Column(Modifier.fillMaxWidth()) {
+        SectionHeader(tr(R.string.home_homeAndTravel))
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Home, null, tint = Palette.accent)
+            Column(Modifier.weight(1f)) {
+                Text(tr(R.string.journey_home), style = Txt.body, color = Palette.primary)
+                Text(home?.let { "${it.profile.flag} ${it.name}" } ?: tr(R.string.settings_notSet), style = Txt.caption, color = Palette.secondary)
+            }
+            Text(if (home == null) tr(R.string.journey_setHomeButton) else tr(R.string.journey_changeHome),
+                style = Txt.subheadlineSemibold, color = Palette.accentText,
+                modifier = Modifier.heightIn(min = 48.dp).clickable { pickingHome = true }.padding(horizontal = 8.dp, vertical = 14.dp))
+        }
+        if (home != null && !state.prefs.homeConfirmed) {
+            Box(Modifier.padding(vertical = 6.dp)) { com.prayertimesasia.app.ui.journey.HomeQuestionCard(state) }
+        }
+        HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(tr(R.string.settings_musafirMode), style = Txt.body, color = Palette.primary)
+                Text(tr(R.string.settings_musafirModeSub), style = Txt.caption, color = Palette.secondary)
+            }
+            androidx.compose.material3.Switch(
+                checked = state.prefs.musafirEnabled && home != null,
+                enabled = home != null,
+                onCheckedChange = { on -> state.update { it.copy(musafirEnabled = on) } },
+                colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Palette.accent, checkedThumbColor = Color.White),
+            )
+        }
+        if (home == null) {
+            Text(tr(R.string.home_needHome), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(bottom = 8.dp))
+        } else {
+            check?.let { Text(it.second, style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(bottom = 8.dp)) }
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { state.showJourney = true },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(tr(R.string.home_planEach), style = Txt.body, color = Palette.primary, modifier = Modifier.weight(1f))
+                Text("›", style = Txt.body, color = Palette.secondary)
+            }
+        }
+        HorizontalDivider(color = Palette.primary.copy(alpha = 0.1f))
     }
 }
 

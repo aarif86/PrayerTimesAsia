@@ -52,7 +52,7 @@ class WidgetTest {
     private fun state(demo: DemoConfig): AppState {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         return AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), demo.preferences(demo.now ?: night),
-            fixedNow = demo.now, sideEffects = false, locale = Locale("en", "AU"))
+            fixedNow = demo.now, sideEffects = false, localeOverride = Locale("en", "AU"))
     }
 
     @OptIn(ExperimentalGlanceApi::class)
@@ -136,7 +136,7 @@ class WidgetTest {
         val demo = DemoConfig()
         val home = demo.pasirRis
         val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), Preferences(useGPS = true, home = home),
-            sideEffects = false, locale = Locale("en", "AU"))
+            sideEffects = false, localeOverride = Locale("en", "AU"))
         assertEquals(null, s.resolver.activePlace)
         assertEquals("Pasir Ris", s.widgetResolver().activePlace?.name)
     }

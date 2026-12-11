@@ -1,6 +1,6 @@
 import { FRIDAY_SG } from './friday'
 import type { Lang3 } from './ramadanContent'
-import { appLang, tr } from './appWords'
+import { appLang, contentLang, tr } from './appWords'
 
 /**
  * "Leave for Jumaat": a Friday reminder to get ready and leave for the masjid.
@@ -35,7 +35,12 @@ export function leaveSpan(minutes: number, lang: Lang3): string {
 
 /** The picker label: "Off", "15 min before", "1 hour before", "2 hours before". */
 export function leaveChoiceLabel(minutes: number): string {
-  return minutes === 0 ? tr('common.off') : tr('jumuah.before', { span: leaveSpan(minutes, appLang()) })
+  if (minutes === 0) return tr('common.off')
+  const lang = appLang()
+  // Malay, Indonesian and English have their own spans; the other app languages use their minute and hour words.
+  const span = lang === 'en' || lang === 'ms' || lang === 'id' ? leaveSpan(minutes, lang)
+    : minutes < 60 ? tr('early.min', { n: minutes }) : minutes === 60 ? tr('early.hour') : leaveSpan(minutes, contentLang(lang))
+  return tr('jumuah.before', { span })
 }
 
 /**

@@ -175,12 +175,18 @@ enum NotificationScheduler {
 final class ForegroundAlerts: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     static let shared = ForegroundAlerts()
 
+    // Both delegate methods run on the main actor on purpose. As plain async methods they ran on a background
+    // thread, and UIKit's own completion handler then hit a main thread check and closed the app
+    // (TestFlight build 78, tapping an alert).
+    @MainActor
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         notification.request.identifier == "test" ? [.banner, .list, .sound] : []
     }
 
     /// "Remind me in 10 min" on a prayer alert.
+    @MainActor
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        EventLog.record(response.actionIdentifier == NotificationScheduler.remindAction ? .remindLaterTapped : .alertTapped)
         guard response.actionIdentifier == NotificationScheduler.remindAction else { return }
         let info = response.notification.request.content.userInfo
         guard let name = info["name"] as? String, let endText = info["endText"] as? String, let end = info["end"] as? Double else { return }

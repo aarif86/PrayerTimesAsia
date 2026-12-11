@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import {
   BadgeCheck, Building2, Check, Globe, House, Navigation, RefreshCw, CircleCheck, CircleX, Search, Share, SquarePlus, Trash2, Users, Sigma, SunDim,
+  ChevronRight,
 } from 'lucide-preact'
 import {
   announcementDate, AUTHORITIES, authorityName, basisLabel, eventTitleIn, expectedDate, upcomingEvents,
 } from '../core/calendarSanad'
 import type { PrayerDay } from '../core/engine'
-import { musafirDistanceCheck, musafirGuidance, musafirPlan } from '../core/musafir'
+import { musafirDayLine, musafirDistanceCheck, musafirGuidance, musafirLastDay, musafirPlan } from '../core/musafir'
 import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../core/place'
 import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
@@ -17,8 +18,9 @@ import { alertSupport } from '../services/notifications'
 import { isDesktopApp } from '../services/desktop'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
-import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet } from './common'
+import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet, ToggleItem } from './common'
 import { TabJourney } from './icons'
+import { setFlightDestination } from './Flight'
 import { HijriMonthCard } from './HijriCalendar'
 import { MakersAbout } from './Makers'
 import { canInstall, install, isIOS } from './pwa'
@@ -51,8 +53,42 @@ function fromNominatim(it: NominatimItem): Place {
   }
 }
 
+/** Home and Musafir mode, right in the Location sheet so they are not buried in Settings. */
+function HomeAndTravel() {
+  const s = useStore()
+  const home = s.prefs.home
+  const status = s.musafirStatus()
+  const check = status ? musafirDistanceCheck(status, s.musafirRules) : null
+  return (
+    <section>
+      <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('home.homeAndTravel')}</h3>
+      <div class="group">
+        <div class="item">
+          <House size={18} />
+          <span class="label">{tr('journey.home')}<span class="sub">{home ? `${flag(placeProfile(home).code)} ${home.name}` : tr('settings.notSet')}</span></span>
+          <button class="plain-btn" onClick={() => openSheet({ kind: 'places', forHome: true, back: true })}>
+            {home ? tr('journey.changeHome') : tr('journey.setHomeButton')}
+          </button>
+        </div>
+        {home && !s.prefs.homeConfirmed && <HomeQuestion />}
+        <div style={home ? undefined : { opacity: 0.5, pointerEvents: 'none' }} aria-disabled={!home}>
+          <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={!!home && s.prefs.musafirEnabled}
+            onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />
+        </div>
+        {!home && <p class="item footnote" style={{ display: 'block' }}>{tr('home.needHome')}</p>}
+        {check && <p class="item footnote" style={{ display: 'block', lineHeight: 1.4 }}>{check.text}</p>}
+        {home && (
+          <button class="item" onClick={() => openSheet({ kind: 'journey' })}>
+            <TabJourney size={18} /><span class="label">{tr('home.planEach')}</span>
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /** Pick where times are shown, or (forHome) where home is. Picking home goes back to Journey. */
-export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
+export function PlacesSheet({ forHome = false, back = false, forFlight = false }: { forHome?: boolean; back?: boolean; forFlight?: boolean } = {}) {
   const s = useStore()
   const [query, setQuery] = useState('')
   const [online, setOnline] = useState<Place[] | null>(null)
@@ -60,7 +96,8 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
   const builtIn = useMemo(() => searchCities(query), [query])
   useEffect(() => { setOnline(null) }, [query])
   const pick = (p: Place) => {
-    if (forHome) { store.setHome(p); openSheet({ kind: 'journey' }) } else { store.choose(p); closeSheet() }
+    if (forFlight) { setFlightDestination(p); openSheet({ kind: 'flight' }); return }
+    if (forHome) { store.setHome(p); openSheet(back ? { kind: 'places' } : { kind: 'journey' }) } else { store.choose(p); closeSheet() }
   }
   const here = s.gpsPlace ?? s.activePlace
   const searchOnline = async () => {
@@ -82,13 +119,15 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
     </div>
   )
   return (
-    <Sheet title={forHome ? tr('places.whereHome') : tr('settings.location')} full>
+    <Sheet title={forFlight ? tr('flight.to') : forHome ? tr('places.whereHome') : tr('settings.location')} full>
       <label class="search-box">
         <Search size={17} class="secondary" />
         <input type="search" placeholder={tr('places.search')} value={query} autoFocus={!s.demo}
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)} aria-label={tr('places.search')} />
       </label>
-      {!query && forHome ? (
+      {!query && forFlight ? (
+        <p class="group-foot">{tr('flight.searchHint')}</p>
+      ) : !query && forHome ? (
         <>
           {here && (
             <div class="group" style={{ marginTop: '14px' }}>
@@ -116,6 +155,7 @@ export function PlacesSheet({ forHome = false }: { forHome?: boolean } = {}) {
               {s.gpsStatus === 'denied' ? <span class="value">{tr('common.off')}</span> : s.prefs.useGPS && <span class="value">{tr('common.on')}</span>}
             </button>
           </div>
+          <HomeAndTravel />
           {s.gpsStatus !== 'denied' && (
             <div class="group" style={{ marginTop: '10px' }}>
               <button class="item" onClick={() => store.recheckLocation()} disabled={s.gpsStatus === 'locating'}>
@@ -316,13 +356,21 @@ export function JourneySheet() {
   const now = useNow(60_000)
   const status = s.musafirStatus(now)
   const rules = s.musafirRules
-  const g = status ? musafirGuidance(status, rules, s.naming) : null
+  const g = status ? musafirGuidance(status, rules, s.naming, s.prefs.stayLonger) : null
+  const on = s.prefs.musafirEnabled
   const km = status && status.kind !== 'home' ? status.distanceKm : null
   const today = s.day(now), tomorrow = s.day(noonDaysAfter(now, 1, s.timeZone))
   const home = s.prefs.home
   return (
     <Sheet title={tr('settings.journey')} full>
-      {home && !s.prefs.homeConfirmed ? <HomeQuestion /> : <div class="glass card" style={{ marginTop: '10px' }}>
+      <h3 class="journey-section">{tr('journey.sectionPlan')}</h3>
+      {!on ? (
+        <div class="glass card" style={{ marginTop: '10px' }}>
+          <div style={{ fontSize: '20px', fontWeight: 700 }}>{tr('journey.musafirOffTitle')}</div>
+          <p style={{ opacity: 0.9 }}>{tr('journey.musafirOffBody')}</p>
+          <button class="pill-btn" onClick={() => store.update((x) => { x.musafirEnabled = true })}>{tr('journey.musafirOffButton')}</button>
+        </div>
+      ) : home && !s.prefs.homeConfirmed ? <HomeQuestion /> : <div class="glass card" style={{ marginTop: '10px' }}>
         {g && status ? (
           <>
             <div class="row" style={{ gap: '10px' }}>{status.kind === 'traveller' ? <span class="journey-badge"><TabJourney size={18} /></span> : <House size={28} />}<span style={{ fontSize: '22px', fontWeight: 700 }}>{g.title}</span></div>
@@ -338,21 +386,22 @@ export function JourneySheet() {
                 ))}
               </div>
             )}
-            {s.prefs.arrivedAt != null && (status.kind === 'traveller' || status.kind === 'settled') && <div class="subhead" style={{ fontWeight: 600, opacity: 0.8 }}>{tr('journey.day', { n: s.daysHere(now) + 1 })} · {s.profile.name || tr('journey.thisPlace')}</div>}
+            {s.prefs.arrivedAt != null && (status.kind === 'traveller' || status.kind === 'settled') && <div class="subhead" style={{ fontWeight: 600, opacity: 0.8 }}>{musafirDayLine(s.daysHere(now), rules, s.profile.name || tr('journey.thisPlace'))}</div>}
+            {s.prefs.arrivedAt != null && status.kind === 'traveller' && <div class="footnote" style={{ opacity: 0.8 }}>{tr('journey.endsAfter', { date: fmtDate(musafirLastDay(s.prefs.arrivedAt, rules).getTime(), { weekday: 'short', day: 'numeric', month: 'short' }) })}</div>}
           </>
         ) : (
           <><div style={{ fontSize: '22px', fontWeight: 700 }}>{tr('journey.setHome')}</div><p style={{ opacity: 0.85 }}>{tr('journey.setHomeHelp')}</p>
             <button class="pill-btn" onClick={() => openSheet({ kind: 'places', forHome: true })}><House size={16} /> {tr('journey.setHomeButton')}</button></>
         )}
       </div>}
-      {status?.kind === 'traveller' && s.isRamadanDay(now) && (
+      {on && status?.kind === 'traveller' && s.isRamadanDay(now) && (
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="caps" style={{ opacity: 0.7 }}>{tr('journey.fasting')}</div>
           <p class="footnote" style={{ opacity: 0.9, margin: '8px 0 0' }}>{tr('journey.fastingHelp')}</p>
           <button class="pill-btn" style={{ marginTop: '10px' }} onClick={() => openSheet({ kind: 'ramadan' })}>{tr('journey.openRamadan')}</button>
         </div>
       )}
-      {status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && today && tomorrow && (
+      {on && status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && today && tomorrow && (
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="row"><span class="caps" style={{ opacity: 0.7 }}>{tr('journey.combined')}</span><span class="spacer" /><span class="caption" style={{ opacity: 0.6, fontWeight: 600 }}>{tr('falak.pendingReview')}</span></div>
           <div class="row headline" style={{ marginTop: '10px' }}><span>{s.name('dhuhr')} + {s.name('asr')}</span><span class="spacer" /><span class="mono">{s.formatted(today.times.dhuhr)} – {s.formatted(today.times.maghrib)}</span></div>
@@ -360,7 +409,12 @@ export function JourneySheet() {
           <p class="footnote" style={{ opacity: 0.85 }}>{tr('journey.jamakExplain')} {tr('journey.neverJoined', { name: s.name('fajr') })}</p>
         </div>
       )}
-      <div class="glass card row" style={{ marginTop: '16px' }}>
+      <button class="glass card row" style={{ marginTop: '16px', width: '100%', textAlign: 'left' }} onClick={() => openSheet({ kind: 'flight' })}>
+        <div style={{ flex: 1 }}><div class="headline">{tr('flight.open')}</div><div class="footnote" style={{ opacity: 0.75 }}>{tr('flight.openSub')}</div></div>
+      </button>
+      <h3 class="journey-section">{tr('journey.sectionSetup')}</h3>
+      <p class="footnote" style={{ opacity: 0.75, margin: '0 0 6px' }}>{tr('journey.sectionSetupSub')}</p>
+      <div class="glass card row" style={{ marginTop: '10px' }}>
         <div style={{ flex: 1 }}>
           <div class="caps" style={{ opacity: 0.7 }}>{tr('journey.home')}</div>
           <div class="headline">{home ? `${flag(placeProfile(home).code)} ${home.name}` : tr('settings.notSet')}</div>
@@ -378,6 +432,7 @@ export function JourneySheet() {
             <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{tr('journey.distanceHelp')}</div>
             <div class="subhead" style={{ opacity: 0.85, marginTop: '8px' }}>{tr('journey.shafii')}</div>
           </>}
+        <div class="footnote" style={{ opacity: 0.75, marginTop: '10px' }}>{tr('journey.straightLine')}</div>
         {status && (() => {
           const c = musafirDistanceCheck(status, rules)
           // Keyed on the chosen distance so switching 81 km and 89 km replays the fade and the answer visibly refreshes.
@@ -388,9 +443,36 @@ export function JourneySheet() {
           )
         })()}
       </div>
+      {on && (status?.kind === 'traveller' || s.prefs.stayLonger) && (
+        <div class="glass card" style={{ marginTop: '16px' }}>
+          <div class="caps" style={{ opacity: 0.7, marginBottom: '10px' }}>{tr('journey.stayTitle')}</div>
+          <Segmented value={s.prefs.stayLonger ? 'long' : 'short'} onChange={(v) => store.update((x) => { x.stayLonger = v === 'long' })}
+            options={[{ value: 'short', label: tr('journey.stayShort', { max: rules.school === 'hanafi' ? 15 : 3 }) }, { value: 'long', label: tr('journey.stayLong', { max: rules.school === 'hanafi' ? 15 : 3 }) }]} />
+          <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{tr('journey.stayHelp')}</div>
+        </div>
+      )}
+      {on && status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && (
+        <div class="glass card" style={{ marginTop: '16px' }}>
+          <div class="caps" style={{ opacity: 0.7, marginBottom: '6px' }}>{tr('join.title')}</div>
+          <p class="footnote" style={{ opacity: 0.85, margin: '0 0 10px' }}>{tr('join.sub')}</p>
+          <div class="row" style={{ gap: '8px' }}>
+            {(['early', 'later'] as const).map((c) => (
+              <button class="chip" style={{ flex: 1, justifyContent: 'center', minHeight: '44px', border: '2px solid ' + (s.prefs.joinChoice === c ? 'var(--accent)' : 'transparent'), background: s.prefs.joinChoice === c ? 'color-mix(in srgb, var(--accent) 22%, transparent)' : undefined }} aria-pressed={s.prefs.joinChoice === c}
+                onClick={() => store.update((x) => { x.joinChoice = x.joinChoice === c ? 'none' : c })}>{c === 'early' ? tr('join.early') : tr('join.later')}</button>
+            ))}
+          </div>
+          <div class="subhead" style={{ opacity: 0.85, marginTop: '10px' }}>{s.prefs.joinChoice === 'early' ? tr('join.earlyHelp') : s.prefs.joinChoice === 'later' ? tr('join.laterHelp') : tr('join.noneHelp')}</div>
+          {s.prefs.joinChoice !== 'none' && (<>
+            <div class="caption" style={{ opacity: 0.85, marginTop: '6px' }}>{tr('join.done')}</div>
+            <button class="item" style={{ marginTop: '8px' }} onClick={() => openSheet({ kind: 'niat' })}><span class="label">{tr('join.niatOpen')}</span><ChevronRight size={16} class="secondary" /></button>
+          </>)}
+        </div>
+      )}
+      <ToggleItem label={tr('settings.musafirMode')} sub={tr('settings.musafirModeSub')} on={s.prefs.musafirEnabled} onChange={(v) => store.update((x) => { x.musafirEnabled = v })} />
       {s.prefs.trip.length > 0 && (
         <div class="glass card" style={{ marginTop: '16px' }}>
-          <div class="caps" style={{ opacity: 0.7, marginBottom: '10px' }}>{tr('journey.prayedAt')}</div>
+          <h3 class="journey-section" style={{ marginTop: 0 }}>{tr('journey.sectionTrips')}</h3>
+          <p class="footnote" style={{ opacity: 0.75, margin: '0 0 8px' }}>{tr('journey.sectionTripsSub')}</p>
           {s.prefs.trip.slice(0, 12).map((t) => (
             <div class="row" style={{ gap: '10px', marginBottom: '8px' }}>
               <span>{profileFor(t.countryCode) ? flag(t.countryCode) : '🌏'}</span>
@@ -468,7 +550,7 @@ const CREDITS: [string, string, string | null][] = [
   ['Prayer rooms', 'The musolla database on GitHub (LGPL 3.0), started by the KalamApps and PrayerTime.SG teams and kept by volunteers, for prayer rooms in malls, schools and sports centres. Our copy and fixes are shared back in the open.', 'https://github.com/aarif86/musolla-database'],
   ['Icons and fonts', 'Lucide icons (ISC); Inter and Nunito (SIL Open Font Licence).', 'https://lucide.dev'],
   ['Community data', 'Masjid timetables and method confirmations from contributors, shared under CC-BY 4.0.', 'https://prayertimes.asia/verify.html'],
-  ['Azan', "The azan voices are Asim Javed, from the ICR masjid's own collection on the Internet Archive (public domain, CC0), Ahmed Khalaf, his own recordings (CC BY 4.0), Moustafa El-Habib, 3 years old, son of Aarif Raziff, and the Makkah azan as recorded at Masjid al-Haram by Seyfula Islam (CC BY 3.0, Wikimedia Commons). The Al-Aqsa azan is \"Masjidul Aqsa Athan, Pt. 1\" from Athans from the Holy Lands (2018), courtesy of SIMTECHCDS (Simtech Productions, Durban), used with their kind permission. With thanks to them all.", 'https://archive.org/details/icr-friday-prayer-2nd-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed'],
+  ['Azan', "The azan voices are Asim Javed, from the ICR masjid's own collection on the Internet Archive (public domain, CC0), Ahmed Khalaf, his own recordings (CC BY 4.0), Moustafa El-Habib, recorded at age 3, son of Aarif Raziff, and the Makkah azan as recorded at Masjid al-Haram by Seyfula Islam (CC BY 3.0, Wikimedia Commons). The Al-Aqsa azan is \"Masjidul Aqsa Athan, Pt. 1\" from Athans from the Holy Lands (2018), courtesy of SIMTECHCDS (Simtech Productions, Durban), used with their kind permission. With thanks to them all.", 'https://archive.org/details/icr-friday-prayer-2nd-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed'],
   ['Design', 'The Colour Bands look and the prayer colours are inspired by prayertimes.sg & my by Awsam Tech LLP, the Singapore and Malaysia app. It was built by a team at Awsam Tech LLP and redesigned by Ustaz Shahib Amin Syukran, with thanks to them both.', 'https://www.awsamtech.com/'],
   ['This app', 'Open source under the GNU AGPL 3.0 licence. Made by Aarif Raziff.', 'https://github.com/aarif86/PrayerTimesAsia'],
 ]

@@ -18,10 +18,10 @@ export const BLESSED_SHORT: Record<BlessedTime, string> = {
 }
 
 export const BLESSED_NOTE: Record<BlessedTime, string> = {
-  imsak: '10 minutes before Fajr. Finish sahur by now',
-  dhuha: 'Optional prayer, 2 rakaat or more',
-  midnight: 'Best to pray Isha before this',
-  lastThird: 'Time for tahajjud',
+  imsak: '10 minutes before Subuh',
+  dhuha: 'Sun is up. Dhuha begins',
+  midnight: 'Best to pray Isyak before this time',
+  lastThird: 'Best time to pray tahajjud',
 }
 
 const roundUp = (ms: number) => Math.ceil(ms / 60_000) * 60_000

@@ -46,6 +46,7 @@ targets:
           - CFBundleURLName: com.prayertimesasia.app.masjid
             CFBundleURLSchemes:
               - prayertimesasia
+        NSFocusStatusUsageDescription: "Only if you say yes in Make sure you hear it. The app learns whether a Focus such as Work is on, so it can tell you why the azan was silent. It never learns which Focus, and nothing leaves your phone."
         NSAlarmKitUsageDescription: "Prayer Times Asia sets your Subuh wake-up alarm so it rings even in Silent mode."
         # Both reference build settings so release.yml can bump the build
         # number per run without editing this file.
@@ -69,6 +70,8 @@ targets:
         # Time Sensitive Notifications: prayer notifications can come through Focus.
         # The App ID has the capability (28 Nov 2026) and the "Prayer Times Asia" profile was regenerated.
         com.apple.developer.usernotifications.time-sensitive: true
+        # Push for the moon sighting card (broadcast Live Activity). Broadcast switched on for the App ID 8 Dec 2026.
+        aps-environment: production
     dependencies:
       - target: PrayerTimesAsiaWidgets
         embed: true
@@ -80,7 +83,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app
         TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.2.2"
+        MARKETING_VERSION: "1.2.3"
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Automatic signing here; release.yml switches to manual signing on the
@@ -127,7 +130,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.widgets
         TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.2.2"
+        MARKETING_VERSION: "1.2.3"
         CURRENT_PROJECT_VERSION: "1"
         PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Widgets"
 
@@ -172,7 +175,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp
         PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch"
-        MARKETING_VERSION: "1.2.2"
+        MARKETING_VERSION: "1.2.3"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "4"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -214,7 +217,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app.watchkitapp.widgets
         PROVISIONING_PROFILE_SPECIFIER: "Prayer Times Asia Watch Widgets"
-        MARKETING_VERSION: "1.2.2"
+        MARKETING_VERSION: "1.2.3"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "4"
 

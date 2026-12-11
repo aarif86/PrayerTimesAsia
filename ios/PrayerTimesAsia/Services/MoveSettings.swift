@@ -72,6 +72,7 @@ struct MovedSettings: Codable, Equatable {
     /// Singapore's first or second Friday session.
     var jumuahSession: String?
     var jumuahLeaveAlarm: Bool?
+    var funReminders: String?
     /// The Ramadan record: how each day's fast went, and the days Tarawih was prayed and the juz read.
     var fastLog: [String: FastMark]?
     var tarawihLog: [String]?
@@ -80,6 +81,7 @@ struct MovedSettings: Codable, Equatable {
     var tarawihRakaat: Int?
     /// The quiet sunnah line under each prayer, and the sunnah ticks by day. Kept apart from `prayedLog` on purpose.
     var showSunnah: Bool?
+    var showNowPill: Bool?
     var sunnahLog: [String: [Sunnah.ID]]?
 
     static let version = 1
@@ -144,6 +146,7 @@ struct MovedSettings: Codable, Equatable {
         jumuahReminderMinutes = field(.jumuahReminderMinutes)
         jumuahSession = field(.jumuahSession)
         jumuahLeaveAlarm = field(.jumuahLeaveAlarm)
+        funReminders = field(.funReminders)
         if let log: [String: Lenient<FastMark>] = field(.fastLog) {
             fastLog = log.compactMapValues { $0.value }
         }
@@ -151,6 +154,7 @@ struct MovedSettings: Codable, Equatable {
         quranLog = (try? c.decodeIfPresent([Lenient<String>].self, forKey: .quranLog))?.map { $0.compactMap { $0.value } }
         tarawihRakaat = field(.tarawihRakaat)
         showSunnah = field(.showSunnah)
+        showNowPill = field(.showNowPill)
         if let log: [String: [Lenient<Sunnah.ID>]] = field(.sunnahLog) {
             sunnahLog = log.mapValues { $0.compactMap { $0.value } }
         }
@@ -226,11 +230,13 @@ extension MovedSettings {
         jumuahReminderMinutes = changed(p.jumuahReminderMinutes, d.jumuahReminderMinutes)
         jumuahSession = changed(p.jumuahSession, d.jumuahSession)?.rawValue
         jumuahLeaveAlarm = changed(p.jumuahLeaveAlarm, d.jumuahLeaveAlarm)
+        funReminders = changed(p.funReminders, d.funReminders)?.rawValue
         fastLog = p.fastLog.isEmpty ? nil : p.fastLog
         tarawihLog = p.tarawihLog.isEmpty ? nil : p.tarawihLog.sorted()
         quranLog = p.quranLog.isEmpty ? nil : p.quranLog.sorted()
         tarawihRakaat = p.tarawihRakaat
         showSunnah = changed(p.showSunnah, d.showSunnah)
+        showNowPill = changed(p.showNowPill, d.showNowPill)
         let sunnah = p.sunnahLog.filter { !$0.value.isEmpty }
         sunnahLog = sunnah.isEmpty ? nil : sunnah.mapValues { set in Sunnah.ID.allCases.filter { set.contains($0) } }
     }
@@ -291,11 +297,13 @@ extension MovedSettings {
         out.jumuahReminderMinutes = jumuahReminderMinutes.map(JumuahLeave.snap) ?? 0
         out.jumuahSession = jumuahSession.flatMap(JumuahSession.init(rawValue:)) ?? .first
         out.jumuahLeaveAlarm = jumuahLeaveAlarm ?? false
+        out.funReminders = funReminders.flatMap(FunMode.init(rawValue:)) ?? .surprise
         for (day, mark) in fastLog ?? [:] where Self.isDay(day) { out.fastLog[day] = mark }
         out.tarawihLog.formUnion((tarawihLog ?? []).filter(Self.isDay))
         out.quranLog.formUnion((quranLog ?? []).filter(Self.isDay))
         out.tarawihRakaat = tarawihRakaat.flatMap { Tarawih.choices.contains($0) ? $0 : nil }
         out.showSunnah = showSunnah ?? d.showSunnah
+        out.showNowPill = showNowPill ?? d.showNowPill
         // Sunnah ticks are added to this phone's, like the tracker history, and never touch prayedLog.
         for (day, ids) in sunnahLog ?? [:] where Self.isDay(day) && !ids.isEmpty {
             out.sunnahLog[day, default: []].formUnion(ids)

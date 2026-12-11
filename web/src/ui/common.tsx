@@ -60,9 +60,9 @@ export const GRADE_TINT: Record<SourceGrade, string> = {
 // ---------- Sheets: one at a time, like iOS ----------
 
 export type SheetKind =
-  | { kind: 'places'; forHome?: boolean } | { kind: 'sanad'; day: PrayerDay } | { kind: 'calendar' } | { kind: 'makers'; placement: string }
-  | { kind: 'journey' } | { kind: 'level' } | { kind: 'ar' } | { kind: 'falak-expert' } | { kind: 'shadow-steps' } | { kind: 'shadow-camera' } | { kind: 'alerts-help' } | { kind: 'credits' } | { kind: 'install' }
-  | { kind: 'move-out' } | { kind: 'move-in'; code?: string } | { kind: 'tracker' } | { kind: 'log-prayer'; prayer: Prayer; t: number } | { kind: 'log-catchup' } | { kind: 'sunnah'; prayer: Prayer; t: number } | { kind: 'ramadan' } | { kind: 'wakeup'; prayer?: Prayer | 'friday'; view?: 'check' }
+  | { kind: 'places'; forHome?: boolean; back?: boolean; forFlight?: boolean } | { kind: 'flight' } | { kind: 'sanad'; day: PrayerDay } | { kind: 'calendar' } | { kind: 'makers'; placement: string }
+  | { kind: 'journey' } | { kind: 'niat' } | { kind: 'level' } | { kind: 'ar' } | { kind: 'falak-expert' } | { kind: 'shadow-steps' } | { kind: 'shadow-camera' } | { kind: 'alerts-help' } | { kind: 'credits' } | { kind: 'install' }
+  | { kind: 'move-out' } | { kind: 'move-in'; code?: string } | { kind: 'tracker' } | { kind: 'log-prayer'; prayer: Prayer; t: number } | { kind: 'log-catchup' } | { kind: 'tracker-day'; key: string } | { kind: 'sunnah'; prayer: Prayer; t: number } | { kind: 'ramadan' } | { kind: 'wakeup'; prayer?: Prayer | 'friday'; view?: 'check' }
   | { kind: 'guide' } | { kind: 'feedback'; about?: 'kind' | 'idea' | 'time' | 'broke' } | { kind: 'review' } | { kind: 'suggest-room'; near?: Coordinates }
 
 let current: SheetKind | null = null

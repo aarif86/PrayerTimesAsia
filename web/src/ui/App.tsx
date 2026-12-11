@@ -13,13 +13,14 @@ import { TabMasjid } from './icons'
 import { Clock, SlidersHorizontal, Sun } from 'lucide-preact'
 import { LivingSky } from './LivingSky'
 import { takeMoveFromLink } from './moveLink'
+import { FlightSheet } from './Flight'
 import { AlertsHelpSheet, CalendarSheet, CreditsSheet, InstallSheet, JourneySheet, MakersSheet, PlacesSheet, SanadSheet } from './Sheets'
 import { SKY, skyAt } from './sky'
-import { TodayScreen } from './Today'
+import { countdown, TodayScreen } from './Today'
 import { RamadanSheet } from './Ramadan'
 import { VERSION } from './version'
 import { WakeUpSheet } from './WakeUp'
-import { tr } from '../core/appWords'
+import { isRightToLeft, tr } from '../core/appWords'
 
 const MasjidScreen = lazy(() => import('./Masjid'))
 // Screens and sheets the first screen never shows load when first opened (and are kept offline like the rest).
@@ -32,6 +33,8 @@ const FalakExpertSheet = later(() => import('./Falak').then((m) => m.FalakExpert
 const ShadowStepsSheet = later(() => import('./FalakShadow').then((m) => m.ShadowStepsSheet))
 const ShadowCamera = later(() => import('./FalakShadow').then((m) => m.ShadowCamera))
 const TrackerSheet = later(() => import('./Tracker').then((m) => m.TrackerSheet))
+const TrackerDaySheet = later(() => import('./Tracker').then((m) => m.TrackerDaySheet))
+const NiatSheet = later(() => import('./Niat').then((m) => m.NiatSheet))
 const LogPrayerSheet = later(() => import('./LogSheets').then((m) => m.LogPrayerSheet))
 const CatchUpSheet = later(() => import('./LogSheets').then((m) => m.CatchUpSheet))
 const MasjidLinkSheet = later(() => import('./MyMasjid').then((m) => m.MasjidLinkSheet))
@@ -112,10 +115,11 @@ export function App() {
     document.documentElement.toggleAttribute('data-large-text', s.prefs.largeText)
     document.documentElement.dataset.menu = s.prefs.menuSide
     document.documentElement.dataset.look = s.prefs.todayStyle
-    document.documentElement.lang = s.appLang
+    document.documentElement.lang = s.appWordsLang
+    document.documentElement.dir = isRightToLeft(s.appWordsLang) ? 'rtl' : 'ltr'
     const meta = document.querySelector('meta[name="theme-color"]')
     meta?.setAttribute('content', bands ? (scheme === 'light' ? '#F2F0EB' : '#232326') : scheme === 'light' ? '#e9ecf6' : '#0b0f2a')
-  }, [scheme, bands, s.prefs.todayStyle, s.prefs.largeText, s.prefs.menuSide, s.appLang])
+  }, [scheme, bands, s.prefs.todayStyle, s.prefs.largeText, s.prefs.menuSide, s.appWordsLang])
 
   useEffect(() => {
     const moved = takeMoveFromLink()
@@ -172,7 +176,7 @@ export function App() {
       <>
         <LivingSky colors={SKY.dawn} scheme="dark" soft={false} />
         <Onboarding />
-        {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} />}
+        {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} back={sheet.back} />}
         {sheet?.kind === 'move-in' && <MoveInSheet code={sheet.code} />}
       </>
     )
@@ -187,6 +191,7 @@ export function App() {
         <main class={`screen tab-${s.tab}`} id="main">
           {/* Prayer and Masjid place the home button in their own top bars. */}
           {s.tab !== 'today' && s.tab !== 'masjid' && <SiteHomeButton class="corner" />}
+          {s.tab !== 'today' && <NowPill />}
           {s.tab === 'today' && <TodayScreen />}
           {s.tab === 'qibla' && <QiblaScreen />}
           {s.tab === 'falak' && <FalakScreen />}
@@ -216,14 +221,17 @@ export function App() {
           {s.prefs.menuSide === 'right' ? <ChevronsLeft size={18} /> : <ChevronsRight size={18} />}
         </button>
       </nav>
-      {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} />}
+      {sheet?.kind === 'places' && <PlacesSheet forHome={sheet.forHome} back={sheet.back} forFlight={sheet.forFlight} />}
+      {sheet?.kind === 'flight' && <FlightSheet />}
       {sheet?.kind === 'sanad' && <SanadSheet day={sheet.day} />}
       {sheet?.kind === 'calendar' && <CalendarSheet />}
       {sheet?.kind === 'makers' && <MakersSheet placement={sheet.placement} />}
       {sheet?.kind === 'journey' && <JourneySheet />}
+      {sheet?.kind === 'niat' && <NiatSheet />}
       {sheet?.kind === 'tracker' && <TrackerSheet />}
       {sheet?.kind === 'log-prayer' && <LogPrayerSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'log-catchup' && <CatchUpSheet />}
+      {sheet?.kind === 'tracker-day' && <TrackerDaySheet dayKey={sheet.key} />}
       {sheet?.kind === 'sunnah' && <SunnahSheet prayer={sheet.prayer} t={sheet.t} />}
       {sheet?.kind === 'ramadan' && <RamadanSheet />}
       {sheet?.kind === 'wakeup' && <WakeUpSheet start={sheet.prayer} view={sheet.view} />}
@@ -280,5 +288,24 @@ function Feature({ icon, title, detail }: { icon: preact.ComponentChildren; titl
       <span class="onb-icon">{icon}</span>
       <div><div class="headline">{title}</div><div class="subhead" style={{ opacity: 0.85 }}>{detail}</div></div>
     </div>
+  )
+}
+
+/** The next prayer on every tab but Prayer: one quiet line, tap to go back. Off with Settings, Next prayer on other tabs. */
+function NowPill() {
+  const s = useStore()
+  const now = useNow(30_000)
+  if (!s.prefs.showNowPill) return null
+  const next = s.next(now)
+  const c = countdown(now)
+  if (!next || !c.text) return null
+  const w = s.window(now)
+  // The text already names the prayer after "until"; otherwise lead with the name ("Zohor 19m left to pray", "Zohor in 53m").
+  const lead = c.toNext ? (c.label ? '' : s.name(next.prayer, next.time)) : w ? s.name(w.prayer, w.start) : ''
+  const label = lead ? `${lead} ${c.text}` : c.text
+  return (
+    <button class="now-pill" onClick={() => { s.setTab('today'); document.getElementById('main')?.scrollTo({ top: 0 }) }} aria-label={label}>
+      <span class="now-dot" aria-hidden="true" />{lead && <b>{lead}</b>}<span>{c.text}</span>
+    </button>
   )
 }

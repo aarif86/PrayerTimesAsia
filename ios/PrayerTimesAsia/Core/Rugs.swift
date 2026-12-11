@@ -63,6 +63,108 @@ enum Rugs {
         order.isEmpty ? nil : order[index % order.count]
     }
 
+    // MARK: Fair calendar (count starts on install day)
+
+    /// Days a person can still tick or fix: today and the 2 before.
+    static let editWindowDays = 3
+
+    /// Holy-site Ramadan rugs (Makkah, Madinah, Rawdah) can be previewed now. Earning them stays off until
+    /// the owner says so. Previews, the line about the drawings and the pick UI never depend on this.
+    static let ramadanEarningEnabled = false
+
+    enum DayState: Equatable {
+        /// Before the count started. Greyed, not tappable.
+        case beforeStart
+        /// Today or one of the 2 days before: can still be ticked.
+        case open
+        /// Older than the window: ticks are kept, nothing new.
+        case closed
+        /// After today.
+        case future
+    }
+
+    /// Where a day sits in the fair calendar. Day keys are "yyyy-MM-dd", so text order is date order.
+    static func dayState(_ key: String, today: String, start: String?) -> DayState {
+        if key > today { return .future }
+        if let start, key < start { return .beforeStart }
+        let earliestOpen = CivilDay(today)?.adding(-(editWindowDays - 1)).key ?? today
+        return key >= earliestOpen ? .open : .closed
+    }
+
+    /// The day the phone's clock says, but never earlier than a day already seen: a clock set backwards cannot reopen days.
+    static func effectiveToday(clock: String, lastSeen: String?) -> String {
+        guard let seen = lastSeen, let c = CivilDay(clock), seen <= c.adding(1).key else { return clock }
+        return max(clock, seen)
+    }
+
+    /// The latest day seen, kept to stop a clock set back from reopening days. It is never more than a day ahead of the
+    /// clock, so one wrong clock cannot lock real days: a value further ahead is dropped.
+    static func nextLastSeen(clock: String, lastSeen: String?) -> String {
+        guard let seen = lastSeen, let c = CivilDay(clock) else { return clock }
+        let limit = c.adding(1).key
+        if seen > limit { return clock }
+        return max(seen, clock)
+    }
+
+    /// First day of the count: the first tick already made, or today for a new person.
+    static func startDay(existingKeys: [String], today: String) -> String {
+        existingKeys.min().map { min($0, today) } ?? today
+    }
+
+    /// One day's threads after the cap of 5 (only from `from`; earlier days keep what they wove).
+    static func cappedThreads(_ raw: Double, day: String, from: String?) -> Double {
+        if let from, day >= from { return min(Double(threadsPerDay), raw) }
+        return raw
+    }
+
+    /// Can a rest day be set on this day: inside the window, or from today on.
+    static func canSetRest(_ state: DayState) -> Bool { state == .open }
+
+    // MARK: Choosing the next rug
+
+    /// The rug woven at a position. A rug the person chose comes first; after that the usual order, skipping rugs already chosen.
+    static func rug(at index: Int, order: [RugInfo], chosen: [String], all: [RugInfo]) -> RugInfo? {
+        if index < chosen.count, let r = all.first(where: { $0.id == chosen[index] }) { return r }
+        guard !order.isEmpty else { return nil }
+        let used = Set(chosen.prefix(index))
+        // Legacy people have no choices yet: the plain order, one rug after another.
+        if chosen.isEmpty { return order[index % order.count] }
+        let rest = order.filter { !used.contains($0.id) }
+        let slot = max(0, index - chosen.count)
+        return rest.isEmpty ? order[index % order.count] : rest[slot % rest.count]
+    }
+
+    /// Rugs that can be picked next. Home country rugs are open. Finishing one home country rug opens every country.
+    /// A country with no rugs of its own has nothing to finish, so all are open.
+    static func isOpen(_ rug: RugInfo, home: String?, finished: [RugInfo], order: [RugInfo]) -> Bool {
+        let cc = (home ?? "").uppercased()
+        let homeRugs = order.filter { $0.country == cc }
+        if homeRugs.isEmpty { return true }
+        if finished.contains(where: { $0.country == cc }) { return true }
+        return rug.country == cc
+    }
+
+    /// The first `count` rugs finished, as the person wove them (chosen first, then the usual order).
+    static func finishedRugs(count: Int, order: [RugInfo], chosen: [String], all: [RugInfo]) -> [RugInfo] {
+        (0..<max(0, count)).compactMap { rug(at: $0, order: order, chosen: chosen, all: all) }
+    }
+
+    /// New choices after picking `pick` for position `index` (the rug after the finished ones). Earlier positions are frozen
+    /// as they are now, so what was already woven never changes.
+    static func choosing(_ pick: String, at index: Int, order: [RugInfo], chosen: [String], all: [RugInfo]) -> [String] {
+        var out = (0..<index).compactMap { rug(at: $0, order: order, chosen: chosen, all: all)?.id }
+        out.append(pick)
+        return out
+    }
+
+    /// A random open rug that is not finished and not the one weaving now. Nil when nothing is left.
+    static func surprise(open: [RugInfo], finished: [RugInfo], current: RugInfo?, pick: (Int) -> Int) -> RugInfo? {
+        let ids = Set(finished.map(\.id))
+        let pool = open.filter { !ids.contains($0.id) && $0.id != current?.id }
+        guard !pool.isEmpty else { return nil }
+        return pool[min(max(0, pick(pool.count)), pool.count - 1)]
+    }
+
     // MARK: Ramadan editions
     //
     // Ramadan rugs are not woven thread by thread. A user picks one to work toward, and it is

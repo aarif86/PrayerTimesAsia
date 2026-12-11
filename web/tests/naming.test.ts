@@ -69,3 +69,13 @@ describe('Calendar sanad', () => {
     expect(defaultAuthority('SG')).toBe('MUIS')
   })
 })
+
+import { namingForLanguage } from '../src/core/regions'
+describe('prayer names follow the app language', () => {
+  it('maps every app language to its names, English otherwise', () => {
+    for (const [lang, style] of [['ar', 'arabicScript'], ['ur', 'urdu'], ['bn', 'bengali'], ['tr', 'turkish'], ['fr', 'french'], ['ms', 'malay'], ['id', 'indonesian']] as const) {
+      expect(namingForLanguage(lang)).toBe(style)
+    }
+    expect(namingForLanguage('en')).toBeNull()
+  })
+})

@@ -25,7 +25,8 @@ struct TodayView: View {
             }
         }
         .sheet(isPresented: $showPlaces) { PlacesView() }
-        .sheet(isPresented: $showCalendar) { CalendarSanadView { days in withAnimation(.snappy) { dayOffset = days } } }
+        .sheet(isPresented: $showCalendar) { CalendarSanadView(dayOffset: $dayOffset) }
+        .onChange(of: showCalendar) { _, open in if open { UserDefaults.standard.set(true, forKey: "calendarHint.done") } }
         .sheet(isPresented: $showTracker) { TrackerView() }
         .asksForStarsWhenCalm()
         .task { model.checkJumuahAsk() }
@@ -58,9 +59,28 @@ struct TodayView: View {
         }
         .foregroundStyle(.primary)
         .overlay(alignment: .bottom) {
-            ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
-                .padding(.horizontal, Theme.gutter)
-                .padding(.bottom, 8)
+            VStack(spacing: 8) {
+                // One plain line only while resting. Never shown to anyone who has hidden rest days.
+                if model.trackerPaused && !model.prefs.restDaysHidden {
+                    Text(W(model.restQuietNow ? "tracker.restLineQuiet" : "tracker.restLine"))
+                        .font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.regularMaterial, in: Capsule())
+                }
+                // Once, the day rest days end. The wording needs a scholar's read before release.
+                if model.prefs.restEndedAt == model.trackerToday && !model.trackerPaused && !model.prefs.restDaysHidden {
+                    VStack(spacing: 8) {
+                        Text(W("tracker.endedTitle")).font(.headline)
+                        Text(W("tracker.endedBody")).font(.footnote).multilineTextAlignment(.center)
+                        Button(W("tracker.endedDone")) { model.prefs.restEndedAt = nil }.buttonStyle(.borderedProminent).tint(Theme.accent)
+                    }
+                    .padding(14).frame(maxWidth: .infinity)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
+            }
+            .padding(.horizontal, Theme.gutter)
+            .padding(.bottom, 8)
         }
         .overlay(alignment: .top) {
             if let styleToast {
@@ -101,26 +121,33 @@ struct TodayView: View {
     @ViewBuilder
     private func page(now: Date, day: PrayerDay, shown: PrayerDay,
                       current: (prayer: Prayer, time: Date)?, next: (prayer: Prayer, time: Date)?, fill: Bool) -> some View {
-        VStack(alignment: .leading, spacing: fill ? 12 : 12) {
+        // Every row is wrapped in AnyView on purpose (same reason as header). Together the rows made a
+        // very deep SwiftUI type; looking it up when the Prayer screen opened ran out of the iPhone's
+        // 1 MB main thread stack and closed the app (build 30, and again build 78). The Simulator has a
+        // bigger stack, so CI never sees it.
+        VStack(alignment: .leading, spacing: 12) {
             header(now: now, day: day, shown: shown, current: current, next: next)
-            if model.showAlertsPrompt { alertsPrompt }
-            prayerHadith(next)
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
-            WrongPlaceLines()
-            if dayOffset == 0 { TodayNotes(now: now) }
-            PrayerList(day: shown, now: now,
-                       current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
-                       next: dayOffset == 0 ? next : nil,
-                       showMore: showMore, fill: fill)
-                .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
-                .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
-                    guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
-                    withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
-                })
-            showMoreButton
-            if dayOffset == 0 { ReviewLine(now: now) }
+            if model.currentPrayerCard == .alerts { AnyView(alertsPrompt) }
+            AnyView(prayerHadith(next))
+            if model.currentPrayerCard == .arrival { AnyView(ArrivalCard()) }
+            AnyView(WrongPlaceLines())
+            if dayOffset == 0 { AnyView(TodayNotes(now: now)) }
+            AnyView(
+                PrayerList(day: shown, now: now,
+                           current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
+                           next: dayOffset == 0 ? next : nil,
+                           showMore: showMore, fill: fill)
+                    .frame(maxHeight: fill ? .infinity : nil, alignment: .top)
+                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                        guard abs(v.translation.width) > abs(v.translation.height) * 2 else { return }
+                        withAnimation(.snappy) { dayOffset += v.translation.width < 0 ? 1 : -1 }
+                    })
+            )
+            AnyView(showMoreButton)
+            if dayOffset == 0 { AnyView(ReviewLine(now: now)) }
+            AnyView(TellUsLine(kind: .time))
             if model.prefs.showOffers && showMore {
-                CommunityCardSlot(now: now, next: next)
+                AnyView(CommunityCardSlot(now: now, next: next))
             }
         }
         .padding(.horizontal, Theme.gutter)
@@ -256,9 +283,11 @@ struct TodayView: View {
                     }
                     .font(.caption).foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).frame(width: 22, height: 40).opacity(0.6)
             }
@@ -272,8 +301,8 @@ struct TodayView: View {
                       current: (prayer: Prayer, time: Date)?, next: (prayer: Prayer, time: Date)?, fill: Bool) -> some View {
         VStack(spacing: fill ? 14 : 12) {
             topBar(now)
-            if model.showAlertsPrompt { alertsPrompt }
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             dateHeader(shown)
@@ -288,6 +317,7 @@ struct TodayView: View {
             dayRow(shown)
             showMoreButton
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore {
                 CommunityCardSlot(now: now, next: next)
             }
@@ -395,12 +425,14 @@ struct TodayView: View {
                 }
                 .font(.subheadline).foregroundStyle(.secondary)
             }
+            .calendarDatePill(dayOffset == 0)
             .lineLimit(1).minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
     }
 
     /// The dial's centre: the prayer we are in and the time left until the next.
@@ -496,8 +528,8 @@ struct TodayView: View {
                         .foregroundStyle(.white.opacity(0.75))
                         .contentTransition(.numericText(countsDown: true))
                 }
-                if model.showAlertsPrompt { alertsPrompt }
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
             }
@@ -530,6 +562,7 @@ struct TodayView: View {
                     showMoreButton.fixedSize()
                 }
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore {
                     CommunityCardSlot(now: now, next: next)
                 }
@@ -556,12 +589,14 @@ struct TodayView: View {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(hijri)").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 36, height: 40)
             }
@@ -604,9 +639,9 @@ struct TodayView: View {
             // Room for the now-dot, which sits on the ring's edge.
             .padding(.bottom, 10)
             sunPlaceChip()
-            if model.showAlertsPrompt { alertsPrompt }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
             prayerHadith(next)
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -626,6 +661,7 @@ struct TodayView: View {
                 showMoreButton.fixedSize()
             }
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore {
                 CommunityCardSlot(now: now, next: next)
             }
@@ -651,9 +687,9 @@ struct TodayView: View {
                         .padding(.horizontal, -Theme.gutter)
                 }
                 sunPlaceChip()
-                if model.showAlertsPrompt { alertsPrompt }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
                 prayerHadith(next)
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if dayOffset == 0 { TodayNotes(now: now) }
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -669,6 +705,7 @@ struct TodayView: View {
                 showMoreButton
                 SourceBadge(day: shown)
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore {
                     CommunityCardSlot(now: now, next: next)
                 }
@@ -776,9 +813,11 @@ struct TodayView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
             }
             .buttonStyle(.plain)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Spacer()
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 40, height: 40).opacity(0.6)
@@ -991,7 +1030,7 @@ struct TodayView: View {
         HStack(spacing: 10) {
             Image(systemName: "bell.badge.fill").foregroundStyle(Theme.accentText).accessibilityHidden(true)
             Text(W("today.alertPrompt")).font(.subheadline.weight(.semibold))
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.85)
+                .lineLimit(typeSize.isAccessibilitySize || typeSize >= .xLarge || model.prefs.largeText ? nil : 2).minimumScaleFactor(0.85)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             Button(W("common.turnOn")) {
@@ -1157,9 +1196,10 @@ private struct PrayerList: View {
                         .accessibilityLabel(W("phone.a11y.gives", ["a": name, "b": model.formatted(other)]))
                 }
             }
-            .layoutPriority(-1)
+            // The name keeps its room at the biggest text size (it showed as "..."); the time and bells keep theirs too.
             Spacer(minLength: 6)
             TimeText(parts: model.timeParts(time), size: 27)
+                .layoutPriority(1)
             // All five on Notify: no repeating bells, one line under the list says so.
             if prayer.isObligatory && model.allFiveOnAndAllowed {
                 Color.clear.frame(width: 30, height: 34).accessibilityHidden(true)
@@ -1481,6 +1521,7 @@ private struct TodayNotes: View {
         SourceAwayNote()
         SelangorNote(now: now)
         SeasonCard(now: now)
+        MoonInviteCard(now: now)
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
         if model.prefs.littleSurprises {
             if model.showJumuahLine(now) { quiet(W("today.jumuahLine")) }
@@ -1499,7 +1540,7 @@ private struct TourTip: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.tourTipDue {
+        if model.currentPrayerCard == .tour {
             GlassCard {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "lightbulb.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
@@ -1820,9 +1861,9 @@ extension TodayView {
                 VStack(spacing: 10) {
                     v12TopBar(now)
                     AnyView(v12Hero(now: now, day: day, current: current, next: next))
-                    if model.showAlertsPrompt { alertsPrompt }
+                    if model.currentPrayerCard == .alerts { alertsPrompt }
                     prayerHadith(next)
-                    if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                    if model.currentPrayerCard == .arrival { ArrivalCard() }
                     if dayOffset == 0 { TodayNotes(now: now) }
                     if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 }
@@ -1848,6 +1889,7 @@ extension TodayView {
                             .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
                                 .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
                         if dayOffset == 0 { ReviewLine(now: now) }
+                        TellUsLine(kind: .time)
                         if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
                     }
                 }
@@ -1877,9 +1919,9 @@ extension TodayView {
         VStack(spacing: 10) {
             v12TopBar(now)
             AnyView(v12Hero(now: now, day: day, current: current, next: next))
-            if model.showAlertsPrompt { alertsPrompt }
+            if model.currentPrayerCard == .alerts { alertsPrompt }
             if lookStyle != .simple { prayerHadith(next) }
-            if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+            if model.currentPrayerCard == .arrival { ArrivalCard() }
             WrongPlaceLines()
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
@@ -1892,6 +1934,7 @@ extension TodayView {
                 .frame(maxHeight: fill && lookStyle == .simple ? .infinity : nil, alignment: .top)
             if lookStyle != .simple { V12SourceLine(day: shown, look: lookStyle).frame(maxWidth: .infinity) }
             if dayOffset == 0 { ReviewLine(now: now) }
+            TellUsLine(kind: .time)
             if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
             if fill && lookStyle != .simple { Spacer(minLength: 0) }
         }
@@ -2140,12 +2183,14 @@ extension TodayView {
                     }
                     .font(vf(14)).foregroundStyle(pal.tx2)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .lineLimit(1).minimumScaleFactor(0.75)
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
             }
             .accessibilityElement(children: .combine)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 20, weight: .medium))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -2170,8 +2215,8 @@ extension TodayView {
                         .lineLimit(2).minimumScaleFactor(0.7)
                         .padding(.top, 2)
                 }
-                if model.showAlertsPrompt { alertsPrompt }
-                if !model.prefs.arrivalBannerDismissed { ArrivalCard() }
+                if model.currentPrayerCard == .alerts { alertsPrompt }
+                if model.currentPrayerCard == .arrival { ArrivalCard() }
                 WrongPlaceLines()
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }
@@ -2211,6 +2256,7 @@ extension TodayView {
                     V12MoreLink(showMore: $showMore, look: .bands).fixedSize()
                 }
                 if dayOffset == 0 { ReviewLine(now: now) }
+                TellUsLine(kind: .time)
                 if model.prefs.showOffers && showMore { CommunityCardSlot(now: now, next: next) }
                 V12AllFiveLine(look: .bands)
                 Text(W("bands.credit"))
@@ -2240,14 +2286,16 @@ extension TodayView {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(model.hijriLabel(date))").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .font(vf(15))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -2639,6 +2687,7 @@ private struct V12List: View {
                     Text(prayer.name(model.naming, isFriday: model.isFriday(time)))
                         .font(vf(simple ? 23 : 19, lit ? .bold : .medium))
                         .lineLimit(1).minimumScaleFactor(0.8)
+                        .layoutPriority(1)
                     if let local = model.localName(prayer, at: time) {
                         Text(local).font(vf(13, .medium)).foregroundStyle(pal.tx2)
                             .lineLimit(1).layoutPriority(-1)
@@ -2656,7 +2705,7 @@ private struct V12List: View {
                         Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
                             .font(vf(simple ? 15 : 13, .semibold)).monospacedDigit()
                             .foregroundStyle(pal.accent)
-                            .lineLimit(1).fixedSize()
+                            .lineLimit(1).minimumScaleFactor(0.6)
                     }
                 }
                 if let jamaah = day.jamaah[prayer] {
@@ -2920,6 +2969,7 @@ private struct V12Band: View {
         return HStack(alignment: .center, spacing: 4) {
             HStack(alignment: .center, spacing: 8) {
                 Text(prayer.name(model.naming, isFriday: model.isFriday(time))).font(vf(26, .bold))
+                    .layoutPriority(1)
                 if let local = model.localName(prayer, at: time) {
                     Text(local).font(vf(12, .semibold)).opacity(0.8)
                 }
@@ -2936,7 +2986,7 @@ private struct V12Band: View {
                 }
                 if let next {
                     Text(W("today.in", ["time": TodayView.short(next.time.timeIntervalSince(now))]))
-                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).fixedSize()
+                        .font(vf(15, .semibold)).monospacedDigit().opacity(0.9).minimumScaleFactor(0.6)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.75)
@@ -2996,7 +3046,7 @@ private struct V12BlessedBand: View {
 private extension View {
     /// The warm Iftar glow around the dial. Still, so it needs no reduce-motion handling.
     func iftarGlow(_ on: Bool) -> some View {
-        self.saturation(on ? 1.3 : 1).shadow(color: Color.orange.opacity(on ? 0.5 : 0), radius: 18)
+        self.saturation(on ? 1.3 : 1).shadow(color: Theme.sunArc.opacity(on ? 0.5 : 0), radius: 18)
     }
 }
 

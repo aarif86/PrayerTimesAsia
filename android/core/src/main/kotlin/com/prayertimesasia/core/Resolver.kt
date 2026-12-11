@@ -78,14 +78,15 @@ class Resolver(
 
     fun daysHere(now: Instant): Int {
         val arrived = prefs.arrivedAt ?: return 0
-        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone), now.atZone(systemZone)).toInt())
+        // Calendar days, so the day you arrive is day 0 and does not count.
+        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone).toLocalDate(), now.atZone(systemZone).toLocalDate()).toInt())
     }
 
     /** Null until home is set and confirmed, so a guessed home never says "traveller" or "home" by mistake. */
     fun musafirStatus(now: Instant): Musafir.Status? {
         val place = activePlace ?: return null
         if (!prefs.homeConfirmed) return null
-        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules)
+        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules, prefs.stayLonger)
     }
 
     /** The official table that applies here (MUIS / JAKIM / Kemenag), if any. */
@@ -196,9 +197,37 @@ class Resolver(
     /** A time of day given as minutes past midnight, "11:00 PM" or "23:00". */
     fun clock(minutes: Int): String {
         val h = (minutes / 60) % 24
-        val m = "%02d".format(minutes % 60)
-        if (prefs.use24Hour) return "%02d:%s".format(h, m)
+        val m = fmt("%02d", minutes % 60)
+        if (prefs.use24Hour) return fmt("%02d:%s", h, m)
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
+    }
+
+    /** The traveller concession (shorten and join) can still hold at this time. */
+    fun concessionHolds(time: Instant, now: Instant): Boolean {
+        if (!prefs.musafirEnabled || prefs.stayLonger) return false
+        if (musafirStatus(now)?.isTraveller != true) return false
+        val arrived = prefs.arrivedAt ?: return false
+        val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(zone).toLocalDate(), musafirRules)
+        return time.isBefore(last.plusDays(1).atStartOfDay(zone).toInstant())
+    }
+
+    /** The join choice for this prayer at this time, only while the traveller concession can hold (Shafi'i, not Hanafi). */
+    fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinKind? {
+        if (prefs.joinChoice == JoinChoice.NONE || asrSchool == AsrSchool.HANAFI || !concessionHolds(time, now)) return null
+        return Musafir.joinPlan(prayer, prefs.joinChoice, isFriday(time), isRamadanDay(time))
+    }
+
+    /** The short traveller line on a Zohor, Asar or Isyak alert. Not chosen yet: it also asks how they join. */
+    fun travellerAlertLine(prayer: Prayer, time: Instant, now: Instant): String? {
+        if (!concessionHolds(time, now)) return null
+        val joins = asrSchool != AsrSchool.HANAFI
+        val line = when (prayer) {
+            Prayer.DHUHR -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.ASR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ISHA -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.MAGHRIB.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ASR -> if (joins) NotifyWords.line(appLang, "notify.travAsrJoined", "name" to Prayer.DHUHR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            else -> return null
+        }
+        return if (prefs.joinChoice == JoinChoice.NONE && joins) line + " " + NotifyWords.line(appLang, "notify.joinChoose") else line
     }
 
     fun isFriday(instant: Instant): Boolean = instant.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
@@ -267,19 +296,44 @@ class Resolver(
     /** Was this prayer made up (qada) rather than prayed on time. */
     fun isMadeUp(prayer: Prayer, on: Instant): Boolean = prefs.madeUpLog[dayKey(on)]?.contains(prayer) ?: false
 
-    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. */
+    /** Every thread woven into prayer rugs so far: one per prayer ticked, five for a rest day, half a thread per sunnah. A day weaves 5 at most from the fair day. */
     fun rugThreads(now: Instant): Int {
         val today = dayKey(now)
         val days = HashSet<String>(prefs.prayedLog.keys)
         days += prefs.excusedDays
+        days += prefs.madeUpToday.keys
         prefs.trackerPausedSince?.takeIf { it <= today }?.let { days += trackerDays(it, today) }
-        var total = prefs.rugArchived
-        for (k in days) { val (n, ex) = trackerDay(k, today); total += Rugs.dayThreads(n, ex) }
+        val perDay = HashMap<String, Double>()
+        for (k in days) {
+            val (n, ex) = trackerDay(k, today)
+            perDay[k] = Rugs.dayThreads(n + if (ex) 0 else (prefs.madeUpToday[k] ?: 0), ex).toDouble()
+        }
         // Half a thread per sunnah (doubled in Ramadan). Whole threads only show on the rug, as on the web.
-        var half = prefs.sunnahArchived
-        for ((k, ids) in prefs.sunnahLog) half += Sunnah.dayThreads(ids.size, isRamadanKey(k))
-        return total + half.toInt()
+        for ((k, ids) in prefs.sunnahLog) perDay[k] = (perDay[k] ?: 0.0) + Sunnah.dayThreads(ids.size, isRamadanKey(k))
+        var total = prefs.rugArchived.toDouble() + prefs.sunnahArchived
+        for ((k, v) in perDay) total += Rugs.cappedThreads(v, k, prefs.fairFrom)
+        return total.toInt()
     }
+
+    // Fair calendar
+
+    /** Today for the tracker: the clock's day, never earlier than a day already seen. */
+    fun trackerToday(now: Instant): String = Rugs.effectiveToday(dayKey(now), prefs.trackerLastSeen)
+
+    /** Where a day sits: before the count, open (today and the 2 before), closed, or in the future. */
+    fun fairState(key: String, now: Instant): Rugs.DayState {
+        val today = trackerToday(now)
+        return Rugs.dayState(key, today, prefs.trackerStart?.let { minOf(it, today) })
+    }
+
+    // Choosing the next rug
+
+    fun rugOrder(): List<Rugs.Rug> = Rugs.order(prefs.home?.countryCode ?: activePlace?.countryCode)
+
+    fun rugAt(index: Int): Rugs.Rug? = Rugs.atChosen(index, rugOrder(), prefs.rugChosen)
+
+    fun finishedRugs(now: Instant): List<Rugs.Rug> =
+        (0 until Rugs.progress(rugThreads(now)).finished.coerceAtMost(500)).mapNotNull { rugAt(it) }
 
     fun isSunnahDone(id: Sunnah.Id, on: Instant): Boolean = prefs.sunnahLog[dayKey(on)]?.contains(id.key) ?: false
 
@@ -401,6 +455,15 @@ class Resolver(
 
     fun isRamadanDay(instant: Instant): Boolean = hijriOf(instant).month == 9
 
+    /** Ramadan on this day, and the user's authority has announced it (or published its calendar for it). The fun Ramadan lines wait for this. */
+    fun isRamadanConfirmed(instant: Instant): Boolean {
+        if (!isRamadanDay(instant)) return false
+        if (isSeasonPreview) return true
+        val g = civil(instant)
+        if (Season.publishedHijri(g, monthStarts, communityAuthority)?.month == 9) return true
+        return Season.authorityDate(announcements, communityAuthority, HijriEvent.RAMADAN, hijriOf(g).year)?.second == true
+    }
+
     fun season(at: Instant): Season.Info {
         val h = hijriOf(at)
         var next: Season.NextStart? = null
@@ -419,6 +482,16 @@ class Resolver(
     fun imsak(day: PrayerDay): Instant = day.fajrAsCalculated.minusSeconds(600)
 
     enum class FastingKind { IMSAK, BERBUKA }
+
+    /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+    enum class FastingStep { SAHUR, FASTING, IFTAR }
+
+    fun fastingStep(now: Instant): FastingStep? {
+        val today = day(now) ?: return null
+        if (!isRamadanDay(now)) return null
+        if (now < imsak(today)) return FastingStep.SAHUR
+        return if (now < today.time(Prayer.MAGHRIB)) FastingStep.FASTING else FastingStep.IFTAR
+    }
 
     /** In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it, then tomorrow's Imsak. */
     fun fastingMoment(now: Instant): Pair<FastingKind, Instant>? {

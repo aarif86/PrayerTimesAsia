@@ -25,6 +25,11 @@ class PrefsStore(private val context: Context) {
         sp.edit().putString(LAST_GPS_KEY, CoreJson.encodeToString(Place.serializer(), place)).apply()
     }
 
+    /** Clear my data: forgets the last GPS place too. The preferences themselves are reset by the app state. */
+    fun clearExtras() {
+        sp.edit().remove(LAST_GPS_KEY).apply()
+    }
+
     companion object {
         private const val KEY = "preferences.v1"
         private const val LAST_GPS_KEY = "lastGpsPlace.v1"
