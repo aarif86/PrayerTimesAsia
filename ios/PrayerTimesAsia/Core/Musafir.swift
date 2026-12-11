@@ -29,16 +29,20 @@ enum Musafir {
     }
 
     /// `daysHere` counts full days since arriving at the current destination.
-    static func status(home: Coordinates?, current: Coordinates, daysHere: Int, rules: Rules) -> Status? {
+    /// Day 0 is the day you arrive and does not count. Days 1 to `maxStayDays` are the full days
+    /// of the stay. The day you leave does not count either, so the concession still holds on
+    /// day `maxStayDays + 1` (5 calendar days in all in the Shafi'i school). `stayLonger` is the
+    /// traveller saying they will stay longer than that, which ends the concession at once.
+    static func status(home: Coordinates?, current: Coordinates, daysHere: Int, rules: Rules, stayLonger: Bool = false) -> Status? {
         guard let home else { return nil }
         let km = Geo.distanceKm(home, current)
         if km < 2 { return .home }
         if km < rules.thresholdKm { return .nearby(distanceKm: km) }
-        if daysHere > rules.maxStayDays { return .settled(distanceKm: km, days: daysHere) }
+        if stayLonger || daysHere > rules.maxStayDays + 1 { return .settled(distanceKm: km, days: daysHere) }
         return .traveller(distanceKm: km)
     }
 
-    static func guidance(for status: Status, rules: Rules, naming: NamingStyle) -> (title: String, body: String) {
+    static func guidance(for status: Status, rules: Rules, naming: NamingStyle, stayLonger: Bool = false) -> (title: String, body: String) {
         switch status {
         case .home:
             return (W("journey.homeTitle"), W("journey.homeBody", ["km": Int(rules.thresholdKm)]))
@@ -53,6 +57,7 @@ enum Musafir {
             return (W("phone.journey.youAreMusafir"),
                     W("phone.journey.hanafiNote"))
         case .settled(_, let days):
+            if stayLonger { return (W("journey.settledTitle"), W("journey.settledChosen", ["max": rules.maxStayDays])) }
             return (W("journey.settledTitle"),
                     W("journey.settledBody", ["n": days, "max": rules.maxStayDays]))
         }
@@ -90,6 +95,34 @@ enum Musafir {
             PlanRow(prayer: .maghrib, name: n[.maghrib]!, rakaat: W("phone.journey.rakaat3"), change: W("journey.noChange"), join: join(.maghrib)),
             PlanRow(prayer: .isha, name: n[.isha]!, rakaat: W("phone.journey.rakaat2"), change: W("journey.shortened"), join: join(.isha)),
         ]
+    }
+
+    /// "Arrival day", "Day 2 of 3" or "Leaving day", for the day count shown on the page.
+    static func dayLine(daysHere: Int, rules: Rules, place: String) -> String {
+        if daysHere <= 0 { return W("journey.arrivalDayIn", ["place": place]) }
+        if daysHere > rules.maxStayDays { return W("journey.leavingDayIn", ["place": place]) }
+        return W("journey.dayOfIn", ["n": daysHere, "max": rules.maxStayDays, "place": place])
+    }
+
+    /// The last day the concession can hold: the day after the last full day, when you may be leaving.
+    static func lastDay(arrivedAt: Date, rules: Rules) -> Date? {
+        let cal = Calendar.current
+        return cal.date(byAdding: .day, value: rules.maxStayDays + 1, to: cal.startOfDay(for: arrivedAt))
+    }
+
+    /// One short line added to a Zohor, Asar or Isyak alert while someone is a traveller.
+    /// Subuh and Maghrib keep their usual alert.
+    static func alertLine(for prayer: Prayer, rules: Rules, naming: NamingStyle) -> String? {
+        let n = (naming.isRightToLeft ? NamingStyle.international : naming).names
+        switch prayer {
+        case .dhuhr:
+            return rules.allowsJamak ? W("journey.alertShortenJoin", ["name": n[.asr]!]) : W("journey.alertShorten")
+        case .isha:
+            return rules.allowsJamak ? W("journey.alertShortenJoin", ["name": n[.maghrib]!]) : W("journey.alertShorten")
+        case .asr:
+            return rules.allowsJamak ? W("journey.alertAsrJoined", ["name": n[.dhuhr]!]) : W("journey.alertShorten")
+        default: return nil
+        }
     }
 
     /// Plain words on how the chosen travel distance decides the result,

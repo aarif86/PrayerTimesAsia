@@ -37,6 +37,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Remove
@@ -61,6 +62,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -149,13 +151,24 @@ fun SettingsScreen(
     openReview: () -> Unit = {},
     openNote: () -> Unit = {},
     openProblem: () -> Unit = {},
+    openTime: () -> Unit = {},
     openTimeNote: () -> Unit = {},
 ) {
     // Apple style: a short main page of rows that show the current choice, and every
     // detail one tap deeper. Same groups as iOS SettingsView.swift and web ui/Settings.tsx.
     // The page behind (Living Sky, or the flat Bands and Gold page) comes from the root.
     var page by rememberSaveable { mutableStateOf<String?>(null) }
-    BackHandler(enabled = page != null) { page = if (page == "accuracy") "times" else null }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    BackHandler(enabled = page == null && searching) { searching = false; query = "" }
+    BackHandler(enabled = page != null) {
+        page = when (page) {
+            "accuracy" -> "times"
+            "helpfixReport" -> "noteProblem"
+            "helpfixStored" -> "privacy"
+            else -> null
+        }
+    }
     val settingsWord = tr(R.string.settings_title)
     CompositionLocalProvider(LocalLookForm provides true) {
         Box(Modifier.fillMaxSize()) {
@@ -171,14 +184,21 @@ fun SettingsScreen(
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
                 "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
-                "privacy" -> SettingsPage(tr(R.string.settings_privacy), settingsWord, { page = null }) { PrivacyPage(state) }
-                "help" -> SettingsPage(tr(R.string.settings_help), settingsWord, { page = null }) { HelpPage(state, openGuide) }
-                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = null }) { ProblemReportPage(state) }
-                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = null }) { StoredDataPage(state) }
+                "privacy" -> SettingsPage(tr(R.string.settings_privacyStored), settingsWord, { page = null }) { PrivacyPage(state) { page = "helpfixStored" } }
+                "help" -> SettingsPage(tr(R.string.settings_helpQuestions), settingsWord, { page = null }) { HelpPage(state, openGuide) }
+                "noteProblem" -> SettingsPage(tr(R.string.settings_sendNoteProblem), settingsWord, { page = null }) {
+                    NoteProblemPage(openTime, openProblem, openNote) { page = "helpfixReport" }
+                }
+                "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = "noteProblem" }) { ProblemReportPage(state) }
+                "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
-                "ownAzan" -> SettingsPage("Your own azan", settingsWord, { page = null }) { OwnAzanPage(state) }
-                else -> SettingsMain(state, listState, { page = it }, openReview, openNote, openProblem)
+                else -> if (searching) {
+                    SettingsSearch(state, query, { query = it }, { searching = false; query = "" },
+                        go = { page = it }, openPlaces = openPlaces)
+                } else {
+                    SettingsMain(state, listState, { page = it }, openReview, onSearch = { searching = true })
+                }
             }
         }
     }
@@ -224,7 +244,7 @@ private fun LookStrip(state: AppState) {
         // Big text: stack the title above the switch, so neither is squeezed or cut.
         val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
         val title: @Composable (Modifier) -> Unit = { m ->
-            Text(tr(R.string.settings_lookFeel), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
+            Text(tr(R.string.settings_groupThemes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = look.c.tx2,
                 modifier = m.semantics { heading() })
         }
         val switch: @Composable (Modifier) -> Unit = { m ->
@@ -275,7 +295,7 @@ private fun LookStrip(state: AppState) {
 private val versionText get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 @Composable
-private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, openNote: () -> Unit, openProblem: () -> Unit) {
+private fun SettingsMain(state: AppState, listState: LazyListState, go: (String) -> Unit, openReview: () -> Unit, onSearch: () -> Unit = {}) {
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
@@ -294,53 +314,62 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 Text(tr(R.string.settings_title), style = display(if (look.simple) 38.sp else 34.sp, FontWeight.Bold), color = look.c.tx,
                     modifier = Modifier.padding(start = Dims.gutter, top = 24.dp, bottom = 4.dp).semantics { heading() })
             }
+            item {
+                // The search bar sits under the title. Tapping it opens the full search.
+                Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 8.dp).heightIn(min = 48.dp)
+                    .clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape).background(look.c.tint)
+                    .clickable(onClickLabel = tr(R.string.search_settings), onClick = onSearch).padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Filled.Search, null, Modifier.size(22.dp), tint = look.c.tx2)
+                    Text(tr(R.string.search_settings), fontSize = 17.sp, color = look.c.tx2)
+                }
+            }
             item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer)) {
                     NavRow(tr(R.string.settings_location), "map-pin", bandIcon(1, 0), r.activePlace?.name ?: tr(R.string.settings_notSet)) { go("location") }
                     NavRow(tr(R.string.settings_prayerTimes), "clock", bandIcon(1, 1), r.method.shortName) { go("times") }
                     NavRow(tr(R.string.settings_alertsAlarms), "alarm-clock", bandIcon(1, 2), alerts) { state.openAlerts() }
-                    NavRow("Your own azan", "music", bandIcon(1, 3),
-                        if (com.prayertimesasia.app.alarms.OwnAzan.isSet(context)) tr(R.string.common_on) else tr(R.string.common_off)) { go("ownAzan") }
+                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(1, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupTextLang), tr(R.string.settings_footTextLang)) {
                     NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
                     NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupWorship), tr(R.string.settings_footWorship)) {
                     NavRow(tr(R.string.settings_ramadan), "moon-star", bandIcon(3, 0),
-                        if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) { go("ramadan") }
+                        if (p.seasonPreview == SeasonPreview.OFF) tr(R.string.settings_ramadanStarts) else tr(R.string.settings_pretendOn)) {
+                        // One door, not two: the row opens the Ramadan page itself. The extra page only exists
+                        // for test builds, which have the pretend date switch.
+                        if (BuildConfig.DEBUG || TesterUnlock.on || p.seasonPreview != SeasonPreview.OFF) go("ramadan") else state.showRamadan = true
+                    }
                     NavRow(tr(R.string.settings_trackerOn), "circle-check", bandIcon(3, 1), onOff(p.trackerEnabled)) { go("tracker") }
                     NavRow(tr(R.string.settings_hadith), "book-open", bandIcon(3, 2), onOff(p.showHadith || p.hadithInAlerts)) { go("hadith") }
-                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(3, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
-                Section(null) {
+                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
-                    NavRow(tr(R.string.settings_privacy), "hand", bandIcon(4, 1)) { go("privacy") }
-                    NavRow(tr(R.string.settings_help), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_privacyStored), "hand", bandIcon(4, 1)) { go("privacy") }
                 }
             }
             item {
-                Section(tr(R.string.settings_helpFix), tr(R.string.helpfix_footer)) {
-                    NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3)) { go("helpfixReport") }
-                    NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4)) { go("helpfixStored") }
-                    NavRow(tr(R.string.settings_reportProblem), "mail", bandIcon(4, 5), onClick = openProblem)
+                Section(tr(R.string.settings_help), tr(R.string.helpfix_footer)) {
+                    NavRow(tr(R.string.settings_helpQuestions), "circle-question-mark", bandIcon(4, 2)) { go("help") }
+                    NavRow(tr(R.string.settings_sendNoteProblem), "mail", bandIcon(4, 5)) { go("noteProblem") }
                 }
             }
             item {
                 val shareText = tr(R.string.settings_shareText)
-                Section(null) {
+                Section(tr(R.string.settings_groupShareAbout)) {
                     NavRow(tr(R.string.settings_share), "share-2", bandIcon(5, 0)) { shareApp(context, shareText) }
                     NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 1), onClick = openReview)
-                    NavRow(tr(R.string.settings_sendUsNote), "mail", bandIcon(5, 2), onClick = openNote)
                     NavRow(PICKS_NAME, "gift", bandIcon(5, 3), onOff(p.showOffers)) { go("picks") }
                     NavRow(tr(R.string.settings_aboutCredits), "info", bandIcon(5, 4)) { go("about") }
                 }
@@ -467,9 +496,28 @@ private fun LocationPage(state: AppState, openPlaces: () -> Unit) {
     Section(null, tr(R.string.settings_placeFoot)) {
         ValueRow(tr(R.string.settings_place), state.resolver.activePlace?.name ?: tr(R.string.settings_notSet), onClick = openPlaces, chevron = true)
     }
-    Section(tr(R.string.settings_travel), tr(R.string.settings_travelAsk)) {
+    Section(tr(R.string.settings_travel), tr(R.string.settings_travelAsk) + (if (com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) " " + tr(R.string.travel_followRecommend) else "")) {
         SwitchRow(tr(R.string.settings_musafirMode), p.musafirEnabled, tr(R.string.settings_musafirModeSub)) { on -> state.update { it.copy(musafirEnabled = on) } }
         if (p.musafirEnabled) LinkRow(tr(R.string.settings_myJourneys), AppIcons.journey) { state.showJourney = true }
+        FollowTravelRows(state)
+    }
+}
+
+/** "Follow me when I travel", with the plain notice before the phone asks for location with the app closed.
+ *  It sits on the Location page, next to Musafir mode. Hidden while the build ships without background location. */
+@Composable
+private fun FollowTravelRows(state: AppState) {
+    if (!com.prayertimesasia.app.data.TRAVEL_FOLLOW_AVAILABLE) return
+    SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
+        // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
+        if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
+    }
+    if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
+            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.fromParts("package", context.packageName, null)))
+        }
     }
 }
 
@@ -478,8 +526,9 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
     val r = state.resolver
     val p = state.prefs
     val context = LocalContext.current
+    val uri = LocalUriHandler.current
     val source = r.officialSource
-    Section(null, "${r.sourceShort} ${tr(R.string.settings_followAuthority)}") {
+    Section(tr(R.string.settings_groupSource), "${r.sourceShort} ${tr(R.string.settings_followAuthority)}") {
         ValueRow(tr(R.string.settings_countryRules), if (r.profile.code.isEmpty()) r.profile.name else "${r.profile.flag} ${r.profile.name}")
         ValueRow(tr(R.string.settings_timesFrom), r.method.shortName)
         ValueRow(tr(R.string.settings_timetable), when {
@@ -491,7 +540,7 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
         LinkRow(tr(R.string.settings_howAccurate), null, onClick = openAccuracy)
     }
     val automatic = @Composable { name: String -> tr(R.string.common_automaticWith, "name" to name) }
-    Section(tr(R.string.settings_calculation), tr(R.string.settings_calcFootShort)) {
+    Section(tr(R.string.settings_groupWorkedOut), tr(R.string.settings_calcFootShort)) {
         val autoMethod = automatic(r.profile.method.shortName)
         val customAngles = CalculationMethod.customAngles(p.methodOverrideId)
         val customWord = tr(R.string.settings_methodCustom)
@@ -547,12 +596,6 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             onDown = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment - 1) } },
             onUp = { state.update { it.copy(hijriAdjustment = it.hijriAdjustment + 1) } })
     }
-    Section(null, tr(R.string.settings_showSunnahSub)) {
-        SwitchRow(tr(R.string.settings_showSunnah), state.prefs.showSunnah) { on -> state.update { it.copy(showSunnah = on) } }
-    }
-    Section(null) {
-        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
-    }
     Section(tr(R.string.settings_addToCalendar)) {
         val feed = source?.calendarFeed
         if (source != null && feed != null) {
@@ -568,6 +611,10 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             CalendarFile.share(context, state, listOf(Prayer.DHUHR, Prayer.ASR))
         }
     }
+    Section(tr(R.string.settings_somethingWrong)) {
+        LinkRow(tr(R.string.settings_timeWrong), LineIcons.of("clock"), onClick = openTimeNote)
+        LinkRow(tr(R.string.settings_helpVerify), null) { state.usageAction("tapVerify"); runCatching { uri.openUri(SettingsLinks.VERIFY) } }
+    }
 }
 
 @Composable
@@ -582,9 +629,15 @@ private fun AccuracyPage() {
 private fun LookPage(state: AppState) {
     val p = state.prefs
     val look = LocalLook.current
-    Section(null, tr(R.string.settings_lookTip)) {
+    Section(tr(R.string.settings_groupText)) {
         SwitchRow(tr(R.string.settings_biggerText), p.largeText, tr(R.string.settings_biggerTextSub)) { on -> state.update { it.copy(largeText = on) } }
+    }
+    Section(tr(R.string.settings_groupTime)) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
+    }
+    Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
+        SwitchRow(tr(R.string.settings_showNowPill), p.showNowPill, tr(R.string.settings_showNowPillSub)) { on -> state.update { it.copy(showNowPill = on) } }
+        SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
         }
@@ -621,19 +674,6 @@ private fun LanguagePage(state: AppState) {
 
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
-    Section(null, tr(R.string.travel_followRecommend)) {
-        SwitchRow(tr(R.string.travel_followTitle), state.prefs.followTravel, sub = tr(R.string.travel_followSub)) { on ->
-            // Google Play rule: say plainly, before the phone asks, that location is used with the app closed.
-            if (on && !state.location.hasBackgroundPermission) state.showTravelAsk = true else state.setFollowTravel(on)
-        }
-        if (state.prefs.followTravel && !(state.location.hasPermission && state.location.hasBackgroundPermission)) {
-            val context = androidx.compose.ui.platform.LocalContext.current
-            LinkRow(tr(R.string.travel_followNeedsAlways), LineIcons.of("map-pin")) {
-                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    android.net.Uri.fromParts("package", context.packageName, null)))
-            }
-        }
-    }
     Section(null, tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
     }
@@ -714,11 +754,14 @@ private fun MovePage(openMoveOut: () -> Unit, openMoveIn: () -> Unit) {
 }
 
 @Composable
-private fun PrivacyPage(state: AppState) {
+private fun PrivacyPage(state: AppState, openStored: () -> Unit) {
     val p = state.prefs
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     val notificationsOn = remember { androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
+    Section(null) {
+        NavRow(tr(R.string.helpfix_stored_title), "download", bandIcon(4, 4), onClick = openStored)
+    }
     Section(tr(R.string.settings_promise)) {
         LabelRow(LineIcons.of("hand"), tr(R.string.settings_privacy1))
         LabelRow(LineIcons.of("map-pin-off"), tr(R.string.settings_privacyPhone))
@@ -742,13 +785,23 @@ private fun PrivacyPage(state: AppState) {
     }
 }
 
+/** One door for everything that sends us a message: a problem, a problem report, or a note. */
+@Composable
+private fun NoteProblemPage(openTime: () -> Unit, openProblem: () -> Unit, openNote: () -> Unit, openReport: () -> Unit) {
+    Section(null, tr(R.string.helpfix_footer)) {
+        NavRow(tr(R.string.feedback_time), "clock", bandIcon(4, 5), onClick = openTime)
+        NavRow(tr(R.string.feedback_broke), "mail", bandIcon(4, 5), onClick = openProblem)
+        NavRow(tr(R.string.helpfix_report_title), "info", bandIcon(4, 3), onClick = openReport)
+        NavRow(tr(R.string.settings_sendUsNote), "mail", bandIcon(5, 2), onClick = openNote)
+    }
+}
+
 @Composable
 private fun HelpPage(state: AppState, openGuide: () -> Unit) {
     val uri = LocalUriHandler.current
     Section(null, tr(R.string.settings_helpFoot)) {
         LinkRow(tr(R.string.settings_showGuide), LineIcons.of("lightbulb"), onClick = openGuide)
         LinkRow(tr(R.string.settings_faq), null) { runCatching { uri.openUri(SettingsLinks.FAQ) } }
-        LinkRow(tr(R.string.settings_helpVerify), null) { state.usageAction("tapVerify"); runCatching { uri.openUri(SettingsLinks.VERIFY) } }
     }
 }
 
@@ -773,10 +826,10 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     Section(null, tr(R.string.settings_motto)) {
         LinkRow(tr(R.string.settings_sources), null, onClick = openCredits)
         LinkRow(tr(R.string.settings_whatsNew), null) { runCatching { uri.openUri(SettingsLinks.WHATS_NEW) } }
-        LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
     }
     Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
+        LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
         LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
         LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }
     }
@@ -1060,4 +1113,141 @@ private fun StoredDataPage(state: AppState) {
         },
         dismissButton = { TextButton({ ask = false }) { Text(tr(R.string.helpfix_stored_keep)) } },
     )
+}
+
+
+// MARK: Search
+
+private class SearchHit(val title: String, val page: String, val icon: String, val dest: String, val words: String)
+
+private fun fold(s: String): String =
+    java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase()
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** Settings search: a full bar with Cancel, and every setting that matches by name or by common words. */
+@Composable
+private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> Unit, onCancel: () -> Unit, go: (String) -> Unit, openPlaces: () -> Unit) {
+    val look = LocalLook.current
+    val alertsPage = tr(R.string.settings_alertsAlarms)
+    val timesPage = tr(R.string.settings_prayerTimes)
+    val lookPage = tr(R.string.settings_textTime)
+    val homePage = tr(R.string.settings_homeScreen)
+    val prayerScreen = tr(R.string.phone_settings_prayerScreenLocation)
+    val privacyPage = tr(R.string.settings_privacy)
+    val index = listOf(
+        SearchHit(alertsPage, alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur"),
+        SearchHit(tr(R.string.settings_azan), alertsPage, "alarm-clock", "alerts", "azan adhan athan sound voice tone muezzin"),
+        SearchHit(tr(R.string.phone_azan_own), alertsPage, "music", "alerts", "azan adhan own recording voice sound"),
+        SearchHit(tr(R.string.settings_location), tr(R.string.settings_location), "map-pin", "location", "place city gps auto"),
+        SearchHit(tr(R.string.journey_home), prayerScreen, "map-pin", "places", "where is my home postcode set change travel distance"),
+        SearchHit(tr(R.string.settings_musafirMode), prayerScreen, "map-pin", "places", "travel traveller shorten jamak qasar journey 81 89 km marhalah"),
+        SearchHit(timesPage, timesPage, "clock", "times", "calculation method authority jakim muis kemenag asr shafii hanafi timetable download"),
+        SearchHit(tr(R.string.settings_method), timesPage, "clock", "times", "calculation authority angles rules country"),
+        SearchHit(tr(R.string.settings_names), timesPage, "clock", "times", "subuh fajr zohor dhuhr asar isyak"),
+        SearchHit(tr(R.string.settings_hijriAdjust), timesPage, "clock", "times", "islamic calendar date moon sighting day"),
+        SearchHit(tr(R.string.settings_addToCalendar), timesPage, "clock", "times", "calendar export"),
+        SearchHit(lookPage, lookPage, "clock", "look", "look style picture theme"),
+        SearchHit(tr(R.string.settings_appearance), lookPage, "clock", "look", "dark mode light auto night theme"),
+        SearchHit(tr(R.string.settings_biggerText), lookPage, "clock", "look", "font size large readable accessibility"),
+        SearchHit(tr(R.string.settings_hour24), lookPage, "clock", "look", "time format 12 hour am pm military"),
+        SearchHit(tr(R.string.settings_language), tr(R.string.settings_language), "globe", "language", "english malay bahasa indonesia french turkish arabic urdu bengali"),
+        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown"),
+        SearchHit(tr(R.string.travel_followTitle), tr(R.string.settings_location), "map-pin", "location", "location update border johor singapore automatic city change travel"),
+        SearchHit(tr(R.string.settings_ramadan), tr(R.string.settings_ramadan), "moon-star", "ramadan", "fasting puasa sahur suhoor iftar berbuka imsak"),
+        SearchHit(tr(R.string.settings_trackerOn), tr(R.string.settings_trackerOn), "circle-check", "tracker", "tick log prayed streak ring rest days rug haid nifas"),
+        SearchHit(tr(R.string.settings_hadith), tr(R.string.settings_hadith), "book-open", "hadith", "hadith"),
+        SearchHit(tr(R.string.settings_movePhone), tr(R.string.settings_movePhone), "arrow-right-left", "move", "transfer backup restore qr export import new phone"),
+        SearchHit(privacyPage, privacyPage, "hand", "privacy", "data analytics permission"),
+        SearchHit(tr(R.string.phone_settings_shareCounts), privacyPage, "hand", "privacy", "anonymous usage counts analytics telemetry switch off"),
+        SearchHit(tr(R.string.settings_phonePermissions), privacyPage, "hand", "privacy", "location notifications allowed access"),
+        SearchHit(tr(R.string.settings_help), tr(R.string.settings_help), "circle-question-mark", "help", "faq questions answers"),
+        SearchHit(tr(R.string.settings_aboutCredits), tr(R.string.settings_aboutCredits), "info", "about", "version credits thanks terms privacy policy"),
+    )
+    val q = fold(query).trim()
+    val tokens = q.split(" ").filter { it.isNotEmpty() }
+    val seen = HashSet<String>()
+    val results = if (tokens.isEmpty()) emptyList() else index.mapNotNull { h ->
+        val name = fold(h.title)
+        val words = fold(h.words + " " + h.page)
+        var score = 0
+        for (t in tokens) {
+            score += when {
+                name.startsWith(t) -> 6
+                name.contains(" $t") -> 5
+                name.contains(t) -> 4
+                words.split(" ").any { it.startsWith(t) } -> 2
+                words.contains(t) -> 1
+                else -> return@mapNotNull null
+            }
+        }
+        if (!seen.add(name + h.page)) null else score to h
+    }.sortedByDescending { it.first }.map { it.second }
+    val suggestions = listOf(R.string.settings_azan, R.string.settings_appearance, R.string.journey_home, R.string.settings_language, R.string.settings_hour24, R.string.settings_widgets)
+        .map { tr(it) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter).padding(top = 20.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.OutlinedTextField(
+                value = query, onValueChange = onQuery, singleLine = true,
+                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                trailingIcon = if (query.isNotEmpty()) {
+                    { Icon(LineIcons.of("x"), tr(R.string.common_remove), Modifier.size(20.dp).clickable { onQuery("") }.padding(2.dp)) }
+                } else null,
+                placeholder = { Text(tr(R.string.search_settings)) },
+                shape = if (look.bands) RoundedCornerShape(0.dp) else CircleShape,
+                colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = look.c.tx, unfocusedTextColor = look.c.tx, focusedBorderColor = look.c.accentText,
+                    cursorColor = look.c.accentText, focusedContainerColor = look.c.tint, unfocusedContainerColor = look.c.tint),
+                modifier = Modifier.weight(1f).focusRequester(focus),
+            )
+            Text(tr(R.string.phone_cancel), fontSize = 17.sp, color = look.c.accentText,
+                modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onCancel).padding(horizontal = 6.dp, vertical = 12.dp))
+        }
+        LazyColumn(Modifier.fillMaxSize()) {
+            if (tokens.isEmpty() || results.isEmpty()) {
+                item {
+                    if (tokens.isEmpty()) {
+                        Text(tr(R.string.search_try), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = look.c.tx2,
+                            modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 8.dp))
+                    } else {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(tr(R.string.search_none, "q" to query.trim()), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = look.c.tx, textAlign = TextAlign.Center)
+                            Text(tr(R.string.search_noneHelp), fontSize = 15.sp, color = look.c.tx2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                        }
+                    }
+                    androidx.compose.foundation.layout.FlowRow(Modifier.padding(horizontal = Dims.gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        suggestions.forEach { word ->
+                            Text(word, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = look.c.tx,
+                                modifier = Modifier.padding(bottom = 8.dp).heightIn(min = 48.dp).clip(if (look.bands) RoundedCornerShape(0.dp) else CircleShape)
+                                    .background(look.c.tint).clickable { onQuery(word) }.padding(horizontal = 16.dp, vertical = 13.dp))
+                        }
+                    }
+                    if (tokens.isEmpty()) Text(tr(R.string.search_help), fontSize = 13.sp, color = look.c.tx2,
+                        modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 12.dp))
+                }
+            } else {
+                item {
+                    Text(trCount(R.string.search_found, R.string.search_found_one, results.size),
+                        fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = look.c.tx2,
+                        modifier = Modifier.padding(horizontal = Dims.gutter, vertical = 8.dp))
+                }
+                item {
+                    Section(null) {
+                        results.forEachIndexed { i, h ->
+                            NavRow(h.title, h.icon, bandIcon(1, i), h.page) {
+                                when (h.dest) {
+                                    "alerts" -> state.openAlerts()
+                                    "places" -> openPlaces()
+                                    else -> go(h.dest)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

@@ -257,7 +257,7 @@ struct ThenStory: View {
                       text: W("falak.then1")) {
                 HadithView(id: .falakJibril, style: .line)
             }
-            StoryCard(symbol: "figure.walk", tint: .orange, title: W("falak.then2Title"),
+            StoryCard(symbol: "figure.walk", tint: Theme.calmTile, title: W("falak.then2Title"),
                       text: W("falak.then2", ["dhuhr": n(.dhuhr), "asr": n(.asr)]),
                       word: W("falak.then2Word")) {
                 HadithView(id: .falakFeet, style: .line)
@@ -314,7 +314,7 @@ struct WhyItHelps: View {
                 Divider().padding(.leading, 60)
                 row("antenna.radiowaves.left.and.right.slash", .green, W("falak.why2Title"), W("falak.why2"))
                 Divider().padding(.leading, 60)
-                row("calendar", .orange, W("falak.why3Title"), W("falak.why3"))
+                row("calendar", Theme.calmTile, W("falak.why3Title"), W("falak.why3"))
                 Divider().padding(.leading, 60)
                 row("building.columns.fill", .teal, W("falak.why4Title"), W("falak.why4"))
             }

@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">اليوم التالي</string>
     <string name="today_backToToday" formatted="false">العودة إلى اليوم</string>
     <string name="today_datesSources" formatted="false">تواريخ رمضان والعيد مع مصادرها</string>
+    <string name="calendar_hint" formatted="false">اضغط على التاريخ لفتح التقويم، وفيه رمضان والعيد والأيام المميزة.</string>
+    <string name="calendar_hintGot" formatted="false">حسنًا</string>
     <string name="today_leftToPray" formatted="false">بقي {time} للصلاة</string>
     <string name="today_leftLabel" formatted="false">متبقٍّ للصلاة</string>
     <string name="today_untilName" formatted="false">حتى {name}</string>
@@ -1643,9 +1645,6 @@
     <string name="phone_source_astro" formatted="false">حساب فلكي على هاتفك. والطريقة معروضة. قد تختلف المساجد المحلية ببضع دقائق.</string>
     <string name="phone_blessed_middle" formatted="false">منتصف الليل</string>
     <string name="phone_blessed_lastThird" formatted="false">الثلث الأخير من الليل</string>
-    <string name="phone_blessed_spear" formatted="false">الشمس قدر رمح (نحو 4½°)</string>
-    <string name="phone_blessed_halfway" formatted="false">منتصف ما بين المغرب والفجر</string>
-    <string name="phone_blessed_best" formatted="false">أفضل وقت للتهجد والدعاء</string>
     <string name="phone_falak_pending" formatted="false">بانتظار مراجعة لجنة فلك وشريعة. للتعلم والتحقق. اتبع أوقات الجهة المختصة.</string>
     <string name="phone_falak_shadowAway" formatted="false">تشير الظلال مباشرة بعيدًا عن القبلة. اتجه على طول الظل، من طرفه إلى قاعدة العصا.</string>
     <string name="phone_falak_shadowToward" formatted="false">تشير الظلال مباشرة نحو القبلة. اتجه على طول الظل، من قاعدة العصا إلى طرفه.</string>
@@ -2069,73 +2068,73 @@
     <string name="hear_rLow" formatted="false">وضع الطاقة المنخفضة مفعّل</string>
     <string name="hear_rLowS1" formatted="false">افتح الإعدادات، ثم البطارية.</string>
     <string name="hear_rLowS2" formatted="false">أوقف وضع الطاقة المنخفضة، أو أبقه واستخدم منبهًا للصلوات التي لا يجب أن تفوتك.</string>
-    <string name="chk_startTitle" formatted="false">Let us check your phone</string>
-    <string name="chk_startBody" formatted="false">We look at your settings first. Then we send a test alert. You only do something if we find a problem.</string>
-    <string name="chk_startFocus" formatted="false">Your iPhone may ask if we can see whether a Focus is on. Saying yes helps us find the reason faster.</string>
-    <string name="chk_start" formatted="false">Start</string>
-    <string name="chk_scanning" formatted="false">Checking your phone</string>
-    <string name="chk_scanningSub" formatted="false">This takes a second.</string>
-    <string name="chk_foundOne" formatted="false">We found 1 likely reason</string>
-    <string name="chk_foundMany" formatted="false">We found {n} likely reasons</string>
-    <string name="chk_foundNone" formatted="false">We found nothing wrong</string>
-    <string name="chk_subFound" formatted="false">We fix the first one first. Then we send a real test alert to be sure.</string>
-    <string name="chk_subNone" formatted="false">Some things an app cannot see, so we will test and ask you.</string>
-    <string name="chk_headNotif" formatted="false">Notifications are off for this app</string>
-    <string name="chk_headSound" formatted="false">The app is not allowed to play sound</string>
-    <string name="chk_headTs" formatted="false">Time Sensitive is off, so a Focus can hold the azan</string>
-    <string name="chk_headFocus" formatted="false">A Focus may be silencing the azan</string>
-    <string name="chk_headLow" formatted="false">Low Power Mode may delay alerts</string>
-    <string name="chk_headNone" formatted="false">Your settings look right</string>
-    <string name="chk_fixIt" formatted="false">Fix it, one step at a time</string>
-    <string name="chk_sendTest" formatted="false">Send a test alert</string>
-    <string name="chk_stopNote" formatted="false">You can stop any time. Nothing changes on your phone without you.</string>
-    <string name="chk_okSound" formatted="false">Sounds are on for this app</string>
-    <string name="chk_badSound" formatted="false">Sounds are off for this app</string>
-    <string name="chk_badTs" formatted="false">Time Sensitive is off</string>
-    <string name="chk_okTsSub" formatted="false">Lets the azan through a Focus that allows it</string>
-    <string name="chk_focusOn" formatted="false">A Focus is on right now</string>
-    <string name="chk_focusOff" formatted="false">No Focus is on</string>
-    <string name="chk_lowOn" formatted="false">Low Power Mode is on</string>
-    <string name="chk_lowOff" formatted="false">Low Power Mode is off</string>
-    <string name="chk_azanOn" formatted="false">Azan is chosen</string>
-    <string name="chk_cantSee" formatted="false">Side switch and ringer volume</string>
-    <string name="chk_cantSeeFocus" formatted="false">Which apps your Focus allows</string>
-    <string name="chk_cantSeeSub" formatted="false">An app cannot read these, so we ask</string>
-    <string name="chk_fixN" formatted="false">Fix {n} of {t}</string>
-    <string name="chk_fixCant" formatted="false">Fix {n} of {t}, we cannot see this</string>
-    <string name="chk_lastStep" formatted="false">Last step</string>
-    <string name="chk_stillOff" formatted="false">That is still switched off. Please check again.</string>
-    <string name="chk_skip" formatted="false">Skip this one</string>
-    <string name="chk_noThanks" formatted="false">No thanks, I am fine</string>
-    <string name="chk_turnOn" formatted="false">Turn it on</string>
-    <string name="chk_whyNotif" formatted="false">Without this, nothing can alert you.</string>
-    <string name="chk_whySound" formatted="false">Your iPhone has been told to show our alerts without any sound.</string>
-    <string name="chk_whyTs" formatted="false">Time Sensitive lets the azan through a Focus. It is switched off for this app.</string>
-    <string name="chk_tsS2" formatted="false">Turn Time Sensitive Notifications on.</string>
-    <string name="chk_badTsApp" formatted="false">Come through Focus is off in the app</string>
-    <string name="chk_whyTsApp" formatted="false">This is the app\'s own switch for letting the azan through a Focus. Turning it on does it for you.</string>
-    <string name="chk_fixFocusOn" formatted="false">A Focus is on, and it may block the azan</string>
-    <string name="chk_fixFocusAsk" formatted="false">Is a Focus on?</string>
-    <string name="chk_focusWhy" formatted="false">Focus modes such as Work hold back apps you have not allowed. Apple does not let any app change this for you, so these 3 taps are yours.</string>
-    <string name="chk_focusS1" formatted="false">Open Settings, then Focus, then tap the Focus that is on (for example Work).</string>
-    <string name="chk_focusS2" formatted="false">Tap Apps, then Add, and choose Prayer Times Asia.</string>
-    <string name="chk_focusS3" formatted="false">Tap Done.</string>
-    <string name="chk_focusNote" formatted="false">Time Sensitive Notifications is already on in every Focus unless you turned it off, so there is no fourth step for most people.</string>
-    <string name="chk_whyLow" formatted="false">Low Power Mode can delay alerts that arrive while the app is closed.</string>
-    <string name="chk_askSilent" formatted="false">Is the side switch on silent?</string>
-    <string name="chk_whySilent" formatted="false">We cannot read this switch, so we ask. On silent, notifications make no sound at all, even Time Sensitive ones.</string>
-    <string name="chk_askVolume" formatted="false">Is the ringer volume low?</string>
-    <string name="chk_whyVolume" formatted="false">We cannot read the ringer volume. Alerts use it, not the media volume.</string>
-    <string name="chk_volumeS1" formatted="false">Open Settings, then Sounds and Haptics.</string>
-    <string name="chk_volumeS2" formatted="false">Drag Ringtone and Alerts to at least half.</string>
-    <string name="chk_whyAlarm" formatted="false">An alarm rings through silent, volume and Focus. Nothing else on iPhone does that.</string>
-    <string name="chk_testingSub" formatted="false">Lock your phone and listen.</string>
-    <string name="chk_heardTitle" formatted="false">Did you hear the azan?</string>
-    <string name="chk_heardSub" formatted="false">Not just see the alert. Hear it.</string>
-    <string name="chk_heardNo" formatted="false">Saying No takes you to the next likely reason.</string>
-    <string name="chk_alarmDone" formatted="false">Done. {name} is now an alarm. It rings even on silent.</string>
-    <string name="chk_runAgain" formatted="false">Run the check again</string>
-    <string name="chk_didntHear" formatted="false">Did not hear it? Check my phone</string>
+    <string name="chk_startTitle" formatted="false">لنفحص هاتفك</string>
+    <string name="chk_startBody" formatted="false">ننظر في إعداداتك أولاً، ثم نرسل تنبيهًا تجريبيًا. لن تفعل شيئًا إلا إذا وجدنا مشكلة.</string>
+    <string name="chk_startFocus" formatted="false">قد يسألك هاتفك إن كان بإمكاننا معرفة ما إذا كان وضع التركيز مفعّلًا. الموافقة تساعدنا على إيجاد السبب أسرع.</string>
+    <string name="chk_start" formatted="false">ابدأ</string>
+    <string name="chk_scanning" formatted="false">نفحص هاتفك</string>
+    <string name="chk_scanningSub" formatted="false">يستغرق هذا ثانية.</string>
+    <string name="chk_foundOne" formatted="false">وجدنا سببًا محتملًا واحدًا</string>
+    <string name="chk_foundMany" formatted="false">وجدنا {n} أسباب محتملة</string>
+    <string name="chk_foundNone" formatted="false">لم نجد أي خلل</string>
+    <string name="chk_subFound" formatted="false">نعالج الأول أولًا، ثم نرسل تنبيهًا تجريبيًا حقيقيًا للتأكد.</string>
+    <string name="chk_subNone" formatted="false">بعض الأمور لا يستطيع التطبيق رؤيتها، لذلك سنجرّب ونسألك.</string>
+    <string name="chk_headNotif" formatted="false">الإشعارات متوقفة لهذا التطبيق</string>
+    <string name="chk_headSound" formatted="false">التطبيق غير مسموح له بتشغيل الصوت</string>
+    <string name="chk_headTs" formatted="false">التنبيهات الحساسة للوقت متوقفة، فقد يحجب التركيز الأذان</string>
+    <string name="chk_headFocus" formatted="false">قد يكتم وضع التركيز صوت الأذان</string>
+    <string name="chk_headLow" formatted="false">قد يؤخر وضع توفير الطاقة التنبيهات</string>
+    <string name="chk_headNone" formatted="false">إعداداتك تبدو سليمة</string>
+    <string name="chk_fixIt" formatted="false">أصلحه خطوة بخطوة</string>
+    <string name="chk_sendTest" formatted="false">أرسل تنبيهًا تجريبيًا</string>
+    <string name="chk_stopNote" formatted="false">يمكنك التوقف في أي وقت. لا يتغير شيء في هاتفك دون موافقتك.</string>
+    <string name="chk_okSound" formatted="false">الصوت مفعّل لهذا التطبيق</string>
+    <string name="chk_badSound" formatted="false">الصوت متوقف لهذا التطبيق</string>
+    <string name="chk_badTs" formatted="false">التنبيهات الحساسة للوقت متوقفة</string>
+    <string name="chk_okTsSub" formatted="false">يسمح للأذان بالمرور عبر وضع تركيز يسمح بذلك</string>
+    <string name="chk_focusOn" formatted="false">وضع التركيز مفعّل الآن</string>
+    <string name="chk_focusOff" formatted="false">لا يوجد وضع تركيز مفعّل</string>
+    <string name="chk_lowOn" formatted="false">وضع توفير الطاقة مفعّل</string>
+    <string name="chk_lowOff" formatted="false">وضع توفير الطاقة متوقف</string>
+    <string name="chk_azanOn" formatted="false">تم اختيار الأذان</string>
+    <string name="chk_cantSee" formatted="false">مفتاح الصمت الجانبي ومستوى صوت الرنين</string>
+    <string name="chk_cantSeeFocus" formatted="false">أي التطبيقات يسمح بها وضع التركيز</string>
+    <string name="chk_cantSeeSub" formatted="false">لا يستطيع التطبيق قراءة هذه، لذلك نسألك</string>
+    <string name="chk_fixN" formatted="false">الإصلاح {n} من {t}</string>
+    <string name="chk_fixCant" formatted="false">الإصلاح {n} من {t}، لا نستطيع رؤية هذا</string>
+    <string name="chk_lastStep" formatted="false">الخطوة الأخيرة</string>
+    <string name="chk_stillOff" formatted="false">ما زال متوقفًا. يرجى التحقق مرة أخرى.</string>
+    <string name="chk_skip" formatted="false">تخطَّ هذا</string>
+    <string name="chk_noThanks" formatted="false">لا شكرًا، أنا بخير</string>
+    <string name="chk_turnOn" formatted="false">شغّله</string>
+    <string name="chk_whyNotif" formatted="false">بدون هذا لا يستطيع شيء تنبيهك.</string>
+    <string name="chk_whySound" formatted="false">طُلب من هاتفك عرض تنبيهاتنا دون أي صوت.</string>
+    <string name="chk_whyTs" formatted="false">يسمح التنبيه الحساس للوقت للأذان بالمرور عبر وضع التركيز. وهو متوقف لهذا التطبيق.</string>
+    <string name="chk_tsS2" formatted="false">فعّل الإشعارات الحساسة للوقت.</string>
+    <string name="chk_badTsApp" formatted="false">خيار المرور عبر التركيز متوقف في التطبيق</string>
+    <string name="chk_whyTsApp" formatted="false">هذا مفتاح التطبيق نفسه للسماح للأذان بالمرور عبر وضع التركيز. تشغيله يفعل ذلك عنك.</string>
+    <string name="chk_fixFocusOn" formatted="false">وضع التركيز مفعّل وقد يحجب الأذان</string>
+    <string name="chk_fixFocusAsk" formatted="false">هل وضع التركيز مفعّل؟</string>
+    <string name="chk_focusWhy" formatted="false">أوضاع التركيز مثل العمل تحجب التطبيقات التي لم تسمح بها. لا تسمح Apple لأي تطبيق بتغيير ذلك عنك، لذا هذه الخطوات الثلاث عليك.</string>
+    <string name="chk_focusS1" formatted="false">افتح الإعدادات، ثم التركيز، ثم اضغط على وضع التركيز المفعّل (مثل العمل).</string>
+    <string name="chk_focusS2" formatted="false">اضغط على التطبيقات، ثم إضافة، واختر Prayer Times Asia.</string>
+    <string name="chk_focusS3" formatted="false">اضغط على تم.</string>
+    <string name="chk_focusNote" formatted="false">التنبيهات الحساسة للوقت مفعّلة أصلًا في كل وضع تركيز ما لم توقفها، فلا توجد خطوة رابعة لمعظم الناس.</string>
+    <string name="chk_whyLow" formatted="false">قد يؤخر وضع توفير الطاقة التنبيهات التي تصل والتطبيق مغلق.</string>
+    <string name="chk_askSilent" formatted="false">هل مفتاح الصمت الجانبي على وضع الصامت؟</string>
+    <string name="chk_whySilent" formatted="false">لا نستطيع قراءة هذا المفتاح، لذلك نسألك. في وضع الصمت لا تُصدر الإشعارات أي صوت، حتى الحساسة للوقت.</string>
+    <string name="chk_askVolume" formatted="false">هل مستوى صوت الرنين منخفض؟</string>
+    <string name="chk_whyVolume" formatted="false">لا نستطيع قراءة مستوى صوت الرنين. تستخدمه التنبيهات، لا مستوى صوت الوسائط.</string>
+    <string name="chk_volumeS1" formatted="false">افتح الإعدادات، ثم الأصوات واللمس.</string>
+    <string name="chk_volumeS2" formatted="false">اسحب النغمة والتنبيهات إلى النصف على الأقل.</string>
+    <string name="chk_whyAlarm" formatted="false">المنبّه يرنّ رغم الصمت ومستوى الصوت ووضع التركيز. لا شيء آخر في آيفون يفعل ذلك.</string>
+    <string name="chk_testingSub" formatted="false">اقفل هاتفك واستمع.</string>
+    <string name="chk_heardTitle" formatted="false">هل سمعت الأذان؟</string>
+    <string name="chk_heardSub" formatted="false">ليس رؤية التنبيه فقط، بل سماعه.</string>
+    <string name="chk_heardNo" formatted="false">الإجابة بلا تنقلك إلى السبب المحتمل التالي.</string>
+    <string name="chk_alarmDone" formatted="false">تم. أصبح {name} منبّهًا. يرنّ حتى في وضع الصمت.</string>
+    <string name="chk_runAgain" formatted="false">شغّل الفحص مرة أخرى</string>
+    <string name="chk_didntHear" formatted="false">لم تسمعه؟ افحص هاتفي</string>
     <string name="hear_glanceTitle" formatted="false">هاتفك في لمحة</string>
     <string name="hear_glanceSub" formatted="false">كل ما قد يجعلك تفوّت صلاة يأتي أولًا، ولكل منه زر واحد.</string>
     <string name="hear_glanceClear" formatted="false">لا شيء يحتاج إصلاحًا. هاتفك جاهز.</string>
@@ -2215,9 +2214,57 @@
     <string name="tracker_forgot" formatted="false">نسيت التأشير؟ اضغط على أي يوم.</string>
     <string name="tracker_myRugs" formatted="false">سجاجيدي</string>
     <string name="tracker_restDays" formatted="false">أيام الراحة (الحيض، النفاس)</string>
-    <string name="tracker_howItWorks" formatted="false">كيف يعمل</string>
+    <string name="tracker_sectionToday" formatted="false">اليوم</string>
+    <string name="tracker_sectionMonth" formatted="false">شهرك</string>
+    <string name="tracker_sectionHelp" formatted="false">المساعدة والإعدادات</string>
+    <string name="tracker_restRowNot" formatted="false">لستِ في راحة</string>
+    <string name="tracker_restRowNow" formatted="false">في راحة منذ {date}. لا شيء عليك.</string>
+    <string name="tracker_howSub" formatted="false">التأشير، الصلوات المقضية، التقويم والسجاجيد</string>
+    <string name="tracker_settingsTitle" formatted="false">إعدادات المتابعة</string>
+    <string name="tracker_settingsSub" formatted="false">مفتاح المتابعة، أيام الراحة، اقتراحات المشاركة</string>
+    <string name="tracker_hideRest" formatted="false">ليست لي؟ أخفِ أيام الراحة</string>
+    <string name="tracker_hideRestSub" formatted="false">يمكنك إعادتها من إعدادات المتابعة.</string>
+    <string name="tracker_hideRestEndFirst" formatted="false">أنهِ أيام الراحة أولًا، ثم يمكنك إخفاءها.</string>
+    <string name="tracker_showRest" formatted="false">إظهار أيام الراحة (الحيض، النفاس)</string>
+    <string name="tracker_showRestSub" formatted="false">عند الإيقاف تُخفى كل صفوف أيام الراحة وخياراتها.</string>
+    <string name="tracker_endedTitle" formatted="false">أهلًا بعودتك</string>
+    <string name="tracker_endedBody" formatted="false">انتهت أيام راحتك. اغتسلي ثم صلّي الصلاة التي لا يزال وقتها قائمًا. لا صلاة عليك عن أيام الراحة. اتبعي الجهة الدينية المحلية لديك فيما هو أخص.</string>
+    <string name="tracker_endedDone" formatted="false">تم، شكرًا</string>
+    <string name="tracker_reasonHaid" formatted="false">الحيض</string>
+    <string name="tracker_reasonNifas" formatted="false">النفاس</string>
+    <string name="tracker_restQuiet" formatted="false">إبقاء التنبيهات هادئة</string>
+    <string name="tracker_restQuietSub" formatted="false">تتوقف تنبيهات الصلاة والتذكيرات أثناء الراحة. المنبهات التي ضبطتها تبقى تعمل. وتعود عند إنهاء أيام الراحة.</string>
+    <string name="tracker_restLine" formatted="false">في راحة. لا شيء عليك اليوم.</string>
+    <string name="tracker_restLineQuiet" formatted="false">في راحة. لا شيء عليك اليوم. التنبيهات هادئة.</string>
+    <string name="fasts_title" formatted="false">صيام للقضاء</string>
+    <string name="fasts_rowNone" formatted="false">لا شيء للقضاء</string>
+    <string name="fasts_rowSome" formatted="false">{n} أيام للقضاء</string>
+    <string name="fasts_rowSome_one" formatted="false">{n} يوم للقضاء</string>
+    <string name="fasts_toMakeUp" formatted="false">للقضاء</string>
+    <string name="fasts_madeUpToday" formatted="false">قضيتُ صيام يوم اليوم</string>
+    <string name="fasts_takeOff" formatted="false">أنقص واحدًا</string>
+    <string name="fasts_addTitle" formatted="false">إضافة أيام عليّ</string>
+    <string name="fasts_inside" formatted="false">ما يتضمنه</string>
+    <string name="fasts_fromRecord" formatted="false">من سجل رمضان لديك</string>
+    <string name="fasts_madeUpSoFar" formatted="false">ما قُضي حتى الآن</string>
+    <string name="fasts_private" formatted="false">أنت وحدك ترى هذا. يبقى على هاتفك.</string>
+    <string name="fasts_authority" formatted="false">قد يختلف الحكم بين القضاء أو الفدية أو كليهما بحسب حالتك. اتبع الجهة الدينية المحلية لديك.</string>
+    <string name="fasts_reason" formatted="false">السبب</string>
+    <string name="fasts_days" formatted="false">الأيام</string>
+    <string name="fasts_add" formatted="false">إضافة</string>
+    <string name="fasts_remove" formatted="false">حذف</string>
+    <string name="fasts_reasonHaid" formatted="false">الحيض أو النفاس</string>
+    <string name="fasts_reasonPregnant" formatted="false">حامل</string>
+    <string name="fasts_reasonNursing" formatted="false">مرضعة</string>
+    <string name="fasts_reasonIll" formatted="false">مريض</string>
+    <string name="fasts_reasonTravel" formatted="false">سفر</string>
+    <string name="fasts_reasonOther" formatted="false">أخرى</string>
+    <string name="tracker_howItWorks" formatted="false">كيف تعمل المتابعة</string>
     <string name="tracker_rugThreads" formatted="false">{done} من {total} خيطًا</string>
     <string name="tracker_rugsOf" formatted="false">{n} من {total}</string>
+    <string name="tracker_rugsTitle" formatted="false">السجاجيد</string>
+    <string name="tracker_myRugsHint" formatted="false">السجاجيد المكتملة تُحفظ هنا</string>
+    <string name="tracker_rugIntro" formatted="false">كل صلاة تضع علامتها تضيف خيطًا، في وقتها أو قضاءً. ويضيف يوم الراحة خيطًا ذهبيًا ناعمًا. عند {total} خيط يكتمل السجاد ويُحفظ في سجاجيدي. والصلاة الفائتة لا تفك النسيج أبدًا.</string>
     <string name="tracker_restThisDay" formatted="false">اجعله يوم راحة</string>
     <string name="tracker_restThisDayUndo" formatted="false">أزل يوم الراحة</string>
     <string name="tracker_seeShareRug" formatted="false">شاهد سجادتي وشاركها</string>
@@ -2266,4 +2313,179 @@
     <string name="moon_rayaBody" formatted="false">العيد يوم {date}. عيد مبارك. التكبير في الليلة السابقة.</string>
     <string name="moon_ramadanAlert" formatted="false">تم تأكيد أول أيام الصيام. السحور في الليلة السابقة.</string>
     <string name="moon_rayaAlert" formatted="false">تم تأكيد العيد. التكبير في الليلة السابقة.</string>
+    <string name="home_homeAndTravel" formatted="false">المنزل والسفر</string>
+    <string name="home_planEach" formatted="false">خطة لكل صلاة</string>
+    <string name="home_needHome" formatted="false">حدّد منزلك أولاً حتى نحسب بعدك عنه.</string>
+    <string name="phone_settings_prayerScreenLocation" formatted="false">شاشة الصلاة، الموقع</string>
+    <string name="search_settings" formatted="false">ابحث في الإعدادات</string>
+    <string name="search_try" formatted="false">جرّب البحث عن</string>
+    <string name="search_help" formatted="false">ابحث بما يفعله الإعداد، مثل التذكير، أو بما تريد تغييره، مثل الداكن.</string>
+    <string name="search_none" formatted="false">لا نتائج لـ {q}</string>
+    <string name="search_noneHelp" formatted="false">جرّب كلمة أقصر، أو إحدى هذه.</string>
+    <string name="search_found" formatted="false">تم العثور على {n} إعدادات</string>
+    <string name="search_found_one" formatted="false">تم العثور على إعداد واحد</string>
+    <string name="alerts_doorAlerts" formatted="false">التنبيهات</string>
+    <string name="alerts_doorAlertsSub" formatted="false">اضبط لكل الصلوات ثم لكل صلاة</string>
+    <string name="alerts_doorAzan" formatted="false">الأذان</string>
+    <string name="alerts_doorAzanSub" formatted="false">الصوت، تشغيل الأذان، أذانك الخاص</string>
+    <string name="alerts_doorAlarms" formatted="false">المنبهات</string>
+    <string name="alerts_doorAlarmsSub" formatted="false">قائمة المنبهات وصوت المنبه</string>
+    <string name="alerts_doorReminders" formatted="false">التذكيرات</string>
+    <string name="alerts_doorRemindersSub" formatted="false">قبل خروج الوقت، تنبيه لطيف، عند البعد عن البيت</string>
+    <string name="alerts_doorRamadan" formatted="false">رمضان والصيام</string>
+    <string name="alerts_doorRamadanSub" formatted="false">السحور، الإمساك، الإفطار، القيام</string>
+    <string name="alerts_doorQuiet" formatted="false">الهدوء والتركيز</string>
+    <string name="alerts_doorQuietSub" formatted="false">التركيز، اهتزاز فقط، ساعات الهدوء</string>
+    <string name="alerts_doorOn" formatted="false">{n} مفعّل</string>
+    <string name="alerts_doorQuietAndroidSub" formatted="false">اهتزاز فقط وساعات الهدوء</string>
+    <string name="settings_groupPrayer" formatted="false">الصلاة</string>
+    <string name="settings_groupThemes" formatted="false">السمات</string>
+    <string name="settings_groupTextLang" formatted="false">النص واللغة</string>
+    <string name="settings_groupWorship" formatted="false">رمضان والعبادة</string>
+    <string name="settings_groupData" formatted="false">بياناتك</string>
+    <string name="settings_groupShareAbout" formatted="false">المشاركة والمعلومات</string>
+    <string name="settings_footPrayer" formatted="false">مكانك وطريقة حساب الأوقات ومتى تسمعها.</string>
+    <string name="settings_footTextLang" formatted="false">كيف يظهر التطبيق على هاتفك.</string>
+    <string name="settings_footWorship" formatted="false">مساعدة رمضان ومتتبعك والحديث اليومي.</string>
+    <string name="settings_footData" formatted="false">أنت تقرر ما يبقى على هذا الهاتف.</string>
+    <string name="settings_helpQuestions" formatted="false">المساعدة والأسئلة</string>
+    <string name="settings_sendNoteProblem" formatted="false">أخبرنا</string>
+    <string name="settings_privacyStored" formatted="false">الخصوصية والبيانات المخزنة</string>
+    <string name="falak_tabTools" formatted="false">أدوات</string>
+    <string name="falak_measureShadow" formatted="false">قِس ظلي</string>
+    <string name="falak_measureShadowSub" formatted="false">وجّه الكاميرا نحو ظلك</string>
+    <string name="falak_qiblaFloor" formatted="false">القبلة على الأرض</string>
+    <string name="falak_qiblaFloorSub" formatted="false">تُظهر الكاميرا القبلة من حولك</string>
+    <string name="falak_spiritLevel" formatted="false">ميزان الماء</string>
+    <string name="falak_fullDetails" formatted="false">التفاصيل الكاملة</string>
+    <string name="falak_fullDetailsSub" formatted="false">كل قراءة مع طريقة حسابها</string>
+    <string name="falak_groupShadow" formatted="false">جرّب بظلك</string>
+    <string name="falak_groupQibla" formatted="false">اعرف القبلة</string>
+    <string name="falak_groupCheck" formatted="false">تحقق وتعلّم</string>
+    <string name="falak_sectionSun" formatted="false">الشمس الآن</string>
+    <string name="falak_sectionTimes" formatted="false">تحقق من أوقات الصلاة</string>
+    <string name="falak_learnOnly" formatted="false">للتعلّم فقط، وما زال ينتظر مراجعة العلماء. اتبع دائمًا الجهة الدينية المحلية.</string>
+    <string name="falak_openTools" formatted="false">جرّب بنفسك في الأدوات</string>
+    <string name="qibla_statQibla" formatted="false">القبلة عند</string>
+    <string name="qibla_statFace" formatted="false">أنت تواجه</string>
+    <string name="qibla_statDistance" formatted="false">المسافة</string>
+    <string name="qibla_sunButtonSub" formatted="false">يفتح الفلك، الأدوات</string>
+    <string name="settings_groupText" formatted="false">النص</string>
+    <string name="settings_groupTime" formatted="false">الوقت</string>
+    <string name="settings_groupOnScreen" formatted="false">في شاشة الصلاة</string>
+    <string name="settings_groupSource" formatted="false">من أين تأتي أوقاتك</string>
+    <string name="settings_groupWorkedOut" formatted="false">كيف تُحسب</string>
+    <string name="settings_somethingWrong" formatted="false">هل يبدو شيء خاطئًا؟</string>
+    <string name="settings_looksWrongTellUs" formatted="false">هل يبدو شيء خاطئًا؟ أخبرنا</string>
+    <string name="masjid_helpMap" formatted="false">ساعد في تحسين الخريطة</string>
+    <string name="masjid_fixMap" formatted="false">صحّح على الخريطة</string>
+    <string name="masjid_ourStory" formatted="false">قصتنا وBarakah Picks</string>
+    <string name="journey_sectionPlan" formatted="false">Your plan today</string>
+    <string name="journey_sectionSetup" formatted="false">Your setup</string>
+    <string name="journey_sectionSetupSub" formatted="false">Home and distance decide when you count as a traveller</string>
+    <string name="journey_sectionTrips" formatted="false">Your trips</string>
+    <string name="journey_sectionTripsSub" formatted="false">Every country where you prayed</string>
+    <string name="journey_straightLine" formatted="false">We measure in a straight line. If you are close to the limit, check your road distance with your local religious authority.</string>
+    <string name="journey_stayTitle" formatted="false">How long will you stay here</string>
+    <string name="journey_stayShort" formatted="false">{max} days or less</string>
+    <string name="journey_stayLong" formatted="false">More than {max} days</string>
+    <string name="journey_stayHelp" formatted="false">Choose this if you know your plan. If you will stay longer, the travel concession ends here and you pray in full. The day you arrive and the day you leave are not counted.</string>
+    <string name="journey_settledChosen" formatted="false">You said you will stay more than {max} days, so pray in full. You can change this any time.</string>
+    <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
+    <string name="journey_dayOfIn" formatted="false">Day {n} of {max} in {place}</string>
+    <string name="journey_leavingDayIn" formatted="false">Leaving day in {place}</string>
+    <string name="journey_endsAfter" formatted="false">Travel concession ends after {date}. Then pray in full.</string>
+    <string name="journey_musafirOffTitle" formatted="false">Musafir mode is off</string>
+    <string name="journey_musafirOffBody" formatted="false">Turn it on and we show jamak and qasar help for each prayer when you are away from home.</string>
+    <string name="journey_musafirOffButton" formatted="false">Turn on Musafir mode</string>
+    <string name="journey_alertShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
+    <string name="journey_alertShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
+    <string name="journey_alertAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="journey_trackerTitle" formatted="false">You are travelling</string>
+    <string name="journey_trackerBody" formatted="false">Tick each prayer as usual. Joined prayers count as on time.</string>
+    <string name="journey_homeAgainTitle" formatted="false">Welcome home</string>
+    <string name="journey_homeAgainBody" formatted="false">You are back within {km} km of home. Pray in full again. Follow your local religious authority.</string>
+    <string name="journey_demoTitle" formatted="false">New here? See a pretend journey</string>
+    <string name="journey_demoSub" formatted="false">Singapore to Johor Bahru to Kuala Lumpur, step by step</string>
+    <string name="journey_demoNavTitle" formatted="false">Example journey</string>
+    <string name="journey_demoBannerTitle" formatted="false">Example only</string>
+    <string name="journey_demoBannerSub" formatted="false">Pretend journey. Nothing here is your real data.</string>
+    <string name="journey_demoStep" formatted="false">Step {n} of {max}. {label}</string>
+    <string name="journey_demoLabel1" formatted="false">At home</string>
+    <string name="journey_demoLabel2" formatted="false">Crossing the border</string>
+    <string name="journey_demoLabel3" formatted="false">A longer trip</string>
+    <string name="journey_demoLabel4" formatted="false">Alerts</string>
+    <string name="journey_demoLabel5" formatted="false">Tracker</string>
+    <string name="journey_demoNext" formatted="false">Next step</string>
+    <string name="journey_demoFinish" formatted="false">Finish example</string>
+    <string name="journey_demoBack" formatted="false">Back</string>
+    <string name="journey_demoNotice" formatted="false">What to notice</string>
+    <string name="journey_demoTip1" formatted="false">Home is set to Singapore. Musafir mode is on, so the app watches for a border or a long trip.</string>
+    <string name="journey_demoTip2" formatted="false">You crossed a border, so the Welcome alert reached you and your times now follow Johor Bahru. It is close to home, so there is no shortening or joining yet.</string>
+    <string name="journey_demoTip3" formatted="false">Kuala Lumpur is far enough from home, so each prayer shows what to shorten and what you may join. The day you arrive and the day you leave are not counted. Follow your local religious authority.</string>
+    <string name="journey_demoAlertZohor" formatted="false">Zohor begins at 1.13 pm. Traveller, you may shorten to 2 rakaat and join with Asar.</string>
+    <string name="journey_demoAlertAsar" formatted="false">Asar begins at 4.35 pm. If you joined it with Zohor, you are done.</string>
+    <string name="journey_demoTip4" formatted="false">The only change is one short line on Zohor, Asar and Isyak alerts while you are a traveller. Subuh and Maghrib stay the same.</string>
+    <string name="journey_demoTrackerLine" formatted="false">Pray Zohor and Asar together at 1.20 pm. Tick both, and both count as on time.</string>
+    <string name="journey_demoTip5" formatted="false">Joining is allowed for a traveller, so it is never shown as made up or missed.</string>
+    <string name="flight_open" formatted="false">Plan my flight prayers</string>
+    <string name="flight_openSub" formatted="false">Type your flight and see each prayer before, in the air and after landing</string>
+    <string name="flight_title" formatted="false">Flight prayers</string>
+    <string name="flight_from" formatted="false">From</string>
+    <string name="flight_to" formatted="false">To</string>
+    <string name="flight_searchHint" formatted="false">Search the city where you land</string>
+    <string name="flight_chooseTo" formatted="false">Where you land</string>
+    <string name="flight_leaves" formatted="false">Take off</string>
+    <string name="flight_arrives" formatted="false">Landing</string>
+    <string name="flight_privacy" formatted="false">Typed here only. Nothing is saved or sent.</string>
+    <string name="flight_show" formatted="false">Show my prayers</string>
+    <string name="flight_planTitle" formatted="false">Your prayers for this flight</string>
+    <string name="flight_beforeOrAir" formatted="false">Open before take off. Pray at the airport or on board.</string>
+    <string name="flight_inTheAir" formatted="false">Falls during the flight. Pray on board.</string>
+    <string name="flight_airOrLanding" formatted="false">Opens on board and is still open after you land. Pray on board or after landing.</string>
+    <string name="flight_afterLanding" formatted="false">Opens after you land. Pray at your destination.</string>
+    <string name="flight_onPlaneHelp" formatted="false">On board, most people pray at their seat, seated, facing the front so they do not disturb others. Face the Qibla as best you can. If the flight has a prayer room, you may use it to pray standing. Follow your local religious authority.</string>
+    <string name="flight_windowAt" formatted="false">{start} to {end} in {city}</string>
+    <string name="flight_changeTimes" formatted="false">Change flight</string>
+    <string name="flight_badTimes" formatted="false">Landing must be after take off.</string>
+    <string name="flight_empty" formatted="false">No prayer falls in this flight.</string>
+    <string name="flight_qiblaOpen" formatted="false">Qibla on the plane</string>
+    <string name="flight_qiblaTitle" formatted="false">Qibla on the plane</string>
+    <string name="flight_qiblaClock" formatted="false">Qibla is at {hour} o\'clock</string>
+    <string name="flight_qiblaFront" formatted="false">12 o\'clock is the front of the plane. 3 is your right, 9 is your left and 6 is behind you.</string>
+    <string name="flight_qiblaEstimate" formatted="false">Estimated from your flight times. It is not a compass. Planes turn, so check again later.</string>
+    <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
+    <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
+    <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
+    <string name="join_title" formatted="false">Joining prayers</string>
+    <string name="join_sub" formatted="false">Choose how you join your prayers and we will tailor your reminders. Until you choose, you get the standard traveller reminder.</string>
+    <string name="join_early" formatted="false">Join early</string>
+    <string name="join_later" formatted="false">Join later</string>
+    <string name="join_noneHelp" formatted="false">Not chosen yet. You get the standard traveller reminder until you choose.</string>
+    <string name="join_earlyHelp" formatted="false">Pray both at the time of the first prayer. You get one alert for the pair.</string>
+    <string name="join_laterHelp" formatted="false">Pray both at the time of the second prayer. You get one alert for the pair.</string>
+    <string name="notify_joinEarly" formatted="false">Joined early. Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
+    <string name="notify_joinLater" formatted="false">Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
+    <string name="join_done" formatted="false">Done. Your next reminders follow your choice. You can change it any time.</string>
+    <string name="join_niatOpen" formatted="false">See my niat</string>
+    <string name="notify_joinNiat" formatted="false">Planning to delay {first} to {second}? Make your niat now. {first} time ends at {end}.</string>
+    <string name="notify_joinChoose" formatted="false">Tap to choose early or later.</string>
+    <string name="notify_joinWelcome" formatted="false">You are now a traveller. Tap to choose how you join, and we will remind you at the right time.</string>
+    <string name="niat_title" formatted="false">Niat</string>
+    <string name="niat_heart" formatted="false">The niat is in the heart. Saying it is only to help. Follow your local religious authority.</string>
+    <string name="niat_delayTitle" formatted="false">Niat to delay</string>
+    <string name="niat_delayHint" formatted="false">Make this niat in your heart while {first} time is open. Then pray both in {second} time.</string>
+    <string name="niat_delayMeaning" formatted="false">I intend to delay {first} to {second}, for Allah Ta\'ala.</string>
+    <string name="niat_prayersTitle" formatted="false">Niat for the prayers</string>
+    <string name="niat_first" formatted="false">1. {name}, then</string>
+    <string name="niat_second" formatted="false">2. {name}, right after</string>
+    <string name="niat_meaning" formatted="false">I intend to pray the fard of {prayer}, {rakaat} rakaat, joined {when}, for Allah Ta\'ala.</string>
+    <string name="niat_whenEarly" formatted="false">early</string>
+    <string name="niat_whenLater" formatted="false">late</string>
+    <string name="niat_none" formatted="false">Choose Join early or Join later in My journeys to see your niat here.</string>
+    <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
+    <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
+    <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
+    <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
 </resources>

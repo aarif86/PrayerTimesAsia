@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
@@ -113,6 +114,46 @@ private fun Bar(fraction: Float, label: String, now: Int, max: Int) {
 
 /** What a tapped rug shows in the big viewer. */
 private data class Viewing(val rug: Rugs.Rug, val note: String? = null, val canWeave: Boolean = false)
+
+/** The Rugs section on the tracker home: the rug being woven, what it means, and a row into My rugs. */
+@Composable
+fun RugsHomeSection(state: AppState, onMyRugs: () -> Unit) {
+    val r = state.resolver
+    val progress = Rugs.progress(r.rugThreads(state.now))
+    val current = r.rugAt(progress.finished)
+    val total = r.rugOrder().size
+    var open by remember { mutableStateOf<Viewing?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(tr(R.string.tracker_rugsTitle).uppercase(), style = Txt.caption, color = Palette.secondary, modifier = Modifier.padding(horizontal = 4.dp))
+        GlassCard {
+            if (current != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RugPicture(current, Modifier.width(64.dp).clickable(onClickLabel = tr(R.string.rug_tapToSee)) { open = Viewing(current) }, progress.fraction)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(tr(R.string.rug_weavingNow), style = Txt.caption, color = Palette.accent)
+                        Text(current.name, style = Txt.title3, color = Palette.primary)
+                        Text(tr(R.string.tracker_rugThreads, "done" to progress.woven, "total" to Rugs.THREADS_PER_RUG), style = Txt.caption, color = Palette.secondary)
+                        Bar(progress.fraction, tr(R.string.rug_progressLabel), progress.woven, Rugs.THREADS_PER_RUG)
+                    }
+                }
+                Text(tr(R.string.tracker_rugIntro, "total" to Rugs.THREADS_PER_RUG), style = Txt.caption, color = Palette.secondary, modifier = Modifier.padding(top = 10.dp))
+                Box(Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).background(Palette.accent.copy(alpha = 0.16f))
+                    .clickable(onClickLabel = tr(R.string.rug_tapToSee)) { open = Viewing(current) }, contentAlignment = Alignment.Center) {
+                    Text(tr(R.string.tracker_seeShareRug), style = Txt.subheadlineSemibold, color = Palette.primary, textAlign = TextAlign.Center)
+                }
+            }
+            Row(Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 56.dp).clickable(onClickLabel = tr(R.string.tracker_myRugs), onClick = onMyRugs),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr(R.string.tracker_myRugs), style = Txt.body, color = Palette.primary)
+                    Text(tr(R.string.tracker_myRugsHint), style = Txt.caption, color = Palette.secondary)
+                }
+                Text(tr(R.string.tracker_rugsOf, "n" to progress.finished, "total" to total) + "  \u203A", style = Txt.subheadline, color = Palette.secondary)
+            }
+        }
+    }
+    open?.let { v -> RugViewer(v.rug, v.note, null) { open = null } }
+}
 
 /** My rugs: the rug weaving now, what comes next, the Ramadan rugs as previews, and the collection of finished rugs. */
 @Composable
@@ -194,9 +235,8 @@ fun RugSection(state: AppState) {
                             ) {
                                 Box {
                                     RugPicture(rug, Modifier.fillMaxWidth()
-                                        .then(if (mark) Modifier.border(3.dp, Palette.accent, RoundedCornerShape(6.dp)) else Modifier)
-                                        .then(if (openRug) Modifier else Modifier.blur(6.dp)))
-                                    if (!openRug) Icon(Icons.Filled.Lock, null, Modifier.align(Alignment.Center).size(24.dp), tint = Palette.accent)
+                                        .then(if (mark) Modifier.border(3.dp, rugMarkColour(), RoundedCornerShape(6.dp)) else Modifier))
+                                    if (!openRug) RugLockBadge(Modifier.align(Alignment.TopEnd))
                                 }
                                 Text(rug.name, style = Txt.caption2, color = Palette.primary, textAlign = TextAlign.Center)
                                 Text(status, style = Txt.caption2, color = Palette.secondary, textAlign = TextAlign.Center)
@@ -221,9 +261,7 @@ fun RugSection(state: AppState) {
                         ) {
                             Box {
                                 RugPicture(rug, Modifier.fillMaxWidth())
-                                Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(20.dp).clip(CircleShape).background(Palette.accent), contentAlignment = Alignment.Center) {
-                                    Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = Color(0xFF1B1410))
-                                }
+                                RugLockBadge(Modifier.align(Alignment.TopEnd))
                             }
                             Text(rug.name, style = Txt.caption2, color = Palette.primary, textAlign = TextAlign.Center)
                         }
@@ -338,5 +376,19 @@ private fun RugViewer(rug: Rugs.Rug, note: String?, onWeave: (() -> Unit)?, onCl
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.Close, tr(R.string.rug_close), tint = Color.White) }
         }
+    }
+}
+
+
+/** Dusk Indigo on light, Kiswah Gold on dark: outline for the rug being woven or chosen next. No orange. */
+@Composable
+private fun rugMarkColour(): Color = if (isSystemInDarkTheme()) Color(0xFFE2B65A) else Color(0xFF3A3480)
+
+/** One look for every locked rug: a small quiet lock in the corner, the rug itself always clear. */
+@Composable
+private fun RugLockBadge(modifier: Modifier = Modifier) {
+    Box(modifier.padding(4.dp).size(20.dp).clip(CircleShape).background(if (isSystemInDarkTheme()) Color(0xFF23232A) else Color.White).border(1.dp, Palette.secondary.copy(alpha = 0.4f), CircleShape),
+        contentAlignment = Alignment.Center) {
+        Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = Palette.secondary)
     }
 }

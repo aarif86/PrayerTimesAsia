@@ -33,6 +33,7 @@ const tab = (name) => (p) => p.getByRole('button', { name, exact: true })
 const scrollTo = (sel) => (p) => p.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'center' }), sel)
 const topBtn = (n) => (p) => p.locator('button.round-btn').nth(n)
 const openAlerts = (p) => p.locator('button.round-btn').first().click()
+const doorAlerts = (p) => p.locator('.sheet [data-topic="alerts"]').click().then(() => p.waitForTimeout(300))
 const alertsThen = (more) => async (p) => { await openAlerts(p); await p.waitForTimeout(500); if (more) await more(p) }
 
 /** name: [query, before (what to do first), target (what the finger points at)] */
@@ -50,10 +51,10 @@ const SHOTS = {
   look_gold: [{ style: 'gold', appearance: 'light', now: DAY, tab: 'settings' }, null, (p) => p.locator('.look-tile[aria-checked=true]')],
   look_dark: [{ style: 'bands', appearance: 'dark', now: NIGHT, tab: 'settings' }, null, (p) => p.locator('.look-tile[aria-checked=true]')],
   // Alerts and alarms
-  alarm_all: [dark, alertsThen(), (p) => p.locator('.sheet button.item').filter({ hasText: /Set for all|Tetapkan untuk|Atur untuk/ }).first()],
-  alarm_each: [dark, alertsThen(), (p) => p.locator('.sheet .mode-block').first()],
+  alarm_all: [dark, alertsThen(doorAlerts), (p) => p.locator('.sheet button.item').filter({ hasText: /Set for all|Tetapkan untuk|Atur untuk/ }).first()],
+  alarm_each: [dark, alertsThen(doorAlerts), (p) => p.locator('.sheet .mode-block').first()],
   alarm_test: [dark, alertsThen(), (p) => p.locator('.test-card-btn')],
-  alarm_early: [dark, alertsThen((p) => p.locator('.sheet button.item').filter({ hasText: /Remind me earlier|Ingatkan saya lebih awal/ }).first().scrollIntoViewIfNeeded()), (p) => p.locator('.sheet button.item').filter({ hasText: /Remind me earlier|Ingatkan saya lebih awal/ }).first()],
+  alarm_early: [dark, alertsThen((p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first().scrollIntoViewIfNeeded()), (p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first()],
   // Qibla, Masjid
   qibla_tab: [dark, null, tab('Qibla')],
   qibla: [{ ...dark, tab: 'qibla', aligned: '1' }, null, (p) => p.locator('svg.ring, .qibla-dial, .qibla svg').first()],

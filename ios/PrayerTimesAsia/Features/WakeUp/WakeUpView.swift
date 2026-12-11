@@ -19,6 +19,13 @@ enum AlertsPage: Hashable {
     /// The guided setup. 0 starts at the welcome, -1 at question 1, 1...6 is that question on its own (from Your plan).
     case guide(Int)
     case plan
+    /// One short page for one topic: Alerts, Azan, Alarms, Reminders, Ramadan and fasting, Quiet and Focus.
+    case topic(AlertsTopic)
+}
+
+/// The six doors on the main page of Alerts and alarms. Each opens one short page.
+enum AlertsTopic: String, Hashable, CaseIterable {
+    case alerts, azan, alarms, reminders, ramadan, quiet
 }
 
 /// Alerts and alarms: one screen for every sound the app makes. Each prayer is
@@ -52,6 +59,9 @@ struct WakeUpView: View {
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-alerts-guide"), i + 1 < args.count, let n = Int(args[i + 1]) { path = [.guide(n)] }
             if args.contains("-alerts-plan") { path = [.plan] }
+            if args.contains("-alerts-friday-row") { path = [.topic(.alerts)] }
+            // Screenshots: -alerts-topic alerts|azan|alarms|reminders|ramadan|quiet opens that page.
+            if let i = args.firstIndex(of: "-alerts-topic"), i + 1 < args.count, let t = AlertsTopic(rawValue: args[i + 1]) { path = [.topic(t)] }
         }
         .tint(look.palette.accent)
         .onDisappear { AlarmPreview.stop() }
@@ -73,6 +83,7 @@ private struct AlertsPageView: View {
         case .words: AnyView(AlertWordsPage())
         case .guide(let start): AnyView(AlertGuideView(start: start, path: $path))
         case .plan: AnyView(AlertPlanView(path: $path))
+        case .topic(let t): AnyView(AlertsTopicPage(topic: t, path: $path, justSet: $justSet))
         }
     }
 }
@@ -259,42 +270,34 @@ func alertChipWords(_ prayer: Prayer, model: AppModel) -> (lead: String, rest: S
 // MARK: - The main list
 
 private struct AlertsMainList: View {
-    @Environment(AppModel.self) private var model
     @Binding var path: [AlertsPage]
     /// A prayer just switched to Alarm here: a short line says when it rings, with Change time.
     @Binding var justSet: Prayer?
     @Environment(\.look) private var look
 
     var body: some View {
-        ScrollViewReader { proxy in
         Form {
-            Group {
-                GuideEntrySection(path: $path).lookRows(look)
-                CheckCardSection(path: $path).lookRows(look)
-                EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
-                AwayReminderSection().lookRows(look)
-                EndReminderSection().lookRows(look)
-            }
-            Group {
-                NextAlarmSection().lookRows(look)
-                ExtrasSection().lookRows(look)
-                SoundSection().lookRows(look)
-                FocusSection().lookRows(look)
-                AlarmSoundSection().lookRows(look)
-                WakeHadithSection().lookRows(look)
-                ResetAlertsSection(path: $path).lookRows(look)
-            }
+            GuideEntrySection(path: $path).lookRows(look)
+            CheckCardSection(path: $path).lookRows(look)
+            AlertsDoorsSection(path: $path).lookRows(look)
+            ResetAlertsSection(path: $path).lookRows(look)
         }
         .scrollContentBackground(.hidden)
         .background(SkyNow())
         .tint(look.palette.accent)
-        .onAppear {
-            // Screenshot helper: jump to the Friday leave row.
-            if ProcessInfo.processInfo.arguments.contains("-alerts-friday-row") {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("fridayRow", anchor: .center) }
-            }
-        }
-        .safeAreaInset(edge: .bottom) {
+        .justSetBar(path: $path, justSet: $justSet)
+    }
+}
+
+/// The short line at the bottom after a prayer is set to Alarm, with Change time.
+private struct JustSetBar: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    @Binding var path: [AlertsPage]
+    @Binding var justSet: Prayer?
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom) {
             if let prayer = justSet, let at = alertNextDate(prayer, model: model) {
                 HStack(spacing: 10) {
                     Image(systemName: "alarm.fill").foregroundStyle(look.palette.actx)
@@ -315,6 +318,115 @@ private struct AlertsMainList: View {
                 }
             }
         }
+    }
+}
+
+private extension View {
+    func justSetBar(path: Binding<[AlertsPage]>, justSet: Binding<Prayer?>) -> some View {
+        modifier(JustSetBar(path: path, justSet: justSet))
+    }
+}
+
+/// The six doors. Each shows what is set right now, so often there is no need to open it.
+private struct AlertsDoorsSection: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    @Binding var path: [AlertsPage]
+
+    private func door(_ topic: AlertsTopic, _ icon: String, _ title: String, _ sub: String, _ value: String) -> some View {
+        Button { path.append(.topic(topic)) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon).frame(width: 26).foregroundStyle(look.palette.actx)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline).foregroundStyle(.primary)
+                    Text(sub).font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 4)
+                if !value.isEmpty { Text(value).font(.subheadline).foregroundStyle(.secondary) }
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func count(_ n: Int) -> String { n == 0 ? W("common.off") : W("alerts.doorOn", ["n": n]) }
+
+    var body: some View {
+        let p = model.prefs
+        let on = Prayer.allCases.filter { p.alertMode($0) != .off }.count
+        let alarms = Prayer.allCases.filter { p.alertMode($0) == .alarm }.count + (p.sahurAlarm != nil ? 1 : 0)
+        let reminders = EndReminder.prayers.filter { (p.endMinutes[$0.rawValue] ?? 0) > 0 }.count
+            + (p.awayReminder ? 1 : 0) + (p.trackerEnabled && p.windowNudge ? 1 : 0)
+        Section {
+            door(.alerts, "bell.fill", W("alerts.doorAlerts"), W("alerts.doorAlertsSub"), count(on))
+            door(.azan, "mic.fill", W("alerts.doorAzan"), W("alerts.doorAzanSub"), p.azanSound && Azan.isAvailable ? "" : W("common.off"))
+            door(.alarms, "alarm.fill", W("alerts.doorAlarms"), W("alerts.doorAlarmsSub"), count(alarms))
+            door(.reminders, "hourglass", W("alerts.doorReminders"), W("alerts.doorRemindersSub"), count(reminders))
+        }
+        Section {
+            door(.ramadan, "moon.stars.fill", W("alerts.doorRamadan"), W("alerts.doorRamadanSub"), "")
+            door(.quiet, "moon.fill", W("alerts.doorQuiet"), W("alerts.doorQuietSub"), "")
+        }
+    }
+}
+
+/// One short page for one topic. The rows are the same ones that used to sit in the one long list.
+private struct AlertsTopicPage: View {
+    let topic: AlertsTopic
+    @Binding var path: [AlertsPage]
+    @Binding var justSet: Prayer?
+    @Environment(\.look) private var look
+
+    private var title: String {
+        switch topic {
+        case .alerts: W("alerts.doorAlerts")
+        case .azan: W("alerts.doorAzan")
+        case .alarms: W("alerts.doorAlarms")
+        case .reminders: W("alerts.doorReminders")
+        case .ramadan: W("alerts.doorRamadan")
+        case .quiet: W("alerts.doorQuiet")
+        }
+    }
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            Form {
+                switch topic {
+                case .alerts:
+                    EachPrayerSection(path: $path, justSet: $justSet).lookRows(look)
+                case .azan:
+                    AzanSection().lookRows(look)
+                case .alarms:
+                    NextAlarmSection().lookRows(look)
+                    AlarmSoundSection().lookRows(look)
+                    WakeHadithSection(part: .morning).lookRows(look)
+                case .reminders:
+                    EndReminderSection().lookRows(look)
+                    ExtrasSection(part: .nudge).lookRows(look)
+                    AwayReminderSection().lookRows(look)
+                case .ramadan:
+                    ExtrasSection(part: .fasting).lookRows(look)
+                    WakeHadithSection(part: .sahur).lookRows(look)
+                case .quiet:
+                    FocusSection().lookRows(look)
+                    QuietSection().lookRows(look)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(SkyNow())
+            .tint(look.palette.accent)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                // Screenshot helper: jump to the Friday leave row.
+                if topic == .alerts, ProcessInfo.processInfo.arguments.contains("-alerts-friday-row") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("fridayRow", anchor: .center) }
+                }
+            }
+            .justSetBar(path: $path, justSet: $justSet)
         }
     }
 }
@@ -401,19 +513,16 @@ private struct CheckCardSection: View {
     var body: some View {
         Section {
             Button { path.append(.check) } label: {
-                VStack(alignment: .leading, spacing: 6) {
-                    Label(W("alerts.nfTitle"), systemImage: "bell.badge")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(W("alerts.nfCardSub"))
-                        .font(.footnote).foregroundStyle(.secondary)
-                    Text(W("alerts.checkPhone"))
-                        .font(.footnote.weight(.bold))
-                        .padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(Capsule().fill(look.palette.btn))
-                        .foregroundStyle(look.palette.onBtn)
+                HStack(spacing: 12) {
+                    Image(systemName: "bell.badge").frame(width: 26).foregroundStyle(look.palette.actx)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("alerts.checkPhone")).font(.headline).foregroundStyle(.primary)
+                        Text(W("alerts.nfTitle")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -759,8 +868,16 @@ private struct NextAlarmSection: View {
 
 private struct ExtrasSection: View {
     @Environment(AppModel.self) private var model
+    /// Fasting: Sahur alarm and the Ramadan reminders. Nudge: the tracker nudge, shown under Reminders.
+    enum Part { case fasting, nudge }
+    var part: Part = .fasting
 
     var body: some View {
+        if part == .fasting { fasting }
+        else if model.prefs.trackerEnabled { nudge }
+    }
+
+    @ViewBuilder private var fasting: some View {
         Section {
             Toggle(isOn: Binding(
                 get: { model.prefs.sahurAlarm != nil },
@@ -809,15 +926,16 @@ private struct ExtrasSection: View {
         } footer: {
             Text(W("alerts.ramadanFoot"))
         }
-        if model.prefs.trackerEnabled {
-            Section {
-                Toggle(isOn: Binding(get: { model.prefs.windowNudge }, set: { model.prefs.windowNudge = $0 })) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(W("settings.nudge"))
-                        Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
-                    }
-                }.lookSwitch()
-            }
+    }
+
+    @ViewBuilder private var nudge: some View {
+        Section {
+            Toggle(isOn: Binding(get: { model.prefs.windowNudge }, set: { model.prefs.windowNudge = $0 })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(W("settings.nudge"))
+                    Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
+                }
+            }.lookSwitch()
         }
     }
 
@@ -859,20 +977,7 @@ private struct AzanChoiceRows: View {
 
     @State private var ownSet = OwnAzan.isSet
 
-    private var ownRow: some View {
-        NavigationLink {
-            OwnAzanView()
-        } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(W("phone.azan.own"))
-                    Text(ownSet ? W("phone.alerts.yourFile") : W("phone.alerts.pickAudio")).font(.footnote).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Text(ownSet ? W("common.on") : W("common.off")).foregroundStyle(.secondary)
-            }
-        }
-    }
+    private var ownRow: some View { OwnAzanLinkRow() }
 
     var body: some View {
         let voices = Azan.voices
@@ -998,21 +1103,39 @@ private struct FocusSection: View {
     }
 }
 
-private struct SoundSection: View {
+private struct AzanSection: View {
     @Environment(AppModel.self) private var model
-    /// Every half hour of the day, in minutes past midnight.
-    private static let halfHours = Array(stride(from: 0, to: 1440, by: 30))
 
     var body: some View {
-        Section {
-            if Azan.isAvailable {
+        if Azan.isAvailable {
+            Section {
                 Toggle(isOn: Binding(get: { model.prefs.azanSound }, set: { model.prefs.azanSound = $0 })) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(W("settings.azan"))
                         Text(W("phone.alerts.azanSub")).font(.footnote).foregroundStyle(.secondary)
                     }
                 }.lookSwitch()
+            } footer: {
+                Text(W("phone.alerts.soundFoot"))
             }
+        }
+        // Voice and length. Their own azan (the last row here) replaces these, so they hide then.
+        if Azan.isAvailable && model.prefs.azanSound && !Azan.voices.isEmpty {
+            AzanChoiceRows()
+        } else {
+            // Azan is off, but their own azan is still reached from this page.
+            Section { OwnAzanLinkRow() }
+        }
+    }
+}
+
+private struct QuietSection: View {
+    @Environment(AppModel.self) private var model
+    /// Every half hour of the day, in minutes past midnight.
+    private static let halfHours = Array(stride(from: 0, to: 1440, by: 30))
+
+    var body: some View {
+        Section {
             Toggle(isOn: Binding(get: { model.prefs.buzzOnly }, set: { model.prefs.buzzOnly = $0 })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(W("settings.buzzOnly"))
@@ -1033,15 +1156,27 @@ private struct SoundSection: View {
                     ForEach(Self.halfHours, id: \.self) { Text(model.clock($0)).tag($0) }
                 }
             }
-        } header: {
-            Text(W("alerts.sound"))
-        } footer: {
-            Text(W("phone.alerts.soundFoot"))
         }
-        // Voice and length. Their own azan (Settings, Your own azan) replaces these, so they hide then.
-        if Azan.isAvailable && model.prefs.azanSound && !Azan.voices.isEmpty {
-            AzanChoiceRows()
+    }
+}
+
+/// "Your own azan" row, opening the page where they pick an audio file on this iPhone.
+private struct OwnAzanLinkRow: View {
+    @State private var ownSet = OwnAzan.isSet
+    var body: some View {
+        NavigationLink {
+            OwnAzanView()
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(W("phone.azan.own"))
+                    Text(ownSet ? W("phone.alerts.yourFile") : W("phone.alerts.pickAudio")).font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Text(ownSet ? W("common.on") : W("common.off")).foregroundStyle(.secondary)
+            }
         }
+        .onAppear { ownSet = OwnAzan.isSet }
     }
 }
 
@@ -1080,7 +1215,21 @@ private struct AlarmSoundSection: View {
 
 private struct WakeHadithSection: View {
     @Environment(AppModel.self) private var model
+    /// The morning hadith sits under Alarms. The two sahur fasting lines sit under Ramadan and fasting.
+    enum Part { case morning, sahur }
+    var part: Part = .morning
     var body: some View {
+        if part == .morning { morning } else if model.prefs.sahurAlarm != nil { sahur }
+    }
+
+    @ViewBuilder private var sahur: some View {
+        Section {
+            HadithView(id: .monThu, style: .line).hadithRow()
+            HadithView(id: .whiteDays, style: .line).hadithRow()
+        }
+    }
+
+    @ViewBuilder private var morning: some View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
                 Text("اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا")
@@ -1094,10 +1243,6 @@ private struct WakeHadithSection: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
             .padding(.vertical, 4)
-            if model.prefs.sahurAlarm != nil {
-                HadithView(id: .monThu, style: .line).hadithRow()
-                HadithView(id: .whiteDays, style: .line).hadithRow()
-            }
         }
     }
 }
@@ -1457,7 +1602,7 @@ private struct CheckRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                .foregroundStyle(ok ? look.palette.actx : Color.orange)
+                .foregroundStyle(ok ? look.palette.actx : Theme.gold)
                 .font(.title3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -1698,7 +1843,7 @@ private struct TestStep: View {
             ForEach(checkRows(), id: \.title) { r in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: r.ok == nil ? "questionmark.circle" : (r.ok == true ? "checkmark.circle.fill" : "exclamationmark.circle.fill"))
-                        .foregroundStyle(r.ok == nil ? Color.secondary : (r.ok == true ? look.palette.actx : Color.orange))
+                        .foregroundStyle(r.ok == nil ? Color.secondary : (r.ok == true ? look.palette.actx : Theme.gold))
                         .font(.title3).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(r.title).font(.subheadline.weight(.semibold))
@@ -1732,7 +1877,7 @@ private struct TestStep: View {
                 .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(look.palette.actx)
             heading(t.title, t.why)
             if stillOff {
-                Text(W("chk.stillOff")).font(.footnote.weight(.semibold)).foregroundStyle(Color.orange)
+                Text(W("chk.stillOff")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold)
             }
             ForEach(Array(t.steps.enumerated()), id: \.offset) { n, s in
                 Text("\(n + 1). \(s)").font(.subheadline).fixedSize(horizontal: false, vertical: true)

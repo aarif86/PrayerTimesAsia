@@ -14,6 +14,9 @@ concurrency:
   group: firebase-deploy
   cancel-in-progress: false
 
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

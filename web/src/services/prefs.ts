@@ -1,3 +1,5 @@
+import type { JoinChoice } from '../core/musafir'
+import { JOIN_CHOICES } from '../core/musafir'
 import { unifyAlerts } from '../core/alertMode'
 import { FUN_MODES, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
@@ -85,6 +87,12 @@ export interface Preferences {
   arrivalBannerDismissed: boolean
   /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
   musafirChipDismissed: boolean
+  /** "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival. */
+  stayLonger: boolean
+  /** Was a traveller last time we checked, so coming home can say Welcome home once. */
+  wasTraveller: boolean
+  /** How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen. */
+  joinChoice: JoinChoice
   /** Long summer days notes closed, one per place and summer (core/longDays.ts longDaysKey). Stays on this device. */
   longDaysClosed: string[]
   /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this device. */
@@ -101,6 +109,8 @@ export interface Preferences {
   sunnahLog: Record<string, string[]>
   /** The quiet sunnah line under each prayer when Show more is open. */
   showSunnah: boolean
+  /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
+  showNowPill: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
@@ -253,6 +263,9 @@ export const DEFAULT_PREFS: Preferences = {
   arrivedAt: null,
   arrivalBannerDismissed: true,
   musafirChipDismissed: false,
+  stayLonger: false,
+  wasTraveller: false,
+  joinChoice: 'none',
   longDaysClosed: [],
   sourceAwayClosed: [],
   trip: [],
@@ -263,6 +276,7 @@ export const DEFAULT_PREFS: Preferences = {
   prayedAt: {},
   sunnahLog: {},
   showSunnah: true,
+  showNowPill: true,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},
@@ -403,6 +417,7 @@ export function decodePreferences(raw: unknown): Preferences {
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
   if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
+  if (!JOIN_CHOICES.includes(out.joinChoice)) out.joinChoice = 'none'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null
   // One Off, Notify or Alarm per prayer in Alerts and alarms (core/alertMode.ts).

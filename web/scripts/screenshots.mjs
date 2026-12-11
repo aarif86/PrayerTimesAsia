@@ -71,15 +71,18 @@ const shots = [
   ['31-masjid-yours', { tab: 'masjid', appearance: 'dark', now: NIGHT, masjid: 'on' }],
   ['32-wake-up', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Subuh"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-switch[aria-label="Maghrib"] .mode-notify'); await p.waitForTimeout(200)
   }],
   ['33-wake-chip', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Subuh"] .mode-alarm'); await p.click('.sheet .done')
   }],
   ['38-prayer-alarms', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Asar"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-chip[aria-label^="Asar"]'); await p.waitForTimeout(300)
     await p.click('text=10 min after'); await p.waitForTimeout(300)
@@ -100,22 +103,26 @@ const shots = [
   }],
   ['44-sahur-alarm', { style: 'centre', appearance: 'dark', now: '2027-02-20T21:30:00+08:00', season: 'ramadan', preview: 'off', alerts: 'on' }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet [aria-label="Sahur alarm"]'); await p.waitForTimeout(300)
     await p.evaluate(() => [...document.querySelectorAll('.sheet *')].find((h) => h.textContent === 'Sahur alarm')?.scrollIntoView({ block: 'center' }))
   }],
   // Alerts and alarms: the time and Change under a prayer, its page, and the Ramadan switches in plain words.
   ['49-alert-change', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Fajr"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-chip[aria-label^="Fajr"]'); await p.waitForTimeout(400)
   }],
   ['49b-alert-list', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
     await p.click('.sheet .mode-switch[aria-label="Fajr"] .mode-alarm'); await p.waitForTimeout(200)
     await p.click('.sheet .mode-switch[aria-label="Dhuhr"] .mode-notify'); await p.waitForTimeout(200)
   }],
   ['50-alert-extras', { style: 'centre', appearance: 'dark', now: NIGHT }, async (p) => {
     await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+    await p.click('.sheet [data-topic="ramadan"]'); await p.waitForTimeout(300)
     await p.evaluate(() => document.getElementById('demo-extras')?.scrollIntoView({ block: 'start' }))
   }],
   // Hijri calendar: tap the date on the Prayer screen.
@@ -138,6 +145,7 @@ for (const style of ['centre', 'sunPath', 'bands', 'simple', 'gold']) {
   for (const appearance of ['light', 'dark']) {
     shots.push([`50-alerts-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
       await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
       await p.click('.sheet .mode-pick[aria-label^="Fajr"]'); await p.waitForTimeout(200)
       await p.click('.choice-sheet [role=radio]:nth-child(2)'); await p.click('.choice-done'); await p.waitForTimeout(200)
       await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(200)
@@ -146,10 +154,12 @@ for (const style of ['centre', 'sunPath', 'bands', 'simple', 'gold']) {
     }])
     shots.push([`52-alerts-sheet-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
       await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
       await p.click('.sheet .mode-pick[aria-label^="Asr"]'); await p.waitForTimeout(500)
     }])
     shots.push([`51-alerts-prayer-${style}-${appearance}`, { style, appearance, now: NIGHT }, async (p) => {
       await p.click('button[aria-label^="Alerts and alarms"]'); await p.waitForTimeout(400)
+      await p.click('.sheet [data-topic="alerts"]'); await p.waitForTimeout(300)
       await p.click('.sheet .mode-chip, .sheet .mode-row-name'); await p.waitForTimeout(400)
     }])
   }

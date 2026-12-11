@@ -161,6 +161,10 @@ enum class RamadanWordKey {
     weekCardFollow,
     rayaCardTitle,
     rayaCardFrom,
+    stepSahur,
+    stepFasting,
+    stepIftar,
+    stepsAria,
 }
 
 internal object RamadanWordsData {
@@ -326,6 +330,10 @@ internal object RamadanWordsData {
             "weekCardFollow" to "Follow your local religious authority for the start of Ramadan and Eid.",
             "rayaCardTitle" to "Eid Mubarak",
             "rayaCardFrom" to "From {name}",
+            "stepSahur" to "Sahur",
+            "stepFasting" to "Fasting",
+            "stepIftar" to "Iftar",
+            "stepsAria" to "Today in Ramadan, {step}",
         ),
         RamadanContent.Lang.MS to mapOf(
             "today" to "hari ini",
@@ -484,6 +492,10 @@ internal object RamadanWordsData {
             "weekCardFollow" to "Ikut pihak berkuasa agama tempatan anda untuk awal Ramadan dan Hari Raya.",
             "rayaCardTitle" to "Selamat Hari Raya Aidilfitri",
             "rayaCardFrom" to "Daripada {name}",
+            "stepSahur" to "Sahur",
+            "stepFasting" to "Berpuasa",
+            "stepIftar" to "Berbuka",
+            "stepsAria" to "Hari ini dalam Ramadan, {step}",
         ),
         RamadanContent.Lang.ID to mapOf(
             "today" to "hari ini",
@@ -642,6 +654,10 @@ internal object RamadanWordsData {
             "weekCardFollow" to "Ikuti otoritas agama setempat untuk awal Ramadan dan Idulfitri.",
             "rayaCardTitle" to "Selamat Hari Raya Idulfitri",
             "rayaCardFrom" to "Dari {name}",
+            "stepSahur" to "Sahur",
+            "stepFasting" to "Berpuasa",
+            "stepIftar" to "Berbuka",
+            "stepsAria" to "Hari ini di bulan Ramadan, {step}",
         ),
     )
 }

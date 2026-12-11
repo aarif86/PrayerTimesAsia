@@ -31,9 +31,13 @@ class MusafirTest {
 
     @Test fun concessionEndsAfterThreeOrFifteenDays() {
         assertTrue(Musafir.status(sg, kl, 3, shafii) is Musafir.Status.Traveller)
-        assertTrue(Musafir.status(sg, kl, 4, shafii) is Musafir.Status.Settled)
-        assertTrue(Musafir.status(sg, kl, 15, hanafi) is Musafir.Status.Traveller)
-        assertTrue(Musafir.status(sg, kl, 16, hanafi) is Musafir.Status.Settled)
+        // The day you arrive (0) and the day you leave (4) are not counted, so day 4 still holds.
+        assertTrue(Musafir.status(sg, kl, 4, shafii) is Musafir.Status.Traveller)
+        assertTrue(Musafir.status(sg, kl, 5, shafii) is Musafir.Status.Settled)
+        assertTrue(Musafir.status(sg, kl, 16, hanafi) is Musafir.Status.Traveller)
+        assertTrue(Musafir.status(sg, kl, 17, hanafi) is Musafir.Status.Settled)
+        // Saying you will stay longer ends the concession at once.
+        assertTrue(Musafir.status(sg, kl, 1, shafii, stayLonger = true) is Musafir.Status.Settled)
     }
 
     @Test fun neverSaysEightyOneKmIsLessThanEightyOne() {
@@ -42,5 +46,24 @@ class MusafirTest {
         val (counts, text) = Musafir.distanceCheck(s, shafii)!!
         assertEquals(false, counts)
         assertTrue(text, text.startsWith("You are 80 km from home. That is less than 81 km"))
+    }
+
+    @Test fun joinChoiceChangesAlertsOnlyWhenChosen() {
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.NONE, friday = false, ramadan = false))
+        assertEquals(Musafir.JoinKind.EARLY, Musafir.joinPlan(Prayer.DHUHR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.DROP, Musafir.joinPlan(Prayer.ASR, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.EARLY, Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.DROP, Musafir.joinPlan(Prayer.ISHA, JoinChoice.EARLY, false, false))
+        assertEquals(Musafir.JoinKind.NIAT, Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.LATER, Musafir.joinPlan(Prayer.ASR, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.NIAT, Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, false))
+        assertEquals(Musafir.JoinKind.LATER, Musafir.joinPlan(Prayer.ISHA, JoinChoice.LATER, false, false))
+    }
+
+    @Test fun joinNeverTouchesFajrFridayZohorOrRamadanMaghribAndIsyak() {
+        assertNull(Musafir.joinPlan(Prayer.FAJR, JoinChoice.LATER, false, false))
+        assertNull(Musafir.joinPlan(Prayer.DHUHR, JoinChoice.LATER, friday = true, ramadan = false))
+        assertNull(Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, ramadan = true))
+        assertNull(Musafir.joinPlan(Prayer.ISHA, JoinChoice.EARLY, false, ramadan = true))
     }
 }

@@ -39,6 +39,12 @@ object AppWords {
         return when (tag) { "in" -> "id"; else -> tag }.takeIf { t -> LANGUAGES.any { it.first == t } }
     }
 
+    /** The language the app screens are really in right now: the pick, else the phone's, else English. */
+    fun inUse(context: Context): String {
+        val tag = context.resources.configuration.locales[0].language.let { if (it == "in") "id" else it }
+        return tag.takeIf { t -> LANGUAGES.any { it.first == t } } ?: "en"
+    }
+
     /** Pick the app language (null = follow the phone). Android 13 and later only; the app restarts its screen in that language. */
     fun pick(context: Context, language: String?) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return

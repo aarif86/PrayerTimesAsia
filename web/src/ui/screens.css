@@ -1542,3 +1542,40 @@ html[data-large-text] .pname { font-size: 20px; }
 .sn-plain { margin: 0; font-size: 14px; line-height: 1.45; }
 .sn-hadith .caption { margin: 0; }
 .sn-note { margin: 12px 0 0; }
+
+/* Settings search: a round button that opens a full bar with Cancel, then the matching settings. */
+.settings-title-row { display: flex; align-items: center; gap: 10px; }
+.round-search { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--stroke, rgba(128,128,128,.25)); background: var(--fill); color: inherit; display: grid; place-items: center; margin-top: 20px; cursor: pointer; }
+.st-bands .round-search { border-radius: 0; }
+.settings-search-bar { display: flex; align-items: center; gap: 8px; margin-top: 22px; }
+.settings-search-bar .search-box { flex: 1; min-width: 0; margin-top: 0; min-height: 44px; border-radius: 999px; }
+.st-bands .settings-search-bar .search-box { border-radius: 0; }
+.search-clear { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(128,128,128,.3); color: inherit; display: grid; place-items: center; cursor: pointer; }
+.search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.search-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--fill); color: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+.st-bands .search-chip { border-radius: 0; }
+.search-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 30px 12px 8px; opacity: .95; }
+.settings-search-bar .plain-btn { flex: 0 0 auto; white-space: nowrap; margin: 0; } .settings-search-bar .search-box input { min-width: 0; }
+
+.settings-search-open { width: 100%; border: 0; min-height: 44px; border-radius: 999px; font-size: 17px; text-align: left; cursor: pointer; margin: 8px 0 4px; }
+.st-bands .settings-search-open { border-radius: 0; }
+.journey-section { font-size: 20px; font-weight: 700; margin: 18px 4px 4px; }
+
+/* Ramadan day: Sahur, Fasting, Iftar. Soft steps, the current one bold. No counts. */
+.fast-steps { display: flex; align-items: flex-start; list-style: none; margin: 2px 0 0; padding: 0; }
+.fast-steps li { flex: 1; text-align: center; font-size: 13px; opacity: .6; position: relative; }
+.fast-steps li i { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 4px; background: color-mix(in srgb, var(--fg) 22%, transparent); position: relative; z-index: 1; }
+.fast-steps li + li::before { content: ""; position: absolute; top: 6px; right: 50%; width: 100%; height: 2px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
+.fast-steps li.done { opacity: .85; }
+.fast-steps li.done i { background: color-mix(in srgb, var(--gold) 60%, transparent); }
+.fast-steps li.done + li::before, .fast-steps li.on::before { background: color-mix(in srgb, var(--gold) 60%, transparent); }
+.fast-steps li.on { opacity: 1; font-weight: 800; }
+.fast-steps li.on i { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
+
+/* The next prayer on the other tabs. Light chip, no dark fill. */
+.now-pill { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 96px); margin: 4px auto 0; padding: 7px 14px 7px 10px;
+  border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative; z-index: 4; }
+.now-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none; }
+
+/* 1 Rajab dua (Prayer tab note and calendar day card) */
+.rajab-note .arabic, .rajab-dua .arabic { font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: 24px; line-height: 1.9; text-align: center; }

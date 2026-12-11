@@ -16,6 +16,7 @@
   --t-maghrib: rgb(222, 92, 84);
   --t-isha: rgb(107, 94, 194);
   --north: rgb(224, 99, 79);
+  --calm-tile: #6B5EC2; /* icon tiles with a white glyph: indigo, never orange */
   --warning: rgb(237, 168, 61);
   --grade-a: rgb(115, 219, 158);
   --grade-b: rgb(140, 199, 255);
@@ -48,6 +49,7 @@
 }
 
 :root[data-theme="light"] {
+  --calm-tile: #3A3480;
   --fg: #111114;
   --fg2: rgba(40, 40, 46, 0.78);
   --fg3: rgba(60, 60, 67, 0.55);
@@ -69,7 +71,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) { --fg: #111114; --fg2: rgba(40, 40, 46, 0.78); --fill: rgba(0, 0, 0, 0.07); --glass: rgba(255, 255, 255, 0.46); --accent: rgb(178, 84, 31); --on-accent: #fff; color-scheme: light; }
+  :root:not([data-theme]) { --calm-tile: #3A3480; --fg: #111114; --fg2: rgba(40, 40, 46, 0.78); --fill: rgba(0, 0, 0, 0.07); --glass: rgba(255, 255, 255, 0.46); --accent: rgb(178, 84, 31); --on-accent: #fff; color-scheme: light; }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -394,7 +396,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .check-card.warn .check-card-head svg { color: var(--accent); }
 .sheet-back { color: var(--accent); margin-bottom: 8px; }
 .check-row { align-items: flex-start; }
-.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: #fff; background: #E0634F; }
+.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: #fff; background: #8A6410; }
 .check-dot.ok { background: #2E8B6A; }
 .check-fix { margin-top: 8px; font-size: 14px; padding: 7px 12px; }
 .bell.bell-alarm { color: var(--gold, #E2B65A); }

@@ -78,14 +78,15 @@ class Resolver(
 
     fun daysHere(now: Instant): Int {
         val arrived = prefs.arrivedAt ?: return 0
-        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone), now.atZone(systemZone)).toInt())
+        // Calendar days, so the day you arrive is day 0 and does not count.
+        return max(0, ChronoUnit.DAYS.between(Instant.ofEpochMilli(arrived).atZone(systemZone).toLocalDate(), now.atZone(systemZone).toLocalDate()).toInt())
     }
 
     /** Null until home is set and confirmed, so a guessed home never says "traveller" or "home" by mistake. */
     fun musafirStatus(now: Instant): Musafir.Status? {
         val place = activePlace ?: return null
         if (!prefs.homeConfirmed) return null
-        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules)
+        return Musafir.status(prefs.home?.coordinates, place.coordinates, daysHere(now), musafirRules, prefs.stayLonger)
     }
 
     /** The official table that applies here (MUIS / JAKIM / Kemenag), if any. */
@@ -199,6 +200,34 @@ class Resolver(
         val m = fmt("%02d", minutes % 60)
         if (prefs.use24Hour) return fmt("%02d:%s", h, m)
         return "${if (h % 12 == 0) 12 else h % 12}:$m ${if (h < 12) "AM" else "PM"}"
+    }
+
+    /** The traveller concession (shorten and join) can still hold at this time. */
+    fun concessionHolds(time: Instant, now: Instant): Boolean {
+        if (!prefs.musafirEnabled || prefs.stayLonger) return false
+        if (musafirStatus(now)?.isTraveller != true) return false
+        val arrived = prefs.arrivedAt ?: return false
+        val last = Musafir.lastDay(Instant.ofEpochMilli(arrived).atZone(zone).toLocalDate(), musafirRules)
+        return time.isBefore(last.plusDays(1).atStartOfDay(zone).toInstant())
+    }
+
+    /** The join choice for this prayer at this time, only while the traveller concession can hold (Shafi'i, not Hanafi). */
+    fun joinPlanFor(prayer: Prayer, time: Instant, now: Instant): Musafir.JoinKind? {
+        if (prefs.joinChoice == JoinChoice.NONE || asrSchool == AsrSchool.HANAFI || !concessionHolds(time, now)) return null
+        return Musafir.joinPlan(prayer, prefs.joinChoice, isFriday(time), isRamadanDay(time))
+    }
+
+    /** The short traveller line on a Zohor, Asar or Isyak alert. Not chosen yet: it also asks how they join. */
+    fun travellerAlertLine(prayer: Prayer, time: Instant, now: Instant): String? {
+        if (!concessionHolds(time, now)) return null
+        val joins = asrSchool != AsrSchool.HANAFI
+        val line = when (prayer) {
+            Prayer.DHUHR -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.ASR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ISHA -> if (joins) NotifyWords.line(appLang, "notify.travShortenJoin", "name" to Prayer.MAGHRIB.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            Prayer.ASR -> if (joins) NotifyWords.line(appLang, "notify.travAsrJoined", "name" to Prayer.DHUHR.name(naming)) else NotifyWords.line(appLang, "notify.travShorten")
+            else -> return null
+        }
+        return if (prefs.joinChoice == JoinChoice.NONE && joins) line + " " + NotifyWords.line(appLang, "notify.joinChoose") else line
     }
 
     fun isFriday(instant: Instant): Boolean = instant.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
@@ -453,6 +482,16 @@ class Resolver(
     fun imsak(day: PrayerDay): Instant = day.fajrAsCalculated.minusSeconds(600)
 
     enum class FastingKind { IMSAK, BERBUKA }
+
+    /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+    enum class FastingStep { SAHUR, FASTING, IFTAR }
+
+    fun fastingStep(now: Instant): FastingStep? {
+        val today = day(now) ?: return null
+        if (!isRamadanDay(now)) return null
+        if (now < imsak(today)) return FastingStep.SAHUR
+        return if (now < today.time(Prayer.MAGHRIB)) FastingStep.FASTING else FastingStep.IFTAR
+    }
 
     /** In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it, then tomorrow's Imsak. */
     fun fastingMoment(now: Instant): Pair<FastingKind, Instant>? {

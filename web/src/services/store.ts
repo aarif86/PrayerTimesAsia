@@ -20,7 +20,7 @@ import { canSetRest, cappedThreads, countRamadanDays, dayState, dayThreads, effe
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
 import { applyNudges, fajrAsCalculated, nudgeAllowed } from '../core/nudge'
 import { awayFromMethodCountry, timeKind, type TimeKind } from '../core/timeKind'
-import { countryForTimeZone, FALLBACK_PROFILE, methodHere, personalNaming, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
+import { countryForTimeZone, FALLBACK_PROFILE, methodHere, namingForLanguage, profileFor, profileMethod, sourceSummary, type CountryProfile } from '../core/regions'
 import {
   disagreements, jamaahTimes, mosqueAsr, mosqueMethod, mosqueNear, type MosqueDataset, type MosqueProfile,
 } from '../core/sources'
@@ -220,7 +220,7 @@ class AppStore {
   private settingsFacts(): SettingsFacts {
     const p = this.prefs
     return {
-      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto',
+      look: p.todayStyle, theme: p.appearance, language: p.appLanguageOverride ?? 'auto', languageInUse: this.appWordsLang,
       alertPrayers: p.notificationsEnabled ? p.notifyPrayers.length : 0,
       azanSound: p.azanSound, azanVoice: p.azanVoice, azanLength: p.azanFull ? 'full' : 'short', ownAzan: false,
       alarms: [p.wakeUp, p.sahurAlarm, p.dhuhrAlarm, p.asrAlarm, p.maghribAlarm, p.ishaAlarm].filter((a) => a != null).length,
@@ -270,7 +270,8 @@ class AppStore {
   }
   /** The language for the longer content (Ramadan page, hadith, alert lines), which is only in English, Malay and Indonesian so far. */
   get appLang(): Lang3 { return contentLang(this.appWordsLang) }
-  get personalNaming(): NamingStyle { return personalNaming(navigatorLocale()) }
+  /** Follows the app language (the Settings pick, else the browser's), so switching the app to Arabic gives Arabic names. English when we have no names in it. */
+  get personalNaming(): NamingStyle { return namingForLanguage(this.appWordsLang) ?? 'arabic' }
   /** Your names, from your browser's language (English unless it has names in it), not from where you are. */
   get naming(): NamingStyle { return this.prefs.namingOverride ?? this.personalNaming }
   /** The words used where you are (the masjid's signs). */
@@ -305,14 +306,17 @@ class AppStore {
   }
 
   daysHere(now = this.now()): number {
-    return this.prefs.arrivedAt ? Math.max(0, Math.floor((now - this.prefs.arrivedAt) / 86_400_000)) : 0
+    // Calendar days, so the day you arrive is day 0 and does not count.
+    if (!this.prefs.arrivedAt) return 0
+    const day = (t: number) => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) }
+    return Math.max(0, Math.round((day(now) - day(this.prefs.arrivedAt)) / 86_400_000))
   }
 
   musafirStatus(now = this.now()): MusafirStatus | null {
     const place = this.activePlace
     // A guessed home never says "traveller" or "home" until the user confirms it.
     if (!place || !this.prefs.homeConfirmed) return null
-    return musafirStatus(this.prefs.home?.coordinates, place.coordinates, this.daysHere(now), this.musafirRules)
+    return musafirStatus(this.prefs.home?.coordinates, place.coordinates, this.daysHere(now), this.musafirRules, this.prefs.stayLonger)
   }
 
   get officialSource(): OfficialSource | null {
@@ -483,6 +487,14 @@ class AppStore {
     this.update((p) => { p.sourceAwayClosed = [...p.sourceAwayClosed.filter((k) => k !== key), key].slice(-30) })
   }
 
+  /** The 1 Rajab dua note: its key (one per Hijri year) on 1 Rajab, unless it was closed. */
+  rajabNote(now: number): string | null {
+    const h = this.hijriOf(now)
+    if (h.month !== 7 || h.day !== 1) return null
+    const key = `rajab-${h.year}`
+    return this.prefs.longDaysClosed.includes(key) ? null : key
+  }
+
   closeLongDaysNote(key: string): void {
     this.update((p) => { p.longDaysClosed = [...p.longDaysClosed.filter((k) => k !== key), key].slice(-30) })
   }
@@ -559,6 +571,14 @@ class AppStore {
     const tomorrow = this.day(noonDaysAfter(now, 1, this.timeZone))
     if (tomorrow && this.isRamadanDay(tomorrow.times.dhuhr)) return { kind: 'imsak', time: this.imsak(tomorrow) }
     return null
+  }
+
+  /** Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Null outside a Ramadan day. */
+  fastingStep(now: number): 'sahur' | 'fasting' | 'iftar' | null {
+    const today = this.day(now)
+    if (!today || !this.isRamadanDay(now)) return null
+    if (now < this.imsak(today)) return 'sahur'
+    return now < today.times.maghrib ? 'fasting' : 'iftar'
   }
 
   // Fasting log, kept on this device only.
@@ -722,9 +742,22 @@ class AppStore {
     return at ? this.formatted(at) : null
   }
 
+  /**
+   * Has this prayer's time come? Earlier days yes, later days no, today once its start time has passed.
+   * A prayer can only be ticked once it has started. Taking a tick off is always allowed.
+   */
+  hasStarted(p: Prayer, key: string, now = this.now()): boolean {
+    const today = this.dayKey(now)
+    if (key < today) return true
+    if (key > today) return false
+    const start = this.day(now)?.times[p]
+    return start == null || start <= now
+  }
+
   togglePrayed(p: Prayer, ms: number): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (!(this.prefs.prayedLog[key] ?? []).includes(p) && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -743,6 +776,7 @@ class AppStore {
   /** Tick or untick a prayer on a day inside the window (the month page's day sheet). */
   setPrayedKey(p: Prayer, key: string, on: boolean): void {
     if (!this.canEditDay(key)) return
+    if (on && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
@@ -765,6 +799,7 @@ class AppStore {
   setPrayed(p: Prayer, ms: number, at: number | null): void {
     const key = this.dayKey(ms)
     if (!this.canEditDay(key)) return
+    if (at !== null && !this.hasStarted(p, key)) return
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const times = (prefs.prayedAt[key] ??= {})
@@ -1012,6 +1047,8 @@ class AppStore {
         p.lastCountryCode = code
         p.arrivedAt = this.now()
         p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
         p.arrivalBannerDismissed = firstEver
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
       }
@@ -1233,6 +1270,8 @@ function demoPreferences(demo: Demo): Preferences {
     p.musafirEnabled = true
     p.arrivedAt = now
     p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
     p.arrivalBannerDismissed = false
     p.trip = [
       { countryCode: 'VN', countryName: 'Vietnam', placeName: 'Hoàn Kiếm', arrived: now },
@@ -1247,6 +1286,8 @@ function demoPreferences(demo: Demo): Preferences {
     p.musafirEnabled = true
     p.arrivedAt = now
     p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
     p.arrivalBannerDismissed = false
   }
   return p

@@ -95,6 +95,14 @@ enum class SahurTiming(val minutes: Int) {
     fun date(day: PrayerDay): java.time.Instant = day.time(Prayer.FAJR).minusSeconds(minutes * 60L)
 }
 
+/** A traveller's way of joining prayers (jamak). Early is takdim, later is takhir. */
+@Serializable
+enum class JoinChoice {
+    @SerialName("none") NONE,
+    @SerialName("early") EARLY,
+    @SerialName("later") LATER,
+}
+
 /**
  * Alarms for the other four prayers (Subuh has [WakeUpTiming]): for heavy
  * sleepers, a nap before Asar, or someone who keeps putting a prayer off.
@@ -245,6 +253,35 @@ enum class TodayStyle {
  * "automatic for the country I'm in" - the travel-mode behaviour. Every field
  * has a default, so adding a preference never throws away the ones already set.
  */
+/** Days of fasting owed for one reason, added by hand. The reason is one of haid, pregnant, nursing, ill, travel, other. */
+@Serializable
+data class FastOwed(val id: String, val reason: String, val days: Int) {
+    companion object { val REASONS = listOf("haid", "pregnant", "nursing", "ill", "travel", "other") }
+}
+
+/** Fasts still to make up: the missed ones in the Ramadan record, days added by hand, less those made up. Never below zero. */
+data class FastsToMakeUp(val record: Int, val added: Int, val madeUp: Int) {
+    val total: Int get() = maxOf(0, record + added - madeUp)
+}
+
+/**
+ * Prayer alerts stay quiet while resting. Never for longer than 15 days (haid) or 40 (nifas), so forgetting to end
+ * rest days cannot silence them for good. [todayKey] is "yyyy-MM-dd".
+ */
+fun Preferences.restQuietAt(todayKey: String): Boolean {
+    val since = trackerPausedSince ?: return false
+    if (!restQuiet) return false
+    val start = runCatching { java.time.LocalDate.parse(since) }.getOrNull() ?: return false
+    val today = runCatching { java.time.LocalDate.parse(todayKey) }.getOrNull() ?: return false
+    return !today.isAfter(start.plusDays(if (restReason == "nifas") 40L else 15L))
+}
+
+fun Preferences.fastsToMakeUp(): FastsToMakeUp = FastsToMakeUp(
+    record = fastLog.values.count { it.isMissed },
+    added = fastOwed.sumOf { maxOf(0, it.days) },
+    madeUp = fastMadeUp + fastLog.values.count { it == FastMark.QADHA },
+)
+
 @Serializable
 data class Preferences(
     val hasOnboarded: Boolean = false,
@@ -297,6 +334,12 @@ data class Preferences(
     val arrivalBannerDismissed: Boolean = true,
     /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
     val musafirChipDismissed: Boolean = false,
+    /** "I will stay longer than the travel days here": ends the concession for this trip. Reset on each new arrival. */
+    val stayLonger: Boolean = false,
+    /** Was a traveller last time we checked, so coming home can say Welcome home once. */
+    val wasTraveller: Boolean = false,
+    /** How a traveller joins Zohor with Asar and Maghrib with Isyak. Fewer alerts when early or later is chosen. */
+    val joinChoice: JoinChoice = JoinChoice.NONE,
     /** Long summer days notes closed, one per place and summer ([LongDays.key]). Stays on this phone. */
     val longDaysClosed: List<String> = emptyList(),
     /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone. */
@@ -305,6 +348,18 @@ data class Preferences(
 
     // Prayer tracker (opt-in)
     val trackerEnabled: Boolean = true,
+    /** "Not for me? Hide rest days": hides every haid and nifas rest day control. Never asked, off by default. */
+    val restDaysHidden: Boolean = false,
+    /** Fasts owed from before the app, added by hand (for example three years of nursing). Only on this phone. */
+    val fastOwed: List<FastOwed> = emptyList(),
+    /** Fasts made up with "I made up a fast today". Made up days marked in the Ramadan record count too. */
+    val fastMadeUp: Int = 0,
+    /** While resting, prayer alerts and nudges pause (alarms the person set still ring). On by default. */
+    val restQuiet: Boolean = true,
+    /** Why the person is resting: "haid" or "nifas". Only decides how long alerts may stay quiet if rest days are forgotten. */
+    val restReason: String = "haid",
+    /** The day rest days ended, so a "Welcome back" card shows once on the Prayer screen. Cleared when dismissed. */
+    val restEndedAt: String? = null,
     /** "yyyy-MM-dd" (local date) → prayers marked as prayed. */
     val prayedLog: Map<String, Set<Prayer>> = emptyMap(),
     /** Days excused (haid, illness, ...): they keep the streak alive. */
@@ -321,6 +376,8 @@ data class Preferences(
     val sunnahArchived: Double = 0.0,
     /** The quiet sunnah line under each prayer when Show more is open. */
     val showSunnah: Boolean = true,
+    /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
+    val showNowPill: Boolean = true,
     /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */

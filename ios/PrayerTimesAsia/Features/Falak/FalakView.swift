@@ -25,7 +25,7 @@ struct FalakView: View {
             switch self {
             case .sky: W("falak.tabSky")
             case .then: W("falak.tabThen")
-            case .now: W("common.now")
+            case .now: W("falak.tabTools")
             case .why: W("falak.tabWhy")
             }
         }
@@ -44,10 +44,10 @@ struct FalakView: View {
                                 switch tab {
                                 case .sky:
                                     SkySliderCard(place: place, now: context.date)
-                                    toolRows(place: place, now: context.date, full: false)
+                                    toolsLink
                                 case .then: ThenStory()
                                 case .now:
-                                    toolRows(place: place, now: context.date, full: true)
+                                    toolRows(place: place, now: context.date)
                                     SunSafetyCard()
                                 case .why: WhyItHelps()
                                 }
@@ -121,7 +121,23 @@ struct FalakView: View {
         .background(p.sep, in: RoundedRectangle(cornerRadius: r, style: .continuous))
     }
 
-    private func toolRows(place: Place, now: Date, full: Bool) -> some View {
+    /// The Sky tab keeps only the sun slider. One line leads on to the tools.
+    private var toolsLink: some View {
+        let p = look.palette
+        return Button { withAnimation(.smooth) { tab = .now } } label: {
+            HStack(spacing: 8) {
+                Text(W("falak.openTools")).lookFont(16, .semibold)
+                Image(systemName: "arrow.right").font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(p.actx)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Tools in three named groups: your shadow, the qibla, and checking and learning.
+    private func toolRows(place: Place, now: Date) -> some View {
         let ymd = model.ymd(now)
         let plan = Falak.shadowDay(year: ymd.0, month: ymd.1, day: ymd.2, coordinates: place.coordinates)
         let asr = Prayer.asr.name(model.naming)
@@ -129,40 +145,59 @@ struct FalakView: View {
         let qiblaLine = qiblaSub(place: place, now: now, today: today)
         // The camera tools and the spirit level need a phone in the hand, so a Mac leaves them out.
         let phoneOnly: Set<String> = ["camera.viewfinder", "arkit", "level"]
-        let rows: [ToolItem] = toolItems(asr: asr, plan: plan, qiblaLine: qiblaLine, now: now, full: full)
-            .filter { !(Device.isMac && phoneOnly.contains($0.symbol)) }
-        return VStack(spacing: 0) {
-            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-                if index > 0 && look != .bands {
-                    Rectangle().fill(look.palette.sep).frame(height: 1).padding(.leading, 66)
+        let groups = toolGroups(asr: asr, plan: plan, qiblaLine: qiblaLine, now: now).map { group in
+            (heading: group.heading, rows: group.rows.filter { !(Device.isMac && phoneOnly.contains($0.symbol)) })
+        }.filter { !$0.rows.isEmpty }
+        // Band colours carry on from one group to the next.
+        let starts = groups.indices.map { i in groups[..<i].reduce(0) { $0 + $1.rows.count } }
+        return VStack(alignment: .leading, spacing: 18) {
+            ForEach(Array(groups.enumerated()), id: \.offset) { offset, group in
+                let start = starts[offset]
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(group.heading)
+                        .lookFont(13, .semibold)
+                        .textCase(.uppercase)
+                        .foregroundStyle(look.palette.tx2)
+                        .padding(.horizontal, look == .bands ? 24 : 6)
+                        .accessibilityAddTraits(.isHeader)
+                    VStack(spacing: 0) {
+                        ForEach(Array(group.rows.enumerated()), id: \.offset) { index, row in
+                            if index > 0 && look != .bands {
+                                Rectangle().fill(look.palette.sep).frame(height: 1).padding(.leading, 66)
+                            }
+                            ToolRow(index: start + index, symbol: row.symbol, title: row.title, subtitle: row.subtitle,
+                                    trailing: row.trailing, action: row.action)
+                        }
+                    }
+                    .modifier(ToolGroupStyle())
                 }
-                ToolRow(index: index, symbol: row.symbol, title: row.title, subtitle: row.subtitle,
-                        trailing: row.trailing, action: row.action)
             }
         }
-        .modifier(ToolGroupStyle())
     }
 
-    private func toolItems(asr: String, plan: Falak.ShadowDay, qiblaLine: String, now: Date, full: Bool) -> [ToolItem] {
-        var rows: [ToolItem] = [
-            ToolItem(symbol: "figure.walk", title: W("falak.stepsTitle"), subtitle: W("falak.stepsSub", ["name": asr]),
-                     trailing: Falak.stepsText(Falak.asrSteps(plan, school: model.asrSchool)), action: { showSteps = true }),
-            ToolItem(symbol: "camera.viewfinder", title: W("falak.cameraTitle"), subtitle: W("falak.cameraTitleSub"), trailing: nil,
-                     action: { showCamera = true }),
-            ToolItem(symbol: "location.north.line.fill", title: W("falak.qiblaSunTitle"), subtitle: qiblaLine, trailing: nil,
-                     action: { showExpert = true })
-        ]
-        if full {
-            rows.append(ToolItem(symbol: "sun.max.circle.fill", title: W("falak.sunOverKaaba"),
-                                 subtitle: model.longDate(Falak.nextQiblaDay(after: now)), trailing: nil, action: { showExpert = true }))
-            rows.append(ToolItem(symbol: "arkit", title: W("falak.camera"), subtitle: W("falak.cameraSub"), trailing: nil,
-                                 action: { showAR = true }))
-            rows.append(ToolItem(symbol: "level", title: W("falak.level"), subtitle: W("falak.levelSub"), trailing: nil,
-                                 action: { showLevel = true }))
-            rows.append(ToolItem(symbol: "slider.horizontal.3", title: W("falak.expert"),
-                                 subtitle: W("falak.expertSub"), trailing: nil, action: { showExpert = true }))
-        }
-        return rows
+    private func toolGroups(asr: String, plan: Falak.ShadowDay, qiblaLine: String, now: Date) -> [(heading: String, rows: [ToolItem])] {
+        [
+            (W("falak.groupShadow"), [
+                ToolItem(symbol: "figure.walk", title: W("falak.stepsTitle"), subtitle: W("falak.stepsSub", ["name": asr]),
+                         trailing: Falak.stepsText(Falak.asrSteps(plan, school: model.asrSchool)), action: { showSteps = true }),
+                ToolItem(symbol: "camera.viewfinder", title: W("falak.measureShadow"), subtitle: W("falak.measureShadowSub"), trailing: nil,
+                         action: { showCamera = true })
+            ]),
+            (W("falak.groupQibla"), [
+                ToolItem(symbol: "location.north.line.fill", title: W("falak.qiblaSunTitle"), subtitle: qiblaLine, trailing: nil,
+                         action: { showExpert = true }),
+                ToolItem(symbol: "sun.max.circle.fill", title: W("falak.qiblaDay"),
+                         subtitle: model.longDate(Falak.nextQiblaDay(after: now)), trailing: nil, action: { showExpert = true }),
+                ToolItem(symbol: "arkit", title: W("falak.qiblaFloor"), subtitle: W("falak.qiblaFloorSub"), trailing: nil,
+                         action: { showAR = true })
+            ]),
+            (W("falak.groupCheck"), [
+                ToolItem(symbol: "level", title: W("falak.spiritLevel"), subtitle: W("falak.levelSub"), trailing: nil,
+                         action: { showLevel = true }),
+                ToolItem(symbol: "slider.horizontal.3", title: W("falak.fullDetails"),
+                         subtitle: W("falak.fullDetailsSub"), trailing: nil, action: { showExpert = true })
+            ])
+        ].map { (heading: $0.0, rows: $0.1) }
     }
 }
 
@@ -285,16 +320,19 @@ struct FalakExpertView: View {
                     TimelineView(.periodic(from: .now, by: 30)) { context in
                         ScrollView {
                             VStack(spacing: 16) {
-                                HStack(spacing: 8) {
-                                    Chip(text: W("falak.grade"), systemImage: SourceGrade.falak.symbol)
-                                    Chip(text: W("falak.pendingReview"), systemImage: "hourglass")
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                Text(W("falak.learnOnly"))
+                                    .font(.footnote)
+                                    .opacity(0.85)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 SunSafetyCard()
+                                ExpertHeading(W("falak.sectionSun"))
                                 ShadowCompassCard(place: place, now: context.date)
+                                ExpertHeading(W("falak.groupQibla"))
                                 QiblaDayCard(place: place, now: context.date)
                                 RashdulCard(place: place, now: context.date)
+                                ExpertHeading(W("falak.sectionTimes"))
                                 ShadowStickCard(place: place)
+                                ExpertHeading(W("falak.skySigns"))
                                 SkySignsCard(now: context.date)
                                 Text(Falak.reviewNote)
                                     .font(.footnote).opacity(0.75)
@@ -306,7 +344,7 @@ struct FalakExpertView: View {
                     }
                 }
             }
-            .navigationTitle(W("falak.expert"))
+            .navigationTitle(W("falak.fullDetails"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
         }
@@ -314,6 +352,21 @@ struct FalakExpertView: View {
 }
 
 // MARK: - Shared bits
+
+/// A small heading above a group of cards on the Full details page.
+private struct ExpertHeading: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text)
+            .font(.footnote.weight(.semibold))
+            .textCase(.uppercase)
+            .opacity(0.75)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 6)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
 
 private struct CardTitle: View {
     let title: String
