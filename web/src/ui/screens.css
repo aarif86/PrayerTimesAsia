@@ -1573,7 +1573,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .fast-steps li.on i { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
 
 /* The next prayer on the other tabs. Light chip, no dark fill. */
-.now-pill { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 96px); margin: calc(var(--safe-top, 0px) + 10px) auto 0; padding: 7px 14px 7px 10px;
+.now-pill { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 96px); margin: 4px auto 0; padding: 7px 14px 7px 10px;
   border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative; z-index: 4; }
 .now-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none; }
 
