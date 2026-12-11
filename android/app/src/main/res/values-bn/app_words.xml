@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">পরের দিন</string>
     <string name="today_backToToday" formatted="false">আজকে ফিরুন</string>
     <string name="today_datesSources" formatted="false">রমজান ও ঈদের তারিখ উৎসসহ</string>
+    <string name="calendar_hint" formatted="false">ক্যালেন্ডার খুলতে তারিখে ট্যাপ করুন। সেখানে রমজান, ঈদ ও বিশেষ দিনগুলো আছে।</string>
+    <string name="calendar_hintGot" formatted="false">বুঝেছি</string>
     <string name="today_leftToPray" formatted="false">নামাজের জন্য {time} বাকি</string>
     <string name="today_leftLabel" formatted="false">নামাজের জন্য বাকি</string>
     <string name="today_untilName" formatted="false">{name} পর্যন্ত</string>

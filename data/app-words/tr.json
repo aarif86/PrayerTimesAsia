@@ -103,6 +103,8 @@
   "today.nextDay": "Sonraki gün",
   "today.backToToday": "Bugüne dön",
   "today.datesSources": "Ramazan ve bayram tarihleri kaynaklarıyla",
+  "calendar.hint": "Takvimi açmak için tarihe dokunun. Ramazan, bayram ve özel günler orada.",
+  "calendar.hintGot": "Tamam",
   "today.leftToPray": "Kılmak için {time} kaldı",
   "today.leftLabel": "kılmak için kaldı",
   "today.untilName": "{name} vaktine kadar",

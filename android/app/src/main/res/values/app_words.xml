@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">Next day</string>
     <string name="today_backToToday" formatted="false">Back to today</string>
     <string name="today_datesSources" formatted="false">Ramadan and Eid dates with their sources</string>
+    <string name="calendar_hint" formatted="false">Tap the date to open the calendar, with Ramadan, Eid and special days.</string>
+    <string name="calendar_hintGot" formatted="false">Got it</string>
     <string name="today_leftToPray" formatted="false">{time} left to pray</string>
     <string name="today_leftLabel" formatted="false">left to pray</string>
     <string name="today_untilName" formatted="false">until {name}</string>

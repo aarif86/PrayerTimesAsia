@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">اگلا دن</string>
     <string name="today_backToToday" formatted="false">آج پر واپس</string>
     <string name="today_datesSources" formatted="false">رمضان اور عید کی تاریخیں ان کے ماخذ کے ساتھ</string>
+    <string name="calendar_hint" formatted="false">کیلنڈر کھولنے کے لیے تاریخ پر ٹیپ کریں، جس میں رمضان، عید اور خاص دن ہیں۔</string>
+    <string name="calendar_hintGot" formatted="false">سمجھ گیا</string>
     <string name="today_leftToPray" formatted="false">نماز کے لیے {time} باقی</string>
     <string name="today_leftLabel" formatted="false">نماز کے لیے باقی</string>
     <string name="today_untilName" formatted="false">{name} تک</string>

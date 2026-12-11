@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">Hari berikutnya</string>
     <string name="today_backToToday" formatted="false">Kembali ke hari ini</string>
     <string name="today_datesSources" formatted="false">Tarikh Ramadan dan Hari Raya dengan sumbernya</string>
+    <string name="calendar_hint" formatted="false">Ketik tarikh untuk membuka kalendar, dengan Ramadan, Hari Raya dan hari istimewa.</string>
+    <string name="calendar_hintGot" formatted="false">Faham</string>
     <string name="today_leftToPray" formatted="false">Tinggal {time} untuk solat</string>
     <string name="today_leftLabel" formatted="false">lagi untuk solat</string>
     <string name="today_untilName" formatted="false">sebelum {name}</string>

@@ -103,6 +103,8 @@
   "today.nextDay": "Next day",
   "today.backToToday": "Back to today",
   "today.datesSources": "Ramadan and Eid dates with their sources",
+  "calendar.hint": "Tap the date to open the calendar, with Ramadan, Eid and special days.",
+  "calendar.hintGot": "Got it",
   "today.leftToPray": "{time} left to pray",
   "today.leftLabel": "left to pray",
   "today.untilName": "until {name}",

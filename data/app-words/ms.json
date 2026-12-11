@@ -103,6 +103,8 @@
   "today.nextDay": "Hari berikutnya",
   "today.backToToday": "Kembali ke hari ini",
   "today.datesSources": "Tarikh Ramadan dan Hari Raya dengan sumbernya",
+  "calendar.hint": "Ketik tarikh untuk membuka kalendar, dengan Ramadan, Hari Raya dan hari istimewa.",
+  "calendar.hintGot": "Faham",
   "today.leftToPray": "Tinggal {time} untuk solat",
   "today.leftLabel": "lagi untuk solat",
   "today.untilName": "sebelum {name}",

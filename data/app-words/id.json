@@ -103,6 +103,8 @@
   "today.nextDay": "Hari berikutnya",
   "today.backToToday": "Kembali ke hari ini",
   "today.datesSources": "Tanggal Ramadan dan Idulfitri beserta sumbernya",
+  "calendar.hint": "Ketuk tanggal untuk membuka kalender, dengan Ramadan, Lebaran dan hari istimewa.",
+  "calendar.hintGot": "Mengerti",
   "today.leftToPray": "Sisa {time} untuk salat",
   "today.leftLabel": "tersisa untuk salat",
   "today.untilName": "sampai {name}",
