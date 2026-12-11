@@ -719,15 +719,15 @@
     <string name="phone_searchCity" formatted="false">کوئی بھی شہر تلاش کریں، جیسے ہنوئی، استنبول، لندن یا ٹورنٹو۔ اوقات آپ کے فون پر نکلتے ہیں، اس لیے آف لائن بھی چلتے ہیں۔</string>
     <string name="phone_cityOrPlace" formatted="false">شہر یا جگہ</string>
     <string name="phone_homeGuess" formatted="false">ہم نے یہ اندازہ اس جگہ سے لگایا جہاں آپ کا فون ایپ پہلی بار کھولتے وقت تھا۔ گھر سے معلوم ہوتا ہے کہ آپ کب مسافر شمار ہوں گے، اس لیے براہ کرم جانچیں۔</string>
-    <string name="phone_trackerKept" formatted="false">وقت آنے کے بعد نماز اسکرین پر نماز کو ٹیپ کر کے نشان لگائیں۔ آپ کا ٹریکر صرف اسی فون پر رہتا ہے۔ یہ کبھی اپ لوڈ نہیں ہوتا، اور نئے فون پر صرف میری ترتیبات منتقل کریں سے جاتا ہے۔</string>
-    <string name="phone_trackerFoot" formatted="false">نماز گزرنے کے بعد نماز اسکرین پر اسے ٹیپ کر کے نشان لگائیں، اور سلسلہ قائم رکھیں۔ سلسلے پر ٹیپ کر کے دن کو عذر (حیض، بیماری) قرار دیں تاکہ وہ جاری رہے۔ صرف اسی فون پر محفوظ۔</string>
+    <string name="phone_trackerKept" formatted="false">وقت آنے کے بعد نماز اسکرین پر نماز کو ٹیپ کر کے نشان لگائیں۔ آپ کا ٹریکر آپ کے فون پر رہتا ہے اور ہم اسے کبھی نہیں دیکھتے۔ ایپل ڈیوائسز پر یہ آپ کے اپنے iCloud کے ذریعے بھی ہم آہنگ ہوتا ہے، جسے ہم پڑھ نہیں سکتے۔ نیا فون استعمال کرنے کے لیے ترتیبات میں نئے فون پر منتقل کریں کھولیں۔</string>
+    <string name="phone_trackerFoot" formatted="false">نماز گزرنے کے بعد نماز اسکرین پر اسے ٹیپ کر کے نشان لگائیں، اور سلسلہ قائم رکھیں۔ سلسلے پر ٹیپ کر کے دن کو عذر (حیض، بیماری) قرار دیں تاکہ وہ جاری رہے۔ آپ کے فون پر رہتا ہے۔ ایپل ڈیوائسز پر آپ کے اپنے iCloud سے ہم آہنگ ہوتا ہے۔</string>
     <string name="phone_namesFoot" formatted="false">خودکار انگریزی نام جیسے Fajr اور Isha دکھاتا ہے، یا آپ کے فون کی زبان اگر ہمارے پاس ہو۔ Subuh اور Isyak کے لیے ملائی چنیں۔ آپ کے نام ہر جگہ ایک جیسے رہتے ہیں۔ جب آپ ایسی جگہ جائیں جہاں دوسرے الفاظ ہوں، تو مقامی نام نیچے چھوٹا دکھتا ہے، جیسے کوالالمپور میں Subuh، تاکہ مسجد کے بورڈ سمجھ آئیں۔ ہجے ہر ادارے کے اپنے نظام الاوقات کے مطابق ہیں۔</string>
     <string name="phone_accuracyFoot" formatted="false">ہر دن اپنے ماخذ کا درجہ دکھاتا ہے۔ A سرکاری، B مسجد سے تصدیق شدہ، C کمیونٹی سے جانچا گیا، D حساب شدہ۔ F (فلک) آپ کی اپنی سائے کی لاٹھی کی پیمائش ہے، جو صرف اوقات جانچتی ہے۔ سنگاپور، ملائیشیا اور انڈونیشیا میں ایپ سال کا سرکاری MUIS، JAKIM یا Kemenag نظام الاوقات ڈاؤن لوڈ کرتی ہے (صرف سال، زون کوڈ یا ضلع کا نام بھیجا جاتا ہے) اور آف لائن استعمال کے لیے رکھتی ہے۔ باقی ہر جگہ، اور اس ڈاؤن لوڈ سے پہلے، اوقات آپ کے فون پر ملک کے اپنے طریقے سے نکالے جاتے ہیں۔ اس حساب کو 2026 کے MUIS، JAKIM اور Kemenag کے ہر دن سے جانچا گیا ہے۔ سنگاپور میں یہ سرکاری وقت سے کبھی پہلے نہیں (زیادہ سے زیادہ 2 منٹ بعد)۔ ملائیشیا اور انڈونیشیا میں تقریباً 2 منٹ کے اندر۔</string>
     <string name="phone_usageSub" formatted="false">استعمال کی گنتی ہمیں بتاتی ہے کہ کتنے لوگ ایپ استعمال کرتے ہیں اور کس شہر اور ملک میں، تاکہ ہم جانیں سرکاری نظام الاوقات کہاں شامل کریں۔ آپ کی جگہ ایک بے ترتیب نمبر ہوتا ہے۔ نہ نام، نہ درست مقام، نہ IP پتہ رکھا جاتا ہے۔</string>
-    <string name="phone_alertsEachPhone" formatted="false">نماز کی اطلاعات کو ہر فون پر اجازت چاہیے۔ انہیں ترتیبات › اطلاعات میں آن کریں۔</string>
+    <string name="phone_alertsEachPhone" formatted="false">نماز کی اطلاعات کو ہر فون پر اجازت چاہیے۔ انہیں ترتیبات › اطلاعات اور الارم میں آن کریں۔</string>
     <string name="phone_movingFoot" formatted="false">آپ کی جگہیں، انتخاب اور ٹریکر کی تاریخ QR کوڈ یا لنک کے اندر جاتی ہیں۔ نہ اکاؤنٹ، نہ اپ لوڈ۔ iPhone، Android اور ویب کے درمیان چلتا ہے۔ نئے iPhone کو iCloud بیک اپ سے بحال کرنے پر بھی یہ آ جاتی ہیں۔</string>
     <string name="phone_settingsBack" formatted="false">آپ کی ترتیبات واپس آ گئیں، بالکل ویسی ہی۔ آپ کا فون ایک نجی نقل رکھتا ہے، اس لیے ایپ حذف کرنے سے یہ کبھی ضائع نہیں ہوتیں۔</string>
-    <string name="phone_bringHow" formatted="false">دوسرے فون یا براؤزر پر ترتیبات › میری ترتیبات منتقل کریں کھولیں۔ یہ ایک QR کوڈ اور لنک دکھائے گا۔</string>
+    <string name="phone_bringHow" formatted="false">دوسرے فون یا براؤزر پر ترتیبات › نئے فون پر منتقل کریں › میری ترتیبات منتقل کریں کھولیں۔ یہ ایک QR کوڈ اور لنک دکھائے گا۔</string>
     <string name="phone_scanQr" formatted="false">QR کوڈ اسکین کریں</string>
     <string name="phone_orPaste" formatted="false">یا لنک لکھیں یا پیسٹ کریں</string>
     <string name="phone_cameraForScan" formatted="false">ترتیبات لانے کے لیے QR کوڈ اسکین کرنے کو کیمرا چاہیے۔ کچھ ریکارڈ نہیں ہوتا۔ آپ اس کے بجائے لنک پیسٹ کر سکتے ہیں۔</string>
@@ -1184,7 +1184,7 @@
     <string name="settings_namesFootPhone" formatted="false">Subuh اور Isyak کے لیے مالے چنیں۔ سفر میں مقامی نام چھوٹا سا ساتھ دکھتا ہے تاکہ مسجد کے بورڈ سمجھ آئیں۔</string>
     <string name="settings_pretendFoot" formatted="false">رمضان یا عید کی آزمائشی تاریخ دکھاتا ہے تاکہ آپ پہلے سے آزما سکیں۔</string>
     <string name="settings_pretendOnFoot" formatted="false">آزمائشی موڈ آن ہے۔ ایپ آج کی نہیں بلکہ آزمائشی تاریخ دکھا رہی ہے۔ اوقات پر بھروسہ کرنے سے پہلے اسے بند کریں۔</string>
-    <string name="settings_trackerFootPhone" formatted="false">نماز اسکرین پر ہر نماز کا وقت گزرنے کے بعد اسے نشان لگائیں اور اپنا سلسلہ جاری رکھیں۔ حیض یا بیماری جیسے عذر والے دن کے لیے سلسلے پر ٹیپ کریں تاکہ یہ چلتا رہے۔ صرف اسی فون پر محفوظ۔</string>
+    <string name="settings_trackerFootPhone" formatted="false">نماز اسکرین پر ہر نماز کا وقت گزرنے کے بعد اسے نشان لگائیں اور اپنا سلسلہ جاری رکھیں۔ حیض یا بیماری جیسے عذر والے دن کے لیے سلسلے پر ٹیپ کریں تاکہ یہ چلتا رہے۔ آپ کے فون پر رہتا ہے۔ ایپل ڈیوائسز پر آپ کے اپنے iCloud سے ہم آہنگ ہوتا ہے۔</string>
     <string name="settings_trackerNudgeNote" formatted="false">وقت ختم ہونے سے پہلے کی یاد دہانی الرٹس اور الارم میں ہے۔</string>
     <string name="settings_movingFootPhone" formatted="false">QR کوڈ یا لنک آپ کی جگہیں، انتخاب اور ٹریکر منتقل کرتا ہے۔ کوئی اکاؤنٹ نہیں اور کچھ اپ لوڈ نہیں ہوتا۔ Android، iPhone اور ویب پر چلتا ہے۔ Google بیک اپ سے نیا Android فون سیٹ کرنے پر بھی یہ آ جاتے ہیں۔</string>
     <string name="settings_privacyPhone" formatted="false">آپ کا درست مقام آپ کے فون پر ہی رہتا ہے</string>
@@ -1453,7 +1453,7 @@
     <string name="phone_suggest_send" formatted="false">اپنی تجویز بھیجیں</string>
     <string name="phone_onboard_title" formatted="false">Prayer Times\nAsia</string>
     <string name="phone_credits_also" formatted="false">مزید</string>
-    <string name="phone_move_otherPhone" formatted="false">دوسرے فون پر Prayer Times Asia › سیٹنگز › سیٹنگز لائیں کھولیں اور یہ کوڈ اسکین کریں۔ وہاں ایپ نہیں؟ اس کا کیمرہ کوڈ پر رکھیں، ویب ایپ آپ کی سیٹنگز کے ساتھ کھل جائے گی۔</string>
+    <string name="phone_move_otherPhone" formatted="false">دوسرے فون پر Prayer Times Asia › سیٹنگز › نئے فون پر منتقل کریں › سیٹنگز لائیں کھولیں اور یہ کوڈ اسکین کریں۔ وہاں ایپ نہیں؟ اس کا کیمرہ کوڈ پر رکھیں، ویب ایپ آپ کی سیٹنگز کے ساتھ کھل جائے گی۔</string>
     <string name="phone_azan_yours" formatted="false">آپ کی اذان</string>
     <string name="phone_azan_goBack" formatted="false">ایپ کی اذان پر واپس جائیں</string>
     <string name="phone_azan_pick" formatted="false">اس iPhone یا Files میں محفوظ اذان کی ریکارڈنگ چنیں۔ ہم اس کا شروع کا حصہ {n} سیکنڈ تک لیتے ہیں، آخر میں نرمی سے مدھم، اور آواز برابر کرتے ہیں۔ iPhone 30 سیکنڈ سے لمبی الرٹ آوازیں نہیں چلاتا۔ فائل اسی فون پر رہتی ہے۔ ہم اسے کبھی اپ لوڈ یا شیئر نہیں کرتے۔</string>
@@ -1518,7 +1518,7 @@
     <string name="phone_a11y_menuLook" formatted="false">مینو، انداز {name}</string>
     <string name="phone_a11y_menuHint" formatted="false">ہلکا یا گہرا، پانچ انداز اور نماز ٹریکر۔</string>
     <string name="phone_a11y_sourceGrade" formatted="false">ماخذ کا درجہ {grade}، {a}</string>
-    <string name="phone_tracker_howTo" formatted="false">نماز اسکرین پر کسی نماز کا وقت آنے کے بعد اس پر ٹیپ کر کے نشان لگائیں۔ آپ کا ٹریکر صرف اسی فون پر رہتا ہے، کبھی اپ لوڈ نہیں ہوتا، اور صرف میری سیٹنگز منتقل کریں کے ذریعے نئے فون پر جاتا ہے۔</string>
+    <string name="phone_tracker_howTo" formatted="false">نماز اسکرین پر کسی نماز کا وقت آنے کے بعد اس پر ٹیپ کر کے نشان لگائیں۔ آپ کا ٹریکر آپ کے فون پر رہتا ہے اور ہم اسے کبھی نہیں دیکھتے۔ ایپل ڈیوائسز پر یہ آپ کے اپنے iCloud کے ذریعے بھی ہم آہنگ ہوتا ہے، جسے ہم پڑھ نہیں سکتے۔ نیا فون استعمال کرنے کے لیے ترتیبات میں نئے فون پر منتقل کریں کھولیں۔</string>
     <string name="phone_tracker_markNot" formatted="false">نہیں پڑھی کا نشان لگائیں</string>
     <string name="phone_tracker_mark" formatted="false">پڑھ لی کا نشان لگائیں</string>
     <string name="phone_tracker_excusedUndo" formatted="false">آج عذر ہے (واپس لینے کے لیے ٹیپ کریں)</string>
