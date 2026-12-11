@@ -103,6 +103,8 @@
   "today.nextDay": "اليوم التالي",
   "today.backToToday": "العودة إلى اليوم",
   "today.datesSources": "تواريخ رمضان والعيد مع مصادرها",
+  "calendar.hint": "اضغط على التاريخ لفتح التقويم، وفيه رمضان والعيد والأيام المميزة.",
+  "calendar.hintGot": "حسنًا",
   "today.leftToPray": "بقي {time} للصلاة",
   "today.leftLabel": "متبقٍّ للصلاة",
   "today.untilName": "حتى {name}",

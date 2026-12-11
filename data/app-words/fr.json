@@ -103,6 +103,8 @@
   "today.nextDay": "Jour suivant",
   "today.backToToday": "Revenir à aujourd'hui",
   "today.datesSources": "Dates du Ramadan et de l'Aïd avec leurs sources",
+  "calendar.hint": "Touchez la date pour ouvrir le calendrier, avec le Ramadan, l'Aïd et les jours spéciaux.",
+  "calendar.hintGot": "Compris",
   "today.leftToPray": "Il reste {time} pour prier",
   "today.leftLabel": "pour prier",
   "today.untilName": "jusqu'à {name}",

@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">Jour suivant</string>
     <string name="today_backToToday" formatted="false">Revenir à aujourd\'hui</string>
     <string name="today_datesSources" formatted="false">Dates du Ramadan et de l\'Aïd avec leurs sources</string>
+    <string name="calendar_hint" formatted="false">Touchez la date pour ouvrir le calendrier, avec le Ramadan, l\'Aïd et les jours spéciaux.</string>
+    <string name="calendar_hintGot" formatted="false">Compris</string>
     <string name="today_leftToPray" formatted="false">Il reste {time} pour prier</string>
     <string name="today_leftLabel" formatted="false">pour prier</string>
     <string name="today_untilName" formatted="false">jusqu\'à {name}</string>

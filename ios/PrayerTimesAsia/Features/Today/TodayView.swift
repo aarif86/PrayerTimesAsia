@@ -26,6 +26,7 @@ struct TodayView: View {
         }
         .sheet(isPresented: $showPlaces) { PlacesView() }
         .sheet(isPresented: $showCalendar) { CalendarSanadView(dayOffset: $dayOffset) }
+        .onChange(of: showCalendar) { _, open in if open { UserDefaults.standard.set(true, forKey: "calendarHint.done") } }
         .sheet(isPresented: $showTracker) { TrackerView() }
         .asksForStarsWhenCalm()
         .task { model.checkJumuahAsk() }
@@ -282,9 +283,11 @@ struct TodayView: View {
                     }
                     .font(.caption).foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).frame(width: 22, height: 40).opacity(0.6)
             }
@@ -422,12 +425,14 @@ struct TodayView: View {
                 }
                 .font(.subheadline).foregroundStyle(.secondary)
             }
+            .calendarDatePill(dayOffset == 0)
             .lineLimit(1).minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
     }
 
     /// The dial's centre: the prayer we are in and the time left until the next.
@@ -584,12 +589,14 @@ struct TodayView: View {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(hijri)").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 36, height: 40)
             }
@@ -806,9 +813,11 @@ struct TodayView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
             }
             .buttonStyle(.plain)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Spacer()
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 40, height: 40).opacity(0.6)
@@ -2174,12 +2183,14 @@ extension TodayView {
                     }
                     .font(vf(14)).foregroundStyle(pal.tx2)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .lineLimit(1).minimumScaleFactor(0.75)
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
             }
             .accessibilityElement(children: .combine)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 20, weight: .medium))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -2275,14 +2286,16 @@ extension TodayView {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(model.hijriLabel(date))").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .font(vf(15))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())

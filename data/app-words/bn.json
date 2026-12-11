@@ -103,6 +103,8 @@
   "today.nextDay": "পরের দিন",
   "today.backToToday": "আজকে ফিরুন",
   "today.datesSources": "রমজান ও ঈদের তারিখ উৎসসহ",
+  "calendar.hint": "ক্যালেন্ডার খুলতে তারিখে ট্যাপ করুন। সেখানে রমজান, ঈদ ও বিশেষ দিনগুলো আছে।",
+  "calendar.hintGot": "বুঝেছি",
   "today.leftToPray": "নামাজের জন্য {time} বাকি",
   "today.leftLabel": "নামাজের জন্য বাকি",
   "today.untilName": "{name} পর্যন্ত",
