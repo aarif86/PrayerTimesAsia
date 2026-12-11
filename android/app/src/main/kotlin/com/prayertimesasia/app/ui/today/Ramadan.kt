@@ -44,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -185,6 +186,10 @@ fun SeasonCard(state: AppState, now: Instant) {
                         }
                     }
                     Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = Palette.secondary)
+                }
+                r.fastingStep(now)?.let { step ->
+                    val names = listOf(t(RamadanWordKey.stepSahur), t(RamadanWordKey.stepFasting), t(RamadanWordKey.stepIftar))
+                    FastSteps(step.ordinal, names, t(RamadanWordKey.stepsAria, "step" to names[step.ordinal]))
                 }
                 val authority = authorityName(r) ?: t(RamadanWordKey.yourAuthority)
                 val next = s.nextStart
@@ -655,5 +660,25 @@ fun AlertSwitch(title: String, detail: String?, checked: Boolean, onChange: (Boo
         }
         Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = Palette.success, checkedThumbColor = Color.White,
             uncheckedTrackColor = Palette.primary.copy(alpha = 0.16f), uncheckedThumbColor = Color.White, uncheckedBorderColor = Color.Transparent))
+    }
+}
+
+/** Sahur, Fasting, Iftar: the whole fasting day in three soft steps, the one we are in bold. No counts. */
+@Composable
+private fun FastSteps(at: Int, names: List<String>, spoken: String) {
+    val line = Palette.gold.copy(alpha = 0.6f)
+    val pale = Palette.secondary.copy(alpha = 0.25f)
+    Row(Modifier.fillMaxWidth().padding(top = 10.dp).clearAndSetSemantics { contentDescription = spoken }) {
+        names.forEachIndexed { i, name ->
+            Column(Modifier.weight(1f).alpha(if (i == at) 1f else if (i < at) 0.85f else 0.6f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f).height(2.dp).background(if (i == 0) Color.Transparent else if (i <= at) line else pale))
+                    Box(Modifier.size(if (i == at) 18.dp else 14.dp).clip(CircleShape)
+                        .background(if (i == at) Palette.gold else if (i < at) line else pale))
+                    Box(Modifier.weight(1f).height(2.dp).background(if (i == names.lastIndex) Color.Transparent else if (i < at) line else pale))
+                }
+                Text(name, style = if (i == at) Txt.footnoteSemibold else Txt.footnote, color = Palette.primary, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
     }
 }

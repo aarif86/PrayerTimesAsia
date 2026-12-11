@@ -76,6 +76,7 @@ install; a missing key means the default. `"v": 1` is always there.
 | `fastLog` | `{"yyyy-MM-dd": mark}`, mark is `fasted`, `period`, `sick`, `travel`, `other`, `qadha` (a replaced fast) or `syawal` |
 | `tarawihLog`, `quranLog` | lists of `yyyy-MM-dd`: the days Tarawih was prayed, and the days the day's juz was read |
 | `showSunnah` | true / false: the quiet sunnah line under each prayer (on by default) |
+| `showNowPill` | true / false: the small next-prayer line at the top of the other tabs (on by default) |
 | `sunnahLog` | `{"yyyy-MM-dd": [ids]}`, ids `fajr-before`, `dhuhr-before`, `dhuhr-after`, `maghrib-after`, `isha-after`. Added to what the other phone has, never mixed into `prayedLog` |
 | `alarmSound` | `classic`, `chime`, `bells`, `beeps`, `phone` (a ringtone picked on Android; the ringtone itself stays on that phone, elsewhere it plays `classic`) |
 

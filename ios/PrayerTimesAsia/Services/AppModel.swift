@@ -995,6 +995,7 @@ final class AppModel {
         a.rugArchived = 0; b.rugArchived = 0
         a.sunnahLog = [:]; b.sunnahLog = [:]
         a.showSunnah = true; b.showSunnah = true
+        a.showNowPill = true; b.showNowPill = true
         a.ramadanPicks = [:]; b.ramadanPicks = [:]
         a.ramadanEarned = [:]; b.ramadanEarned = [:]
         a.trackerStart = nil; b.trackerStart = nil
@@ -1475,6 +1476,13 @@ final class AppModel {
     func imsak(_ day: PrayerDay) -> Date { day.fajrAsCalculated.addingTimeInterval(-600) }
 
     enum FastingMomentKind { case imsak, berbuka }
+    /// Where today's fast is: before Imsak (Sahur), until Maghrib (Fasting), then Iftar. Nil outside a Ramadan day.
+    func fastingStep(_ now: Date) -> FastingStep? {
+        guard let today = day(containing: now), isRamadanDay(now) else { return nil }
+        if now < imsak(today) { return .sahur }
+        return now < today.time(.maghrib) ? .fasting : .iftar
+    }
+
     /// In Ramadan, the moment to count down to: Imsak before dawn, Berbuka after it,
     /// then tomorrow's Imsak (if tomorrow is a fast).
     func fastingMoment(_ now: Date) -> (kind: FastingMomentKind, time: Date)? {

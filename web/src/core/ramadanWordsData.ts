@@ -162,6 +162,10 @@ export const RAMADAN_WORDS_DATA = {
     weekCardFollow: 'Follow your local religious authority for the start of Ramadan and Eid.',
     rayaCardTitle: 'Eid Mubarak',
     rayaCardFrom: 'From {name}',
+    stepSahur: 'Sahur',
+    stepFasting: 'Fasting',
+    stepIftar: 'Iftar',
+    stepsAria: 'Today in Ramadan, {step}',
   },
   ms: {
     today: 'hari ini',
@@ -320,6 +324,10 @@ export const RAMADAN_WORDS_DATA = {
     weekCardFollow: 'Ikut pihak berkuasa agama tempatan anda untuk awal Ramadan dan Hari Raya.',
     rayaCardTitle: 'Selamat Hari Raya Aidilfitri',
     rayaCardFrom: 'Daripada {name}',
+    stepSahur: 'Sahur',
+    stepFasting: 'Berpuasa',
+    stepIftar: 'Berbuka',
+    stepsAria: 'Hari ini dalam Ramadan, {step}',
   },
   id: {
     today: 'hari ini',
@@ -478,6 +486,10 @@ export const RAMADAN_WORDS_DATA = {
     weekCardFollow: 'Ikuti otoritas agama setempat untuk awal Ramadan dan Idulfitri.',
     rayaCardTitle: 'Selamat Hari Raya Idulfitri',
     rayaCardFrom: 'Dari {name}',
+    stepSahur: 'Sahur',
+    stepFasting: 'Berpuasa',
+    stepIftar: 'Berbuka',
+    stepsAria: 'Hari ini di bulan Ramadan, {step}',
   },
 } as const
 

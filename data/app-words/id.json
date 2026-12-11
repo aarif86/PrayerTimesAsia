@@ -2481,5 +2481,7 @@
   "niat.none": "Pilih jamak takdim atau takhir di Perjalanan Saya untuk melihat niat Anda di sini.",
   "notify.travShortenJoin": "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
   "notify.travShorten": "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
-  "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai."
+  "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
+  "settings.showNowPill": "Salat berikutnya di tab lain",
+  "settings.showNowPillSub": "Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat."
 }
