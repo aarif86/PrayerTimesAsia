@@ -61,6 +61,14 @@ extension WidgetSnapshot {
         for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
             dates.insert(item.time)
         }
+        // The big widget draws its countdown as plain text (live timers made it go blank), so in the
+        // last hour before each prayer it gets a fresh entry every minute to stay exact.
+        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
+            for m in 1...60 {
+                let t = item.time.addingTimeInterval(-Double(m) * 60)
+                if t > now { dates.insert(t) }
+            }
+        }
         // Singapore: the second Jumaat the person chose, so the countdown moves on right at it.
         if let second = SecondJumuah.at(now: now) { dates.insert(second) }
         // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
