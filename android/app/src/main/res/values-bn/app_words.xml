@@ -2489,6 +2489,7 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">অন্য ট্যাবে পরের নামাজ</string>
     <string name="settings_showNowPillSub" formatted="false">অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।</string>
+    <string name="today_aboutTimes" formatted="false">এই সময়গুলো সম্পর্কে</string>
     <string name="settings_groupDevices" formatted="false">আপনার ডিভাইসে</string>
     <string name="settings_footDevices" formatted="false">হোম স্ক্রিন, লক স্ক্রিন ও ঘড়িতে নামাজের সময়, আর নতুন ফোনে যাওয়া।</string>
     <string name="phone_settings_devicesRow" formatted="false">উইজেট, লক স্ক্রিন ও ঘড়ি</string>

@@ -2489,6 +2489,7 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Next prayer on other tabs</string>
     <string name="settings_showNowPillSub" formatted="false">A small line at the top of the other tabs. Tap it to go back to Prayer.</string>
+    <string name="today_aboutTimes" formatted="false">About these times</string>
     <string name="settings_groupDevices" formatted="false">On your devices</string>
     <string name="settings_footDevices" formatted="false">Prayer times on your Home Screen, Lock Screen and watch, and moving to a new phone.</string>
     <string name="phone_settings_devicesRow" formatted="false">Widgets, Lock Screen and Watch</string>

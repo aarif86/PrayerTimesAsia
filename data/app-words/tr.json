@@ -2487,6 +2487,7 @@
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
   "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.",
+  "today.aboutTimes": "Bu vakitler hakkında",
   "settings.groupDevices": "Cihazlarınızda",
   "settings.footDevices": "Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.",
   "phone.settings.devicesRow": "Widget'lar, Kilit Ekranı ve Saat",

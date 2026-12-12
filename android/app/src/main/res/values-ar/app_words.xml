@@ -2489,6 +2489,7 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
     <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
+    <string name="today_aboutTimes" formatted="false">عن هذه الأوقات</string>
     <string name="settings_groupDevices" formatted="false">على أجهزتك</string>
     <string name="settings_footDevices" formatted="false">أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.</string>
     <string name="phone_settings_devicesRow" formatted="false">الأدوات وشاشة القفل والساعة</string>

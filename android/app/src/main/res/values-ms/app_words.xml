@@ -2489,6 +2489,7 @@
     <string name="notify_travAsrJoined" formatted="false">Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.</string>
     <string name="settings_showNowPill" formatted="false">Solat seterusnya di tab lain</string>
     <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.</string>
+    <string name="today_aboutTimes" formatted="false">Tentang waktu ini</string>
     <string name="settings_groupDevices" formatted="false">Pada peranti anda</string>
     <string name="settings_footDevices" formatted="false">Waktu solat pada Skrin Utama, Skrin Kunci dan jam tangan anda, serta berpindah ke telefon baharu.</string>
     <string name="phone_settings_devicesRow" formatted="false">Widget, Skrin Kunci dan Jam</string>

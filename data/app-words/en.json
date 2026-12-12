@@ -2487,6 +2487,7 @@
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Next prayer on other tabs",
   "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
+  "today.aboutTimes": "About these times",
   "settings.groupDevices": "On your devices",
   "settings.footDevices": "Prayer times on your Home Screen, Lock Screen and watch, and moving to a new phone.",
   "phone.settings.devicesRow": "Widgets, Lock Screen and Watch",

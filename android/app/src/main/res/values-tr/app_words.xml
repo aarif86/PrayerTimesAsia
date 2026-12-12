@@ -2489,6 +2489,7 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Diğer sekmelerde sıradaki namaz</string>
     <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.</string>
+    <string name="today_aboutTimes" formatted="false">Bu vakitler hakkında</string>
     <string name="settings_groupDevices" formatted="false">Cihazlarınızda</string>
     <string name="settings_footDevices" formatted="false">Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.</string>
     <string name="phone_settings_devicesRow" formatted="false">Widget\'lar, Kilit Ekranı ve Saat</string>

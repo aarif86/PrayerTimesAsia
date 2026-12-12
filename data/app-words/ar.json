@@ -2487,6 +2487,7 @@
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
   "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
+  "today.aboutTimes": "عن هذه الأوقات",
   "settings.groupDevices": "على أجهزتك",
   "settings.footDevices": "أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.",
   "phone.settings.devicesRow": "الأدوات وشاشة القفل والساعة",
