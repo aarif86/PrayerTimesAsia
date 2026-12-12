@@ -46,6 +46,9 @@ def lang_of(locale):
 
 
 def main():
+    if MODE == "watchshots":
+        import asc_watch_shots
+        return asc_watch_shots.main()
     app = call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")["data"][0]
     app_id = app["id"]
     versions = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=5")["data"]
