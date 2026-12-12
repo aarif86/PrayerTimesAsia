@@ -152,6 +152,8 @@ private struct FeatureIcon: View {
         case "falak": Image(systemName: "sun.max").resizable().scaledToFit()
         case "travel": Image("Tab-journey").resizable().scaledToFit()
         case "buttons": Image(systemName: "circle.circle").resizable().scaledToFit()
+        case "tracker": Image(systemName: "checkmark.circle.fill").resizable().scaledToFit()
+        case "trips": Image(systemName: "airplane").resizable().scaledToFit()
         case "looks": Image(systemName: "paintpalette.fill").resizable().scaledToFit()
         case "alerts": Image(systemName: "bell.fill").resizable().scaledToFit()
         case "print": Image(systemName: "printer.fill").resizable().scaledToFit()
