@@ -227,7 +227,7 @@ private val FOLLOW_LINKS = listOf(
     FollowLink("instagram", "Instagram", "@prayertimesasia", Color(0xFFE1306C), "https://www.instagram.com/prayertimesasia"),
     FollowLink("facebook", "Facebook", "Prayer Times Asia", Color(0xFF1877F2), "https://www.facebook.com/profile.php?id=61597134915436"),
     FollowLink("threads", "Threads", "@prayertimesasia", Color(0xFF000000), "https://www.threads.com/@prayertimesasia"),
-    FollowLink("tiktok", "TikTok", "@prayer.times.asia", Color(0xFF000000), "https://www.tiktok.com/@prayer.times.asia"),
+    FollowLink("tiktok", "TikTok", "@prayertimesasia", Color(0xFF000000), "https://www.tiktok.com/@prayertimesasia"),
     FollowLink("youtube", "YouTube", "@PrayerTimesAsia", Color(0xFFFF0000), "https://www.youtube.com/@PrayerTimesAsia"),
     FollowLink("whatsapp", "WhatsApp", "", Color(0xFF25D366), "https://wa.me/message/TZGPNQR3MDUVF1"),
 )

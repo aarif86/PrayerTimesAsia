@@ -52,7 +52,7 @@ const FOLLOW: { brand: Brand; name: string; handle: string; color: string; url: 
   { brand: 'instagram', name: 'Instagram', handle: '@prayertimesasia', color: '#E1306C', url: 'https://www.instagram.com/prayertimesasia' },
   { brand: 'facebook', name: 'Facebook', handle: 'Prayer Times Asia', color: '#1877F2', url: 'https://www.facebook.com/profile.php?id=61597134915436' },
   { brand: 'threads', name: 'Threads', handle: '@prayertimesasia', color: '#000000', url: 'https://www.threads.com/@prayertimesasia' },
-  { brand: 'tiktok', name: 'TikTok', handle: '@prayer.times.asia', color: '#000000', url: 'https://www.tiktok.com/@prayer.times.asia' },
+  { brand: 'tiktok', name: 'TikTok', handle: '@prayertimesasia', color: '#000000', url: 'https://www.tiktok.com/@prayertimesasia' },
   { brand: 'youtube', name: 'YouTube', handle: '@PrayerTimesAsia', color: '#FF0000', url: 'https://www.youtube.com/@PrayerTimesAsia' },
   { brand: 'whatsapp', name: 'WhatsApp', handle: '', color: '#25D366', url: 'https://wa.me/message/TZGPNQR3MDUVF1' },
 ]
