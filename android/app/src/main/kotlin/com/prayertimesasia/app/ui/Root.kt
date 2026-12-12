@@ -91,6 +91,7 @@ import com.prayertimesasia.app.ui.theme.Rounded
 import com.prayertimesasia.app.ui.theme.SkyScheme
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.app.ui.today.AppSheet
+import com.prayertimesasia.app.ui.today.NowPill
 import com.prayertimesasia.app.ui.today.TrackerSheetContent
 import com.prayertimesasia.app.ui.today.WakeUpSheetContent
 import com.prayertimesasia.app.ui.today.CalendarSheetContent
@@ -213,8 +214,12 @@ private fun RootContent(state: AppState) {
             if (backdrop != null) Box(Modifier.fillMaxSize().background(backdrop)) else LivingSkyBackground(state.skyNow)
             // Tablets, an unfolded Fold and a Duo spread over both screens: the page stays one phone-width column in the
             // middle (like the web app), with the sky or flat page running edge to edge behind it.
-            Box(Modifier.align(Alignment.TopCenter).widthIn(max = MaxColumn).fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(bottom = 78.dp)) {
-                TabContent(state) { overlay = it }
+            Column(Modifier.align(Alignment.TopCenter).widthIn(max = MaxColumn).fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(bottom = 78.dp)) {
+                // The next prayer on every tab but Prayer. Off in Settings, Next prayer on other tabs.
+                if (state.prefs.showNowPill && state.selectedTab != Tab.PRAYER) NowPill(state)
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    TabContent(state) { overlay = it }
+                }
             }
             TabBar(state, Modifier.align(Alignment.BottomCenter).widthIn(max = MaxColumn))
             if (state.showJourney) {

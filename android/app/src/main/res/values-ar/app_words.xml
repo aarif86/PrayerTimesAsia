@@ -105,6 +105,8 @@
     <string name="today_nextDay" formatted="false">اليوم التالي</string>
     <string name="today_backToToday" formatted="false">العودة إلى اليوم</string>
     <string name="today_datesSources" formatted="false">تواريخ رمضان والعيد مع مصادرها</string>
+    <string name="calendar_hint" formatted="false">اضغط على التاريخ لفتح التقويم، وفيه رمضان والعيد والأيام المميزة.</string>
+    <string name="calendar_hintGot" formatted="false">حسنًا</string>
     <string name="today_leftToPray" formatted="false">بقي {time} للصلاة</string>
     <string name="today_leftLabel" formatted="false">متبقٍّ للصلاة</string>
     <string name="today_untilName" formatted="false">حتى {name}</string>
@@ -717,15 +719,15 @@
     <string name="phone_searchCity" formatted="false">ابحث عن أي مدينة، مثل هانوي أو إسطنبول أو لندن أو تورنتو. تُحسب الأوقات على هاتفك فتستمر دون إنترنت.</string>
     <string name="phone_cityOrPlace" formatted="false">مدينة أو مكان</string>
     <string name="phone_homeGuess" formatted="false">خمّنّاه من مكان هاتفك عند أول فتح للتطبيق. يُستخدم البيت لمعرفة متى تُعدّ مسافرًا، فيُرجى التحقق منه.</string>
-    <string name="phone_trackerKept" formatted="false">المس صلاة في شاشة الصلاة بعد دخول وقتها لتعلّمها. تُحفظ متابعتك على هذا الهاتف فقط. لا تُرفع أبدًا، وتنتقل إلى هاتف جديد فقط عبر انقل إعداداتي.</string>
-    <string name="phone_trackerFoot" formatted="false">المس صلاة في شاشة الصلاة بعد مرورها لتعلّمها، وحافظ على متتالية. المس المتتالية لتجعل اليوم يوم عذر (حيض، مرض) فتستمر. تُحفظ على هذا الهاتف فقط.</string>
+    <string name="phone_trackerKept" formatted="false">المس صلاة في شاشة الصلاة بعد دخول وقتها لتعلّمها. تبقى متابعتك على هاتفك ولا نراها أبدًا. وعلى أجهزة آبل تتزامن أيضًا عبر حسابك في iCloud الذي لا نستطيع قراءته. لاستخدام هاتف جديد افتح الانتقال إلى هاتف جديد في الإعدادات.</string>
+    <string name="phone_trackerFoot" formatted="false">المس صلاة في شاشة الصلاة بعد مرورها لتعلّمها، وحافظ على متتالية. المس المتتالية لتجعل اليوم يوم عذر (حيض، مرض) فتستمر. تبقى على هاتفك. وعلى أجهزة آبل تتزامن عبر iCloud الخاص بك.</string>
     <string name="phone_namesFoot" formatted="false">التلقائي يعرض الأسماء الإنجليزية مثل Fajr وIsha، أو لغة هاتفك إن توفرت لدينا. اختر الملايوية لـ Subuh وIsyak. تبقى أسماؤك كما هي أينما ذهبت. وحين تسافر إلى مكان يستخدم كلمات أخرى، يظهر الاسم المحلي صغيرًا تحتها، مثل Subuh في كوالالمبور، لتفهم لافتات المسجد. التهجئة تتبع جدول كل جهة.</string>
     <string name="phone_accuracyFoot" formatted="false">كل يوم يعرض درجة مصدره. A رسمي، وB مؤكد من مسجد، وC تحقق منه المجتمع، وD محسوب. وF (فلك) تعني قراءة من عصا ظلك، وهي تتحقق من الأوقات فقط. في سنغافورة وماليزيا وإندونيسيا ينزّل التطبيق جدول MUIS أو JAKIM أو Kemenag الرسمي للسنة (لا يُرسل إلا السنة أو رمز المنطقة أو اسم المحافظة) ويحفظه للاستخدام دون إنترنت. وفي كل مكان آخر، وقبل ذلك التنزيل، تُحسب الأوقات على هاتفك بطريقة البلد نفسها. وقد قورن هذا الحساب بكل يوم من جداول MUIS وJAKIM وKemenag لعام 2026. في سنغافورة لا يكون أبدًا أبكر من الوقت الرسمي (وأقصى تأخير دقيقتان). وفي ماليزيا وإندونيسيا ضمن نحو دقيقتين.</string>
     <string name="phone_usageSub" formatted="false">تخبرنا أعداد الاستخدام كم شخصًا يستخدم التطبيق وفي أي مدينة وبلد، لنعرف أين نضيف الجداول الرسمية. رقم عشوائي يمثلك. لا اسم ولا موقع دقيق ولا عنوان IP يُحفظ.</string>
-    <string name="phone_alertsEachPhone" formatted="false">تحتاج تنبيهات الصلاة إلى إذن على كل هاتف. شغّلها من الإعدادات › التنبيهات.</string>
+    <string name="phone_alertsEachPhone" formatted="false">تحتاج تنبيهات الصلاة إلى إذن على كل هاتف. شغّلها من الإعدادات › التنبيهات والمنبهات.</string>
     <string name="phone_movingFoot" formatted="false">أماكنك واختياراتك وسجل المتابعة تنتقل داخل رمز QR أو رابط. بلا حساب ولا رفع. يعمل بين iPhone وAndroid والويب. واستعادة iPhone جديد من نسخة iCloud الاحتياطية تجلبها أيضًا.</string>
     <string name="phone_settingsBack" formatted="false">عادت إعداداتك كما تركتها. يحتفظ هاتفك بنسخة خاصة، فحذف التطبيق لا يفقدها أبدًا.</string>
-    <string name="phone_bringHow" formatted="false">على هاتفك أو متصفحك الآخر، افتح الإعدادات › انقل إعداداتي. سيعرض رمز QR ورابطًا.</string>
+    <string name="phone_bringHow" formatted="false">على هاتفك أو متصفحك الآخر، افتح الإعدادات › الانتقال إلى هاتف جديد › انقل إعداداتي. سيعرض رمز QR ورابطًا.</string>
     <string name="phone_scanQr" formatted="false">امسح رمز QR</string>
     <string name="phone_orPaste" formatted="false">أو اكتب الرابط أو الصقه</string>
     <string name="phone_cameraForScan" formatted="false">يحتاج استيراد الإعدادات إلى الكاميرا لمسح رمز QR. لا يُسجَّل شيء. يمكنك لصق الرابط بدلًا من ذلك.</string>
@@ -1166,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">أرسل لنا رسالة</string>
     <string name="settings_aboutCredits" formatted="false">عن التطبيق والشكر</string>
     <string name="settings_community" formatted="false">المجتمع</string>
+    <string name="settings_followUs" formatted="false">تابعنا</string>
+    <string name="settings_followFoot" formatted="false">تابعنا لمعرفة أخبار التطبيق. وللمساعدة، أرسل لنا السلام على واتساب.</string>
+    <string name="settings_messageUs" formatted="false">راسلنا</string>
     <string name="settings_joinTimekeepers" formatted="false">كن متطوعًا في حرّاس الأوقات</string>
     <string name="settings_joinTimekeepersLine" formatted="false">متطوعون يساعدون في ضبط أوقات الصلاة في مدنهم. اضغط لتعرف المزيد وكيف تنضم.</string>
-    <string name="settings_instagram" formatted="false">تابعنا على Instagram</string>
-    <string name="settings_facebook" formatted="false">تابعنا على Facebook</string>
     <string name="settings_freeLine" formatted="false">مجاني للجميع. لا توجد نسخة مدفوعة.</string>
     <string name="settings_back" formatted="false">العودة إلى الإعدادات</string>
     <string name="settings_homeScreen" formatted="false">الشاشة الرئيسية</string>
@@ -1182,7 +1185,7 @@
     <string name="settings_namesFootPhone" formatted="false">اختر الملايوية لترى Subuh وIsyak. وعند السفر يظهر الاسم المحلي صغيرًا بجانبه، لتفهم لافتات المسجد.</string>
     <string name="settings_pretendFoot" formatted="false">يعرض تاريخ رمضان أو عيد تجريبيًا لتجربته مبكرًا.</string>
     <string name="settings_pretendOnFoot" formatted="false">وضع التجربة مفعّل. يعرض التطبيق تاريخًا تجريبيًا لا تاريخ اليوم. أوقفه قبل أن تعتمد على الأوقات.</string>
-    <string name="settings_trackerFootPhone" formatted="false">علّم كل صلاة في شاشة الصلاة بعد دخول وقتها، وحافظ على سلسلتك. اضغط السلسلة لتجعل يومًا معذورًا، كالحيض أو المرض، فتستمر. يُحفظ على هذا الهاتف فقط.</string>
+    <string name="settings_trackerFootPhone" formatted="false">علّم كل صلاة في شاشة الصلاة بعد دخول وقتها، وحافظ على سلسلتك. اضغط السلسلة لتجعل يومًا معذورًا، كالحيض أو المرض، فتستمر. تبقى على هاتفك. وعلى أجهزة آبل تتزامن عبر iCloud الخاص بك.</string>
     <string name="settings_trackerNudgeNote" formatted="false">التذكير قبل انتهاء الوقت موجود في التنبيهات والمنبهات.</string>
     <string name="settings_movingFootPhone" formatted="false">رمز QR أو رابط ينقل أماكنك واختياراتك ومتابعتك. بلا حساب ولا رفع لأي شيء. يعمل مع Android وiPhone والويب. وإعداد هاتف Android جديد من نسخة Google الاحتياطية ينقلها أيضًا.</string>
     <string name="settings_privacyPhone" formatted="false">موقعك الدقيق يبقى على هاتفك</string>
@@ -1451,7 +1454,7 @@
     <string name="phone_suggest_send" formatted="false">أرسل اقتراحك</string>
     <string name="phone_onboard_title" formatted="false">Prayer Times\nAsia</string>
     <string name="phone_credits_also" formatted="false">أيضًا</string>
-    <string name="phone_move_otherPhone" formatted="false">على الهاتف الآخر افتح Prayer Times Asia › الإعدادات › استيراد الإعدادات وامسح هذا الرمز. لا يوجد التطبيق هناك؟ وجّه الكاميرا إلى الرمز فيفتح تطبيق الويب بإعداداتك.</string>
+    <string name="phone_move_otherPhone" formatted="false">على الهاتف الآخر افتح Prayer Times Asia › الإعدادات › الانتقال إلى هاتف جديد › استيراد الإعدادات وامسح هذا الرمز. لا يوجد التطبيق هناك؟ وجّه الكاميرا إلى الرمز فيفتح تطبيق الويب بإعداداتك.</string>
     <string name="phone_azan_yours" formatted="false">أذانك</string>
     <string name="phone_azan_goBack" formatted="false">ارجع إلى أذان التطبيق</string>
     <string name="phone_azan_pick" formatted="false">اختر تسجيل أذان محفوظًا على هذا iPhone أو في الملفات. نستخدم بدايته حتى {n} ثانية، مع خفوت ناعم في النهاية، ونوازن الصوت. لا يشغّل iPhone أصوات التنبيه الأطول من 30 ثانية. يبقى الملف على هذا الهاتف. لا نرفعه ولا نشاركه أبدًا.</string>
@@ -1516,7 +1519,7 @@
     <string name="phone_a11y_menuLook" formatted="false">القائمة، الشكل {name}</string>
     <string name="phone_a11y_menuHint" formatted="false">فاتح أو داكن، والأشكال الخمسة، ومتابعة الصلاة.</string>
     <string name="phone_a11y_sourceGrade" formatted="false">درجة المصدر {grade}، {a}</string>
-    <string name="phone_tracker_howTo" formatted="false">اضغط على صلاة في شاشة الصلاة بعد دخول وقتها لتعلّمها. تُحفظ متابعتك على هذا الهاتف فقط، ولا تُرفع أبدًا، ولا تنتقل إلى هاتف جديد إلا عبر نقل إعداداتي.</string>
+    <string name="phone_tracker_howTo" formatted="false">اضغط على صلاة في شاشة الصلاة بعد دخول وقتها لتعلّمها. تبقى متابعتك على هاتفك ولا نراها أبدًا. وعلى أجهزة آبل تتزامن أيضًا عبر حسابك في iCloud الذي لا نستطيع قراءته. لاستخدام هاتف جديد افتح الانتقال إلى هاتف جديد في الإعدادات.</string>
     <string name="phone_tracker_markNot" formatted="false">علّمها غير مُصلّاة</string>
     <string name="phone_tracker_mark" formatted="false">علّمها مُصلّاة</string>
     <string name="phone_tracker_excusedUndo" formatted="false">معذور اليوم (اضغط للتراجع)</string>
@@ -2484,4 +2487,17 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
+    <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
+    <string name="today_aboutTimes" formatted="false">عن هذه الأوقات</string>
+    <string name="settings_groupDevices" formatted="false">على أجهزتك</string>
+    <string name="settings_footDevices" formatted="false">أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.</string>
+    <string name="phone_settings_devicesRow" formatted="false">الأدوات وشاشة القفل والساعة</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">الأدوات والساعة</string>
+    <string name="phone_settings_watchHow" formatted="false">افتح تطبيق Watch على iPhone، وابحث عن Prayer Times Asia ضمن التطبيقات المتاحة، ثم اضغط تثبيت.</string>
+    <string name="phone_settings_wearHow" formatted="false">على ساعة Wear OS، افتح Google Play، وابحث عن Prayer Times Asia، ثم اضغط تثبيت.</string>
+    <string name="phone_settings_watchSends" formatted="false">يرسل هاتفك إلى الساعة أوقات أسبوع، فلا تحتاج الساعة إلى موقع أو إنترنت خاص بها.</string>
+    <string name="settings_funMoved" formatted="false">التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

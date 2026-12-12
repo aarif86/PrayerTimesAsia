@@ -9,7 +9,8 @@ below, and the repository variables MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER and
 MSSTORE_PUBLISHER_DISPLAY can override them.
 
 MSSTORE_BUILD (set by the "Release to Microsoft Store" workflow to the run number) makes
-the version major.minor.BUILD.0, so every release is higher than the one before.
+the version major.minor.(1000 + BUILD).0, so every release is higher than the one before,
+and higher than the 1.0.x versions that were uploaded by hand (1.0.3 was the last, 12 Dec 2026).
 """
 import glob, os, pathlib, re, shutil, subprocess, sys
 from PIL import Image
@@ -27,9 +28,10 @@ publisher_display = os.environ.get("MSSTORE_PUBLISHER_DISPLAY") or "Nasar Pte Lt
 version = re.search(r'"version":\s*"(\d+)\.(\d+)\.(\d+)"', (ROOT / "src-tauri/tauri.conf.json").read_text()).groups()
 build = os.environ.get("MSSTORE_BUILD", "").strip()
 if build:
-    if not build.isdigit() or int(build) > 65535:
-        sys.exit(f"MSSTORE_BUILD must be a whole number up to 65535, got: {build}")
-    version = (version[0], version[1], build)
+    if not build.isdigit() or 1000 + int(build) > 65535:
+        sys.exit(f"MSSTORE_BUILD must be a whole number up to 64535, got: {build}")
+    # 1000 + run number keeps every automatic release above the hand-made uploads.
+    version = (version[0], version[1], str(1000 + int(build)))
 # The Store keeps the last part of the version for itself, it must be 0.
 version4 = ".".join(version) + ".0"
 

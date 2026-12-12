@@ -19,7 +19,8 @@ Test first, always: run **flight**, check it on a real Windows PC, and only then
 If you forget to type `release`, nothing is sent.
 
 The version number goes up by itself on every run (like the Android version code), so you never
-edit a version by hand.
+edit a version by hand. It is 1.0.(1000 + run number), for example 1.0.1002, so it always stays above
+the versions uploaded by hand (the last was 1.0.3).
 
 ## What only you can do (one time, about 20 minutes, best on a laptop)
 
@@ -30,6 +31,10 @@ agreements, pay, or see your secret.
 
 1. Open Partner Center (partner.microsoft.com/dashboard) and sign in with the account that owns the
    Nasar Pte Ltd developer account.
+   The account has no Microsoft Entra directory yet (checked 12 Dec 2026: Account settings > Tenants
+   shows none), and User management asks you to sign in with one. So first, one time: **Account
+   settings > Tenants > Create Microsoft Entra ID**. This makes a new directory and a new admin
+   sign-in for Nasar Pte Ltd. Keep that sign-in safe, then sign in with it under User management.
 2. Go to **Account settings > User management > Microsoft Entra applications**
    (some screens call it Azure AD applications).
 3. Press **Add Microsoft Entra application**, then **Create Microsoft Entra application**. Name it

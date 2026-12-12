@@ -18,9 +18,9 @@ enum WidgetText {
     static let roomyWindow: TimeInterval = 3600
     static let tightWindow: TimeInterval = 3600
 
-    static func countdown(_ from: Date, _ until: Date, window: TimeInterval = roomyWindow) -> Text {
+    static func countdown(_ from: Date, _ until: Date, window: TimeInterval = roomyWindow, live: Bool = true) -> Text {
         let left = until.timeIntervalSince(from)
-        if left > 0 && left <= window {
+        if live && left > 0 && left <= window {
             return Text(timerInterval: from...until, pauseTime: nil, countsDown: true, showsHours: false).monospacedDigit()
         }
         return Text(short(from, until))
@@ -56,8 +56,8 @@ enum WidgetText {
     }
 
     /// Ticks by itself between timeline entries.
-    static func countdown(_ label: String, _ date: Date, _ until: Date) -> Text {
-        Text("\(label) ") + WidgetText.countdown(date, until, window: WidgetText.tightWindow).monospacedDigit()
+    static func countdown(_ label: String, _ date: Date, _ until: Date, live: Bool = true) -> Text {
+        Text("\(label) ") + WidgetText.countdown(date, until, window: WidgetText.tightWindow, live: live).monospacedDigit()
     }
 }
 
@@ -70,6 +70,8 @@ struct WidgetList: View {
     let style: TodayStyle
     var size: CGFloat
     var compact: Bool
+    /// False on the Large timetable: no live timers there, see TimetableCard.
+    var live: Bool = true
 
     var body: some View {
         let pal = WidgetPal.of(style)
@@ -105,7 +107,7 @@ struct WidgetList: View {
             Text(snapshot.name(prayer, at: time))
                 .font(.system(size: size, weight: hit == nil ? .medium : .bold)).lineLimit(1)
             if let hit, !compact {
-                WidgetText.countdown(hit.label, date, hit.until)
+                WidgetText.countdown(hit.label, date, hit.until, live: live)
                     .font(.system(size: size * 0.72, weight: .bold)).foregroundStyle(pal.acc).lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -130,7 +132,7 @@ struct WidgetList: View {
         return HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(snapshot.name(prayer, at: time)).font(.system(size: size, weight: .bold)).lineLimit(1)
             if let hit, !compact {
-                WidgetText.countdown(hit.label, date, hit.until)
+                WidgetText.countdown(hit.label, date, hit.until, live: live)
                     .font(.system(size: size * 0.6, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
             }
             Spacer(minLength: 2)
@@ -156,6 +158,7 @@ struct WidgetDialFace: View {
     /// Overrides what the ring says (Ramadan: "Berbuka"); nil is the next prayer.
     var title: String? = nil
     var target: Date? = nil
+    var live: Bool = true
 
     var body: some View {
         let next = snapshot.next(after: date)
@@ -171,7 +174,7 @@ struct WidgetDialFace: View {
             if let until = target ?? next?.time, let lead {
                 let isNext = title != nil || lead.isNext
                 let name = title ?? snapshot.name(lead.prayer, at: lead.time)
-                let timer = WidgetText.countdown(date, until, window: size >= 140 ? WidgetText.roomyWindow : WidgetText.tightWindow)
+                let timer = WidgetText.countdown(date, until, window: size >= 140 ? WidgetText.roomyWindow : WidgetText.tightWindow, live: live)
                 VStack(spacing: 0) {
                     Text(isNext ? "Next prayer" : "Now \(name)")
                         .font(.system(size: size * 0.075, weight: .medium)).foregroundStyle(pal.fg2)
@@ -200,6 +203,7 @@ struct WidgetSunHero: View {
     var big: Bool
     var title: String? = nil
     var target: Date? = nil
+    var live: Bool = true
 
     var body: some View {
         let next = snapshot.next(after: date)
@@ -214,7 +218,7 @@ struct WidgetSunHero: View {
             }
             if let until = target ?? next?.time {
                 let label = title != nil || lead?.isNext == true ? "in" : "\(snapshot.name(next?.prayer ?? .fajr, at: until)) in"
-                WidgetText.countdown(label, date, until)
+                WidgetText.countdown(label, date, until, live: live)
                     .font(.system(size: big ? 14 : 12, weight: .semibold))
                     .lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.horizontal, 10).padding(.vertical, 3)
@@ -234,6 +238,7 @@ struct WidgetSimpleHero: View {
     var countSize: CGFloat
     var title: String? = nil
     var target: Date? = nil
+    var live: Bool = true
 
     var body: some View {
         let next = snapshot.next(after: date)
@@ -246,7 +251,7 @@ struct WidgetSimpleHero: View {
             }
             if let until = target ?? next?.time {
                 let label = title != nil || lead?.isNext == true ? "in" : "\(snapshot.name(next?.prayer ?? .fajr, at: until)) in"
-                WidgetText.countdown(label, date, until)
+                WidgetText.countdown(label, date, until, live: live)
                     .font(.system(size: countSize, weight: .bold, design: .rounded))
                     .lineLimit(1)
                     // A live timer would otherwise stretch the pill across the whole widget.

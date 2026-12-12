@@ -1,7 +1,6 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { FUN_MODES, type FunMode } from '../core/funLines'
-import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
+import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, UserPlus, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -11,6 +10,7 @@ import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
 import { APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
 import { browserLocales, store, useStore } from '../services/store'
 import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
+import { FunPicker } from './FunReminders'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
@@ -18,6 +18,7 @@ import { canInstall, install, isStandalone, phoneAppOffer } from './pwa'
 import { getDesktopSettings, isDesktopApp, setKeepRunning, setStartOnLogin, type DesktopSettings } from '../services/desktop'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { daysToRamadan } from './Ramadan'
+import { BrandIcon, type Brand } from './brandIcons'
 
 import { VERSION } from './version'
 import { APP_LANGUAGE_LABEL, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
@@ -40,15 +41,23 @@ function Group({ title, children, foot, id }: { title?: string; children: preact
 const LINKS = {
   faq: 'https://prayertimes.asia/#faq',
   join: 'https://prayertimes.asia/join?from=web-app',
-  instagram: 'https://www.instagram.com/prayertimesasia',
-  facebook: 'https://www.facebook.com/prayertimesasia',
   verify: 'https://prayertimes.asia/verify.html?from=web-app',
   newLook: 'https://prayertimes.asia/new-look.html',
   whatsNew: 'https://prayertimes.asia/whatsnew.html',
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
-type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'fun' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
+/** Our accounts, in the order the Follow us page shows them. Same list in iOS and Android SettingsLinks. */
+const FOLLOW: { brand: Brand; name: string; handle: string; color: string; url: string }[] = [
+  { brand: 'instagram', name: 'Instagram', handle: '@prayertimesasia', color: '#E1306C', url: 'https://www.instagram.com/prayertimesasia' },
+  { brand: 'facebook', name: 'Facebook', handle: 'Prayer Times Asia', color: '#1877F2', url: 'https://www.facebook.com/profile.php?id=61597134915436' },
+  { brand: 'threads', name: 'Threads', handle: '@prayertimesasia', color: '#000000', url: 'https://www.threads.com/@prayertimesasia' },
+  { brand: 'tiktok', name: 'TikTok', handle: '@prayertimesasia', color: '#000000', url: 'https://www.tiktok.com/@prayertimesasia' },
+  { brand: 'youtube', name: 'YouTube', handle: '@PrayerTimesAsia', color: '#FF0000', url: 'https://www.youtube.com/@PrayerTimesAsia' },
+  { brand: 'whatsapp', name: 'WhatsApp', handle: '', color: '#25D366', url: 'https://wa.me/message/TZGPNQR3MDUVF1' },
+]
+
+type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'fun' | 'move' | 'privacy' | 'help' | 'picks' | 'follow' | 'about' | 'whatsnew'
 
 /** A main page row: a small coloured icon, the name, and the current choice on the right. */
 function NavItem({ icon, color, label, value, onClick, id }: { icon: preact.ComponentChildren; color: string; label: string; value?: string; onClick: () => void; id?: string }) {
@@ -81,7 +90,7 @@ export function SettingsScreen() {
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.textTime'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'), fun: tr('settings.funReminders'),
-    move: tr('settings.movePhone'), privacy: tr('settings.privacyStored'), help: tr('settings.helpQuestions'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
+    move: tr('settings.movePhone'), privacy: tr('settings.privacyStored'), help: tr('settings.helpQuestions'), picks: PICKS_NAME, follow: tr('settings.followUs'), about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
     <div class={`page settings v12s v12st st-${look}`}>
@@ -100,6 +109,7 @@ export function SettingsScreen() {
       {page === 'privacy' && <PrivacyPage />}
       {page === 'help' && <HelpPage />}
       {page === 'picks' && <PicksPage />}
+      {page === 'follow' && <FollowPage />}
       {page === 'about' && <AboutPage />}
       {page === 'whatsnew' && <WhatsNewPage />}
     </div>
@@ -168,6 +178,7 @@ function searchHits(query: string): SearchHit[] {
   const index: SearchHit[] = [
     { title: alertsPage, page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur' },
     { title: tr('settings.azan'), page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice tone muezzin' },
+    { title: tr('settings.funReminders'), page: alertsPage, icon: <Sparkles size={17} />, color: '#e0a526', dest: 'alerts', words: 'fun rhyme bulletin surprise playful lines notification text' },
     { title: tr('settings.location'), page: tr('settings.location'), icon: P, color: '#0a84ff', dest: 'location', words: 'place city gps auto' },
     { title: tr('journey.home'), page: prayerScreen, icon: i(<House size={17} />), color: '#0a84ff', dest: 'places', words: 'where is my home postcode set change travel distance' },
     { title: tr('settings.musafirMode'), page: prayerScreen, icon: <TabJourney size={17} />, color: '#0a84ff', dest: 'places', words: 'travel traveller shorten jamak qasar journey 81 89 km marhalah' },
@@ -188,6 +199,7 @@ function searchHits(query: string): SearchHit[] {
     { title: privacyPage, page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'data analytics permission' },
     { title: tr('settings.usage'), page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'anonymous usage counts analytics telemetry switch off' },
     { title: tr('settings.help'), page: tr('settings.help'), icon: <CircleHelp size={17} />, color: '#ff9f0a', dest: 'help', words: 'faq questions answers' },
+    { title: tr('settings.followUs'), page: tr('settings.followUs'), icon: <UserPlus size={17} />, color: '#e1306c', dest: 'follow', words: 'social instagram facebook threads tiktok youtube whatsapp news' },
     { title: tr('settings.aboutCredits'), page: tr('settings.aboutCredits'), icon: <Info size={17} />, color: '#8e8e93', dest: 'about', words: 'version credits thanks terms privacy policy' },
   ]
   const tokens = fold(query).trim().split(/\s+/).filter(Boolean)
@@ -280,16 +292,18 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       <LookStrip />
       <AppCard onClick={() => go('about')} />
 
-      <Group title={tr('settings.groupPrayer')} foot={tr('settings.footPrayer')}>
+      <Group title={tr('settings.groupPrayer')} foot={`${tr('settings.footPrayer')} ${tr('settings.funMoved')}`}>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
         <NavItem icon={<Clock size={17} />} color="#2f9e8f" label={tr('settings.prayerTimes')} value={s.method.shortName} onClick={() => go('times')} />
         <NavItem icon={<AlarmClock size={17} />} color="#ff453a" label={tr('settings.alertsAlarms')} value={alertsSummary} onClick={() => openSheet({ kind: 'wakeup' })} />
-        <NavItem icon={<Sparkles size={17} />} color="#e0a526" label={tr('settings.funReminders')} value={funLabel(p.funReminders)} onClick={() => go('fun')} />
       </Group>
 
       <Group title={tr('settings.groupTextLang')} foot={tr('settings.footTextLang')}>
         <NavItem icon={<Type size={17} />} color="#bf5af2" label={tr('settings.textTime')} value={p.largeText ? tr('settings.biggerText') : ''} onClick={() => go('look')} />
         <NavItem icon={<Globe size={17} />} color="#0a84ff" label={tr('settings.language')} value={language} onClick={() => go('language')} />
+      </Group>
+
+      <Group title={tr('settings.groupDevices')} foot={tr('settings.footDevices')}>
         {appOffer && (
           <a class="item nav-item" href={appOffer.href} target={appOffer.kind === 'ask' ? undefined : '_blank'} rel="noopener">
             <span class="nav-icon" style={{ background: '#5e5ce6' }}><Smartphone size={17} /></span><span class="label">{appOffer.title}</span><ChevronRight size={16} class="secondary" />
@@ -299,6 +313,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
           <NavItem icon={<TabletSmartphone size={17} />} color="#5e5ce6" label={tr('settings.addHome')}
             onClick={() => (canInstall() ? void install() : openSheet({ kind: 'install' }))} />
         )}
+        <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
       </Group>
 
       {isDesktopApp() && <DesktopGroup go={go} />}
@@ -311,7 +326,6 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       </Group>
 
       <Group title={tr('settings.groupData')} foot={tr('settings.footData')}>
-        <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
         <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacyStored')} onClick={() => go('privacy')} />
       </Group>
 
@@ -322,6 +336,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
 
       <Group id="makers" title={tr('settings.groupShareAbout')}>
         <NavItem icon={<Share2 size={17} />} color="#30d158" label={tr('settings.share')} onClick={() => void share()} />
+        <NavItem icon={<UserPlus size={17} />} color="#e1306c" label={tr('settings.followUs')} onClick={() => go('follow')} />
         <NavItem icon={<Star size={17} />} color="#ffb800" label={tr('settings.rateApp')} onClick={() => openSheet({ kind: 'review' })} />
         <NavItem icon={<Gift size={17} />} color="#e0634f" label={PICKS_NAME} value={onOff(p.showOffers)} onClick={() => go('picks')} />
         <NavItem icon={<Info size={17} />} color="#8e8e93" label={tr('settings.aboutCredits')} onClick={() => go('about')} />
@@ -462,6 +477,7 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
       </Group>
 
       <Group>
+        <ToggleItem label={tr('settings.showNowPill')} sub={tr('settings.showNowPillSub')} on={p.showNowPill} onChange={(v) => store.update((x) => { x.showNowPill = v })} />
         <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
       </Group>
 
@@ -565,22 +581,10 @@ function TrackerPage() {
   )
 }
 
-const funLabel = (m: FunMode) => {
-  if (m === 'surprise') return tr('settings.funSurprise')
-  if (m === 'plain') return tr('settings.funPlain')
-  if (m === 'rhyme') return tr('settings.funRhyme')
-  if (m === 'bulletin') return tr('settings.funBulletin')
-  if (m === 'sun') return tr('settings.funSun')
-  return m === 'barakah' ? tr('settings.funBarakah') : tr('settings.funArabic')
-}
-
 function FunPage() {
-  const p = useStore().prefs
   return (
     <Group foot={tr('settings.funFoot')}>
-      <SelectItem label={tr('settings.funReminders')} value={p.funReminders}
-        options={FUN_MODES.map((m) => ({ value: m, label: funLabel(m) }))}
-        onChange={(v) => store.update((x) => { x.funReminders = v as FunMode })} />
+      <FunPicker />
     </Group>
   )
 }
@@ -663,6 +667,21 @@ function PicksPage() {
   )
 }
 
+function FollowPage() {
+  return (
+    <Group foot={tr('settings.followFoot')}>
+      {FOLLOW.map((f) => (
+        <a class="item follow-item" href={f.url} target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" style={{ background: f.color }}><BrandIcon name={f.brand} /></span>
+          <span class="label">{f.name}</span>
+          <span class="value">{f.handle || tr('settings.messageUs')}</span>
+          <ChevronRight size={16} class="secondary" />
+        </a>
+      ))}
+    </Group>
+  )
+}
+
 function AboutPage() {
   return (
     <>
@@ -674,8 +693,6 @@ function AboutPage() {
       </Group>
       <Group title={tr('settings.community')} foot={tr('settings.joinTimekeepersLine')}>
         <a class="item" href={LINKS.join} target="_blank" rel="noopener" onClick={() => store.usageAction('tapJoin')}><span class="label">{tr('settings.joinTimekeepers')}</span><ChevronRight size={16} class="secondary" /></a>
-        <a class="item" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.instagram')}</span><ChevronRight size={16} class="secondary" /></a>
-        <a class="item" href={LINKS.facebook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.facebook')}</span><ChevronRight size={16} class="secondary" /></a>
       </Group>
       <Group foot={tr('settings.freeLine')}>
         <a class="item" href="../privacy.html"><span class="label">{tr('settings.privacyPolicy')}</span><ChevronRight size={16} class="secondary" /></a>

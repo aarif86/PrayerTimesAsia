@@ -92,6 +92,7 @@ import com.prayertimesasia.app.BuildConfig
 import com.prayertimesasia.app.CalendarFile
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.ui.components.AppWords
+import com.prayertimesasia.app.ui.components.BrandIcons
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.LineIcons
 import com.prayertimesasia.app.ui.components.tr
@@ -178,7 +179,7 @@ fun SettingsScreen(
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
                 "look" -> SettingsPage(tr(R.string.settings_textTime), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
-                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
+                "home" -> SettingsPage(tr(R.string.phone_settings_devicesRowWear), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
@@ -192,6 +193,7 @@ fun SettingsScreen(
                 "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = "noteProblem" }) { ProblemReportPage(state) }
                 "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
+                "follow" -> SettingsPage(tr(R.string.settings_followUs), settingsWord, { page = null }) { FollowPage() }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 else -> if (searching) {
                     SettingsSearch(state, query, { query = it }, { searching = false; query = "" },
@@ -211,13 +213,24 @@ private object SettingsLinks {
     const val PRIVACY = "https://prayertimes.asia/privacy.html"
     const val TERMS = "https://prayertimes.asia/terms.html"
     const val JOIN = "https://prayertimes.asia/join?from=android-app"
-    const val INSTAGRAM = "https://www.instagram.com/prayertimesasia"
-    const val FACEBOOK = "https://www.facebook.com/prayertimesasia"
     const val VERIFY = "https://prayertimes.asia/verify.html?from=android-app"
     const val NEW_LOOK = "https://prayertimes.asia/new-look.html"
     const val WHATS_NEW = "https://prayertimes.asia/whatsnew.html"
     const val PICKS_RULES = "https://prayertimes.asia/barakah-picks.html"
 }
+
+/** One of our accounts on the Follow us page. [handle] empty means the row says Message us. */
+private class FollowLink(val brand: String, val name: String, val handle: String, val color: Color, val url: String)
+
+/** Our accounts, in the order the Follow us page shows them. Same list as web Settings.tsx and iOS SettingsLinks. */
+private val FOLLOW_LINKS = listOf(
+    FollowLink("instagram", "Instagram", "@prayertimesasia", Color(0xFFE1306C), "https://www.instagram.com/prayertimesasia"),
+    FollowLink("facebook", "Facebook", "Prayer Times Asia", Color(0xFF1877F2), "https://www.facebook.com/profile.php?id=61597134915436"),
+    FollowLink("threads", "Threads", "@prayertimesasia", Color(0xFF000000), "https://www.threads.com/@prayertimesasia"),
+    FollowLink("tiktok", "TikTok", "@prayertimesasia", Color(0xFF000000), "https://www.tiktok.com/@prayertimesasia"),
+    FollowLink("youtube", "YouTube", "@PrayerTimesAsia", Color(0xFFFF0000), "https://www.youtube.com/@PrayerTimesAsia"),
+    FollowLink("whatsapp", "WhatsApp", "", Color(0xFF25D366), "https://wa.me/message/TZGPNQR3MDUVF1"),
+)
 
 /** The look's name in the app's language (Side Dial and Day Dial show as Centre Dial, as on the web). */
 @Composable
@@ -327,18 +340,16 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
-                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer)) {
+                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer) + " " + tr(R.string.settings_funMoved)) {
                     NavRow(tr(R.string.settings_location), "map-pin", bandIcon(1, 0), r.activePlace?.name ?: tr(R.string.settings_notSet)) { go("location") }
                     NavRow(tr(R.string.settings_prayerTimes), "clock", bandIcon(1, 1), r.method.shortName) { go("times") }
                     NavRow(tr(R.string.settings_alertsAlarms), "alarm-clock", bandIcon(1, 2), alerts) { state.openAlerts() }
-                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(1, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
                 Section(tr(R.string.settings_groupTextLang), tr(R.string.settings_footTextLang)) {
                     NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
-                    NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
             }
             item {
@@ -354,8 +365,14 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 }
             }
             item {
-                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
+                // On your devices: widgets and the Wear OS watch on one page, and moving to a new phone.
+                Section(tr(R.string.settings_groupDevices), tr(R.string.settings_footDevices)) {
+                    NavRow(tr(R.string.phone_settings_devicesRowWear), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
+                }
+            }
+            item {
+                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
                     NavRow(tr(R.string.settings_privacyStored), "hand", bandIcon(4, 1)) { go("privacy") }
                 }
             }
@@ -369,7 +386,8 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 val shareText = tr(R.string.settings_shareText)
                 Section(tr(R.string.settings_groupShareAbout)) {
                     NavRow(tr(R.string.settings_share), "share-2", bandIcon(5, 0)) { shareApp(context, shareText) }
-                    NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 1), onClick = openReview)
+                    NavRow(tr(R.string.settings_followUs), "user-plus", bandIcon(5, 1)) { go("follow") }
+                    NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 2), onClick = openReview)
                     NavRow(PICKS_NAME, "gift", bandIcon(5, 3), onOff(p.showOffers)) { go("picks") }
                     NavRow(tr(R.string.settings_aboutCredits), "info", bandIcon(5, 4)) { go("about") }
                 }
@@ -636,6 +654,7 @@ private fun LookPage(state: AppState) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
     }
     Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
+        SwitchRow(tr(R.string.settings_showNowPill), p.showNowPill, tr(R.string.settings_showNowPillSub)) { on -> state.update { it.copy(showNowPill = on) } }
         SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
@@ -673,8 +692,11 @@ private fun LanguagePage(state: AppState) {
 
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
-    Section(null, tr(R.string.settings_widgetsFoot)) {
+    Section(tr(R.string.settings_widgets), tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
+    }
+    Section(tr(R.string.phone_settings_wearTitle), tr(R.string.phone_settings_watchSends)) {
+        Text(tr(R.string.phone_settings_wearHow), style = Txt.body, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
     }
 }
 
@@ -714,7 +736,7 @@ private fun TrackerPage(state: AppState) {
 }
 
 @Composable
-private fun funLabel(mode: FunMode): String = tr(when (mode) {
+internal fun funLabel(mode: FunMode): String = tr(when (mode) {
     FunMode.SURPRISE -> R.string.settings_funSurprise
     FunMode.PLAIN -> R.string.settings_funPlain
     FunMode.RHYME -> R.string.settings_funRhyme
@@ -725,7 +747,7 @@ private fun funLabel(mode: FunMode): String = tr(when (mode) {
 })
 
 @Composable
-private fun FunPage(state: AppState) {
+internal fun FunPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_funFoot)) {
         PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
@@ -819,6 +841,31 @@ private fun PicksPage(state: AppState) {
     }
 }
 
+/** Follow us: one row per account, each with its own brand colour so people know it at a glance. */
+@Composable
+private fun FollowPage() {
+    val uri = LocalUriHandler.current
+    val look = LocalLook.current
+    val simple = look.simple
+    val messageUs = tr(R.string.settings_messageUs)
+    Section(null, tr(R.string.settings_followFoot)) {
+        FOLLOW_LINKS.forEach { f ->
+            val value = f.handle.ifEmpty { messageUs }
+            RowShell({ runCatching { uri.openUri(f.url) } }, "${f.name}, $value") {
+                val box = if (simple) 36.dp else 30.dp
+                Box(Modifier.size(box).clip(RoundedCornerShape(if (look.bands) 0.dp else 8.dp)).background(f.color),
+                    contentAlignment = Alignment.Center) {
+                    Icon(BrandIcons.of(f.brand), null, Modifier.size(if (simple) 20.dp else 17.dp), tint = Color.White)
+                }
+                Text(f.name, fontSize = if (simple) 21.sp else 17.sp, color = look.c.tx, modifier = Modifier.weight(1f))
+                Text(value, fontSize = if (simple) 17.sp else 15.sp, color = look.c.tx2, textAlign = TextAlign.End,
+                    maxLines = 1, modifier = Modifier.widthIn(max = 190.dp))
+                Icon(LineIcons.of("chevron-right"), null, Modifier.size(16.dp), tint = look.c.tx3)
+            }
+        }
+    }
+}
+
 @Composable
 private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     val uri = LocalUriHandler.current
@@ -829,8 +876,6 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
         LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
-        LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
-        LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }
     }
     Section(null, tr(R.string.settings_freeLine)) {
         LinkRow(tr(R.string.settings_privacyPolicy), null) { runCatching { uri.openUri(SettingsLinks.PRIVACY) } }
@@ -1130,7 +1175,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
     val alertsPage = tr(R.string.settings_alertsAlarms)
     val timesPage = tr(R.string.settings_prayerTimes)
     val lookPage = tr(R.string.settings_textTime)
-    val homePage = tr(R.string.settings_homeScreen)
+    val homePage = tr(R.string.phone_settings_devicesRowWear)
     val prayerScreen = tr(R.string.phone_settings_prayerScreenLocation)
     val privacyPage = tr(R.string.settings_privacy)
     val index = listOf(
@@ -1150,7 +1195,8 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
         SearchHit(tr(R.string.settings_biggerText), lookPage, "clock", "look", "font size large readable accessibility"),
         SearchHit(tr(R.string.settings_hour24), lookPage, "clock", "look", "time format 12 hour am pm military"),
         SearchHit(tr(R.string.settings_language), tr(R.string.settings_language), "globe", "language", "english malay bahasa indonesia french turkish arabic urdu bengali"),
-        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown"),
+        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown watch wear os"),
+        SearchHit(tr(R.string.settings_funReminders), alertsPage, "sparkles", "alerts", "fun rhyme bulletin surprise playful lines notification text"),
         SearchHit(tr(R.string.travel_followTitle), tr(R.string.settings_location), "map-pin", "location", "location update border johor singapore automatic city change travel"),
         SearchHit(tr(R.string.settings_ramadan), tr(R.string.settings_ramadan), "moon-star", "ramadan", "fasting puasa sahur suhoor iftar berbuka imsak"),
         SearchHit(tr(R.string.settings_trackerOn), tr(R.string.settings_trackerOn), "circle-check", "tracker", "tick log prayed streak ring rest days rug haid nifas"),
@@ -1160,6 +1206,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
         SearchHit(tr(R.string.phone_settings_shareCounts), privacyPage, "hand", "privacy", "anonymous usage counts analytics telemetry switch off"),
         SearchHit(tr(R.string.settings_phonePermissions), privacyPage, "hand", "privacy", "location notifications allowed access"),
         SearchHit(tr(R.string.settings_help), tr(R.string.settings_help), "circle-question-mark", "help", "faq questions answers"),
+        SearchHit(tr(R.string.settings_followUs), tr(R.string.settings_followUs), "user-plus", "follow", "social instagram facebook threads tiktok youtube whatsapp news"),
         SearchHit(tr(R.string.settings_aboutCredits), tr(R.string.settings_aboutCredits), "info", "about", "version credits thanks terms privacy policy"),
     )
     val q = fold(query).trim()

@@ -158,6 +158,10 @@ enum RamadanWordKey: String, CaseIterable, Sendable {
     case weekCardFollow
     case rayaCardTitle
     case rayaCardFrom
+    case stepSahur
+    case stepFasting
+    case stepIftar
+    case stepsAria
 }
 
 extension RamadanWords {
@@ -323,6 +327,10 @@ extension RamadanWords {
             "weekCardFollow": "Follow your local religious authority for the start of Ramadan and Eid.",
             "rayaCardTitle": "Eid Mubarak",
             "rayaCardFrom": "From {name}",
+            "stepSahur": "Sahur",
+            "stepFasting": "Fasting",
+            "stepIftar": "Iftar",
+            "stepsAria": "Today in Ramadan, {step}",
         ],
         .ms: [
             "today": "hari ini",
@@ -481,6 +489,10 @@ extension RamadanWords {
             "weekCardFollow": "Ikut pihak berkuasa agama tempatan anda untuk awal Ramadan dan Hari Raya.",
             "rayaCardTitle": "Selamat Hari Raya Aidilfitri",
             "rayaCardFrom": "Daripada {name}",
+            "stepSahur": "Sahur",
+            "stepFasting": "Berpuasa",
+            "stepIftar": "Berbuka",
+            "stepsAria": "Hari ini dalam Ramadan, {step}",
         ],
         .id: [
             "today": "hari ini",
@@ -639,6 +651,10 @@ extension RamadanWords {
             "weekCardFollow": "Ikuti otoritas agama setempat untuk awal Ramadan dan Idulfitri.",
             "rayaCardTitle": "Selamat Hari Raya Idulfitri",
             "rayaCardFrom": "Dari {name}",
+            "stepSahur": "Sahur",
+            "stepFasting": "Berpuasa",
+            "stepIftar": "Berbuka",
+            "stepsAria": "Hari ini di bulan Ramadan, {step}",
         ],
     ]
 }

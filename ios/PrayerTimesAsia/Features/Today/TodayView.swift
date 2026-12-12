@@ -25,7 +25,8 @@ struct TodayView: View {
             }
         }
         .sheet(isPresented: $showPlaces) { PlacesView() }
-        .sheet(isPresented: $showCalendar) { CalendarSanadView { days in withAnimation(.snappy) { dayOffset = days } } }
+        .sheet(isPresented: $showCalendar) { CalendarSanadView(dayOffset: $dayOffset) }
+        .onChange(of: showCalendar) { _, open in if open { UserDefaults.standard.set(true, forKey: "calendarHint.done") } }
         .sheet(isPresented: $showTracker) { TrackerView() }
         .asksForStarsWhenCalm()
         .task { model.checkJumuahAsk() }
@@ -282,9 +283,11 @@ struct TodayView: View {
                     }
                     .font(.caption).foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).frame(width: 22, height: 40).opacity(0.6)
             }
@@ -422,12 +425,14 @@ struct TodayView: View {
                 }
                 .font(.subheadline).foregroundStyle(.secondary)
             }
+            .calendarDatePill(dayOffset == 0)
             .lineLimit(1).minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
     }
 
     /// The dial's centre: the prayer we are in and the time left until the next.
@@ -584,12 +589,14 @@ struct TodayView: View {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(hijri)").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .frame(maxWidth: .infinity)
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 36, height: 40)
             }
@@ -806,9 +813,11 @@ struct TodayView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 }
+                .calendarDatePill(dayOffset == 0)
             }
             .buttonStyle(.plain)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Spacer()
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").frame(width: 40, height: 40).opacity(0.6)
@@ -1500,30 +1509,121 @@ private struct BlessedBand: View {
     }
 }
 
-/// The long summer days note, then the Ramadan and Syawal card. One view, so the
-/// Prayer pages' types stay as shallow as before.
+/// The notes above the prayer times. The tour tip stays as it was. Of the other notes, at most one
+/// shows on the Prayer tab; the rest wait behind "About these times", so the times stay in view.
+/// One view, so the Prayer pages' types stay as shallow as before.
 private struct TodayNotes: View {
     @Environment(AppModel.self) private var model
     let now: Date
+    @State private var showAbout = false
 
     var body: some View {
         TourTip()
-        LongDaysNote(now: now)
-        RajabNote(now: now)
-        SourceAwayNote()
-        SelangorNote(now: now)
-        SeasonCard(now: now)
-        MoonInviteCard(now: now)
+        let notes = TodayNote.showing(model, now: now)
+        if let first = notes.first {
+            TodayNoteView(note: first, now: now)
+            if notes.count > 1 {
+                Button { showAbout = true } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "info.circle").accessibilityHidden(true)
+                        Text(W("today.aboutTimes")).font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 0)
+                        Text("\(notes.count - 1)").font(.subheadline).opacity(0.7)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.5)
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Theme.accentText)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("today-about-times")
+                .sheet(isPresented: $showAbout) { AboutTheseTimesSheet(now: now) }
+            }
+        }
+    }
+}
+
+/// The notes that can sit above the times, most pressing first.
+private enum TodayNote: Hashable {
+    case moon, rajab, sourceAway, selangor, longDays, season, jumuah, qadr
+
+    @MainActor static func showing(_ model: AppModel, now: Date) -> [TodayNote] {
+        var notes: [TodayNote] = []
+        let phase = model.season(at: now).phase
+        if moonInvite(model, now: now) { notes.append(.moon) }
+        // 1 Rajab only: the dua note comes first.
+        if model.rajabNote(now) != nil { notes.append(.rajab) }
+        // In Ramadan the fasting card comes before every other note.
+        if phase == .ramadan { notes.append(.season) }
+        if model.sourceAwayNote() != nil { notes.append(.sourceAway) }
+        if model.selangorNotice(now), !model.selangorNoteClosed { notes.append(.selangor) }
+        if model.longDaysNote(now) != nil { notes.append(.longDays) }
+        if phase != .none, phase != .ramadan { notes.append(.season) }
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
         if model.prefs.littleSurprises {
-            if model.showJumuahLine(now) { quiet(W("today.jumuahLine")) }
-            if model.season(at: now).oddNight { quiet(W("today.qadrLine")) }
+            if model.showJumuahLine(now) { notes.append(.jumuah) }
+            if model.season(at: now).oddNight { notes.append(.qadr) }
+        }
+        return notes
+    }
+
+    @MainActor private static func moonInvite(_ model: AppModel, now: Date) -> Bool {
+        #if targetEnvironment(macCatalyst)
+        return false
+        #else
+        guard MoonFollow.isAvailable,
+              let invite = MoonFollow.invite(model.hijriCalendar.dataset, country: model.profile.code, now: now)
+        else { return false }
+        return !MoonFollow.isHandled(invite)
+        #endif
+    }
+}
+
+private struct TodayNoteView: View {
+    let note: TodayNote
+    let now: Date
+
+    var body: some View {
+        switch note {
+        case .moon: MoonInviteCard(now: now)
+        case .rajab: RajabNote(now: now)
+        case .sourceAway: SourceAwayNote()
+        case .selangor: SelangorNote(now: now)
+        case .longDays: LongDaysNote(now: now)
+        case .season: SeasonCard(now: now)
+        case .jumuah: quiet(W("today.jumuahLine"))
+        case .qadr: quiet(W("today.qadrLine"))
         }
     }
 
     private func quiet(_ text: String) -> some View {
         Text(text).font(.footnote).foregroundStyle(Theme.accentText)
             .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
+}
+
+/// Every note about today's times, one under the other. Closing a note here closes it on the Prayer tab too.
+private struct AboutTheseTimesSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let now: Date
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    ForEach(TodayNote.showing(model, now: now), id: \.self) { TodayNoteView(note: $0, now: now) }
+                }
+                .padding(Theme.gutter)
+            }
+            .navigationTitle(W("today.aboutTimes"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 
@@ -2204,12 +2304,14 @@ extension TodayView {
                     }
                     .font(vf(14)).foregroundStyle(pal.tx2)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .lineLimit(1).minimumScaleFactor(0.75)
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
             }
             .accessibilityElement(children: .combine)
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 20, weight: .medium))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -2305,14 +2407,16 @@ extension TodayView {
             .accessibilityLabel(W("today.prevDay"))
             Button { if dayOffset == 0 { showCalendar = true } else { withAnimation(.snappy) { dayOffset = 0 } } } label: {
                 HStack(spacing: 6) {
-                    if dayOffset != 0 { Image(systemName: "arrow.uturn.backward").font(.caption) }
+                    Image(systemName: dayOffset == 0 ? "calendar" : "arrow.uturn.backward").font(.caption)
                     Text("\(f.string(from: date)) · \(model.hijriLabel(date))").lineLimit(1).minimumScaleFactor(0.7)
                 }
+                .calendarDatePill(dayOffset == 0)
                 .font(vf(15))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
             }
             .accessibilityHint(dayOffset == 0 ? W("today.datesSources") : W("today.backToToday"))
+            .calendarHint(active: dayOffset == 0)
             Button { withAnimation(.snappy) { dayOffset += 1 } } label: {
                 Image(systemName: "chevron.right").font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(pal.tx2).frame(width: 44, height: 44).contentShape(Rectangle())

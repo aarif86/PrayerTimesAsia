@@ -81,6 +81,7 @@ struct MovedSettings: Codable, Equatable {
     var tarawihRakaat: Int?
     /// The quiet sunnah line under each prayer, and the sunnah ticks by day. Kept apart from `prayedLog` on purpose.
     var showSunnah: Bool?
+    var showNowPill: Bool?
     var sunnahLog: [String: [Sunnah.ID]]?
 
     static let version = 1
@@ -153,6 +154,7 @@ struct MovedSettings: Codable, Equatable {
         quranLog = (try? c.decodeIfPresent([Lenient<String>].self, forKey: .quranLog))?.map { $0.compactMap { $0.value } }
         tarawihRakaat = field(.tarawihRakaat)
         showSunnah = field(.showSunnah)
+        showNowPill = field(.showNowPill)
         if let log: [String: [Lenient<Sunnah.ID>]] = field(.sunnahLog) {
             sunnahLog = log.mapValues { $0.compactMap { $0.value } }
         }
@@ -234,6 +236,7 @@ extension MovedSettings {
         quranLog = p.quranLog.isEmpty ? nil : p.quranLog.sorted()
         tarawihRakaat = p.tarawihRakaat
         showSunnah = changed(p.showSunnah, d.showSunnah)
+        showNowPill = changed(p.showNowPill, d.showNowPill)
         let sunnah = p.sunnahLog.filter { !$0.value.isEmpty }
         sunnahLog = sunnah.isEmpty ? nil : sunnah.mapValues { set in Sunnah.ID.allCases.filter { set.contains($0) } }
     }
@@ -300,6 +303,7 @@ extension MovedSettings {
         out.quranLog.formUnion((quranLog ?? []).filter(Self.isDay))
         out.tarawihRakaat = tarawihRakaat.flatMap { Tarawih.choices.contains($0) ? $0 : nil }
         out.showSunnah = showSunnah ?? d.showSunnah
+        out.showNowPill = showNowPill ?? d.showNowPill
         // Sunnah ticks are added to this phone's, like the tracker history, and never touch prayedLog.
         for (day, ids) in sunnahLog ?? [:] where Self.isDay(day) && !ids.isEmpty {
             out.sunnahLog[day, default: []].formUnion(ids)

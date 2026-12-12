@@ -111,7 +111,8 @@ jobs:
           npx tauri build
 
       # The Store wants a higher version every time. Like Android's version code, the
-      # third number is the run number, so it only ever goes up (last number must stay 0).
+      # third number is 1000 + the run number, so it only ever goes up and stays above the
+      # hand-uploaded 1.0.x packages (last number must stay 0).
       - name: Pack the Microsoft Store file (unsigned, the Store signs it)
         working-directory: windows
         env:

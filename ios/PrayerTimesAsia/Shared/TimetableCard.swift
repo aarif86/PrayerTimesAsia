@@ -40,7 +40,7 @@ struct TimetableCard: View {
         let next = s.next(after: date)
         return VStack(spacing: 8) {
             HStack(spacing: 14) {
-                AnyView(WidgetDialFace(snapshot: s, day: day, date: date, pal: pal, gold: gold, size: 132))
+                AnyView(WidgetDialFace(snapshot: s, day: day, date: date, pal: pal, gold: gold, size: 132, live: false))
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(s.placeName) \(s.flag)").font(.system(size: 15, weight: .bold)).lineLimit(1)
                     Text(WidgetText.dateLine(s, date: date, day: day))
@@ -53,7 +53,7 @@ struct TimetableCard: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 6)
-            AnyView(WidgetList(snapshot: s, day: day, date: date, style: gold ? .gold : .centre, size: 15, compact: false))
+            AnyView(WidgetList(snapshot: s, day: day, date: date, style: gold ? .gold : .centre, size: 15, compact: false, live: false))
         }
         .padding(12)
         .foregroundStyle(pal.fg)
@@ -70,12 +70,12 @@ struct TimetableCard: View {
             }
             .foregroundStyle(pal.fg2)
             .padding(.horizontal, 6)
-            AnyView(WidgetSunHero(snapshot: s, day: day, date: date, pal: pal, big: true))
+            AnyView(WidgetSunHero(snapshot: s, day: day, date: date, pal: pal, big: true, live: false))
                 .padding(.horizontal, 6)
             SunArc(day: day, now: date, ink: pal.fg, line: Color(red: 0.85, green: 0.45, blue: 0.18))
                 .frame(height: 56)
                 .padding(.horizontal, 6)
-            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .sunPath, size: 15, compact: false))
+            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .sunPath, size: 15, compact: false, live: false))
         }
         .padding(12)
         .foregroundStyle(pal.fg)
@@ -87,8 +87,8 @@ struct TimetableCard: View {
         VStack(spacing: 6) {
             Text("\(s.placeName) \(s.flag)  ·  \(Hijri.format(date, timeZone: s.timeZone, style: s.naming, adjustment: s.hijriAdjustment ?? 0))")
                 .font(.system(size: 11, weight: .medium)).foregroundStyle(pal.fg2).lineLimit(1).minimumScaleFactor(0.7)
-            AnyView(WidgetSimpleHero(snapshot: s, date: date, pal: pal, nameSize: 38, countSize: 20))
-            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .simple, size: 18, compact: false))
+            AnyView(WidgetSimpleHero(snapshot: s, date: date, pal: pal, nameSize: 38, countSize: 20, live: false))
+            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .simple, size: 18, compact: false, live: false))
         }
         .padding(12)
         .foregroundStyle(pal.fg)
@@ -107,7 +107,7 @@ struct TimetableCard: View {
                 }
                 if let next {
                     (Text(lead?.isNext == true ? Wsplit("today.in").0 : "\(s.name(next.prayer, at: next.time)) \(Wsplit("today.in").0)")
-                     + WidgetText.countdown(date, next.time).monospacedDigit())
+                     + WidgetText.countdown(date, next.time, live: false).monospacedDigit())
                         .font(.system(size: 14, weight: .medium)).foregroundStyle(pal.fg2)
                 }
                 Spacer(minLength: 0)
@@ -119,7 +119,7 @@ struct TimetableCard: View {
                 .lineLimit(1).minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity).padding(.vertical, 5)
                 .background(pal.bar)
-            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .bands, size: 19, compact: false))
+            AnyView(WidgetList(snapshot: s, day: day, date: date, style: .bands, size: 19, compact: false, live: false))
         }
         .foregroundStyle(pal.fg)
     }

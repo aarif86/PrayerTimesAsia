@@ -109,6 +109,8 @@ export interface Preferences {
   sunnahLog: Record<string, string[]>
   /** The quiet sunnah line under each prayer when Show more is open. */
   showSunnah: boolean
+  /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
+  showNowPill: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
@@ -274,6 +276,7 @@ export const DEFAULT_PREFS: Preferences = {
   prayedAt: {},
   sunnahLog: {},
   showSunnah: true,
+  showNowPill: true,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},

@@ -154,6 +154,12 @@ struct SeasonCard: View {
             .buttonStyle(.plain)
             .accessibilityHint(t(.opensRamadanPage))
 
+            if let step = model.fastingStep(now) {
+                FastSteps(step: step, names: [t(.stepSahur), t(.stepFasting), t(.stepIftar)])
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(t(.stepsAria, ["step": [t(.stepSahur), t(.stepFasting), t(.stepIftar)][step.index]]))
+            }
+
             if s.sightingTonight != nil {
                 let authority = model.communityAuthority.map(CalendarSanad.authorityName) ?? t(.yourAuthority)
                 if let next = s.nextStart, next.announced {
@@ -727,5 +733,43 @@ private struct RayaCardView: View {
         .frame(maxWidth: .infinity, minHeight: 680)
         .foregroundStyle(.white)
         .background(LinearGradient(colors: [Color(red: 0.06, green: 0.24, blue: 0.18), Color(red: 0.12, green: 0.42, blue: 0.31)], startPoint: .top, endPoint: .bottom))
+    }
+}
+
+/// Where today's fast is. Sahur, Fasting, Iftar.
+enum FastingStep: CaseIterable {
+    case sahur, fasting, iftar
+    var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
+}
+
+/// Sahur, Fasting, Iftar: the whole fasting day in three soft steps, the one we are in bold. No counts.
+private struct FastSteps: View {
+    let step: FastingStep
+    let names: [String]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(0..<3, id: \.self) { i in
+                VStack(spacing: 4) {
+                    Circle()
+                        .fill(i == step.index ? Theme.gold : i < step.index ? Theme.gold.opacity(0.6) : Color.secondary.opacity(0.3))
+                        .frame(width: 14, height: 14)
+                        .overlay { if i == step.index { Circle().stroke(Theme.gold.opacity(0.3), lineWidth: 4) } }
+                    Text(names[i]).font(.footnote.weight(i == step.index ? .heavy : .regular))
+                }
+                .frame(maxWidth: .infinity)
+                .opacity(i == step.index ? 1 : i < step.index ? 0.85 : 0.6)
+            }
+        }
+        .background(alignment: .top) {
+            GeometryReader { g in
+                let seg = g.size.width / 3
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.secondary.opacity(0.2)).frame(width: seg * 2, height: 2)
+                    Capsule().fill(Theme.gold.opacity(0.6)).frame(width: seg * Double(step.index), height: 2)
+                }
+                .offset(x: seg / 2, y: 6)
+            }
+        }
     }
 }

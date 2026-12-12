@@ -536,6 +536,14 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
   html[data-large-text] #app .pname { font-size: 17px; }
   html[data-large-text] .simple-name, html[data-large-text] .simple-time { font-size: 22px; }
   html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 18px; }
+  /* The prayer now has a dot and a wider time ("12:57 PM"), so on a 280 px cover screen its name ran into the time. */
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .time { font-size: 19px !important; padding-left: 8px; flex: none; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .pname { font-size: 17px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .prayer-row .names { column-gap: 6px; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .time .sfx { font-size: 13px !important; }
+  html[data-large-text] .simple-page.v12 .prayer-list.slim .prayer-row .bell { width: 34px; }
+  html[data-large-text] .bands-page.v12 .band-name { font-size: 22px; }
+  html[data-large-text] .bands-page.v12 .band-time { font-size: 26px; }
 }
 
 /* Prayer colours as words: on light skies the pale tints are deepened (same hue)
@@ -727,6 +735,9 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 .settings > section > .group:first-child { margin-top: 22px; }
 .settings .nav-item .nav-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
 .settings .nav-item .nav-icon svg { color: #fff; }
+.settings .follow-item .brand-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+.settings .follow-item .brand-icon svg { color: #fff; }
+:root:not([data-theme="light"]) .settings .follow-item .brand-icon { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 .settings button.app-card { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .settings-back { display: inline-flex; align-items: center; gap: 2px; margin: 20px 0 0 -6px; padding: 6px 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; border-radius: 10px; }
 .settings-back:focus-visible { outline: 2px solid var(--accent); }
@@ -1040,7 +1051,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .bands-page.v12 .bands-foot { padding-top: 4px; gap: 0; }
 .bands-page.v12 .foot-row { align-items: center; }
 .bands-page.v12 .source-line { align-self: auto; margin: 0; font-size: 13px; text-align: left; color: var(--fg2); min-height: 44px; }
-.bands-page.v12 .more-link { width: auto; font-size: 15px; }
+.bands-page.v12 .more-link { width: auto; flex: none; white-space: nowrap; font-size: 15px; }
 .bands-page.v12 .bands-credit { font-size: 12px; color: var(--fg3); opacity: 1; padding-bottom: 8px; }
 :root[data-look="bands"] .tabbar { border-radius: 14px; }
 :root[data-look="bands"] .tabbar button { border-radius: 10px; }
@@ -1346,6 +1357,9 @@ html[data-large-text] .pname { font-size: 20px; }
 .st-simple .item { min-height: 64px; font-size: 21px; }
 .st-simple .item .value { font-size: 17px; }
 .st-simple .nav-item .nav-icon { width: 36px; height: 36px; }
+.st-simple .follow-item .brand-icon { width: 36px; height: 36px; }
+.st-simple .follow-item .brand-icon svg { width: 20px; height: 20px; }
+.st-bands .follow-item .brand-icon { border-radius: 0; }
 /* the app card follows the look, the logo never changes */
 .st-sunPath .app-card-batik, .st-bands .app-card-batik, .st-simple .app-card-batik, .st-gold .app-card-batik { display: none; }
 .st-sunPath .app-card { background: linear-gradient(135deg, #3A3480, #1d1f55); box-shadow: none; }
@@ -1435,6 +1449,10 @@ html[data-large-text] .pname { font-size: 20px; }
   .egg-iftar { animation: none; }
 }
 .egg-jumuah { text-align: center; margin: 6px 24px 0; font-size: 14px; opacity: .8; color: var(--gold-text); }
+.about-times { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 4px; margin: -2px 0 6px;
+  background: none; border: 0; color: var(--gold-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: start; }
+.about-times > span:first-child { flex: 1; }
+.about-times-count { opacity: .7; font-weight: 400; }
 
 /* Alerts list: one button per prayer opens the pick sheet (same as the iPhone) */
 .mode-pick { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--fill); }
@@ -1461,8 +1479,8 @@ html[data-large-text] .pname { font-size: 20px; }
 
 /* ---------- Looks at the top of Settings: pictures of each look, Light/Dark/Auto beside the title ---------- */
 .look-strip { margin: 6px 0 18px; }
-.look-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
-.look-strip-head .group-title { margin: 0; padding: 0; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.look-strip-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 2px 8px; }
+.look-strip-head .group-title { margin: 0; padding: 0; min-width: 0; }
 .look-strip-head .segmented { flex: none; }
 .look-strip-head .segmented button { padding: 5px 11px; font-size: 13px; }
 .look-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: -16px; padding: 3px 16px 2px 3px; margin-left: -3px; }
@@ -1527,6 +1545,8 @@ html[data-large-text] .pname { font-size: 20px; }
 .band-sunnah-wrap .sn-chip { background: transparent; border-color: rgba(255, 255, 255, 0.85); color: #fff; }
 .band-sunnah-wrap .sn-chip.done { background: #fff; border-color: #fff; color: rgba(0, 0, 0, 0.82); }
 .prayer-row:has(.sunnah-line) { padding-top: 9px; padding-bottom: 9px; }
+/* Rows with sunnah pills grow to fit them. The slim lists and the Simple look cap row height, which let the pills spill into the next row. */
+.v12 .prayer-list.slim .prayer-row:has(.sunnah-line), .simple-page.v12 .list-wrap.fill .prayer-list.slim .prayer-row:has(.sunnah-line), .v12 .list-wrap.fill .prayer-list.slim .prayer-row:has(.sunnah-line) { padding-top: 10px; padding-bottom: 10px; max-height: none; flex: 0 0 auto; }
 .sn-optional { margin: 0 0 8px; padding-top: 10px; }
 .sn-groups { display: flex; flex-direction: column; gap: 12px; }
 .sn-group { padding: 12px 0 4px; border-top: 1px solid var(--hair, rgba(128, 128, 128, 0.25)); display: flex; flex-direction: column; gap: 10px; }
@@ -1560,6 +1580,22 @@ html[data-large-text] .pname { font-size: 20px; }
 .settings-search-open { width: 100%; border: 0; min-height: 44px; border-radius: 999px; font-size: 17px; text-align: left; cursor: pointer; margin: 8px 0 4px; }
 .st-bands .settings-search-open { border-radius: 0; }
 .journey-section { font-size: 20px; font-weight: 700; margin: 18px 4px 4px; }
+
+/* Ramadan day: Sahur, Fasting, Iftar. Soft steps, the current one bold. No counts. */
+.fast-steps { display: flex; align-items: flex-start; list-style: none; margin: 2px 0 0; padding: 0; }
+.fast-steps li { flex: 1; text-align: center; font-size: 13px; opacity: .6; position: relative; }
+.fast-steps li i { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 4px; background: color-mix(in srgb, var(--fg) 22%, transparent); position: relative; z-index: 1; }
+.fast-steps li + li::before { content: ""; position: absolute; top: 6px; right: 50%; width: 100%; height: 2px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
+.fast-steps li.done { opacity: .85; }
+.fast-steps li.done i { background: color-mix(in srgb, var(--gold) 60%, transparent); }
+.fast-steps li.done + li::before, .fast-steps li.on::before { background: color-mix(in srgb, var(--gold) 60%, transparent); }
+.fast-steps li.on { opacity: 1; font-weight: 800; }
+.fast-steps li.on i { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
+
+/* The next prayer on the other tabs. Light chip, no dark fill. */
+.now-pill { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 96px); margin: 4px auto 0; padding: 7px 14px 7px 10px;
+  border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative; z-index: 4; }
+.now-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none; }
 
 /* 1 Rajab dua (Prayer tab note and calendar day card) */
 .rajab-note .arabic, .rajab-dua .arabic { font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: 24px; line-height: 1.9; text-align: center; }
