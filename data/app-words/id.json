@@ -2332,7 +2332,7 @@
   "alerts.doorReminders": "Pengingat",
   "alerts.doorRemindersSub": "Sebelum waktu habis, dorongan lembut, saat jauh dari rumah",
   "alerts.doorRamadan": "Ramadan dan puasa",
-  "alerts.doorRamadanSub": "Sahur, Imsak, Iftar, Qiyam",
+  "alerts.doorRamadanSub": "Sahur, Imsak, Berbuka, Qiyamul lail",
   "alerts.doorQuiet": "Senyap dan Fokus",
   "alerts.doorQuietSub": "Fokus, getar saja, jam senyap",
   "alerts.doorOn": "{n} aktif",

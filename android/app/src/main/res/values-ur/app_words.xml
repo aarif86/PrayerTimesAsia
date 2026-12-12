@@ -2386,32 +2386,32 @@
     <string name="journey_sectionSetupSub" formatted="false">Home and distance decide when you count as a traveller</string>
     <string name="journey_sectionTrips" formatted="false">Your trips</string>
     <string name="journey_sectionTripsSub" formatted="false">Every country where you prayed</string>
-    <string name="journey_straightLine" formatted="false">We measure in a straight line. If you are close to the limit, check your road distance with your local religious authority.</string>
-    <string name="journey_stayTitle" formatted="false">How long will you stay here</string>
+    <string name="journey_straightLine" formatted="false">ہم سیدھی لکیر میں ناپتے ہیں۔ اگر آپ حد کے قریب ہیں تو سڑک کا فاصلہ اپنے مقامی دینی ادارے سے معلوم کریں۔</string>
+    <string name="journey_stayTitle" formatted="false">آپ یہاں کتنے دن رہیں گے</string>
     <string name="journey_stayShort" formatted="false">{max} days or less</string>
     <string name="journey_stayLong" formatted="false">More than {max} days</string>
-    <string name="journey_stayHelp" formatted="false">Choose this if you know your plan. If you will stay longer, the travel concession ends here and you pray in full. The day you arrive and the day you leave are not counted.</string>
-    <string name="journey_settledChosen" formatted="false">You said you will stay more than {max} days, so pray in full. You can change this any time.</string>
+    <string name="journey_stayHelp" formatted="false">اگر آپ اپنا منصوبہ جانتے ہیں تو یہ چنیں۔ اگر آپ زیادہ رہیں گے تو سفر کی رخصت یہیں ختم ہو جاتی ہے اور آپ پوری نماز پڑھیں گے۔ آنے اور جانے کا دن شمار نہیں ہوتا۔</string>
+    <string name="journey_settledChosen" formatted="false">آپ نے کہا کہ آپ {max} دن سے زیادہ رہیں گے، اس لیے پوری نماز پڑھیں۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
     <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
-    <string name="journey_dayOfIn" formatted="false">Day {n} of {max} in {place}</string>
+    <string name="journey_dayOfIn" formatted="false">{place} میں {max} میں سے دن {n}</string>
     <string name="journey_leavingDayIn" formatted="false">Leaving day in {place}</string>
-    <string name="journey_endsAfter" formatted="false">Travel concession ends after {date}. Then pray in full.</string>
+    <string name="journey_endsAfter" formatted="false">سفر کی رخصت {date} کے بعد ختم ہو جاتی ہے۔ پھر پوری نماز پڑھیں۔</string>
     <string name="journey_musafirOffTitle" formatted="false">Musafir mode is off</string>
-    <string name="journey_musafirOffBody" formatted="false">Turn it on and we show jamak and qasar help for each prayer when you are away from home.</string>
+    <string name="journey_musafirOffBody" formatted="false">اسے آن کریں اور جب آپ گھر سے دور ہوں تو ہم ہر نماز کے لیے جمع اور قصر کی مدد دکھائیں گے۔</string>
     <string name="journey_musafirOffButton" formatted="false">Turn on Musafir mode</string>
-    <string name="journey_alertShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
-    <string name="journey_alertShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
-    <string name="journey_alertAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
+    <string name="journey_alertShortenJoin" formatted="false">مسافر، آپ دو رکعت قصر کر سکتے ہیں اور {name} کے ساتھ جمع کر سکتے ہیں۔</string>
+    <string name="journey_alertShorten" formatted="false">مسافر، آپ دو رکعت قصر کر سکتے ہیں۔</string>
+    <string name="journey_alertAsrJoined" formatted="false">اگر آپ نے اسے {name} کے ساتھ جمع کر لیا تو آپ فارغ ہیں۔</string>
     <string name="journey_trackerTitle" formatted="false">You are travelling</string>
-    <string name="journey_trackerBody" formatted="false">Tick each prayer as usual. Joined prayers count as on time.</string>
+    <string name="journey_trackerBody" formatted="false">ہر نماز پر حسب معمول نشان لگائیں۔ جمع کی گئی نمازیں وقت پر شمار ہوتی ہیں۔</string>
     <string name="journey_homeAgainTitle" formatted="false">Welcome home</string>
-    <string name="journey_homeAgainBody" formatted="false">You are back within {km} km of home. Pray in full again. Follow your local religious authority.</string>
-    <string name="journey_demoTitle" formatted="false">New here? See a pretend journey</string>
-    <string name="journey_demoSub" formatted="false">Singapore to Johor Bahru to Kuala Lumpur, step by step</string>
+    <string name="journey_homeAgainBody" formatted="false">آپ گھر سے {km} کلومیٹر کے اندر واپس آ گئے ہیں۔ دوبارہ پوری نماز پڑھیں۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="journey_demoTitle" formatted="false">یہاں نئے ہیں؟ ایک فرضی سفر دیکھیں</string>
+    <string name="journey_demoSub" formatted="false">سنگاپور سے جوہر بارو اور پھر کوالالمپور، قدم بہ قدم</string>
     <string name="journey_demoNavTitle" formatted="false">Example journey</string>
     <string name="journey_demoBannerTitle" formatted="false">Example only</string>
-    <string name="journey_demoBannerSub" formatted="false">Pretend journey. Nothing here is your real data.</string>
-    <string name="journey_demoStep" formatted="false">Step {n} of {max}. {label}</string>
+    <string name="journey_demoBannerSub" formatted="false">فرضی سفر۔ یہاں آپ کا کوئی اصل ڈیٹا نہیں۔</string>
+    <string name="journey_demoStep" formatted="false">{max} میں سے مرحلہ {n}۔ {label}</string>
     <string name="journey_demoLabel1" formatted="false">At home</string>
     <string name="journey_demoLabel2" formatted="false">Crossing the border</string>
     <string name="journey_demoLabel3" formatted="false">A longer trip</string>
@@ -2421,69 +2421,69 @@
     <string name="journey_demoFinish" formatted="false">Finish example</string>
     <string name="journey_demoBack" formatted="false">Back</string>
     <string name="journey_demoNotice" formatted="false">What to notice</string>
-    <string name="journey_demoTip1" formatted="false">Home is set to Singapore. Musafir mode is on, so the app watches for a border or a long trip.</string>
-    <string name="journey_demoTip2" formatted="false">You crossed a border, so the Welcome alert reached you and your times now follow Johor Bahru. It is close to home, so there is no shortening or joining yet.</string>
-    <string name="journey_demoTip3" formatted="false">Kuala Lumpur is far enough from home, so each prayer shows what to shorten and what you may join. The day you arrive and the day you leave are not counted. Follow your local religious authority.</string>
-    <string name="journey_demoAlertZohor" formatted="false">Zohor begins at 1.13 pm. Traveller, you may shorten to 2 rakaat and join with Asar.</string>
-    <string name="journey_demoAlertAsar" formatted="false">Asar begins at 4.35 pm. If you joined it with Zohor, you are done.</string>
-    <string name="journey_demoTip4" formatted="false">The only change is one short line on Zohor, Asar and Isyak alerts while you are a traveller. Subuh and Maghrib stay the same.</string>
-    <string name="journey_demoTrackerLine" formatted="false">Pray Zohor and Asar together at 1.20 pm. Tick both, and both count as on time.</string>
-    <string name="journey_demoTip5" formatted="false">Joining is allowed for a traveller, so it is never shown as made up or missed.</string>
+    <string name="journey_demoTip1" formatted="false">گھر سنگاپور پر رکھا گیا ہے۔ مسافر موڈ آن ہے، اس لیے ایپ سرحد یا لمبے سفر پر نظر رکھتی ہے۔</string>
+    <string name="journey_demoTip2" formatted="false">آپ نے سرحد پار کی، اس لیے خوش آمدید الرٹ آپ تک پہنچا اور اب آپ کے اوقات جوہر بارو کے مطابق ہیں۔ یہ گھر کے قریب ہے، اس لیے ابھی قصر یا جمع نہیں۔</string>
+    <string name="journey_demoTip3" formatted="false">کوالالمپور گھر سے کافی دور ہے، اس لیے ہر نماز دکھاتی ہے کہ کیا قصر کرنا ہے اور کیا جمع کر سکتے ہیں۔ آنے اور جانے کا دن شمار نہیں ہوتا۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="journey_demoAlertZohor" formatted="false">ظہر 1.13 بجے دوپہر شروع ہوتی ہے۔ مسافر، آپ دو رکعت قصر کر سکتے ہیں اور عصر کے ساتھ جمع کر سکتے ہیں۔</string>
+    <string name="journey_demoAlertAsar" formatted="false">عصر 4.35 بجے شام شروع ہوتی ہے۔ اگر آپ نے اسے ظہر کے ساتھ جمع کر لیا تو آپ فارغ ہیں۔</string>
+    <string name="journey_demoTip4" formatted="false">واحد تبدیلی ظہر، عصر اور عشاء کے الرٹ میں ایک چھوٹی سطر ہے جب تک آپ مسافر ہیں۔ فجر اور مغرب ویسے ہی رہتے ہیں۔</string>
+    <string name="journey_demoTrackerLine" formatted="false">ظہر اور عصر ایک ساتھ 1.20 بجے دوپہر پڑھیں۔ دونوں پر نشان لگائیں، دونوں وقت پر شمار ہوں گی۔</string>
+    <string name="journey_demoTip5" formatted="false">مسافر کے لیے جمع جائز ہے، اس لیے اسے کبھی قضا یا چھوٹی ہوئی نماز نہیں دکھایا جاتا۔</string>
     <string name="flight_open" formatted="false">Plan my flight prayers</string>
-    <string name="flight_openSub" formatted="false">Type your flight and see each prayer before, in the air and after landing</string>
+    <string name="flight_openSub" formatted="false">اپنی پرواز درج کریں اور ہر نماز دیکھیں، پرواز سے پہلے، فضا میں اور اترنے کے بعد</string>
     <string name="flight_title" formatted="false">Flight prayers</string>
     <string name="flight_from" formatted="false">From</string>
     <string name="flight_to" formatted="false">To</string>
-    <string name="flight_searchHint" formatted="false">Search the city where you land</string>
+    <string name="flight_searchHint" formatted="false">وہ شہر تلاش کریں جہاں آپ اتریں گے</string>
     <string name="flight_chooseTo" formatted="false">Where you land</string>
     <string name="flight_leaves" formatted="false">Take off</string>
     <string name="flight_arrives" formatted="false">Landing</string>
-    <string name="flight_privacy" formatted="false">Typed here only. Nothing is saved or sent.</string>
+    <string name="flight_privacy" formatted="false">صرف یہیں لکھا جاتا ہے۔ کچھ محفوظ یا بھیجا نہیں جاتا۔</string>
     <string name="flight_show" formatted="false">Show my prayers</string>
-    <string name="flight_planTitle" formatted="false">Your prayers for this flight</string>
+    <string name="flight_planTitle" formatted="false">اس پرواز کے لیے آپ کی نمازیں</string>
     <string name="flight_beforeOrAir" formatted="false">Open before take off. Pray at the airport or on board.</string>
     <string name="flight_inTheAir" formatted="false">Falls during the flight. Pray on board.</string>
     <string name="flight_airOrLanding" formatted="false">Opens on board and is still open after you land. Pray on board or after landing.</string>
     <string name="flight_afterLanding" formatted="false">Opens after you land. Pray at your destination.</string>
-    <string name="flight_onPlaneHelp" formatted="false">On board, most people pray at their seat, seated, facing the front so they do not disturb others. Face the Qibla as best you can. If the flight has a prayer room, you may use it to pray standing. Follow your local religious authority.</string>
-    <string name="flight_windowAt" formatted="false">{start} to {end} in {city}</string>
+    <string name="flight_onPlaneHelp" formatted="false">جہاز میں زیادہ تر لوگ اپنی سیٹ پر بیٹھ کر، آگے کی طرف رخ کر کے نماز پڑھتے ہیں تاکہ دوسروں کو تکلیف نہ ہو۔ جتنا ہو سکے قبلہ رخ ہوں۔ اگر جہاز میں نماز کی جگہ ہو تو آپ وہاں کھڑے ہو کر نماز پڑھ سکتے ہیں۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
+    <string name="flight_windowAt" formatted="false">{city} میں {start} سے {end} تک</string>
     <string name="flight_changeTimes" formatted="false">Change flight</string>
-    <string name="flight_badTimes" formatted="false">Landing must be after take off.</string>
-    <string name="flight_empty" formatted="false">No prayer falls in this flight.</string>
+    <string name="flight_badTimes" formatted="false">لینڈنگ ٹیک آف کے بعد ہونی چاہیے۔</string>
+    <string name="flight_empty" formatted="false">اس پرواز کے دوران کوئی نماز نہیں آتی۔</string>
     <string name="flight_qiblaOpen" formatted="false">Qibla on the plane</string>
     <string name="flight_qiblaTitle" formatted="false">Qibla on the plane</string>
-    <string name="flight_qiblaClock" formatted="false">Qibla is at {hour} o\'clock</string>
-    <string name="flight_qiblaFront" formatted="false">12 o\'clock is the front of the plane. 3 is your right, 9 is your left and 6 is behind you.</string>
-    <string name="flight_qiblaEstimate" formatted="false">Estimated from your flight times. It is not a compass. Planes turn, so check again later.</string>
+    <string name="flight_qiblaClock" formatted="false">قبلہ گھڑی کے {hour} بجے کی سمت ہے</string>
+    <string name="flight_qiblaFront" formatted="false">12 بجے جہاز کا اگلا حصہ ہے۔ 3 آپ کا دایاں، 9 آپ کا بایاں اور 6 آپ کے پیچھے ہے۔</string>
+    <string name="flight_qiblaEstimate" formatted="false">آپ کی پرواز کے اوقات سے اندازہ ہے، یہ قطب نما نہیں۔ جہاز مڑتے ہیں، اس لیے بعد میں دوبارہ دیکھیں۔</string>
     <string name="flight_qiblaSlider" formatted="false">How far along the flight</string>
-    <string name="flight_qiblaNotFlying" formatted="false">Your flight is not in progress now, so move the slider to where you are.</string>
-    <string name="flight_qiblaDegrees" formatted="false">{deg} degrees to the right of the nose</string>
+    <string name="flight_qiblaNotFlying" formatted="false">آپ کی پرواز ابھی جاری نہیں، اس لیے سلائیڈر کو اپنی جگہ تک لے جائیں۔</string>
+    <string name="flight_qiblaDegrees" formatted="false">جہاز کی ناک سے {deg} درجے دائیں</string>
     <string name="join_title" formatted="false">Joining prayers</string>
-    <string name="join_sub" formatted="false">Choose how you join your prayers and we will tailor your reminders. Until you choose, you get the standard traveller reminder.</string>
+    <string name="join_sub" formatted="false">چنیں کہ آپ نمازیں کیسے جمع کرتے ہیں، ہم آپ کی یاد دہانیاں اسی کے مطابق کر دیں گے۔ انتخاب تک آپ کو مسافر کی عام یاد دہانی ملے گی۔</string>
     <string name="join_early" formatted="false">Join early</string>
     <string name="join_later" formatted="false">Join later</string>
-    <string name="join_noneHelp" formatted="false">Not chosen yet. You get the standard traveller reminder until you choose.</string>
-    <string name="join_earlyHelp" formatted="false">Pray both at the time of the first prayer. You get one alert for the pair.</string>
-    <string name="join_laterHelp" formatted="false">Pray both at the time of the second prayer. You get one alert for the pair.</string>
+    <string name="join_noneHelp" formatted="false">ابھی منتخب نہیں کیا۔ انتخاب تک آپ کو مسافر کی عام یاد دہانی ملے گی۔</string>
+    <string name="join_earlyHelp" formatted="false">دونوں نمازیں پہلی نماز کے وقت میں پڑھیں۔ دونوں کے لیے آپ کو ایک الرٹ ملے گا۔</string>
+    <string name="join_laterHelp" formatted="false">دونوں نمازیں دوسری نماز کے وقت میں پڑھیں۔ دونوں کے لیے آپ کو ایک الرٹ ملے گا۔</string>
     <string name="notify_joinEarly" formatted="false">Joined early. Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
     <string name="notify_joinLater" formatted="false">Pray {first} and {second} together now. {second} time ends at {end}, {n} minutes left.</string>
-    <string name="join_done" formatted="false">Done. Your next reminders follow your choice. You can change it any time.</string>
+    <string name="join_done" formatted="false">ہو گیا۔ آپ کی اگلی یاد دہانیاں آپ کے انتخاب کے مطابق ہوں گی۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
     <string name="join_niatOpen" formatted="false">See my niat</string>
-    <string name="notify_joinNiat" formatted="false">Planning to delay {first} to {second}? Make your niat now. {first} time ends at {end}.</string>
-    <string name="notify_joinChoose" formatted="false">Tap to choose early or later.</string>
-    <string name="notify_joinWelcome" formatted="false">You are now a traveller. Tap to choose how you join, and we will remind you at the right time.</string>
+    <string name="notify_joinNiat" formatted="false">{first} کو {second} تک مؤخر کرنے کا ارادہ ہے؟ ابھی نیت کریں۔ {first} کا وقت {end} پر ختم ہوتا ہے۔</string>
+    <string name="notify_joinChoose" formatted="false">تقدیم یا تاخیر چننے کے لیے ٹیپ کریں۔</string>
+    <string name="notify_joinWelcome" formatted="false">اب آپ مسافر ہیں۔ جمع کا طریقہ چننے کے لیے ٹیپ کریں، ہم آپ کو صحیح وقت پر یاد دلائیں گے۔</string>
     <string name="niat_title" formatted="false">Niat</string>
-    <string name="niat_heart" formatted="false">The niat is in the heart. Saying it is only to help. Follow your local religious authority.</string>
+    <string name="niat_heart" formatted="false">نیت دل میں ہوتی ہے۔ زبان سے کہنا صرف مدد کے لیے ہے۔ اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
     <string name="niat_delayTitle" formatted="false">Niat to delay</string>
-    <string name="niat_delayHint" formatted="false">Make this niat in your heart while {first} time is open. Then pray both in {second} time.</string>
-    <string name="niat_delayMeaning" formatted="false">I intend to delay {first} to {second}, for Allah Ta\'ala.</string>
+    <string name="niat_delayHint" formatted="false">{first} کا وقت باقی ہوتے ہوئے دل میں یہ نیت کریں۔ پھر دونوں نمازیں {second} کے وقت میں پڑھیں۔</string>
+    <string name="niat_delayMeaning" formatted="false">میں {first} کو {second} تک مؤخر کرنے کی نیت کرتا ہوں، اللہ تعالیٰ کے لیے۔</string>
     <string name="niat_prayersTitle" formatted="false">Niat for the prayers</string>
     <string name="niat_first" formatted="false">1. {name}, then</string>
     <string name="niat_second" formatted="false">2. {name}, right after</string>
-    <string name="niat_meaning" formatted="false">I intend to pray the fard of {prayer}, {rakaat} rakaat, joined {when}, for Allah Ta\'ala.</string>
+    <string name="niat_meaning" formatted="false">میں {prayer} کے فرض، {rakaat} رکعت، جمع {when}، اللہ تعالیٰ کے لیے پڑھنے کی نیت کرتا ہوں۔</string>
     <string name="niat_whenEarly" formatted="false">early</string>
     <string name="niat_whenLater" formatted="false">late</string>
-    <string name="niat_none" formatted="false">Choose Join early or Join later in My journeys to see your niat here.</string>
+    <string name="niat_none" formatted="false">اپنی نیت یہاں دیکھنے کے لیے میرے سفر میں جمع تقدیم یا جمع تاخیر چنیں۔</string>
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>

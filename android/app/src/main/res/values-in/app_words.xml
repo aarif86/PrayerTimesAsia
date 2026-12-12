@@ -2334,7 +2334,7 @@
     <string name="alerts_doorReminders" formatted="false">Pengingat</string>
     <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu habis, dorongan lembut, saat jauh dari rumah</string>
     <string name="alerts_doorRamadan" formatted="false">Ramadan dan puasa</string>
-    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Iftar, Qiyam</string>
+    <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Berbuka, Qiyamul lail</string>
     <string name="alerts_doorQuiet" formatted="false">Senyap dan Fokus</string>
     <string name="alerts_doorQuietSub" formatted="false">Fokus, getar saja, jam senyap</string>
     <string name="alerts_doorOn" formatted="false">{n} aktif</string>
