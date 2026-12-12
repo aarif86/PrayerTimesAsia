@@ -35,6 +35,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Print
@@ -92,11 +94,13 @@ private val Ring = Color(0xFF262B5E)
 private fun featureIcon(id: String): ImageVector = when (id) {
     "prayer" -> AppIcons.prayer
     "buttons" -> Icons.Filled.RadioButtonChecked
+    "tracker" -> Icons.Filled.CheckCircle
     "looks" -> Icons.Filled.Palette
     "alerts" -> Icons.Filled.NotificationsActive
     "qibla" -> AppIcons.qibla
     "masjid" -> AppIcons.masjid
     "travel" -> AppIcons.journey
+    "trips" -> Icons.Filled.Flight
     "falak" -> AppIcons.falak
     "print" -> Icons.Filled.Print
     else -> Icons.Filled.Settings
