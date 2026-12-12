@@ -55,6 +55,9 @@ const SHOTS = {
   alarm_each: [dark, alertsThen(doorAlerts), (p) => p.locator('.sheet .mode-block').first()],
   alarm_test: [dark, alertsThen(), (p) => p.locator('.test-card-btn')],
   alarm_early: [dark, alertsThen((p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first().scrollIntoViewIfNeeded()), (p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first()],
+  // The prayer tracker
+  tracker_month: [{ ...dark, tracker: 'month', open: 'tracker' }, scrollTo('.tracker-grid'), (p) => p.locator('.tracker-grid')],
+  tracker_catch: [{ ...dark, tracker: 'month', open: 'tracker' }, (p) => p.locator('.log-open').scrollIntoViewIfNeeded(), (p) => p.locator('.log-open')],
   // Qibla, Masjid
   qibla_tab: [dark, null, tab('Qibla')],
   qibla: [{ ...dark, tab: 'qibla', aligned: '1' }, null, (p) => p.locator('svg.ring, .qibla-dial, .qibla svg').first()],
@@ -66,6 +69,8 @@ const SHOTS = {
   musafir_switch: [{ ...light, tab: 'settings' }, async (p) => { await p.locator('button.nav-item').first().click(); await p.waitForTimeout(500) }, (p) => p.locator('.item:has(.toggle, [role=switch], input[type=checkbox])').first()],
   musafir_line: [{ ...light, demo: 'travel' }, scrollTo('.musafir-chip-open'), (p) => p.locator('.musafir-chip-open')],
   journey: [{ ...light, demo: 'travel' }, (p) => p.locator('.musafir-chip-open').click(), (p) => p.getByText(/You are a traveller|You are a musafir/).first()],
+  journey_flight: [{ ...light, demo: 'travel', open: 'journey' }, (p) => p.getByText('Plan my flight prayers').first().scrollIntoViewIfNeeded(), (p) => p.getByText('Plan my flight prayers').first().locator('xpath=../..')],
+  flight_form: [{ ...light, demo: 'travel', open: 'journey' }, async (p) => { await p.getByText('Plan my flight prayers').first().click(); await p.waitForTimeout(700) }, (p) => p.locator('.sheet .glass.card').first()],
   // Falak
   falak_tab: [light, null, tab('Falak')],
   falak: [{ ...light, tab: 'falak' }, null, (p) => p.locator('.falak2 svg').first()],
