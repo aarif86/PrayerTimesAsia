@@ -36,6 +36,23 @@ struct SettingsView: View {
         return parts.joined(separator: ", ")
     }
 
+    /// On a Mac there is no Watch, so the row keeps its old name.
+    private var devicesRowKey: String {
+        #if targetEnvironment(macCatalyst)
+        "phone.settings.homeLock"
+        #else
+        "phone.settings.devicesRow"
+        #endif
+    }
+
+    private var devicesIcon: String {
+        #if targetEnvironment(macCatalyst)
+        "iphone"
+        #else
+        "applewatch"
+        #endif
+    }
+
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
@@ -69,13 +86,10 @@ struct SettingsView: View {
                         }
                     }
                     .foregroundStyle(.primary)
-                    NavigationLink { FunRemindersPage() } label: {
-                        SettingsRow(W("settings.funReminders"), icon: "sparkles", slot: 3, color: Theme.calmTile, value: funModeName(model.prefs.funReminders))
-                    }
                 } header: {
                     Text(W("settings.groupPrayer"))
                 } footer: {
-                    Text(W("settings.footPrayer"))
+                    Text(W("settings.footPrayer") + " " + W("settings.funMoved"))
                 }
                 .lookRows(look)
 
@@ -92,10 +106,6 @@ struct SettingsView: View {
                         SettingsRow(W("settings.language"), icon: "globe", slot: 4, color: .blue, value: AppLanguageChoice.label(model.appWordsLang))
                     }
                     .accessibilityIdentifier("settings-language-row")
-                    NavigationLink { LockScreenPage() } label: {
-                        SettingsRow(W("phone.settings.homeLock"), icon: "iphone", slot: 5, color: .indigo,
-                                    value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
-                    }
                 } header: {
                     Text(W("settings.groupTextLang"))
                 } footer: {
@@ -131,10 +141,23 @@ struct SettingsView: View {
                 }
                 .lookRows(look)
 
+                // On your devices: widgets, Lock Screen and Apple Watch on one page, and moving to a new phone.
                 Section {
+                    NavigationLink { LockScreenPage() } label: {
+                        SettingsRow(W(devicesRowKey), icon: devicesIcon, slot: 5, color: .indigo,
+                                    value: model.prefs.liveActivityEnabled ? W("phone.settings.countdown") : W("phone.settings.countdownOff"))
+                    }
                     NavigationLink { MovePhonePage() } label: {
                         SettingsRow(W("settings.movePhone"), icon: "arrow.left.arrow.right", slot: 3, color: .cyan)
                     }
+                } header: {
+                    Text(W("settings.groupDevices"))
+                } footer: {
+                    Text(W("settings.footDevices"))
+                }
+                .lookRows(look)
+
+                Section {
                     NavigationLink { PrivacyPage() } label: {
                         SettingsRow(W("settings.privacyStored"), icon: "hand.raised.fill", slot: 4, color: .blue)
                     }
@@ -812,11 +835,26 @@ private struct LockScreenPage: View {
                     Text(W("phone.settings.countdownSub"))
                 }
                 NavigationLink(W("settings.seeWidgets")) { WidgetPreviewView() }
+            } header: {
+                Text(W("phone.settings.homeLock"))
             } footer: {
                 Text(W("phone.settings.addWidget"))
             }
+            #if !targetEnvironment(macCatalyst)
+            Section {
+                Label(W("phone.settings.watchHow"), systemImage: "applewatch")
+            } header: {
+                Text(W("phone.settings.watchTitle"))
+            } footer: {
+                Text(W("phone.settings.watchSends"))
+            }
+            #endif
         }
+        #if targetEnvironment(macCatalyst)
         .settingsPage(W("phone.settings.homeLock"))
+        #else
+        .settingsPage(W("phone.settings.devicesRow"))
+        #endif
     }
 }
 
@@ -886,7 +924,7 @@ struct TrackerPage: View {
     }
 }
 
-private func funModeName(_ mode: FunMode) -> String {
+func funModeName(_ mode: FunMode) -> String {
     switch mode {
     case .surprise: return W("settings.funSurprise")
     case .plain: return W("settings.funPlain")
@@ -898,7 +936,7 @@ private func funModeName(_ mode: FunMode) -> String {
     }
 }
 
-private struct FunRemindersPage: View {
+struct FunRemindersPage: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -1323,7 +1361,8 @@ private struct SettingsSearchResults: View {
             hit("settings.biggerText", page: lookKey, "textformat.size", .purple, .look, "font size large readable accessibility"),
             hit("settings.hour24", page: lookKey, "textformat.size", .purple, .look, "time format 12 hour am pm military"),
             hit("settings.language", page: "settings.language", "globe", .blue, .language, "english malay bahasa indonesia french turkish arabic urdu bengali"),
-            hit(lock, page: lock, "iphone", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity"),
+            hit(lock, page: lock, "applewatch", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity apple watch wear"),
+            hit("settings.funReminders", page: alerts, "sparkles", Theme.calmTile, .alerts, "fun rhyme bulletin surprise playful lines notification text"),
             hit("travel.followTitle", page: loc, "location.fill", .blue, .location, "location update border johor singapore automatic city change travel"),
             hit("alerts.dayRamadan", page: "alerts.dayRamadan", "moon.stars.fill", Brand.duskIndigo, .ramadan, "fasting puasa sahur suhoor iftar berbuka imsak"),
             hit(track, page: track, "checkmark.circle.fill", .green, .tracker, "tick log prayed streak ring rest days rug haid nifas"),
