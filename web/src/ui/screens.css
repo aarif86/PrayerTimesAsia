@@ -1595,3 +1595,12 @@ html[data-large-text] .pname { font-size: 20px; }
 
 /* 1 Rajab dua (Prayer tab note and calendar day card) */
 .rajab-note .arabic, .rajab-dua .arabic { font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: 24px; line-height: 1.9; text-align: center; }
+
+/* ---------- Tester report, 30 Nov: small controls get a 44 px touch area without changing how they look ---------- */
+:where(.chip, .open-chip, .mode-switch button, .segmented button, .status-pill, .sun-place-chip, .check-card-btn, .streak-chip, .round-btn, .space-pin span, .home-site-btn, .masjid-title .info, .masjid-title .masjid-home, .tabbar .tabbar-move, .leaflet-bar a) { position: relative; }
+:where(.chip, .open-chip, .mode-switch button, .segmented button, .status-pill, .sun-place-chip, .check-card-btn, .streak-chip, .round-btn, .space-pin span, .home-site-btn, .masjid-title .info, .masjid-title .masjid-home, .tabbar .tabbar-move, .leaflet-bar a)::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+}
+/* The Masjid title sat straight on the map, so map labels showed through beside it. */
+.masjid-title h1 { padding: 5px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+:root[data-theme="light"] .masjid-title h1 { background: rgba(255, 255, 255, 0.78); }
