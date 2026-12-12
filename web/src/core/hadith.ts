@@ -29,6 +29,8 @@ const prophet = (book: Words): Words => ({
   ms: `Sabda Nabi ﷺ, riwayat ${book.ms}`,
   id: `Sabda Nabi ﷺ, riwayat ${book.id}`,
 })
+/** Outside al Bukhari and Muslim the card names the grade too, e.g. "narrated by at Tirmidhi, hasan". */
+const graded = (book: Words, en: string, ms: string, id: string): Words => ({ en: `${book.en}, ${en}`, ms: `${book.ms}, ${ms}`, id: `${book.id}, ${id}` })
 const BUKHARI: Words = { en: 'al Bukhari', ms: 'al Bukhari', id: 'al Bukhari' }
 const MUSLIM: Words = { en: 'Muslim', ms: 'Muslim', id: 'Muslim' }
 const TIRMIDHI: Words = { en: 'at Tirmidhi', ms: 'at Tirmizi', id: 'at Tirmidzi' }
@@ -131,7 +133,7 @@ export const HADITH: Record<HadithId, Hadith> = {
       ms: 'Amalan dibentangkan pada hari Isnin dan Khamis, dan aku suka amalanku dibentangkan ketika aku berpuasa.',
       id: 'Amal diperlihatkan pada hari Senin dan Kamis, dan aku suka amalku diperlihatkan saat aku berpuasa.',
     },
-    source: prophet(TIRMIDHI),
+    source: prophet(graded(TIRMIDHI, 'hasan', 'hasan', 'hasan')),
     ref: 'Jami at Tirmidhi 747 (Hasan)',
   },
   azan: {
@@ -153,7 +155,7 @@ export const HADITH: Record<HadithId, Hadith> = {
       ms: 'Sesiapa memberi makan orang berbuka, dia mendapat pahala seperti orang itu.',
       id: 'Siapa yang memberi makan orang berbuka, ia mendapat pahala seperti orang itu.',
     },
-    source: prophet(TIRMIDHI),
+    source: prophet(graded(TIRMIDHI, 'sahih', 'sahih', 'shahih')),
     ref: 'Jami at Tirmidhi 807 (Sahih)',
   },
   falakJibril: {
@@ -164,7 +166,7 @@ export const HADITH: Record<HadithId, Hadith> = {
       ms: 'Jibril mengimamiku di Kaabah selama dua hari. Waktunya ialah antara dua waktu ini.',
       id: 'Jibril mengimamiku di Kakbah selama dua hari. Waktunya adalah di antara dua waktu ini.',
     },
-    source: prophet(ABU_DAWUD),
+    source: prophet(graded(ABU_DAWUD, 'hasan sahih', 'hasan sahih', 'hasan shahih')),
     ref: 'Sunan Abi Dawud 393 (Hasan Sahih, al Albani). Also Jami at Tirmidhi 149',
   },
   falakDawn: {
@@ -197,7 +199,7 @@ export const HADITH: Record<HadithId, Hadith> = {
       ms: 'Ukuran bayang ketika Rasulullah ﷺ solat Zohor pada musim panas ialah tiga hingga lima tapak kaki, dan pada musim sejuk lima hingga tujuh tapak kaki.',
       id: 'Ukuran bayangan ketika Rasulullah ﷺ salat Zuhur pada musim panas adalah tiga sampai lima telapak kaki, dan pada musim dingin lima sampai tujuh telapak kaki.',
     },
-    source: { en: 'Ibn Masud, narrated by Abu Dawud', ms: 'Ibn Masud, riwayat Abu Daud', id: 'Ibnu Masud, riwayat Abu Dawud' },
+    source: { en: 'Ibn Masud, narrated by Abu Dawud, sahih', ms: 'Ibn Masud, riwayat Abu Daud, sahih', id: 'Ibnu Masud, riwayat Abu Dawud, shahih' },
     ref: 'Sunan Abi Dawud 400 (Sahih, al Albani)',
   },
 }
