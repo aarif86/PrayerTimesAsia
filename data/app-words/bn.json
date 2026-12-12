@@ -2486,5 +2486,6 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "অন্য ট্যাবে পরের নামাজ",
-  "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।"
+  "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।",
+  "today.aboutTimes": "এই সময়গুলো সম্পর্কে"
 }

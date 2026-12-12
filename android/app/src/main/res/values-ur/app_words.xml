@@ -2489,4 +2489,5 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">دوسرے ٹیبز پر اگلی نماز</string>
     <string name="settings_showNowPillSub" formatted="false">دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔</string>
+    <string name="today_aboutTimes" formatted="false">ان اوقات کے بارے میں</string>
 </resources>

@@ -2489,4 +2489,5 @@
     <string name="notify_travAsrJoined" formatted="false">Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.</string>
     <string name="settings_showNowPill" formatted="false">Salat berikutnya di tab lain</string>
     <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.</string>
+    <string name="today_aboutTimes" formatted="false">Tentang waktu ini</string>
 </resources>

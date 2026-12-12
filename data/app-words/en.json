@@ -2486,5 +2486,6 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Next prayer on other tabs",
-  "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer."
+  "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
+  "today.aboutTimes": "About these times"
 }

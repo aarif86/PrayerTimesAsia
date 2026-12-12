@@ -2486,5 +2486,6 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Prochaine prière sur les autres onglets",
-  "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière."
+  "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.",
+  "today.aboutTimes": "À propos de ces horaires"
 }

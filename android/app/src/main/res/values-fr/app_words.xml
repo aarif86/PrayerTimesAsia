@@ -2489,4 +2489,5 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Prochaine prière sur les autres onglets</string>
     <string name="settings_showNowPillSub" formatted="false">Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.</string>
+    <string name="today_aboutTimes" formatted="false">À propos de ces horaires</string>
 </resources>
