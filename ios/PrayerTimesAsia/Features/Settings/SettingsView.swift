@@ -165,8 +165,11 @@ struct SettingsView: View {
                         SettingsRow(W("settings.share"), icon: "square.and.arrow.up", slot: 0, color: .green)
                     }
                     .foregroundStyle(.primary)
+                    NavigationLink { FollowPage() } label: {
+                        SettingsRow(W("settings.followUs"), icon: "person.badge.plus", slot: 1, color: .pink)
+                    }
                     Button { showReview = true } label: {
-                        SettingsRow(W("settings.rateApp"), icon: "star.fill", slot: 1, color: .yellow)
+                        SettingsRow(W("settings.rateApp"), icon: "star.fill", slot: 2, color: .yellow)
                     }
                     .foregroundStyle(.primary)
                     NavigationLink { PicksPage() } label: {
@@ -379,12 +382,27 @@ enum SettingsLinks {
     static let privacy = URL(string: "https://prayertimes.asia/privacy.html")!
     static let terms = URL(string: "https://prayertimes.asia/terms.html")!
     static let join = URL(string: "https://prayertimes.asia/join?from=iphone-app")!
-    static let instagram = URL(string: "https://www.instagram.com/prayertimesasia")!
-    static let facebook = URL(string: "https://www.facebook.com/prayertimesasia")!
     static let verify = URL(string: "https://prayertimes.asia/verify.html?from=iphone-app")!
     static let newLook = URL(string: "https://prayertimes.asia/new-look.html")!
     static let whatsNew = URL(string: "https://prayertimes.asia/whatsnew.html")!
     static let picksRules = URL(string: "https://prayertimes.asia/barakah-picks.html")!
+
+    /// Our accounts, in the order the Follow us page shows them. Same list as web Settings.tsx
+    /// and Android SettingsScreen.kt. An empty handle means the row says Message us.
+    static let follow: [FollowLink] = [
+        FollowLink(brand: "instagram", name: "Instagram", handle: "@prayertimesasia", color: 0xE1306C,
+                   url: URL(string: "https://www.instagram.com/prayertimesasia")!),
+        FollowLink(brand: "facebook", name: "Facebook", handle: "Prayer Times Asia", color: 0x1877F2,
+                   url: URL(string: "https://www.facebook.com/profile.php?id=61597134915436")!),
+        FollowLink(brand: "threads", name: "Threads", handle: "@prayertimesasia", color: 0x000000,
+                   url: URL(string: "https://www.threads.com/@prayertimesasia")!),
+        FollowLink(brand: "tiktok", name: "TikTok", handle: "@prayer.times.asia", color: 0x000000,
+                   url: URL(string: "https://www.tiktok.com/@prayer.times.asia")!),
+        FollowLink(brand: "youtube", name: "YouTube", handle: "@PrayerTimesAsia", color: 0xFF0000,
+                   url: URL(string: "https://www.youtube.com/@PrayerTimesAsia")!),
+        FollowLink(brand: "whatsapp", name: "WhatsApp", handle: "", color: 0x25D366,
+                   url: URL(string: "https://wa.me/message/TZGPNQR3MDUVF1")!),
+    ]
 
     /// TestFlight and debug builds only. The store app never shows tester switches.
     static var isTesterBuild: Bool {
@@ -1088,6 +1106,58 @@ private struct PicksPage: View {
     }
 }
 
+struct FollowLink: Identifiable {
+    let brand: String
+    let name: String
+    let handle: String
+    let color: UInt32
+    let url: URL
+    var id: String { brand }
+}
+
+/// Follow us: one row per account, each in its own brand colour so people know it at a glance.
+struct FollowPage: View {
+    @Environment(\.look) private var look
+
+    var body: some View {
+        Form {
+            Section {
+                ForEach(SettingsLinks.follow) { f in
+                    Link(destination: f.url) {
+                        HStack(spacing: 14) {
+                            Image("Brand-\(f.brand)")
+                                .renderingMode(.template)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: look == .simple ? 20 : 17, height: look == .simple ? 20 : 17)
+                                .foregroundStyle(.white)
+                                .frame(width: look == .simple ? 36 : 30, height: look == .simple ? 36 : 30)
+                                .background(Color(hex: f.color),
+                                            in: RoundedRectangle(cornerRadius: look == .bands ? 0 : 8, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: look == .bands ? 0 : 8, style: .continuous)
+                                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 1))
+                                .accessibilityHidden(true)
+                            Text(f.name)
+                                .font(look == .simple ? .title3 : .body)
+                                .foregroundStyle(.primary)
+                            Spacer(minLength: 8)
+                            Text(f.handle.isEmpty ? W("settings.messageUs") : f.handle)
+                                .font(look == .simple ? .body : .subheadline)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        .frame(minHeight: look == .simple ? 48 : 0)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            } footer: {
+                Text(W("settings.followFoot"))
+            }
+        }
+        .settingsPage(W("settings.followUs"))
+    }
+}
+
 struct AboutPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -1110,8 +1180,6 @@ struct AboutPage: View {
                     openURL(SettingsLinks.join)
                 }
                 Link(W("settings.designLook"), destination: SettingsLinks.newLook)
-                Link(W("settings.instagram"), destination: SettingsLinks.instagram)
-                Link(W("settings.facebook"), destination: SettingsLinks.facebook)
             } header: {
                 Text(W("settings.community"))
             } footer: {
@@ -1215,7 +1283,7 @@ struct LookPictureStrip: View {
 /// might type for it. `words` are plain English extras (Malay and Indonesian people type the
 /// screen words they see, which are matched too).
 private struct SettingsHit: Identifiable {
-    enum Dest { case location, prayerTimes, look, language, lockScreen, ramadan, tracker, hadith, move, privacy, help, about, ownAzan, alerts, places }
+    enum Dest { case location, prayerTimes, look, language, lockScreen, ramadan, tracker, hadith, move, privacy, help, follow, about, ownAzan, alerts, places }
     let id: String
     let title: String
     let page: String
@@ -1265,6 +1333,7 @@ private struct SettingsSearchResults: View {
             hit("phone.settings.shareCounts", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "anonymous usage counts analytics telemetry switch off"),
             hit("settings.phonePermissions", page: "settings.privacy", "hand.raised.fill", .blue, .privacy, "location notifications allowed access"),
             hit("settings.help", page: "settings.help", "questionmark.circle.fill", Theme.calmTile, .help, "faq questions answers"),
+            hit("settings.followUs", page: "settings.followUs", "person.badge.plus", .pink, .follow, "social instagram facebook threads tiktok youtube whatsapp news"),
             hit("settings.aboutCredits", page: "settings.aboutCredits", "info.circle.fill", .gray, .about, "version credits thanks terms privacy policy")
         ]
     }
@@ -1352,6 +1421,7 @@ private struct SettingsSearchResults: View {
         case .move: NavigationLink { MovePhonePage() } label: { label }
         case .privacy: NavigationLink { PrivacyPage() } label: { label }
         case .help: NavigationLink { HelpPage() } label: { label }
+        case .follow: NavigationLink { FollowPage() } label: { label }
         case .about: NavigationLink { AboutPage() } label: { label }
         case .ownAzan: NavigationLink { OwnAzanView() } label: { label }
         }

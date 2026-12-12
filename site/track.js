@@ -44,6 +44,10 @@
     if (h === 'testflight.apple.com') return 'testflight';
     if (h === 'www.instagram.com') return 'social-instagram';
     if (h === 'www.facebook.com') return 'social-facebook';
+    if (h === 'www.threads.com') return 'social-threads';
+    if (h === 'www.tiktok.com') return 'social-tiktok';
+    if (h === 'www.youtube.com') return 'social-youtube';
+    if (h === 'wa.me') return 'social-whatsapp';
     if (u.origin !== location.origin && h !== 'prayertimes.asia') return null;
     if (/\/app\/print\/?$/.test(p) || /\/app\/print\//.test(p)) return 'print';
     if (/\/app\/?(index\.html)?$/.test(p)) return 'web-app';

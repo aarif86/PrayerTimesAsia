@@ -92,6 +92,7 @@ import com.prayertimesasia.app.BuildConfig
 import com.prayertimesasia.app.CalendarFile
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.ui.components.AppWords
+import com.prayertimesasia.app.ui.components.BrandIcons
 import com.prayertimesasia.app.ui.components.Dims
 import com.prayertimesasia.app.ui.components.LineIcons
 import com.prayertimesasia.app.ui.components.tr
@@ -192,6 +193,7 @@ fun SettingsScreen(
                 "helpfixReport" -> SettingsPage(tr(R.string.helpfix_report_title), settingsWord, { page = "noteProblem" }) { ProblemReportPage(state) }
                 "helpfixStored" -> SettingsPage(tr(R.string.helpfix_stored_title), settingsWord, { page = "privacy" }) { StoredDataPage(state) }
                 "picks" -> SettingsPage(PICKS_NAME, settingsWord, { page = null }) { PicksPage(state) }
+                "follow" -> SettingsPage(tr(R.string.settings_followUs), settingsWord, { page = null }) { FollowPage() }
                 "about" -> SettingsPage(tr(R.string.settings_aboutCredits), settingsWord, { page = null }) { AboutPage(state, openCredits) }
                 else -> if (searching) {
                     SettingsSearch(state, query, { query = it }, { searching = false; query = "" },
@@ -211,13 +213,24 @@ private object SettingsLinks {
     const val PRIVACY = "https://prayertimes.asia/privacy.html"
     const val TERMS = "https://prayertimes.asia/terms.html"
     const val JOIN = "https://prayertimes.asia/join?from=android-app"
-    const val INSTAGRAM = "https://www.instagram.com/prayertimesasia"
-    const val FACEBOOK = "https://www.facebook.com/prayertimesasia"
     const val VERIFY = "https://prayertimes.asia/verify.html?from=android-app"
     const val NEW_LOOK = "https://prayertimes.asia/new-look.html"
     const val WHATS_NEW = "https://prayertimes.asia/whatsnew.html"
     const val PICKS_RULES = "https://prayertimes.asia/barakah-picks.html"
 }
+
+/** One of our accounts on the Follow us page. [handle] empty means the row says Message us. */
+private class FollowLink(val brand: String, val name: String, val handle: String, val color: Color, val url: String)
+
+/** Our accounts, in the order the Follow us page shows them. Same list as web Settings.tsx and iOS SettingsLinks. */
+private val FOLLOW_LINKS = listOf(
+    FollowLink("instagram", "Instagram", "@prayertimesasia", Color(0xFFE1306C), "https://www.instagram.com/prayertimesasia"),
+    FollowLink("facebook", "Facebook", "Prayer Times Asia", Color(0xFF1877F2), "https://www.facebook.com/profile.php?id=61597134915436"),
+    FollowLink("threads", "Threads", "@prayertimesasia", Color(0xFF000000), "https://www.threads.com/@prayertimesasia"),
+    FollowLink("tiktok", "TikTok", "@prayer.times.asia", Color(0xFF000000), "https://www.tiktok.com/@prayer.times.asia"),
+    FollowLink("youtube", "YouTube", "@PrayerTimesAsia", Color(0xFFFF0000), "https://www.youtube.com/@PrayerTimesAsia"),
+    FollowLink("whatsapp", "WhatsApp", "", Color(0xFF25D366), "https://wa.me/message/TZGPNQR3MDUVF1"),
+)
 
 /** The look's name in the app's language (Side Dial and Day Dial show as Centre Dial, as on the web). */
 @Composable
@@ -369,7 +382,8 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 val shareText = tr(R.string.settings_shareText)
                 Section(tr(R.string.settings_groupShareAbout)) {
                     NavRow(tr(R.string.settings_share), "share-2", bandIcon(5, 0)) { shareApp(context, shareText) }
-                    NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 1), onClick = openReview)
+                    NavRow(tr(R.string.settings_followUs), "user-plus", bandIcon(5, 1)) { go("follow") }
+                    NavRow(tr(R.string.settings_rateApp), "star", bandIcon(5, 2), onClick = openReview)
                     NavRow(PICKS_NAME, "gift", bandIcon(5, 3), onOff(p.showOffers)) { go("picks") }
                     NavRow(tr(R.string.settings_aboutCredits), "info", bandIcon(5, 4)) { go("about") }
                 }
@@ -820,6 +834,31 @@ private fun PicksPage(state: AppState) {
     }
 }
 
+/** Follow us: one row per account, each with its own brand colour so people know it at a glance. */
+@Composable
+private fun FollowPage() {
+    val uri = LocalUriHandler.current
+    val look = LocalLook.current
+    val simple = look.simple
+    val messageUs = tr(R.string.settings_messageUs)
+    Section(null, tr(R.string.settings_followFoot)) {
+        FOLLOW_LINKS.forEach { f ->
+            val value = f.handle.ifEmpty { messageUs }
+            RowShell({ runCatching { uri.openUri(f.url) } }, "${f.name}, $value") {
+                val box = if (simple) 36.dp else 30.dp
+                Box(Modifier.size(box).clip(RoundedCornerShape(if (look.bands) 0.dp else 8.dp)).background(f.color),
+                    contentAlignment = Alignment.Center) {
+                    Icon(BrandIcons.of(f.brand), null, Modifier.size(if (simple) 20.dp else 17.dp), tint = Color.White)
+                }
+                Text(f.name, fontSize = if (simple) 21.sp else 17.sp, color = look.c.tx, modifier = Modifier.weight(1f))
+                Text(value, fontSize = if (simple) 17.sp else 15.sp, color = look.c.tx2, textAlign = TextAlign.End,
+                    maxLines = 1, modifier = Modifier.widthIn(max = 190.dp))
+                Icon(LineIcons.of("chevron-right"), null, Modifier.size(16.dp), tint = look.c.tx3)
+            }
+        }
+    }
+}
+
 @Composable
 private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     val uri = LocalUriHandler.current
@@ -830,8 +869,6 @@ private fun AboutPage(state: AppState, openCredits: () -> Unit) {
     Section(tr(R.string.settings_community), tr(R.string.settings_joinTimekeepersLine)) {
         LinkRow(tr(R.string.settings_joinTimekeepers), null) { state.usageAction("tapJoin"); runCatching { uri.openUri(SettingsLinks.JOIN) } }
         LinkRow(tr(R.string.settings_designLook), null) { runCatching { uri.openUri(SettingsLinks.NEW_LOOK) } }
-        LinkRow(tr(R.string.settings_instagram), null) { runCatching { uri.openUri(SettingsLinks.INSTAGRAM) } }
-        LinkRow(tr(R.string.settings_facebook), null) { runCatching { uri.openUri(SettingsLinks.FACEBOOK) } }
     }
     Section(null, tr(R.string.settings_freeLine)) {
         LinkRow(tr(R.string.settings_privacyPolicy), null) { runCatching { uri.openUri(SettingsLinks.PRIVACY) } }
@@ -1161,6 +1198,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
         SearchHit(tr(R.string.phone_settings_shareCounts), privacyPage, "hand", "privacy", "anonymous usage counts analytics telemetry switch off"),
         SearchHit(tr(R.string.settings_phonePermissions), privacyPage, "hand", "privacy", "location notifications allowed access"),
         SearchHit(tr(R.string.settings_help), tr(R.string.settings_help), "circle-question-mark", "help", "faq questions answers"),
+        SearchHit(tr(R.string.settings_followUs), tr(R.string.settings_followUs), "user-plus", "follow", "social instagram facebook threads tiktok youtube whatsapp news"),
         SearchHit(tr(R.string.settings_aboutCredits), tr(R.string.settings_aboutCredits), "info", "about", "version credits thanks terms privacy policy"),
     )
     val q = fold(query).trim()

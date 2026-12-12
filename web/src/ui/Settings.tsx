@@ -1,7 +1,7 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { FUN_MODES, type FunMode } from '../core/funLines'
-import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, Wrench } from 'lucide-preact'
+import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, UserPlus, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
 import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
@@ -18,6 +18,7 @@ import { canInstall, install, isStandalone, phoneAppOffer } from './pwa'
 import { getDesktopSettings, isDesktopApp, setKeepRunning, setStartOnLogin, type DesktopSettings } from '../services/desktop'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { daysToRamadan } from './Ramadan'
+import { BrandIcon, type Brand } from './brandIcons'
 
 import { VERSION } from './version'
 import { APP_LANGUAGE_LABEL, appLangFromLocales, methodNote, styleLabel, tr } from '../core/appWords'
@@ -40,15 +41,23 @@ function Group({ title, children, foot, id }: { title?: string; children: preact
 const LINKS = {
   faq: 'https://prayertimes.asia/#faq',
   join: 'https://prayertimes.asia/join?from=web-app',
-  instagram: 'https://www.instagram.com/prayertimesasia',
-  facebook: 'https://www.facebook.com/prayertimesasia',
   verify: 'https://prayertimes.asia/verify.html?from=web-app',
   newLook: 'https://prayertimes.asia/new-look.html',
   whatsNew: 'https://prayertimes.asia/whatsnew.html',
   picksRules: 'https://prayertimes.asia/barakah-picks.html',
 }
 
-type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'fun' | 'move' | 'privacy' | 'help' | 'picks' | 'about' | 'whatsnew'
+/** Our accounts, in the order the Follow us page shows them. Same list in iOS and Android SettingsLinks. */
+const FOLLOW: { brand: Brand; name: string; handle: string; color: string; url: string }[] = [
+  { brand: 'instagram', name: 'Instagram', handle: '@prayertimesasia', color: '#E1306C', url: 'https://www.instagram.com/prayertimesasia' },
+  { brand: 'facebook', name: 'Facebook', handle: 'Prayer Times Asia', color: '#1877F2', url: 'https://www.facebook.com/profile.php?id=61597134915436' },
+  { brand: 'threads', name: 'Threads', handle: '@prayertimesasia', color: '#000000', url: 'https://www.threads.com/@prayertimesasia' },
+  { brand: 'tiktok', name: 'TikTok', handle: '@prayer.times.asia', color: '#000000', url: 'https://www.tiktok.com/@prayer.times.asia' },
+  { brand: 'youtube', name: 'YouTube', handle: '@PrayerTimesAsia', color: '#FF0000', url: 'https://www.youtube.com/@PrayerTimesAsia' },
+  { brand: 'whatsapp', name: 'WhatsApp', handle: '', color: '#25D366', url: 'https://wa.me/message/TZGPNQR3MDUVF1' },
+]
+
+type Page = 'location' | 'times' | 'accuracy' | 'look' | 'language' | 'ramadan' | 'tracker' | 'hadith' | 'fun' | 'move' | 'privacy' | 'help' | 'picks' | 'follow' | 'about' | 'whatsnew'
 
 /** A main page row: a small coloured icon, the name, and the current choice on the right. */
 function NavItem({ icon, color, label, value, onClick, id }: { icon: preact.ComponentChildren; color: string; label: string; value?: string; onClick: () => void; id?: string }) {
@@ -81,7 +90,7 @@ export function SettingsScreen() {
   const titles: Record<Page, string> = {
     location: tr('settings.location'), times: tr('settings.prayerTimes'), accuracy: tr('settings.howAccurate'), look: tr('settings.textTime'),
     language: tr('settings.language'), ramadan: tr('settings.ramadan'), tracker: tr('settings.trackerOn'), hadith: tr('settings.hadith'), fun: tr('settings.funReminders'),
-    move: tr('settings.movePhone'), privacy: tr('settings.privacyStored'), help: tr('settings.helpQuestions'), picks: PICKS_NAME, about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
+    move: tr('settings.movePhone'), privacy: tr('settings.privacyStored'), help: tr('settings.helpQuestions'), picks: PICKS_NAME, follow: tr('settings.followUs'), about: tr('settings.aboutCredits'), whatsnew: tr('desktop.whatsNew'),
   }
   return (
     <div class={`page settings v12s v12st st-${look}`}>
@@ -100,6 +109,7 @@ export function SettingsScreen() {
       {page === 'privacy' && <PrivacyPage />}
       {page === 'help' && <HelpPage />}
       {page === 'picks' && <PicksPage />}
+      {page === 'follow' && <FollowPage />}
       {page === 'about' && <AboutPage />}
       {page === 'whatsnew' && <WhatsNewPage />}
     </div>
@@ -188,6 +198,7 @@ function searchHits(query: string): SearchHit[] {
     { title: privacyPage, page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'data analytics permission' },
     { title: tr('settings.usage'), page: privacyPage, icon: H, color: '#0a84ff', dest: 'privacy', words: 'anonymous usage counts analytics telemetry switch off' },
     { title: tr('settings.help'), page: tr('settings.help'), icon: <CircleHelp size={17} />, color: '#ff9f0a', dest: 'help', words: 'faq questions answers' },
+    { title: tr('settings.followUs'), page: tr('settings.followUs'), icon: <UserPlus size={17} />, color: '#e1306c', dest: 'follow', words: 'social instagram facebook threads tiktok youtube whatsapp news' },
     { title: tr('settings.aboutCredits'), page: tr('settings.aboutCredits'), icon: <Info size={17} />, color: '#8e8e93', dest: 'about', words: 'version credits thanks terms privacy policy' },
   ]
   const tokens = fold(query).trim().split(/\s+/).filter(Boolean)
@@ -322,6 +333,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
 
       <Group id="makers" title={tr('settings.groupShareAbout')}>
         <NavItem icon={<Share2 size={17} />} color="#30d158" label={tr('settings.share')} onClick={() => void share()} />
+        <NavItem icon={<UserPlus size={17} />} color="#e1306c" label={tr('settings.followUs')} onClick={() => go('follow')} />
         <NavItem icon={<Star size={17} />} color="#ffb800" label={tr('settings.rateApp')} onClick={() => openSheet({ kind: 'review' })} />
         <NavItem icon={<Gift size={17} />} color="#e0634f" label={PICKS_NAME} value={onOff(p.showOffers)} onClick={() => go('picks')} />
         <NavItem icon={<Info size={17} />} color="#8e8e93" label={tr('settings.aboutCredits')} onClick={() => go('about')} />
@@ -664,6 +676,21 @@ function PicksPage() {
   )
 }
 
+function FollowPage() {
+  return (
+    <Group foot={tr('settings.followFoot')}>
+      {FOLLOW.map((f) => (
+        <a class="item follow-item" href={f.url} target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" style={{ background: f.color }}><BrandIcon name={f.brand} /></span>
+          <span class="label">{f.name}</span>
+          <span class="value">{f.handle || tr('settings.messageUs')}</span>
+          <ChevronRight size={16} class="secondary" />
+        </a>
+      ))}
+    </Group>
+  )
+}
+
 function AboutPage() {
   return (
     <>
@@ -675,8 +702,6 @@ function AboutPage() {
       </Group>
       <Group title={tr('settings.community')} foot={tr('settings.joinTimekeepersLine')}>
         <a class="item" href={LINKS.join} target="_blank" rel="noopener" onClick={() => store.usageAction('tapJoin')}><span class="label">{tr('settings.joinTimekeepers')}</span><ChevronRight size={16} class="secondary" /></a>
-        <a class="item" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.instagram')}</span><ChevronRight size={16} class="secondary" /></a>
-        <a class="item" href={LINKS.facebook} target="_blank" rel="noopener noreferrer"><span class="label">{tr('settings.facebook')}</span><ChevronRight size={16} class="secondary" /></a>
       </Group>
       <Group foot={tr('settings.freeLine')}>
         <a class="item" href="../privacy.html"><span class="label">{tr('settings.privacyPolicy')}</span><ChevronRight size={16} class="secondary" /></a>

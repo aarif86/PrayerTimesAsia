@@ -1168,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">ہمیں پیغام بھیجیں</string>
     <string name="settings_aboutCredits" formatted="false">تعارف اور شکریہ</string>
     <string name="settings_community" formatted="false">کمیونٹی</string>
+    <string name="settings_followUs" formatted="false">ہمیں فالو کریں</string>
+    <string name="settings_followFoot" formatted="false">ایپ کی خبروں کے لیے ہمیں فالو کریں۔ مدد کے لیے WhatsApp پر ہمیں سلام کہیں۔</string>
+    <string name="settings_messageUs" formatted="false">ہمیں میسج کریں</string>
     <string name="settings_joinTimekeepers" formatted="false">رضاکار ٹائم کیپر بنیں</string>
     <string name="settings_joinTimekeepersLine" formatted="false">رضاکار جو اپنے شہر میں نماز کے اوقات درست رکھنے میں مدد کرتے ہیں۔ مزید جاننے اور شامل ہونے کا طریقہ دیکھنے کے لیے ٹیپ کریں۔</string>
-    <string name="settings_instagram" formatted="false">Instagram پر ہمیں فالو کریں</string>
-    <string name="settings_facebook" formatted="false">Facebook پر ہمیں فالو کریں</string>
     <string name="settings_freeLine" formatted="false">سب کے لیے مفت۔ کوئی پیڈ ورژن نہیں۔</string>
     <string name="settings_back" formatted="false">سیٹنگز پر واپس</string>
     <string name="settings_homeScreen" formatted="false">ہوم اسکرین</string>

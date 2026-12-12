@@ -1168,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">আমাদের একটি বার্তা পাঠান</string>
     <string name="settings_aboutCredits" formatted="false">পরিচিতি ও কৃতজ্ঞতা</string>
     <string name="settings_community" formatted="false">কমিউনিটি</string>
+    <string name="settings_followUs" formatted="false">আমাদের ফলো করুন</string>
+    <string name="settings_followFoot" formatted="false">অ্যাপের খবর পেতে আমাদের ফলো করুন। সাহায্যের জন্য WhatsApp এ আমাদের সালাম দিন।</string>
+    <string name="settings_messageUs" formatted="false">মেসেজ করুন</string>
     <string name="settings_joinTimekeepers" formatted="false">স্বেচ্ছাসেবী টাইমকিপার হোন</string>
     <string name="settings_joinTimekeepersLine" formatted="false">স্বেচ্ছাসেবীরা নিজের শহরে নামাজের সময় ঠিক রাখতে সাহায্য করেন। আরও জানতে ও কীভাবে যোগ দেবেন দেখতে ট্যাপ করুন।</string>
-    <string name="settings_instagram" formatted="false">Instagram এ আমাদের ফলো করুন</string>
-    <string name="settings_facebook" formatted="false">Facebook এ আমাদের ফলো করুন</string>
     <string name="settings_freeLine" formatted="false">সবার জন্য বিনামূল্যে। কোনো পেইড সংস্করণ নেই।</string>
     <string name="settings_back" formatted="false">সেটিংসে ফিরে যান</string>
     <string name="settings_homeScreen" formatted="false">হোম স্ক্রিন</string>

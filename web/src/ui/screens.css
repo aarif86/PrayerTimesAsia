@@ -735,6 +735,9 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 .settings > section > .group:first-child { margin-top: 22px; }
 .settings .nav-item .nav-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
 .settings .nav-item .nav-icon svg { color: #fff; }
+.settings .follow-item .brand-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+.settings .follow-item .brand-icon svg { color: #fff; }
+:root:not([data-theme="light"]) .settings .follow-item .brand-icon { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 .settings button.app-card { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .settings-back { display: inline-flex; align-items: center; gap: 2px; margin: 20px 0 0 -6px; padding: 6px 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; border-radius: 10px; }
 .settings-back:focus-visible { outline: 2px solid var(--accent); }
@@ -1354,6 +1357,9 @@ html[data-large-text] .pname { font-size: 20px; }
 .st-simple .item { min-height: 64px; font-size: 21px; }
 .st-simple .item .value { font-size: 17px; }
 .st-simple .nav-item .nav-icon { width: 36px; height: 36px; }
+.st-simple .follow-item .brand-icon { width: 36px; height: 36px; }
+.st-simple .follow-item .brand-icon svg { width: 20px; height: 20px; }
+.st-bands .follow-item .brand-icon { border-radius: 0; }
 /* the app card follows the look, the logo never changes */
 .st-sunPath .app-card-batik, .st-bands .app-card-batik, .st-simple .app-card-batik, .st-gold .app-card-batik { display: none; }
 .st-sunPath .app-card { background: linear-gradient(135deg, #3A3480, #1d1f55); box-shadow: none; }
