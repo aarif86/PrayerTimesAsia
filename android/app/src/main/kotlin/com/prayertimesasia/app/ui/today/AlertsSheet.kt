@@ -91,6 +91,7 @@ import com.prayertimesasia.app.ui.components.AppWords
 import com.prayertimesasia.app.ui.components.HadithView
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.alarms.OwnAzan
+import com.prayertimesasia.app.ui.settings.FunPage
 import com.prayertimesasia.app.ui.settings.OwnAzanPage
 import com.prayertimesasia.app.ui.settings.PickerRow
 import com.prayertimesasia.app.ui.settings.Section
@@ -141,7 +142,7 @@ fun WakeUpSheetContent(state: AppState) {
         "t_alerts" -> SubPage(tr(R.string.alerts_doorAlerts), go, null) { EachPrayerSection(state, go) { justSet = it } }
         "t_azan" -> SubPage(tr(R.string.alerts_doorAzan), go, null) { AzanSection(state, go) }
         "t_alarms" -> SubPage(tr(R.string.alerts_doorAlarms), go, null) { NextAlarmSection(state); AlarmSoundSection(state); WakeHadith() }
-        "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { EndReminderSection(state); NudgeSection(state); AwayReminderSection(state) }
+        "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { EndReminderSection(state); NudgeSection(state); AwayReminderSection(state); FunPage(state) }
         "t_ramadan" -> SubPage(tr(R.string.alerts_doorRamadan), go, null) { ExtrasSection(state) }
         "t_quiet" -> SubPage(tr(R.string.settings_quietHours), go, null) { QuietSection(state) }
         "all" -> SubPage(tr(R.string.all_row), go, "t_alerts") { AllFivePage(state) }

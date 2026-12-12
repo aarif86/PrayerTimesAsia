@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Next prayer on other tabs",
-  "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer."
+  "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
+  "settings.groupDevices": "On your devices",
+  "settings.footDevices": "Prayer times on your Home Screen, Lock Screen and watch, and moving to a new phone.",
+  "phone.settings.devicesRow": "Widgets, Lock Screen and Watch",
+  "phone.settings.devicesRowWear": "Widgets and watch",
+  "phone.settings.watchHow": "Open the Watch app on your iPhone, find Prayer Times Asia under Available Apps, then tap Install.",
+  "phone.settings.wearHow": "On your Wear OS watch, open Google Play, search for Prayer Times Asia, then tap Install.",
+  "phone.settings.watchSends": "Your phone sends the watch a week of times, so the watch needs no location or internet of its own.",
+  "settings.funMoved": "Fun reminders are now in Alerts and alarms, under Reminders.",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

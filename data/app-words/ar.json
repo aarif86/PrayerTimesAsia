@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
-  "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة."
+  "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
+  "settings.groupDevices": "على أجهزتك",
+  "settings.footDevices": "أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.",
+  "phone.settings.devicesRow": "الأدوات وشاشة القفل والساعة",
+  "phone.settings.devicesRowWear": "الأدوات والساعة",
+  "phone.settings.watchHow": "افتح تطبيق Watch على iPhone، وابحث عن Prayer Times Asia ضمن التطبيقات المتاحة، ثم اضغط تثبيت.",
+  "phone.settings.wearHow": "على ساعة Wear OS، افتح Google Play، وابحث عن Prayer Times Asia، ثم اضغط تثبيت.",
+  "phone.settings.watchSends": "يرسل هاتفك إلى الساعة أوقات أسبوع، فلا تحتاج الساعة إلى موقع أو إنترنت خاص بها.",
+  "settings.funMoved": "التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Diğer sekmelerde sıradaki namaz</string>
     <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.</string>
+    <string name="settings_groupDevices" formatted="false">Cihazlarınızda</string>
+    <string name="settings_footDevices" formatted="false">Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.</string>
+    <string name="phone_settings_devicesRow" formatted="false">Widget\'lar, Kilit Ekranı ve Saat</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">Widget\'lar ve saat</string>
+    <string name="phone_settings_watchHow" formatted="false">iPhone\'unuzda Watch uygulamasını açın, Kullanılabilir Uygulamalar altında Prayer Times Asia\'yı bulun ve Yükle\'ye dokunun.</string>
+    <string name="phone_settings_wearHow" formatted="false">Wear OS saatinizde Google Play\'i açın, Prayer Times Asia\'yı arayın ve Yükle\'ye dokunun.</string>
+    <string name="phone_settings_watchSends" formatted="false">Telefonunuz saate bir haftalık vakitleri gönderir, bu yüzden saatin kendi konumuna veya internetine gerek yoktur.</string>
+    <string name="settings_funMoved" formatted="false">Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

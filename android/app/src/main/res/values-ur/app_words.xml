@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">دوسرے ٹیبز پر اگلی نماز</string>
     <string name="settings_showNowPillSub" formatted="false">دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔</string>
+    <string name="settings_groupDevices" formatted="false">آپ کے آلات پر</string>
+    <string name="settings_footDevices" formatted="false">ہوم اسکرین، لاک اسکرین اور گھڑی پر نماز کے اوقات، اور نئے فون پر منتقلی۔</string>
+    <string name="phone_settings_devicesRow" formatted="false">ویجٹس، لاک اسکرین اور گھڑی</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">ویجٹس اور گھڑی</string>
+    <string name="phone_settings_watchHow" formatted="false">اپنے iPhone پر Watch ایپ کھولیں، دستیاب ایپس میں Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔</string>
+    <string name="phone_settings_wearHow" formatted="false">اپنی Wear OS گھڑی پر Google Play کھولیں، Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔</string>
+    <string name="phone_settings_watchSends" formatted="false">آپ کا فون گھڑی کو ایک ہفتے کے اوقات بھیجتا ہے، اس لیے گھڑی کو اپنی لوکیشن یا انٹرنیٹ کی ضرورت نہیں۔</string>
+    <string name="settings_funMoved" formatted="false">دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>
