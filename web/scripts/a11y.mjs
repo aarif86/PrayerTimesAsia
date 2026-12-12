@@ -53,7 +53,7 @@ for (const appearance of ['light', 'dark']) {
   pages.push([`places-sheet-${appearance}`, { style: 'centre', appearance, now: NIGHT }, async (p) => { await p.click('.place-chip'); await p.fill('input[type=search]', 'ku') }])
   pages.push([`alarms-sheet-${appearance}`, { style: 'centre', appearance, now: NIGHT }, click('button[aria-label^="Alerts and alarms"]')])
   pages.push([`journey-sheet-${appearance}`, { demo: 'travel', style: 'centre', appearance, now: NIGHT }, click('button[aria-label^="Musafir"]')])
-  pages.push([`masjid-about-${appearance}`, { tab: 'masjid', appearance, now: NIGHT }, click('button[aria-label="About this app"]')])
+  pages.push([`masjid-about-${appearance}`, { tab: 'masjid', appearance, now: NIGHT }, click('button[aria-label="Our story and Barakah Picks"]')])
 }
 // Ramadan: the card on the Prayer screen and the Ramadan sheet, in the phases that look different, Light and Dark, and at 200% text.
 const BIG_TEXT = (p) => p.addStyleTag({ content: 'html { font-size: 200% !important }' })
