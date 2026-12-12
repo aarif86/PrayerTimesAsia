@@ -2486,5 +2486,6 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
-  "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة."
+  "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
+  "today.aboutTimes": "عن هذه الأوقات"
 }

@@ -2489,4 +2489,5 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Diğer sekmelerde sıradaki namaz</string>
     <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.</string>
+    <string name="today_aboutTimes" formatted="false">Bu vakitler hakkında</string>
 </resources>

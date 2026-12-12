@@ -2486,5 +2486,6 @@
   "notify.travShorten": "Musafir, anda boleh qasar kepada 2 rakaat.",
   "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
   "settings.showNowPill": "Solat seterusnya di tab lain",
-  "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat."
+  "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.",
+  "today.aboutTimes": "Tentang waktu ini"
 }

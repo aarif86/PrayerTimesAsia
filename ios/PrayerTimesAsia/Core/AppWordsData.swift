@@ -2490,6 +2490,7 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Next prayer on other tabs",
         "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
+        "today.aboutTimes": "About these times",
     ]
 
     static let msLines: [String: String] = [
@@ -4981,6 +4982,7 @@ extension AppWords {
         "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
         "settings.showNowPill": "Solat seterusnya di tab lain",
         "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.",
+        "today.aboutTimes": "Tentang waktu ini",
     ]
 
     static let idLines: [String: String] = [
@@ -7472,6 +7474,7 @@ extension AppWords {
         "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
         "settings.showNowPill": "Salat berikutnya di tab lain",
         "settings.showNowPillSub": "Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.",
+        "today.aboutTimes": "Tentang waktu ini",
     ]
 
     static let arLines: [String: String] = [
@@ -9963,6 +9966,7 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
         "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
+        "today.aboutTimes": "عن هذه الأوقات",
     ]
 
     static let urLines: [String: String] = [
@@ -12454,6 +12458,7 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "دوسرے ٹیبز پر اگلی نماز",
         "settings.showNowPillSub": "دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔",
+        "today.aboutTimes": "ان اوقات کے بارے میں",
     ]
 
     static let bnLines: [String: String] = [
@@ -14945,6 +14950,7 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "অন্য ট্যাবে পরের নামাজ",
         "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।",
+        "today.aboutTimes": "এই সময়গুলো সম্পর্কে",
     ]
 
     static let trLines: [String: String] = [
@@ -17436,6 +17442,7 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
         "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.",
+        "today.aboutTimes": "Bu vakitler hakkında",
     ]
 
     static let frLines: [String: String] = [
@@ -19927,5 +19934,6 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Prochaine prière sur les autres onglets",
         "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.",
+        "today.aboutTimes": "À propos de ces horaires",
     ]
 }

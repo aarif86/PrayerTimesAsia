@@ -2489,4 +2489,5 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
     <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
+    <string name="today_aboutTimes" formatted="false">عن هذه الأوقات</string>
 </resources>
