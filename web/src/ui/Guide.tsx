@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { BellRing, CircleDot, Palette, Pointer, Printer } from 'lucide-preact'
+import { BellRing, CircleCheck, CircleDot, Palette, Plane, Pointer, Printer } from 'lucide-preact'
 import { GUIDE_CARDS, GUIDE_STEPS, guideWord, type GuideCardId } from '../core/guideWords'
 import { type Lang3 } from '../core/ramadanContent'
 import { store } from '../services/store'
@@ -13,12 +13,12 @@ const LANGS: { id: Lang3; label: string }[] = [{ id: 'en', label: 'EN' }, { id: 
 /** The icon on each feature's tab along the bottom. */
 const FEATURE_ICON = {
   prayer: TabPrayer, buttons: CircleDot, looks: Palette, alerts: BellRing, qibla: TabQibla, masjid: TabMasjid,
-  travel: TabJourney, falak: TabFalak, print: Printer, yours: TabSettings,
+  travel: TabJourney, falak: TabFalak, print: Printer, yours: TabSettings, tracker: CircleCheck, trips: Plane,
 } satisfies Record<GuideCardId, unknown>
 type Say = (k: Parameters<typeof guideWord>[1], a?: Record<string, number>) => string
 
 /**
- * The quick guide: nine swipe cards a new user sees once, right after choosing
+ * The quick guide: swipe cards a new user sees once, right after choosing
  * their location. Each card is a small phone showing the real app, with a finger
  * that taps the exact button. Skip at any time; Settings opens it again.
  */

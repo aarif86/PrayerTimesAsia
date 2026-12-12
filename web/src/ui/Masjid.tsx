@@ -354,7 +354,7 @@ export default function MasjidScreen() {
           <span class="spacer" />
           <h1>{tr('masjid.title')}</h1>
           <span class="spacer" />
-          <button class="round-btn info" aria-label={tr('masjid.about')} onClick={() => openSheet({ kind: 'makers', placement: 'masjid' })}><Info size={20} /></button>
+          <button class="round-btn info" aria-label={tr('masjid.ourStory')} onClick={() => openSheet({ kind: 'makers', placement: 'masjid' })}><Info size={20} /></button>
         </div>
       </div>
       <div class="page masjid-page">

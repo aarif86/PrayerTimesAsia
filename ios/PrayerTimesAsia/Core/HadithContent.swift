@@ -74,7 +74,7 @@ struct Hadith: Identifiable, Sendable {
             id: .monThu,
             arabic: "تُعْرَضُ الأَعْمَالُ يَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ",
             meaning: .init(en: "Deeds are shown on Monday and Thursday, and I love that mine are shown while I am fasting.", ms: "Amalan dibentangkan pada hari Isnin dan Khamis, dan aku suka amalanku dibentangkan ketika aku berpuasa.", id: "Amal diperlihatkan pada hari Senin dan Kamis, dan aku suka amalku diperlihatkan saat aku berpuasa."),
-            source: .init(en: "The Prophet ﷺ, narrated by at Tirmidhi", ms: "Sabda Nabi ﷺ, riwayat at Tirmizi", id: "Sabda Nabi ﷺ, riwayat at Tirmidzi"),
+            source: .init(en: "The Prophet ﷺ, narrated by at Tirmidhi, hasan", ms: "Sabda Nabi ﷺ, riwayat at Tirmizi, hasan", id: "Sabda Nabi ﷺ, riwayat at Tirmidzi, hasan"),
             ref: "Jami at Tirmidhi 747 (Hasan)"),
         Hadith(
             id: .azan,
@@ -86,13 +86,13 @@ struct Hadith: Identifiable, Sendable {
             id: .iftar,
             arabic: "مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ",
             meaning: .init(en: "Whoever gives iftar to a fasting person gets the same reward as him.", ms: "Sesiapa memberi makan orang berbuka, dia mendapat pahala seperti orang itu.", id: "Siapa yang memberi makan orang berbuka, ia mendapat pahala seperti orang itu."),
-            source: .init(en: "The Prophet ﷺ, narrated by at Tirmidhi", ms: "Sabda Nabi ﷺ, riwayat at Tirmizi", id: "Sabda Nabi ﷺ, riwayat at Tirmidzi"),
+            source: .init(en: "The Prophet ﷺ, narrated by at Tirmidhi, sahih", ms: "Sabda Nabi ﷺ, riwayat at Tirmizi, sahih", id: "Sabda Nabi ﷺ, riwayat at Tirmidzi, shahih"),
             ref: "Jami at Tirmidhi 807 (Sahih)"),
         Hadith(
             id: .falakJibril,
             arabic: "الْوَقْتُ فِيمَا بَيْنَ هَذَيْنِ الْوَقْتَيْنِ",
             meaning: .init(en: "Jibril led me in prayer at the Kaaba on two days. The time is between these two times.", ms: "Jibril mengimamiku di Kaabah selama dua hari. Waktunya ialah antara dua waktu ini.", id: "Jibril mengimamiku di Kakbah selama dua hari. Waktunya adalah di antara dua waktu ini."),
-            source: .init(en: "The Prophet ﷺ, narrated by Abu Dawud", ms: "Sabda Nabi ﷺ, riwayat Abu Daud", id: "Sabda Nabi ﷺ, riwayat Abu Dawud"),
+            source: .init(en: "The Prophet ﷺ, narrated by Abu Dawud, hasan sahih", ms: "Sabda Nabi ﷺ, riwayat Abu Daud, hasan sahih", id: "Sabda Nabi ﷺ, riwayat Abu Dawud, hasan shahih"),
             ref: "Sunan Abi Dawud 393 (Hasan Sahih, al Albani). Also Jami at Tirmidhi 149"),
         Hadith(
             id: .falakDawn,
@@ -104,7 +104,7 @@ struct Hadith: Identifiable, Sendable {
             id: .falakFeet,
             arabic: "كَانَ قَدْرُ صَلَاةِ رَسُولِ اللَّهِ ﷺ الظُّهْرَ فِي الصَّيْفِ ثَلَاثَةَ أَقْدَامٍ إِلَى خَمْسَةِ أَقْدَامٍ",
             meaning: .init(en: "The shadow when the Prophet ﷺ prayed Dhuhr in summer was three to five feet, and in winter five to seven feet.", ms: "Ukuran bayang ketika Rasulullah ﷺ solat Zohor pada musim panas ialah tiga hingga lima tapak kaki, dan pada musim sejuk lima hingga tujuh tapak kaki.", id: "Ukuran bayangan ketika Rasulullah ﷺ salat Zuhur pada musim panas adalah tiga sampai lima telapak kaki, dan pada musim dingin lima sampai tujuh telapak kaki."),
-            source: .init(en: "Ibn Masud, narrated by Abu Dawud", ms: "Ibn Masud, riwayat Abu Daud", id: "Ibnu Masud, riwayat Abu Dawud"),
+            source: .init(en: "Ibn Masud, narrated by Abu Dawud, sahih", ms: "Ibn Masud, riwayat Abu Daud, sahih", id: "Ibnu Masud, riwayat Abu Dawud, shahih"),
             ref: "Sunan Abi Dawud 400 (Sahih, al Albani)"),
         Hadith(
             id: .lastThird,

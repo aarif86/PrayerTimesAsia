@@ -1509,29 +1509,118 @@ private struct BlessedBand: View {
     }
 }
 
-/// The long summer days note, then the Ramadan and Syawal card. One view, so the
-/// Prayer pages' types stay as shallow as before.
+/// The notes above the prayer times. The tour tip stays as it was. Of the other notes, at most one
+/// shows on the Prayer tab; the rest wait behind "About these times", so the times stay in view.
+/// One view, so the Prayer pages' types stay as shallow as before.
 private struct TodayNotes: View {
     @Environment(AppModel.self) private var model
     let now: Date
+    @State private var showAbout = false
 
     var body: some View {
         TourTip()
-        LongDaysNote(now: now)
-        SourceAwayNote()
-        SelangorNote(now: now)
-        SeasonCard(now: now)
-        MoonInviteCard(now: now)
+        let notes = TodayNote.showing(model, now: now)
+        if let first = notes.first {
+            TodayNoteView(note: first, now: now)
+            if notes.count > 1 {
+                Button { showAbout = true } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "info.circle").accessibilityHidden(true)
+                        Text(W("today.aboutTimes")).font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 0)
+                        Text("\(notes.count - 1)").font(.subheadline).opacity(0.7)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.5)
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Theme.accentText)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("today-about-times")
+                .sheet(isPresented: $showAbout) { AboutTheseTimesSheet(now: now) }
+            }
+        }
+    }
+}
+
+/// The notes that can sit above the times, most pressing first.
+private enum TodayNote: Hashable {
+    case moon, sourceAway, selangor, longDays, season, jumuah, qadr
+
+    @MainActor static func showing(_ model: AppModel, now: Date) -> [TodayNote] {
+        var notes: [TodayNote] = []
+        let phase = model.season(at: now).phase
+        if moonInvite(model, now: now) { notes.append(.moon) }
+        // In Ramadan the fasting card comes before every other note.
+        if phase == .ramadan { notes.append(.season) }
+        if model.sourceAwayNote() != nil { notes.append(.sourceAway) }
+        if model.selangorNotice(now), !model.selangorNoteClosed { notes.append(.selangor) }
+        if model.longDaysNote(now) != nil { notes.append(.longDays) }
+        if phase != .none, phase != .ramadan { notes.append(.season) }
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
         if model.prefs.littleSurprises {
-            if model.showJumuahLine(now) { quiet(W("today.jumuahLine")) }
-            if model.season(at: now).oddNight { quiet(W("today.qadrLine")) }
+            if model.showJumuahLine(now) { notes.append(.jumuah) }
+            if model.season(at: now).oddNight { notes.append(.qadr) }
+        }
+        return notes
+    }
+
+    @MainActor private static func moonInvite(_ model: AppModel, now: Date) -> Bool {
+        #if targetEnvironment(macCatalyst)
+        return false
+        #else
+        guard MoonFollow.isAvailable,
+              let invite = MoonFollow.invite(model.hijriCalendar.dataset, country: model.profile.code, now: now)
+        else { return false }
+        return !MoonFollow.isHandled(invite)
+        #endif
+    }
+}
+
+private struct TodayNoteView: View {
+    let note: TodayNote
+    let now: Date
+
+    var body: some View {
+        switch note {
+        case .moon: MoonInviteCard(now: now)
+        case .sourceAway: SourceAwayNote()
+        case .selangor: SelangorNote(now: now)
+        case .longDays: LongDaysNote(now: now)
+        case .season: SeasonCard(now: now)
+        case .jumuah: quiet(W("today.jumuahLine"))
+        case .qadr: quiet(W("today.qadrLine"))
         }
     }
 
     private func quiet(_ text: String) -> some View {
         Text(text).font(.footnote).foregroundStyle(Theme.accentText)
             .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
+}
+
+/// Every note about today's times, one under the other. Closing a note here closes it on the Prayer tab too.
+private struct AboutTheseTimesSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let now: Date
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    ForEach(TodayNote.showing(model, now: now), id: \.self) { TodayNoteView(note: $0, now: now) }
+                }
+                .padding(Theme.gutter)
+            }
+            .navigationTitle(W("today.aboutTimes"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 
