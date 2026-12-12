@@ -46,11 +46,14 @@ private struct CalendarHint: ViewModifier {
                 .presentationCompactAdaptation(.popover)
             }
             .onChange(of: show) { _, now in if !now { done = true } }
+            // The calendar was opened: never leave the note up over the sheet.
+            .onChange(of: done) { _, isDone in if isDone { show = false } }
             .task {
                 if firstSeen == 0 { firstSeen = Date.now.timeIntervalSince1970 }
                 guard active, !done, Date.now.timeIntervalSince1970 - firstSeen >= 3 * 86_400 else { return }
                 try? await Task.sleep(for: .seconds(1.5))
-                if !Task.isCancelled { show = true }
+                // Check again after the pause: the calendar may have been opened meanwhile.
+                if !Task.isCancelled, !done { show = true }
             }
     }
 }
