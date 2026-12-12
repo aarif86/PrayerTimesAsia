@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "يرسل هاتفك إلى الساعة أوقات أسبوع، فلا تحتاج الساعة إلى موقع أو إنترنت خاص بها.",
   "settings.funMoved": "التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "عن هذه الأوقات"
 }

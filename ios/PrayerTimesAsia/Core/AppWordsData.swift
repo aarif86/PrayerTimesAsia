@@ -2500,6 +2500,7 @@ extension AppWords {
         "settings.funMoved": "Fun reminders are now in Alerts and alarms, under Reminders.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "About these times",
     ]
 
     static let msLines: [String: String] = [
@@ -5001,6 +5002,7 @@ extension AppWords {
         "settings.funMoved": "Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "Tentang waktu ini",
     ]
 
     static let idLines: [String: String] = [
@@ -7502,6 +7504,7 @@ extension AppWords {
         "settings.funMoved": "Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "Tentang waktu ini",
     ]
 
     static let arLines: [String: String] = [
@@ -10003,6 +10006,7 @@ extension AppWords {
         "settings.funMoved": "التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "عن هذه الأوقات",
     ]
 
     static let urLines: [String: String] = [
@@ -12504,6 +12508,7 @@ extension AppWords {
         "settings.funMoved": "دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "ان اوقات کے بارے میں",
     ]
 
     static let bnLines: [String: String] = [
@@ -15005,6 +15010,7 @@ extension AppWords {
         "settings.funMoved": "মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "এই সময়গুলো সম্পর্কে",
     ]
 
     static let trLines: [String: String] = [
@@ -17506,6 +17512,7 @@ extension AppWords {
         "settings.funMoved": "Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "Bu vakitler hakkında",
     ]
 
     static let frLines: [String: String] = [
@@ -20007,5 +20014,6 @@ extension AppWords {
         "settings.funMoved": "Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.",
         "phone.settings.watchTitle": "Apple Watch",
         "phone.settings.wearTitle": "Wear OS",
+        "today.aboutTimes": "À propos de ces horaires",
     ]
 }

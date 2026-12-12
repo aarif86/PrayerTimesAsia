@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "Your phone sends the watch a week of times, so the watch needs no location or internet of its own.",
   "settings.funMoved": "Fun reminders are now in Alerts and alarms, under Reminders.",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "About these times"
 }

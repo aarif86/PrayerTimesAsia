@@ -1449,6 +1449,10 @@ html[data-large-text] .pname { font-size: 20px; }
   .egg-iftar { animation: none; }
 }
 .egg-jumuah { text-align: center; margin: 6px 24px 0; font-size: 14px; opacity: .8; color: var(--gold-text); }
+.about-times { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 4px; margin: -2px 0 6px;
+  background: none; border: 0; color: var(--gold-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: start; }
+.about-times > span:first-child { flex: 1; }
+.about-times-count { opacity: .7; font-weight: 400; }
 
 /* Alerts list: one button per prayer opens the pick sheet (same as the iPhone) */
 .mode-pick { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--fill); }

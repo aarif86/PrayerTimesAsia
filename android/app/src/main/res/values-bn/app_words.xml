@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">এই সময়গুলো সম্পর্কে</string>
 </resources>

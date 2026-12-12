@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "Telefonunuz saate bir haftalık vakitleri gönderir, bu yüzden saatin kendi konumuna veya internetine gerek yoktur.",
   "settings.funMoved": "Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "Bu vakitler hakkında"
 }

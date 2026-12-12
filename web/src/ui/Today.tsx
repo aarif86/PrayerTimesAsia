@@ -293,6 +293,50 @@ function AlertsPrompt() {
 }
 
 /** Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app. */
+type TodayNote = 'season' | 'sourceAway' | 'selangor' | 'longDays' | 'rajab'
+
+/** The notes that can sit above the times, most pressing first. In Ramadan the fasting card leads. */
+function todayNotes(now: number): TodayNote[] {
+  const phase = store.season(now).phase
+  const notes: TodayNote[] = []
+  if (phase === 'ramadan') notes.push('season')
+  if (store.sourceAwayNote()) notes.push('sourceAway')
+  if (store.selangorNotice(now) && !store.prefs.sourceAwayClosed.includes('selangor2027')) notes.push('selangor')
+  if (store.longDaysNote(now)) notes.push('longDays')
+  if (store.rajabNote(now)) notes.push('rajab')
+  if (phase !== 'none' && phase !== 'ramadan') notes.push('season')
+  return notes
+}
+
+function TodayNoteView({ note, now }: { note: TodayNote; now: number }) {
+  if (note === 'season') return <SeasonCard now={now} />
+  if (note === 'sourceAway') return <SourceAwayNote />
+  if (note === 'selangor') return <SelangorNote now={now} />
+  if (note === 'longDays') return <LongDaysNote now={now} />
+  return <RajabNote now={now} />
+}
+
+/** At most one note shows above the times; the rest wait behind "About these times", which opens them in place. */
+function TodayNotes({ now }: { now: number }) {
+  useStore()
+  const [open, setOpen] = useState(false)
+  const notes = todayNotes(now)
+  if (notes.length === 0) return null
+  return (
+    <>
+      <TodayNoteView note={notes[0]} now={now} />
+      {notes.length > 1 && (
+        <button class="about-times" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span>{tr('today.aboutTimes')}</span>
+          <span class="about-times-count">{notes.length - 1}</span>
+          {open ? <ChevronUp size={16} strokeWidth={2.5} /> : <ChevronDown size={16} strokeWidth={2.5} />}
+        </button>
+      )}
+      {open && notes.slice(1).map((n) => <TodayNoteView key={n} note={n} now={now} />)}
+    </>
+  )
+}
+
 function SelangorNote({ now }: { now: number }) {
   if (!store.selangorNotice(now) || store.prefs.sourceAwayClosed.includes('selangor2027')) return null
   return (
@@ -664,11 +708,7 @@ function SimplePage({ c }: { c: Ctx }) {
       <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
       <ArrivalCard />
       <CityNotice />
-      {c.offset === 0 && <LongDaysNote now={c.now} />}
-      {c.offset === 0 && <RajabNote now={c.now} />}
-      {c.offset === 0 && <SourceAwayNote />}
-      {c.offset === 0 && <SelangorNote now={c.now} />}
-      {c.offset === 0 && <SeasonCard now={c.now} />}
+      {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
@@ -723,11 +763,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
-      {c.offset === 0 && <LongDaysNote now={c.now} />}
-      {c.offset === 0 && <RajabNote now={c.now} />}
-      {c.offset === 0 && <SourceAwayNote />}
-      {c.offset === 0 && <SelangorNote now={c.now} />}
-      {c.offset === 0 && <SeasonCard now={c.now} />}
+      {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
@@ -771,11 +807,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
-      {c.offset === 0 && <LongDaysNote now={c.now} />}
-      {c.offset === 0 && <RajabNote now={c.now} />}
-      {c.offset === 0 && <SourceAwayNote />}
-      {c.offset === 0 && <SelangorNote now={c.now} />}
-      {c.offset === 0 && <SeasonCard now={c.now} />}
+      {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={now} />
       <DayNavigator c={c} slim />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
@@ -811,11 +843,7 @@ function BandsPage({ c }: { c: Ctx }) {
         <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
         <ArrivalCard />
       <CityNotice />
-      {c.offset === 0 && <LongDaysNote now={c.now} />}
-      {c.offset === 0 && <RajabNote now={c.now} />}
-      {c.offset === 0 && <SourceAwayNote />}
-      {c.offset === 0 && <SelangorNote now={c.now} />}
-      {c.offset === 0 && <SeasonCard now={c.now} />}
+      {c.offset === 0 && <TodayNotes now={c.now} />}
       </div>
       <div class="bands-date">
         <button aria-label={tr('today.prevDay')} onClick={() => c.setOffset(offset - 1)}><ChevronLeft size={20} strokeWidth={2.6} /></button>

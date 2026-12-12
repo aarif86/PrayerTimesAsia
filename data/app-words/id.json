@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "Ponsel Anda mengirim waktu seminggu ke jam tangan, jadi jam tidak perlu lokasi atau internet sendiri.",
   "settings.funMoved": "Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat.",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "Tentang waktu ini"
 }

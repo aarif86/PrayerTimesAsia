@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">Bu vakitler hakkında</string>
 </resources>

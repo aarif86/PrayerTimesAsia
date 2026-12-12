@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "Votre téléphone envoie une semaine d'horaires à la montre, qui n'a donc besoin ni de position ni d'internet.",
   "settings.funMoved": "Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "À propos de ces horaires"
 }

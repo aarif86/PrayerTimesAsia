@@ -2496,5 +2496,6 @@
   "phone.settings.watchSends": "আপনার ফোন ঘড়িতে এক সপ্তাহের সময় পাঠায়, তাই ঘড়ির নিজের লোকেশন বা ইন্টারনেট লাগে না।",
   "settings.funMoved": "মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।",
   "phone.settings.watchTitle": "Apple Watch",
-  "phone.settings.wearTitle": "Wear OS"
+  "phone.settings.wearTitle": "Wear OS",
+  "today.aboutTimes": "এই সময়গুলো সম্পর্কে"
 }

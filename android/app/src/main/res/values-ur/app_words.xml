@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">ان اوقات کے بارے میں</string>
 </resources>

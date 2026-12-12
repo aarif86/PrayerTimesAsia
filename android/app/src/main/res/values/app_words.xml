@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">Fun reminders are now in Alerts and alarms, under Reminders.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">About these times</string>
 </resources>

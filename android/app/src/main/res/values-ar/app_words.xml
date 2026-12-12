@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">عن هذه الأوقات</string>
 </resources>

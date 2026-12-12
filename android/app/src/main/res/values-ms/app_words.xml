@@ -2499,4 +2499,5 @@
     <string name="settings_funMoved" formatted="false">Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="today_aboutTimes" formatted="false">Tentang waktu ini</string>
 </resources>
