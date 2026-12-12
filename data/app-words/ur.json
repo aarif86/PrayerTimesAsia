@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "دوسرے ٹیبز پر اگلی نماز",
-  "settings.showNowPillSub": "دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔"
+  "settings.showNowPillSub": "دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔",
+  "settings.groupDevices": "آپ کے آلات پر",
+  "settings.footDevices": "ہوم اسکرین، لاک اسکرین اور گھڑی پر نماز کے اوقات، اور نئے فون پر منتقلی۔",
+  "phone.settings.devicesRow": "ویجٹس، لاک اسکرین اور گھڑی",
+  "phone.settings.devicesRowWear": "ویجٹس اور گھڑی",
+  "phone.settings.watchHow": "اپنے iPhone پر Watch ایپ کھولیں، دستیاب ایپس میں Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔",
+  "phone.settings.wearHow": "اپنی Wear OS گھڑی پر Google Play کھولیں، Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔",
+  "phone.settings.watchSends": "آپ کا فون گھڑی کو ایک ہفتے کے اوقات بھیجتا ہے، اس لیے گھڑی کو اپنی لوکیشن یا انٹرنیٹ کی ضرورت نہیں۔",
+  "settings.funMoved": "دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

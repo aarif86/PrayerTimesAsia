@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
-  "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun."
+  "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.",
+  "settings.groupDevices": "Cihazlarınızda",
+  "settings.footDevices": "Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.",
+  "phone.settings.devicesRow": "Widget'lar, Kilit Ekranı ve Saat",
+  "phone.settings.devicesRowWear": "Widget'lar ve saat",
+  "phone.settings.watchHow": "iPhone'unuzda Watch uygulamasını açın, Kullanılabilir Uygulamalar altında Prayer Times Asia'yı bulun ve Yükle'ye dokunun.",
+  "phone.settings.wearHow": "Wear OS saatinizde Google Play'i açın, Prayer Times Asia'yı arayın ve Yükle'ye dokunun.",
+  "phone.settings.watchSends": "Telefonunuz saate bir haftalık vakitleri gönderir, bu yüzden saatin kendi konumuna veya internetine gerek yoktur.",
+  "settings.funMoved": "Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

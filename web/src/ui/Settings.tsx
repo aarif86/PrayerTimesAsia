@@ -1,6 +1,5 @@
 import { alertMode } from '../core/alertMode'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { FUN_MODES, type FunMode } from '../core/funLines'
 import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, UserPlus, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
@@ -11,6 +10,7 @@ import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
 import { APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
 import { browserLocales, store, useStore } from '../services/store'
 import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
+import { FunPicker } from './FunReminders'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
@@ -178,6 +178,7 @@ function searchHits(query: string): SearchHit[] {
   const index: SearchHit[] = [
     { title: alertsPage, page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice notify alarm silent reminder before prayer friday jumaat wake up subuh fajr sahur' },
     { title: tr('settings.azan'), page: alertsPage, icon: A, color: '#ff453a', dest: 'alerts', words: 'azan adhan athan sound voice tone muezzin' },
+    { title: tr('settings.funReminders'), page: alertsPage, icon: <Sparkles size={17} />, color: '#e0a526', dest: 'alerts', words: 'fun rhyme bulletin surprise playful lines notification text' },
     { title: tr('settings.location'), page: tr('settings.location'), icon: P, color: '#0a84ff', dest: 'location', words: 'place city gps auto' },
     { title: tr('journey.home'), page: prayerScreen, icon: i(<House size={17} />), color: '#0a84ff', dest: 'places', words: 'where is my home postcode set change travel distance' },
     { title: tr('settings.musafirMode'), page: prayerScreen, icon: <TabJourney size={17} />, color: '#0a84ff', dest: 'places', words: 'travel traveller shorten jamak qasar journey 81 89 km marhalah' },
@@ -291,16 +292,18 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       <LookStrip />
       <AppCard onClick={() => go('about')} />
 
-      <Group title={tr('settings.groupPrayer')} foot={tr('settings.footPrayer')}>
+      <Group title={tr('settings.groupPrayer')} foot={`${tr('settings.footPrayer')} ${tr('settings.funMoved')}`}>
         <NavItem icon={<MapPin size={17} />} color="#0a84ff" label={tr('settings.location')} value={s.activePlace?.name ?? tr('settings.notSet')} onClick={() => go('location')} />
         <NavItem icon={<Clock size={17} />} color="#2f9e8f" label={tr('settings.prayerTimes')} value={s.method.shortName} onClick={() => go('times')} />
         <NavItem icon={<AlarmClock size={17} />} color="#ff453a" label={tr('settings.alertsAlarms')} value={alertsSummary} onClick={() => openSheet({ kind: 'wakeup' })} />
-        <NavItem icon={<Sparkles size={17} />} color="#e0a526" label={tr('settings.funReminders')} value={funLabel(p.funReminders)} onClick={() => go('fun')} />
       </Group>
 
       <Group title={tr('settings.groupTextLang')} foot={tr('settings.footTextLang')}>
         <NavItem icon={<Type size={17} />} color="#bf5af2" label={tr('settings.textTime')} value={p.largeText ? tr('settings.biggerText') : ''} onClick={() => go('look')} />
         <NavItem icon={<Globe size={17} />} color="#0a84ff" label={tr('settings.language')} value={language} onClick={() => go('language')} />
+      </Group>
+
+      <Group title={tr('settings.groupDevices')} foot={tr('settings.footDevices')}>
         {appOffer && (
           <a class="item nav-item" href={appOffer.href} target={appOffer.kind === 'ask' ? undefined : '_blank'} rel="noopener">
             <span class="nav-icon" style={{ background: '#5e5ce6' }}><Smartphone size={17} /></span><span class="label">{appOffer.title}</span><ChevronRight size={16} class="secondary" />
@@ -310,6 +313,7 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
           <NavItem icon={<TabletSmartphone size={17} />} color="#5e5ce6" label={tr('settings.addHome')}
             onClick={() => (canInstall() ? void install() : openSheet({ kind: 'install' }))} />
         )}
+        <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
       </Group>
 
       {isDesktopApp() && <DesktopGroup go={go} />}
@@ -322,7 +326,6 @@ function SettingsMain({ go }: { go: (p: Page) => void }) {
       </Group>
 
       <Group title={tr('settings.groupData')} foot={tr('settings.footData')}>
-        <NavItem icon={<ArrowRightLeft size={17} />} color="#32ade6" label={tr('settings.movePhone')} onClick={() => go('move')} />
         <NavItem icon={<Hand size={17} />} color="#0a84ff" label={tr('settings.privacyStored')} onClick={() => go('privacy')} />
       </Group>
 
@@ -578,22 +581,10 @@ function TrackerPage() {
   )
 }
 
-const funLabel = (m: FunMode) => {
-  if (m === 'surprise') return tr('settings.funSurprise')
-  if (m === 'plain') return tr('settings.funPlain')
-  if (m === 'rhyme') return tr('settings.funRhyme')
-  if (m === 'bulletin') return tr('settings.funBulletin')
-  if (m === 'sun') return tr('settings.funSun')
-  return m === 'barakah' ? tr('settings.funBarakah') : tr('settings.funArabic')
-}
-
 function FunPage() {
-  const p = useStore().prefs
   return (
     <Group foot={tr('settings.funFoot')}>
-      <SelectItem label={tr('settings.funReminders')} value={p.funReminders}
-        options={FUN_MODES.map((m) => ({ value: m, label: funLabel(m) }))}
-        onChange={(v) => store.update((x) => { x.funReminders = v as FunMode })} />
+      <FunPicker />
     </Group>
   )
 }

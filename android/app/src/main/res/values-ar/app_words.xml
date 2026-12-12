@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
     <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
+    <string name="settings_groupDevices" formatted="false">على أجهزتك</string>
+    <string name="settings_footDevices" formatted="false">أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.</string>
+    <string name="phone_settings_devicesRow" formatted="false">الأدوات وشاشة القفل والساعة</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">الأدوات والساعة</string>
+    <string name="phone_settings_watchHow" formatted="false">افتح تطبيق Watch على iPhone، وابحث عن Prayer Times Asia ضمن التطبيقات المتاحة، ثم اضغط تثبيت.</string>
+    <string name="phone_settings_wearHow" formatted="false">على ساعة Wear OS، افتح Google Play، وابحث عن Prayer Times Asia، ثم اضغط تثبيت.</string>
+    <string name="phone_settings_watchSends" formatted="false">يرسل هاتفك إلى الساعة أوقات أسبوع، فلا تحتاج الساعة إلى موقع أو إنترنت خاص بها.</string>
+    <string name="settings_funMoved" formatted="false">التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

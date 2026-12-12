@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "Prochaine prière sur les autres onglets",
-  "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière."
+  "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.",
+  "settings.groupDevices": "Sur vos appareils",
+  "settings.footDevices": "Les heures de prière sur l'écran d'accueil, l'écran verrouillé et votre montre, et le passage à un nouveau téléphone.",
+  "phone.settings.devicesRow": "Widgets, écran verrouillé et montre",
+  "phone.settings.devicesRowWear": "Widgets et montre",
+  "phone.settings.watchHow": "Ouvrez l'app Watch sur votre iPhone, trouvez Prayer Times Asia dans Apps disponibles, puis touchez Installer.",
+  "phone.settings.wearHow": "Sur votre montre Wear OS, ouvrez Google Play, cherchez Prayer Times Asia, puis touchez Installer.",
+  "phone.settings.watchSends": "Votre téléphone envoie une semaine d'horaires à la montre, qui n'a donc besoin ni de position ni d'internet.",
+  "settings.funMoved": "Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

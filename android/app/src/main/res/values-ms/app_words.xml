@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.</string>
     <string name="settings_showNowPill" formatted="false">Solat seterusnya di tab lain</string>
     <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.</string>
+    <string name="settings_groupDevices" formatted="false">Pada peranti anda</string>
+    <string name="settings_footDevices" formatted="false">Waktu solat pada Skrin Utama, Skrin Kunci dan jam tangan anda, serta berpindah ke telefon baharu.</string>
+    <string name="phone_settings_devicesRow" formatted="false">Widget, Skrin Kunci dan Jam</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">Widget dan jam tangan</string>
+    <string name="phone_settings_watchHow" formatted="false">Buka aplikasi Watch pada iPhone anda, cari Prayer Times Asia di bawah Aplikasi Tersedia, kemudian ketik Pasang.</string>
+    <string name="phone_settings_wearHow" formatted="false">Pada jam Wear OS anda, buka Google Play, cari Prayer Times Asia, kemudian ketik Pasang.</string>
+    <string name="phone_settings_watchSends" formatted="false">Telefon anda menghantar waktu seminggu ke jam tangan, jadi jam tidak memerlukan lokasi atau internet sendiri.</string>
+    <string name="settings_funMoved" formatted="false">Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

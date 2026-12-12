@@ -407,6 +407,7 @@ private struct AlertsTopicPage: View {
                     EndReminderSection().lookRows(look)
                     ExtrasSection(part: .nudge).lookRows(look)
                     AwayReminderSection().lookRows(look)
+                    FunRemindersRow().lookRows(look)
                 case .ramadan:
                     ExtrasSection(part: .fasting).lookRows(look)
                     WakeHadithSection(part: .sahur).lookRows(look)
@@ -862,6 +863,22 @@ private struct NextAlarmSection: View {
         Task {
             await WakeUpAlarm.stopRinging()
             ringing = WakeUpAlarm.isRingingOrSnoozed
+        }
+    }
+}
+
+/// Fun reminders moved here from Settings: one home for everything that makes a sound or a buzz.
+private struct FunRemindersRow: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Section {
+            NavigationLink { FunRemindersPage() } label: {
+                LabeledContent(W("settings.funReminders"), value: funModeName(model.prefs.funReminders))
+            }
+            .accessibilityIdentifier("alerts-fun-reminders-row")
+        } header: {
+            Text(W("alerts.extras"))
         }
     }
 }
