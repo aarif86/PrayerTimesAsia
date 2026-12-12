@@ -1,34 +1,33 @@
 # Still pending
 
-Updated 20 November 2026. The same items are on the GitHub Project board (Issues).
+Updated 12 December 2026. The same items are on the GitHub Project board (Issues).
 What's already in the app is in [docs/website/changelog.md](docs/website/changelog.md),
 and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 
 ## Waiting on you (the owner)
 
-### Launch (phones first)
+### Stores
 
-- [ ] **Apple, move the developer account to Nasar Pte Ltd** - requested 17 November. The director signs the authorisation letter. If Apple hasn't replied by 3 December, chase them at developer.apple.com/contact. Apple's emails go to the Hotmail address on the account.
-- [x] **Apple, send the app for review** (done, iPhone 1.0 released 26 November 2026) - after the switch, press Add for Review and then Submit in App Store Connect. Everything else (text in English, Malay and Indonesian, screenshots, privacy, build) is already filled in.
-- [ ] **Google Play review** - sent 17 November as Nasar Pte Ltd (can take up to 7 days). Google's emails go to the nasarpteltd inbox.
-- [ ] **Samsung Galaxy Store** - after Google approves, upload Play's signed APK. Steps in the thread "Publish on Samsung Galaxy Store".
-- [x] **Time Sensitive prayer alerts on iPhone** - capability ticked and profile regenerated 28 Nov. Still to do: update the GitHub secret APPLE_PROVISIONING_PROFILE_BASE64 with the new profile before the next iPhone build.
-- [ ] **Read and OK the open pull requests** - store listings (#118), masjid screen extras (#115), Malay and Indonesian app (#132, #133), one place for alerts and alarms (#136), Mac trial (#137), Android update message (#56).
+- [ ] **Release the next update** - iPhone and Mac 1.2.3, Android phone and watch, and Windows 1.0.1004 were all in store review on 12 December. Once they pass, the fixes in draft pull requests #487 to #491 (and this list) go into the next update after you OK them.
+- [ ] **Google Play location form** - saved 12 December for precise location (Search nearby masjids). Due 28 January 2027, so check Play Console shows it accepted.
+- [ ] **Samsung Galaxy Store** - upload Play's signed APK. Steps in the thread "Publish on Samsung Galaxy Store".
+- [ ] **Time Sensitive prayer alerts on iPhone** - capability ticked and profile regenerated 28 Nov. Check the GitHub secret APPLE_PROVISIONING_PROFILE_BASE64 holds the new profile.
 
-### Other devices
+### Choices only you can make
 
-- [ ] **Microsoft Store account for Nasar Pte Ltd** - free for companies. Needed for the Windows app. Claude can walk you through it step by step.
-- [ ] **Someone with a Windows PC** - to run the 16 step check in [docs/windows-app.md](docs/windows-app.md) on the Windows app draft. About 15 minutes.
-- [ ] **Someone with a recent Mac** - to try the Mac app once the trial build works. Your own Mac is too old to run it.
-- [ ] **A quick real-device check** - when the watch and TV apps exist, a friend or a TestFlight tester checks that the alarm really rings, the wrist tap and the compass.
+- [ ] **Colour Bands contrast** - some small text on Colour Bands is hard to read (tester report, 30 Nov). A fix changes the approved look, so it waits for your mockup OK.
+- [ ] **Web version label** - the web app still says 1.0.0 (web) in Settings. Pick what it should say.
+- [ ] **Falak slider** - which Asr setting it should start on.
+- [ ] **"Pending shariah review" chip** on the flight prayer plan - keep it until a scholar has read the flight rules, or take it off.
 
 ### Checks by people
 
-- [ ] **Selangor nine districts, 1 January 2027** - JAKIM has not published the new zone codes (checked 29 Nov). Ask JAKIM or the Selangor Mufti Department which codes e-Solat will use, then follow [docs/selangor-2027.md](docs/selangor-2027.md). Until then the apps show a plain notice from 1 January.
+- [ ] **Selangor nine districts, 1 January 2027** - JAKIM had not published the new zone codes (checked 29 Nov). Ask JAKIM or the Selangor Mufti Department which codes e-Solat will use, then follow [docs/selangor-2027.md](docs/selangor-2027.md). Until then the apps show a plain notice from 1 January.
+- [ ] **Hadith grades** - a scholar glances at the grades added in #491 (Tirmidhi 747 hasan, Tirmidhi 807 sahih, Abu Dawud 393 hasan sahih, Abu Dawud 400 sahih).
 - [ ] **Falak committee review** - send [docs/falak-review.md](docs/falak-review.md) to the MUIS Falak Committee. Their notes go on the board.
 - [ ] **Worldwide sources** - read [docs/worldwide-times.md](docs/worldwide-times.md) (ideally with the falak committee) and tell Claude anything to change.
-- [ ] **Native speakers** - Malay and Indonesian for the app, website and store text; Arabic, Urdu, Bangla, Turkish and French for the website pages and prayer names. New Tell us lines (settings.sendNoteProblem and settings.looksWrongTellUs) in all eight app languages also need a native read.
-- [x] **prayertimes.sg & my designer** - both Ustaz Shahib Amin and Nur Iman Izam (Awsam Tech LLP) said yes to the design style with credit (21 Nov 2026). Credit now says built by a team at Awsam Tech LLP and redesigned by Ustaz Shahib. Keep "shared with the blessing of its maker" off unless they say it.
+- [ ] **Native speakers** - Malay and Indonesian for the app, website and store text; Arabic, Urdu, Bangla, Turkish and French for the website pages and prayer names. New app words from #487 to #491 (devices group, About these times, tracker and flight guide cards) also need a native read.
+- [ ] **A quick real-device check** - a friend or a TestFlight tester checks that the alarm really rings, the wrist tap on Apple Watch and Wear OS, and the compass. Your own Mac is too old for the Mac app, so someone with a recent Mac tries it too.
 
 ### Information Claude needs
 
@@ -46,8 +45,8 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 
 ## Waiting on Claude (do when asked)
 
-- [ ] Mac, Apple Watch, Wear OS, Windows and TV apps, one by one after the phones launch (plan agreed 20 November).
-- [ ] Time Sensitive alerts in the app (after the Apple setting is on): add the capability and a fresh signing profile.
+- [ ] Apple TV app (the empty App Store draft was deleted 12 December).
+- [ ] Time Sensitive alerts in the app: the code asks for them, but the app's entitlements don't list the capability yet. Add it with the fresh signing profile.
 - [ ] Retake store screenshots in Malay and Indonesian once the whole app is translated.
 - [ ] Badal Haji season wording on the Prayer screen (after the dates arrive), and Badal.my for Malaysian users (when that site is ready).
 - [ ] Hari Raya Aidilfitri 1448 prayer sessions: when MUIS posts its list (about early March 2027), type it into `data/eid-sg.json`. Include the non-masjid venues MUIS lists (fields, halls, about 48 of 117 in 2026) with their own lat and lng, since the app matches by spot. Also recheck `data/friday-sg.json` against the MUIS Friday prayers page.
@@ -55,6 +54,11 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 
 ## Done
 
+- [x] Apple developer account moved to Nasar Pte Ltd (Apple's emails now name NASAR PTE. LTD.).
+- [x] iPhone app on the App Store (1.0 on 26 November 2026), Mac app on the Mac App Store, Android phone and Wear OS on Google Play, Windows app on the Microsoft Store (4 December). Windows releases now run from GitHub (Actions, Release to Microsoft Store).
+- [x] Old pull requests read and closed: store listings (#118), masjid screen extras (#115), Malay and Indonesian app (#132, #133), one place for alerts and alarms (#136), Mac app (#137). The Android update message (#56) was closed without merging.
+- [x] prayertimes.sg and the designer said yes to the design style with credit (21 Nov 2026). Keep "shared with the blessing of its maker" off unless they say it.
+- [x] Google Play listing fixed to mention the watch complication, 12 December.
 - [x] Web app and website online, on prayertimes.asia with HTTPS (prayertimesasia.com forwards). Search engines let in on 19 November (soft launch).
 - [x] salam@prayertimes.asia mailbox, with a thank-you reply and forwarding.
 - [x] Google Play account for Nasar Pte Ltd, verified, D-U-N-S 599628730.
