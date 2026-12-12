@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Musafir, anda boleh qasar kepada 2 rakaat.",
   "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
   "settings.showNowPill": "Solat seterusnya di tab lain",
-  "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat."
+  "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.",
+  "settings.groupDevices": "Pada peranti anda",
+  "settings.footDevices": "Waktu solat pada Skrin Utama, Skrin Kunci dan jam tangan anda, serta berpindah ke telefon baharu.",
+  "phone.settings.devicesRow": "Widget, Skrin Kunci dan Jam",
+  "phone.settings.devicesRowWear": "Widget dan jam tangan",
+  "phone.settings.watchHow": "Buka aplikasi Watch pada iPhone anda, cari Prayer Times Asia di bawah Aplikasi Tersedia, kemudian ketik Pasang.",
+  "phone.settings.wearHow": "Pada jam Wear OS anda, buka Google Play, cari Prayer Times Asia, kemudian ketik Pasang.",
+  "phone.settings.watchSends": "Telefon anda menghantar waktu seminggu ke jam tangan, jadi jam tidak memerlukan lokasi atau internet sendiri.",
+  "settings.funMoved": "Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

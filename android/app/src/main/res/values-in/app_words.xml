@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.</string>
     <string name="settings_showNowPill" formatted="false">Salat berikutnya di tab lain</string>
     <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.</string>
+    <string name="settings_groupDevices" formatted="false">Di perangkat Anda</string>
+    <string name="settings_footDevices" formatted="false">Waktu salat di Layar Utama, Layar Kunci, dan jam tangan Anda, serta pindah ke ponsel baru.</string>
+    <string name="phone_settings_devicesRow" formatted="false">Widget, Layar Kunci, dan Jam</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">Widget dan jam tangan</string>
+    <string name="phone_settings_watchHow" formatted="false">Buka app Watch di iPhone Anda, cari Prayer Times Asia di bawah App yang Tersedia, lalu ketuk Instal.</string>
+    <string name="phone_settings_wearHow" formatted="false">Di jam Wear OS Anda, buka Google Play, cari Prayer Times Asia, lalu ketuk Instal.</string>
+    <string name="phone_settings_watchSends" formatted="false">Ponsel Anda mengirim waktu seminggu ke jam tangan, jadi jam tidak perlu lokasi atau internet sendiri.</string>
+    <string name="settings_funMoved" formatted="false">Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

@@ -2486,5 +2486,15 @@
   "notify.travShorten": "Traveller, you may shorten to 2 rakaat.",
   "notify.travAsrJoined": "If you joined it with {name}, you are done.",
   "settings.showNowPill": "অন্য ট্যাবে পরের নামাজ",
-  "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।"
+  "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।",
+  "settings.groupDevices": "আপনার ডিভাইসে",
+  "settings.footDevices": "হোম স্ক্রিন, লক স্ক্রিন ও ঘড়িতে নামাজের সময়, আর নতুন ফোনে যাওয়া।",
+  "phone.settings.devicesRow": "উইজেট, লক স্ক্রিন ও ঘড়ি",
+  "phone.settings.devicesRowWear": "উইজেট ও ঘড়ি",
+  "phone.settings.watchHow": "আপনার iPhone এ Watch অ্যাপ খুলুন, উপলব্ধ অ্যাপে Prayer Times Asia খুঁজুন, তারপর ইনস্টল চাপুন।",
+  "phone.settings.wearHow": "আপনার Wear OS ঘড়িতে Google Play খুলুন, Prayer Times Asia খুঁজুন, তারপর ইনস্টল চাপুন।",
+  "phone.settings.watchSends": "আপনার ফোন ঘড়িতে এক সপ্তাহের সময় পাঠায়, তাই ঘড়ির নিজের লোকেশন বা ইন্টারনেট লাগে না।",
+  "settings.funMoved": "মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।",
+  "phone.settings.watchTitle": "Apple Watch",
+  "phone.settings.wearTitle": "Wear OS"
 }

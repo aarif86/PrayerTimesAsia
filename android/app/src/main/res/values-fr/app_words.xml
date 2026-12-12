@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Prochaine prière sur les autres onglets</string>
     <string name="settings_showNowPillSub" formatted="false">Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.</string>
+    <string name="settings_groupDevices" formatted="false">Sur vos appareils</string>
+    <string name="settings_footDevices" formatted="false">Les heures de prière sur l\'écran d\'accueil, l\'écran verrouillé et votre montre, et le passage à un nouveau téléphone.</string>
+    <string name="phone_settings_devicesRow" formatted="false">Widgets, écran verrouillé et montre</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">Widgets et montre</string>
+    <string name="phone_settings_watchHow" formatted="false">Ouvrez l\'app Watch sur votre iPhone, trouvez Prayer Times Asia dans Apps disponibles, puis touchez Installer.</string>
+    <string name="phone_settings_wearHow" formatted="false">Sur votre montre Wear OS, ouvrez Google Play, cherchez Prayer Times Asia, puis touchez Installer.</string>
+    <string name="phone_settings_watchSends" formatted="false">Votre téléphone envoie une semaine d\'horaires à la montre, qui n\'a donc besoin ni de position ni d\'internet.</string>
+    <string name="settings_funMoved" formatted="false">Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>

@@ -25,6 +25,7 @@ import { openSheet, Sheet, ToggleItem } from './common'
 import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { Hadith } from './Hadith'
 import { phoneAppOffer } from './pwa'
+import { FunPicker } from './FunReminders'
 
 /** The alarm clock on the Prayer screen: a plain circle, and a lit circle when an alarm is set (the time is in its name for screen readers). */
 export function WakeChip({ now, open }: { now: number; open: () => void }) {
@@ -1047,6 +1048,14 @@ function EarlyPage({ back }: { back: () => void }) {
       )}
 
       <p class="group-foot">{tr('early.privacy')}</p>
+
+      <h2 class="group-title">{tr('alerts.extras')}</h2>
+      <section>
+        <div class="group">
+          <FunPicker />
+        </div>
+      </section>
+      <p class="group-foot">{tr('settings.funFoot')}</p>
     </Sheet>
   )
 }

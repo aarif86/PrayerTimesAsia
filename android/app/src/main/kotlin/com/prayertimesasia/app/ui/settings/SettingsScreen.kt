@@ -179,7 +179,7 @@ fun SettingsScreen(
                 "accuracy" -> SettingsPage(tr(R.string.settings_howAccurate), tr(R.string.settings_prayerTimes), { page = "times" }) { AccuracyPage() }
                 "look" -> SettingsPage(tr(R.string.settings_textTime), settingsWord, { page = null }) { LookPage(state) }
                 "language" -> SettingsPage(tr(R.string.settings_language), settingsWord, { page = null }) { LanguagePage(state) }
-                "home" -> SettingsPage(tr(R.string.settings_homeScreen), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
+                "home" -> SettingsPage(tr(R.string.phone_settings_devicesRowWear), settingsWord, { page = null }) { HomeScreenPage(state, openWidgetPreview) }
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
@@ -340,18 +340,16 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
             item { LookStrip(state) }
             item { SettingsAppCard(versionText) { go("about") } }
             item {
-                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer)) {
+                Section(tr(R.string.settings_groupPrayer), tr(R.string.settings_footPrayer) + " " + tr(R.string.settings_funMoved)) {
                     NavRow(tr(R.string.settings_location), "map-pin", bandIcon(1, 0), r.activePlace?.name ?: tr(R.string.settings_notSet)) { go("location") }
                     NavRow(tr(R.string.settings_prayerTimes), "clock", bandIcon(1, 1), r.method.shortName) { go("times") }
                     NavRow(tr(R.string.settings_alertsAlarms), "alarm-clock", bandIcon(1, 2), alerts) { state.openAlerts() }
-                    NavRow(tr(R.string.settings_funReminders), "sparkles", bandIcon(1, 3), funLabel(p.funReminders)) { go("fun") }
                 }
             }
             item {
                 Section(tr(R.string.settings_groupTextLang), tr(R.string.settings_footTextLang)) {
                     NavRow(tr(R.string.settings_textTime), "clock", bandIcon(2, 0), if (p.largeText) tr(R.string.settings_biggerText) else "") { go("look") }
                     NavRow(tr(R.string.settings_language), "globe", bandIcon(2, 1), language) { go("language") }
-                    NavRow(tr(R.string.settings_homeScreen), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                 }
             }
             item {
@@ -367,8 +365,14 @@ private fun SettingsMain(state: AppState, listState: LazyListState, go: (String)
                 }
             }
             item {
-                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
+                // On your devices: widgets and the Wear OS watch on one page, and moving to a new phone.
+                Section(tr(R.string.settings_groupDevices), tr(R.string.settings_footDevices)) {
+                    NavRow(tr(R.string.phone_settings_devicesRowWear), "tablet-smartphone", bandIcon(2, 2), tr(R.string.settings_widgets)) { go("home") }
                     NavRow(tr(R.string.settings_movePhone), "arrow-right-left", bandIcon(4, 0)) { go("move") }
+                }
+            }
+            item {
+                Section(tr(R.string.settings_groupData), tr(R.string.settings_footData)) {
                     NavRow(tr(R.string.settings_privacyStored), "hand", bandIcon(4, 1)) { go("privacy") }
                 }
             }
@@ -688,8 +692,11 @@ private fun LanguagePage(state: AppState) {
 
 @Composable
 private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
-    Section(null, tr(R.string.settings_widgetsFoot)) {
+    Section(tr(R.string.settings_widgets), tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
+    }
+    Section(tr(R.string.phone_settings_wearTitle), tr(R.string.phone_settings_watchSends)) {
+        Text(tr(R.string.phone_settings_wearHow), style = Txt.body, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
     }
 }
 
@@ -729,7 +736,7 @@ private fun TrackerPage(state: AppState) {
 }
 
 @Composable
-private fun funLabel(mode: FunMode): String = tr(when (mode) {
+internal fun funLabel(mode: FunMode): String = tr(when (mode) {
     FunMode.SURPRISE -> R.string.settings_funSurprise
     FunMode.PLAIN -> R.string.settings_funPlain
     FunMode.RHYME -> R.string.settings_funRhyme
@@ -740,7 +747,7 @@ private fun funLabel(mode: FunMode): String = tr(when (mode) {
 })
 
 @Composable
-private fun FunPage(state: AppState) {
+internal fun FunPage(state: AppState) {
     val p = state.prefs
     Section(null, tr(R.string.settings_funFoot)) {
         PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
@@ -1168,7 +1175,7 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
     val alertsPage = tr(R.string.settings_alertsAlarms)
     val timesPage = tr(R.string.settings_prayerTimes)
     val lookPage = tr(R.string.settings_textTime)
-    val homePage = tr(R.string.settings_homeScreen)
+    val homePage = tr(R.string.phone_settings_devicesRowWear)
     val prayerScreen = tr(R.string.phone_settings_prayerScreenLocation)
     val privacyPage = tr(R.string.settings_privacy)
     val index = listOf(
@@ -1188,7 +1195,8 @@ private fun SettingsSearch(state: AppState, query: String, onQuery: (String) -> 
         SearchHit(tr(R.string.settings_biggerText), lookPage, "clock", "look", "font size large readable accessibility"),
         SearchHit(tr(R.string.settings_hour24), lookPage, "clock", "look", "time format 12 hour am pm military"),
         SearchHit(tr(R.string.settings_language), tr(R.string.settings_language), "globe", "language", "english malay bahasa indonesia french turkish arabic urdu bengali"),
-        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown"),
+        SearchHit(homePage, homePage, "tablet-smartphone", "home", "widget widgets home screen lock screen countdown watch wear os"),
+        SearchHit(tr(R.string.settings_funReminders), alertsPage, "sparkles", "alerts", "fun rhyme bulletin surprise playful lines notification text"),
         SearchHit(tr(R.string.travel_followTitle), tr(R.string.settings_location), "map-pin", "location", "location update border johor singapore automatic city change travel"),
         SearchHit(tr(R.string.settings_ramadan), tr(R.string.settings_ramadan), "moon-star", "ramadan", "fasting puasa sahur suhoor iftar berbuka imsak"),
         SearchHit(tr(R.string.settings_trackerOn), tr(R.string.settings_trackerOn), "circle-check", "tracker", "tick log prayed streak ring rest days rug haid nifas"),

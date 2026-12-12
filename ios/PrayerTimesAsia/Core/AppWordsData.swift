@@ -2490,6 +2490,16 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Next prayer on other tabs",
         "settings.showNowPillSub": "A small line at the top of the other tabs. Tap it to go back to Prayer.",
+        "settings.groupDevices": "On your devices",
+        "settings.footDevices": "Prayer times on your Home Screen, Lock Screen and watch, and moving to a new phone.",
+        "phone.settings.devicesRow": "Widgets, Lock Screen and Watch",
+        "phone.settings.devicesRowWear": "Widgets and watch",
+        "phone.settings.watchHow": "Open the Watch app on your iPhone, find Prayer Times Asia under Available Apps, then tap Install.",
+        "phone.settings.wearHow": "On your Wear OS watch, open Google Play, search for Prayer Times Asia, then tap Install.",
+        "phone.settings.watchSends": "Your phone sends the watch a week of times, so the watch needs no location or internet of its own.",
+        "settings.funMoved": "Fun reminders are now in Alerts and alarms, under Reminders.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let msLines: [String: String] = [
@@ -4981,6 +4991,16 @@ extension AppWords {
         "notify.travAsrJoined": "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
         "settings.showNowPill": "Solat seterusnya di tab lain",
         "settings.showNowPillSub": "Satu baris kecil di bahagian atas tab lain. Ketik untuk kembali ke Solat.",
+        "settings.groupDevices": "Pada peranti anda",
+        "settings.footDevices": "Waktu solat pada Skrin Utama, Skrin Kunci dan jam tangan anda, serta berpindah ke telefon baharu.",
+        "phone.settings.devicesRow": "Widget, Skrin Kunci dan Jam",
+        "phone.settings.devicesRowWear": "Widget dan jam tangan",
+        "phone.settings.watchHow": "Buka aplikasi Watch pada iPhone anda, cari Prayer Times Asia di bawah Aplikasi Tersedia, kemudian ketik Pasang.",
+        "phone.settings.wearHow": "Pada jam Wear OS anda, buka Google Play, cari Prayer Times Asia, kemudian ketik Pasang.",
+        "phone.settings.watchSends": "Telefon anda menghantar waktu seminggu ke jam tangan, jadi jam tidak memerlukan lokasi atau internet sendiri.",
+        "settings.funMoved": "Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let idLines: [String: String] = [
@@ -7472,6 +7492,16 @@ extension AppWords {
         "notify.travAsrJoined": "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
         "settings.showNowPill": "Salat berikutnya di tab lain",
         "settings.showNowPillSub": "Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.",
+        "settings.groupDevices": "Di perangkat Anda",
+        "settings.footDevices": "Waktu salat di Layar Utama, Layar Kunci, dan jam tangan Anda, serta pindah ke ponsel baru.",
+        "phone.settings.devicesRow": "Widget, Layar Kunci, dan Jam",
+        "phone.settings.devicesRowWear": "Widget dan jam tangan",
+        "phone.settings.watchHow": "Buka app Watch di iPhone Anda, cari Prayer Times Asia di bawah App yang Tersedia, lalu ketuk Instal.",
+        "phone.settings.wearHow": "Di jam Wear OS Anda, buka Google Play, cari Prayer Times Asia, lalu ketuk Instal.",
+        "phone.settings.watchSends": "Ponsel Anda mengirim waktu seminggu ke jam tangan, jadi jam tidak perlu lokasi atau internet sendiri.",
+        "settings.funMoved": "Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let arLines: [String: String] = [
@@ -9963,6 +9993,16 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "الصلاة القادمة في التبويبات الأخرى",
         "settings.showNowPillSub": "سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.",
+        "settings.groupDevices": "على أجهزتك",
+        "settings.footDevices": "أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.",
+        "phone.settings.devicesRow": "الأدوات وشاشة القفل والساعة",
+        "phone.settings.devicesRowWear": "الأدوات والساعة",
+        "phone.settings.watchHow": "افتح تطبيق Watch على iPhone، وابحث عن Prayer Times Asia ضمن التطبيقات المتاحة، ثم اضغط تثبيت.",
+        "phone.settings.wearHow": "على ساعة Wear OS، افتح Google Play، وابحث عن Prayer Times Asia، ثم اضغط تثبيت.",
+        "phone.settings.watchSends": "يرسل هاتفك إلى الساعة أوقات أسبوع، فلا تحتاج الساعة إلى موقع أو إنترنت خاص بها.",
+        "settings.funMoved": "التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let urLines: [String: String] = [
@@ -12454,6 +12494,16 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "دوسرے ٹیبز پر اگلی نماز",
         "settings.showNowPillSub": "دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔",
+        "settings.groupDevices": "آپ کے آلات پر",
+        "settings.footDevices": "ہوم اسکرین، لاک اسکرین اور گھڑی پر نماز کے اوقات، اور نئے فون پر منتقلی۔",
+        "phone.settings.devicesRow": "ویجٹس، لاک اسکرین اور گھڑی",
+        "phone.settings.devicesRowWear": "ویجٹس اور گھڑی",
+        "phone.settings.watchHow": "اپنے iPhone پر Watch ایپ کھولیں، دستیاب ایپس میں Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔",
+        "phone.settings.wearHow": "اپنی Wear OS گھڑی پر Google Play کھولیں، Prayer Times Asia تلاش کریں، پھر انسٹال پر ٹیپ کریں۔",
+        "phone.settings.watchSends": "آپ کا فون گھڑی کو ایک ہفتے کے اوقات بھیجتا ہے، اس لیے گھڑی کو اپنی لوکیشن یا انٹرنیٹ کی ضرورت نہیں۔",
+        "settings.funMoved": "دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let bnLines: [String: String] = [
@@ -14945,6 +14995,16 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "অন্য ট্যাবে পরের নামাজ",
         "settings.showNowPillSub": "অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।",
+        "settings.groupDevices": "আপনার ডিভাইসে",
+        "settings.footDevices": "হোম স্ক্রিন, লক স্ক্রিন ও ঘড়িতে নামাজের সময়, আর নতুন ফোনে যাওয়া।",
+        "phone.settings.devicesRow": "উইজেট, লক স্ক্রিন ও ঘড়ি",
+        "phone.settings.devicesRowWear": "উইজেট ও ঘড়ি",
+        "phone.settings.watchHow": "আপনার iPhone এ Watch অ্যাপ খুলুন, উপলব্ধ অ্যাপে Prayer Times Asia খুঁজুন, তারপর ইনস্টল চাপুন।",
+        "phone.settings.wearHow": "আপনার Wear OS ঘড়িতে Google Play খুলুন, Prayer Times Asia খুঁজুন, তারপর ইনস্টল চাপুন।",
+        "phone.settings.watchSends": "আপনার ফোন ঘড়িতে এক সপ্তাহের সময় পাঠায়, তাই ঘড়ির নিজের লোকেশন বা ইন্টারনেট লাগে না।",
+        "settings.funMoved": "মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let trLines: [String: String] = [
@@ -17436,6 +17496,16 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Diğer sekmelerde sıradaki namaz",
         "settings.showNowPillSub": "Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.",
+        "settings.groupDevices": "Cihazlarınızda",
+        "settings.footDevices": "Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.",
+        "phone.settings.devicesRow": "Widget'lar, Kilit Ekranı ve Saat",
+        "phone.settings.devicesRowWear": "Widget'lar ve saat",
+        "phone.settings.watchHow": "iPhone'unuzda Watch uygulamasını açın, Kullanılabilir Uygulamalar altında Prayer Times Asia'yı bulun ve Yükle'ye dokunun.",
+        "phone.settings.wearHow": "Wear OS saatinizde Google Play'i açın, Prayer Times Asia'yı arayın ve Yükle'ye dokunun.",
+        "phone.settings.watchSends": "Telefonunuz saate bir haftalık vakitleri gönderir, bu yüzden saatin kendi konumuna veya internetine gerek yoktur.",
+        "settings.funMoved": "Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 
     static let frLines: [String: String] = [
@@ -19927,5 +19997,15 @@ extension AppWords {
         "notify.travAsrJoined": "If you joined it with {name}, you are done.",
         "settings.showNowPill": "Prochaine prière sur les autres onglets",
         "settings.showNowPillSub": "Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.",
+        "settings.groupDevices": "Sur vos appareils",
+        "settings.footDevices": "Les heures de prière sur l'écran d'accueil, l'écran verrouillé et votre montre, et le passage à un nouveau téléphone.",
+        "phone.settings.devicesRow": "Widgets, écran verrouillé et montre",
+        "phone.settings.devicesRowWear": "Widgets et montre",
+        "phone.settings.watchHow": "Ouvrez l'app Watch sur votre iPhone, trouvez Prayer Times Asia dans Apps disponibles, puis touchez Installer.",
+        "phone.settings.wearHow": "Sur votre montre Wear OS, ouvrez Google Play, cherchez Prayer Times Asia, puis touchez Installer.",
+        "phone.settings.watchSends": "Votre téléphone envoie une semaine d'horaires à la montre, qui n'a donc besoin ni de position ni d'internet.",
+        "settings.funMoved": "Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.",
+        "phone.settings.watchTitle": "Apple Watch",
+        "phone.settings.wearTitle": "Wear OS",
     ]
 }

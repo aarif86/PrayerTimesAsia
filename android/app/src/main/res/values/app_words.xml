@@ -2489,4 +2489,14 @@
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
     <string name="settings_showNowPill" formatted="false">Next prayer on other tabs</string>
     <string name="settings_showNowPillSub" formatted="false">A small line at the top of the other tabs. Tap it to go back to Prayer.</string>
+    <string name="settings_groupDevices" formatted="false">On your devices</string>
+    <string name="settings_footDevices" formatted="false">Prayer times on your Home Screen, Lock Screen and watch, and moving to a new phone.</string>
+    <string name="phone_settings_devicesRow" formatted="false">Widgets, Lock Screen and Watch</string>
+    <string name="phone_settings_devicesRowWear" formatted="false">Widgets and watch</string>
+    <string name="phone_settings_watchHow" formatted="false">Open the Watch app on your iPhone, find Prayer Times Asia under Available Apps, then tap Install.</string>
+    <string name="phone_settings_wearHow" formatted="false">On your Wear OS watch, open Google Play, search for Prayer Times Asia, then tap Install.</string>
+    <string name="phone_settings_watchSends" formatted="false">Your phone sends the watch a week of times, so the watch needs no location or internet of its own.</string>
+    <string name="settings_funMoved" formatted="false">Fun reminders are now in Alerts and alarms, under Reminders.</string>
+    <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
+    <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
 </resources>
