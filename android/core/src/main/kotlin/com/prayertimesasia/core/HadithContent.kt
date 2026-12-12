@@ -87,7 +87,7 @@ data class Hadith(
                 HadithId.MON_THU,
                 "تُعْرَضُ الأَعْمَالُ يَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ",
                 Doa.Words("Deeds are shown on Monday and Thursday, and I love that mine are shown while I am fasting.", "Amalan dibentangkan pada hari Isnin dan Khamis, dan aku suka amalanku dibentangkan ketika aku berpuasa.", "Amal diperlihatkan pada hari Senin dan Kamis, dan aku suka amalku diperlihatkan saat aku berpuasa."),
-                Doa.Words("The Prophet ﷺ, narrated by at Tirmidhi", "Sabda Nabi ﷺ, riwayat at Tirmizi", "Sabda Nabi ﷺ, riwayat at Tirmidzi"),
+                Doa.Words("The Prophet ﷺ, narrated by at Tirmidhi, hasan", "Sabda Nabi ﷺ, riwayat at Tirmizi, hasan", "Sabda Nabi ﷺ, riwayat at Tirmidzi, hasan"),
                 "Jami at Tirmidhi 747 (Hasan)",
             ),
             Hadith(
@@ -101,14 +101,14 @@ data class Hadith(
                 HadithId.IFTAR,
                 "مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ",
                 Doa.Words("Whoever gives iftar to a fasting person gets the same reward as him.", "Sesiapa memberi makan orang berbuka, dia mendapat pahala seperti orang itu.", "Siapa yang memberi makan orang berbuka, ia mendapat pahala seperti orang itu."),
-                Doa.Words("The Prophet ﷺ, narrated by at Tirmidhi", "Sabda Nabi ﷺ, riwayat at Tirmizi", "Sabda Nabi ﷺ, riwayat at Tirmidzi"),
+                Doa.Words("The Prophet ﷺ, narrated by at Tirmidhi, sahih", "Sabda Nabi ﷺ, riwayat at Tirmizi, sahih", "Sabda Nabi ﷺ, riwayat at Tirmidzi, shahih"),
                 "Jami at Tirmidhi 807 (Sahih)",
             ),
             Hadith(
                 HadithId.FALAK_JIBRIL,
                 "الْوَقْتُ فِيمَا بَيْنَ هَذَيْنِ الْوَقْتَيْنِ",
                 Doa.Words("Jibril led me in prayer at the Kaaba on two days. The time is between these two times.", "Jibril mengimamiku di Kaabah selama dua hari. Waktunya ialah antara dua waktu ini.", "Jibril mengimamiku di Kakbah selama dua hari. Waktunya adalah di antara dua waktu ini."),
-                Doa.Words("The Prophet ﷺ, narrated by Abu Dawud", "Sabda Nabi ﷺ, riwayat Abu Daud", "Sabda Nabi ﷺ, riwayat Abu Dawud"),
+                Doa.Words("The Prophet ﷺ, narrated by Abu Dawud, hasan sahih", "Sabda Nabi ﷺ, riwayat Abu Daud, hasan sahih", "Sabda Nabi ﷺ, riwayat Abu Dawud, hasan shahih"),
                 "Sunan Abi Dawud 393 (Hasan Sahih, al Albani). Also Jami at Tirmidhi 149",
             ),
             Hadith(
@@ -122,7 +122,7 @@ data class Hadith(
                 HadithId.FALAK_FEET,
                 "كَانَ قَدْرُ صَلَاةِ رَسُولِ اللَّهِ ﷺ الظُّهْرَ فِي الصَّيْفِ ثَلَاثَةَ أَقْدَامٍ إِلَى خَمْسَةِ أَقْدَامٍ",
                 Doa.Words("The shadow when the Prophet ﷺ prayed Dhuhr in summer was three to five feet, and in winter five to seven feet.", "Ukuran bayang ketika Rasulullah ﷺ solat Zohor pada musim panas ialah tiga hingga lima tapak kaki, dan pada musim sejuk lima hingga tujuh tapak kaki.", "Ukuran bayangan ketika Rasulullah ﷺ salat Zuhur pada musim panas adalah tiga sampai lima telapak kaki, dan pada musim dingin lima sampai tujuh telapak kaki."),
-                Doa.Words("Ibn Masud, narrated by Abu Dawud", "Ibn Masud, riwayat Abu Daud", "Ibnu Masud, riwayat Abu Dawud"),
+                Doa.Words("Ibn Masud, narrated by Abu Dawud, sahih", "Ibn Masud, riwayat Abu Daud, sahih", "Ibnu Masud, riwayat Abu Dawud, shahih"),
                 "Sunan Abi Dawud 400 (Sahih, al Albani)",
             ),
             Hadith(
