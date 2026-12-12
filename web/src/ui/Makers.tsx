@@ -58,6 +58,8 @@ export function MakersCard({ card, placement, compact }: { card: CommunityCard; 
 export function MakersAbout({ placement, country }: { placement: string; country: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '8px' }}>
+      {/* Opened from the Masjid tab's info button: say where the places come from first. */}
+      {placement === 'masjid' && <p class="footnote secondary" style={{ margin: 0 }}>{tr('masjid.credit')}</p>}
       <Hadith id="fixedTimes" tag="Al Quran" />
       <h3 class="display" style={{ fontSize: '26px', fontWeight: 700, margin: 0 }}>{tr('makers.title')}</h3>
       <p class="secondary" style={{ margin: 0, whiteSpace: 'pre-line' }}>
