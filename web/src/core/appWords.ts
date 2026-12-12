@@ -14,14 +14,16 @@ export type AppWordKey = Exclude<keyof typeof en, `${string}_one`>
 export type AppWordArgs = Record<string, string | number>
 
 /** The languages the app's own words come in. */
-export type AppLang = 'en' | 'ms' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
-export const APP_LANGS: readonly AppLang[] = ['en', 'ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
+export type AppLang = 'en' | 'ms' | 'jawi' | 'id' | 'ar' | 'ur' | 'bn' | 'tr' | 'fr'
+export const APP_LANGS: readonly AppLang[] = ['en', 'ms', 'jawi', 'id', 'ar', 'ur', 'bn', 'tr', 'fr']
 
 // English, Malay and Indonesian ship with the page. The other lists are fetched only when someone
 // picks one (or their browser asks for it), so English visitors do not download them. Until a list
 // arrives its lines show in English.
 const WORDS: Partial<Record<AppLang, Record<string, string>>> = { en, ms, id }
 const LATER: Partial<Record<AppLang, () => Promise<{ default: Record<string, string> }>>> = {
+  // Jawi is a draft list of some lines only, every other line is Malay until a Jawi reader has checked more.
+  jawi: () => import('../../../data/app-words-jawi/jawi.json').then((m) => ({ default: { ...ms, ...m.default } })),
   ar: () => import('../../../data/app-words/ar.json'),
   ur: () => import('../../../data/app-words/ur.json'),
   bn: () => import('../../../data/app-words/bn.json'),
@@ -47,18 +49,18 @@ export function onAppWordsLoaded(fn: () => void): void { whenLoaded = fn }
 
 /** Locale for dates and numbers in each app language (Latin digits everywhere, like the times). */
 export const APP_LOCALE: Record<AppLang, string> = {
-  en: 'en-GB', ms: 'ms-MY', id: 'id-ID', ar: 'ar-u-nu-latn', ur: 'ur-PK-u-nu-latn', bn: 'bn-BD-u-nu-latn', tr: 'tr-TR', fr: 'fr-FR',
+  en: 'en-GB', ms: 'ms-MY', jawi: 'ms-MY', id: 'id-ID', ar: 'ar-u-nu-latn', ur: 'ur-PK-u-nu-latn', bn: 'bn-BD-u-nu-latn', tr: 'tr-TR', fr: 'fr-FR',
 }
 
 /** The language for the longer content that is only in English, Malay and Indonesian so far (Ramadan page, hadith, alert lines, guide). */
-export function contentLang(lang: AppLang): Lang3 { return lang === 'ms' || lang === 'id' ? lang : 'en' }
+export function contentLang(lang: AppLang): Lang3 { return lang === 'ms' || lang === 'id' ? lang : lang === 'jawi' ? 'ms' : 'en' }
 
-/** Arabic and Urdu read right to left, so the page is mirrored. */
-export function isRightToLeft(lang: AppLang): boolean { return lang === 'ar' || lang === 'ur' }
+/** Arabic, Urdu and Jawi read right to left, so the page is mirrored. */
+export function isRightToLeft(lang: AppLang): boolean { return lang === 'ar' || lang === 'ur' || lang === 'jawi' }
 
 /** The line for this key in this language, with its {holes} filled in. `n` of exactly 1 uses the `_one` line when there is one. */
 export function appWord(lang: AppLang, key: AppWordKey, args: AppWordArgs = {}): string {
-  const words = WORDS[lang] ?? (void loadAppWords(lang), WORDS.en!)
+  const words = WORDS[lang] ?? (void loadAppWords(lang), lang === 'jawi' ? WORDS.ms! : WORDS.en!)
   const line = (args.n === 1 && words[`${key}_one`]) || words[key] || WORDS.en![key] || key
   return line.replace(/\{([a-z]+)\}/g, (all, name: string) => (name in args ? String(args[name]) : all))
 }
@@ -70,6 +72,7 @@ export function appWord(lang: AppLang, key: AppWordKey, args: AppWordArgs = {}):
  */
 export function appLangFromLocales(locales: readonly string[]): AppLang {
   for (const raw of locales) {
+    if (/^ms[-_]arab/i.test(raw)) return 'jawi'
     const two = raw.toLowerCase().split(/[-_]/)[0]
     const lang = two === 'in' ? 'id' : two
     if ((APP_LANGS as readonly string[]).includes(lang)) return lang as AppLang
@@ -87,7 +90,7 @@ export function resolveAppLang(pick: AppLang | null, locales: readonly string[])
 
 /** Each language in its own words, the same in every app language. */
 export const APP_LANGUAGE_LABEL: Record<AppLang, string> = {
-  en: 'English', ms: 'Bahasa Melayu', id: 'Bahasa Indonesia', ar: 'العربية', ur: 'اردو', bn: 'বাংলা', tr: 'Türkçe', fr: 'Français',
+  en: 'English', ms: 'Bahasa Melayu', jawi: 'Bahasa Melayu (جاوي)', id: 'Bahasa Indonesia', ar: 'العربية', ur: 'اردو', bn: 'বাংলা', tr: 'Türkçe', fr: 'Français',
 }
 
 let current: AppLang = 'en'
