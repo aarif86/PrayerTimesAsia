@@ -221,6 +221,39 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "4"
 
+  # Apple TV, first small slice: big countdown plus today's times, shown on the TV itself.
+  # Same bundle id as the iPhone app (extra platform of the same app record). Not in any release yet.
+  PrayerTimesAsiaTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PrayerTimesAsiaTV
+      - path: PrayerTimesAsia/Core/Prayer.swift
+      - path: PrayerTimesAsia/Core/CalculationMethod.swift
+      - path: PrayerTimesAsia/Core/PrayerEngine.swift
+      - path: PrayerTimesAsia/Core/Hijri.swift
+      - path: PrayerTimesAsia/Core/Sources.swift
+      - path: PrayerTimesAsia/Core/AppWords.swift
+      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: PrayerTimesAsia/Core/RamadanContent.swift
+      - path: PrayerTimesAsia/Core/Geo.swift
+    info:
+      path: Generated/PrayerTimesAsiaTV.Info.plist
+      properties:
+        CFBundleDisplayName: "Prayer Times Asia"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_NAME: PrayerTimesAsiaTV
+        PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.app
+        MARKETING_VERSION: "1.2.2"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "3"
+        SDKROOT: appletvos
+
   PrayerTimesAsiaTests:
     type: bundle.unit-test
     platform: iOS
