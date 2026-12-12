@@ -56,7 +56,7 @@ const SHOTS = {
   alarm_test: [dark, alertsThen(), (p) => p.locator('.test-card-btn')],
   alarm_early: [dark, alertsThen((p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first().scrollIntoViewIfNeeded()), (p) => p.locator('.sheet button.item').filter({ hasText: /Reminders|Peringatan|Pengingat/ }).first()],
   // The prayer tracker
-  tracker_month: [{ ...dark, tracker: 'month', open: 'tracker' }, null, (p) => p.locator('.tracker-grid')],
+  tracker_month: [{ ...dark, tracker: 'month', open: 'tracker' }, scrollTo('.tracker-grid'), (p) => p.locator('.tracker-grid')],
   tracker_catch: [{ ...dark, tracker: 'month', open: 'tracker' }, (p) => p.locator('.log-open').scrollIntoViewIfNeeded(), (p) => p.locator('.log-open')],
   // Qibla, Masjid
   qibla_tab: [dark, null, tab('Qibla')],
