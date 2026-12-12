@@ -1168,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">Bize not gönder</string>
     <string name="settings_aboutCredits" formatted="false">Hakkında ve emeği geçenler</string>
     <string name="settings_community" formatted="false">Topluluk</string>
+    <string name="settings_followUs" formatted="false">Bizi takip edin</string>
+    <string name="settings_followFoot" formatted="false">Uygulamayla ilgili haberler için bizi takip edin. Yardım için WhatsApp\'tan bize selam verin.</string>
+    <string name="settings_messageUs" formatted="false">Bize yazın</string>
     <string name="settings_joinTimekeepers" formatted="false">Gönüllü Vakit Bekçisi ol</string>
     <string name="settings_joinTimekeepersLine" formatted="false">Kendi şehirlerinde namaz vakitlerinin doğru kalmasına yardım eden gönüllüler. Daha fazlasını öğrenmek ve nasıl katılacağını görmek için dokun.</string>
-    <string name="settings_instagram" formatted="false">Bizi Instagram\'da takip et</string>
-    <string name="settings_facebook" formatted="false">Bizi Facebook\'ta takip et</string>
     <string name="settings_freeLine" formatted="false">Herkes için ücretsiz. Ücretli sürümü yok.</string>
     <string name="settings_back" formatted="false">Ayarlara dön</string>
     <string name="settings_homeScreen" formatted="false">Ana ekran</string>

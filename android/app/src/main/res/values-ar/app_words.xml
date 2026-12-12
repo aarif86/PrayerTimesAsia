@@ -1168,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">أرسل لنا رسالة</string>
     <string name="settings_aboutCredits" formatted="false">عن التطبيق والشكر</string>
     <string name="settings_community" formatted="false">المجتمع</string>
+    <string name="settings_followUs" formatted="false">تابعنا</string>
+    <string name="settings_followFoot" formatted="false">تابعنا لمعرفة أخبار التطبيق. وللمساعدة، أرسل لنا السلام على واتساب.</string>
+    <string name="settings_messageUs" formatted="false">راسلنا</string>
     <string name="settings_joinTimekeepers" formatted="false">كن متطوعًا في حرّاس الأوقات</string>
     <string name="settings_joinTimekeepersLine" formatted="false">متطوعون يساعدون في ضبط أوقات الصلاة في مدنهم. اضغط لتعرف المزيد وكيف تنضم.</string>
-    <string name="settings_instagram" formatted="false">تابعنا على Instagram</string>
-    <string name="settings_facebook" formatted="false">تابعنا على Facebook</string>
     <string name="settings_freeLine" formatted="false">مجاني للجميع. لا توجد نسخة مدفوعة.</string>
     <string name="settings_back" formatted="false">العودة إلى الإعدادات</string>
     <string name="settings_homeScreen" formatted="false">الشاشة الرئيسية</string>

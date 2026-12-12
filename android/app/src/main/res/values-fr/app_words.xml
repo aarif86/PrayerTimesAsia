@@ -1168,10 +1168,11 @@
     <string name="settings_sendUsNote" formatted="false">Nous écrire</string>
     <string name="settings_aboutCredits" formatted="false">À propos et remerciements</string>
     <string name="settings_community" formatted="false">Communauté</string>
+    <string name="settings_followUs" formatted="false">Suivez-nous</string>
+    <string name="settings_followFoot" formatted="false">Suivez-nous pour les nouvelles de l\'application. Pour toute aide, dites-nous salam sur WhatsApp.</string>
+    <string name="settings_messageUs" formatted="false">Écrivez-nous</string>
     <string name="settings_joinTimekeepers" formatted="false">Devenir Gardien du temps bénévole</string>
     <string name="settings_joinTimekeepersLine" formatted="false">Des bénévoles qui aident à garder les horaires de prière justes dans leur ville. Touchez pour en savoir plus et voir comment rejoindre.</string>
-    <string name="settings_instagram" formatted="false">Suivez-nous sur Instagram</string>
-    <string name="settings_facebook" formatted="false">Suivez-nous sur Facebook</string>
     <string name="settings_freeLine" formatted="false">Gratuit pour tous. Pas de version payante.</string>
     <string name="settings_back" formatted="false">Retour aux réglages</string>
     <string name="settings_homeScreen" formatted="false">Écran d\'accueil</string>
