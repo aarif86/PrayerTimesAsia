@@ -1,5 +1,11 @@
 package com.prayertimesasia.app.ui.today
 
+import java.time.ZonedDateTime
+import com.prayertimesasia.core.MoonSighting
+import com.prayertimesasia.app.alarms.MoonWatch
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.prayertimesasia.app.ui.theme.LocalLook
 
@@ -265,15 +271,66 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     if (arrivalDue) ArrivalCard(f.state)
     WrongPlaceLines(f.state)
     if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
-    if (f.offset == 0) LongDaysNote(f.state, f.now)
-    if (f.offset == 0) SourceAwayNote(f.state)
-    if (f.offset == 0) SelangorNote(f.state, f.now)
-    if (f.offset == 0) SeasonCard(f.state, f.now)
-    if (f.offset == 0) MoonInviteCard(f.state)
-    // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
-    if (f.offset == 0 && p.littleSurprises) {
-        if (f.state.resolver.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) QuietLine(tr(R.string.today_jumuahLine))
-        if (f.state.resolver.season(f.now).oddNight) QuietLine(tr(R.string.today_qadrLine))
+    if (f.offset == 0) TodayNotes(f)
+}
+
+/** The notes that can sit above the times, most pressing first. */
+private enum class TodayNote { MOON, SEASON_RAMADAN, SOURCE_AWAY, SELANGOR, LONG_DAYS, SEASON, JUMUAH, QADR }
+
+@Composable
+private fun todayNotes(f: TodayFrame): List<TodayNote> {
+    val r = f.state.resolver
+    val context = LocalContext.current
+    val phase = r.season(f.now).phase
+    val zoned = ZonedDateTime.ofInstant(f.state.now, r.zone)
+    val invite = MoonSighting.invite(f.state.directories.calendar, r.activePlace?.countryCode, zoned)
+    return buildList {
+        if (invite != null && !MoonWatch.isHandled(context, invite)) add(TodayNote.MOON)
+        // In Ramadan the fasting card comes before every other note.
+        if (phase == Season.Phase.RAMADAN) add(TodayNote.SEASON_RAMADAN)
+        if (r.sourceAwayKey() != null && r.awayFromSourceCountry != null) add(TodayNote.SOURCE_AWAY)
+        if (r.selangorNotice(f.now) && "selangor2027" !in f.state.prefs.sourceAwayClosed) add(TodayNote.SELANGOR)
+        if (r.longDaysNote(f.now) != null) add(TodayNote.LONG_DAYS)
+        if (phase != Season.Phase.NONE && phase != Season.Phase.RAMADAN) add(TodayNote.SEASON)
+        // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
+        if (f.state.prefs.littleSurprises) {
+            if (r.isFriday(f.now) && f.now < jumuahLineEnds(f.state, f.day)) add(TodayNote.JUMUAH)
+            if (r.season(f.now).oddNight) add(TodayNote.QADR)
+        }
+    }
+}
+
+@Composable
+private fun TodayNoteView(f: TodayFrame, note: TodayNote) {
+    when (note) {
+        TodayNote.MOON -> MoonInviteCard(f.state)
+        TodayNote.SEASON_RAMADAN, TodayNote.SEASON -> SeasonCard(f.state, f.now)
+        TodayNote.SOURCE_AWAY -> SourceAwayNote(f.state)
+        TodayNote.SELANGOR -> SelangorNote(f.state, f.now)
+        TodayNote.LONG_DAYS -> LongDaysNote(f.state, f.now)
+        TodayNote.JUMUAH -> QuietLine(tr(R.string.today_jumuahLine))
+        TodayNote.QADR -> QuietLine(tr(R.string.today_qadrLine))
+    }
+}
+
+/** At most one note shows above the times; the rest wait behind "About these times", which opens them in place. */
+@Composable
+private fun TodayNotes(f: TodayFrame) {
+    val notes = todayNotes(f)
+    val first = notes.firstOrNull() ?: return
+    var open by rememberSaveable { mutableStateOf(false) }
+    TodayNoteView(f, first)
+    if (notes.size > 1) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { open = !open }.padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(tr(R.string.today_aboutTimes), Modifier.weight(1f), style = Txt.subheadline, color = Palette.accent,
+                fontWeight = FontWeight.SemiBold)
+            Text("${notes.size - 1}", style = Txt.subheadline, color = Palette.accent.copy(alpha = 0.7f))
+            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Palette.accent)
+        }
+        if (open) notes.drop(1).forEach { TodayNoteView(f, it) }
     }
 }
 
