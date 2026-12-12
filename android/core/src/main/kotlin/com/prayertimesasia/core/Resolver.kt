@@ -404,6 +404,14 @@ class Resolver(
         return if (key in prefs.longDaysClosed) null else key
     }
 
+    /** The 1 Rajab dua note: its key (one per Hijri year) on 1 Rajab, unless it was closed. */
+    fun rajabNote(now: Instant): String? {
+        val h = hijriOf(now)
+        if (h.month != 7 || h.day != 1) return null
+        val key = "rajab-${h.year}"
+        return if (key in prefs.longDaysClosed) null else key
+    }
+
     // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
 
     /** Whether "Match my masjid" applies here: only where the times are worked out on the phone. */

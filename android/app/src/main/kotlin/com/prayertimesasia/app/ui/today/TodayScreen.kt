@@ -266,6 +266,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     WrongPlaceLines(f.state)
     if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
     if (f.offset == 0) LongDaysNote(f.state, f.now)
+    if (f.offset == 0) RajabNote(f.state, f.now)
     if (f.offset == 0) SourceAwayNote(f.state)
     if (f.offset == 0) SelangorNote(f.state, f.now)
     if (f.offset == 0) SeasonCard(f.state, f.now)

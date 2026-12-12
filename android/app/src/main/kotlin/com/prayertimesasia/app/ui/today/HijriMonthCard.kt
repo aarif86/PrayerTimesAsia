@@ -52,6 +52,7 @@ import com.prayertimesasia.core.CalendarSanad
 import com.prayertimesasia.core.Hijri
 import com.prayertimesasia.core.IslamicDayKind
 import com.prayertimesasia.core.IslamicDays
+import com.prayertimesasia.core.RajabDua
 import com.prayertimesasia.core.NamingStyle
 import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.Season
@@ -130,6 +131,12 @@ fun HijriMonthCard(state: AppState, onShowDay: ((Int) -> Unit)?) {
                     Text("${sel.h.day} ${style.hijriMonths[sel.h.month - 1]} ${sel.h.year}", style = Txt.subheadlineSemibold, color = Palette.primary)
                     Text(longDate(sel.g), style = Txt.caption, color = Palette.secondary)
                     IslamicDays.of(sel.h).forEach { Text(IslamicDays.name(it.kind, lang), style = Txt.captionSemibold, color = Palette.accentText) }
+                    if (IslamicDays.of(sel.h).any { it.kind == IslamicDayKind.REJAB_START }) {
+                        val rw = RajabDua.words(lang)
+                        Text(RajabDua.ARABIC, fontSize = 22.sp, lineHeight = 36.sp, color = Palette.primary, modifier = Modifier.padding(top = 6.dp))
+                        Text(rw.meaning, style = Txt.subheadline, color = Palette.primary)
+                        Text(rw.weak, style = Txt.caption, color = Palette.secondary)
+                    }
                 }
                 if (onShowDay != null) {
                     Text(w.prayerTimes, style = Txt.subheadlineSemibold, color = Palette.accentText,

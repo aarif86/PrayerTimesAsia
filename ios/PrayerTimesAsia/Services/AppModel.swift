@@ -1370,6 +1370,14 @@ final class AppModel {
         return prefs.longDaysClosed.contains(key) ? nil : key
     }
 
+    /// The 1 Rajab dua note: its key (one per Hijri year) on 1 Rajab, unless it was closed.
+    func rajabNote(_ now: Date) -> String? {
+        let h = hijri(of: now)
+        guard h.month == 7, h.day == 1 else { return nil }
+        let key = "rajab-\(h.year)"
+        return prefs.longDaysClosed.contains(key) ? nil : key
+    }
+
     func closeLongDaysNote(_ key: String) {
         prefs.longDaysClosed = Array((prefs.longDaysClosed.filter { $0 != key } + [key]).suffix(30))
     }
