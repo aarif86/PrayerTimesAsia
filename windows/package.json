@@ -1,7 +1,7 @@
 {
   "name": "prayer-times-asia-windows",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Prayer Times Asia for Windows: the web app in a small Tauri shell. See README.md.",
   "license": "AGPL-3.0-only",
   "scripts": {
