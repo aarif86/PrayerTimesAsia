@@ -2,11 +2,13 @@
   "cards": [
     "prayer",
     "buttons",
+    "tracker",
     "looks",
     "alerts",
     "qibla",
     "masjid",
     "travel",
+    "trips",
     "falak",
     "print",
     "yours"
@@ -22,6 +24,11 @@
     "buttons": [
       ["btn_alarm", "btn_menu", 1],
       ["btn_streak", "btn_streak", 0]
+    ],
+    "tracker": [
+      ["btn_streak", "tracker_1", 1],
+      ["tracker_month", "tracker_2", 0],
+      ["tracker_catch", "tracker_3", 1]
     ],
     "looks": [
       ["settings_tab", "looks_1", 1],
@@ -50,6 +57,11 @@
       ["musafir_switch", "travel_2", 1],
       ["musafir_line", "travel_3", 1],
       ["journey", "travel_4", 0]
+    ],
+    "trips": [
+      ["musafir_line", "travel_3", 1],
+      ["journey_flight", "trips_2", 1],
+      ["flight_form", "trips_3", 0]
     ],
     "falak": [
       ["falak_tab", "falak_1", 1],
@@ -142,7 +154,18 @@
     "alerts_4": "Pick Off, Notify or Alarm for each prayer",
     "alerts_5": "Ask for a reminder earlier, and a Fajr wake up alarm",
     "travel_5": "Tap Location",
-    "falak_3": "It can show the time now, too"
+    "falak_3": "It can show the time now, too",
+    "tracker_tab": "Tracker",
+    "tracker_title": "Your prayer tracker",
+    "tracker_body": "Tap the tick circle at the top to open your tracker. Each month shows as a grid, and your streak grows each day you pray all five. Forgot to tick? Log your prayers later. It is private and kept on this device, and you can turn it off in Settings.",
+    "tracker_1": "Tap the tick circle to open your tracker",
+    "tracker_2": "Each day shows how many prayers you ticked",
+    "tracker_3": "Forgot to tick? Log your prayers here",
+    "trips_tab": "Flights",
+    "trips_title": "Prayers on a flight",
+    "trips_body": "With Musafir mode on, My journeys keeps your trips. Tap Plan my flight prayers, pick where you land and your flight times, and see each prayer before you fly, in the air and after you land. It shows the Qibla on the plane too.",
+    "trips_2": "Tap Plan my flight prayers",
+    "trips_3": "Pick where you land and your flight times"
   },
   "ms": {
     "hello": "Assalamualaikum. Mari lihat sepintas lalu.",
@@ -219,7 +242,18 @@
     "alerts_4": "Pilih Mati, Makluman atau Penggera bagi setiap solat",
     "alerts_5": "Minta peringatan lebih awal, dan penggera bangun Subuh",
     "travel_5": "Ketik Lokasi",
-    "falak_3": "Ia juga boleh menunjukkan waktu sekarang"
+    "falak_3": "Ia juga boleh menunjukkan waktu sekarang",
+    "tracker_tab": "Penjejak",
+    "tracker_title": "Penjejak solat anda",
+    "tracker_body": "Ketik bulatan tanda betul di bahagian atas untuk membuka penjejak anda. Setiap bulan ditunjukkan sebagai grid, dan rekod berturut anda bertambah setiap hari anda solat kelima-lima waktu. Terlupa menanda? Catat solat anda kemudian. Ia peribadi dan disimpan pada peranti ini, dan anda boleh mematikannya dalam Tetapan.",
+    "tracker_1": "Ketik bulatan tanda betul untuk membuka penjejak anda",
+    "tracker_2": "Setiap hari menunjukkan berapa solat yang anda tanda",
+    "tracker_3": "Terlupa menanda? Catat solat anda di sini",
+    "trips_tab": "Penerbangan",
+    "trips_title": "Solat dalam penerbangan",
+    "trips_body": "Apabila Mod musafir dihidupkan, Perjalanan saya menyimpan perjalanan anda. Ketik Rancang solat penerbangan saya, pilih tempat anda mendarat dan waktu penerbangan anda, dan lihat setiap solat sebelum berlepas, di udara dan selepas mendarat. Ia juga menunjukkan Kiblat di dalam pesawat.",
+    "trips_2": "Ketik Rancang solat penerbangan saya",
+    "trips_3": "Pilih tempat anda mendarat dan waktu penerbangan anda"
   },
   "id": {
     "hello": "Assalamualaikum. Mari lihat sekilas.",
@@ -296,6 +330,17 @@
     "alerts_4": "Pilih Nonaktif, Beri tahu atau Alarm untuk tiap salat",
     "alerts_5": "Minta pengingat lebih awal, dan alarm bangun Subuh",
     "travel_5": "Ketuk Lokasi",
-    "falak_3": "Waktu sekarang juga bisa ditampilkan"
+    "falak_3": "Waktu sekarang juga bisa ditampilkan",
+    "tracker_tab": "Pencatat",
+    "tracker_title": "Pencatat salat Anda",
+    "tracker_body": "Ketuk lingkaran centang di bagian atas untuk membuka pencatat Anda. Setiap bulan tampil sebagai kisi, dan rangkaian beruntun Anda bertambah setiap hari Anda salat lima waktu. Lupa mencentang? Catat salat Anda nanti. Pencatat ini pribadi dan disimpan di perangkat ini, dan Anda bisa mematikannya di Pengaturan.",
+    "tracker_1": "Ketuk lingkaran centang untuk membuka pencatat Anda",
+    "tracker_2": "Setiap hari menunjukkan berapa salat yang Anda centang",
+    "tracker_3": "Lupa mencentang? Catat salat Anda di sini",
+    "trips_tab": "Penerbangan",
+    "trips_title": "Salat saat penerbangan",
+    "trips_body": "Saat Mode musafir menyala, Perjalanan saya menyimpan perjalanan Anda. Ketuk Rencanakan salat penerbangan saya, pilih tempat Anda mendarat dan jam penerbangan Anda, lalu lihat setiap salat sebelum berangkat, di udara dan setelah mendarat. Kiblat di pesawat juga ditampilkan.",
+    "trips_2": "Ketuk Rencanakan salat penerbangan saya",
+    "trips_3": "Pilih tempat Anda mendarat dan jam penerbangan Anda"
   }
 }
