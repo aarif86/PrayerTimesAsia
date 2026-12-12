@@ -17,7 +17,7 @@ describe('hadith around the app', () => {
   })
   it('alert line names the book only', () => {
     expect(hadithAlertLine('azan', 'en')).toBe('“When you hear the azan, say what the muazzin says.” al Bukhari')
-    expect(hadithAlertLine('monThu', 'ms')).toMatch(/” at Tirmizi$/)
+    expect(hadithAlertLine('monThu', 'ms')).toMatch(/” at Tirmizi, hasan$/)
   })
   it('is on by default and keeps what people closed', () => {
     const p = decodePreferences({})

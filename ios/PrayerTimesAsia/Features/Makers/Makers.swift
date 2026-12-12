@@ -93,6 +93,13 @@ struct MakersSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    // Opened from the Masjid tab's info button: say where the places come from first.
+                    if placement == "masjid" {
+                        Text(W("masjid.credit"))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("makers-masjid-credit")
+                    }
                     HadithView(id: .fixedTimes, tag: "Al Quran")
                     Text(W("makers.title")).font(Theme.display(26, .bold))
                     Text(W("makers.body"))
