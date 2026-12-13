@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">Opens {site} in your browser.</string>
     <string name="source_officialOpensZone" formatted="false">Opens {site} in your browser. Pick zone {zone} there.</string>
     <string name="source_officialOpensArea" formatted="false">Opens {site} in your browser. Pick {area} there.</string>
+    <string name="source_methodLink" formatted="false">Check it against the {name} website</string>
+    <string name="source_methodOpens" formatted="false">Opens {site} in your browser. The app works these times out with their method, so they can differ by a minute or two.</string>
+    <string name="source_methodOpensCity" formatted="false">Opens {site} in your browser. Pick your city there. The app works these times out with their method, so they can differ by a minute or two.</string>
     <string name="source_grade" formatted="false">Grade</string>
     <string name="source_gradeA" formatted="false">Official</string>
     <string name="source_gradeB" formatted="false">Masjid confirmed</string>

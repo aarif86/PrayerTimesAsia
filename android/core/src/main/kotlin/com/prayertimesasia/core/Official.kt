@@ -363,3 +363,32 @@ object Official {
         return null
     }
 }
+
+/**
+ * The pages of the authorities whose method the app uses where it has no
+ * official table. Each was read by hand Dec 2026. Iran, Jordan and Kuwait are
+ * left out: their pages would not load or show no times.
+ */
+data class AuthorityPage(val url: String, val name: String, val site: String, val pickCity: Boolean) {
+    companion object {
+        fun forCountry(code: String?): AuthorityPage? = code?.let { PAGES[it.uppercase()] }
+
+        private val PAGES = mapOf(
+        "SA" to AuthorityPage("https://ummulqura.org.sa/en/prayer-times", "Umm al-Qura Calendar", "ummulqura.org.sa", pickCity = true),
+        "AE" to AuthorityPage("https://www.awqaf.gov.ae/prayer-times", "UAE Awqaf", "awqaf.gov.ae", pickCity = true),
+        "QA" to AuthorityPage("https://www.islam.gov.qa/", "Qatar Awqaf", "islam.gov.qa", pickCity = false),
+        "EG" to AuthorityPage("https://www.esa.gov.eg/praytimes.aspx", "Egyptian Survey Authority", "esa.gov.eg", pickCity = true),
+        "TR" to AuthorityPage("https://namazvakitleri.diyanet.gov.tr/en-US", "Diyanet", "namazvakitleri.diyanet.gov.tr", pickCity = true),
+        "MA" to AuthorityPage("https://www.habous.gov.ma/", "Moroccan Ministry of Habous", "habous.gov.ma", pickCity = true),
+        "DZ" to AuthorityPage("https://marw.gov.dz/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D9%88%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9", "Algerian Ministry of Religious Affairs", "marw.gov.dz", pickCity = true),
+        "TN" to AuthorityPage("https://www.affaires-religieuses.tn/", "Tunisian Ministry of Religious Affairs", "affaires-religieuses.tn", pickCity = true),
+        "ZA" to AuthorityPage("https://mjc.org.za/salaah-times/", "Muslim Judicial Council", "mjc.org.za", pickCity = false),
+        "FR" to AuthorityPage("https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris", "Grande Mosquée de Paris", "grandemosqueedeparis.fr", pickCity = false),
+        "BA" to AuthorityPage("https://islamskazajednica.ba/vaktija", "Islamic Community of Bosnia", "islamskazajednica.ba", pickCity = true),
+        "RU" to AuthorityPage("https://dumrf.ru/", "DUM RF", "dumrf.ru", pickCity = false),
+        "KZ" to AuthorityPage("https://namaz.muftyat.kz/ru/", "QMDB", "namaz.muftyat.kz", pickCity = true),
+        "AL" to AuthorityPage("https://www.kmsh.al/al", "KMSH", "kmsh.al", pickCity = false),
+        "KG" to AuthorityPage("https://muftiyat.kg/ru/", "Muftiyat of Kyrgyzstan", "muftiyat.kg", pickCity = true),
+        )
+    }
+}

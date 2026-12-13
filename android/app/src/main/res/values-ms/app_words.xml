@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">Membuka {site} dalam pelayar anda.</string>
     <string name="source_officialOpensZone" formatted="false">Membuka {site} dalam pelayar anda. Pilih zon {zone} di sana.</string>
     <string name="source_officialOpensArea" formatted="false">Membuka {site} dalam pelayar anda. Pilih {area} di sana.</string>
+    <string name="source_methodLink" formatted="false">Semak dengan laman web {name}</string>
+    <string name="source_methodOpens" formatted="false">Membuka {site} dalam pelayar anda. Aplikasi ini mengira waktu ini dengan kaedah mereka, jadi ia mungkin berbeza seminit dua.</string>
+    <string name="source_methodOpensCity" formatted="false">Membuka {site} dalam pelayar anda. Pilih bandar anda di sana. Aplikasi ini mengira waktu ini dengan kaedah mereka, jadi ia mungkin berbeza seminit dua.</string>
     <string name="source_grade" formatted="false">Gred</string>
     <string name="source_gradeA" formatted="false">Rasmi</string>
     <string name="source_gradeB" formatted="false">Disahkan masjid</string>

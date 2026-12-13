@@ -12,7 +12,7 @@ import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../co
 import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
 import { mosqueMethod, type SourceGrade } from '../core/sources'
-import { officialPage, sourceLabel } from '../core/official'
+import { authorityPage, officialPage, sourceLabel } from '../core/official'
 import { isValidTimeZone, noonDaysAfter } from '../core/tz'
 import { nearestCities, searchCities } from '../services/cities'
 import { alertSupport } from '../services/notifications'
@@ -242,6 +242,14 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
     : page.area
       ? tr('source.officialOpensArea', { site: page.site, area: page.area })
       : tr('source.officialOpens', { site: page.site }))
+  // Where the app works the times out with a named authority's own method, link that authority to compare.
+  const methodPage = !page && day.grade === 'D' && s.profile.source === 'authority' && s.method.id === s.profile.methodID
+    ? authorityPage(s.profile.code) : null
+  const link = page
+    ? { url: page.url, title: tr('source.officialLink', { name: page.name }), note: opens }
+    : methodPage
+      ? { url: methodPage.url, title: tr('source.methodLink', { name: methodPage.name }), note: tr(methodPage.pickCity ? 'source.methodOpensCity' : 'source.methodOpens', { site: methodPage.site }) }
+      : null
   return (
     <Sheet title={tr('source.title')} full>
       <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('source.where')}</h3>
@@ -258,12 +266,12 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
             {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>
         </div>
-        {page && (
-          <a class="item" href={page.url} target="_blank" rel="noopener noreferrer" style={{ alignItems: 'flex-start' }}>
+        {link && (
+          <a class="item" href={link.url} target="_blank" rel="noopener noreferrer" style={{ alignItems: 'flex-start' }}>
             <Globe size={22} style={{ color: 'var(--accent)', flex: 'none', marginTop: '2px' }} aria-hidden="true" />
             <div>
-              <div class="label accent" style={{ fontWeight: 600 }}>{tr('source.officialLink', { name: page.name })}</div>
-              <div class="footnote secondary" style={{ marginTop: '2px' }}>{opens}</div>
+              <div class="label accent" style={{ fontWeight: 600 }}>{link.title}</div>
+              <div class="footnote secondary" style={{ marginTop: '2px' }}>{link.note}</div>
             </div>
           </a>
         )}

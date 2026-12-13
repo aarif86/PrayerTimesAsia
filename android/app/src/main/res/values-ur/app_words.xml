@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔</string>
     <string name="source_officialOpensZone" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ وہاں زون {zone} منتخب کریں۔</string>
     <string name="source_officialOpensArea" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ وہاں {area} منتخب کریں۔</string>
+    <string name="source_methodLink" formatted="false">{name} کی ویب سائٹ سے موازنہ کریں</string>
+    <string name="source_methodOpens" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ ایپ یہ اوقات ان کے طریقے سے نکالتی ہے، اس لیے ایک دو منٹ کا فرق ہو سکتا ہے۔</string>
+    <string name="source_methodOpensCity" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ وہاں اپنا شہر منتخب کریں۔ ایپ یہ اوقات ان کے طریقے سے نکالتی ہے، اس لیے ایک دو منٹ کا فرق ہو سکتا ہے۔</string>
     <string name="source_grade" formatted="false">درجہ</string>
     <string name="source_gradeA" formatted="false">سرکاری</string>
     <string name="source_gradeB" formatted="false">مسجد سے تصدیق شدہ</string>

@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">{site} sitesini tarayıcınızda açar.</string>
     <string name="source_officialOpensZone" formatted="false">{site} sitesini tarayıcınızda açar. Orada {zone} bölgesini seçin.</string>
     <string name="source_officialOpensArea" formatted="false">{site} sitesini tarayıcınızda açar. Orada {area} seçin.</string>
+    <string name="source_methodLink" formatted="false">{name} web sitesiyle karşılaştırın</string>
+    <string name="source_methodOpens" formatted="false">{site} sitesini tarayıcınızda açar. Uygulama bu vakitleri onların yöntemiyle hesaplar, bu yüzden bir iki dakika fark olabilir.</string>
+    <string name="source_methodOpensCity" formatted="false">{site} sitesini tarayıcınızda açar. Orada şehrinizi seçin. Uygulama bu vakitleri onların yöntemiyle hesaplar, bu yüzden bir iki dakika fark olabilir.</string>
     <string name="source_grade" formatted="false">Derece</string>
     <string name="source_gradeA" formatted="false">Resmî</string>
     <string name="source_gradeB" formatted="false">Cami onaylı</string>

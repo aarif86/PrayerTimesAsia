@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">আপনার ব্রাউজারে {site} খোলে।</string>
     <string name="source_officialOpensZone" formatted="false">আপনার ব্রাউজারে {site} খোলে। সেখানে জোন {zone} বেছে নিন।</string>
     <string name="source_officialOpensArea" formatted="false">আপনার ব্রাউজারে {site} খোলে। সেখানে {area} বেছে নিন।</string>
+    <string name="source_methodLink" formatted="false">{name} ওয়েবসাইটের সাথে মিলিয়ে দেখুন</string>
+    <string name="source_methodOpens" formatted="false">আপনার ব্রাউজারে {site} খোলে। অ্যাপটি তাদের পদ্ধতিতে এই সময় হিসাব করে, তাই এক বা দুই মিনিট পার্থক্য হতে পারে।</string>
+    <string name="source_methodOpensCity" formatted="false">আপনার ব্রাউজারে {site} খোলে। সেখানে আপনার শহর বেছে নিন। অ্যাপটি তাদের পদ্ধতিতে এই সময় হিসাব করে, তাই এক বা দুই মিনিট পার্থক্য হতে পারে।</string>
     <string name="source_grade" formatted="false">মান</string>
     <string name="source_gradeA" formatted="false">দাপ্তরিক</string>
     <string name="source_gradeB" formatted="false">মসজিদ দ্বারা নিশ্চিত</string>

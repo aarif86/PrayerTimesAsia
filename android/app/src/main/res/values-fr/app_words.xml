@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">Ouvre {site} dans votre navigateur.</string>
     <string name="source_officialOpensZone" formatted="false">Ouvre {site} dans votre navigateur. Choisissez la zone {zone} sur le site.</string>
     <string name="source_officialOpensArea" formatted="false">Ouvre {site} dans votre navigateur. Choisissez {area} sur le site.</string>
+    <string name="source_methodLink" formatted="false">Comparer avec le site de {name}</string>
+    <string name="source_methodOpens" formatted="false">Ouvre {site} dans votre navigateur. L\'app calcule ces horaires avec leur méthode, ils peuvent donc différer d\'une minute ou deux.</string>
+    <string name="source_methodOpensCity" formatted="false">Ouvre {site} dans votre navigateur. Choisissez votre ville sur le site. L\'app calcule ces horaires avec leur méthode, ils peuvent donc différer d\'une minute ou deux.</string>
     <string name="source_grade" formatted="false">Niveau</string>
     <string name="source_gradeA" formatted="false">Officiel</string>
     <string name="source_gradeB" formatted="false">Confirmé par une mosquée</string>

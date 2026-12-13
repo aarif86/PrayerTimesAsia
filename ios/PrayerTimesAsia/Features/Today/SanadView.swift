@@ -110,18 +110,18 @@ struct SanadSheet: View {
                         }
                     }
                     .padding(.vertical, 4)
-                    if let page = officialPage {
+                    if let link = sourceLink {
                         // Opens in Safari, so the authority's page is never inside our app.
-                        Link(destination: page.url) {
+                        Link(destination: link.url) {
                             HStack(alignment: .top, spacing: 12) {
                                 Image(systemName: "globe")
                                     .font(.title3)
                                     .frame(width: 32)
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(W("source.officialLink", ["name": page.name]))
+                                    Text(link.title)
                                         .font(.subheadline.weight(.semibold))
-                                    Text(page.opensLine).font(.footnote).foregroundStyle(.secondary)
+                                    Text(link.note).font(.footnote).foregroundStyle(.secondary)
                                 }
                             }
                             .padding(.vertical, 2)
@@ -199,6 +199,18 @@ struct SanadSheet: View {
         guard day.grade == .official, let source = model.officialSource,
               day.officialSource == source.label else { return nil }
         return source.page
+    }
+
+    /// The official table's page, or, where the app works the times out with a
+    /// named authority's own method, that authority's page to compare against.
+    private var sourceLink: (url: URL, title: String, note: String)? {
+        if let page = officialPage {
+            return (page.url, W("source.officialLink", ["name": page.name]), page.opensLine)
+        }
+        let profile = model.profile
+        guard day.grade == .calculated, profile.source == .authority, model.method.id == profile.methodID,
+              let page = AuthorityPage.forCountry(profile.code) else { return nil }
+        return (page.url, W("source.methodLink", ["name": page.name]), page.opensLine)
     }
 
     private var detail: String {

@@ -640,6 +640,9 @@
     <string name="source_officialOpens" formatted="false">يفتح {site} في متصفحك.</string>
     <string name="source_officialOpensZone" formatted="false">يفتح {site} في متصفحك. اختر المنطقة {zone} هناك.</string>
     <string name="source_officialOpensArea" formatted="false">يفتح {site} في متصفحك. اختر {area} هناك.</string>
+    <string name="source_methodLink" formatted="false">قارنه بموقع {name}</string>
+    <string name="source_methodOpens" formatted="false">يفتح {site} في متصفحك. يحسب التطبيق هذه الأوقات بطريقتهم، لذا قد تختلف بدقيقة أو دقيقتين.</string>
+    <string name="source_methodOpensCity" formatted="false">يفتح {site} في متصفحك. اختر مدينتك هناك. يحسب التطبيق هذه الأوقات بطريقتهم، لذا قد تختلف بدقيقة أو دقيقتين.</string>
     <string name="source_grade" formatted="false">الدرجة</string>
     <string name="source_gradeA" formatted="false">رسمي</string>
     <string name="source_gradeB" formatted="false">مؤكد من مسجد</string>
