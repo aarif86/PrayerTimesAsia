@@ -229,7 +229,7 @@ fun NowPill(state: AppState) {
     val hideLabel = tr(R.string.nowLine_hide)
     fun goToPrayer() { state.update { it.copy(nowLineTipSeen = true) }; state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
     fun hide() { state.update { it.copy(nowLineTipSeen = true, showNowPill = false) } }
-    Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
             NowLineChip(
                 line,

@@ -3,9 +3,6 @@ package com.prayertimesasia.app.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -89,13 +86,11 @@ fun LookButton(text: String, icon: ImageVector?, modifier: Modifier = Modifier, 
     val shape = RoundedCornerShape(look.c.radius + 8.dp)
     Row(
         modifier.fillMaxWidth().heightIn(min = if (big) 60.dp else 54.dp).clip(shape).background(look.c.button, shape)
-            .clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick)
-            // The button carries its own words, so it still reads right when only its edge is on screen.
-            .semantics { contentDescription = text }.padding(horizontal = 20.dp, vertical = 10.dp),
+            .clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(20.dp), tint = look.c.onButton)
-        Text(text, style = lookText(if (big) 23.sp else 17.sp, FontWeight.Bold), color = look.c.onButton, modifier = Modifier.clearAndSetSemantics {})
+        Text(text, style = lookText(if (big) 23.sp else 17.sp, FontWeight.Bold), color = look.c.onButton)
     }
 }
