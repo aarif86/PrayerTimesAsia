@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VerifiedUser
@@ -191,6 +192,8 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
         SourceGrade.MASJID, SourceGrade.COMMUNITY -> r.nearbyMosque?.method?.note ?: day.grade.explanation
         else -> r.sourceSummary
     }
+    // Only when today's times really are the authority's table, not a masjid's.
+    val page = r.officialSource?.takeIf { day.grade == SourceGrade.OFFICIAL && day.officialSource == it.label }?.page
     LazyColumn(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter)) {
         item {
             Text(tr(R.string.source_title), style = Txt.headline, color = Palette.primary, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))
@@ -206,6 +209,20 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
                     Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
                     if (r.selangorNotice(day.time(Prayer.DHUHR))) {
                         Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)
+                    }
+                }
+            }
+            if (page != null) {
+                val opens = page.zone?.let { tr(R.string.source_officialOpensZone, "site" to page.site, "zone" to it) }
+                    ?: page.area?.let { tr(R.string.source_officialOpensArea, "site" to page.site, "area" to it) }
+                    ?: tr(R.string.source_officialOpens, "site" to page.site)
+                // Opens in the phone's browser, so the authority's page is never inside our app.
+                Row(Modifier.fillMaxWidth().padding(top = 12.dp).clickable { runCatching { uri.openUri(page.url) } },
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(Icons.Filled.Language, null, Modifier.size(28.dp), tint = Palette.accent)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(tr(R.string.source_officialLink, "name" to page.name), style = Txt.subheadlineSemibold, color = Palette.accentText)
+                        Text(opens, style = Txt.footnote, color = Palette.secondary)
                     }
                 }
             }

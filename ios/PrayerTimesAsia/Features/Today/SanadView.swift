@@ -110,6 +110,23 @@ struct SanadSheet: View {
                         }
                     }
                     .padding(.vertical, 4)
+                    if let page = officialPage {
+                        // Opens in Safari, so the authority's page is never inside our app.
+                        Link(destination: page.url) {
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: "globe")
+                                    .font(.title3)
+                                    .frame(width: 32)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(W("source.officialLink", ["name": page.name]))
+                                        .font(.subheadline.weight(.semibold))
+                                    Text(page.opensLine).font(.footnote).foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
                 } header: {
                     Text(W("source.where"))
                 }
@@ -175,6 +192,13 @@ struct SanadSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(W("common.done")) { dismiss() } } }
         }
+    }
+
+    /// Only when today's times really are the authority's table, not a masjid's.
+    private var officialPage: OfficialTimetables.Source.Page? {
+        guard day.grade == .official, let source = model.officialSource,
+              day.officialSource == source.label else { return nil }
+        return source.page
     }
 
     private var detail: String {

@@ -40,6 +40,22 @@ export function sourceAuthority(s: OfficialSource): string {
   return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? 'JAKIM' : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : s.kind === 'fianz' ? 'FIANZ' : 'Kemenag'
 }
 
+/** The authority's own public timetable page, checked by hand Dec 2026.
+ *  Zone or area is what the reader picks on that page, since none of them
+ *  take it in the address. */
+export interface OfficialPage { url: string; name: string; site: string; zone?: string; area?: string }
+
+export function officialPage(s: OfficialSource): OfficialPage {
+  switch (s.kind) {
+    case 'muis': return { url: 'https://www.muis.gov.sg/resources/islamic-calendar/', name: 'MUIS', site: 'muis.gov.sg' }
+    case 'jakim': return { url: 'https://www.e-solat.gov.my/index.php?siteId=24&pageId=24', name: 'JAKIM e-Solat', site: 'e-solat.gov.my', zone: s.zone }
+    case 'kemenag': return { url: 'https://bimasislam.kemenag.go.id/', name: 'Bimas Islam', site: 'bimasislam.kemenag.go.id', area: s.regency }
+    case 'london': return { url: 'https://www.londonprayertimes.com/', name: 'London Prayer Times', site: 'londonprayertimes.com' }
+    case 'brunei': return { url: 'https://www.mufti.gov.bn/', name: 'Brunei State Mufti', site: 'mufti.gov.bn' }
+    case 'fianz': return { url: 'https://fianz.com/prayer-times/', name: 'FIANZ', site: 'fianz.com', area: s.city }
+  }
+}
+
 export const FEEDS_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/'
 
 /** The app's own .ics feed for this source, built from the official table. */

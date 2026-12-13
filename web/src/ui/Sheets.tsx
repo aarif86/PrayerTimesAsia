@@ -12,6 +12,7 @@ import { isInAsia, isNear, placeProfile, placeSubtitle, type Place } from '../co
 import { OBLIGATORY } from '../core/prayer'
 import { flag, profileFor, timeZoneForPlace } from '../core/regions'
 import { mosqueMethod, type SourceGrade } from '../core/sources'
+import { officialPage, sourceLabel } from '../core/official'
 import { isValidTimeZone, noonDaysAfter } from '../core/tz'
 import { nearestCities, searchCities } from '../services/cities'
 import { alertSupport } from '../services/notifications'
@@ -233,6 +234,14 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
   }
   const alternates = OBLIGATORY.filter((p) => day.alternate[p] != null)
   const jamaah = OBLIGATORY.filter((p) => day.jamaah[p] != null)
+  // Only when today's times really are the authority's table, not a masjid's.
+  const official = s.officialSource
+  const page = day.grade === 'A' && official && day.officialSource === sourceLabel(official) ? officialPage(official) : null
+  const opens = page && (page.zone
+    ? tr('source.officialOpensZone', { site: page.site, zone: page.zone })
+    : page.area
+      ? tr('source.officialOpensArea', { site: page.site, area: page.area })
+      : tr('source.officialOpens', { site: page.site }))
   return (
     <Sheet title={tr('source.title')} full>
       <h3 class="group-title" style={{ fontSize: '15px' }}>{tr('source.where')}</h3>
@@ -249,6 +258,15 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
             {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>
         </div>
+        {page && (
+          <a class="item" href={page.url} target="_blank" rel="noopener noreferrer" style={{ alignItems: 'flex-start' }}>
+            <Globe size={22} style={{ color: 'var(--accent)', flex: 'none', marginTop: '2px' }} aria-hidden="true" />
+            <div>
+              <div class="label accent" style={{ fontWeight: 600 }}>{tr('source.officialLink', { name: page.name })}</div>
+              <div class="footnote secondary" style={{ marginTop: '2px' }}>{opens}</div>
+            </div>
+          </a>
+        )}
       </div>
       {day.alternateSource && alternates.length > 0 && (
         <>

@@ -636,6 +636,10 @@
     <string name="places_yesHome" formatted="false">Oui, c\'est mon domicile</string>
     <string name="source_title" formatted="false">Source</string>
     <string name="source_where" formatted="false">D\'où viennent les horaires du jour</string>
+    <string name="source_officialLink" formatted="false">Voir sur le site de {name}</string>
+    <string name="source_officialOpens" formatted="false">Ouvre {site} dans votre navigateur.</string>
+    <string name="source_officialOpensZone" formatted="false">Ouvre {site} dans votre navigateur. Choisissez la zone {zone} sur le site.</string>
+    <string name="source_officialOpensArea" formatted="false">Ouvre {site} dans votre navigateur. Choisissez {area} sur le site.</string>
     <string name="source_grade" formatted="false">Niveau</string>
     <string name="source_gradeA" formatted="false">Officiel</string>
     <string name="source_gradeB" formatted="false">Confirmé par une mosquée</string>

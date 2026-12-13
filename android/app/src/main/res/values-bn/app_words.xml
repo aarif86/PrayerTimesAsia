@@ -636,6 +636,10 @@
     <string name="places_yesHome" formatted="false">হ্যাঁ, এটাই বাড়ি</string>
     <string name="source_title" formatted="false">উৎস</string>
     <string name="source_where" formatted="false">আজকের সময় কোথা থেকে আসে</string>
+    <string name="source_officialLink" formatted="false">{name} ওয়েবসাইটে দেখুন</string>
+    <string name="source_officialOpens" formatted="false">আপনার ব্রাউজারে {site} খোলে।</string>
+    <string name="source_officialOpensZone" formatted="false">আপনার ব্রাউজারে {site} খোলে। সেখানে জোন {zone} বেছে নিন।</string>
+    <string name="source_officialOpensArea" formatted="false">আপনার ব্রাউজারে {site} খোলে। সেখানে {area} বেছে নিন।</string>
     <string name="source_grade" formatted="false">মান</string>
     <string name="source_gradeA" formatted="false">দাপ্তরিক</string>
     <string name="source_gradeB" formatted="false">মসজিদ দ্বারা নিশ্চিত</string>

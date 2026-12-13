@@ -636,6 +636,10 @@
     <string name="places_yesHome" formatted="false">ہاں، یہی گھر ہے</string>
     <string name="source_title" formatted="false">ماخذ</string>
     <string name="source_where" formatted="false">آج کے اوقات کہاں سے آئے</string>
+    <string name="source_officialLink" formatted="false">{name} کی ویب سائٹ پر دیکھیں</string>
+    <string name="source_officialOpens" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔</string>
+    <string name="source_officialOpensZone" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ وہاں زون {zone} منتخب کریں۔</string>
+    <string name="source_officialOpensArea" formatted="false">آپ کے براؤزر میں {site} کھولتا ہے۔ وہاں {area} منتخب کریں۔</string>
     <string name="source_grade" formatted="false">درجہ</string>
     <string name="source_gradeA" formatted="false">سرکاری</string>
     <string name="source_gradeB" formatted="false">مسجد سے تصدیق شدہ</string>

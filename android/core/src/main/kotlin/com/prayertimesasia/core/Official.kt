@@ -60,6 +60,23 @@ sealed class OfficialSource {
             is Fianz -> "FIANZ"
         }
 
+    /**
+     * The authority's own public timetable page, checked by hand Dec 2026.
+     * Zone or area is what the reader picks on that page, since none of them
+     * take it in the address.
+     */
+    data class Page(val url: String, val name: String, val site: String, val zone: String? = null, val area: String? = null)
+
+    val page: Page
+        get() = when (this) {
+            Muis -> Page("https://www.muis.gov.sg/resources/islamic-calendar/", "MUIS", "muis.gov.sg")
+            is Jakim -> Page("https://www.e-solat.gov.my/index.php?siteId=24&pageId=24", "JAKIM e-Solat", "e-solat.gov.my", zone = zone)
+            is Kemenag -> Page("https://bimasislam.kemenag.go.id/", "Bimas Islam", "bimasislam.kemenag.go.id", area = regency)
+            London -> Page("https://www.londonprayertimes.com/", "London Prayer Times", "londonprayertimes.com")
+            is Brunei -> Page("https://www.mufti.gov.bn/", "Brunei State Mufti", "mufti.gov.bn")
+            is Fianz -> Page("https://fianz.com/prayer-times/", "FIANZ", "fianz.com", area = city)
+        }
+
     /** Subscribable calendar feed built by the iOS repo's feeds workflow from the same official table. */
     val calendarFeed: String?
         get() {

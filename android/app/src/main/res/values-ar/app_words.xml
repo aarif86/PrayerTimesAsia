@@ -636,6 +636,10 @@
     <string name="places_yesHome" formatted="false">نعم، هذا بيتي</string>
     <string name="source_title" formatted="false">المصدر</string>
     <string name="source_where" formatted="false">من أين تأتي أوقات اليوم</string>
+    <string name="source_officialLink" formatted="false">اعرضه على موقع {name}</string>
+    <string name="source_officialOpens" formatted="false">يفتح {site} في متصفحك.</string>
+    <string name="source_officialOpensZone" formatted="false">يفتح {site} في متصفحك. اختر المنطقة {zone} هناك.</string>
+    <string name="source_officialOpensArea" formatted="false">يفتح {site} في متصفحك. اختر {area} هناك.</string>
     <string name="source_grade" formatted="false">الدرجة</string>
     <string name="source_gradeA" formatted="false">رسمي</string>
     <string name="source_gradeB" formatted="false">مؤكد من مسجد</string>

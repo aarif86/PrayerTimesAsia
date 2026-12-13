@@ -636,6 +636,10 @@
     <string name="places_yesHome" formatted="false">Evet, evim burası</string>
     <string name="source_title" formatted="false">Kaynak</string>
     <string name="source_where" formatted="false">Bugünün vakitleri nereden geliyor</string>
+    <string name="source_officialLink" formatted="false">{name} web sitesinde görün</string>
+    <string name="source_officialOpens" formatted="false">{site} sitesini tarayıcınızda açar.</string>
+    <string name="source_officialOpensZone" formatted="false">{site} sitesini tarayıcınızda açar. Orada {zone} bölgesini seçin.</string>
+    <string name="source_officialOpensArea" formatted="false">{site} sitesini tarayıcınızda açar. Orada {area} seçin.</string>
     <string name="source_grade" formatted="false">Derece</string>
     <string name="source_gradeA" formatted="false">Resmî</string>
     <string name="source_gradeB" formatted="false">Cami onaylı</string>

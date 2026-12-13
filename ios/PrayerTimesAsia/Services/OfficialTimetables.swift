@@ -46,6 +46,41 @@ final class OfficialTimetables {
             }
         }
 
+        /// The authority's own public timetable page, checked by hand Dec 2026.
+        /// Zone or area is what the reader picks on that page, since none of
+        /// them take it in the address.
+        struct Page: Equatable, Sendable {
+            let url: URL
+            let name: String
+            let site: String
+            var zone: String?
+            var area: String?
+
+            /// "Opens muis.gov.sg in your browser.", with the zone or area to pick.
+            var opensLine: String {
+                if let zone { return W("source.officialOpensZone", ["site": site, "zone": zone]) }
+                if let area { return W("source.officialOpensArea", ["site": site, "area": area]) }
+                return W("source.officialOpens", ["site": site])
+            }
+        }
+
+        var page: Page {
+            switch self {
+            case .muis:
+                Page(url: URL(string: "https://www.muis.gov.sg/resources/islamic-calendar/")!, name: "MUIS", site: "muis.gov.sg")
+            case .jakim(let zone):
+                Page(url: URL(string: "https://www.e-solat.gov.my/index.php?siteId=24&pageId=24")!, name: "JAKIM e-Solat", site: "e-solat.gov.my", zone: zone)
+            case .kemenag(let regency):
+                Page(url: URL(string: "https://bimasislam.kemenag.go.id/")!, name: "Bimas Islam", site: "bimasislam.kemenag.go.id", area: regency)
+            case .london:
+                Page(url: URL(string: "https://www.londonprayertimes.com/")!, name: "London Prayer Times", site: "londonprayertimes.com")
+            case .brunei:
+                Page(url: URL(string: "https://www.mufti.gov.bn/")!, name: "Brunei State Mufti", site: "mufti.gov.bn")
+            case .fianz(let city):
+                Page(url: URL(string: "https://fianz.com/prayer-times/")!, name: "FIANZ", site: "fianz.com", area: city)
+            }
+        }
+
         /// Subscribable calendar feed built by .github/workflows/feeds.yml
         /// from the same official table (brief v03 §7.3).
         var calendarFeed: URL? {
