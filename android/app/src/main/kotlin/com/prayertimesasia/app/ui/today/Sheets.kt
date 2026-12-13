@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VerifiedUser
@@ -63,6 +64,7 @@ import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.app.ui.theme.tint
 import com.prayertimesasia.core.AsrSchool
+import com.prayertimesasia.core.AuthorityPage
 import com.prayertimesasia.core.CalendarAnnouncement
 import com.prayertimesasia.core.CalendarSanad
 import com.prayertimesasia.core.Nudge
@@ -71,6 +73,7 @@ import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.PrayerDay
 import com.prayertimesasia.core.Resolver
 import com.prayertimesasia.core.TimeKind
+import com.prayertimesasia.core.TimesSource
 import com.prayertimesasia.core.SourceGrade
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -191,6 +194,11 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
         SourceGrade.MASJID, SourceGrade.COMMUNITY -> r.nearbyMosque?.method?.note ?: day.grade.explanation
         else -> r.sourceSummary
     }
+    // Only when today's times really are the authority's table, not a masjid's.
+    val page = r.officialSource?.takeIf { day.grade == SourceGrade.OFFICIAL && day.officialSource == it.label }?.page
+    // Where the app works the times out with a named authority's own method, link that authority to compare.
+    val methodPage = if (page == null && day.grade == SourceGrade.CALCULATED && r.profile.source == TimesSource.AUTHORITY &&
+        r.method.id == r.profile.methodId) AuthorityPage.forCountry(r.profile.code) else null
     LazyColumn(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter)) {
         item {
             Text(tr(R.string.source_title), style = Txt.headline, color = Palette.primary, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))
@@ -206,6 +214,26 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
                     Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
                     if (r.selangorNotice(day.time(Prayer.DHUHR))) {
                         Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)
+                    }
+                }
+            }
+            val link: Triple<String, String, String>? = if (page != null) {
+                val opens = page.zone?.let { tr(R.string.source_officialOpensZone, "site" to page.site, "zone" to it) }
+                    ?: page.area?.let { tr(R.string.source_officialOpensArea, "site" to page.site, "area" to it) }
+                    ?: tr(R.string.source_officialOpens, "site" to page.site)
+                Triple(page.url, tr(R.string.source_officialLink, "name" to page.name), opens)
+            } else methodPage?.let {
+                Triple(it.url, tr(R.string.source_methodLink, "name" to it.name),
+                    tr(if (it.pickCity) R.string.source_methodOpensCity else R.string.source_methodOpens, "site" to it.site))
+            }
+            if (link != null) {
+                // Opens in the phone's browser, so the authority's page is never inside our app.
+                Row(Modifier.fillMaxWidth().padding(top = 12.dp).clickable { runCatching { uri.openUri(link.first) } },
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(Icons.Filled.Language, null, Modifier.size(28.dp), tint = Palette.accent)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(link.second, style = Txt.subheadlineSemibold, color = Palette.accentText)
+                        Text(link.third, style = Txt.footnote, color = Palette.secondary)
                     }
                 }
             }

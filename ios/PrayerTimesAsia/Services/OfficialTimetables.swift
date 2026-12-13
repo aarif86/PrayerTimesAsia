@@ -46,6 +46,41 @@ final class OfficialTimetables {
             }
         }
 
+        /// The authority's own public timetable page, checked by hand Dec 2026.
+        /// Zone or area is what the reader picks on that page, since none of
+        /// them take it in the address.
+        struct Page: Equatable, Sendable {
+            let url: URL
+            let name: String
+            let site: String
+            var zone: String?
+            var area: String?
+
+            /// "Opens muis.gov.sg in your browser.", with the zone or area to pick.
+            var opensLine: String {
+                if let zone { return W("source.officialOpensZone", ["site": site, "zone": zone]) }
+                if let area { return W("source.officialOpensArea", ["site": site, "area": area]) }
+                return W("source.officialOpens", ["site": site])
+            }
+        }
+
+        var page: Page {
+            switch self {
+            case .muis:
+                Page(url: URL(string: "https://www.muis.gov.sg/resources/islamic-calendar/")!, name: "MUIS", site: "muis.gov.sg")
+            case .jakim(let zone):
+                Page(url: URL(string: "https://www.e-solat.gov.my/index.php?siteId=24&pageId=24")!, name: "JAKIM e-Solat", site: "e-solat.gov.my", zone: zone)
+            case .kemenag(let regency):
+                Page(url: URL(string: "https://bimasislam.kemenag.go.id/")!, name: "Bimas Islam", site: "bimasislam.kemenag.go.id", area: regency)
+            case .london:
+                Page(url: URL(string: "https://www.londonprayertimes.com/")!, name: "London Prayer Times", site: "londonprayertimes.com")
+            case .brunei:
+                Page(url: URL(string: "https://www.mufti.gov.bn/")!, name: "Brunei State Mufti", site: "mufti.gov.bn")
+            case .fianz(let city):
+                Page(url: URL(string: "https://fianz.com/prayer-times/")!, name: "FIANZ", site: "fianz.com", area: city)
+            }
+        }
+
         /// Subscribable calendar feed built by .github/workflows/feeds.yml
         /// from the same official table (brief v03 §7.3).
         var calendarFeed: URL? {
@@ -462,4 +497,40 @@ final class OfficialTimetables {
             try? data.write(to: directory.appendingPathComponent("\(key).json"), options: .atomic)
         }
     }
+}
+
+/// The pages of the authorities whose method the app uses where it has no
+/// official table. Each was read by hand Dec 2026. Iran, Jordan and Kuwait are
+/// left out: their pages would not load or show no times.
+struct AuthorityPage: Equatable, Sendable {
+    let url: URL
+    let name: String
+    let site: String
+    let pickCity: Bool
+
+    var opensLine: String {
+        W(pickCity ? "source.methodOpensCity" : "source.methodOpens", ["site": site])
+    }
+
+    static func forCountry(_ code: String?) -> AuthorityPage? {
+        code.flatMap { pages[$0.uppercased()] }
+    }
+
+    private static let pages: [String: AuthorityPage] = [
+        "SA": AuthorityPage(url: URL(string: "https://ummulqura.org.sa/en/prayer-times")!, name: "Umm al-Qura Calendar", site: "ummulqura.org.sa", pickCity: true),
+        "AE": AuthorityPage(url: URL(string: "https://www.awqaf.gov.ae/prayer-times")!, name: "UAE Awqaf", site: "awqaf.gov.ae", pickCity: true),
+        "QA": AuthorityPage(url: URL(string: "https://www.islam.gov.qa/")!, name: "Qatar Awqaf", site: "islam.gov.qa", pickCity: false),
+        "EG": AuthorityPage(url: URL(string: "https://www.esa.gov.eg/praytimes.aspx")!, name: "Egyptian Survey Authority", site: "esa.gov.eg", pickCity: true),
+        "TR": AuthorityPage(url: URL(string: "https://namazvakitleri.diyanet.gov.tr/en-US")!, name: "Diyanet", site: "namazvakitleri.diyanet.gov.tr", pickCity: true),
+        "MA": AuthorityPage(url: URL(string: "https://www.habous.gov.ma/")!, name: "Moroccan Ministry of Habous", site: "habous.gov.ma", pickCity: true),
+        "DZ": AuthorityPage(url: URL(string: "https://marw.gov.dz/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D9%88%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9")!, name: "Algerian Ministry of Religious Affairs", site: "marw.gov.dz", pickCity: true),
+        "TN": AuthorityPage(url: URL(string: "https://www.affaires-religieuses.tn/")!, name: "Tunisian Ministry of Religious Affairs", site: "affaires-religieuses.tn", pickCity: true),
+        "ZA": AuthorityPage(url: URL(string: "https://mjc.org.za/salaah-times/")!, name: "Muslim Judicial Council", site: "mjc.org.za", pickCity: false),
+        "FR": AuthorityPage(url: URL(string: "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris")!, name: "Grande Mosquée de Paris", site: "grandemosqueedeparis.fr", pickCity: false),
+        "BA": AuthorityPage(url: URL(string: "https://islamskazajednica.ba/vaktija")!, name: "Islamic Community of Bosnia", site: "islamskazajednica.ba", pickCity: true),
+        "RU": AuthorityPage(url: URL(string: "https://dumrf.ru/")!, name: "DUM RF", site: "dumrf.ru", pickCity: false),
+        "KZ": AuthorityPage(url: URL(string: "https://namaz.muftyat.kz/ru/")!, name: "QMDB", site: "namaz.muftyat.kz", pickCity: true),
+        "AL": AuthorityPage(url: URL(string: "https://www.kmsh.al/al")!, name: "KMSH", site: "kmsh.al", pickCity: false),
+        "KG": AuthorityPage(url: URL(string: "https://muftiyat.kg/ru/")!, name: "Muftiyat of Kyrgyzstan", site: "muftiyat.kg", pickCity: true),
+    ]
 }

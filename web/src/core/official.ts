@@ -40,6 +40,49 @@ export function sourceAuthority(s: OfficialSource): string {
   return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? 'JAKIM' : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : s.kind === 'fianz' ? 'FIANZ' : 'Kemenag'
 }
 
+/** The authority's own public timetable page, checked by hand Dec 2026.
+ *  Zone or area is what the reader picks on that page, since none of them
+ *  take it in the address. */
+export interface OfficialPage { url: string; name: string; site: string; zone?: string; area?: string }
+
+export function officialPage(s: OfficialSource): OfficialPage {
+  switch (s.kind) {
+    case 'muis': return { url: 'https://www.muis.gov.sg/resources/islamic-calendar/', name: 'MUIS', site: 'muis.gov.sg' }
+    case 'jakim': return { url: 'https://www.e-solat.gov.my/index.php?siteId=24&pageId=24', name: 'JAKIM e-Solat', site: 'e-solat.gov.my', zone: s.zone }
+    case 'kemenag': return { url: 'https://bimasislam.kemenag.go.id/', name: 'Bimas Islam', site: 'bimasislam.kemenag.go.id', area: s.regency }
+    case 'london': return { url: 'https://www.londonprayertimes.com/', name: 'London Prayer Times', site: 'londonprayertimes.com' }
+    case 'brunei': return { url: 'https://www.mufti.gov.bn/', name: 'Brunei State Mufti', site: 'mufti.gov.bn' }
+    case 'fianz': return { url: 'https://fianz.com/prayer-times/', name: 'FIANZ', site: 'fianz.com', area: s.city }
+  }
+}
+
+/** The pages of the authorities whose method the app uses where it has no
+ * official table. Each was read by hand Dec 2026. Iran, Jordan and Kuwait are
+ * left out: their pages would not load or show no times. */
+export interface AuthorityPage { url: string; name: string; site: string; pickCity: boolean }
+
+const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
+  SA: { url: 'https://ummulqura.org.sa/en/prayer-times', name: 'Umm al-Qura Calendar', site: 'ummulqura.org.sa', pickCity: true },
+  AE: { url: 'https://www.awqaf.gov.ae/prayer-times', name: 'UAE Awqaf', site: 'awqaf.gov.ae', pickCity: true },
+  QA: { url: 'https://www.islam.gov.qa/', name: 'Qatar Awqaf', site: 'islam.gov.qa', pickCity: false },
+  EG: { url: 'https://www.esa.gov.eg/praytimes.aspx', name: 'Egyptian Survey Authority', site: 'esa.gov.eg', pickCity: true },
+  TR: { url: 'https://namazvakitleri.diyanet.gov.tr/en-US', name: 'Diyanet', site: 'namazvakitleri.diyanet.gov.tr', pickCity: true },
+  MA: { url: 'https://www.habous.gov.ma/', name: 'Moroccan Ministry of Habous', site: 'habous.gov.ma', pickCity: true },
+  DZ: { url: 'https://marw.gov.dz/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D9%88%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9', name: 'Algerian Ministry of Religious Affairs', site: 'marw.gov.dz', pickCity: true },
+  TN: { url: 'https://www.affaires-religieuses.tn/', name: 'Tunisian Ministry of Religious Affairs', site: 'affaires-religieuses.tn', pickCity: true },
+  ZA: { url: 'https://mjc.org.za/salaah-times/', name: 'Muslim Judicial Council', site: 'mjc.org.za', pickCity: false },
+  FR: { url: 'https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris', name: 'Grande Mosquée de Paris', site: 'grandemosqueedeparis.fr', pickCity: false },
+  BA: { url: 'https://islamskazajednica.ba/vaktija', name: 'Islamic Community of Bosnia', site: 'islamskazajednica.ba', pickCity: true },
+  RU: { url: 'https://dumrf.ru/', name: 'DUM RF', site: 'dumrf.ru', pickCity: false },
+  KZ: { url: 'https://namaz.muftyat.kz/ru/', name: 'QMDB', site: 'namaz.muftyat.kz', pickCity: true },
+  AL: { url: 'https://www.kmsh.al/al', name: 'KMSH', site: 'kmsh.al', pickCity: false },
+  KG: { url: 'https://muftiyat.kg/ru/', name: 'Muftiyat of Kyrgyzstan', site: 'muftiyat.kg', pickCity: true },
+}
+
+export function authorityPage(countryCode: string | null | undefined): AuthorityPage | null {
+  return (countryCode && AUTHORITY_PAGES[countryCode.toUpperCase()]) || null
+}
+
 export const FEEDS_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/'
 
 /** The app's own .ics feed for this source, built from the official table. */

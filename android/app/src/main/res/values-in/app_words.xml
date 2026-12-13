@@ -636,6 +636,13 @@
     <string name="places_yesHome" formatted="false">Ya, ini rumah saya</string>
     <string name="source_title" formatted="false">Sumber</string>
     <string name="source_where" formatted="false">Asal waktu hari ini</string>
+    <string name="source_officialLink" formatted="false">Lihat di situs web {name}</string>
+    <string name="source_officialOpens" formatted="false">Membuka {site} di peramban Anda.</string>
+    <string name="source_officialOpensZone" formatted="false">Membuka {site} di peramban Anda. Pilih zona {zone} di sana.</string>
+    <string name="source_officialOpensArea" formatted="false">Membuka {site} di peramban Anda. Pilih {area} di sana.</string>
+    <string name="source_methodLink" formatted="false">Bandingkan dengan situs web {name}</string>
+    <string name="source_methodOpens" formatted="false">Membuka {site} di peramban Anda. Aplikasi menghitung waktu ini dengan metode mereka, jadi bisa berbeda satu atau dua menit.</string>
+    <string name="source_methodOpensCity" formatted="false">Membuka {site} di peramban Anda. Pilih kota Anda di sana. Aplikasi menghitung waktu ini dengan metode mereka, jadi bisa berbeda satu atau dua menit.</string>
     <string name="source_grade" formatted="false">Tingkat</string>
     <string name="source_gradeA" formatted="false">Resmi</string>
     <string name="source_gradeB" formatted="false">Dikonfirmasi masjid</string>
