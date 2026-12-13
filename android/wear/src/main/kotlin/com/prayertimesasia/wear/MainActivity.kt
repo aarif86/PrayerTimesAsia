@@ -19,6 +19,8 @@ class MainActivity : ComponentActivity() {
                 items.release()
             }
         }
+        // No phone, or its times ran out: top up the watch's own times.
+        LocalTimes.refresh(this)
         setContent { WearApp(this) }
     }
 }

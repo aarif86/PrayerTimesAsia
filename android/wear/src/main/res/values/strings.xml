@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Prayer Times Asia</string>
-    <string name="open_phone">Open Prayer Times Asia on your phone once to set up your watch</string>
+    <string name="open_phone">Open Prayer Times Asia on your watch to set it up</string>
+    <string name="setup_title">Where are you?</string>
+    <string name="setup_use_location">Use my location</string>
+    <string name="setup_finding">Finding you…</string>
+    <string name="setup_no_location">Your watch couldn\'t find your location. Pick a city below instead.</string>
+    <string name="setup_pick_city">Or pick a city</string>
+    <string name="setup_near">Near {city}</string>
+    <string name="setup_phone_note">Have the app on your phone too? Open it once and your watch follows its times and settings.</string>
+    <string name="change_place">Change</string>
     <string name="complication_label">Next prayer</string>
     <string name="tile_label">Next prayer</string>
 </resources>

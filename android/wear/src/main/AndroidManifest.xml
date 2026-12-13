@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.type.watch" />
+    <!-- Only to work out prayer times and the qibla for where the watch is, when no phone sends them. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
 
     <application
         android:allowBackup="false"
@@ -11,7 +14,8 @@
         android:theme="@android:style/Theme.DeviceDefault">
 
         <uses-library android:name="com.google.android.wearable" android:required="true" />
-        <meta-data android:name="com.google.android.wearable.standalone" android:value="false" />
+        <!-- Works on its own: it works out the times itself, and takes the phone's times when paired. -->
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
 
         <activity
             android:name=".MainActivity"
