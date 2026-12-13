@@ -173,8 +173,8 @@ struct NowPill: View {
             if let line = NowLine.text(model, at: context.date) {
                 VStack(spacing: 4) {
                     Button { goToPrayer() } label: {
-                        // The chip stays small; the tap area around it is a full 44 points tall.
-                        NowLineChip(line: line).frame(minHeight: 44).contentShape(Rectangle())
+                        // The chip stays small; the tap area reaches past its edges without taking more room.
+                        NowLineChip(line: line).padding(.vertical, 8).contentShape(Rectangle()).padding(.vertical, -8)
                     }
                         .buttonStyle(.plain)
                         .contextMenu {

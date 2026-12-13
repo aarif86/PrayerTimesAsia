@@ -206,7 +206,8 @@ fun NowLineChip(line: String, modifier: Modifier = Modifier) {
     Row(
         modifier.clip(RoundedCornerShape(50)).background(Palette.gold.copy(alpha = 0.12f))
             .border(1.dp, Palette.primary.copy(alpha = 0.08f), RoundedCornerShape(50))
-            .padding(horizontal = 13.dp, vertical = 6.dp),
+            // 7dp keeps the chip at least 48dp tall to touch at the biggest text size.
+            .padding(horizontal = 13.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Spacer(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Palette.gold))
@@ -228,15 +229,14 @@ fun NowPill(state: AppState) {
     val hideLabel = tr(R.string.nowLine_hide)
     fun goToPrayer() { state.update { it.copy(nowLineTipSeen = true) }; state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
     fun hide() { state.update { it.copy(nowLineTipSeen = true, showNowPill = false) } }
-    Column(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
-            // The chip stays small; the touch area around it is a full 48dp tall.
-            Box(
-                Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50))
+            NowLineChip(
+                line,
+                Modifier.clip(RoundedCornerShape(50))
                     .combinedClickable(onLongClickLabel = hideLabel, onLongClick = { menu = true }, onClick = { goToPrayer() })
                     .semantics { contentDescription = line },
-                contentAlignment = Alignment.Center,
-            ) { NowLineChip(line) }
+            )
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(tr(R.string.nowLine_goPrayer)) }, onClick = { menu = false; goToPrayer() })
                 DropdownMenuItem(text = { Text(hideLabel) }, onClick = { menu = false; hide() })
