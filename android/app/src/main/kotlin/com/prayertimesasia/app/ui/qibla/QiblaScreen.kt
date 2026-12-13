@@ -154,7 +154,9 @@ private fun QiblaContent(state: AppState, place: Place) {
             modifier = modifier.clearAndSetSemantics { contentDescription = spoken; liveRegion = LiveRegionMode.Polite })
 
     @Composable
-    fun Stats() = Row(Modifier.fillMaxWidth().padding(top = 12.dp).lookCard(look).padding(horizontal = 4.dp, vertical = 12.dp)) {
+    // Read as one item ("Qibla 293° WNW, Face …, Distance …"), so a card cut off at the screen's edge still speaks.
+    fun Stats() = Row(Modifier.fillMaxWidth().padding(top = 12.dp).lookCard(look).semantics(mergeDescendants = true) {}
+        .padding(horizontal = 4.dp, vertical = 12.dp)) {
         listOf(tr(R.string.qibla_statQibla) to statQibla, tr(R.string.qibla_statFace) to statFacing, tr(R.string.qibla_statDistance) to statKm).forEach { (a, b) ->
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(a.uppercase(), style = lookText(11.sp, FontWeight.Medium).copy(letterSpacing = 0.9.sp), color = look.c.tx2, maxLines = 1)
