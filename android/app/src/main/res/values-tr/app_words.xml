@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">Güneş konuşuyor</string>
     <string name="settings_funBarakah" formatted="false">Bereket günü</string>
     <string name="settings_funArabic" formatted="false">Arapça ve İngilizce</string>
-    <string name="settings_funFoot" formatted="false">Bütün gün için tek bir tema, tarihe göre seçilir, internet gerekmez. Cuma ve Ramazan için ayrı setler var. Eğlenceli satırlar şimdilik İngilizce, bu yüzden diğer dillerde klasik satırlar kalır.</string>
+    <string name="settings_funFoot" formatted="false">Bütün gün için tek bir tarz, tarihe göre seçilir, internet gerekmez. Eğlenceli sözler şimdilik İngilizce, bu yüzden diğer dillerde sade sözler kalır.</string>
     <string name="settings_tracker" formatted="false">Takip</string>
     <string name="settings_trackerFoot" formatted="false">Vakti geçen bir namazı işaretlemek için Namaz ekranında ona dokunun ve serinizi sürdürün. Seri devam etsin diye bir günü mazeretli (hayız, hastalık) yapmak için seriye dokunun. Sadece bu tarayıcıda tutulur.</string>
     <string name="settings_trackerOn" formatted="false">Namaz takibi</string>
     <string name="settings_trackerShowTime" formatted="false">Kıldığım saati göster</string>
     <string name="settings_trackerShowTimeSub" formatted="false">İşaretin yanında küçük bir saat. Kapalıyken sadece işaret kalır.</string>
-    <string name="settings_nudge" formatted="false">Vakit çıkmadan önce hatırlat</string>
+    <string name="settings_nudge" formatted="false">İşaretlemediysem</string>
     <string name="settings_nudgeSub" formatted="false">Namaz vaktinin çıkmasına yaklaşık 30 dakika kala, işaretlemediyseniz tek bir nazik bildirim. {until} vaktine kadar açık kalan {name} için yok. Duraklatmadayken asla.</string>
     <string name="settings_display" formatted="false">Görünüm</string>
     <string name="settings_language" formatted="false">Dil</string>
@@ -823,9 +823,9 @@
     <string name="alerts_modeOff" formatted="false">Kapalı</string>
     <string name="alerts_modeNotify" formatted="false">Bildirim</string>
     <string name="alerts_modeAlarm" formatted="false">Alarm</string>
-    <string name="alerts_nowOff" formatted="false">{name} kapalı</string>
-    <string name="alerts_nowNotify" formatted="false">{name} bildirimi açık</string>
-    <string name="alerts_nowAlarm" formatted="false">{name} alarmı açık</string>
+    <string name="alerts_nowOff" formatted="false">{name} uyarıları kapalı</string>
+    <string name="alerts_nowNotify" formatted="false">{name} artık bildirim</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} artık alarm. Sessizde bile çalar.</string>
     <string name="alerts_today" formatted="false">bugün</string>
     <string name="alerts_tomorrow" formatted="false">yarın</string>
     <string name="alerts_whenEnds" formatted="false">{name} bitince</string>
@@ -837,7 +837,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}, alarm</string>
     <string name="alerts_fridayNotify" formatted="false">{when}, bildirim</string>
     <string name="alerts_helpOff" formatted="false">Bu namaz için bir şey yok</string>
-    <string name="alerts_helpNotify" formatted="false">Ekranınızda sessiz bir bildirim. Telefonunuz sessizdeyse kaçırması kolaydır. Nazik hatırlatmalar için iyi.</string>
+    <string name="alerts_helpNotify" formatted="false">Telefonunuzun her zamanki bildirim sesiyle bir mesaj. Sessiz modda ses çıkmaz.</string>
     <string name="alerts_helpAlarm" formatted="false">Siz durdurana kadar çalar, sessizdeyken bile. 5 dk ertele.</string>
     <string name="alerts_helpAlarmFajr" formatted="false">Her sabah, sessizdeyken bile çalar. Nerede olursanız olun {name} vaktini izler. 5 dk ertele.</string>
     <string name="alerts_needsInstall" formatted="false">Bildirimler için uygulamayı Ana ekrana ekleyin</string>
@@ -852,8 +852,8 @@
     <string name="alerts_endReminderSub" formatted="false">Bu namazın vakti çıkmadan önce tek bir sessiz bildirim. Ezan yok, alarm yok.</string>
     <string name="alerts_endBeforeSubuh" formatted="false">{name} vaktinden 30 dk önce</string>
     <string name="notify_endBody" formatted="false">{name} vakti {time} saatindeki {next} vaktine kadar sürer.</string>
-    <string name="alerts_headsUp" formatted="false">Erken hatırlatma</string>
-    <string name="alerts_headsUpSub" formatted="false">Bildirime ayarlı her namazdan bu kadar dakika önce ek bir bildirim</string>
+    <string name="alerts_headsUp" formatted="false">Vakit girmeden önce</string>
+    <string name="alerts_headsUpSub" formatted="false">Bildirim olarak ayarlı her namaz için bu kadar dakika önce bir ön haber.</string>
     <string name="alerts_headsUpSame" formatted="false">Bildirime ayarlı her namaz için aynı</string>
     <string name="alerts_eachFoot" formatted="false">Kapalı, Bildirim ya da Alarm seçin. Tam saati seçmek için Değiştir\'e dokunun. Bildirim, telefon sessizdeyken sessizdir. Alarm siz durdurana kadar çalar.</string>
     <string name="alerts_nextAlarm" formatted="false">Sonraki alarm {when} {time}</string>
@@ -1193,7 +1193,7 @@
     <string name="settings_pretendFoot" formatted="false">Erken denemeniz için deneme bir Ramazan veya Bayram tarihi gösterir.</string>
     <string name="settings_pretendOnFoot" formatted="false">Deneme modu açık. Uygulama bugünün değil deneme tarihini gösteriyor. Vakitlere güvenmeden önce kapatın.</string>
     <string name="settings_trackerFootPhone" formatted="false">Her namazı vakti geçince Namaz ekranında işaretleyin ve serinizi sürdürün. Hayız veya hastalık gibi mazeretli bir günü işaretlemek için seriye dokunun, böylece devam eder. Telefonunuzda kalır. Apple cihazlarda kendi iCloud hesabınız üzerinden eşitlenir.</string>
-    <string name="settings_trackerNudgeNote" formatted="false">Vakit bitmeden önceki hatırlatma Uyarılar ve alarmlar bölümündedir.</string>
+    <string name="settings_trackerNudgeNote" formatted="false">İşaretlemediğiniz namazların hatırlatması Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.</string>
     <string name="settings_movingFootPhone" formatted="false">Bir QR kodu veya bağlantı yerlerinizi, seçimlerinizi ve takipçinizi taşır. Hesap yok, hiçbir şey yüklenmez. Android, iPhone ve web ile çalışır. Yeni bir Android telefonu Google yedeğinizden kurmak da bunları getirir.</string>
     <string name="settings_privacyPhone" formatted="false">Tam konumunuz telefonunuzda kalır</string>
     <string name="settings_privacyMasjid" formatted="false">Mescit araması yalnızca bölgenizi gönderir</string>
@@ -1378,7 +1378,7 @@
     <string name="early_masterSub" formatted="false">Tüm erken hatırlatmaları buradan kapat</string>
     <string name="early_awayHead" formatted="false">Evden uzaktayken</string>
     <string name="early_awaySwitch" formatted="false">Dışarıdayken hatırlat</string>
-    <string name="early_awaySwitchSub" formatted="false">Namaz kılacak yer bulmaya vaktiniz olsun diye</string>
+    <string name="early_awaySwitchSub" formatted="false">Daha erken gelir, namaz kılacak yer bulmaya vaktiniz olur</string>
     <string name="early_home" formatted="false">Ev</string>
     <string name="early_howEarly" formatted="false">Her namaz için ne kadar erken</string>
     <string name="early_howEarlyFoot" formatted="false">Sabah Kapalı başlar çünkü çoğu insan uyuyordur. Bunun yerine sabah alarmı kullanın.</string>
@@ -1399,9 +1399,9 @@
     <string name="all_step1" formatted="false">Namaz vaktinde ne olsun?</string>
     <string name="all_offDesc" formatted="false">Bu namazlar için hiçbir şey.</string>
     <string name="all_notifyName" formatted="false">Bildirim</string>
-    <string name="all_notifyDesc" formatted="false">Normal bir uyarı sesiyle ekranınızda bir mesaj.</string>
+    <string name="all_notifyDesc" formatted="false">Telefonunuzun her zamanki bildirim sesiyle bir mesaj. Sessiz modda ses çıkmaz.</string>
     <string name="all_azanName" formatted="false">Ezan</string>
-    <string name="all_azanDesc" formatted="false">Ezan okuyan bir mesaj. Ses bölümünden kısa çağrıyı veya tam ezanı seçin.</string>
+    <string name="all_azanDesc" formatted="false">Ezanı çalan bir mesaj. Kısa çağrıyı ya da tam ezanı Ezan sayfasında seçin.</string>
     <string name="all_alarmDesc" formatted="false">Siz durdurana kadar saat gibi çalar. Sessizde de çalışır.</string>
     <string name="all_step2" formatted="false">Her namazdan önce bir hatırlatma</string>
     <string name="all_keep" formatted="false">Olduğu gibi bırak</string>
@@ -1698,7 +1698,7 @@
     <string name="qibla_whyCompass" formatted="false">Pusulayı yalnızca kadranı kıbleye çevirmek için kullanırız. Hiçbir yere bir şey gönderilmez.</string>
     <string name="qibla_whyLocation" formatted="false">Konumunuzu yalnızca Kâbe\'nin yönünü hesaplamak için kullanırız. Telefonunuzda kalır.</string>
     <string name="alerts_modeAzan" formatted="false">Ezan</string>
-    <string name="alerts_helpAzan" formatted="false">Sesli namaz çağrısı. Yalnızca beş vakitte. Açılır bildirimin yerini alır.</string>
+    <string name="alerts_helpAzan" formatted="false">Bildirim, Ezan sayfasında seçtiğiniz ezan sesini çalar.</string>
     <string name="alerts_pickHint" formatted="false">Ezan, Bildirim, Alarm veya Kapalı seç</string>
     <string name="alerts_threeWords" formatted="false">Ezan, bildirim, alarm</string>
     <string name="alerts_threeWordsSub" formatted="false">Uygulamanın her yerinde yalnızca bu üç kelimeyi kullanırız.</string>
@@ -1806,7 +1806,7 @@
     <string name="alerts_tahajjud60" formatted="false">Teheccüd için {fajr} vaktinden 1 saat önce</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} {n} dk sonra · {b}</string>
     <string name="guide_back" formatted="false">Geri</string>
-    <string name="alerts_nowAzan" formatted="false">{name} ezanı açık</string>
+    <string name="alerts_nowAzan" formatted="false">{name} artık ezan okur</string>
     <string name="alerts_chipAzan" formatted="false">Ezan {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} {time} sonra</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2339,7 +2339,7 @@
     <string name="alerts_doorAlarms" formatted="false">Alarmlar</string>
     <string name="alerts_doorAlarmsSub" formatted="false">Alarm listesi ve alarm sesi</string>
     <string name="alerts_doorReminders" formatted="false">Hatırlatıcılar</string>
-    <string name="alerts_doorRemindersSub" formatted="false">Vakit çıkmadan önce, hatırlatma, evden uzaktayken</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Vakit çıkmadan, işaretlenmediyse, evden uzakta</string>
     <string name="alerts_doorRamadan" formatted="false">Ramazan ve oruç</string>
     <string name="alerts_doorRamadanSub" formatted="false">Sahur, İmsak, İftar, Kıyam</string>
     <string name="alerts_doorQuiet" formatted="false">Sessiz ve Odak</string>
@@ -2520,4 +2520,22 @@
     <string name="settings_funMoved" formatted="false">Eğlenceli hatırlatmalar artık Bildirimler ve alarmlar içinde, Hatırlatıcılar altında.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">Namaz bildirimlerinizdeki sözleri değiştirir. Vakitler ve sesler aynı kalır.</string>
+    <string name="settings_funNext" formatted="false">Sonraki bildiriminiz böyle görünecek</string>
+    <string name="settings_funSurpriseSample" formatted="false">Her gün farklı bir tarz. Cuma ve Ramazan\'ın kendi sözleri var.</string>
+    <string name="alerts_hearIt" formatted="false">Dinle</string>
+    <string name="alerts_classicNote" formatted="false">Klasik, telefonunuzun kendi alarm sesidir. Uygulamalar onu burada çalamaz, alarm çaldığında duyarsınız.</string>
+    <string name="alerts_seeThis" formatted="false">Bu hatırlatma</string>
+    <string name="alerts_seeEnds" formatted="false">Vakit çıkar</string>
+    <string name="alerts_seeHome" formatted="false">Evde</string>
+    <string name="alerts_seeAway" formatted="false">Dışarıda</string>
+    <string name="today_tickTip" formatted="false">{name} kıldınız mı? İşaretlemek için dokunun. Kaza için basılı tutun.</string>
+    <string name="source_gradeWord" formatted="false">Derece {grade}, {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">Alarm, Saat uygulaması gibi Sessiz modda ve Odak\'ta bile çalar. Bitirmek için Durdur\'a dokunun. 5 dk ertele onu 5 dakika sonra bir kez daha çaldırır.</string>
+    <string name="settings_qiyamAbout" formatted="false">Burada yaklaşık {time}.</string>
+    <string name="verify_kindTimetable" formatted="false">Vakit cetveli</string>
+    <string name="verify_kindMethod" formatted="false">Yöntem</string>
+    <string name="verify_kindHeard" formatted="false">Duyulan ezan</string>
+    <string name="alerts_tahajjudRow" formatted="false">Teheccüd alarmı</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">{fajr} öncesi nafile gece namazı için uyandırır.</string>
 </resources>

@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">Le soleil parle</string>
     <string name="settings_funBarakah" formatted="false">Jour de baraka</string>
     <string name="settings_funArabic" formatted="false">Arabe et anglais</string>
-    <string name="settings_funFoot" formatted="false">Un thème pour toute la journée, choisi selon la date, sans internet. Le vendredi et le Ramadan ont leurs propres séries. Les lignes amusantes sont en anglais pour l\'instant, donc les autres langues gardent les lignes classiques.</string>
+    <string name="settings_funFoot" formatted="false">Un seul style pour toute la journée, choisi selon la date, sans internet. Les phrases amusantes sont en anglais pour l\'instant, les autres langues gardent les phrases simples.</string>
     <string name="settings_tracker" formatted="false">Suivi</string>
     <string name="settings_trackerFoot" formatted="false">Touchez une prière passée sur l\'écran Prière pour la cocher, et gardez une série. Touchez la série pour marquer un jour comme excusé (règles, maladie) afin qu\'elle continue. Conservé uniquement dans ce navigateur.</string>
     <string name="settings_trackerOn" formatted="false">Suivi des prières</string>
     <string name="settings_trackerShowTime" formatted="false">Afficher l\'heure de ma prière</string>
     <string name="settings_trackerShowTimeSub" formatted="false">Une petite heure après la coche. Désactivé, seule la coche reste.</string>
-    <string name="settings_nudge" formatted="false">Petit rappel avant la fin du temps</string>
+    <string name="settings_nudge" formatted="false">Si je ne l\'ai pas cochée</string>
     <string name="settings_nudgeSub" formatted="false">Une alerte douce environ 30 minutes avant la fin du temps d\'une prière, seulement si vous ne l\'avez pas cochée. Pas pour {name}, qui reste ouverte jusqu\'à {until}. Jamais pendant une pause.</string>
     <string name="settings_display" formatted="false">Affichage</string>
     <string name="settings_language" formatted="false">Langue</string>
@@ -823,9 +823,9 @@
     <string name="alerts_modeOff" formatted="false">Désactivé</string>
     <string name="alerts_modeNotify" formatted="false">Notification</string>
     <string name="alerts_modeAlarm" formatted="false">Réveil</string>
-    <string name="alerts_nowOff" formatted="false">{name} désactivée</string>
-    <string name="alerts_nowNotify" formatted="false">Notification {name} activée</string>
-    <string name="alerts_nowAlarm" formatted="false">Réveil {name} activé</string>
+    <string name="alerts_nowOff" formatted="false">Alertes {name} désactivées</string>
+    <string name="alerts_nowNotify" formatted="false">{name} est maintenant une notification</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} est maintenant un réveil. Il sonne même en silencieux.</string>
     <string name="alerts_today" formatted="false">aujourd\'hui</string>
     <string name="alerts_tomorrow" formatted="false">demain</string>
     <string name="alerts_whenEnds" formatted="false">À la fin de {name}</string>
@@ -837,7 +837,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}, réveil</string>
     <string name="alerts_fridayNotify" formatted="false">{when}, notification</string>
     <string name="alerts_helpOff" formatted="false">Rien pour cette prière</string>
-    <string name="alerts_helpNotify" formatted="false">Un avis discret à l\'écran. Facile à manquer si le téléphone est en silencieux. Bien pour des rappels doux.</string>
+    <string name="alerts_helpNotify" formatted="false">Un message avec la sonnerie habituelle de votre téléphone. Le mode silencieux le rend muet.</string>
     <string name="alerts_helpAlarm" formatted="false">Sonne jusqu\'à ce que vous l\'arrêtiez, même en silencieux. Rappel 5 min.</string>
     <string name="alerts_helpAlarmFajr" formatted="false">Sonne chaque matin, même en silencieux. Suit {name} où que vous soyez. Rappel 5 min.</string>
     <string name="alerts_needsInstall" formatted="false">Ajoutez l\'application à l\'écran d\'accueil pour les alertes</string>
@@ -852,8 +852,8 @@
     <string name="alerts_endReminderSub" formatted="false">Une notification discrète avant la fin du temps de cette prière. Pas d\'adhan, pas de réveil.</string>
     <string name="alerts_endBeforeSubuh" formatted="false">30 min avant {name}</string>
     <string name="notify_endBody" formatted="false">{name} reste ouverte jusqu\'à {next} à {time}.</string>
-    <string name="alerts_headsUp" formatted="false">Rappel anticipé</string>
-    <string name="alerts_headsUpSub" formatted="false">Une notification en plus, autant de minutes avant chaque prière réglée sur Notification</string>
+    <string name="alerts_headsUp" formatted="false">Avant le début d\'une prière</string>
+    <string name="alerts_headsUpSub" formatted="false">Un avertissement ces quelques minutes avant, pour chaque prière réglée sur Notification.</string>
     <string name="alerts_headsUpSame" formatted="false">Identique pour chaque prière réglée sur Notification</string>
     <string name="alerts_eachFoot" formatted="false">Choisissez Désactivé, Notification ou Réveil. Touchez Modifier pour choisir l\'heure exacte. La notification est discrète quand le téléphone est en silencieux. Le réveil sonne jusqu\'à ce que vous l\'arrêtiez.</string>
     <string name="alerts_nextAlarm" formatted="false">Prochain réveil {when} {time}</string>
@@ -1193,7 +1193,7 @@
     <string name="settings_pretendFoot" formatted="false">Affiche une date fictive de Ramadan ou d\'Aïd pour essayer à l\'avance.</string>
     <string name="settings_pretendOnFoot" formatted="false">Le mode simulation est activé. L\'app affiche une date fictive, pas celle du jour. Désactivez-le avant de vous fier aux horaires.</string>
     <string name="settings_trackerFootPhone" formatted="false">Cochez chaque prière sur l\'écran Prière une fois son heure passée, et gardez votre série. Touchez la série pour marquer un jour excusé, comme les règles ou une maladie, afin qu\'elle continue. Reste sur votre téléphone. Sur les appareils Apple, il se synchronise via votre propre iCloud.</string>
-    <string name="settings_trackerNudgeNote" formatted="false">Le rappel avant la fin de l\'heure est dans Alertes et alarmes.</string>
+    <string name="settings_trackerNudgeNote" formatted="false">Le rappel des prières non cochées est dans Alertes et réveils, sous Rappels.</string>
     <string name="settings_movingFootPhone" formatted="false">Un code QR ou un lien emporte vos lieux, vos choix et votre suivi. Pas de compte et rien n\'est envoyé en ligne. Fonctionne avec Android, iPhone et le web. Configurer un nouveau téléphone Android depuis votre sauvegarde Google les ramène aussi.</string>
     <string name="settings_privacyPhone" formatted="false">Votre position exacte reste sur votre téléphone</string>
     <string name="settings_privacyMasjid" formatted="false">La recherche de mosquées n\'envoie que votre secteur</string>
@@ -1378,7 +1378,7 @@
     <string name="early_masterSub" formatted="false">Désactiver ici tous les rappels anticipés</string>
     <string name="early_awayHead" formatted="false">Quand je suis loin de chez moi</string>
     <string name="early_awaySwitch" formatted="false">Me rappeler quand je suis dehors</string>
-    <string name="early_awaySwitchSub" formatted="false">Pour avoir le temps de trouver un lieu où prier</string>
+    <string name="early_awaySwitchSub" formatted="false">Arrive plus tôt, pour avoir le temps de trouver où prier</string>
     <string name="early_home" formatted="false">Domicile</string>
     <string name="early_howEarly" formatted="false">Combien de temps avant, pour chaque prière</string>
     <string name="early_howEarlyFoot" formatted="false">Fajr commence désactivé car la plupart des gens dorment. Utilisez plutôt une alarme de Fajr.</string>
@@ -1399,9 +1399,9 @@
     <string name="all_step1" formatted="false">Que doit-il se passer à l\'heure de la prière ?</string>
     <string name="all_offDesc" formatted="false">Rien pour ces prières.</string>
     <string name="all_notifyName" formatted="false">Notification</string>
-    <string name="all_notifyDesc" formatted="false">Un message à l\'écran avec un son d\'alerte normal.</string>
+    <string name="all_notifyDesc" formatted="false">Un message avec la sonnerie habituelle de votre téléphone. Le mode silencieux le rend muet.</string>
     <string name="all_azanName" formatted="false">Adhan</string>
-    <string name="all_azanDesc" formatted="false">Un message qui joue l\'adhan. Choisissez l\'appel court ou l\'adhan complet dans Son.</string>
+    <string name="all_azanDesc" formatted="false">Un message qui joue l\'adhan. Choisissez l\'appel court ou l\'adhan complet sur la page Adhan.</string>
     <string name="all_alarmDesc" formatted="false">Sonne comme un réveil jusqu\'à ce que vous l\'arrêtiez. Fonctionne en silencieux.</string>
     <string name="all_step2" formatted="false">Un rappel avant chaque prière</string>
     <string name="all_keep" formatted="false">Laisser tel quel</string>
@@ -1698,7 +1698,7 @@
     <string name="qibla_whyCompass" formatted="false">Nous utilisons la boussole seulement pour tourner le cadran vers la qibla. Rien n\'est envoyé nulle part.</string>
     <string name="qibla_whyLocation" formatted="false">Nous utilisons votre position seulement pour calculer la direction de la Kaaba. Elle reste sur votre téléphone.</string>
     <string name="alerts_modeAzan" formatted="false">Adhan</string>
-    <string name="alerts_helpAzan" formatted="false">L\'appel à la prière, avec le son. Seulement aux cinq heures de prière. Il remplace la fenêtre d\'alerte.</string>
+    <string name="alerts_helpAzan" formatted="false">La notification joue la voix d\'adhan choisie sur la page Adhan.</string>
     <string name="alerts_pickHint" formatted="false">Choisissez Adhan, Notification, Alarme ou Désactivé</string>
     <string name="alerts_threeWords" formatted="false">Adhan, notification, alarme</string>
     <string name="alerts_threeWordsSub" formatted="false">Nous utilisons seulement ces trois mots, partout dans l\'app.</string>
@@ -1806,7 +1806,7 @@
     <string name="alerts_tahajjud60" formatted="false">1 heure avant {fajr} pour le tahajjud</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} dans {n} min · {b}</string>
     <string name="guide_back" formatted="false">Retour</string>
-    <string name="alerts_nowAzan" formatted="false">Adhan de {name} activé</string>
+    <string name="alerts_nowAzan" formatted="false">{name} joue maintenant l\'adhan</string>
     <string name="alerts_chipAzan" formatted="false">Adhan {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} dans {time}</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2339,7 +2339,7 @@
     <string name="alerts_doorAlarms" formatted="false">Réveils</string>
     <string name="alerts_doorAlarmsSub" formatted="false">Liste des réveils et son du réveil</string>
     <string name="alerts_doorReminders" formatted="false">Rappels</string>
-    <string name="alerts_doorRemindersSub" formatted="false">Avant la fin du temps, petit rappel, loin de chez soi</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Avant la fin du temps, si non cochée, hors de chez soi</string>
     <string name="alerts_doorRamadan" formatted="false">Ramadan et jeûne</string>
     <string name="alerts_doorRamadanSub" formatted="false">Suhoor, Imsak, Iftar, Qiyam</string>
     <string name="alerts_doorQuiet" formatted="false">Silence et Concentration</string>
@@ -2520,4 +2520,22 @@
     <string name="settings_funMoved" formatted="false">Les rappels amusants sont maintenant dans Alertes et réveils, sous Rappels.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">Change les mots de vos alertes de prière. Les heures et les sons restent les mêmes.</string>
+    <string name="settings_funNext" formatted="false">Votre prochaine alerte ressemblera à ceci</string>
+    <string name="settings_funSurpriseSample" formatted="false">Un style différent chaque jour. Le vendredi et le Ramadan ont leurs propres phrases.</string>
+    <string name="alerts_hearIt" formatted="false">Écouter</string>
+    <string name="alerts_classicNote" formatted="false">Classique est le son d\'alarme de votre téléphone. Les applis ne peuvent pas le jouer ici, vous l\'entendrez quand l\'alarme sonnera.</string>
+    <string name="alerts_seeThis" formatted="false">Ce rappel</string>
+    <string name="alerts_seeEnds" formatted="false">Fin du temps</string>
+    <string name="alerts_seeHome" formatted="false">À la maison</string>
+    <string name="alerts_seeAway" formatted="false">Dehors</string>
+    <string name="today_tickTip" formatted="false">Vous avez prié {name} ? Touchez pour la cocher. Maintenez pour une prière rattrapée.</string>
+    <string name="source_gradeWord" formatted="false">Niveau {grade}, {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">Un réveil sonne même en mode Silencieux et Concentration, comme l\'app Horloge. Touchez Arrêter pour le couper. Répéter 5 min le fait sonner encore une fois 5 minutes plus tard.</string>
+    <string name="settings_qiyamAbout" formatted="false">Vers {time} ici.</string>
+    <string name="verify_kindTimetable" formatted="false">Horaires</string>
+    <string name="verify_kindMethod" formatted="false">Méthode</string>
+    <string name="verify_kindHeard" formatted="false">Adhan entendu</string>
+    <string name="alerts_tahajjudRow" formatted="false">Réveil du tahajjud</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">Vous réveille pour la prière de nuit facultative avant {fajr}.</string>
 </resources>
