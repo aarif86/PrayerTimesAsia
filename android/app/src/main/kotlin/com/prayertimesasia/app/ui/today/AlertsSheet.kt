@@ -92,6 +92,16 @@ import com.prayertimesasia.app.ui.components.HadithView
 import com.prayertimesasia.app.ui.components.tr
 import com.prayertimesasia.app.alarms.OwnAzan
 import com.prayertimesasia.app.ui.settings.FunPage
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.prayertimesasia.app.ui.settings.PreviewBox
+import com.prayertimesasia.app.ui.settings.SeeItRow
+import com.prayertimesasia.app.ui.settings.funLabel
 import com.prayertimesasia.app.ui.settings.OwnAzanPage
 import com.prayertimesasia.app.ui.settings.PickerRow
 import com.prayertimesasia.app.ui.settings.Section
@@ -99,6 +109,7 @@ import com.prayertimesasia.app.ui.settings.SwitchRow
 import com.prayertimesasia.app.ui.theme.Palette
 import com.prayertimesasia.app.ui.theme.Txt
 import com.prayertimesasia.core.AlertChoice
+import com.prayertimesasia.core.Preferences
 import com.prayertimesasia.core.AlertMode
 import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.AwayReminder
@@ -130,6 +141,7 @@ fun WakeUpSheetContent(state: AppState) {
             p == null -> null
             p == "all" || p == "friday" || Prayer.entries.any { it.raw == p } -> "t_alerts"
             p == "ownAzan" -> "t_azan"
+            p == "fun" -> "t_reminders"
             else -> null
         }
     }
@@ -142,7 +154,8 @@ fun WakeUpSheetContent(state: AppState) {
         "t_alerts" -> SubPage(tr(R.string.alerts_doorAlerts), go, null) { EachPrayerSection(state, go) { justSet = it } }
         "t_azan" -> SubPage(tr(R.string.alerts_doorAzan), go, null) { AzanSection(state, go) }
         "t_alarms" -> SubPage(tr(R.string.alerts_doorAlarms), go, null) { NextAlarmSection(state); AlarmSoundSection(state); WakeHadith() }
-        "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { EndReminderSection(state); NudgeSection(state); AwayReminderSection(state); FunPage(state) }
+        "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { RemindersPage(state, go) }
+        "fun" -> SubPage(tr(R.string.settings_funReminders), go, "t_reminders") { FunPage(state) }
         "t_ramadan" -> SubPage(tr(R.string.alerts_doorRamadan), go, null) { ExtrasSection(state) }
         "t_quiet" -> SubPage(tr(R.string.settings_quietHours), go, null) { QuietSection(state) }
         "all" -> SubPage(tr(R.string.all_row), go, "t_alerts") { AllFivePage(state) }
@@ -373,7 +386,7 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
         Prayer.all.forEach { prayer ->
             val (lead, rest) = alertChip(state, prayer, azanOn)
             ModeRow(prayer.name(r.naming), nextSoon(state) { it.time(prayer) }?.let { r.formatted(it) }, lead, rest, AlertChoice.choices(prayer, azanOn), p.alertChoice(prayer, azanOn),
-                open = { go(prayer.raw) }) { new ->
+                open = { go(prayer.raw) }, prefs = p) { new ->
                 val was = state.prefs.alertMode(prayer)
                 state.setAlertChoice(prayer, new)
                 alarmSet(if (new == AlertChoice.ALARM && was != AlertMode.ALARM) prayer else null)
@@ -383,7 +396,7 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
         ModeRow(tr(R.string.jumuah_leaveFor, "friday" to Prayer.DHUHR.name(r.naming, true)), null,
             when (friday) { AlertMode.OFF -> offWord; AlertMode.ALARM -> tr(R.string.alerts_modeAlarm); AlertMode.NOTIFY -> tr(R.string.phone_alerts_notification) },
             tr(R.string.alerts_fridayStarts, "when" to jumuahLeaveLabel(p.jumuahReminderMinutes).lowercase()), listOf(AlertChoice.NOTIFY, AlertChoice.ALARM, AlertChoice.OFF), friday.toChoice(),
-            open = { go("friday") }) { state.setFridayMode(it.toMode()) }
+            open = { go("friday") }, prefs = p) { state.setFridayMode(it.toMode()) }
         PickerRow(tr(R.string.alerts_headsUp), if (p.reminderMinutesBefore > 0) tr(R.string.phone_alerts_minShort, "n" to p.reminderMinutesBefore) else offWord,
             listOf(offWord to 0) + minBefore, p.reminderMinutesBefore) { m ->
             if (m > 0) state.enableReminder(m) else state.update { it.copy(reminderMinutesBefore = 0) }
@@ -391,14 +404,113 @@ private fun EachPrayerSection(state: AppState, go: (String?) -> Unit, alarmSet: 
     }
 }
 
+/**
+ * Reminders: Before time ends, If I haven't ticked it, When I am away from home, then Fun reminders.
+ * Each of the first three has See it, a small drawing of where it lands in today's Asar time. One open at a time.
+ */
+@Composable
+private fun RemindersPage(state: AppState, go: (String?) -> Unit) {
+    var open by remember { mutableStateOf<String?>(null) }
+    fun flip(which: String) { open = if (open == which) null else which }
+    EndReminderSection(state, open == "end") { flip("end") }
+    NudgeSection(state, open == "nudge") { flip("nudge") }
+    AwayReminderSection(state, open == "away") { flip("away") }
+    Section(null) {
+        com.prayertimesasia.app.ui.settings.ValueRow(tr(R.string.settings_funReminders), funLabel(state.prefs.funReminders), { go("fun") }, chevron = true)
+    }
+}
+
+/** A pin on the reminder drawing: when it comes, its word, and filled (this reminder) or hollow (the one at home). */
+private class TimelinePin(val at: Instant, val label: String, val filled: Boolean)
+
+/**
+ * The See it drawing: a bar with today's Asar time shaded from Asar to Maghrib, a pin for each reminder with
+ * its word and time above it, and the two prayer times under the ends. The bar starts earlier when a pin
+ * comes before Asar begins. Read out as one line. Nothing here changes what is planned.
+ */
+@Composable
+private fun ReminderTimeline(state: AppState, pins: (start: Instant, end: Instant) -> List<TimelinePin>) {
+    val r = state.resolver
+    val day = r.day(state.now) ?: return
+    val start = day.time(Prayer.ASR)
+    val end = day.time(Prayer.MAGHRIB)
+    if (!end.isAfter(start)) return
+    val marks = pins(start, end)
+    val earliest = (marks.map { it.at } + start).min()
+    // A little room before the earliest pin, so it does not sit on the very edge.
+    val from = if (earliest < start) earliest.minusSeconds(maxOf(300L, (end.epochSecond - earliest.epochSecond) / 12)) else start
+    val total = (end.epochSecond - from.epochSecond).coerceAtLeast(1L).toFloat()
+    fun frac(t: Instant): Float = ((t.epochSecond - from.epochSecond) / total).coerceIn(0f, 1f)
+    val startLabel = "${r.prayerName(Prayer.ASR, start)} ${r.formatted(start)}"
+    val endLabel = "${r.prayerName(Prayer.MAGHRIB, end)} ${r.formatted(end)}"
+    val spoken = (marks.map { "${it.label}, ${r.formatted(it.at)}" } + "$startLabel, $endLabel").joinToString(". ")
+    val accent = Palette.sunArc
+    val track = Palette.secondary.copy(alpha = 0.25f)
+    PreviewBox {
+        Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }) {
+            // Hollow pins first, so the filled one (this reminder) sits nearest the bar.
+            marks.sortedBy { it.filled }.forEach { m ->
+                Column(Modifier.centredAt(frac(m.at)).padding(bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(r.formatted(m.at), style = Txt.caption, color = Palette.secondary)
+                    Text(m.label, style = Txt.footnoteSemibold, color = Palette.primary)
+                }
+            }
+            Canvas(Modifier.fillMaxWidth().height(20.dp)) {
+                val y = size.height / 2
+                val h = 8.dp.toPx()
+                val radius = CornerRadius(h / 2)
+                drawRoundRect(track, Offset(0f, y - h / 2), Size(size.width, h), radius)
+                val x0 = frac(start) * size.width
+                val x1 = frac(end) * size.width
+                drawRoundRect(accent.copy(alpha = 0.25f), Offset(x0, y - h / 2), Size(x1 - x0, h), radius)
+                drawRoundRect(accent, Offset(x0, y - h / 2), Size(x1 - x0, h), radius, style = Stroke(1.5.dp.toPx()))
+                val pin = 6.dp.toPx()
+                marks.forEach { m ->
+                    // Kept inside the drawing, so a pin at either end is still a whole circle.
+                    val x = (frac(m.at) * size.width).coerceIn(pin + 1.dp.toPx(), size.width - pin - 1.dp.toPx())
+                    if (m.filled) drawCircle(accent, pin, Offset(x, y))
+                    else drawCircle(accent, pin - 1.dp.toPx(), Offset(x, y), style = Stroke(2.dp.toPx()))
+                }
+            }
+            Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
+                Text(startLabel, style = Txt.caption, color = Palette.secondary, modifier = Modifier.centredAt(frac(start)))
+                Text(endLabel, style = Txt.caption, color = Palette.secondary, modifier = Modifier.centredAt(frac(end)))
+            }
+        }
+    }
+}
+
+/** When I am away: a hollow pin where the reminder comes at home, and a filled one where it comes when away. */
+@Composable
+private fun AwayTimeline(state: AppState) {
+    val p = state.prefs
+    val home = tr(R.string.alerts_seeHome)
+    val away = tr(R.string.alerts_seeAway)
+    val homeMins = p.reminderMinutesBefore.coerceAtLeast(0)
+    val awayMins = (p.awayMinutes[Prayer.ASR.raw] ?: 0).takeIf { it > 0 } ?: 30
+    ReminderTimeline(state) { start, _ ->
+        listOf(TimelinePin(start.minusSeconds(homeMins * 60L), home, filled = false), TimelinePin(start.minusSeconds(awayMins * 60L), away, filled = true))
+    }
+}
+
+/** Places a child centred on [fraction] of the width, kept inside the edges. */
+private fun Modifier.centredAt(fraction: Float): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0))
+    val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+    val x = (fraction * width - placeable.width / 2f).toInt().coerceIn(0, (width - placeable.width).coerceAtLeast(0))
+    layout(width, placeable.height) { placeable.place(x, 0) }
+}
+
 /** Reminders page, part one: early reminders when away from home. Home and the check stay on the phone. */
 @Composable
-private fun AwayReminderSection(state: AppState) {
+private fun AwayReminderSection(state: AppState, previewOpen: Boolean, flip: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val offWord = tr(R.string.common_off)
     Section(tr(R.string.early_awayHead), tr(R.string.early_privacy)) {
         SwitchRow(tr(R.string.early_awaySwitch), p.awayReminder, sub = tr(R.string.early_awaySwitchSub)) { state.setAwayReminder(it) }
+        SeeItRow(previewOpen, flip)
+        if (previewOpen) AwayTimeline(state)
         if (p.home == null) {
             Text(tr(R.string.early_noHome), style = Txt.footnote, color = Palette.secondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         } else if (!p.homeConfirmed) {
@@ -419,7 +531,7 @@ private fun AwayReminderSection(state: AppState) {
 
 /** Reminders page, part two: "Before time ends", one quiet reminder per prayer, Off until chosen. */
 @Composable
-private fun EndReminderSection(state: AppState) {
+private fun EndReminderSection(state: AppState, previewOpen: Boolean, flip: () -> Unit) {
     val r = state.resolver
     val p = state.prefs
     val offWord = tr(R.string.common_off)
@@ -432,12 +544,19 @@ private fun EndReminderSection(state: AppState) {
             PickerRow(prayer.name(r.naming), choices.firstOrNull { it.second == mins }?.first ?: offWord,
                 listOf(offWord to 0) + choices, mins) { m -> state.setEndMinutes(prayer, m) }
         }
+        SeeItRow(previewOpen, flip)
+        if (previewOpen) {
+            // Asar's own choice, or 20 minutes when it is off.
+            val mins = (p.endMinutes[Prayer.ASR.raw] ?: 0).takeIf { it > 0 } ?: 20
+            val word = tr(R.string.alerts_seeThis)
+            ReminderTimeline(state) { _, end -> listOf(TimelinePin(end.minusSeconds(mins * 60L), word, filled = true)) }
+        }
     }
 }
 
 /** One prayer: its name and one button with the choice. The button opens the pick sheet, like the iPhone. When it is on, a bar under it shows the time and Change. */
 @Composable
-private fun ModeRow(name: String, sub: String?, lead: String, rest: String, modes: List<AlertChoice>, value: AlertChoice, open: () -> Unit, pick: (AlertChoice) -> Unit) {
+private fun ModeRow(name: String, sub: String?, lead: String, rest: String, modes: List<AlertChoice>, value: AlertChoice, open: () -> Unit, prefs: Preferences? = null, pick: (AlertChoice) -> Unit) {
   val summary = if (rest.isEmpty()) lead else "$lead, $rest"
   val changeAria = tr(R.string.alerts_changeAria, "name" to name, "summary" to summary)
   val change = tr(R.string.alerts_change)
@@ -476,14 +595,17 @@ private fun ModeRow(name: String, sub: String?, lead: String, rest: String, mode
             Text("$change ›", style = Txt.footnoteSemibold, color = Palette.sunArc)
         }
     }
-    if (sheet) ChoiceSheet(name, sub, modes, value, pick) { sheet = false }
+    if (sheet) ChoiceSheet(name, sub, modes, value, prefs, pick) { sheet = false }
   }
 }
 
 /** The pop-up that opens from a prayer row: Azan, Notification, Alarm or Off, each with what it means, then Done. Same as the iPhone. */
 @Composable
-private fun ChoiceSheet(name: String, sub: String?, modes: List<AlertChoice>, value: AlertChoice, pick: (AlertChoice) -> Unit, close: () -> Unit) {
-    AppSheet(onDismiss = close) {
+private fun ChoiceSheet(name: String, sub: String?, modes: List<AlertChoice>, value: AlertChoice, prefs: Preferences?, pick: (AlertChoice) -> Unit, close: () -> Unit) {
+    val context = LocalContext.current
+    val hear = remember { HearIt(context) }
+    DisposableEffect(Unit) { onDispose { hear.stop() } }
+    AppSheet(onDismiss = { hear.stop(); close() }) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
             Text(name, style = Txt.headline, color = Palette.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             if (sub != null) Text(sub, style = Txt.subheadline, color = Palette.secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -502,12 +624,12 @@ private fun ChoiceSheet(name: String, sub: String?, modes: List<AlertChoice>, va
                     }
                     Column(Modifier.weight(1f)) {
                         Text(mode.wordTr(), style = Txt.bodySemibold, color = Palette.primary)
-                        Text(mode.helpTr(), style = Txt.footnote, color = Palette.secondary)
+                        HelpWithHear(mode.helpTr(), mode, hear, prefs)
                     }
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Box(Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(Palette.sunArc).clickable(onClick = close)
+            Box(Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(Palette.sunArc).clickable { hear.stop(); close() }
                 .semantics { role = Role.Button }, contentAlignment = Alignment.Center) {
                 Text(tr(R.string.common_done), style = Txt.headline, color = Color(0xFF151A45))
             }
@@ -585,12 +707,17 @@ private fun ExtrasSection(state: AppState) {
 
 /** Reminders page: the tracker nudge before time runs out. */
 @Composable
-private fun NudgeSection(state: AppState) {
+private fun NudgeSection(state: AppState, previewOpen: Boolean, flip: () -> Unit) {
     val p = state.prefs
     if (p.trackerEnabled) {
         Section(null) {
             SwitchRow(tr(R.string.settings_nudge), p.windowNudge, sub = tr(R.string.phone_alerts_nudgeSub)) { on ->
                 state.update { it.copy(windowNudge = on) }
+            }
+            SeeItRow(previewOpen, flip)
+            if (previewOpen) {
+                val word = tr(R.string.alerts_seeThis)
+                ReminderTimeline(state) { _, end -> listOf(TimelinePin(end.minusSeconds(30 * 60L), word, filled = true)) }
             }
         }
     }
@@ -777,7 +904,7 @@ private fun AlertChoice.icon(): ImageVector = when (this) {
 }
 
 @Composable
-private fun ModeCards(modes: List<AlertChoice>, value: AlertChoice, alarmHelp: String? = null, pick: (AlertChoice) -> Unit) {
+private fun ModeCards(modes: List<AlertChoice>, value: AlertChoice, alarmHelp: String? = null, hear: HearIt? = null, prefs: Preferences? = null, pick: (AlertChoice) -> Unit) {
     modes.forEach { mode ->
         val on = mode == value
         Row(
@@ -789,10 +916,103 @@ private fun ModeCards(modes: List<AlertChoice>, value: AlertChoice, alarmHelp: S
             Icon(mode.icon(), null, Modifier.size(22.dp), tint = if (mode == AlertChoice.ALARM) Palette.sunArc else Palette.primary)
             Column(Modifier.weight(1f)) {
                 Text(mode.wordTr(), style = Txt.bodySemibold, color = Palette.primary)
-                Text(if (mode == AlertChoice.ALARM) alarmHelp ?: mode.helpTr() else mode.helpTr(), style = Txt.footnote, color = Palette.secondary)
+                HelpWithHear(if (mode == AlertChoice.ALARM) alarmHelp ?: mode.helpTr() else mode.helpTr(), mode, hear, prefs)
             }
             Icon(Icons.Filled.CheckCircle, null, Modifier.size(22.dp), tint = if (on) Palette.sunArc else Color.Transparent)
         }
+    }
+}
+
+/** A choice's help line, with a small Hear it beside it for Azan, Notification and Alarm. Hear it never changes the choice. */
+@Composable
+private fun HelpWithHear(help: String, mode: AlertChoice, hear: HearIt?, prefs: Preferences?) {
+    if (hear == null || prefs == null || mode == AlertChoice.OFF) {
+        Text(help, style = Txt.footnote, color = Palette.secondary)
+        return
+    }
+    val playing = hear.playing == mode
+    val word = tr(if (playing) R.string.alerts_azanStop else R.string.alerts_hearIt)
+    val spoken = "$word, ${mode.wordTr()}"
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(help, style = Txt.footnote, color = Palette.secondary, modifier = Modifier.weight(1f))
+        Box(
+            Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp)).clickable { hear.toggle(mode, prefs) }
+                .semantics { contentDescription = spoken; role = Role.Button }.padding(horizontal = 8.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(word, style = Txt.footnoteSemibold, color = Palette.sunArc, maxLines = 1)
+        }
+    }
+}
+
+/**
+ * Hear it on a prayer's alert choices: the short call of the chosen azan voice (or their own azan), the
+ * phone's own notification sound for a few seconds, or the chosen alarm sound for a few seconds.
+ * One sound at a time; the page stops it when it goes away.
+ */
+private class HearIt(private val context: Context) {
+    var playing by mutableStateOf<AlertChoice?>(null)
+        private set
+    private var player: MediaPlayer? = null
+    private var tone: android.media.Ringtone? = null
+    private val alarm = AlarmPreview()
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    fun toggle(choice: AlertChoice, prefs: Preferences) {
+        if (playing == choice) { stop(); return }
+        stop()
+        val started = when (choice) {
+            AlertChoice.AZAN -> azan(prefs)
+            AlertChoice.NOTIFY -> notification()
+            AlertChoice.ALARM -> {
+                // Classic is the phone's own alarm sound, which plays here as it rings.
+                alarm.play(context, com.prayertimesasia.app.alarms.Notifications.alarmUri(context, prefs.alarmSound, prefs.alarmRingtone))
+                true
+            }
+            AlertChoice.OFF -> false
+        }
+        if (!started) return
+        playing = choice
+        // The notification and alarm previews end by themselves after a few seconds; the button reads Hear it again then.
+        if (choice != AlertChoice.AZAN) handler.postDelayed({ if (playing == choice) stop() }, if (choice == AlertChoice.ALARM) 5000L else 4000L)
+    }
+
+    private fun azan(prefs: Preferences): Boolean {
+        val uri = if (OwnAzan.isSet(context)) OwnAzan.uri(context)
+            else Azan.voiceOrDefault(context, prefs.azanVoice)?.let { v -> Azan.uri(context, v, Azan.kindFor(context, v, full = false, fajr = false)) }
+        uri ?: return false
+        val mp = MediaPlayer()
+        val ok = runCatching {
+            mp.setAudioAttributes(Azan.attributes)
+            mp.setDataSource(context, uri)
+            mp.setOnCompletionListener { this@HearIt.stop() }
+            mp.prepare()
+            mp.start()
+        }.isSuccess
+        if (!ok) { mp.release(); return false }
+        player = mp
+        return true
+    }
+
+    private fun notification(): Boolean {
+        val uri = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION) ?: return false
+        val r = runCatching { android.media.RingtoneManager.getRingtone(context, uri) }.getOrNull() ?: return false
+        r.audioAttributes = android.media.AudioAttributes.Builder()
+            .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+        runCatching { r.play() }
+        tone = r
+        return true
+    }
+
+    fun stop() {
+        handler.removeCallbacksAndMessages(null)
+        player?.let { mp -> runCatching { mp.stop() }; mp.release() }
+        player = null
+        runCatching { tone?.stop() }
+        tone = null
+        alarm.stop()
+        playing = null
     }
 }
 
@@ -823,9 +1043,12 @@ private fun PrayerAlertPage(state: AppState, prayer: Prayer) {
         }
     }
     val fajrHelp = tr(R.string.phone_alerts_helpAlarmFajr, "name" to name)
+    val context = LocalContext.current
+    val hear = remember { HearIt(context) }
+    DisposableEffect(Unit) { onDispose { hear.stop() } }
     Section(tr(R.string.alerts_howReach, "name" to name)) {
-        ModeCards(AlertChoice.choices(prayer, Azan.isAvailable(LocalContext.current)), choice,
-            alarmHelp = if (prayer == Prayer.FAJR) fajrHelp else null) {
+        ModeCards(AlertChoice.choices(prayer, Azan.isAvailable(context)), choice,
+            alarmHelp = if (prayer == Prayer.FAJR) fajrHelp else null, hear = hear, prefs = p) {
             state.setAlertChoice(prayer, it)
         }
     }

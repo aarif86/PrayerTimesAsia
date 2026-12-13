@@ -375,6 +375,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var showNowPill = true
     /// The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown.
     var nowLineTipSeen = false
+    /// The one-time tip near the prayer list ("Prayed Zohor? Tap it to tick it off.") was closed, or a prayer was ticked.
+    var tickTipSeen = false
     /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
     /// Half threads come from sunnah ticks.
     var rugArchived = 0.0
@@ -632,6 +634,7 @@ struct Preferences: Codable, Equatable, Sendable {
         showSunnah = v(.showSunnah, d.showSunnah)
         showNowPill = v(.showNowPill, d.showNowPill)
         nowLineTipSeen = v(.nowLineTipSeen, d.nowLineTipSeen)
+        tickTipSeen = v(.tickTipSeen, d.tickTipSeen)
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)

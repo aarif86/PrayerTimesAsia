@@ -761,7 +761,7 @@ class AppStore {
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
-      if (set.has(p)) { set.delete(p); delete at[p] } else { set.add(p); at[p] = this.now() }
+      if (set.has(p)) { set.delete(p); delete at[p] } else { set.add(p); at[p] = this.now(); prefs.tickTipSeen = true }
       if (!Object.keys(at).length) delete prefs.prayedAt[key]
       if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
       const keys = Object.keys(prefs.prayedLog).sort()
@@ -780,7 +780,7 @@ class AppStore {
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const at = (prefs.prayedAt[key] ??= {})
-      if (on) { set.add(p); at[p] = this.now() } else { set.delete(p); delete at[p] }
+      if (on) { set.add(p); at[p] = this.now(); prefs.tickTipSeen = true } else { set.delete(p); delete at[p] }
       if (!Object.keys(at).length) delete prefs.prayedAt[key]
       if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
     })
@@ -803,7 +803,7 @@ class AppStore {
     this.update((prefs) => {
       const set = new Set(prefs.prayedLog[key] ?? [])
       const times = (prefs.prayedAt[key] ??= {})
-      if (at === null) { set.delete(p); delete times[p] } else { set.add(p); times[p] = at }
+      if (at === null) { set.delete(p); delete times[p] } else { set.add(p); times[p] = at; prefs.tickTipSeen = true }
       if (!Object.keys(times).length) delete prefs.prayedAt[key]
       if (set.size) prefs.prayedLog[key] = [...set]; else delete prefs.prayedLog[key]
     })

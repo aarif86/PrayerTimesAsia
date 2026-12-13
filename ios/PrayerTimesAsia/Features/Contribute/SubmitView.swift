@@ -8,6 +8,14 @@ struct SubmitView: View {
     enum Kind: String, CaseIterable, Identifiable {
         case timetable = "Timetable", method = "Method", spotcheck = "Adhan heard"
         var id: String { rawValue }
+        /// The words on the picker. The raw value stays as it was (it names the kind in the app, not to the server).
+        var label: String {
+            switch self {
+            case .timetable: W("verify.kindTimetable")
+            case .method: W("verify.kindMethod")
+            case .spotcheck: W("verify.kindHeard")
+            }
+        }
     }
 
     @Environment(AppModel.self) private var model
@@ -42,7 +50,7 @@ struct SubmitView: View {
             Form {
                 Section {
                     Picker(W("phone.submit.sending"), selection: $kind) {
-                        ForEach(Kind.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Kind.allCases) { Text($0.label).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     TextField(W("phone.submit.place"), text: $place)

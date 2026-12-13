@@ -1,6 +1,8 @@
+import Accessibility
 import AudioToolbox
 import AVFoundation
 import Intents
+import Observation
 import SwiftUI
 import UserNotifications
 #if canImport(AlarmKit) && !targetEnvironment(macCatalyst)
@@ -114,10 +116,10 @@ struct AlertModePicker: View {
 
 /// Changes one prayer, asking for permission or stopping a ringing alarm as needed.
 @MainActor
-func applyAlertMode(_ mode: AlertMode, _ prayer: Prayer, model: AppModel) {
+func applyAlertMode(_ mode: AlertMode, _ prayer: Prayer, model: AppModel, surprise: Bool = true) {
     withAnimation { model.prefs.setAlertMode(mode, prayer) }
-    // Little surprise: a warm word when the Fajr alert is switched on.
-    if prayer == .fajr, mode != .off, model.prefs.littleSurprises {
+    // Little surprise: a warm word when the Fajr alert is switched on. A bell tap puts it in its own note instead.
+    if surprise, prayer == .fajr, mode != .off, model.prefs.littleSurprises {
         NotificationCenter.default.post(name: .ptaToast, object: W("alerts.fajrSet", ["name": prayer.name(model.naming)]))
     }
     Task {
@@ -126,8 +128,15 @@ func applyAlertMode(_ mode: AlertMode, _ prayer: Prayer, model: AppModel) {
 }
 
 extension Notification.Name {
-    /// A short line for the Prayer screen's toast (see TodayView).
+    /// A short line for the Prayer screen's note at the bottom (see TodayView). The object is a String,
+    /// or a PrayerToast when the note comes with Undo.
     static let ptaToast = Notification.Name("ptaToast")
+}
+
+/// A note for the bottom of the Prayer screen, with Undo when a bell tap made the change.
+struct PrayerToast {
+    let line: String
+    var undo: (@MainActor () -> Void)? = nil
 }
 
 @MainActor
@@ -146,6 +155,8 @@ private struct PrayerChoiceSheet: View {
     @Environment(\.look) private var look
     let prayer: Prayer
     @Binding var justSet: Prayer?
+    /// Hear it under Azan, Notification and Alarm: one sound at a time.
+    @State private var hear = HearIt()
 
     private func pick(_ new: AlertChoice) {
         let was = model.prefs.alertMode(prayer)
@@ -164,21 +175,25 @@ private struct PrayerChoiceSheet: View {
             .padding(.top, 22).padding(.bottom, 8)
             List {
                 ForEach(AlertChoice.choices(for: prayer, azanAvailable: Azan.isAvailable)) { choice in
-                    Button { pick(choice) } label: {
-                        HStack(alignment: .top, spacing: 12) {
-                            Image(systemName: current == choice ? "largecircle.fill.circle" : "circle")
-                                .foregroundStyle(current == choice ? p.ac : Color.secondary)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
-                                Text(choice.help).font(.footnote).foregroundStyle(.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Button { pick(choice) } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: current == choice ? "largecircle.fill.circle" : "circle")
+                                    .foregroundStyle(current == choice ? p.ac : Color.secondary)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                    Text(choice.help).font(.footnote).foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Spacer(minLength: 0)
                             }
-                            Spacer(minLength: 0)
+                            .contentShape(Rectangle())
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(current == choice ? .isSelected : [])
+                        // Its own button, so hearing a sound never changes the choice.
+                        HearItButton(choice: choice, hear: hear).padding(.leading, 32)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(current == choice ? .isSelected : [])
                     .listRowBackground(Color.clear)
                     .listRowSeparatorTint(p.sep)
                 }
@@ -194,6 +209,7 @@ private struct PrayerChoiceSheet: View {
         }
         .background(SkyNow())
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { hear.stop() }
     }
 }
 
@@ -357,7 +373,7 @@ private struct AlertsDoorsSection: View {
     var body: some View {
         let p = model.prefs
         let on = Prayer.allCases.filter { p.alertMode($0) != .off }.count
-        let alarms = Prayer.allCases.filter { p.alertMode($0) == .alarm }.count + (p.sahurAlarm != nil ? 1 : 0)
+        let alarms = Prayer.allCases.filter { p.alertMode($0) == .alarm }.count + (p.sahurAlarm != nil ? 1 : 0) + (p.tahajjudAlarm != nil ? 1 : 0)
         let reminders = EndReminder.prayers.filter { (p.endMinutes[$0.rawValue] ?? 0) > 0 }.count
             + (p.awayReminder ? 1 : 0) + (p.trackerEnabled && p.windowNudge ? 1 : 0)
         Section {
@@ -379,6 +395,8 @@ private struct AlertsTopicPage: View {
     @Binding var path: [AlertsPage]
     @Binding var justSet: Prayer?
     @Environment(\.look) private var look
+    /// The one See it drawing open on the Reminders page, so the page stays calm.
+    @State private var preview: ReminderPreview?
 
     private var title: String {
         switch topic {
@@ -401,12 +419,13 @@ private struct AlertsTopicPage: View {
                     AzanSection().lookRows(look)
                 case .alarms:
                     NextAlarmSection().lookRows(look)
+                    TahajjudAlarmSection().lookRows(look)
                     AlarmSoundSection().lookRows(look)
                     WakeHadithSection(part: .morning).lookRows(look)
                 case .reminders:
-                    EndReminderSection().lookRows(look)
-                    ExtrasSection(part: .nudge).lookRows(look)
-                    AwayReminderSection().lookRows(look)
+                    EndReminderSection(preview: $preview).lookRows(look)
+                    ExtrasSection(part: .nudge, preview: $preview).lookRows(look)
+                    AwayReminderSection(preview: $preview).lookRows(look)
                     FunRemindersRow().lookRows(look)
                 case .ramadan:
                     ExtrasSection(part: .fasting).lookRows(look)
@@ -834,7 +853,7 @@ private struct NextAlarmSection: View {
 
     private var alarmNote: String {
         if #available(iOS 26.0, *) {
-            return Device.words("An alarm rings even in Silent mode and Focus, like the Clock app. Tap Stop to end it. Snooze 5 min rings it once more in 5 minutes.")
+            return Device.words(W("alerts.alarmNote26"))
         }
         return W("phone.alerts.alarmAsNotification")
     }
@@ -857,6 +876,7 @@ private struct NextAlarmSection: View {
         withAnimation {
             model.prefs.wakeUp = nil
             model.prefs.sahurAlarm = nil
+            model.prefs.tahajjudAlarm = nil
             for prayer in PrayerAlarmTiming.prayers { model.prefs.setAlarm(nil, for: prayer) }
             model.prefs.jumuahLeaveAlarm = false
         }
@@ -888,6 +908,8 @@ private struct ExtrasSection: View {
     /// Fasting: Sahur alarm and the Ramadan reminders. Nudge: the tracker nudge, shown under Reminders.
     enum Part { case fasting, nudge }
     var part: Part = .fasting
+    /// The open See it drawing on the Reminders page (the nudge has one).
+    var preview: Binding<ReminderPreview?> = .constant(nil)
 
     var body: some View {
         if part == .fasting { fasting }
@@ -936,7 +958,7 @@ private struct ExtrasSection: View {
             ramadanSwitch(W("settings.imsakAlert"), W("phone.alerts.imsakBody", ["extra": about { model.imsak($0).addingTimeInterval(-600) }]), \.imsakAlert)
             ramadanSwitch(W("settings.berbukaAlert"), W("phone.alerts.berbukaBody", ["time": maghrib, "extra": about { $0.time(.maghrib) }]), \.berbukaAlert)
             ramadanSwitch(W("settings.qiyam"),
-                          "On the last ten nights of Ramadan, a notification when the last third of the night begins, the best time for qiyam.\(model.nextLastThird().map { " About \(model.formatted($0)) here." } ?? "")",
+                          W("settings.qiyamSub") + (model.nextLastThird().map { " " + W("settings.qiyamAbout", ["time": model.formatted($0)]) } ?? ""),
                           \.qiyamAlert)
         } header: {
             Text(W("alerts.ramadanOnly"))
@@ -947,12 +969,18 @@ private struct ExtrasSection: View {
 
     @ViewBuilder private var nudge: some View {
         Section {
-            Toggle(isOn: Binding(get: { model.prefs.windowNudge }, set: { model.prefs.windowNudge = $0 })) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(W("settings.nudge"))
-                    Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 8) {
+                Toggle(isOn: Binding(get: { model.prefs.windowNudge }, set: { model.prefs.windowNudge = $0 })) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("settings.nudge"))
+                        Text(W("phone.alerts.nudgeSub")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }.lookSwitch()
+                SeeItButton(which: .nudge, open: preview, hint: W("settings.nudge"))
+                if preview.wrappedValue == .nudge {
+                    ReminderTimeline(which: .nudge).padding(.bottom, 4).transition(.opacity)
                 }
-            }.lookSwitch()
+            }
         }
     }
 
@@ -1210,7 +1238,14 @@ private struct AlarmSoundSection: View {
                 } label: {
                     HStack {
                         Image(systemName: "play.circle").foregroundStyle(.secondary)
-                        Text(sound.label).foregroundStyle(.primary)
+                            .opacity(sound.fileName == nil ? 0 : 1)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(sound.label).foregroundStyle(.primary)
+                            if sound.fileName == nil && on {
+                                Text(W("alerts.classicNote")).font(.footnote).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
                         Spacer()
                         Image(systemName: "checkmark").font(.body.weight(.semibold))
                             .foregroundStyle(look.palette.actx)
@@ -1328,6 +1363,8 @@ private struct PrayerAlertPage: View {
     @Environment(\.look) private var look
     @Environment(AppModel.self) private var model
     let prayer: Prayer
+    /// Hear it under Azan, Notification and Alarm: one sound at a time.
+    @State private var hear = HearIt()
 
     var body: some View {
         let name = prayer.name(model.naming)
@@ -1353,23 +1390,27 @@ private struct PrayerAlertPage: View {
             Section {
                 ForEach(AlertChoice.choices(for: prayer, azanAvailable: Azan.isAvailable)) { choice in
                     let on = p.alertChoice(prayer) == choice
-                    Button { applyAlertChoice(choice, prayer, model: model) } label: {
-                        HStack(alignment: .top, spacing: 12) {
-                            Image(systemName: choice.symbol).frame(width: 22)
-                                .foregroundStyle(choice == .alarm ? look.palette.actx : Color.primary)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
-                                Text(choice == .alarm && prayer == .fajr ? W("phone.alerts.helpAlarmFajr", ["name": name]) : choice.help)
-                                    .font(.footnote).foregroundStyle(.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Button { applyAlertChoice(choice, prayer, model: model) } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: choice.symbol).frame(width: 22)
+                                    .foregroundStyle(choice == .alarm ? look.palette.actx : Color.primary)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(choice.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                    Text(choice == .alarm && prayer == .fajr ? W("phone.alerts.helpAlarmFajr", ["name": name]) : choice.help)
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Spacer()
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(look.palette.actx).opacity(on ? 1 : 0)
                             }
-                            Spacer()
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(look.palette.actx).opacity(on ? 1 : 0)
+                            .contentShape(Rectangle())
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(on ? .isSelected : [])
+                        // Its own button, so hearing a sound never changes the choice.
+                        HearItButton(choice: choice, hear: hear).padding(.leading, 34)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             } header: {
                 Text(W("alerts.howReach", ["name": name]))
@@ -1424,6 +1465,7 @@ private struct PrayerAlertPage: View {
         .tint(look.palette.accent)
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { hear.stop() }
     }
 
     private func dayWord(_ date: Date) -> String {
@@ -1639,10 +1681,66 @@ private struct CheckRow: View {
 
 // MARK: - The bell on the Prayer screen
 
-/// Tap a bell: Off, then Notify, then Alarm, then Off again.
+/// Tap a bell: Off, then Notify, then Alarm, then Off again. A short note at the bottom of the Prayer
+/// screen says what the tap did ("Asar is now an alarm. It rings even on silent."), with Undo.
 @MainActor
 func cycleAlert(_ prayer: Prayer, model: AppModel) {
-    applyAlertMode(model.prefs.nextAlertMode(prayer), prayer, model: model)
+    let before = AlertSnapshot(model.prefs, prayer)
+    let mode = model.prefs.nextAlertMode(prayer)
+    applyAlertMode(mode, prayer, model: model, surprise: false)
+    let name = prayer.name(model.naming)
+    let key: String
+    switch mode {
+    case .off: key = "alerts.nowOff"
+    case .notify: key = model.prefs.alertChoice(prayer) == .azan ? "alerts.nowAzan" : "alerts.nowNotify"
+    case .alarm: key = "alerts.nowAlarm"
+    }
+    var line = W(key, ["name": name])
+    // The little surprise for Subuh stays, in the same note.
+    if prayer == .fajr, mode != .off, model.prefs.littleSurprises { line += " " + W("alerts.fajrSet", ["name": name]) }
+    AccessibilityNotification.Announcement(line).post()
+    NotificationCenter.default.post(name: .ptaToast, object: PrayerToast(line: line, undo: { undoAlert(before, model: model) }))
+}
+
+/// One prayer's alert settings as they were before a bell tap, so Undo puts them back exactly.
+struct AlertSnapshot {
+    let prayer: Prayer
+    let notificationsEnabled: Bool
+    let notifyPrayers: Set<Prayer>
+    let wakeUp: WakeUpTiming?
+    let alarm: PrayerAlarmTiming?
+    let quietPrayers: Set<Prayer>
+    let azanSound: Bool
+
+    init(_ p: Preferences, _ prayer: Prayer) {
+        self.prayer = prayer
+        notificationsEnabled = p.notificationsEnabled
+        notifyPrayers = p.notifyPrayers
+        wakeUp = p.wakeUp
+        alarm = p.alarm(for: prayer)
+        quietPrayers = p.quietPrayers
+        azanSound = p.azanSound
+    }
+
+    func restore(_ p: inout Preferences) {
+        p.notificationsEnabled = notificationsEnabled
+        p.notifyPrayers = notifyPrayers
+        if prayer == .fajr { p.wakeUp = wakeUp } else { p.setAlarm(alarm, for: prayer) }
+        p.quietPrayers = quietPrayers
+        p.azanSound = azanSound
+    }
+}
+
+/// Undo on the bell note: the settings go back, and the alerts are set again the way a normal change sets them.
+@MainActor
+func undoAlert(_ before: AlertSnapshot, model: AppModel) {
+    var p = model.prefs
+    before.restore(&p)
+    withAnimation { model.prefs = p }
+    let mode = model.prefs.alertMode(before.prayer)
+    Task {
+        if mode == .off { await WakeUpAlarm.stopRinging() } else { await askForAlerts() }
+    }
 }
 
 /// Hold a bell (or tap a prayer on the dial): pick Off, Notify or Alarm, or open its page.
@@ -1669,12 +1767,10 @@ enum AlarmPreview {
 
     static func play(_ sound: AlarmSound) {
         stop()
+        // Classic is the iPhone's own alarm, which apps can't play. Nothing stands in for it (a beep sounded
+        // like the wrong alarm); the Alarm sound list and Hear it say so in words instead.
         guard let file = sound.fileName,
-              let url = Bundle.main.url(forResource: (file as NSString).deletingPathExtension, withExtension: "caf") else {
-            // Classic is the iPhone's own alarm, which apps can't play; a short system alert stands in.
-            AudioServicesPlayAlertSound(SystemSoundID(1005))
-            return
-        }
+              let url = Bundle.main.url(forResource: (file as NSString).deletingPathExtension, withExtension: "caf") else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         player = try? AVAudioPlayer(contentsOf: url)
@@ -1695,22 +1791,29 @@ enum AlarmPreview {
 /// Early reminders when away from home: one choice per prayer. Home and the check stay on the phone.
 private struct AwayReminderSection: View {
     @Environment(AppModel.self) private var model
+    @Binding var preview: ReminderPreview?
 
     private func word(_ m: Int) -> String { m == 60 ? W("early.hour") : W("early.min", ["n": m]) }
 
     var body: some View {
         Section {
-            Toggle(isOn: Binding(
-                get: { model.prefs.awayReminder },
-                set: { on in
-                    model.prefs.awayReminder = on
-                    if on { Task { await askForAlerts() } }
-                })) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(W("early.awaySwitch"))
-                    Text(W("early.awaySwitchSub")).font(.footnote).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 8) {
+                Toggle(isOn: Binding(
+                    get: { model.prefs.awayReminder },
+                    set: { on in
+                        model.prefs.awayReminder = on
+                        if on { Task { await askForAlerts() } }
+                    })) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(W("early.awaySwitch"))
+                        Text(W("early.awaySwitchSub")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }.lookSwitch()
+                SeeItButton(which: .away, open: $preview, hint: W("early.awayHead"))
+                if preview == .away {
+                    ReminderTimeline(which: .away).padding(.bottom, 4).transition(.opacity)
                 }
-            }.lookSwitch()
+            }
             if model.prefs.home == nil {
                 Text(W("early.noHome")).font(.footnote).foregroundStyle(.secondary)
             } else if !model.prefs.homeConfirmed {
@@ -1740,8 +1843,15 @@ private struct AwayReminderSection: View {
 /// "Before time ends": one quiet reminder per prayer, Off until chosen.
 private struct EndReminderSection: View {
     @Environment(AppModel.self) private var model
+    @Binding var preview: ReminderPreview?
     var body: some View {
         Section {
+            VStack(alignment: .leading, spacing: 8) {
+                SeeItButton(which: .ends, open: $preview, hint: W("alerts.endReminder"))
+                if preview == .ends {
+                    ReminderTimeline(which: .ends).padding(.bottom, 4).transition(.opacity)
+                }
+            }
             ForEach(EndReminder.prayers) { prayer in
                 Picker(prayer.name(model.naming), selection: Binding(
                     get: { model.prefs.endMinutes[prayer.rawValue] ?? 0 },
@@ -1774,6 +1884,254 @@ private struct LookSwitch: ViewModifier {
 
 private extension View {
     func lookSwitch() -> some View { modifier(LookSwitch()) }
+}
+
+// MARK: - See it, on the Reminders page
+
+/// The three reminders on the Reminders page that can show where they land.
+enum ReminderPreview { case ends, nudge, away }
+
+/// See it under a reminder, Hide when its drawing is open. Opening one closes any other on the page.
+private struct SeeItButton: View {
+    @Environment(\.look) private var look
+    let which: ReminderPreview
+    @Binding var open: ReminderPreview?
+    let hint: String
+
+    var body: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) { open = open == which ? nil : which }
+        } label: {
+            Text(W(open == which ? "settings.hidePreview" : "settings.seeIt"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(look.palette.actx)
+        }
+        .buttonStyle(.borderless)
+        .accessibilityHint(hint)
+    }
+}
+
+/// Where a reminder lands in today's Asar time: a bar with the time from Asar to Maghrib shaded, and a pin
+/// for each reminder. Drawn from what is set now; nothing here changes what is scheduled.
+private struct ReminderTimeline: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    let which: ReminderPreview
+
+    private struct Pin {
+        let at: Date
+        let label: String
+        let filled: Bool
+    }
+
+    var body: some View {
+        if let day = model.day(containing: .now) {
+            let start = day.time(.asr), end = day.time(.maghrib)
+            drawing(start: start, end: end, pins: pins(start: start, end: end))
+        }
+    }
+
+    private func pins(start: Date, end: Date) -> [Pin] {
+        let p = model.prefs
+        switch which {
+        case .ends:
+            let m = p.endMinutes[Prayer.asr.rawValue] ?? 0
+            return [Pin(at: end.addingTimeInterval(Double(-(m > 0 ? m : EndReminder.defaultMinutes)) * 60), label: W("alerts.seeThis"), filled: true)]
+        case .nudge:
+            return [Pin(at: end.addingTimeInterval(-30 * 60), label: W("alerts.seeThis"), filled: true)]
+        case .away:
+            let home = max(p.reminderMinutesBefore, 0)
+            let away = p.awayMinutes[Prayer.asr.rawValue] ?? 0
+            return [Pin(at: start.addingTimeInterval(Double(-home) * 60), label: W("alerts.seeHome"), filled: false),
+                    Pin(at: start.addingTimeInterval(Double(-(away > 0 ? away : 30)) * 60), label: W("alerts.seeAway"), filled: true)]
+        }
+    }
+
+    private func drawing(start: Date, end: Date, pins: [Pin]) -> some View {
+        let accent = look.palette.accent
+        let asr = "\(Prayer.asr.name(model.naming)) \(model.formatted(start))"
+        let maghrib = "\(Prayer.maghrib.name(model.naming)) \(model.formatted(end))"
+        // The bar starts a little before the earliest pin, so the pins before Asar fit.
+        let first = min(pins.map(\.at).min() ?? start, start)
+        let span = max(end.timeIntervalSince(first), 60)
+        let lo = first.addingTimeInterval(-span * 0.06), hi = end.addingTimeInterval(span * 0.06)
+        let labelRow: CGFloat = 17
+        let barY = CGFloat(pins.count) * labelRow + 14
+        let height = barY + 34
+        return GeometryReader { geo in
+            let w = geo.size.width
+            let x: (Date) -> CGFloat = { t in
+                CGFloat(t.timeIntervalSince(lo) / hi.timeIntervalSince(lo)) * w
+            }
+            ZStack(alignment: .topLeading) {
+                // The track, in a quiet grey, and the time to pray shaded on it.
+                Capsule().fill(Color.primary.opacity(0.12))
+                    .frame(width: w, height: 8)
+                    .offset(y: barY - 4)
+                Capsule().fill(accent.opacity(0.35))
+                    .frame(width: max(x(end) - x(start), 8), height: 8)
+                    .offset(x: x(start), y: barY - 4)
+                Rectangle().fill(accent).frame(width: 2, height: 16).offset(x: x(start) - 1, y: barY - 8)
+                Rectangle().fill(accent).frame(width: 2, height: 16).offset(x: x(end) - 1, y: barY - 8)
+                ForEach(pins.indices, id: \.self) { i in
+                    let pin = pins[i]
+                    let top = CGFloat(i) * labelRow
+                    Rectangle().fill(accent.opacity(0.6))
+                        .frame(width: 1.5, height: max(barY - top - labelRow, 2))
+                        .offset(x: x(pin.at) - 0.75, y: top + labelRow - 2)
+                    Group {
+                        if pin.filled {
+                            Circle().fill(accent)
+                        } else {
+                            Circle().strokeBorder(accent, lineWidth: 2.5)
+                        }
+                    }
+                    .frame(width: 13, height: 13)
+                    .offset(x: x(pin.at) - 6.5, y: barY - 6.5)
+                    place(Text(pin.label).font(.caption.weight(.semibold)).foregroundStyle(look.palette.actx),
+                          centre: x(pin.at), top: top, width: w)
+                }
+                place(Text(asr).font(.caption).foregroundStyle(.secondary), centre: x(start), top: barY + 12, width: w)
+                place(Text(maghrib).font(.caption).foregroundStyle(.secondary), centre: x(end), top: barY + 12, width: w)
+            }
+            .frame(width: w, height: height, alignment: .topLeading)
+        }
+        .frame(height: height)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(pins.map { "\($0.label), \(model.formatted($0.at))" }.joined(separator: ". ") + ". \(asr). \(maghrib)")
+    }
+
+    /// A label centred on x, kept inside the drawing at either end.
+    private func place(_ text: some View, centre x: CGFloat, top: CGFloat, width w: CGFloat) -> some View {
+        text
+            .lineLimit(1)
+            .fixedSize()
+            .alignmentGuide(.leading) { d in -min(max(x - d.width / 2, 0), max(w - d.width, 0)) }
+            .alignmentGuide(.top) { _ in -top }
+    }
+}
+
+// MARK: - Tahajjud alarm
+
+/// The Tahajjud alarm on the Alarms page, not only in the guided setup: Off, 30 minutes or 1 hour before Subuh.
+private struct TahajjudAlarmSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        // The older "30 min before Subuh for tahajjud" of the Subuh alarm counts as this alarm, as in the guide.
+        let current = model.prefs.tahajjudAlarm ?? (model.prefs.wakeUp == .fajrMinus30 ? TahajjudTiming.fajrMinus30 : nil)
+        Section {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(W("alerts.tahajjudRow"))
+                Text(W("alerts.tahajjudRowSub", ["fajr": Prayer.fajr.name(model.naming)])).font(.footnote).foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            AlarmChoiceRow(title: W("common.off"), selected: current == nil) { set(nil) }
+            ForEach(TahajjudTiming.allCases) { timing in
+                AlarmChoiceRow(title: timing.label(model.naming), detail: model.nextTime(timing.date), selected: current == timing) {
+                    set(timing)
+                }
+            }
+        }
+    }
+
+    /// The same change the guided setup makes for its Tahajjud question.
+    private func set(_ timing: TahajjudTiming?) {
+        var p = model.prefs
+        if p.wakeUp == .fajrMinus30 { p.wakeUp = nil }
+        p.tahajjudAlarm = timing
+        withAnimation { model.prefs = p }
+        Task {
+            if timing != nil { await askForAlerts() } else { await WakeUpAlarm.stopRinging() }
+        }
+    }
+}
+
+// MARK: - Hear it
+
+/// Hear it beside Azan, Notification and Alarm: a few seconds of the real sound. One sound at a time,
+/// and pressing it never changes the choice. The page stops it when it goes away.
+@Observable
+final class HearIt {
+    private(set) var playing: AlertChoice?
+    @ObservationIgnored private var player: AVAudioPlayer?
+    @ObservationIgnored private var round = 0
+
+    func toggle(_ choice: AlertChoice, voice: String, alarm: AlarmSound) {
+        if playing == choice { stop(); return }
+        stop()
+        let seconds: Double
+        switch choice {
+        case .azan:
+            // Their own azan comes first, as in the real notification; otherwise the chosen voice's short call.
+            let url = OwnAzan.fileURL ?? Azan.voiceOrDefault(voice).flatMap { v in Azan.url(v, Azan.kind(for: v, full: false, fajr: false)) }
+            guard let url, let p = try? AVAudioPlayer(contentsOf: url) else { return }
+            try? AVAudioSession.sharedInstance().setCategory(.playback)
+            player = p
+            p.play()
+            // A notification plays up to 30 seconds of it.
+            seconds = min(p.duration, 30) + 0.2
+        case .notification:
+            AudioServicesPlaySystemSound(SystemSoundID(1007))
+            seconds = 1.5
+        case .alarm:
+            // Classic is the phone's own alarm, which apps can't play: the row says so instead.
+            guard alarm.fileName != nil else { return }
+            AlarmPreview.play(alarm)
+            seconds = 5
+        case .off:
+            return
+        }
+        playing = choice
+        let mine = round
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard let self, self.round == mine else { return }
+            self.stop()
+        }
+    }
+
+    func stop() {
+        round += 1
+        if player != nil {
+            player?.stop()
+            player = nil
+            // Let music the person was playing carry on.
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+        if playing == .alarm { AlarmPreview.stop() }
+        playing = nil
+    }
+}
+
+/// The small Hear it button under a choice's line. For Alarm with Classic chosen, a short line instead.
+private struct HearItButton: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.look) private var look
+    let choice: AlertChoice
+    let hear: HearIt
+
+    var body: some View {
+        if choice == .alarm && model.prefs.alarmSound.fileName == nil {
+            Text(W("alerts.classicNote"))
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        } else if choice != .off {
+            let on = hear.playing == choice
+            Button {
+                hear.toggle(choice, voice: model.prefs.azanVoice, alarm: model.prefs.alarmSound)
+            } label: {
+                Label(W(on ? "alerts.azanStop" : "alerts.hearIt"), systemImage: on ? "stop.circle.fill" : "play.circle.fill")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(look.palette.actx)
+                    .frame(minHeight: 32)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityHint(choice.word)
+        }
+    }
 }
 
 // MARK: - The self check

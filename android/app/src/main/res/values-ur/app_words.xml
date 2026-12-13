@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">سورج کی باتیں</string>
     <string name="settings_funBarakah" formatted="false">برکت کا دن</string>
     <string name="settings_funArabic" formatted="false">عربی اور انگریزی</string>
-    <string name="settings_funFoot" formatted="false">پورے دن کے لیے ایک موضوع، تاریخ سے چنا جاتا ہے، انٹرنیٹ کی ضرورت نہیں۔ جمعہ اور رمضان کے اپنے سیٹ ہیں۔ دلچسپ سطریں ابھی انگریزی میں ہیں، اس لیے دوسری زبانوں میں کلاسیکی سطریں رہتی ہیں۔</string>
+    <string name="settings_funFoot" formatted="false">پورے دن کے لیے ایک انداز، تاریخ سے چنا جاتا ہے، انٹرنیٹ کی ضرورت نہیں۔ دلچسپ جملے ابھی صرف انگریزی میں ہیں، اس لیے دوسری زبانوں میں سادہ جملے رہتے ہیں۔</string>
     <string name="settings_tracker" formatted="false">ٹریکر</string>
     <string name="settings_trackerFoot" formatted="false">نماز گزرنے کے بعد نماز اسکرین پر اسے ٹیپ کر کے نشان لگائیں، اور سلسلہ قائم رکھیں۔ سلسلے پر ٹیپ کر کے دن کو عذر (حیض، بیماری) قرار دیں تاکہ وہ جاری رہے۔ صرف اسی براؤزر میں محفوظ۔</string>
     <string name="settings_trackerOn" formatted="false">نماز ٹریکر</string>
     <string name="settings_trackerShowTime" formatted="false">میرے نماز پڑھنے کا وقت دکھائیں</string>
     <string name="settings_trackerShowTimeSub" formatted="false">نشان کے بعد ایک چھوٹا وقت۔ بند کرنے پر صرف نشان رہتا ہے۔</string>
-    <string name="settings_nudge" formatted="false">وقت ختم ہونے سے پہلے یاد دہانی</string>
+    <string name="settings_nudge" formatted="false">اگر میں نے نشان نہیں لگایا</string>
     <string name="settings_nudgeSub" formatted="false">نماز کا وقت ختم ہونے سے تقریباً 30 منٹ پہلے ایک ہلکی اطلاع، صرف اگر آپ نے نشان نہ لگایا ہو۔ {name} کے لیے نہیں، جو {until} تک کھلا رہتا ہے۔ وقفے کے دوران کبھی نہیں۔</string>
     <string name="settings_display" formatted="false">ڈسپلے</string>
     <string name="settings_language" formatted="false">زبان</string>
@@ -823,9 +823,9 @@
     <string name="alerts_modeOff" formatted="false">بند</string>
     <string name="alerts_modeNotify" formatted="false">اطلاع</string>
     <string name="alerts_modeAlarm" formatted="false">الارم</string>
-    <string name="alerts_nowOff" formatted="false">{name} بند</string>
-    <string name="alerts_nowNotify" formatted="false">{name} کی اطلاع آن</string>
-    <string name="alerts_nowAlarm" formatted="false">{name} کا الارم آن</string>
+    <string name="alerts_nowOff" formatted="false">{name} کی اطلاعات بند</string>
+    <string name="alerts_nowNotify" formatted="false">{name} اب اطلاع ہے</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} اب الارم ہے۔ یہ سائلنٹ پر بھی بجتا ہے۔</string>
     <string name="alerts_today" formatted="false">آج</string>
     <string name="alerts_tomorrow" formatted="false">کل</string>
     <string name="alerts_whenEnds" formatted="false">جب {name} ختم ہو</string>
@@ -837,7 +837,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}، الارم</string>
     <string name="alerts_fridayNotify" formatted="false">{when}، اطلاع</string>
     <string name="alerts_helpOff" formatted="false">اس نماز کے لیے کچھ نہیں</string>
-    <string name="alerts_helpNotify" formatted="false">اسکرین پر ایک خاموش اطلاع۔ فون خاموش ہو تو چھوٹ سکتی ہے۔ ہلکی یاد دہانی کے لیے اچھی۔</string>
+    <string name="alerts_helpNotify" formatted="false">فون کی معمول کی اطلاعی آواز کے ساتھ ایک پیغام۔ سائلنٹ موڈ میں آواز نہیں آتی۔</string>
     <string name="alerts_helpAlarm" formatted="false">بند کرنے تک بجتا ہے، خاموش موڈ میں بھی۔ 5 منٹ اسنوز۔</string>
     <string name="alerts_helpAlarmFajr" formatted="false">ہر صبح بجتا ہے، خاموش موڈ میں بھی۔ آپ جہاں بھی ہوں {name} کے ساتھ چلتا ہے۔ 5 منٹ اسنوز۔</string>
     <string name="alerts_needsInstall" formatted="false">اطلاعات کے لیے ایپ ہوم اسکرین پر شامل کریں</string>
@@ -852,8 +852,8 @@
     <string name="alerts_endReminderSub" formatted="false">اس نماز کا وقت ختم ہونے سے پہلے ایک خاموش اطلاع۔ نہ اذان، نہ الارم۔</string>
     <string name="alerts_endBeforeSubuh" formatted="false">{name} سے 30 منٹ پہلے</string>
     <string name="notify_endBody" formatted="false">{name} کا وقت {next} تک ہے، {time} بجے۔</string>
-    <string name="alerts_headsUp" formatted="false">پیشگی یاد دہانی</string>
-    <string name="alerts_headsUpSub" formatted="false">اطلاع پر رکھی ہر نماز سے اتنے منٹ پہلے ایک اضافی اطلاع</string>
+    <string name="alerts_headsUp" formatted="false">نماز کا وقت شروع ہونے سے پہلے</string>
+    <string name="alerts_headsUpSub" formatted="false">اتنے منٹ پہلے ایک اطلاع، ہر اس نماز کے لیے جو اطلاع پر ہے۔</string>
     <string name="alerts_headsUpSame" formatted="false">اطلاع پر رکھی ہر نماز کے لیے یکساں</string>
     <string name="alerts_eachFoot" formatted="false">بند، اطلاع یا الارم چنیں۔ عین وقت چننے کے لیے بدلیں ٹیپ کریں۔ اطلاع فون خاموش ہونے پر خاموش رہتی ہے۔ الارم بند کرنے تک بجتا ہے۔</string>
     <string name="alerts_nextAlarm" formatted="false">اگلا الارم {when} {time}</string>
@@ -1193,7 +1193,7 @@
     <string name="settings_pretendFoot" formatted="false">رمضان یا عید کی آزمائشی تاریخ دکھاتا ہے تاکہ آپ پہلے سے آزما سکیں۔</string>
     <string name="settings_pretendOnFoot" formatted="false">آزمائشی موڈ آن ہے۔ ایپ آج کی نہیں بلکہ آزمائشی تاریخ دکھا رہی ہے۔ اوقات پر بھروسہ کرنے سے پہلے اسے بند کریں۔</string>
     <string name="settings_trackerFootPhone" formatted="false">نماز اسکرین پر ہر نماز کا وقت گزرنے کے بعد اسے نشان لگائیں اور اپنا سلسلہ جاری رکھیں۔ حیض یا بیماری جیسے عذر والے دن کے لیے سلسلے پر ٹیپ کریں تاکہ یہ چلتا رہے۔ آپ کے فون پر رہتا ہے۔ ایپل ڈیوائسز پر آپ کے اپنے iCloud سے ہم آہنگ ہوتا ہے۔</string>
-    <string name="settings_trackerNudgeNote" formatted="false">وقت ختم ہونے سے پہلے کی یاد دہانی الرٹس اور الارم میں ہے۔</string>
+    <string name="settings_trackerNudgeNote" formatted="false">جن نمازوں پر نشان نہیں لگا ان کی یاد دہانی اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہے۔</string>
     <string name="settings_movingFootPhone" formatted="false">QR کوڈ یا لنک آپ کی جگہیں، انتخاب اور ٹریکر منتقل کرتا ہے۔ کوئی اکاؤنٹ نہیں اور کچھ اپ لوڈ نہیں ہوتا۔ Android، iPhone اور ویب پر چلتا ہے۔ Google بیک اپ سے نیا Android فون سیٹ کرنے پر بھی یہ آ جاتے ہیں۔</string>
     <string name="settings_privacyPhone" formatted="false">آپ کا درست مقام آپ کے فون پر ہی رہتا ہے</string>
     <string name="settings_privacyMasjid" formatted="false">مسجد کی تلاش صرف آپ کا علاقہ بھیجتی ہے</string>
@@ -1378,7 +1378,7 @@
     <string name="early_masterSub" formatted="false">تمام پہلے کی یاد دہانیاں یہاں سے بند کریں</string>
     <string name="early_awayHead" formatted="false">جب میں گھر سے دور ہوں</string>
     <string name="early_awaySwitch" formatted="false">جب میں باہر ہوں تو یاد دلائیں</string>
-    <string name="early_awaySwitchSub" formatted="false">تاکہ آپ کو نماز کی جگہ ڈھونڈنے کا وقت مل سکے</string>
+    <string name="early_awaySwitchSub" formatted="false">پہلے آتی ہے تاکہ نماز کی جگہ ڈھونڈنے کا وقت ملے</string>
     <string name="early_home" formatted="false">گھر</string>
     <string name="early_howEarly" formatted="false">ہر نماز کے لیے کتنا پہلے</string>
     <string name="early_howEarlyFoot" formatted="false">فجر بند سے شروع ہوتی ہے کیونکہ زیادہ تر لوگ سو رہے ہوتے ہیں۔ اس کے بجائے فجر کا الارم استعمال کریں۔</string>
@@ -1399,9 +1399,9 @@
     <string name="all_step1" formatted="false">نماز کے وقت کیا ہو؟</string>
     <string name="all_offDesc" formatted="false">ان نمازوں کے لیے کچھ نہیں۔</string>
     <string name="all_notifyName" formatted="false">نوٹیفکیشن</string>
-    <string name="all_notifyDesc" formatted="false">عام الرٹ آواز کے ساتھ آپ کی اسکرین پر پیغام۔</string>
+    <string name="all_notifyDesc" formatted="false">فون کی معمول کی اطلاعی آواز کے ساتھ ایک پیغام۔ سائلنٹ موڈ میں آواز نہیں آتی۔</string>
     <string name="all_azanName" formatted="false">اذان</string>
-    <string name="all_azanDesc" formatted="false">پیغام جو اذان چلاتا ہے۔ آواز میں مختصر یا مکمل اذان چنیں۔</string>
+    <string name="all_azanDesc" formatted="false">ایک پیغام جو اذان چلاتا ہے۔ مختصر یا پوری اذان اذان کے صفحے پر چنیں۔</string>
     <string name="all_alarmDesc" formatted="false">گھڑی کی طرح آپ کے روکنے تک بجتا ہے۔ سائلنٹ پر بھی چلتا ہے۔</string>
     <string name="all_step2" formatted="false">ہر نماز سے پہلے یاد دہانی</string>
     <string name="all_keep" formatted="false">جیسا ہے ویسا رہنے دیں</string>
@@ -1698,7 +1698,7 @@
     <string name="qibla_whyCompass" formatted="false">ہم قطب نما صرف ڈائل کو قبلہ کی طرف گھمانے کے لیے استعمال کرتے ہیں۔ کچھ بھی کہیں نہیں بھیجا جاتا۔</string>
     <string name="qibla_whyLocation" formatted="false">ہم آپ کا مقام صرف کعبہ کا رخ نکالنے کے لیے استعمال کرتے ہیں۔ یہ آپ کے فون پر رہتا ہے۔</string>
     <string name="alerts_modeAzan" formatted="false">اذان</string>
-    <string name="alerts_helpAzan" formatted="false">نماز کے لیے پکار، آواز کے ساتھ۔ صرف پانچ نمازوں کے اوقات پر۔ یہ پاپ اپ کی جگہ لیتی ہے۔</string>
+    <string name="alerts_helpAzan" formatted="false">اطلاع وہ اذان چلاتی ہے جو آپ نے اذان کے صفحے پر چنی ہے۔</string>
     <string name="alerts_pickHint" formatted="false">اذان، نوٹیفکیشن، الارم یا بند چنیں</string>
     <string name="alerts_threeWords" formatted="false">اذان، نوٹیفکیشن، الارم</string>
     <string name="alerts_threeWordsSub" formatted="false">ہم پوری ایپ میں صرف یہی تین الفاظ استعمال کرتے ہیں۔</string>
@@ -1806,7 +1806,7 @@
     <string name="alerts_tahajjud60" formatted="false">تہجد کے لیے {fajr} سے 1 گھنٹہ پہلے</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} {n} منٹ میں · {b}</string>
     <string name="guide_back" formatted="false">واپس</string>
-    <string name="alerts_nowAzan" formatted="false">{name} اذان آن</string>
+    <string name="alerts_nowAzan" formatted="false">{name} اب اذان چلاتی ہے</string>
     <string name="alerts_chipAzan" formatted="false">اذان {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} {time} میں</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2339,7 +2339,7 @@
     <string name="alerts_doorAlarms" formatted="false">الارم</string>
     <string name="alerts_doorAlarmsSub" formatted="false">الارم کی فہرست اور الارم کی آواز</string>
     <string name="alerts_doorReminders" formatted="false">یاد دہانیاں</string>
-    <string name="alerts_doorRemindersSub" formatted="false">وقت ختم ہونے سے پہلے، نرم یاد دہانی، گھر سے باہر ہوں تو</string>
+    <string name="alerts_doorRemindersSub" formatted="false">وقت ختم ہونے سے پہلے، اگر نشان نہ لگا ہو، گھر سے باہر</string>
     <string name="alerts_doorRamadan" formatted="false">رمضان اور روزہ</string>
     <string name="alerts_doorRamadanSub" formatted="false">سحری، امساک، افطار، قیام</string>
     <string name="alerts_doorQuiet" formatted="false">خاموشی اور فوکس</string>
@@ -2520,4 +2520,23 @@
     <string name="settings_funMoved" formatted="false">دلچسپ یاد دہانیاں اب اطلاعات اور الارم میں، یاد دہانیاں کے تحت ہیں۔</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">نماز کی اطلاعات کے الفاظ بدلتا ہے۔ اوقات اور آوازیں وہی رہتی ہیں۔</string>
+    <string name="settings_funNext" formatted="false">آپ کی اگلی اطلاع ایسی دکھے گی</string>
+    <string name="settings_funSurpriseSample" formatted="false">ہر دن ایک نیا انداز۔ جمعہ اور رمضان کے اپنے جملے ہیں۔</string>
+    <string name="alerts_hearIt" formatted="false">سنیں</string>
+    <string name="alerts_classicNote" formatted="false">کلاسک آپ کے فون کی اپنی الارم آواز ہے۔ ایپس اسے یہاں نہیں چلا سکتیں، یہ الارم بجنے پر سنائی دے گی۔</string>
+    <string name="alerts_seeThis" formatted="false">یہ یاد دہانی</string>
+    <string name="alerts_seeEnds" formatted="false">وقت ختم</string>
+    <string name="alerts_seeHome" formatted="false">گھر پر</string>
+    <string name="alerts_seeAway" formatted="false">گھر سے باہر</string>
+    <string name="today_tickTip" formatted="false">{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔ قضا کے لیے دبا کر رکھیں۔</string>
+    <string name="source_gradeWord" formatted="false">درجہ {grade}، {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">الارم سائلنٹ اور فوکس میں بھی بجتا ہے، گھڑی ایپ کی طرح۔ بند کرنے کے لیے روکیں تھپتھپائیں۔ 5 منٹ اسنوز اسے 5 منٹ بعد ایک بار پھر بجاتا ہے۔</string>
+    <string name="settings_qiyamAbout" formatted="false">یہاں تقریباً {time}۔</string>
+    <string name="verify_kindTimetable" formatted="false">اوقات کا جدول</string>
+    <string name="verify_kindMethod" formatted="false">طریقہ</string>
+    <string name="verify_kindHeard" formatted="false">سنی گئی اذان</string>
+    <string name="alerts_tahajjudRow" formatted="false">تہجد کا الارم</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">{fajr} سے پہلے نفل رات کی نماز کے لیے جگاتا ہے۔</string>
+    <string name="today_tickTipShort" formatted="false">{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔</string>
 </resources>

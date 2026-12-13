@@ -384,7 +384,10 @@ input, select, textarea { font: inherit; color: inherit; }
 .mode-switch button { flex: none; padding: 6px 9px; font-size: 13px; border-radius: 8px; }
 .mode-switch button.mode-alarm[aria-pressed="true"] { background: var(--gold, #E2B65A); color: #151A45; }
 .mode-cards { display: grid; gap: 10px; margin-bottom: 18px; }
-.mode-card { display: block; text-align: left; padding: 14px 16px; border-radius: 18px; background: var(--glass); border: 2px solid var(--stroke); color: inherit; }
+.mode-card { display: block; border-radius: 18px; background: var(--glass); border: 2px solid var(--stroke); color: inherit; }
+.mode-card-pick { display: block; width: 100%; text-align: left; padding: 14px 16px; color: inherit; background: none; border-radius: 16px; }
+/* Hear it sits under the help line; it plays the sound and never changes the choice. */
+.mode-card .mode-card-hear { display: inline-flex; align-items: center; gap: 6px; margin: -10px 16px 6px; }
 .mode-card.on { border-color: var(--gold, #E2B65A); }
 .mode-card-head { display: flex; align-items: center; gap: 8px; font-size: 17px; }
 .mode-card-tick { margin-left: auto; color: var(--gold, #E2B65A); }

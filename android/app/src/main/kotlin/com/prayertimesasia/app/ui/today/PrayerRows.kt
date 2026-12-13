@@ -362,7 +362,7 @@ fun BellButton(state: AppState, prayer: Prayer, mode: AlertChoice) {
                 onClickLabel = "Change to ${state.prefs.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = "Open $name in Alerts and alarms",
                 onLongClick = { state.openAlerts(prayer.raw) },
-                onClick = { state.cycleAlert(prayer) },
+                onClick = { state.bellTap(prayer) },
             )
             .semantics { contentDescription = "$name alert"; stateDescription = mode.word },
         contentAlignment = Alignment.Center,

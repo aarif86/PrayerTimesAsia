@@ -1623,7 +1623,7 @@ html[data-large-text] .pname { font-size: 20px; }
 :root[data-theme="light"] .masjid-title h1 { background: rgba(255, 255, 255, 0.78); }
 
 /* Settings, Text and time: See it under a switch opens one small preview of what it shows. */
-.item .see-it { display: inline-block; margin-top: 4px; padding: 6px 0; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--accent); background: none; }
+.see-it { display: inline-block; margin-top: 4px; padding: 6px 0; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--accent); background: none; }
 .look-preview { padding: 0 16px 14px; }
 .look-preview-page, .look-preview-card, .look-preview-dial { border-radius: 14px; background: color-mix(in srgb, var(--fg) 5%, transparent); }
 .look-preview-page { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px; }
@@ -1647,3 +1647,46 @@ html[data-large-text] .pname { font-size: 20px; }
 .look-preview-dots button { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: none; }
 .look-preview-dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 20%, transparent); }
 .look-preview-dots button[aria-current="true"] i { background: var(--gold); }
+
+/* Fun reminders: what it changes, the next alert drawn like a notification, and a real line under each style. */
+.fun-lead { margin: 4px 16px 0; font-size: 15px; line-height: 1.4; color: var(--fg2); }
+.fun-banner { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 18px; background: var(--fill2); border: 1px solid var(--stroke); }
+.fun-banner-icon { width: 30px; height: 30px; border-radius: 7px; flex: none; }
+.fun-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 15px; line-height: 1.35; }
+.fun-banner-text span { overflow-wrap: anywhere; }
+.fun-choice .sub { overflow-wrap: anywhere; }
+
+/* Reminders: the foot under Before time ends carries its See it button. */
+.reminder-foot .see-it { margin-top: 0; padding: 4px 0; min-height: 28px; font-size: 13px; }
+.reminder-foot + .look-preview { padding: 8px 0 0; }
+
+/* See it on Reminders: today's Asar time as a bar, with a pin where the reminder lands. */
+.reminder-timeline { padding: 12px 18px 10px; }
+.rt-labels, .rt-ends { position: relative; }
+.rt-pin-label, .rt-end-label { position: absolute; white-space: nowrap; font-size: 12px; line-height: 18px; }
+.rt-pin-label b { font-weight: 700; color: var(--accent); }
+.rt-end-label { top: 0; color: var(--fg2); }
+.rt-ends { height: 18px; }
+.rt-mid { transform: translateX(-50%); }
+.rt-start { transform: translateX(-6px); }
+.rt-end { transform: translateX(calc(-100% + 6px)); }
+.rt-bar { position: relative; height: 8px; margin: 6px 0; border-radius: 4px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
+.rt-window { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 4px; background: color-mix(in srgb, var(--accent) 38%, transparent); }
+.rt-stem { position: absolute; bottom: 50%; width: 2px; transform: translateX(-50%); background: color-mix(in srgb, var(--accent) 60%, transparent); }
+.rt-pin { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--sheet-solid); }
+.rt-pin.hollow { background: var(--sheet-solid); border: 2px solid var(--accent); }
+html[data-large-text] .rt-pin-label, html[data-large-text] .rt-end-label { font-size: 14px; }
+
+/* Prayer screen: the one-time tip on how to tick a prayer, in the quiet look of the next-prayer line's tip. */
+.tick-tip { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 380px; margin: 0 auto 6px; padding: 0 8px;
+  font-size: 13px; line-height: 1.35; color: var(--fg2); text-align: center; }
+.tick-tip .x { flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--fg2); }
+html[data-large-text] .tick-tip { font-size: 16px; }
+
+/* Prayer screen: the note after a bell tap, at the bottom above the tab bar, with Undo. */
+.toast.toast-undo { top: auto; bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 18px); display: flex; align-items: center; gap: 14px;
+  width: max-content; max-width: min(440px, calc(100% - 28px)); padding: 10px 10px 10px 16px; border-radius: 18px; white-space: normal; pointer-events: auto; }
+.toast-undo .toast-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.3; }
+.toast-undo .toast-text small { font-size: 12px; font-weight: 500; color: var(--fg2); }
+.toast-undo button { flex: none; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--accent); background: var(--fill); }
