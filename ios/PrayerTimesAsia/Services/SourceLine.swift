@@ -1,6 +1,6 @@
 import Foundation
 
-/// The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A".
+/// The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A, Official".
 /// Same words as the web and Android apps (data/app-words, keys source.line.* and nudge.*).
 extension AppModel {
     func sourceLine(_ day: PrayerDay) -> String {
@@ -17,7 +17,8 @@ extension AppModel {
         case .formula: base = W("source.line.worked", ["authority": authority])
         case .calculated: base = W("source.line.worked", ["authority": method.name])
         }
-        return "\(base) · \(W("source.grade")) \(day.grade.rawValue)"
+        // The letter carries its word, so a D or an F never reads like a failing mark.
+        return "\(base) · \(W("source.gradeWord", ["grade": day.grade.rawValue, "name": day.grade.title]))"
     }
 
     /// "Maghrib +2 min, set by you" for each prayer the person moved.

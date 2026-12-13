@@ -14,6 +14,10 @@ struct TodayView: View {
     @AppStorage("today.showMore") private var showMore = false
     /// The new style's name, shown for a moment after switching.
     @State private var styleToast: String?
+    /// The note at the bottom after a bell tap ("Asar is now an alarm.", with Undo), or another short line.
+    @State private var note: PrayerToast?
+    /// Counts notes, so an older note's timer never hides a newer one.
+    @State private var noteCount = 0
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -78,6 +82,7 @@ struct TodayView: View {
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 ShareNudgeCard(next: next?.time, dayOffset: dayOffset)
+                if let toast = note { noteBar(toast) }
             }
             .padding(.horizontal, Theme.gutter)
             .padding(.bottom, 8)
@@ -93,12 +98,16 @@ struct TodayView: View {
                     .allowsHitTesting(false)
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .ptaToast)) { note in
-            guard let line = note.object as? String else { return }
-            withAnimation(.snappy) { styleToast = line }
+        .onReceive(NotificationCenter.default.publisher(for: .ptaToast)) { posted in
+            // One note at the bottom for every short line here: a bell tap's (with Undo, about 4 seconds) or a plain one.
+            let toast: PrayerToast
+            if let t = posted.object as? PrayerToast { toast = t } else if let line = posted.object as? String { toast = PrayerToast(line: line) } else { return }
+            noteCount += 1
+            let mine = noteCount
+            withAnimation(.snappy) { note = toast }
             Task {
-                try? await Task.sleep(for: .seconds(2.2))
-                withAnimation(.easeOut) { if styleToast == line { styleToast = nil } }
+                try? await Task.sleep(for: .seconds(toast.undo == nil ? 2.2 : 4))
+                withAnimation(.easeOut) { if noteCount == mine { note = nil } }
             }
         }
         .onChange(of: model.prefs.appearance) { _, appearance in
@@ -116,6 +125,33 @@ struct TodayView: View {
                 withAnimation(.easeOut) { if styleToast == style.label { styleToast = nil } }
             }
         }
+    }
+
+    /// The short note at the bottom: what a bell tap did, and Undo to put it back.
+    private func noteBar(_ toast: PrayerToast) -> some View {
+        HStack(spacing: 10) {
+            Text(toast.line)
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let undo = toast.undo {
+                Button {
+                    undo()
+                    noteCount += 1
+                    withAnimation(.easeOut) { note = nil }
+                } label: {
+                    Text(W("common.undo"))
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(lookStyle == .gold ? LookPalette.goldIcon : pal.accent)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.leading, 16).padding(.trailing, toast.undo == nil ? 16 : 8).padding(.vertical, toast.undo == nil ? 12 : 2)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
     @ViewBuilder
@@ -1965,6 +2001,7 @@ extension TodayView {
                 v12DayNav(shown)
                 ScrollView {
                     VStack(spacing: 10) {
+                        if dayOffset == 0 { TickTip(now: now, look: lookStyle) }
                         V12List(look: lookStyle, day: shown, now: now,
                                 current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
                                 next: dayOffset == 0 ? next : nil,
@@ -2015,6 +2052,7 @@ extension TodayView {
             if dayOffset == 0 { TodayNotes(now: now) }
             if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
             v12DayNav(shown)
+            if dayOffset == 0 { TickTip(now: now, look: lookStyle) }
             V12List(look: lookStyle, day: shown, now: now,
                     current: dayOffset == 0 ? PrayerLead.open(current)?.prayer : nil,
                     next: dayOffset == 0 ? next : nil,
@@ -2309,6 +2347,7 @@ extension TodayView {
                 WrongPlaceLines()
                 if model.prefs.musafirEnabled, !model.prefs.musafirChipDismissed, let status = model.musafirStatus, status.isTraveller { sunMusafirChip(status) }
                 if dayOffset == 0 { TodayNotes(now: now) }
+                if dayOffset == 0 { TickTip(now: now, look: .bands) }
             }
             .padding(.horizontal, Theme.gutter)
             .padding(.top, 4).padding(.bottom, 10)
@@ -2942,6 +2981,52 @@ private struct V12MoreLink: View {
         .buttonStyle(.plain)
         .accessibilityLabel(showMore ? W("common.showLess") : W("common.showMore"))
         .accessibilityHint(W("phone.a11y.moreTimes"))
+    }
+}
+
+/// Once, before the first tick: a small tip near the list that a prayer that has passed can be ticked off.
+/// It goes for good after the first tick or a tap on its close button (tickTipSeen, kept on this phone only,
+/// like the now-line tip). The words name the latest of today's five that has passed and is not ticked.
+private struct TickTip: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let now: Date
+    let look: TodayStyle
+
+    private var prayer: Prayer? {
+        let p = model.prefs
+        guard p.trackerEnabled, !p.tickTipSeen, p.prayedLog.isEmpty, !model.trackerPaused,
+              let day = model.day(containing: now) else { return nil }
+        return Prayer.obligatory.last { day.time($0) <= now && !model.isPrayed($0, on: day.time($0)) }
+    }
+
+    var body: some View {
+        if let prayer {
+            let pal = look.palette
+            let name = prayer.name(model.naming, isFriday: model.isFriday(now))
+            HStack(alignment: .center, spacing: 4) {
+                Text(Device.words(W("today.tickTip", ["name": name])))
+                    .font(V12Type.font(look == .simple ? 17 : 14, .medium, display: false, min(typeSize, .accessibility2)))
+                    .foregroundStyle(pal.tx2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button {
+                    withAnimation(.snappy) { model.prefs.tickTipSeen = true }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(pal.tx2)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(W("common.close"))
+            }
+            .padding(.leading, 14).padding(.vertical, 2)
+            .background(pal.card, in: RoundedRectangle(cornerRadius: look == .bands ? 6 : 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: look == .bands ? 6 : 14, style: .continuous).strokeBorder(pal.stroke, lineWidth: 1))
+            .transition(.opacity)
+        }
     }
 }
 

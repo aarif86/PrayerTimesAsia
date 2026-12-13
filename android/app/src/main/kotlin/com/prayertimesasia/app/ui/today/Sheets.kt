@@ -88,7 +88,7 @@ val SourceGrade.icon: ImageVector
         SourceGrade.FALAK -> Icons.Filled.WbSunny
     }
 
-/** The plain source line: "Times from JAKIM, 2026 timetable · Grade A". Same words as the web and iPhone apps. */
+/** The plain source line: "Times from JAKIM, 2026 timetable · Grade A, Official". Same words as the web and iPhone apps. */
 @Composable
 fun sourceLineText(r: Resolver, d: PrayerDay): String {
     val authority = when (d.grade) {
@@ -102,8 +102,18 @@ fun sourceLineText(r: Resolver, d: PrayerDay): String {
         TimeKind.CALCULATED -> tr(R.string.source_line_worked, "authority" to r.method.name)
         else -> tr(R.string.source_line_worked, "authority" to authority)
     }
-    return "$base · ${tr(R.string.source_grade)} ${d.grade.code}"
+    return "$base · ${tr(R.string.source_gradeWord, "grade" to d.grade.code, "name" to gradeName(d.grade))}"
 }
+
+/** The grade's title in the app's words: Official, Masjid confirmed, Community verified, Calculated, Falak (observed). */
+@Composable
+fun gradeName(g: SourceGrade): String = tr(when (g) {
+    SourceGrade.OFFICIAL -> R.string.source_gradeA
+    SourceGrade.MASJID -> R.string.source_gradeB
+    SourceGrade.COMMUNITY -> R.string.source_gradeC
+    SourceGrade.CALCULATED -> R.string.source_gradeD
+    SourceGrade.FALAK -> R.string.source_gradeF
+})
 
 /** "Maghrib +2 min, set by you" for each prayer the person moved. */
 @Composable

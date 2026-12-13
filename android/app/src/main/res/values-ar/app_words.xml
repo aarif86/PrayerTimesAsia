@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">الشمس تتكلم</string>
     <string name="settings_funBarakah" formatted="false">يوم البركة</string>
     <string name="settings_funArabic" formatted="false">العربية والإنجليزية</string>
-    <string name="settings_funFoot" formatted="false">موضوع واحد لليوم كله، يُختار حسب التاريخ دون إنترنت. للجمعة ورمضان مجموعات خاصة. الأسطر المرحة بالإنجليزية حاليًا، لذا تبقى اللغات الأخرى على الأسطر الكلاسيكية.</string>
+    <string name="settings_funFoot" formatted="false">أسلوب واحد طوال اليوم، يُختار حسب التاريخ ودون إنترنت. العبارات الطريفة بالإنجليزية حاليًا، فتبقى اللغات الأخرى على العبارات العادية.</string>
     <string name="settings_tracker" formatted="false">المتابعة</string>
     <string name="settings_trackerFoot" formatted="false">المس صلاة في شاشة الصلاة بعد مرورها لتعلّمها، وحافظ على متتالية. المس المتتالية لتجعل اليوم يوم عذر (حيض، مرض) فتستمر. تُحفظ في هذا المتصفح فقط.</string>
     <string name="settings_trackerOn" formatted="false">متابعة الصلاة</string>
     <string name="settings_trackerShowTime" formatted="false">اعرض وقت صلاتي</string>
     <string name="settings_trackerShowTimeSub" formatted="false">وقت صغير بعد العلامة. الإيقاف يُبقي العلامة فقط.</string>
-    <string name="settings_nudge" formatted="false">تذكير لطيف قبل خروج الوقت</string>
+    <string name="settings_nudge" formatted="false">إن لم أضع علامة عليها</string>
     <string name="settings_nudgeSub" formatted="false">تنبيه لطيف واحد قبل نحو 30 دقيقة من خروج وقت الصلاة، فقط إن لم تعلّمها. ليس لـ {name} الذي يبقى وقته حتى {until}. ولا أثناء التوقف.</string>
     <string name="settings_display" formatted="false">العرض</string>
     <string name="settings_language" formatted="false">اللغة</string>
@@ -816,9 +816,9 @@
     <string name="alerts_modeOff" formatted="false">إيقاف</string>
     <string name="alerts_modeNotify" formatted="false">إشعار</string>
     <string name="alerts_modeAlarm" formatted="false">منبه</string>
-    <string name="alerts_nowOff" formatted="false">{name} متوقف</string>
-    <string name="alerts_nowNotify" formatted="false">إشعار {name} مفعّل</string>
-    <string name="alerts_nowAlarm" formatted="false">منبه {name} مفعّل</string>
+    <string name="alerts_nowOff" formatted="false">تنبيهات {name} متوقفة</string>
+    <string name="alerts_nowNotify" formatted="false">{name} الآن إشعار</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} الآن منبه. يرن حتى في الوضع الصامت.</string>
     <string name="alerts_today" formatted="false">اليوم</string>
     <string name="alerts_tomorrow" formatted="false">غدًا</string>
     <string name="alerts_whenEnds" formatted="false">عند انتهاء {name}</string>
@@ -830,7 +830,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}، منبه</string>
     <string name="alerts_fridayNotify" formatted="false">{when}، إشعار</string>
     <string name="alerts_helpOff" formatted="false">لا شيء لهذه الصلاة</string>
-    <string name="alerts_helpNotify" formatted="false">إشعار هادئ على شاشتك. سهل أن يفوتك إن كان هاتفك صامتًا. جيد للتذكير اللطيف.</string>
+    <string name="alerts_helpNotify" formatted="false">رسالة بنغمة التنبيه المعتادة في هاتفك. الوضع الصامت يكتمها.</string>
     <string name="alerts_helpAlarm" formatted="false">يرن حتى توقفه، حتى في الوضع الصامت. غفوة 5 دقائق.</string>
     <string name="alerts_helpAlarmFajr" formatted="false">يرن حتى في الوضع الصامت، كل صباح. يتبع {name} أينما كنت. غفوة 5 دقائق.</string>
     <string name="alerts_needsInstall" formatted="false">أضف التطبيق إلى الشاشة الرئيسية للتنبيهات</string>
@@ -845,8 +845,8 @@
     <string name="alerts_endReminderSub" formatted="false">إشعار هادئ واحد قبل خروج وقت هذه الصلاة. بلا أذان ولا منبه.</string>
     <string name="alerts_endBeforeSubuh" formatted="false">قبل {name} بـ 30 دقيقة</string>
     <string name="notify_endBody" formatted="false">{name} وقتها ممتد حتى {next} الساعة {time}.</string>
-    <string name="alerts_headsUp" formatted="false">تذكير مبكر</string>
-    <string name="alerts_headsUpSub" formatted="false">إشعار إضافي قبل كل صلاة مضبوطة على إشعار بهذا العدد من الدقائق</string>
+    <string name="alerts_headsUp" formatted="false">قبل دخول وقت الصلاة</string>
+    <string name="alerts_headsUpSub" formatted="false">تنبيه مبكر بهذه الدقائق، لكل صلاة مضبوطة على إشعار.</string>
     <string name="alerts_headsUpSame" formatted="false">الأمر نفسه لكل صلاة مضبوطة على إشعار</string>
     <string name="alerts_eachFoot" formatted="false">اختر إيقاف أو إشعار أو منبه. المس تغيير لتختار الوقت بالضبط. الإشعار هادئ حين يكون الهاتف صامتًا. والمنبه يرن حتى توقفه.</string>
     <string name="alerts_nextAlarm" formatted="false">المنبه التالي {when} {time}</string>
@@ -1186,7 +1186,7 @@
     <string name="settings_pretendFoot" formatted="false">يعرض تاريخ رمضان أو عيد تجريبيًا لتجربته مبكرًا.</string>
     <string name="settings_pretendOnFoot" formatted="false">وضع التجربة مفعّل. يعرض التطبيق تاريخًا تجريبيًا لا تاريخ اليوم. أوقفه قبل أن تعتمد على الأوقات.</string>
     <string name="settings_trackerFootPhone" formatted="false">علّم كل صلاة في شاشة الصلاة بعد دخول وقتها، وحافظ على سلسلتك. اضغط السلسلة لتجعل يومًا معذورًا، كالحيض أو المرض، فتستمر. تبقى على هاتفك. وعلى أجهزة آبل تتزامن عبر iCloud الخاص بك.</string>
-    <string name="settings_trackerNudgeNote" formatted="false">التذكير قبل انتهاء الوقت موجود في التنبيهات والمنبهات.</string>
+    <string name="settings_trackerNudgeNote" formatted="false">تذكير الصلوات التي لم تضع عليها علامة موجود في التنبيهات والمنبهات، ضمن التذكيرات.</string>
     <string name="settings_movingFootPhone" formatted="false">رمز QR أو رابط ينقل أماكنك واختياراتك ومتابعتك. بلا حساب ولا رفع لأي شيء. يعمل مع Android وiPhone والويب. وإعداد هاتف Android جديد من نسخة Google الاحتياطية ينقلها أيضًا.</string>
     <string name="settings_privacyPhone" formatted="false">موقعك الدقيق يبقى على هاتفك</string>
     <string name="settings_privacyMasjid" formatted="false">البحث عن المساجد يرسل منطقتك فقط</string>
@@ -1371,7 +1371,7 @@
     <string name="early_masterSub" formatted="false">أوقف كل التذكيرات المبكرة من هنا</string>
     <string name="early_awayHead" formatted="false">عندما أكون بعيدًا عن البيت</string>
     <string name="early_awaySwitch" formatted="false">ذكّرني عندما أكون خارجًا</string>
-    <string name="early_awaySwitchSub" formatted="false">ليكون لديك وقت لتجد مكانًا للصلاة</string>
+    <string name="early_awaySwitchSub" formatted="false">يأتي مبكرًا لتجد وقتًا للبحث عن مكان للصلاة</string>
     <string name="early_home" formatted="false">البيت</string>
     <string name="early_howEarly" formatted="false">كم قبلها، لكل صلاة</string>
     <string name="early_howEarlyFoot" formatted="false">يبدأ الفجر متوقفًا لأن أغلب الناس نائمون. استخدم منبه الفجر بدلًا من ذلك.</string>
@@ -1392,9 +1392,9 @@
     <string name="all_step1" formatted="false">ماذا يحدث عند وقت الصلاة؟</string>
     <string name="all_offDesc" formatted="false">لا شيء لهذه الصلوات.</string>
     <string name="all_notifyName" formatted="false">إشعار</string>
-    <string name="all_notifyDesc" formatted="false">رسالة على شاشتك بصوت تنبيه عادي.</string>
+    <string name="all_notifyDesc" formatted="false">رسالة بنغمة التنبيه المعتادة في هاتفك. الوضع الصامت يكتمها.</string>
     <string name="all_azanName" formatted="false">الأذان</string>
-    <string name="all_azanDesc" formatted="false">رسالة تشغّل الأذان. اختر النداء القصير أو الأذان الكامل من الصوت.</string>
+    <string name="all_azanDesc" formatted="false">رسالة تشغّل الأذان. اختر النداء القصير أو الأذان كاملًا في صفحة الأذان.</string>
     <string name="all_alarmDesc" formatted="false">يرن كالساعة حتى توقفه. يعمل في الوضع الصامت.</string>
     <string name="all_step2" formatted="false">تذكير قبل كل صلاة</string>
     <string name="all_keep" formatted="false">اتركه كما هو</string>
@@ -1691,7 +1691,7 @@
     <string name="qibla_whyCompass" formatted="false">نستخدم البوصلة فقط لتوجيه القرص نحو القبلة. لا يُرسل أي شيء إلى أي مكان.</string>
     <string name="qibla_whyLocation" formatted="false">نستخدم موقعك فقط لحساب اتجاه الكعبة. ويبقى على هاتفك.</string>
     <string name="alerts_modeAzan" formatted="false">الأذان</string>
-    <string name="alerts_helpAzan" formatted="false">النداء إلى الصلاة، بالصوت. فقط عند أوقات الصلوات الخمس. ويحل محل الإشعار المنبثق.</string>
+    <string name="alerts_helpAzan" formatted="false">يشغّل الإشعار صوت الأذان الذي اخترته في صفحة الأذان.</string>
     <string name="alerts_pickHint" formatted="false">اختر الأذان أو إشعار أو منبه أو إيقاف</string>
     <string name="alerts_threeWords" formatted="false">أذان، إشعار، منبه</string>
     <string name="alerts_threeWordsSub" formatted="false">نستخدم هذه الكلمات الثلاث فقط، في كل مكان في التطبيق.</string>
@@ -1799,7 +1799,7 @@
     <string name="alerts_tahajjud60" formatted="false">قبل {fajr} بساعة للتهجد</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} بعد {n} د · {b}</string>
     <string name="guide_back" formatted="false">رجوع</string>
-    <string name="alerts_nowAzan" formatted="false">أذان {name} مفعّل</string>
+    <string name="alerts_nowAzan" formatted="false">{name} يشغّل الأذان الآن</string>
     <string name="alerts_chipAzan" formatted="false">الأذان {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} بعد {time}</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2332,7 +2332,7 @@
     <string name="alerts_doorAlarms" formatted="false">المنبهات</string>
     <string name="alerts_doorAlarmsSub" formatted="false">قائمة المنبهات وصوت المنبه</string>
     <string name="alerts_doorReminders" formatted="false">التذكيرات</string>
-    <string name="alerts_doorRemindersSub" formatted="false">قبل خروج الوقت، تنبيه لطيف، عند البعد عن البيت</string>
+    <string name="alerts_doorRemindersSub" formatted="false">قبل خروج الوقت، إن لم تُعلَّم، خارج المنزل</string>
     <string name="alerts_doorRamadan" formatted="false">رمضان والصيام</string>
     <string name="alerts_doorRamadanSub" formatted="false">السحور، الإمساك، الإفطار، القيام</string>
     <string name="alerts_doorQuiet" formatted="false">الهدوء والتركيز</string>
@@ -2513,4 +2513,23 @@
     <string name="settings_funMoved" formatted="false">التذكيرات المرحة الآن في التنبيهات والمنبهات، ضمن التذكيرات.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">يغيّر كلمات تنبيهات الصلاة فقط. الأوقات والأصوات تبقى كما هي.</string>
+    <string name="settings_funNext" formatted="false">سيبدو تنبيهك القادم هكذا</string>
+    <string name="settings_funSurpriseSample" formatted="false">أسلوب مختلف كل يوم. للجمعة ورمضان عبارات خاصة بهما.</string>
+    <string name="alerts_hearIt" formatted="false">استمع</string>
+    <string name="alerts_classicNote" formatted="false">الكلاسيكي هو صوت منبه هاتفك نفسه. لا تستطيع التطبيقات تشغيله هنا، فستسمعه عندما يرن المنبه.</string>
+    <string name="alerts_seeThis" formatted="false">هذا التذكير</string>
+    <string name="alerts_seeEnds" formatted="false">خروج الوقت</string>
+    <string name="alerts_seeHome" formatted="false">في المنزل</string>
+    <string name="alerts_seeAway" formatted="false">خارج المنزل</string>
+    <string name="today_tickTip" formatted="false">صليت {name}؟ اضغط عليها لتعليمها. اضغط مطولًا للقضاء.</string>
+    <string name="source_gradeWord" formatted="false">الدرجة {grade}، {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">يرن المنبه حتى في الوضع الصامت ووضع التركيز، مثل تطبيق الساعة. اضغط إيقاف لإنهائه. الغفوة 5 دقائق تعيده مرة أخرى بعد 5 دقائق.</string>
+    <string name="settings_qiyamAbout" formatted="false">نحو {time} هنا.</string>
+    <string name="verify_kindTimetable" formatted="false">جدول المواقيت</string>
+    <string name="verify_kindMethod" formatted="false">طريقة الحساب</string>
+    <string name="verify_kindHeard" formatted="false">أذان سمعته</string>
+    <string name="alerts_tahajjudRow" formatted="false">منبه التهجد</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">يوقظك لصلاة الليل النافلة قبل {fajr}.</string>
+    <string name="today_tickTipShort" formatted="false">صليت {name}؟ اضغط عليها لتعليمها.</string>
 </resources>

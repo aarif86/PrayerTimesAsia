@@ -18,14 +18,14 @@ import { isDesktopApp } from '../services/desktop'
 import { alertSupport, anyAlarm, downloadWakeICS, nextJumuahLeave, nextWakeUp, permission, requestPermission, testAlert } from '../services/notifications'
 import { REMINDER_CHOICES } from '../services/prefs'
 import { AWAY_CHOICES, AWAY_PRAYERS, isAway } from '../core/away'
-import { endChoicesFor } from '../core/endReminder'
+import { END_PRAYERS, endChoicesFor } from '../core/endReminder'
 import { HomeQuestion } from './Sheets'
 import { store, useNow, useStore } from '../services/store'
-import { openSheet, Sheet, ToggleItem } from './common'
+import { openSheet, Sheet, Switch, ToggleItem } from './common'
 import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { Hadith } from './Hadith'
 import { phoneAppOffer } from './pwa'
-import { FunPicker } from './FunReminders'
+import { FunRemindersPage, funLabel } from './FunReminders'
 
 /** The alarm clock on the Prayer screen: a plain circle, and a lit circle when an alarm is set (the time is in its name for screen readers). */
 export function WakeChip({ now, open }: { now: number; open: () => void }) {
@@ -62,14 +62,38 @@ async function ask(): Promise<void> {
   if (!(await requestPermission())) openSheet({ kind: 'alerts-help' })
 }
 
+/** "Asar is now an alarm. It rings even on silent." for a prayer's choice. */
+function nowWords(prayer: Prayer, choice: AlertChoice): string {
+  const name = store.name(prayer)
+  return tr(choice === 'off' ? 'alerts.nowOff' : choice === 'alarm' ? 'alerts.nowAlarm' : choice === 'azan' ? 'alerts.nowAzan' : 'alerts.nowNotify', { name })
+}
+
 /** One prayer to its next choice, from the bell. Says what changed, for screen readers too. */
 export function cycleAlert(prayer: Prayer): string {
   const next = nextAlertChoice(store.prefs, prayer, azanAvailable())
   store.update((x) => setAlertChoice(x, prayer, next))
   if (next === 'off') stopAlarm()
   else void ask()
-  const name = store.name(prayer)
-  return tr(next === 'off' ? 'alerts.nowOff' : next === 'alarm' ? 'alerts.nowAlarm' : next === 'azan' ? 'alerts.nowAzan' : 'alerts.nowNotify', { name })
+  return nowWords(prayer, next)
+}
+
+/**
+ * Before the bell changes a prayer: keep every setting the bell can touch, so Undo puts it back
+ * exactly (the alarm's own time included). Undo saves through the store like any other change,
+ * so the alerts are scheduled again the same way. It returns what the prayer is now, to read out.
+ */
+export function keepAlertForUndo(prayer: Prayer): () => string {
+  const p = store.prefs
+  const was = {
+    notificationsEnabled: p.notificationsEnabled, notifyPrayers: [...p.notifyPrayers], azanSound: p.azanSound, quietPrayers: [...p.quietPrayers],
+    wakeUp: p.wakeUp, dhuhrAlarm: p.dhuhrAlarm, asrAlarm: p.asrAlarm, maghribAlarm: p.maghribAlarm, ishaAlarm: p.ishaAlarm,
+  }
+  return () => {
+    store.update((x) => { Object.assign(x, was, { notifyPrayers: [...was.notifyPrayers], quietPrayers: [...was.quietPrayers] }) })
+    const back = alertChoice(store.prefs, prayer, azanAvailable())
+    if (back === 'off') stopAlarm()
+    return nowWords(prayer, back)
+  }
 }
 
 /** When this choice would next ring: today if it is still ahead, else tomorrow. */
@@ -265,20 +289,70 @@ function Choice({ label, detail, on, pick }: { label: string; detail?: string | 
 /** What a choice means, written on the big cards of a prayer's page. */
 const MODE_HELP: Record<AlertChoice, AppWordKey> = { off: 'alerts.helpOff', notify: 'alerts.helpNotify', alarm: 'alerts.helpAlarm', azan: 'alerts.helpAzan' }
 
-function ModeCards({ modes, value, pick, alarmHelp = tr(MODE_HELP.alarm) }: { modes: AlertChoice[]; value: AlertChoice; pick: (m: AlertChoice) => void; alarmHelp?: string }) {
+/**
+ * Hear it under Azan and Alarm: the chosen voice's short call, or a few seconds of the chosen alarm sound.
+ * The web has no notification sound of its own, so Notification has none. One sound at a time, and it
+ * stops when the page goes away. Pressing it never changes the choice.
+ */
+function useHear(): { playing: AlertChoice | null; canHear: (m: AlertChoice) => boolean; toggle: (m: AlertChoice) => void } {
+  const [playing, setPlaying] = useState<AlertChoice | null>(null)
+  // What this button started, so leaving the page stops only its own sound.
+  const mine = useRef<AlertChoice | null>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const stop = () => {
+    clearTimeout(timer.current)
+    if (mine.current === 'azan') stopAzan()
+    if (mine.current === 'alarm') stopAlarm()
+    mine.current = null
+    setPlaying(null)
+  }
+  const ended = (m: AlertChoice) => { if (mine.current === m) mine.current = null; setPlaying((cur) => (cur === m ? null : cur)) }
+  useEffect(() => () => {
+    clearTimeout(timer.current)
+    if (mine.current === 'azan') stopAzan()
+    if (mine.current === 'alarm') stopAlarm()
+  }, [])
+  const canHear = (m: AlertChoice) => (m === 'azan' && !!azanUrl(store.prefs.azanVoice, false)) || m === 'alarm'
+  const toggle = (m: AlertChoice) => {
+    if (playing === m) { stop(); return }
+    stop()
+    mine.current = m
+    setPlaying(m)
+    if (m === 'azan') {
+      playAzan(azanUrl(store.prefs.azanVoice, false), () => ended('azan'))
+    } else {
+      // The preview plays about five seconds (services/alarmSound.ts), then the button reads Hear it again.
+      previewAlarm(store.prefs.alarmSound)
+      timer.current = setTimeout(() => ended('alarm'), 5000)
+    }
+  }
+  return { playing, canHear, toggle }
+}
+
+function ModeCards({ modes, value, pick, alarmHelp = tr(MODE_HELP.alarm), hear = false }: { modes: AlertChoice[]; value: AlertChoice; pick: (m: AlertChoice) => void; alarmHelp?: string; hear?: boolean }) {
+  const sound = useHear()
   return (
     <div class="mode-cards">
       {modes.map((m) => (
-        <button type="button" class={`mode-card ${value === m ? 'on' : ''}`} aria-pressed={value === m} onClick={() => pick(m)}>
-          <span class="mode-card-head"><ModeIcon mode={m} size={18} /><b>{modeWord(m)}</b>{value === m && <Check size={18} class="mode-card-tick" />}</span>
-          <span class="sub">{m === 'alarm' ? alarmHelp : tr(MODE_HELP[m])}</span>
-        </button>
+        <div class={`mode-card ${value === m ? 'on' : ''}`}>
+          <button type="button" class="mode-card-pick" aria-pressed={value === m} onClick={() => pick(m)}>
+            <span class="mode-card-head"><ModeIcon mode={m} size={18} /><b>{modeWord(m)}</b>{value === m && <Check size={18} class="mode-card-tick" />}</span>
+            <span class="sub">{m === 'alarm' ? alarmHelp : tr(MODE_HELP[m])}</span>
+          </button>
+          {hear && sound.canHear(m) && (
+            <button type="button" class="see-it mode-card-hear" aria-label={`${sound.playing === m ? tr('alerts.azanStop') : tr('alerts.hearIt')}, ${modeWord(m)}`}
+              onClick={() => sound.toggle(m)}>
+              {sound.playing === m ? <Square size={12} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+              {sound.playing === m ? tr('alerts.azanStop') : tr('alerts.hearIt')}
+            </button>
+          )}
+        </div>
       ))}
     </div>
   )
 }
 
-type View = { kind: 'main' } | { kind: 'prayer'; prayer: Prayer } | { kind: 'friday' } | { kind: 'check' } | { kind: 'early' } | { kind: 'all' } | { kind: 'topic'; topic: Topic }
+type View = { kind: 'main' } | { kind: 'prayer'; prayer: Prayer } | { kind: 'friday' } | { kind: 'check' } | { kind: 'early' } | { kind: 'fun' } | { kind: 'all' } | { kind: 'topic'; topic: Topic }
 
 /** The six doors on the main page. Each opens one short page. Reminders opens the Early reminders page. */
 type Topic = 'alerts' | 'azan' | 'alarms' | 'ramadan' | 'quiet'
@@ -297,7 +371,8 @@ export function WakeUpSheet({ start, view: startView }: { start?: Prayer | 'frid
   if (view.kind === 'prayer') return <PrayerPage prayer={view.prayer} back={backToAlerts} />
   if (view.kind === 'friday') return <FridayPage back={backToAlerts} />
   if (view.kind === 'check') return <CheckPage back={back} />
-  if (view.kind === 'early') return <EarlyPage back={back} />
+  if (view.kind === 'early') return <EarlyPage back={back} openFun={() => setView({ kind: 'fun' })} />
+  if (view.kind === 'fun') return <FunPage back={() => setView({ kind: 'early' })} />
   if (view.kind === 'all') return <AllPage back={backToAlerts} />
   return <MainPage open={setView} topic={view.kind === 'topic' ? view.topic : undefined} />
 }
@@ -355,6 +430,11 @@ function MainPage({ open, topic }: { open: (v: View) => void; topic?: Topic }) {
       x.sahurAlarm = null
       for (const prayer of ALARM_PRAYERS) x[ALARM_KEY[prayer]] = null
       x.jumuahLeaveAlarm = false
+      // Dhuha and the night times can ring as alarms too (anyAlarm counts them), so they go off with the rest.
+      // The Subuh tahajjud alarm is wakeUp on the web, cleared above.
+      const extra = { ...x.extraAlerts }
+      for (const b of Object.keys(extra) as (keyof typeof extra)[]) if (extra[b] === 'alarm') delete extra[b]
+      x.extraAlerts = extra
     })
     stopAlarm()
   }
@@ -605,7 +685,7 @@ function PrayerPage({ prayer, back }: { prayer: Prayer; back: () => void }) {
         </div>
       )}
       <h2 class="group-title">{tr('alerts.howReach', { name })}</h2>
-      <ModeCards modes={choicesFor(prayer, azanAvailable())} value={mode} pick={pick}
+      <ModeCards modes={choicesFor(prayer, azanAvailable())} value={mode} pick={pick} hear
         alarmHelp={prayer === 'fajr' ? tr('alerts.helpAlarmFajr', { name }) : undefined} />
 
       {mode === 'alarm' && prayer === 'fajr' && (
@@ -969,16 +1049,65 @@ function awayWord(n: number): string {
   return n === 60 ? tr('early.hour') : tr('early.min', { n })
 }
 
-/** Early reminders: how early each prayer reminds you when you are away from home, and at home. */
-function EarlyPage({ back }: { back: () => void }) {
+/** Which reminder's timeline is open on the Reminders page. One at a time, so the page stays calm. */
+type ReminderPreview = 'end' | 'nudge' | 'away'
+
+/**
+ * Reminders: Before time ends, If I haven't ticked it, When I am away from home, then Fun reminders.
+ * The first three each have See it, a small drawing of where the reminder lands in today's Asar time.
+ */
+function EarlyPage({ back, openFun }: { back: () => void; openFun: () => void }) {
   const s = useStore()
   const p = s.prefs
   const away = isAway(p.home, p.homeConfirmed, s.activePlace)
   const on = p.awayReminder || p.reminderMinutesBefore > 0
   const num = (e: Event) => parseInt((e.target as HTMLSelectElement).value, 10)
+  const [open, setOpen] = useState<ReminderPreview | null>(null)
+  const seeIt = (kind: ReminderPreview) => {
+    const isOpen = open === kind
+    return <button class="see-it" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : kind)}>{isOpen ? tr('settings.hidePreview') : tr('settings.seeIt')}</button>
+  }
+  const preview = (kind: ReminderPreview) => open === kind && <div class="look-preview"><ReminderTimeline kind={kind} /></div>
+  // A switch with its short line and See it, like the switches on Settings, Text and time.
+  const seeItSwitch = (kind: ReminderPreview, label: string, sub: string, value: boolean, onChange: (v: boolean) => void) => (
+    <>
+      <div class="item">
+        <span class="label">{label}<span class="sub">{sub}</span>{seeIt(kind)}</span>
+        <Switch on={value} onChange={onChange} label={label} />
+      </div>
+      {preview(kind)}
+    </>
+  )
   return (
     <Sheet title={tr('alerts.doorReminders')} full>
       <BackBar back={back} />
+      <h2 class="group-title">{tr('alerts.endReminder')}</h2>
+      <section>
+        <div class="group">
+          {END_PRAYERS.map((prayer) => (
+            <label class="item">
+              <span class="label">{s.name(prayer)}</span>
+              <select class="inline-select" value={String(p.endMinutes[prayer] ?? 0)} aria-label={`${tr('alerts.endReminder')}, ${s.name(prayer)}`}
+                onChange={(e) => { const v = num(e); store.update((x) => { x.endMinutes = { ...x.endMinutes, [prayer]: v } }); if (v > 0) void ask() }}>
+                <option value="0">{tr('common.off')}</option>
+                {endChoicesFor(prayer).map((m) => <option value={String(m)}>{prayer === 'isha' ? tr('alerts.endBeforeSubuh', { name: s.name('fajr') }) : tr('common.minBefore', { n: m })}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
+        <div class="group-foot reminder-foot">{tr('alerts.endReminderSub')}{' '}{seeIt('end')}</div>
+        {preview('end')}
+      </section>
+
+      {p.trackerEnabled && (
+        <section>
+          <div class="group">
+            {seeItSwitch('nudge', tr('settings.nudge'), tr('alerts.nudgeSub', { name: s.name('isha') }), p.windowNudge,
+              (v) => store.update((x) => { x.windowNudge = v }))}
+          </div>
+        </section>
+      )}
+
       <section>
         <div class="group">
           <ToggleItem label={tr('early.master')} sub={tr('early.masterSub')} on={on}
@@ -990,8 +1119,8 @@ function EarlyPage({ back }: { back: () => void }) {
           <h2 class="group-title">{tr('early.awayHead')}</h2>
           <section>
             <div class="group">
-              <ToggleItem label={tr('early.awaySwitch')} sub={tr('early.awaySwitchSub')} on={p.awayReminder}
-                onChange={(v) => { store.update((x) => { x.awayReminder = v }); if (v) void ask() }} />
+              {seeItSwitch('away', tr('early.awaySwitch'), tr('early.awaySwitchSub'), p.awayReminder,
+                (v) => { store.update((x) => { x.awayReminder = v }); if (v) void ask() })}
               {p.home && p.homeConfirmed && (
                 <button class="item" onClick={() => openSheet({ kind: 'places', forHome: true })}>
                   <span class="label">{tr('early.home')}<span class="sub">{p.home.name}</span></span>
@@ -1038,24 +1167,82 @@ function EarlyPage({ back }: { back: () => void }) {
           </section>
         </>
       )}
-      {p.trackerEnabled && (
-        <section>
-          <div class="group">
-            <ToggleItem label={tr('settings.nudge')} on={p.windowNudge} onChange={(v) => store.update((x) => { x.windowNudge = v })}
-              sub={tr('alerts.nudgeSub', { name: s.name('isha') })} />
-          </div>
-        </section>
-      )}
 
       <p class="group-foot">{tr('early.privacy')}</p>
 
       <h2 class="group-title">{tr('alerts.extras')}</h2>
       <section>
         <div class="group">
-          <FunPicker />
+          <button class="item" onClick={openFun}>
+            <span class="label">{tr('settings.funReminders')}</span>
+            <span class="secondary">{funLabel(p.funReminders)}</span>
+            <ChevronRight size={18} />
+          </button>
         </div>
       </section>
-      <p class="group-foot">{tr('settings.funFoot')}</p>
     </Sheet>
+  )
+}
+
+/** Fun reminders, opened from Reminders. */
+function FunPage({ back }: { back: () => void }) {
+  return (
+    <Sheet title={tr('settings.funReminders')} full>
+      <BackBar back={back} label={tr('alerts.doorReminders')} />
+      <FunRemindersPage />
+    </Sheet>
+  )
+}
+
+/**
+ * See it on the Reminders page: today's Asar time as a bar from Asar to Maghrib, and a pin where
+ * this reminder lands. Away from home shows two pins before Asar begins, at home and away.
+ * Only a drawing; what is scheduled is decided in services/notifications.ts.
+ */
+function ReminderTimeline({ kind }: { kind: ReminderPreview }) {
+  const s = useStore()
+  const now = useNow(60_000)
+  const day = s.day(now)
+  if (!day) return null
+  const p = s.prefs
+  const MIN = 60_000
+  const start = day.times.asr
+  const end = day.times.maghrib
+  const asr = s.name('asr', start)
+  const maghrib = s.name('maghrib', end)
+  type Pin = { at: number; label: string; hollow?: boolean }
+  const pins: Pin[] = kind === 'end' ? [{ at: end - ((p.endMinutes.asr ?? 0) || 20) * MIN, label: tr('alerts.seeThis') }]
+    : kind === 'nudge' ? [{ at: end - 30 * MIN, label: tr('alerts.seeThis') }]
+    : [
+      { at: start - ((p.awayMinutes.asr ?? 0) || 30) * MIN, label: tr('alerts.seeAway') },
+      { at: start - p.reminderMinutesBefore * MIN, label: tr('alerts.seeHome'), hollow: true },
+    ]
+  // Away from home: the bar starts a little before the earliest pin, so both fit.
+  const first = Math.min(start, ...pins.map((x) => x.at))
+  const left = kind === 'away' ? first - Math.max(5 * MIN, (end - first) * 0.04) : start
+  const pct = (t: number) => Math.max(0, Math.min(100, ((t - left) / (end - left)) * 100))
+  // Labels near an edge grow inward, so none is cut off.
+  const anchor = (x: number) => (x < 25 ? 'start' : x > 75 ? 'end' : 'mid')
+  const rows = pins.length
+  const label = `${pins.map((x) => `${x.label}, ${s.formatted(x.at)}`).join('. ')}. ${tr('widget.range', { from: `${asr} ${s.formatted(start)}`, to: `${maghrib} ${s.formatted(end)}` })}`
+  return (
+    <div class="look-preview-card reminder-timeline" role="img" aria-label={label}>
+      <div class="rt-labels" aria-hidden="true" style={{ height: `${rows * 20}px` }}>
+        {pins.map((x, i) => (
+          <span class={`rt-pin-label rt-${anchor(pct(x.at))}`} style={{ left: `${pct(x.at)}%`, top: `${i * 20}px` }}>
+            <b>{x.label}</b> <span class="mono">{s.formatted(x.at)}</span>
+          </span>
+        ))}
+      </div>
+      <div class="rt-bar" aria-hidden="true">
+        <span class="rt-window" style={{ left: `${pct(start)}%` }} />
+        {pins.map((x, i) => <span class="rt-stem" style={{ left: `${pct(x.at)}%`, height: `${(rows - i - 1) * 20 + 12}px` }} />)}
+        {pins.map((x) => <span class={`rt-pin ${x.hollow ? 'hollow' : ''}`} style={{ left: `${pct(x.at)}%` }} />)}
+      </div>
+      <div class="rt-ends" aria-hidden="true">
+        <span class={`rt-end-label rt-${anchor(pct(start))}`} style={{ left: `${pct(start)}%` }}>{asr} <span class="mono">{s.formatted(start)}</span></span>
+        <span class="rt-end-label rt-end" style={{ left: '100%' }}>{maghrib} <span class="mono">{s.formatted(end)}</span></span>
+      </div>
+    </div>
   )
 }

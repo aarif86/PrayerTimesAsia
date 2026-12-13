@@ -63,6 +63,21 @@ fun Preferences.nextAlertChoice(prayer: Prayer, azanAvailable: Boolean = true): 
     return order[(order.indexOf(alertChoice(prayer, azanAvailable)) + 1) % order.size]
 }
 
+/**
+ * Undo on the bell note: this prayer's alert exactly as it was in [before] (its alarm, whether it
+ * notifies, and the azan settings a choice can change). The bell note lasts a few seconds, so the
+ * shared lists come back as they were too.
+ */
+fun Preferences.withAlertOf(before: Preferences, prayer: Prayer): Preferences {
+    val p = copy(notificationsEnabled = before.notificationsEnabled, notifyPrayers = before.notifyPrayers,
+        azanSound = before.azanSound, quietPrayers = before.quietPrayers)
+    return when {
+        prayer == Prayer.FAJR -> p.copy(wakeUp = before.wakeUp)
+        prayer in PrayerAlarmTiming.prayers -> p.withAlarm(prayer, before.alarm(prayer))
+        else -> p
+    }
+}
+
 fun Preferences.hasAlarm(prayer: Prayer): Boolean = if (prayer == Prayer.FAJR) wakeUp != null else alarm(prayer) != null
 
 /** A notification when the prayer begins. */

@@ -67,6 +67,12 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import com.prayertimesasia.core.AlertChoice
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -171,6 +177,43 @@ fun TodayScreen(state: AppState, openPlaces: () -> Unit, openCalendar: () -> Uni
         LaunchedEffect(pulling) { if (pulling) { delay(1200); pulling = false } }
         StyleToast(state)
         RestLine(state, Modifier.align(Alignment.BottomCenter))
+        BellNoteBar(state, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/**
+ * After a bell tap on a prayer row: "Asar is now an alarm. It rings even on silent." with Undo,
+ * for about 4 seconds at the bottom of the screen. Read out when it appears.
+ */
+@Composable
+private fun BellNoteBar(state: AppState, modifier: Modifier) {
+    val note = state.bellNote ?: return
+    LaunchedEffect(note) {
+        delay(4000)
+        if (state.bellNote === note) state.bellNote = null
+    }
+    val name = state.resolver.prayerName(note.prayer, Instant.now())
+    val line = tr(when (note.choice) {
+        AlertChoice.OFF -> R.string.alerts_nowOff
+        AlertChoice.NOTIFY -> R.string.alerts_nowNotify
+        AlertChoice.ALARM -> R.string.alerts_nowAlarm
+        AlertChoice.AZAN -> R.string.alerts_nowAzan
+    }, "name" to name)
+    Row(
+        modifier.padding(16.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.materialStrong)
+            .padding(start = 16.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(line, style = Txt.subheadlineSemibold, color = Palette.primary,
+            modifier = Modifier.weight(1f).padding(vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite })
+        Box(
+            Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable { state.undoBell(note) }
+                .semantics { role = Role.Button }.padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(tr(R.string.common_undo), style = Txt.subheadlineSemibold, color = Palette.sunArc)
+        }
     }
 }
 
@@ -222,6 +265,8 @@ private fun StyleToast(state: AppState) {
     LaunchedEffect(fajrSet) {
         if (fajrSet == fajrSeen) return@LaunchedEffect
         fajrSeen = fajrSet
+        // A bell tap on Subuh already says what it did in the note at the bottom, so one note is enough.
+        if (state.bellNote?.prayer == Prayer.FAJR) return@LaunchedEffect
         toast = fajrLine
         delay(2200)
         if (toast == fajrLine) toast = null
