@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -39,6 +41,14 @@ jobs:
           CHROMIUM_PATH="$chrome" node scripts/guide-shots.mjs
           mkdir -p "$RUNNER_TEMP/out/steps" && cp src/assets/guide/steps/*.webp "$RUNNER_TEMP/out/steps/" && cp ../data/guide-shots.json "$RUNNER_TEMP/out/"
           cp node_modules/.guide-shots/*.png "$RUNNER_TEMP/out/" || true
+      - name: Copy the pictures into the iPhone and Android apps and save them on this branch
+        run: |
+          pip install --quiet pillow
+          python3 tools/build_guide_words.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A web/src/assets/guide/steps data/guide-shots.json ios/PrayerTimesAsia/Resources/Assets.xcassets android/app/src/main/res/drawable-nodpi web/src/core/guideWordsData.ts ios/PrayerTimesAsia/Core/GuideWordsData.swift android/core/src/main/kotlin/com/prayertimesasia/core/GuideWordsData.kt
+          git diff --cached --quiet || { git commit -m "Quick guide: fresh pictures from the latest app"; git push; }
       - uses: actions/upload-artifact@v4
         with:
           name: guide-shots
