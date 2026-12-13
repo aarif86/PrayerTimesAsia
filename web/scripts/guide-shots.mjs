@@ -102,6 +102,7 @@ for (const [name, [params, before, target]] of Object.entries(SHOTS)) {
   await page.addStyleTag({ content: '.hadith-card,.hadith-line,.hadith-undo{display:none!important}' })
   // The phone apps have no web-only cards (browser alerts, add to home screen), so the pictures leave them out.
   if (name !== 'alarm_test') await page.addStyleTag({ content: '.sheet .check-card,.sheet .group-foot{display:none!important}' })
+  else await page.addStyleTag({ content: '.sheet .group:has(.check-row){display:none!important}' })
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(params.tab === 'masjid' ? 2500 : params.tab === 'qibla' ? 1500 : 900)
   if (before) await before(page)
