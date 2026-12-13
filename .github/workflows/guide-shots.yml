@@ -33,6 +33,7 @@ jobs:
       - name: Take the pictures
         working-directory: web
         run: |
+          command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
           chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
           if [ -z "$chrome" ]; then npx playwright install chromium; fi
           CHROMIUM_PATH="$chrome" node scripts/guide-shots.mjs
