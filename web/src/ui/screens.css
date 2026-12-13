@@ -1592,10 +1592,23 @@ html[data-large-text] .pname { font-size: 20px; }
 .fast-steps li.on { opacity: 1; font-weight: 800; }
 .fast-steps li.on i { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
 
-/* The next prayer on the other tabs. Light chip, no dark fill. */
-.now-pill { display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 96px); margin: 4px auto 0; padding: 7px 14px 7px 10px;
-  border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative; z-index: 4; }
-.now-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none; }
+/* The next prayer on the other tabs, in its own row above the page. A calm light chip, no dark fill. */
+.now-line { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px auto 0; max-width: calc(100% - 96px); }
+.now-pill { display: flex; align-items: center; gap: 7px; width: max-content; max-width: 100%; padding: 6px 13px 6px 10px;
+  border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative;
+  -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.now-pill b { font-weight: 700; }
+/* The chip stays small; an invisible edge makes the tap area at least 44px tall. */
+.now-line .now-pill::after { content: ''; position: absolute; inset: -8px -4px; }
+.now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.now-tip { margin: 0; font-size: 12px; line-height: 1.35; color: var(--fg2); text-align: center; }
+.now-menu-scrim { position: fixed; inset: 0; z-index: 30; }
+.now-menu { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 31; min-width: 220px; max-width: 280px; padding: 6px;
+  border-radius: 16px; background: var(--sheet); border: 1px solid var(--stroke); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.now-menu button { display: block; width: 100%; text-align: start; padding: 10px 12px; min-height: 44px; border-radius: 10px; font-size: 15px; color: var(--fg); }
+.now-menu button:hover, .now-menu button:focus-visible { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.now-menu p { margin: 4px 12px 6px; font-size: 12px; color: var(--fg2); }
 
 /* 1 Rajab dua (Prayer tab note and calendar day card) */
 .rajab-note .arabic, .rajab-dua .arabic { font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: 24px; line-height: 1.9; text-align: center; }
@@ -1608,3 +1621,29 @@ html[data-large-text] .pname { font-size: 20px; }
 /* The Masjid title sat straight on the map, so map labels showed through beside it. */
 .masjid-title h1 { padding: 5px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 :root[data-theme="light"] .masjid-title h1 { background: rgba(255, 255, 255, 0.78); }
+
+/* Settings, Text and time: See it under a switch opens one small preview of what it shows. */
+.item .see-it { display: inline-block; margin-top: 4px; padding: 6px 0; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--accent); background: none; }
+.look-preview { padding: 0 16px 14px; }
+.look-preview-page, .look-preview-card, .look-preview-dial { border-radius: 14px; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.look-preview-page { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px; }
+.look-preview-page .now-pill { margin: 0; }
+.look-preview-page i { display: block; height: 10px; width: 80%; border-radius: 6px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.look-preview-page i + i { width: 60%; }
+.look-preview-card { padding: 14px; }
+.look-preview-row { display: flex; justify-content: space-between; font-size: 17px; }
+.look-preview-chips { display: flex; gap: 8px; margin-top: 6px; }
+.look-preview-chips span { padding: 2px 9px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 600; }
+.look-preview-dial { position: relative; display: flex; align-items: center; justify-content: center; height: 220px; background: #151A45; overflow: hidden; }
+.look-preview-dial img { width: 130px; height: 130px; }
+.look-preview-dial img.play { animation: look-dial-in 1.3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes look-dial-in { from { transform: rotate(-200deg) scale(.4); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .look-preview-dial img.play { animation: none; } }
+.look-preview-again { position: absolute; bottom: 14px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 14px; font-weight: 600; }
+.look-preview-surprise { text-align: center; }
+.look-preview-surprise small { display: block; font-size: 12px; font-weight: 600; color: var(--fg2); }
+.look-preview-surprise p { margin: 4px 0 0; min-height: 44px; font-size: 15px; }
+.look-preview-dots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.look-preview-dots button { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: none; }
+.look-preview-dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.look-preview-dots button[aria-current="true"] i { background: var(--gold); }

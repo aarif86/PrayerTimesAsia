@@ -161,32 +161,82 @@ struct SimpleTimes: View {
     }
 }
 
-/// The next prayer on every tab but Prayer: one quiet line, tap to go back to Prayer.
+/// The next prayer on every tab but Prayer: one quiet line in its own row above the page, so it
+/// never covers a title, the search field or the map buttons. Tap to go back to Prayer; touch and
+/// hold for Go to Prayer or Hide this line. The first time it shows, a small tip says both.
 /// "Zohor 19m left to pray", "1h 05m until Asar", "Zohor in 53m". Same words as the Prayer screen.
 struct NowPill: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            let now = context.date
-            if let next = model.next(after: now), let lead = PrayerLead(current: model.current(at: now), next: next) {
-                let count = PrayerCountdown(now: now, next: next, model: model)
-                // The text already names the prayer after "until"; otherwise the name leads.
-                let name = (!count.inWindow && !count.label.isEmpty) ? "" : lead.prayer.name(model.naming, isFriday: model.isFriday(lead.time))
-                let line = name.isEmpty ? count.text : "\(name) \(count.text)"
-                Button { model.selectedTab = .today } label: {
-                    HStack(spacing: 8) {
-                        Circle().fill(Theme.gold).frame(width: 10, height: 10)
-                        Text(line).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            if let line = NowLine.text(model, at: context.date) {
+                VStack(spacing: 4) {
+                    Button { goToPrayer() } label: {
+                        // The chip stays small; the tap area reaches past its edges without taking more room.
+                        NowLineChip(line: line).padding(.vertical, 8).contentShape(Rectangle()).padding(.vertical, -8)
                     }
-                    .padding(.vertical, 7).padding(.horizontal, 14)
-                    .background(.thinMaterial, in: Capsule())
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button { goToPrayer() } label: { Label(W("nowLine.goPrayer"), systemImage: "clock") }
+                            Section(W("nowLine.backIn")) {
+                                Button { hide() } label: { Label(W("nowLine.hide"), systemImage: "eye.slash") }
+                            }
+                        }
+                        .accessibilityLabel(line)
+                        .accessibilityHint(W("nowLine.tip"))
+                        .accessibilityAction(named: W("nowLine.hide")) { hide() }
+                    if !model.prefs.nowLineTipSeen {
+                        Text(W("nowLine.tip"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                            .accessibilityHidden(true)
+                            // One time only: once the tip has been on screen and the person moves on, it never comes back.
+                            .onDisappear { model.prefs.nowLineTipSeen = true }
+                    }
                 }
-                .buttonStyle(.plain)
                 .padding(.vertical, 4)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel(line)
             }
         }
+    }
+
+    private func goToPrayer() {
+        model.prefs.nowLineTipSeen = true
+        model.selectedTab = .today
+    }
+
+    private func hide() {
+        model.prefs.nowLineTipSeen = true
+        withAnimation { model.prefs.showNowPill = false }
+    }
+}
+
+/// The words on the line, shared by the line itself and its preview in Settings.
+enum NowLine {
+    static func text(_ model: AppModel, at now: Date) -> String? {
+        guard let next = model.next(after: now), let lead = PrayerLead(current: model.current(at: now), next: next) else { return nil }
+        let count = PrayerCountdown(now: now, next: next, model: model)
+        // The text already names the prayer after "until"; otherwise the name leads.
+        let name = (!count.inWindow && !count.label.isEmpty) ? "" : lead.prayer.name(model.naming, isFriday: model.isFriday(lead.time))
+        return name.isEmpty ? count.text : "\(name) \(count.text)"
+    }
+}
+
+/// The calm chip: a small gold dot and one line, on a thin glass capsule with a hairline edge.
+struct NowLineChip: View {
+    let line: String
+
+    var body: some View {
+        HStack(spacing: 7) {
+            Circle().fill(Theme.gold).frame(width: 8, height: 8)
+            Text(line).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .padding(.vertical, 6).padding(.horizontal, 13)
+        .background(.thinMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
+        .contentShape(Capsule())
     }
 }

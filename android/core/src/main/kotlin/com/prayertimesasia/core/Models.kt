@@ -378,6 +378,8 @@ data class Preferences(
     val showSunnah: Boolean = true,
     /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
     val showNowPill: Boolean = true,
+    /** The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown. */
+    val nowLineTipSeen: Boolean = false,
     /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */
