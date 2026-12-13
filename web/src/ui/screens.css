@@ -1598,6 +1598,8 @@ html[data-large-text] .pname { font-size: 20px; }
   border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--fg); background: var(--glass); border: 1px solid var(--stroke); position: relative;
   -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .now-pill b { font-weight: 700; }
+/* The chip stays small; an invisible edge makes the tap area at least 44px tall. */
+.now-line .now-pill::after { content: ''; position: absolute; inset: -8px -4px; }
 .now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
 .now-tip { margin: 0; font-size: 12px; line-height: 1.35; color: var(--fg2); text-align: center; }
 .now-menu-scrim { position: fixed; inset: 0; z-index: 30; }

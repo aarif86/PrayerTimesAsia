@@ -172,7 +172,10 @@ struct NowPill: View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             if let line = NowLine.text(model, at: context.date) {
                 VStack(spacing: 4) {
-                    Button { goToPrayer() } label: { NowLineChip(line: line) }
+                    Button { goToPrayer() } label: {
+                        // The chip stays small; the tap area around it is a full 44 points tall.
+                        NowLineChip(line: line).frame(minHeight: 44).contentShape(Rectangle())
+                    }
                         .buttonStyle(.plain)
                         .contextMenu {
                             Button { goToPrayer() } label: { Label(W("nowLine.goPrayer"), systemImage: "clock") }

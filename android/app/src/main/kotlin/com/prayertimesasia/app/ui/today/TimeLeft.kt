@@ -228,14 +228,15 @@ fun NowPill(state: AppState) {
     val hideLabel = tr(R.string.nowLine_hide)
     fun goToPrayer() { state.update { it.copy(nowLineTipSeen = true) }; state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
     fun hide() { state.update { it.copy(nowLineTipSeen = true, showNowPill = false) } }
-    Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
-            NowLineChip(
-                line,
-                Modifier.clip(RoundedCornerShape(50))
+            // The chip stays small; the touch area around it is a full 48dp tall.
+            Box(
+                Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50))
                     .combinedClickable(onLongClickLabel = hideLabel, onLongClick = { menu = true }, onClick = { goToPrayer() })
                     .semantics { contentDescription = line },
-            )
+                contentAlignment = Alignment.Center,
+            ) { NowLineChip(line) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(tr(R.string.nowLine_goPrayer)) }, onClick = { menu = false; goToPrayer() })
                 DropdownMenuItem(text = { Text(hideLabel) }, onClick = { menu = false; hide() })
