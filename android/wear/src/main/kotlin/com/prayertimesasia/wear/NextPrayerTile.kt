@@ -19,6 +19,7 @@ import com.google.common.util.concurrent.ListenableFuture
 class NextPrayerTile : TileService() {
 
     override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
+        LocalTimes.refresh(this)
         val s = SnapshotStore.load(this)
         val lead = s?.let { Lead.of(it, System.currentTimeMillis() / 1000) }
         val look = lookOf(s?.style ?: "centre")

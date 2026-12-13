@@ -3,6 +3,7 @@ package com.prayertimesasia.wear
 import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,22 +90,22 @@ fun WearApp(context: Context) {
     val s = snapshot
     val lead = s?.let { Lead.of(it, nowSec) }
     if (s == null || lead == null) {
-        val look = lookOf("centre")
-        Box(
-            Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))).padding(28.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.open_phone), color = look.fg, fontSize = 14.sp, textAlign = TextAlign.Center)
-        }
+        SetupPage(context)
         return
     }
     val look = lookOf(s.style)
-    val pagerState = rememberPagerState { if (s.qibla >= 0) 4 else 2 }
+    // The alerts page changes the phone's alerts, so it shows only with times from the phone.
+    val pages = buildList {
+        add("ring"); add("list")
+        if (s.qibla >= 0) add("qibla")
+        if (s.alerts.isNotEmpty() && !s.fromWatch) add("alerts")
+    }
+    val pagerState = rememberPagerState { pages.size }
     VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-        when (page) {
-            0 -> RingPage(s, lead, look, nowSec)
-            1 -> ListPage(s, lead, look, nowSec)
-            2 -> QiblaPage(s, look)
+        when (pages.getOrNull(page)) {
+            "ring" -> RingPage(s, lead, look, nowSec)
+            "list" -> ListPage(s, lead, look, nowSec) { LocalTimes.forget(context) }
+            "qibla" -> QiblaPage(s, look)
             else -> AlertsPage(s, look)
         }
     }
@@ -200,7 +201,7 @@ private fun LeftColumn(look: Look, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
+private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onChangePlace: () -> Unit) {
     val rows = Lead.today(s, nowSec)
     Box(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))),
@@ -223,7 +224,18 @@ private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
                     Text(e.time, col, 15.sp, weight = w)
                 }
             }
-            Text(s.place, look.fg2, 11.sp, Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
+            if (s.fromWatch) {
+                // Times worked out on the watch: tap the place to pick another.
+                val change = stringResource(R.string.change_place)
+                Text(
+                    s.place + " · " + change, look.fg2, 11.sp,
+                    Modifier.fillMaxWidth().padding(top = 4.dp)
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = change, onClick = onChangePlace),
+                    textAlign = TextAlign.Center,
+                )
+            } else {
+                Text(s.place, look.fg2, 11.sp, Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
+            }
         }
     }
 }

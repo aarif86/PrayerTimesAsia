@@ -42,6 +42,7 @@ class NextPrayerComplication : SuspendingComplicationDataSourceService() {
     }
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
+        LocalTimes.refresh(this)
         val s = SnapshotStore.load(this) ?: return null
         val lead = Lead.of(s, System.currentTimeMillis() / 1000) ?: return null
         val target = Instant.ofEpochSecond(lead.targetSec)

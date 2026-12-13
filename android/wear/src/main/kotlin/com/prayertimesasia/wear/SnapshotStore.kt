@@ -11,6 +11,10 @@ object SnapshotStore {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(KEY, json).apply()
     }
 
+    fun clear(context: Context) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().remove(KEY).apply()
+    }
+
     fun load(context: Context): WatchSnapshot? =
         WatchSnapshot.parse(context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null))
 

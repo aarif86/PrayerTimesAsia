@@ -38,6 +38,8 @@ data class WatchSnapshot(
     /** "{name} in {time}" in the phone's language. */
     val wordNameIn: String = "{name} in {time}",
     val alertKeys: Map<String, String> = emptyMap(),
+    /** True when the watch worked these out itself (LocalTimes), with no phone. The phone never sends it. */
+    val fromWatch: Boolean = false,
 ) {
     @Serializable
     data class Entry(val p: String, val name: String, val t: Long, val time: String)
