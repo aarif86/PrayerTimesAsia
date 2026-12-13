@@ -4,7 +4,7 @@
   MODE=ensure python3 tools/asc_mac.py   # make sure a macOS version exists (used before the build upload)
   MODE=read   python3 tools/asc_mac.py   # show the macOS version, its build, text and screenshots
   MODE=write  python3 tools/asc_mac.py   # fill text (EN/MS/ID), Mac screenshots, review note, pick the newest build
-  MODE=submit python3 tools/asc_mac.py   # send the macOS version to App Review (manual release)
+  MODE=submit python3 tools/asc_mac.py   # send the macOS version to App Review (manual, or RELEASE=auto)
 
 Version number comes from ios/project.yml. Categories, age rating and privacy are
 shared with the iPhone app and already set. Nothing reaches the Mac App Store until
@@ -19,6 +19,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asc_listing import BUNDLE, LANGS, REVIEW_NOTES, SITE, boxes, call  # noqa: E402
+from asc_submit import RELEASE_TYPE, WHATS_NEW  # noqa: E402
 
 MODE = os.environ.get("MODE", "ensure")
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,19 +66,26 @@ def main():
     for v in have:
         a = v["attributes"]
         print("macOS version", a["versionString"], a["appStoreState"], v["id"])
-    if not have:
+    # Work only on the version in ios/project.yml, never on one that is already live.
+    mine = [v for v in have if v["attributes"]["versionString"] == version]
+    if not mine:
         r = call("POST", "/v1/appStoreVersions", {"data": {
             "type": "appStoreVersions",
             "attributes": {"platform": "MAC_OS", "versionString": version, "releaseType": "MANUAL"},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
         print("Created the macOS version", version, r["data"]["id"])
-        have = [r["data"]]
+        mine = [r["data"]]
     if MODE == "ensure":
         return
-    v = have[0]
+    v = mine[0]
     vid = v["id"]
+    state = v["attributes"]["appStoreState"]
+    if MODE in ("write", "submit") and state not in (
+            "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"):
+        sys.exit(f"macOS {version} is {state}, so it can't be changed or sent. Nothing done.")
     locs = {l["attributes"]["locale"]: l for l in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]}
-    builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.platform]=MAC_OS&sort=-uploadedDate&limit=5")["data"]
+    builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.platform]=MAC_OS"
+                         f"&filter[preReleaseVersion.version]={version}&sort=-uploadedDate&limit=5")["data"]
     for b in builds:
         a = b["attributes"]
         print(f"Build {a['version']} {a['processingState']} expired={a.get('expired')} {b['id']}")
@@ -87,12 +95,14 @@ def main():
 
     if MODE == "write":
         call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {"type": "appStoreVersions", "id": vid,
-            "attributes": {"copyright": "2026 Nasar Pte Ltd", "releaseType": "MANUAL"}}})
+            "attributes": {"copyright": "2026 Nasar Pte Ltd", "releaseType": RELEASE_TYPE}}})
         for lang, locale in LANGS.items():
             locale = locale or primary
             b = boxes(lang)
             va = {"description": mac_words(b["Description"], lang), "keywords": b["Keywords"],
                   "promotionalText": mac_words(b["Promotional text"], lang), "supportUrl": SITE, "marketingUrl": SITE}
+            if WHATS_NEW.get(lang):
+                va["whatsNew"] = mac_words(WHATS_NEW[lang], lang)
             if locale in locs:
                 vlid = locs[locale]["id"]
                 call("PATCH", f"/v1/appStoreVersionLocalizations/{vlid}", {"data": {
@@ -127,6 +137,15 @@ def main():
         return
 
     if MODE == "submit":
+        call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {"type": "appStoreVersions", "id": vid,
+            "attributes": {"releaseType": RELEASE_TYPE}}})
+        for locale, l in locs.items():
+            text = WHATS_NEW.get(locale.split("-")[0])
+            if text and (l["attributes"].get("whatsNew") or "").strip() != mac_words(text, locale.split("-")[0]):
+                call("PATCH", f"/v1/appStoreVersionLocalizations/{l['id']}", {"data": {
+                    "type": "appStoreVersionLocalizations", "id": l["id"],
+                    "attributes": {"whatsNew": mac_words(text, locale.split("-")[0])}}})
+                print("OK", locale, "what's new")
         sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
             "attributes": {"platform": "MAC_OS"},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
@@ -135,7 +154,8 @@ def main():
                               "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
         call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
             "attributes": {"submitted": True}}})
-        print("Sent the macOS version to App Review. Release stays manual.")
+        print(f"Sent macOS {version} to App Review.",
+              "It goes live by itself once approved." if RELEASE_TYPE == "AFTER_APPROVAL" else "Release stays manual.")
 
 
 if __name__ == "__main__":

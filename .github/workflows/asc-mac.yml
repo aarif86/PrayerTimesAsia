@@ -9,6 +9,9 @@ on:
       mode:
         description: read, write or submit
         default: read
+      release:
+        description: manual (owner presses Release) or auto (goes live once Apple approves)
+        default: manual
 
 permissions:
   contents: read   # read only. Nothing here writes to the repo.
@@ -24,6 +27,7 @@ jobs:
       - name: App Store Connect
         env:
           MODE: ${{ github.event.inputs.mode }}
+          RELEASE: ${{ github.event.inputs.release }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
