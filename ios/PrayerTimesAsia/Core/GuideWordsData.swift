@@ -277,7 +277,7 @@ extension GuideWords {
             Step(shot: "home_next", x: 0.822, y: 0.326, w: 0.112, h: 0.052, say: "prayer_2", tap: true),
             Step(shot: "tomorrow", x: 0.168, y: 0.328, w: 0.654, h: 0.049, say: "prayer_3", tap: false),
             Step(shot: "more", x: 0.053, y: 0.731, w: 0.893, h: 0.052, say: "prayer_4", tap: true),
-            Step(shot: "more_open", x: 0.053, y: 0.663, w: 0.893, h: 0.052, say: "prayer_5", tap: false),
+            Step(shot: "more_open", x: 0.053, y: 0.615, w: 0.893, h: 0.052, say: "prayer_5", tap: false),
         ],
         "buttons": [
             Step(shot: "btn_alarm", x: 0.705, y: 0.023, w: 0.112, h: 0.052, say: "btn_menu", tap: true),
@@ -290,31 +290,31 @@ extension GuideWords {
         ],
         "looks": [
             Step(shot: "settings_tab", x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: "looks_1", tap: true),
-            Step(shot: "settings_looks", x: 0.051, y: 0.104, w: 0.898, h: 0.3, say: "looks_2", tap: true),
-            Step(shot: "look_gold", x: 0.613, y: 0.155, w: 0.336, h: 0.246, say: "looks_3", tap: false),
-            Step(shot: "look_dark", x: 0.043, y: 0.155, w: 0.336, h: 0.246, say: "looks_4", tap: false),
+            Step(shot: "settings_looks", x: 0.051, y: 0.209, w: 0.898, h: 0.3, say: "looks_2", tap: true),
+            Step(shot: "look_gold", x: 0.613, y: 0.261, w: 0.336, h: 0.246, say: "looks_3", tap: false),
+            Step(shot: "look_dark", x: 0.043, y: 0.261, w: 0.336, h: 0.246, say: "looks_4", tap: false),
         ],
         "alerts": [
             Step(shot: "btn_alarm", x: 0.705, y: 0.023, w: 0.112, h: 0.052, say: "alerts_1", tap: true),
-            Step(shot: "alarm_all", x: 0.053, y: 0.535, w: 0.893, h: 0.072, say: "alerts_2", tap: false),
-            Step(shot: "alarm_test", x: 0.094, y: 0.398, w: 0.343, h: 0.052, say: "alerts_3", tap: false),
-            Step(shot: "alarm_each", x: 0.053, y: 0.606, w: 0.893, h: 0.137, say: "alerts_4", tap: false),
-            Step(shot: "alarm_early", x: 0.053, y: 0.478, w: 0.893, h: 0.073, say: "alerts_5", tap: false),
+            Step(shot: "alarm_all", x: 0.053, y: 0.23, w: 0.893, h: 0.072, say: "alerts_2", tap: false),
+            Step(shot: "alarm_test", x: 0.094, y: 0.316, w: 0.343, h: 0.052, say: "alerts_3", tap: false),
+            Step(shot: "alarm_each", x: 0.053, y: 0.302, w: 0.893, h: 0.123, say: "alerts_4", tap: false),
+            Step(shot: "alarm_early", x: 0.053, y: 0.34, w: 0.893, h: 0.093, say: "alerts_5", tap: false),
         ],
         "qibla": [
             Step(shot: "qibla_tab", x: 0.229, y: 0.921, w: 0.181, h: 0.063, say: "qibla_1", tap: true),
-            Step(shot: "qibla", x: 0.067, y: 0.129, w: 0.865, h: 0.399, say: "qibla_2", tap: false),
+            Step(shot: "qibla", x: 0.067, y: 0.174, w: 0.865, h: 0.399, say: "qibla_2", tap: false),
         ],
         "masjid": [
             Step(shot: "masjid_tab", x: 0.59, y: 0.921, w: 0.181, h: 0.063, say: "masjid_1", tap: true),
-            Step(shot: "masjid", x: 0.089, y: 0.716, w: 0.822, h: 0.076, say: "masjid_2", tap: false),
+            Step(shot: "masjid", x: 0.089, y: 0.737, w: 0.822, h: 0.076, say: "masjid_2", tap: false),
         ],
         "travel": [
             Step(shot: "settings_tab", x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: "travel_1", tap: true),
-            Step(shot: "travel_row", x: 0.053, y: 0.314, w: 0.893, h: 0.061, say: "travel_5", tap: true),
-            Step(shot: "musafir_switch", x: 0.053, y: 0.318, w: 0.893, h: 0.091, say: "travel_2", tap: true),
+            Step(shot: "travel_row", x: 0.053, y: 0.776, w: 0.893, h: 0.061, say: "travel_5", tap: true),
+            Step(shot: "musafir_switch", x: 0.053, y: 0.363, w: 0.893, h: 0.091, say: "travel_2", tap: true),
             Step(shot: "musafir_line", x: 0.051, y: 0.475, w: 0.796, h: 0.051, say: "travel_3", tap: true),
-            Step(shot: "journey", x: 0.196, y: 0.134, w: 0.71, h: 0.067, say: "travel_4", tap: false),
+            Step(shot: "journey", x: 0.196, y: 0.185, w: 0.71, h: 0.067, say: "travel_4", tap: false),
         ],
         "trips": [
             Step(shot: "musafir_line", x: 0.051, y: 0.475, w: 0.796, h: 0.051, say: "travel_3", tap: true),
@@ -323,18 +323,18 @@ extension GuideWords {
         ],
         "falak": [
             Step(shot: "falak_tab", x: 0.41, y: 0.921, w: 0.181, h: 0.063, say: "falak_1", tap: true),
-            Step(shot: "falak", x: 0.053, y: 0.189, w: 0.893, h: 0.204, say: "falak_2", tap: false),
-            Step(shot: "falak_now", x: 0.503, y: 0.13, w: 0.218, h: 0.042, say: "falak_3", tap: false),
+            Step(shot: "falak", x: 0.053, y: 0.234, w: 0.893, h: 0.204, say: "falak_2", tap: false),
+            Step(shot: "falak_now", x: 0.503, y: 0.174, w: 0.218, h: 0.042, say: "falak_3", tap: false),
         ],
         "print": [
             Step(shot: "settings_tab", x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: "travel_1", tap: true),
             Step(shot: "print_row", x: 0.053, y: 0.698, w: 0.893, h: 0.093, say: "print_2", tap: true),
-            Step(shot: "print_page", x: 0.041, y: 0.185, w: 0.919, h: 0.371, say: "print_3", tap: false),
+            Step(shot: "print_page", x: 0.041, y: 0.185, w: 0.919, h: 0.37, say: "print_3", tap: false),
         ],
         "yours": [
             Step(shot: "date", x: 0.168, y: 0.327, w: 0.654, h: 0.051, say: "yours_1", tap: true),
             Step(shot: "calendar", x: 0.214, y: 0.063, w: 0.578, h: 0.026, say: "yours_2", tap: false),
-            Step(shot: "help", x: 0.053, y: 0.159, w: 0.893, h: 0.061, say: "yours_3", tap: true),
+            Step(shot: "help", x: 0.053, y: 0.204, w: 0.893, h: 0.061, say: "yours_3", tap: true),
         ],
     ]
 }
