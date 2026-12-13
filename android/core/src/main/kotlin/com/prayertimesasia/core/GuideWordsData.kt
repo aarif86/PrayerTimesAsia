@@ -4,6 +4,8 @@ package com.prayertimesasia.core
 
 internal object GuideWordsData {
     val cards: List<String> = listOf("prayer", "buttons", "tracker", "looks", "alerts", "qibla", "masjid", "travel", "trips", "falak", "print", "yours")
+    val tour: List<String> = listOf("prayer", "alerts", "qibla", "looks")
+    val more: List<String> = listOf("masjid", "tracker", "travel", "trips", "falak", "print", "yours")
 
     val data: Map<RamadanContent.Lang, Map<String, String>> = mapOf(
         RamadanContent.Lang.EN to mapOf(
@@ -78,7 +80,7 @@ internal object GuideWordsData {
             "prayer_4" to "Tap Show more for Duha and the night",
             "prayer_5" to "Here they are. Tap Show less to tidy up",
             "btn_menu" to "Tap the alarm clock for Alerts and alarms",
-            "alerts_4" to "Pick Off, Notify or Alarm for each prayer",
+            "alerts_4" to "Choose how each prayer reminds you",
             "alerts_5" to "Ask for a reminder earlier, and a Fajr wake up alarm",
             "travel_5" to "Tap Location",
             "falak_3" to "It can show the time now, too",
@@ -93,6 +95,16 @@ internal object GuideWordsData {
             "trips_body" to "With Musafir mode on, My journeys keeps your trips. Tap Plan my flight prayers, pick where you land and your flight times, and see each prayer before you fly, in the air and after you land. It shows the Qibla on the plane too.",
             "trips_2" to "Tap Plan my flight prayers",
             "trips_3" to "Pick where you land and your flight times",
+            "done_title" to "You are all set",
+            "done_body" to "Want to see more? Tap any of these. You can find them again in Settings, under Help.",
+            "masjid_short" to "Find the nearest and get directions",
+            "tracker_short" to "Tick your prayers and keep your streak",
+            "travel_short" to "Shorten and join prayers on a trip",
+            "trips_short" to "Plan each prayer before you fly",
+            "falak_short" to "Read the time from a shadow",
+            "print_short" to "Free timetables for home or your masjid",
+            "yours_short" to "Tap the date for Ramadan and Eid",
+            "close" to "Close",
         ),
         RamadanContent.Lang.MS to mapOf(
             "hello" to "Assalamualaikum. Mari lihat sepintas lalu.",
@@ -166,7 +178,7 @@ internal object GuideWordsData {
             "prayer_4" to "Ketik Lihat lagi untuk Duha dan waktu malam",
             "prayer_5" to "Inilah dia. Ketik Lihat sedikit untuk meringkaskan",
             "btn_menu" to "Ketik jam penggera untuk Makluman dan penggera",
-            "alerts_4" to "Pilih Mati, Makluman atau Penggera bagi setiap solat",
+            "alerts_4" to "Pilih cara setiap solat mengingatkan anda",
             "alerts_5" to "Minta peringatan lebih awal, dan penggera bangun Subuh",
             "travel_5" to "Ketik Lokasi",
             "falak_3" to "Ia juga boleh menunjukkan waktu sekarang",
@@ -181,6 +193,16 @@ internal object GuideWordsData {
             "trips_body" to "Apabila Mod musafir dihidupkan, Perjalanan saya menyimpan perjalanan anda. Ketik Rancang solat penerbangan saya, pilih tempat anda mendarat dan waktu penerbangan anda, dan lihat setiap solat sebelum berlepas, di udara dan selepas mendarat. Ia juga menunjukkan Kiblat di dalam pesawat.",
             "trips_2" to "Ketik Rancang solat penerbangan saya",
             "trips_3" to "Pilih tempat anda mendarat dan waktu penerbangan anda",
+            "done_title" to "Anda sudah bersedia",
+            "done_body" to "Mahu lihat lagi? Ketik mana-mana di bawah. Anda boleh membukanya semula di Tetapan, di bawah Bantuan.",
+            "masjid_short" to "Cari yang terdekat dan dapatkan arah",
+            "tracker_short" to "Tandakan solat anda dan kekalkan rentetan",
+            "travel_short" to "Jamak dan qasar solat semasa musafir",
+            "trips_short" to "Rancang setiap solat sebelum terbang",
+            "falak_short" to "Baca waktu daripada bayang",
+            "print_short" to "Jadual waktu percuma untuk rumah atau masjid anda",
+            "yours_short" to "Ketik tarikh untuk Ramadan dan Hari Raya",
+            "close" to "Tutup",
         ),
         RamadanContent.Lang.ID to mapOf(
             "hello" to "Assalamualaikum. Mari lihat sekilas.",
@@ -254,7 +276,7 @@ internal object GuideWordsData {
             "prayer_4" to "Ketuk Lihat lainnya untuk Duha dan waktu malam",
             "prayer_5" to "Inilah dia. Ketuk Lihat lebih sedikit untuk meringkas",
             "btn_menu" to "Ketuk jam alarm untuk Pemberitahuan dan alarm",
-            "alerts_4" to "Pilih Nonaktif, Beri tahu atau Alarm untuk tiap salat",
+            "alerts_4" to "Pilih cara tiap salat mengingatkan Anda",
             "alerts_5" to "Minta pengingat lebih awal, dan alarm bangun Subuh",
             "travel_5" to "Ketuk Lokasi",
             "falak_3" to "Waktu sekarang juga bisa ditampilkan",
@@ -269,6 +291,16 @@ internal object GuideWordsData {
             "trips_body" to "Saat Mode musafir menyala, Perjalanan saya menyimpan perjalanan Anda. Ketuk Rencanakan salat penerbangan saya, pilih tempat Anda mendarat dan jam penerbangan Anda, lalu lihat setiap salat sebelum berangkat, di udara dan setelah mendarat. Kiblat di pesawat juga ditampilkan.",
             "trips_2" to "Ketuk Rencanakan salat penerbangan saya",
             "trips_3" to "Pilih tempat Anda mendarat dan jam penerbangan Anda",
+            "done_title" to "Anda sudah siap",
+            "done_body" to "Mau lihat lagi? Ketuk salah satu di bawah. Anda dapat membukanya lagi di Pengaturan, di bagian Bantuan.",
+            "masjid_short" to "Temukan yang terdekat dan dapatkan arah",
+            "tracker_short" to "Centang salat Anda dan jaga rentetan",
+            "travel_short" to "Jamak dan qasar salat saat bepergian",
+            "trips_short" to "Rencanakan tiap salat sebelum terbang",
+            "falak_short" to "Baca waktu dari bayangan",
+            "print_short" to "Jadwal gratis untuk rumah atau masjid Anda",
+            "yours_short" to "Ketuk tanggal untuk Ramadan dan Idulfitri",
+            "close" to "Tutup",
         ),
     )
 

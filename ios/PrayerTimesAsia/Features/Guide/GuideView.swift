@@ -1,19 +1,22 @@
 import SwiftUI
 
-/// The quick guide: swipe cards a new user sees once, right after choosing their
-/// place. Each card is a small phone playing the real app, with a finger that taps
-/// the exact button. Skip at any time; Settings > Help opens it again. Same cards,
-/// steps and words as the web and Android (data/guide-words.json).
+/// The quick guide: a short tour a new user sees once, right after choosing their
+/// place. Four cards (prayer times, alerts, Qibla, looks), each a small phone playing
+/// the real app with a finger that taps the exact button, then a last page that lists
+/// the other guides to open on request. Skip at any time; Settings > Help opens it
+/// again. Same cards, steps and words as the web and Android (data/guide-words.json).
 struct GuideView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var lang: RamadanContent.Lang = .en
     @State private var page = 0
     @State private var started = false
+    @State private var topic: GuideTopic?
 
     // No Qibla card on a Mac: it has no compass, so that tab is not there.
-    private let cards = GuideWords.cards.filter { !(Device.isMac && $0 == "qibla") }
-    private var last: Bool { page == cards.count - 1 }
+    private let tour = GuideWords.tour.filter { !(Device.isMac && $0 == "qibla") }
+    private var pages: Int { tour.count + 1 }
+    private var last: Bool { page == pages - 1 }
     private func t(_ key: String, _ args: [String: String] = [:]) -> String { GuideWords.word(lang, key, args) }
 
     var body: some View {
@@ -23,11 +26,14 @@ struct GuideView: View {
                 .ignoresSafeArea()
             VStack(spacing: 0) {
                 topBar
+                progress
                 TabView(selection: $page) {
-                    ForEach(Array(cards.enumerated()), id: \.offset) { n, id in
+                    ForEach(Array(tour.enumerated()), id: \.offset) { n, id in
                         GuideCard(id: id, lang: lang, first: n == 0, on: page == n)
                             .tag(n)
                     }
+                    GuideMore(lang: lang) { topic = GuideTopic(id: $0) }
+                        .tag(tour.count)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .animation(.smooth(duration: 0.45), value: page)
@@ -36,6 +42,7 @@ struct GuideView: View {
         }
         .foregroundStyle(.white)
         .environment(\.colorScheme, .dark)
+        .sheet(item: $topic) { GuideTopicSheet(id: $0.id, lang: lang) }
         .onAppear {
             if !started { lang = model.appLang; started = true }
         }
@@ -61,6 +68,29 @@ struct GuideView: View {
         .frame(minHeight: 44)
     }
 
+    /// One bar per tour card, filled up to this one, and "2 of 4" beside it. Hidden on the last page.
+    private var progress: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 4) {
+                ForEach(0..<tour.count, id: \.self) { n in
+                    Capsule()
+                        .fill(n <= page ? GuideCard.gold : Color.white.opacity(0.16))
+                        .frame(height: 5)
+                }
+            }
+            Text(t("of", ["n": "\(min(page, tour.count - 1) + 1)", "t": "\(tour.count)"]))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.white.opacity(0.7))
+                .monospacedDigit()
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .opacity(last ? 0 : 1)
+        .animation(.smooth, value: page)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(t("of", ["n": "\(page + 1)", "t": "\(pages)"]))
+    }
+
     private func langButton(_ l: RamadanContent.Lang, _ label: String) -> some View {
         Button { withAnimation(.easeInOut(duration: 0.25)) { lang = l } } label: {
             Text(label)
@@ -73,28 +103,26 @@ struct GuideView: View {
     }
 
     private var bottomBar: some View {
-        VStack(spacing: 14) {
-            FeatureTabs(cards: cards, page: $page, lang: lang)
-            HStack {
-                Button(t("back")) { withAnimation { page = max(0, page - 1) } }
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.75))
-                    .opacity(page == 0 ? 0 : 1)
-                    .disabled(page == 0)
-                Spacer()
-                Button {
-                    if last { finish() } else { withAnimation { page += 1 } }
-                } label: {
-                    Text(last ? t("start") : t("next"))
-                        .font(.body.weight(.bold))
-                        .foregroundStyle(Color(red: 0.08, green: 0.10, blue: 0.27))
-                        .padding(.horizontal, 26).padding(.vertical, 14)
-                        .frame(minWidth: 112)
-                        .background(.white, in: Capsule())
-                }
+        HStack {
+            Button(t("back")) { withAnimation { page = max(0, page - 1) } }
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white.opacity(0.75))
+                .opacity(page == 0 ? 0 : 1)
+                .disabled(page == 0)
+            Spacer()
+            Button {
+                if last { finish() } else { withAnimation { page += 1 } }
+            } label: {
+                Text(last ? t("start") : t("next"))
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(Color(red: 0.08, green: 0.10, blue: 0.27))
+                    .padding(.horizontal, 26).padding(.vertical, 14)
+                    .frame(minWidth: 112)
+                    .background(.white, in: Capsule())
             }
-            .padding(.horizontal, 20)
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
         .padding(.bottom, 12)
     }
 
@@ -104,40 +132,73 @@ struct GuideView: View {
     }
 }
 
-/// One named tab per feature along the bottom, so people see what they are learning and can jump to any of it.
-private struct FeatureTabs: View {
-    let cards: [String]
-    @Binding var page: Int
+private struct GuideTopic: Identifiable { let id: String }
+
+/// The tour's last page: you are set, and the other guides to open if you want them.
+private struct GuideMore: View {
     let lang: RamadanContent.Lang
+    let open: (String) -> Void
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    ForEach(Array(cards.enumerated()), id: \.offset) { n, id in
-                        Button { withAnimation { page = n } } label: { tab(id, n) }
-                            .buttonStyle(.plain)
-                            .id(n)
-                            .accessibilityAddTraits(n == page ? .isSelected : [])
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(GuideWords.word(lang, "done_title"))
+                    .font(Theme.display(30, .heavy))
+                    .padding(.top, 18)
+                Text(GuideWords.word(lang, "done_body"))
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .padding(.bottom, 8)
+                ForEach(GuideWords.more, id: \.self) { id in
+                    Button { open(id) } label: {
+                        HStack(spacing: 12) {
+                            FeatureIcon(id: id)
+                                .frame(width: 20, height: 20)
+                                .foregroundStyle(GuideCard.gold)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(GuideWords.word(lang, "\(id)_title")).font(.body.weight(.semibold))
+                                Text(GuideWords.word(lang, "\(id)_short")).font(.footnote).foregroundStyle(.white.opacity(0.7))
+                            }
+                            .multilineTextAlignment(.leading)
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(GuideCard.gold)
+                        }
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
+                    .buttonStyle(.plain)
                 }
-                .padding(.horizontal, 20)
             }
-            .onChange(of: page) { _, now in withAnimation(.smooth) { proxy.scrollTo(now, anchor: .center) } }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
         }
-        .accessibilityLabel(GuideWords.word(lang, "of", ["n": "\(page + 1)", "t": "\(cards.count)"]))
+        .scrollIndicators(.hidden)
     }
+}
 
-    private func tab(_ id: String, _ n: Int) -> some View {
-        let on = n == page
-        return HStack(spacing: 6) {
-            FeatureIcon(id: id).frame(width: 16, height: 16)
-            Text(GuideWords.word(lang, "\(id)_tab")).font(.system(size: 13.5, weight: .bold, design: .rounded))
+/// One guide from the list, on its own, with a Close button.
+private struct GuideTopicSheet: View {
+    let id: String
+    let lang: RamadanContent.Lang
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Color(red: 0.08, green: 0.10, blue: 0.27).ignoresSafeArea()
+            ScrollView {
+                GuideCard(id: id, lang: lang, first: false, on: true)
+                    .padding(.top, 36)
+            }
+            .scrollIndicators(.hidden)
+            Button(GuideWords.word(lang, "close")) { dismiss() }
+                .font(.body.weight(.semibold))
+                .padding(.horizontal, 20).padding(.top, 14)
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .foregroundStyle(on ? GuideCard.navy : Color.white.opacity(n < page ? 0.85 : 0.62))
-        .background(on ? GuideCard.gold : Color.white.opacity(0.07), in: Capsule())
-        .overlay(Capsule().stroke(on ? GuideCard.gold : Color.white.opacity(0.1), lineWidth: 1))
+        .foregroundStyle(.white)
+        .environment(\.colorScheme, .dark)
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -227,15 +288,14 @@ private struct PhoneDemo: View {
                 .id(k)
                 .transition(.opacity)
                 .accessibilityHidden(true)
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(0..<steps.count, id: \.self) { n in
                     Button { k = n } label: {
-                        Text("\(n + 1)")
-                            .font(.system(size: 12.5, weight: .heavy, design: .rounded))
-                            .frame(width: 26, height: 26)
-                            .foregroundStyle(n == k ? GuideCard.navy : n < k ? GuideCard.gold : Color.white.opacity(0.7))
-                            .background(n == k ? GuideCard.gold : Color.clear, in: Circle())
-                            .overlay(Circle().stroke(n == k ? GuideCard.gold : n < k ? GuideCard.gold.opacity(0.7) : Color.white.opacity(0.3), lineWidth: 1.5))
+                        Capsule()
+                            .fill(n == k ? GuideCard.gold : Color.white.opacity(0.3))
+                            .frame(width: n == k ? 18 : 7, height: 7)
+                            .frame(minWidth: 24, minHeight: 24)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(GuideWords.word(lang, "step", ["n": "\(n + 1)", "t": "\(steps.count)"]))
@@ -282,9 +342,9 @@ private struct PhoneScreen: View {
         .overlay {
             GeometryReader { g in
                 let w = g.size.width, h = g.size.height
-                // The fingertip rests just under the box so the button stays in sight; on the tab bar it rests on the button.
+                                // It sits at the box's lower right so it never covers the words just below the button.
                 let low = s.y + s.h > 0.9
-                let tip = CGPoint(x: (s.x + s.w / 2) * w, y: low ? (s.y + s.h / 2) * h : (s.y + s.h) * h + 4)
+                let tip = CGPoint(x: min(s.x + s.w * 0.82, 0.9) * w, y: low ? (s.y + s.h / 2) * h : (s.y + s.h) * h - 6)
                 ZStack(alignment: .topLeading) {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .stroke(GuideCard.gold, lineWidth: 2.5)

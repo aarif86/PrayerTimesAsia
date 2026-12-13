@@ -2,6 +2,10 @@
 
 export const GUIDE_CARD_IDS = ['prayer', 'buttons', 'tracker', 'looks', 'alerts', 'qibla', 'masjid', 'travel', 'trips', 'falak', 'print', 'yours'] as const
 
+export const GUIDE_TOUR_IDS = ['prayer', 'alerts', 'qibla', 'looks'] as const
+
+export const GUIDE_MORE_IDS = ['masjid', 'tracker', 'travel', 'trips', 'falak', 'print', 'yours'] as const
+
 export const GUIDE_WORDS_DATA = {
   en: {
     hello: 'Assalamualaikum. A quick look around.',
@@ -75,7 +79,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Tap Show more for Duha and the night',
     prayer_5: 'Here they are. Tap Show less to tidy up',
     btn_menu: 'Tap the alarm clock for Alerts and alarms',
-    alerts_4: 'Pick Off, Notify or Alarm for each prayer',
+    alerts_4: 'Choose how each prayer reminds you',
     alerts_5: 'Ask for a reminder earlier, and a Fajr wake up alarm',
     travel_5: 'Tap Location',
     falak_3: 'It can show the time now, too',
@@ -90,6 +94,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'With Musafir mode on, My journeys keeps your trips. Tap Plan my flight prayers, pick where you land and your flight times, and see each prayer before you fly, in the air and after you land. It shows the Qibla on the plane too.',
     trips_2: 'Tap Plan my flight prayers',
     trips_3: 'Pick where you land and your flight times',
+    done_title: 'You are all set',
+    done_body: 'Want to see more? Tap any of these. You can find them again in Settings, under Help.',
+    masjid_short: 'Find the nearest and get directions',
+    tracker_short: 'Tick your prayers and keep your streak',
+    travel_short: 'Shorten and join prayers on a trip',
+    trips_short: 'Plan each prayer before you fly',
+    falak_short: 'Read the time from a shadow',
+    print_short: 'Free timetables for home or your masjid',
+    yours_short: 'Tap the date for Ramadan and Eid',
+    close: 'Close',
   },
   ms: {
     hello: 'Assalamualaikum. Mari lihat sepintas lalu.',
@@ -163,7 +177,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Ketik Lihat lagi untuk Duha dan waktu malam',
     prayer_5: 'Inilah dia. Ketik Lihat sedikit untuk meringkaskan',
     btn_menu: 'Ketik jam penggera untuk Makluman dan penggera',
-    alerts_4: 'Pilih Mati, Makluman atau Penggera bagi setiap solat',
+    alerts_4: 'Pilih cara setiap solat mengingatkan anda',
     alerts_5: 'Minta peringatan lebih awal, dan penggera bangun Subuh',
     travel_5: 'Ketik Lokasi',
     falak_3: 'Ia juga boleh menunjukkan waktu sekarang',
@@ -178,6 +192,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'Apabila Mod musafir dihidupkan, Perjalanan saya menyimpan perjalanan anda. Ketik Rancang solat penerbangan saya, pilih tempat anda mendarat dan waktu penerbangan anda, dan lihat setiap solat sebelum berlepas, di udara dan selepas mendarat. Ia juga menunjukkan Kiblat di dalam pesawat.',
     trips_2: 'Ketik Rancang solat penerbangan saya',
     trips_3: 'Pilih tempat anda mendarat dan waktu penerbangan anda',
+    done_title: 'Anda sudah bersedia',
+    done_body: 'Mahu lihat lagi? Ketik mana-mana di bawah. Anda boleh membukanya semula di Tetapan, di bawah Bantuan.',
+    masjid_short: 'Cari yang terdekat dan dapatkan arah',
+    tracker_short: 'Tandakan solat anda dan kekalkan rentetan',
+    travel_short: 'Jamak dan qasar solat semasa musafir',
+    trips_short: 'Rancang setiap solat sebelum terbang',
+    falak_short: 'Baca waktu daripada bayang',
+    print_short: 'Jadual waktu percuma untuk rumah atau masjid anda',
+    yours_short: 'Ketik tarikh untuk Ramadan dan Hari Raya',
+    close: 'Tutup',
   },
   id: {
     hello: 'Assalamualaikum. Mari lihat sekilas.',
@@ -251,7 +275,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Ketuk Lihat lainnya untuk Duha dan waktu malam',
     prayer_5: 'Inilah dia. Ketuk Lihat lebih sedikit untuk meringkas',
     btn_menu: 'Ketuk jam alarm untuk Pemberitahuan dan alarm',
-    alerts_4: 'Pilih Nonaktif, Beri tahu atau Alarm untuk tiap salat',
+    alerts_4: 'Pilih cara tiap salat mengingatkan Anda',
     alerts_5: 'Minta pengingat lebih awal, dan alarm bangun Subuh',
     travel_5: 'Ketuk Lokasi',
     falak_3: 'Waktu sekarang juga bisa ditampilkan',
@@ -266,6 +290,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'Saat Mode musafir menyala, Perjalanan saya menyimpan perjalanan Anda. Ketuk Rencanakan salat penerbangan saya, pilih tempat Anda mendarat dan jam penerbangan Anda, lalu lihat setiap salat sebelum berangkat, di udara dan setelah mendarat. Kiblat di pesawat juga ditampilkan.',
     trips_2: 'Ketuk Rencanakan salat penerbangan saya',
     trips_3: 'Pilih tempat Anda mendarat dan jam penerbangan Anda',
+    done_title: 'Anda sudah siap',
+    done_body: 'Mau lihat lagi? Ketuk salah satu di bawah. Anda dapat membukanya lagi di Pengaturan, di bagian Bantuan.',
+    masjid_short: 'Temukan yang terdekat dan dapatkan arah',
+    tracker_short: 'Centang salat Anda dan jaga rentetan',
+    travel_short: 'Jamak dan qasar salat saat bepergian',
+    trips_short: 'Rencanakan tiap salat sebelum terbang',
+    falak_short: 'Baca waktu dari bayangan',
+    print_short: 'Jadwal gratis untuk rumah atau masjid Anda',
+    yours_short: 'Ketuk tanggal untuk Ramadan dan Idulfitri',
+    close: 'Tutup',
   },
 } as const
 
