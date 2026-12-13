@@ -31,6 +31,10 @@ on:
         description: "Send ONLY the Wear OS watch app (no phone build), to its own wear:<track> track. Allowed on production."
         type: boolean
         default: false
+      changes_not_sent_for_review:
+        description: "Upload without sending for review (needed after a rejection): you then press Send for review in Play Console"
+        type: boolean
+        default: false
       rollout:
         description: "With inProgress: share of users who get it first, 0.1 = 10% (staged rollout)"
         type: string
@@ -134,6 +138,7 @@ jobs:
           track: ${{ inputs.track }}
           status: ${{ inputs.status }}
           userFraction: ${{ inputs.status == 'inProgress' && inputs.rollout || '' }}
+          changesNotSentForReview: ${{ inputs.changes_not_sent_for_review }}
           whatsNewDirectory: android/play-whatsnew
 
       # Google Play keeps the watch app on its own Wear OS tracks, named wear:internal, wear:alpha.
@@ -147,6 +152,7 @@ jobs:
           track: wear:${{ inputs.track }}
           status: ${{ inputs.status }}
           userFraction: ${{ inputs.status == 'inProgress' && inputs.rollout || '' }}
+          changesNotSentForReview: ${{ inputs.changes_not_sent_for_review }}
           whatsNewDirectory: android/play-whatsnew-wear
 
       - name: Say what happened
