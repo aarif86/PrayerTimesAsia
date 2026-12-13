@@ -50,15 +50,28 @@ struct HijriMonthCard: View {
                 arrow("chevron.right", label: W("tracker.nextMonth")) { move(1, from: ym) }
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 3) {
-                ForEach(0..<7, id: \.self) { i in
-                    Text(w.week[i]).font(.caption.weight(.semibold))
-                        .foregroundStyle(i == 0 ? Self.sunday : i == 5 ? Theme.gold : .secondary)
-                        .accessibilityHidden(true)
+            // A plain (not lazy) grid of weeks. A lazy grid inside a List row is measured more than
+            // once and was the likely cause of the Calendar crashing on open in 1.2.3 (build 1033).
+            let weeks = Self.weeks(cells, lead: lead)
+            VStack(spacing: 3) {
+                HStack(spacing: 3) {
+                    ForEach(0..<7, id: \.self) { i in
+                        Text(w.week[i]).font(.caption.weight(.semibold))
+                            .foregroundStyle(i == 0 ? Self.sunday : i == 5 ? Theme.gold : .secondary)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityHidden(true)
+                    }
                 }
-                ForEach(100..<(100 + lead), id: \.self) { _ in Color.clear.frame(height: 1) }
-                ForEach(Array(cells.enumerated()), id: \.element.id) { i, c in
-                    dayCell(c, first: i == 0, today: today, picked: sel?.g == c.g, style: style)
+                ForEach(weeks.indices, id: \.self) { r in
+                    HStack(alignment: .top, spacing: 3) {
+                        ForEach(0..<7, id: \.self) { k in
+                            if let c = weeks[r][k] {
+                                dayCell(c, first: c.g == cells.first?.g, today: today, picked: sel?.g == c.g, style: style)
+                            } else {
+                                Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                            }
+                        }
+                    }
                 }
             }
 
@@ -67,7 +80,7 @@ struct HijriMonthCard: View {
             if let sel {
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(sel.h.day) \(style.hijriMonths[sel.h.month - 1]) \(String(sel.h.year))").font(.subheadline.weight(.semibold))
+                        Text("\(sel.h.day) \(style.hijriMonths[max(0, min(11, sel.h.month - 1))]) \(String(sel.h.year))").font(.subheadline.weight(.semibold))
                         Text(longDate(sel.g)).font(.caption).foregroundStyle(.secondary)
                         ForEach(IslamicDays.of(sel.h), id: \.self) { k in
                             Text(IslamicDays.name(k.kind, lang: model.appLang)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accentText)
@@ -86,7 +99,7 @@ struct HijriMonthCard: View {
                     }
                     if !keyDays.isEmpty {
                         ForEach(Array(keyDays.enumerated()), id: \.offset) { _, item in
-                            row(item.0, IslamicDays.name(item.1.kind, lang: model.appLang), "\(item.0.h.day) \(style.hijriMonths[item.0.h.month - 1])")
+                            row(item.0, IslamicDays.name(item.1.kind, lang: model.appLang), "\(item.0.h.day) \(style.hijriMonths[max(0, min(11, item.0.h.month - 1))])")
                         }
                     } else if !whiteRuns.isEmpty {
                         ForEach(whiteRuns) { c in row(c, IslamicDays.name(.whiteDay, lang: model.appLang), "13, 14, 15 \(IslamicDays.monthShort(c.h.month, style))") }
@@ -134,9 +147,6 @@ struct HijriMonthCard: View {
             .accessibilityElement(children: .contain)
         }
         .padding(.vertical, 6)
-        // Always take full height. Inside a List row the card was measured too short for one frame
-        // (text cut to "Ramad...") whenever the sheet refreshed, so it blinked small once a second.
-        .fixedSize(horizontal: false, vertical: true)
         // Inside a List row: only the buttons themselves take taps, not the whole card.
         .buttonStyle(.borderless)
     }
@@ -169,7 +179,7 @@ struct HijriMonthCard: View {
         let fg: Color? = picked ? .black : nil
         let small: String? = major.map { IslamicDays.shortName($0.kind, lang: model.appLang) }
             ?? ((newMonth || first) ? IslamicDays.monthShort(c.h.month, style) : nil)
-        let label = "\(longDate(c.g)), \(c.h.day) \(style.hijriMonths[c.h.month - 1]) \(String(c.h.year))"
+        let label = "\(longDate(c.g)), \(c.h.day) \(style.hijriMonths[max(0, min(11, c.h.month - 1))]) \(String(c.h.year))"
             + (marks.isEmpty ? "" : ", " + marks.map { IslamicDays.name($0.kind, lang: model.appLang) }.joined(separator: ", "))
 
         return Button { self.picked = picked ? nil : c.g } label: {
@@ -223,6 +233,15 @@ struct HijriMonthCard: View {
         return (0..<first.days(to: next)).map { i in
             let g = first.adding(i)
             return Cell(g: g, h: model.hijri(of: g))
+        }
+    }
+
+    /// The month in rows of seven, Sunday first, with empty slots before day 1 and after the last day.
+    private static func weeks(_ cells: [Cell], lead: Int) -> [[Cell?]] {
+        let slots: [Cell?] = Array(repeating: nil, count: max(0, min(6, lead))) + cells.map { Optional($0) }
+        return stride(from: 0, to: slots.count, by: 7).map { start in
+            let row = Array(slots[start..<min(start + 7, slots.count)])
+            return row + Array(repeating: nil, count: 7 - row.count)
         }
     }
 
