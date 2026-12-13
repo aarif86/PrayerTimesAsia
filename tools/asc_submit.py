@@ -22,22 +22,25 @@ from asc_listing import BUNDLE, call  # noqa: E402
 
 MODE = os.environ.get("MODE", "read")
 BUILD = os.environ.get("BUILD", "").strip()
+# RELEASE=auto: the version goes live by itself once Apple approves it (owner's word, 14 Dec 2026).
+RELEASE_TYPE = "AFTER_APPROVAL" if os.environ.get("RELEASE", "").strip().lower() == "auto" else "MANUAL"
 
-WHATS_NEW = {
-    "en": ("Remind me in 10 minutes on prayer alerts, a Jumaat reminder for Singapore, and a quick check that you "
-           "will hear your alert. Your tracker has a rug you can preview and share, and it syncs between your own "
-           "Apple devices. A new short azan voice. Help us fix things in Settings. Arabic, Urdu, Bangla, Turkish and "
-           "French words. Fixes for crashes and big text."),
-    "ms": ("Butang Ingatkan saya dalam 10 minit pada amaran solat, peringatan Jumaat untuk Singapura, dan semakan "
-           "ringkas supaya anda pasti mendengar amaran anda. Penjejak anda kini ada sejadah yang boleh dilihat dan "
-           "dikongsi, serta disegerakkan antara peranti Apple anda sendiri. Suara azan pendek yang baharu. Bahagian "
-           "Bantu kami baiki di Tetapan. Perkataan dalam bahasa Arab, Urdu, Bengali, Turki dan Perancis. Pembetulan "
-           "untuk ranap aplikasi dan teks besar."),
-    "id": ("Tombol Ingatkan saya 10 menit pada pengingat salat, pengingat Jumat untuk Singapura, dan pemeriksaan "
-           "singkat agar Anda pasti mendengar pengingat. Pelacak Anda kini punya sajadah yang bisa dilihat dan "
-           "dibagikan, serta tersinkron antar perangkat Apple Anda sendiri. Suara azan pendek yang baru. Menu Bantu "
-           "kami memperbaiki di Pengaturan. Kata dalam bahasa Arab, Urdu, Bengali, Turki dan Prancis. Perbaikan "
-           "untuk aplikasi yang tertutup sendiri dan teks besar."),
+WHATS_NEW = {  # 1.2.4
+    "en": ("The calendar opens again without closing the app. Settings has a new On your devices group, and Fun "
+           "reminders are now in Alerts and alarms, under Reminders. The Prayer screen shows one short note above "
+           "the times, with the rest under About these times. New quick guide cards for the prayer tracker and "
+           "prayers on a flight. Hadith cards show their grade, more words are in Arabic, Urdu, Bangla, Turkish and "
+           "French, and there are smaller fixes."),
+    "ms": ("Kalendar kini dibuka tanpa menutup aplikasi. Tetapan ada kumpulan baharu Pada peranti anda, dan "
+           "Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan. Skrin Solat menunjukkan satu nota "
+           "ringkas di atas waktu, selebihnya di bawah Tentang waktu ini. Kad panduan ringkas baharu untuk penjejak "
+           "solat dan solat dalam penerbangan. Kad hadis menunjukkan gred hadis, lebih banyak perkataan dalam bahasa "
+           "Arab, Urdu, Bengali, Turki dan Perancis, serta pembetulan kecil."),
+    "id": ("Kalender kini terbuka tanpa menutup aplikasi. Pengaturan punya grup baru Di perangkat Anda, dan "
+           "Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat. Layar Salat menampilkan satu "
+           "catatan singkat di atas waktu, sisanya di bawah Tentang waktu ini. Kartu panduan singkat baru untuk "
+           "pelacak salat dan salat di pesawat. Kartu hadis menampilkan derajat hadisnya, lebih banyak kata dalam "
+           "bahasa Arab, Urdu, Bengali, Turki dan Prancis, serta perbaikan kecil."),
 }
 
 
@@ -180,10 +183,10 @@ def main():
     call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build", {"data": {"type": "builds", "id": build["id"]}})
     print(f"OK    build {vstr} ({bnum}) picked")
 
-    # 2. Manual release: the owner presses Release after approval.
+    # 2. Release type: manual (the owner presses Release after approval) unless RELEASE=auto.
     call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {
-        "type": "appStoreVersions", "id": vid, "attributes": {"releaseType": "MANUAL"}}})
-    print("OK    manual release")
+        "type": "appStoreVersions", "id": vid, "attributes": {"releaseType": RELEASE_TYPE}}})
+    print("OK    release", "automatic after approval" if RELEASE_TYPE == "AFTER_APPROVAL" else "manual")
 
     # 3. Phased release over 7 days, starting when the owner releases.
     if not phased:
@@ -192,7 +195,7 @@ def main():
             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
     print("OK    phased release")
 
-    # 4. What's New for this version (owner OK 6 Dec 2026), replacing text carried over from the last version.
+    # 4. What's New for this version, replacing text carried over from the last version.
     for loc in locs:
         a = loc["attributes"]
         text = WHATS_NEW.get(lang_of(a["locale"]))
@@ -218,7 +221,8 @@ def main():
                               "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
     call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {
         "type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
-    print(f"\nDone. Version {vstr} ({bnum}) is with App Review. Manual release, phased over 7 days.")
+    how = "Released by itself once approved" if RELEASE_TYPE == "AFTER_APPROVAL" else "Manual release"
+    print(f"\nDone. Version {vstr} ({bnum}) is with App Review. {how}, phased over 7 days.")
 
 
 if __name__ == "__main__":
