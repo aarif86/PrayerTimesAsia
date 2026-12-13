@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">Matahari bercakap</string>
     <string name="settings_funBarakah" formatted="false">Hari barakah</string>
     <string name="settings_funArabic" formatted="false">Arab dan Inggeris</string>
-    <string name="settings_funFoot" formatted="false">Satu tema untuk sepanjang hari, dipilih mengikut tarikh tanpa internet. Hari Jumaat dan Ramadan mempunyai set tersendiri. Baris ceria ini dalam bahasa Inggeris buat masa ini, jadi bahasa lain kekal dengan baris klasik.</string>
+    <string name="settings_funFoot" formatted="false">Satu gaya untuk sepanjang hari, dipilih mengikut tarikh, tanpa internet. Ayat ceria hanya dalam bahasa Inggeris buat masa ini, jadi bahasa lain kekal dengan ayat biasa.</string>
     <string name="settings_tracker" formatted="false">Penjejak</string>
     <string name="settings_trackerFoot" formatted="false">Ketik solat pada skrin Solat selepas waktunya berlalu untuk menandanya, dan kekalkan rekod berturut. Ketik rekod berturut untuk menanda hari uzur (haid, sakit) supaya ia berterusan. Disimpan dalam pelayar ini sahaja.</string>
     <string name="settings_trackerOn" formatted="false">Penjejak solat</string>
     <string name="settings_trackerShowTime" formatted="false">Papar masa saya solat</string>
     <string name="settings_trackerShowTimeSub" formatted="false">Masa kecil selepas tanda. Matikan untuk tanda sahaja.</string>
-    <string name="settings_nudge" formatted="false">Peringatan sebelum waktu tamat</string>
+    <string name="settings_nudge" formatted="false">Jika saya belum tandakan</string>
     <string name="settings_nudgeSub" formatted="false">Satu makluman lembut lebih kurang 30 minit sebelum waktu solat tamat, hanya jika anda belum menandanya. Tidak untuk {name}, yang waktunya berterusan hingga {until}. Tidak berbunyi semasa dijeda.</string>
     <string name="settings_display" formatted="false">Paparan</string>
     <string name="settings_language" formatted="false">Bahasa</string>
@@ -816,9 +816,9 @@
     <string name="alerts_modeOff" formatted="false">Mati</string>
     <string name="alerts_modeNotify" formatted="false">Notifikasi</string>
     <string name="alerts_modeAlarm" formatted="false">Penggera</string>
-    <string name="alerts_nowOff" formatted="false">{name} dimatikan</string>
-    <string name="alerts_nowNotify" formatted="false">Makluman {name} dihidupkan</string>
-    <string name="alerts_nowAlarm" formatted="false">Penggera {name} dihidupkan</string>
+    <string name="alerts_nowOff" formatted="false">Peringatan {name} dimatikan</string>
+    <string name="alerts_nowNotify" formatted="false">{name} kini pemberitahuan</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} kini penggera. Ia berbunyi walaupun dalam mod senyap.</string>
     <string name="alerts_today" formatted="false">hari ini</string>
     <string name="alerts_tomorrow" formatted="false">esok</string>
     <string name="alerts_whenEnds" formatted="false">Apabila waktu {name} tamat</string>
@@ -830,7 +830,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}, penggera</string>
     <string name="alerts_fridayNotify" formatted="false">{when}, makluman</string>
     <string name="alerts_helpOff" formatted="false">Tiada makluman untuk solat ini</string>
-    <string name="alerts_helpNotify" formatted="false">Notis senyap pada skrin anda. Mudah terlepas jika telefon dalam mod senyap. Sesuai sebagai peringatan lembut.</string>
+    <string name="alerts_helpNotify" formatted="false">Mesej dengan nada pemberitahuan biasa telefon anda. Mod senyap mematikan bunyinya.</string>
     <string name="alerts_helpAlarm" formatted="false">Berbunyi sehingga anda menghentikannya, walaupun dalam mod senyap. Tunda 5 minit.</string>
     <string name="alerts_helpAlarmFajr" formatted="false">Berbunyi walaupun dalam mod senyap, setiap pagi. Ia mengikut waktu {name} di mana sahaja anda berada. Tunda 5 minit.</string>
     <string name="alerts_needsInstall" formatted="false">Tambah aplikasi ke Skrin Utama untuk menerima makluman</string>
@@ -845,8 +845,8 @@
     <string name="alerts_endReminderSub" formatted="false">Satu makluman senyap sebelum waktu solat ini tamat. Tiada azan, tiada penggera.</string>
     <string name="alerts_endBeforeSubuh" formatted="false">30 minit sebelum {name}</string>
     <string name="notify_endBody" formatted="false">Waktu {name} berterusan hingga {next} pada {time}.</string>
-    <string name="alerts_headsUp" formatted="false">Peringatan awal</string>
-    <string name="alerts_headsUpSub" formatted="false">Makluman tambahan beberapa minit sebelum setiap solat yang ditetapkan kepada Makluman</string>
+    <string name="alerts_headsUp" formatted="false">Sebelum waktu solat masuk</string>
+    <string name="alerts_headsUpSub" formatted="false">Makluman awal sebanyak minit ini, untuk setiap solat yang ditetapkan kepada Pemberitahuan.</string>
     <string name="alerts_headsUpSame" formatted="false">Sama bagi setiap solat yang ditetapkan kepada Makluman</string>
     <string name="alerts_eachFoot" formatted="false">Pilih Mati, Makluman atau Penggera. Ketik Tukar untuk memilih masa yang tepat. Makluman ialah pemberitahuan yang senyap apabila telefon dalam mod senyap. Penggera berbunyi sehingga anda menghentikannya.</string>
     <string name="alerts_nextAlarm" formatted="false">Penggera seterusnya {when} {time}</string>
@@ -1186,7 +1186,7 @@
     <string name="settings_pretendFoot" formatted="false">Memaparkan tarikh Ramadan atau Hari Raya sebagai contoh supaya anda boleh mencubanya lebih awal.</string>
     <string name="settings_pretendOnFoot" formatted="false">Mod cubaan sedang dihidupkan. Aplikasi memaparkan tarikh contoh, bukan tarikh hari ini. Matikannya sebelum anda bergantung pada waktu solat.</string>
     <string name="settings_trackerFootPhone" formatted="false">Tandakan setiap solat pada skrin Solat selepas waktunya berlalu, dan kekalkan rekod berturut. Ketik rekod berturut untuk menanda hari uzur, seperti haid atau sakit, supaya ia berterusan. Kekal pada telefon anda. Pada peranti Apple ia disegerakkan melalui iCloud anda sendiri.</string>
-    <string name="settings_trackerNudgeNote" formatted="false">Peringatan sebelum waktu tamat ada dalam Makluman dan penggera.</string>
+    <string name="settings_trackerNudgeNote" formatted="false">Peringatan untuk solat yang belum anda tandakan ada di Makluman dan penggera, bahagian Peringatan.</string>
     <string name="settings_movingFootPhone" formatted="false">Kod QR atau pautan membawa tempat, pilihan dan penjejak anda. Tiada akaun dan tiada apa yang dimuat naik. Berfungsi dengan Android, iPhone dan web. Menyediakan telefon Android baharu daripada sandaran Google anda juga akan membawanya.</string>
     <string name="settings_privacyPhone" formatted="false">Lokasi tepat anda kekal pada telefon anda</string>
     <string name="settings_privacyMasjid" formatted="false">Carian masjid hanya menghantar kawasan anda</string>
@@ -1371,7 +1371,7 @@
     <string name="early_masterSub" formatted="false">Matikan semua peringatan awal di sini</string>
     <string name="early_awayHead" formatted="false">Apabila saya jauh dari rumah</string>
     <string name="early_awaySwitch" formatted="false">Ingatkan saya apabila saya di luar</string>
-    <string name="early_awaySwitchSub" formatted="false">Supaya anda sempat mencari tempat untuk solat</string>
+    <string name="early_awaySwitchSub" formatted="false">Datang lebih awal, supaya anda sempat mencari tempat solat</string>
     <string name="early_home" formatted="false">Rumah</string>
     <string name="early_howEarly" formatted="false">Berapa awal, bagi setiap solat</string>
     <string name="early_howEarlyFoot" formatted="false">Subuh bermula Mati kerana kebanyakan orang masih tidur. Gunakan penggera Subuh.</string>
@@ -1392,9 +1392,9 @@
     <string name="all_step1" formatted="false">Apakah yang perlu berlaku pada waktu solat?</string>
     <string name="all_offDesc" formatted="false">Tiada apa-apa untuk solat ini.</string>
     <string name="all_notifyName" formatted="false">Makluman</string>
-    <string name="all_notifyDesc" formatted="false">Mesej pada skrin anda dengan bunyi makluman biasa.</string>
+    <string name="all_notifyDesc" formatted="false">Mesej dengan nada pemberitahuan biasa telefon anda. Mod senyap mematikan bunyinya.</string>
     <string name="all_azanName" formatted="false">Azan</string>
-    <string name="all_azanDesc" formatted="false">Mesej yang memainkan azan. Pilih seruan pendek atau azan penuh di bahagian Bunyi.</string>
+    <string name="all_azanDesc" formatted="false">Mesej yang memainkan azan. Pilih azan pendek atau penuh di halaman Azan.</string>
     <string name="all_alarmDesc" formatted="false">Berbunyi seperti jam sehingga anda menghentikannya. Berfungsi walaupun telefon senyap.</string>
     <string name="all_step2" formatted="false">Peringatan sebelum setiap solat</string>
     <string name="all_keep" formatted="false">Biarkan seperti sedia ada</string>
@@ -1691,7 +1691,7 @@
     <string name="qibla_whyCompass" formatted="false">Kami guna kompas hanya untuk memutar dail ke arah kiblat. Tiada apa dihantar ke mana-mana.</string>
     <string name="qibla_whyLocation" formatted="false">Kami guna lokasi anda hanya untuk mengira arah ke Kaabah. Ia kekal di telefon anda.</string>
     <string name="alerts_modeAzan" formatted="false">Azan</string>
-    <string name="alerts_helpAzan" formatted="false">Laungan azan dengan bunyi. Hanya pada lima waktu solat. Ia menggantikan paparan biasa.</string>
+    <string name="alerts_helpAzan" formatted="false">Pemberitahuan memainkan suara azan yang anda pilih di halaman Azan.</string>
     <string name="alerts_pickHint" formatted="false">Pilih Azan, Notifikasi, Penggera atau Mati</string>
     <string name="alerts_threeWords" formatted="false">Azan, notifikasi, penggera</string>
     <string name="alerts_threeWordsSub" formatted="false">Kami hanya menggunakan tiga perkataan ini di seluruh aplikasi.</string>
@@ -1799,7 +1799,7 @@
     <string name="alerts_tahajjud60" formatted="false">1 jam sebelum {fajr} untuk tahajud</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} dalam {n} minit · {b}</string>
     <string name="guide_back" formatted="false">Kembali</string>
-    <string name="alerts_nowAzan" formatted="false">Azan {name} dihidupkan</string>
+    <string name="alerts_nowAzan" formatted="false">{name} kini memainkan azan</string>
     <string name="alerts_chipAzan" formatted="false">Azan {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} dalam {time}</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2332,7 +2332,7 @@
     <string name="alerts_doorAlarms" formatted="false">Penggera</string>
     <string name="alerts_doorAlarmsSub" formatted="false">Senarai penggera dan bunyi penggera</string>
     <string name="alerts_doorReminders" formatted="false">Peringatan</string>
-    <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu tamat, ingatan lembut, apabila jauh dari rumah</string>
+    <string name="alerts_doorRemindersSub" formatted="false">Sebelum waktu tamat, jika belum ditanda, di luar rumah</string>
     <string name="alerts_doorRamadan" formatted="false">Ramadan dan puasa</string>
     <string name="alerts_doorRamadanSub" formatted="false">Sahur, Imsak, Berbuka, Qiam</string>
     <string name="alerts_doorQuiet" formatted="false">Senyap dan Fokus</string>
@@ -2513,4 +2513,22 @@
     <string name="settings_funMoved" formatted="false">Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan.</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">Menukar kata kata dalam peringatan solat anda. Waktu dan bunyinya kekal sama.</string>
+    <string name="settings_funNext" formatted="false">Peringatan anda yang seterusnya akan kelihatan begini</string>
+    <string name="settings_funSurpriseSample" formatted="false">Gaya berbeza setiap hari. Jumaat dan Ramadan ada ayat tersendiri.</string>
+    <string name="alerts_hearIt" formatted="false">Dengar</string>
+    <string name="alerts_classicNote" formatted="false">Klasik ialah bunyi penggera telefon anda sendiri. Aplikasi tidak boleh memainkannya di sini, jadi anda akan mendengarnya apabila penggera berbunyi.</string>
+    <string name="alerts_seeThis" formatted="false">Peringatan ini</string>
+    <string name="alerts_seeEnds" formatted="false">Waktu tamat</string>
+    <string name="alerts_seeHome" formatted="false">Di rumah</string>
+    <string name="alerts_seeAway" formatted="false">Di luar</string>
+    <string name="today_tickTip" formatted="false">Sudah solat {name}? Ketik untuk tandakan. Tekan lama untuk qada.</string>
+    <string name="source_gradeWord" formatted="false">Gred {grade}, {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">Penggera berbunyi walaupun dalam mod Senyap dan Fokus, seperti aplikasi Jam. Ketik Henti untuk menamatkannya. Tunda 5 min membunyikannya sekali lagi selepas 5 minit.</string>
+    <string name="settings_qiyamAbout" formatted="false">Kira kira {time} di sini.</string>
+    <string name="verify_kindTimetable" formatted="false">Jadual</string>
+    <string name="verify_kindMethod" formatted="false">Kaedah</string>
+    <string name="verify_kindHeard" formatted="false">Azan didengar</string>
+    <string name="alerts_tahajjudRow" formatted="false">Penggera tahajjud</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">Mengejutkan anda untuk solat malam sunat sebelum {fajr}.</string>
 </resources>

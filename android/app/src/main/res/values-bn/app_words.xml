@@ -525,13 +525,13 @@
     <string name="settings_funSun" formatted="false">সূর্যের কথা</string>
     <string name="settings_funBarakah" formatted="false">বরকতের দিন</string>
     <string name="settings_funArabic" formatted="false">আরবি ও ইংরেজি</string>
-    <string name="settings_funFoot" formatted="false">পুরো দিনের জন্য একটি থিম, তারিখ দেখে বাছাই, ইন্টারনেট লাগে না। শুক্রবার ও রমজানের নিজস্ব সেট আছে। মজার লাইনগুলো এখন ইংরেজিতে, তাই অন্য ভাষায় ক্লাসিক লাইনই থাকে।</string>
+    <string name="settings_funFoot" formatted="false">সারা দিনের জন্য একটি ধরন, তারিখ দেখে বাছাই হয়, ইন্টারনেট লাগে না। মজার বাক্যগুলো আপাতত শুধু ইংরেজিতে, তাই অন্য ভাষায় সাধারণ বাক্যই থাকে।</string>
     <string name="settings_tracker" formatted="false">ট্র্যাকার</string>
     <string name="settings_trackerFoot" formatted="false">নামাজ পার হলে নামাজ স্ক্রিনে ট্যাপ করে চিহ্ন দিন, আর ধারা বজায় রাখুন। ধারায় ট্যাপ করে দিনটিকে অব্যাহতি (হায়েজ, অসুস্থতা) হিসেবে চিহ্নিত করুন যাতে তা চলতে থাকে। শুধু এই ব্রাউজারে রাখা হয়।</string>
     <string name="settings_trackerOn" formatted="false">নামাজ ট্র্যাকার</string>
     <string name="settings_trackerShowTime" formatted="false">আমি কখন পড়েছি সেই সময় দেখান</string>
     <string name="settings_trackerShowTimeSub" formatted="false">টিকের পরে ছোট একটি সময়। বন্ধ করলে শুধু টিক থাকে।</string>
-    <string name="settings_nudge" formatted="false">সময় শেষ হওয়ার আগে মৃদু তাগিদ</string>
+    <string name="settings_nudge" formatted="false">যদি টিক না দিই</string>
     <string name="settings_nudgeSub" formatted="false">নামাজের সময় শেষ হওয়ার প্রায় ৩০ মিনিট আগে একটি মৃদু বিজ্ঞপ্তি, শুধু যদি চিহ্ন না দিয়ে থাকেন। {name} এর জন্য নয়, যা {until} পর্যন্ত খোলা থাকে। বিরতির সময় কখনো নয়।</string>
     <string name="settings_display" formatted="false">প্রদর্শন</string>
     <string name="settings_language" formatted="false">ভাষা</string>
@@ -816,9 +816,9 @@
     <string name="alerts_modeOff" formatted="false">বন্ধ</string>
     <string name="alerts_modeNotify" formatted="false">বিজ্ঞপ্তি</string>
     <string name="alerts_modeAlarm" formatted="false">অ্যালার্ম</string>
-    <string name="alerts_nowOff" formatted="false">{name} বন্ধ</string>
-    <string name="alerts_nowNotify" formatted="false">{name} এর বিজ্ঞপ্তি চালু</string>
-    <string name="alerts_nowAlarm" formatted="false">{name} এর অ্যালার্ম চালু</string>
+    <string name="alerts_nowOff" formatted="false">{name} এর সতর্কতা বন্ধ</string>
+    <string name="alerts_nowNotify" formatted="false">{name} এখন নোটিফিকেশন</string>
+    <string name="alerts_nowAlarm" formatted="false">{name} এখন অ্যালার্ম। সাইলেন্টেও বাজে।</string>
     <string name="alerts_today" formatted="false">আজ</string>
     <string name="alerts_tomorrow" formatted="false">আগামীকাল</string>
     <string name="alerts_whenEnds" formatted="false">{name} শেষ হলে</string>
@@ -830,7 +830,7 @@
     <string name="alerts_fridayAlarm" formatted="false">{when}, অ্যালার্ম</string>
     <string name="alerts_fridayNotify" formatted="false">{when}, বিজ্ঞপ্তি</string>
     <string name="alerts_helpOff" formatted="false">এই নামাজের জন্য কিছু নয়</string>
-    <string name="alerts_helpNotify" formatted="false">আপনার স্ক্রিনে একটি নীরব নোটিস। ফোন নীরব থাকলে সহজে চোখ এড়ায়। মৃদু তাগিদের জন্য ভালো।</string>
+    <string name="alerts_helpNotify" formatted="false">ফোনের স্বাভাবিক সতর্ক সুরে একটি বার্তা। সাইলেন্ট মোডে শব্দ হয় না।</string>
     <string name="alerts_helpAlarm" formatted="false">বন্ধ না করা পর্যন্ত বাজে, নীরব মোডেও। ৫ মিনিট স্নুজ।</string>
     <string name="alerts_helpAlarmFajr" formatted="false">প্রতি সকালে বাজে, নীরব মোডেও। আপনি যেখানেই থাকুন {name} অনুসরণ করে। ৫ মিনিট স্নুজ।</string>
     <string name="alerts_needsInstall" formatted="false">বিজ্ঞপ্তির জন্য অ্যাপ হোম স্ক্রিনে যোগ করুন</string>
@@ -845,8 +845,8 @@
     <string name="alerts_endReminderSub" formatted="false">এই নামাজের সময় শেষ হওয়ার আগে একটি নীরব বিজ্ঞপ্তি। আজান নেই, অ্যালার্ম নেই।</string>
     <string name="alerts_endBeforeSubuh" formatted="false">{name} এর ৩০ মিনিট আগে</string>
     <string name="notify_endBody" formatted="false">{name} এর সময় {next} পর্যন্ত, {time} এ।</string>
-    <string name="alerts_headsUp" formatted="false">আগাম রিমাইন্ডার</string>
-    <string name="alerts_headsUpSub" formatted="false">বিজ্ঞপ্তিতে রাখা প্রতিটি নামাজের এত মিনিট আগে একটি বাড়তি বিজ্ঞপ্তি</string>
+    <string name="alerts_headsUp" formatted="false">নামাজের সময় শুরুর আগে</string>
+    <string name="alerts_headsUpSub" formatted="false">এত মিনিট আগে একটি আগাম বার্তা, নোটিফিকেশনে রাখা প্রতিটি নামাজের জন্য।</string>
     <string name="alerts_headsUpSame" formatted="false">বিজ্ঞপ্তিতে রাখা প্রতিটি নামাজের জন্য একই</string>
     <string name="alerts_eachFoot" formatted="false">বন্ধ, বিজ্ঞপ্তি বা অ্যালার্ম বেছে নিন। সঠিক সময় বাছতে বদলান ট্যাপ করুন। ফোন নীরব থাকলে বিজ্ঞপ্তি নীরব থাকে। অ্যালার্ম বন্ধ না করা পর্যন্ত বাজে।</string>
     <string name="alerts_nextAlarm" formatted="false">পরের অ্যালার্ম {when} {time}</string>
@@ -1186,7 +1186,7 @@
     <string name="settings_pretendFoot" formatted="false">আগে থেকে দেখে নিতে রমজান বা ঈদের একটি অনুশীলন তারিখ দেখায়।</string>
     <string name="settings_pretendOnFoot" formatted="false">অনুশীলন মোড চালু। অ্যাপটি আজকের নয়, অনুশীলন তারিখ দেখাচ্ছে। সময়ের উপর ভরসা করার আগে এটি বন্ধ করুন।</string>
     <string name="settings_trackerFootPhone" formatted="false">নামাজ স্ক্রিনে প্রতিটি নামাজের সময় পার হলে টিক দিন, আর ধারাবাহিকতা রাখুন। হায়েজ বা অসুস্থতার মতো ওজরের দিন চিহ্নিত করতে ধারাবাহিকতায় ট্যাপ করুন, যাতে এটি চলতে থাকে। আপনার ফোনেই থাকে। অ্যাপল ডিভাইসে আপনার নিজের iCloud দিয়ে সিঙ্ক হয়।</string>
-    <string name="settings_trackerNudgeNote" formatted="false">সময় শেষ হওয়ার আগের মনে করিয়ে দেওয়া সতর্কতা ও অ্যালার্মে আছে।</string>
+    <string name="settings_trackerNudgeNote" formatted="false">যে নামাজে টিক দেননি তার রিমাইন্ডার বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডার অংশে আছে।</string>
     <string name="settings_movingFootPhone" formatted="false">একটি QR কোড বা লিংক আপনার জায়গা, পছন্দ ও ট্র্যাকার নিয়ে যায়। কোনো অ্যাকাউন্ট নেই, কিছু আপলোড হয় না। Android, iPhone ও ওয়েবে চলে। Google ব্যাকআপ থেকে নতুন Android ফোন সেট করলেও এগুলো চলে আসে।</string>
     <string name="settings_privacyPhone" formatted="false">আপনার সঠিক অবস্থান আপনার ফোনেই থাকে</string>
     <string name="settings_privacyMasjid" formatted="false">মসজিদ খোঁজায় শুধু আপনার এলাকা পাঠানো হয়</string>
@@ -1371,7 +1371,7 @@
     <string name="early_masterSub" formatted="false">সব আগাম রিমাইন্ডার এখান থেকে বন্ধ করুন</string>
     <string name="early_awayHead" formatted="false">যখন আমি বাড়ি থেকে দূরে</string>
     <string name="early_awaySwitch" formatted="false">বাইরে থাকলে মনে করিয়ে দিন</string>
-    <string name="early_awaySwitchSub" formatted="false">যাতে নামাজের জায়গা খোঁজার সময় পান</string>
+    <string name="early_awaySwitchSub" formatted="false">আগে আসে, যাতে নামাজের জায়গা খোঁজার সময় পান</string>
     <string name="early_home" formatted="false">বাড়ি</string>
     <string name="early_howEarly" formatted="false">প্রতিটি নামাজের জন্য কত আগে</string>
     <string name="early_howEarlyFoot" formatted="false">ফজর বন্ধ দিয়ে শুরু হয় কারণ বেশিরভাগ মানুষ ঘুমিয়ে থাকে। এর বদলে ফজরের অ্যালার্ম ব্যবহার করুন।</string>
@@ -1392,9 +1392,9 @@
     <string name="all_step1" formatted="false">নামাজের সময় কী হবে?</string>
     <string name="all_offDesc" formatted="false">এই নামাজগুলোর জন্য কিছু না।</string>
     <string name="all_notifyName" formatted="false">নোটিফিকেশন</string>
-    <string name="all_notifyDesc" formatted="false">সাধারণ সতর্ক শব্দসহ আপনার স্ক্রিনে একটি বার্তা।</string>
+    <string name="all_notifyDesc" formatted="false">ফোনের স্বাভাবিক সতর্ক সুরে একটি বার্তা। সাইলেন্ট মোডে শব্দ হয় না।</string>
     <string name="all_azanName" formatted="false">আজান</string>
-    <string name="all_azanDesc" formatted="false">একটি বার্তা যা আজান বাজায়। শব্দ অংশে ছোট আহ্বান বা পূর্ণ আজান বেছে নিন।</string>
+    <string name="all_azanDesc" formatted="false">একটি বার্তা যা আজান বাজায়। ছোট আহ্বান না পূর্ণ আজান, তা আজান পাতায় বেছে নিন।</string>
     <string name="all_alarmDesc" formatted="false">আপনি বন্ধ না করা পর্যন্ত ঘড়ির মতো বাজে। সাইলেন্টেও চলে।</string>
     <string name="all_step2" formatted="false">প্রতিটি নামাজের আগে রিমাইন্ডার</string>
     <string name="all_keep" formatted="false">যেমন আছে তেমন রাখুন</string>
@@ -1691,7 +1691,7 @@
     <string name="qibla_whyCompass" formatted="false">আমরা কম্পাস শুধু ডায়ালটি কিবলার দিকে ঘোরাতে ব্যবহার করি। কিছুই কোথাও পাঠানো হয় না।</string>
     <string name="qibla_whyLocation" formatted="false">আমরা আপনার অবস্থান শুধু কাবার দিক বের করতে ব্যবহার করি। এটি আপনার ফোনেই থাকে।</string>
     <string name="alerts_modeAzan" formatted="false">আজান</string>
-    <string name="alerts_helpAzan" formatted="false">নামাজের আহ্বান, শব্দসহ। শুধু পাঁচ ওয়াক্তের সময়ে। এটি পপ আপের জায়গা নেয়।</string>
+    <string name="alerts_helpAzan" formatted="false">নোটিফিকেশনে আজানের সেই কণ্ঠ বাজে যা আপনি আজান পাতায় বেছেছেন।</string>
     <string name="alerts_pickHint" formatted="false">আজান, নোটিফিকেশন, অ্যালার্ম বা বন্ধ বেছে নিন</string>
     <string name="alerts_threeWords" formatted="false">আজান, নোটিফিকেশন, অ্যালার্ম</string>
     <string name="alerts_threeWordsSub" formatted="false">আমরা অ্যাপের সব জায়গায় শুধু এই তিনটি শব্দ ব্যবহার করি।</string>
@@ -1799,7 +1799,7 @@
     <string name="alerts_tahajjud60" formatted="false">তাহাজ্জুদের জন্য {fajr} এর 1 ঘণ্টা আগে</string>
     <string name="phone_notify_beginsIn" formatted="false">{a} {n} মি পরে · {b}</string>
     <string name="guide_back" formatted="false">পিছনে</string>
-    <string name="alerts_nowAzan" formatted="false">{name} আজান চালু</string>
+    <string name="alerts_nowAzan" formatted="false">{name} এখন আজান বাজায়</string>
     <string name="alerts_chipAzan" formatted="false">আজান {time}</string>
     <string name="desktop_trayNext" formatted="false">{name} {time} পরে</string>
     <string name="desktop_trayNone" formatted="false">Prayer Times Asia</string>
@@ -2332,7 +2332,7 @@
     <string name="alerts_doorAlarms" formatted="false">অ্যালার্ম</string>
     <string name="alerts_doorAlarmsSub" formatted="false">অ্যালার্মের তালিকা ও অ্যালার্মের শব্দ</string>
     <string name="alerts_doorReminders" formatted="false">রিমাইন্ডার</string>
-    <string name="alerts_doorRemindersSub" formatted="false">সময় শেষ হওয়ার আগে, মৃদু মনে করিয়ে দেওয়া, বাড়ির বাইরে থাকলে</string>
+    <string name="alerts_doorRemindersSub" formatted="false">সময় শেষের আগে, টিক না দিলে, বাড়ির বাইরে</string>
     <string name="alerts_doorRamadan" formatted="false">রমজান ও রোজা</string>
     <string name="alerts_doorRamadanSub" formatted="false">সাহরি, ইমসাক, ইফতার, কিয়াম</string>
     <string name="alerts_doorQuiet" formatted="false">নীরব ও ফোকাস</string>
@@ -2513,4 +2513,22 @@
     <string name="settings_funMoved" formatted="false">মজার রিমাইন্ডার এখন বিজ্ঞপ্তি ও অ্যালার্মে, রিমাইন্ডারের নিচে।</string>
     <string name="phone_settings_watchTitle" formatted="false">Apple Watch</string>
     <string name="phone_settings_wearTitle" formatted="false">Wear OS</string>
+    <string name="settings_funLead" formatted="false">নামাজের সতর্কবার্তার কথাগুলো বদলায়। সময় আর শব্দ একই থাকে।</string>
+    <string name="settings_funNext" formatted="false">আপনার পরের সতর্কবার্তা এমন দেখাবে</string>
+    <string name="settings_funSurpriseSample" formatted="false">প্রতিদিন আলাদা ধরন। শুক্রবার আর রমজানের নিজস্ব বাক্য আছে।</string>
+    <string name="alerts_hearIt" formatted="false">শুনুন</string>
+    <string name="alerts_classicNote" formatted="false">ক্লাসিক হলো আপনার ফোনের নিজস্ব অ্যালার্মের শব্দ। অ্যাপ এটি এখানে বাজাতে পারে না, অ্যালার্ম বাজলে শুনতে পাবেন।</string>
+    <string name="alerts_seeThis" formatted="false">এই রিমাইন্ডার</string>
+    <string name="alerts_seeEnds" formatted="false">সময় শেষ</string>
+    <string name="alerts_seeHome" formatted="false">বাড়িতে</string>
+    <string name="alerts_seeAway" formatted="false">বাইরে</string>
+    <string name="today_tickTip" formatted="false">{name} পড়েছেন? টিক দিতে চাপুন। কাজার জন্য চেপে ধরুন।</string>
+    <string name="source_gradeWord" formatted="false">গ্রেড {grade}, {name}</string>
+    <string name="alerts_alarmNote26" formatted="false">অ্যালার্ম সাইলেন্ট আর ফোকাসেও বাজে, ঘড়ি অ্যাপের মতো। থামাতে স্টপ চাপুন। ৫ মিনিট স্নুজ ৫ মিনিট পরে আরেকবার বাজায়।</string>
+    <string name="settings_qiyamAbout" formatted="false">এখানে প্রায় {time}।</string>
+    <string name="verify_kindTimetable" formatted="false">সময়সূচি</string>
+    <string name="verify_kindMethod" formatted="false">পদ্ধতি</string>
+    <string name="verify_kindHeard" formatted="false">শোনা আজান</string>
+    <string name="alerts_tahajjudRow" formatted="false">তাহাজ্জুদের অ্যালার্ম</string>
+    <string name="alerts_tahajjudRowSub" formatted="false">{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।</string>
 </resources>
