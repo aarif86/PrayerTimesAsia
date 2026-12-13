@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">Tips. Dua tombol bulat di bagian atas layar Salat juga bisa mengubah tampilan.</string>
     <string name="settings_appearanceFoot" formatted="false">Otomatis mengikuti langit di tempat Anda.</string>
     <string name="settings_openingDial" formatted="false">Dial bergerak saat aplikasi dibuka</string>
-    <string name="settings_openingDialSub" formatted="false">Matikan untuk langsung ke waktu salat Anda</string>
+    <string name="settings_openingDialSub" formatted="false">Gerakan singkat saat aplikasi dibuka.</string>
     <string name="settings_surprises" formatted="false">Kejutan kecil</string>
-    <string name="settings_surprisesSub" formatted="false">Sentuhan halus, seperti cahaya lembut saat Anda menghadap kiblat. Matikan jika tidak ingin.</string>
+    <string name="settings_surprisesSub" formatted="false">Beberapa sentuhan halus.</string>
     <string name="qibla_lockedLine" formatted="false">Anda menghadap arah yang sama dengan umat Islam di seluruh dunia.</string>
     <string name="alerts_fajrSet" formatted="false">Pengingat {name} sudah diatur. Selamat beristirahat.</string>
     <string name="today_jumuahLine" formatted="false">Hari ini hari Jumat. Berangkatlah lebih awal jika bisa.</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">Pada Ramadan, tenunannya dua kali lipat.</string>
     <string name="sunnah_note" formatted="false">Jumlah mengikuti mazhab Syafi’i. Silakan ikuti otoritas agama setempat.</string>
     <string name="settings_showSunnah" formatted="false">Tampilkan shalat sunnah rawatib</string>
-    <string name="settings_showSunnahSub" formatted="false">Satu baris halus di bawah setiap shalat saat Lihat lainnya dibuka.</string>
+    <string name="settings_showSunnahSub" formatted="false">Di bawah setiap salat, dalam Lihat lainnya.</string>
     <string name="share_rugTitle" formatted="false">Sajadah Anda selesai ditenun</string>
     <string name="share_rugBody" formatted="false">Anda menenunnya salat demi salat. Mau membagikannya? Gratis dan tanpa iklan.</string>
     <string name="share_rugRemind" formatted="false">Sajadah Anda yang selesai masih menunggu. Bagikan kepada teman kapan saja.</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.</string>
     <string name="notify_travShorten" formatted="false">Musafir, Anda boleh mengqasar menjadi 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.</string>
-    <string name="settings_showNowPill" formatted="false">Salat berikutnya di tab lain</string>
-    <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bagian atas tab lain. Ketuk untuk kembali ke Salat.</string>
+    <string name="settings_showNowPill" formatted="false">Baris salat berikutnya</string>
+    <string name="settings_showNowPillSub" formatted="false">Satu baris kecil di bagian atas tab lain.</string>
+    <string name="settings_groupOtherTabs" formatted="false">Di tab lain</string>
+    <string name="settings_seeIt" formatted="false">Lihat</string>
+    <string name="settings_hidePreview" formatted="false">Tutup</string>
+    <string name="settings_playAgain" formatted="false">Putar lagi</string>
+    <string name="settings_surpriseQibla" formatted="false">Saat Anda menghadap kiblat</string>
+    <string name="settings_surpriseFriday" formatted="false">Pada hari Jumat</string>
+    <string name="settings_surpriseAlert" formatted="false">Saat Anda mengatur pengingat {name}</string>
+    <string name="settings_surpriseRamadan" formatted="false">Di bulan Ramadan</string>
+    <string name="settings_surpriseIftar" formatted="false">Dial bercahaya hangat selama 20 menit setelah {name}.</string>
+    <string name="nowLine_tip" formatted="false">Ketuk untuk kembali ke Salat. Sentuh lama untuk menyembunyikan.</string>
+    <string name="nowLine_goPrayer" formatted="false">Buka Salat</string>
+    <string name="nowLine_hide" formatted="false">Sembunyikan baris ini</string>
+    <string name="nowLine_backIn" formatted="false">Aktifkan lagi di Pengaturan, Teks dan waktu</string>
     <string name="today_aboutTimes" formatted="false">Tentang waktu ini</string>
     <string name="settings_groupDevices" formatted="false">Di perangkat Anda</string>
     <string name="settings_footDevices" formatted="false">Waktu salat di Layar Utama, Layar Kunci, dan jam tangan Anda, serta pindah ke ponsel baru.</string>

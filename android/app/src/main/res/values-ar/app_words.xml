@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">نصيحة. الزرّان الدائريان أعلى شاشة الصلاة يغيّران الشكل أيضًا.</string>
     <string name="settings_appearanceFoot" formatted="false">التلقائي يتبع السماء حيث أنت.</string>
     <string name="settings_openingDial" formatted="false">قرص متحرك عند فتح التطبيق</string>
-    <string name="settings_openingDialSub" formatted="false">أوقفه لتفتح مباشرة على أوقاتك</string>
+    <string name="settings_openingDialSub" formatted="false">حركة قصيرة عند فتح التطبيق.</string>
     <string name="settings_surprises" formatted="false">مفاجآت صغيرة</string>
-    <string name="settings_surprisesSub" formatted="false">لمسات هادئة، مثل توهج خفيف حين تتجه إلى القبلة. أوقفها إن لم تردها.</string>
+    <string name="settings_surprisesSub" formatted="false">بعض اللمسات الهادئة.</string>
     <string name="qibla_lockedLine" formatted="false">أنت متجه إلى الجهة نفسها التي يتجه إليها المسلمون حول العالم.</string>
     <string name="alerts_fajrSet" formatted="false">ضُبط تنبيه {name}. نومًا هنيئًا.</string>
     <string name="today_jumuahLine" formatted="false">اليوم يوم الجمعة. بكّر إن استطعت.</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">في رمضان تنسج ضعف ذلك.</string>
     <string name="sunnah_note" formatted="false">الأعداد على المذهب الشافعي. يُرجى اتباع الجهة الدينية المحلية.</string>
     <string name="settings_showSunnah" formatted="false">أظهر صلوات السنة</string>
-    <string name="settings_showSunnahSub" formatted="false">سطر هادئ تحت كل صلاة عندما يكون أظهر المزيد مفتوحًا.</string>
+    <string name="settings_showSunnahSub" formatted="false">تحت كل صلاة، في أظهر المزيد.</string>
     <string name="share_rugTitle" formatted="false">نُسجت سجادتك</string>
     <string name="share_rugBody" formatted="false">نسجت هذه صلاة بعد صلاة. هل تود مشاركتها؟ التطبيق مجاني، بلا إعلانات.</string>
     <string name="share_rugRemind" formatted="false">سجادتك المنسوجة ما زالت تنتظر. شاركها مع صديق متى شئت.</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
-    <string name="settings_showNowPill" formatted="false">الصلاة القادمة في التبويبات الأخرى</string>
-    <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى. اضغط عليه للعودة إلى الصلاة.</string>
+    <string name="settings_showNowPill" formatted="false">سطر الصلاة القادمة</string>
+    <string name="settings_showNowPillSub" formatted="false">سطر صغير في أعلى التبويبات الأخرى.</string>
+    <string name="settings_groupOtherTabs" formatted="false">في التبويبات الأخرى</string>
+    <string name="settings_seeIt" formatted="false">اعرضه</string>
+    <string name="settings_hidePreview" formatted="false">إخفاء</string>
+    <string name="settings_playAgain" formatted="false">شغّله مجددًا</string>
+    <string name="settings_surpriseQibla" formatted="false">حين تتجه إلى القبلة</string>
+    <string name="settings_surpriseFriday" formatted="false">يوم الجمعة</string>
+    <string name="settings_surpriseAlert" formatted="false">حين تضبط تنبيه {name}</string>
+    <string name="settings_surpriseRamadan" formatted="false">في رمضان</string>
+    <string name="settings_surpriseIftar" formatted="false">يتوهج القرص بدفء لمدة 20 دقيقة بعد {name}.</string>
+    <string name="nowLine_tip" formatted="false">اضغط للعودة إلى الصلاة. اضغط مطولًا للإخفاء.</string>
+    <string name="nowLine_goPrayer" formatted="false">انتقل إلى الصلاة</string>
+    <string name="nowLine_hide" formatted="false">إخفاء هذا السطر</string>
+    <string name="nowLine_backIn" formatted="false">أعد تشغيله من الإعدادات، النص والوقت</string>
     <string name="today_aboutTimes" formatted="false">عن هذه الأوقات</string>
     <string name="settings_groupDevices" formatted="false">على أجهزتك</string>
     <string name="settings_footDevices" formatted="false">أوقات الصلاة على الشاشة الرئيسية وشاشة القفل وساعتك، والانتقال إلى هاتف جديد.</string>

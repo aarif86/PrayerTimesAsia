@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">Astuce. Les deux boutons ronds en haut de l\'écran Prière changent aussi le style.</string>
     <string name="settings_appearanceFoot" formatted="false">Automatique suit le ciel là où vous êtes.</string>
     <string name="settings_openingDial" formatted="false">Cadran animé à l\'ouverture</string>
-    <string name="settings_openingDialSub" formatted="false">Désactivez pour ouvrir directement sur vos horaires</string>
+    <string name="settings_openingDialSub" formatted="false">Un court mouvement à l’ouverture de l’app.</string>
     <string name="settings_surprises" formatted="false">Petites surprises</string>
-    <string name="settings_surprisesSub" formatted="false">De discrètes attentions, comme une douce lueur quand vous faites face à la qibla. Désactivez pour n\'en avoir aucune.</string>
+    <string name="settings_surprisesSub" formatted="false">Quelques discrètes attentions.</string>
     <string name="qibla_lockedLine" formatted="false">Vous faites face à la même direction que les musulmans du monde entier.</string>
     <string name="alerts_fajrSet" formatted="false">L\'alerte {name} est réglée. Dormez bien.</string>
     <string name="today_jumuahLine" formatted="false">C\'est vendredi, jour de Joumou\'a. Allez-y tôt si vous le pouvez.</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">Pendant le Ramadan, il tisse deux fois plus.</string>
     <string name="sunnah_note" formatted="false">Les nombres suivent l\'école chaféite. Suivez votre autorité religieuse locale.</string>
     <string name="settings_showSunnah" formatted="false">Afficher les prières sunna</string>
-    <string name="settings_showSunnahSub" formatted="false">Une ligne discrète sous chaque prière quand Afficher plus est ouvert.</string>
+    <string name="settings_showSunnahSub" formatted="false">Sous chaque prière, dans Afficher plus.</string>
     <string name="share_rugTitle" formatted="false">Votre tapis est tissé</string>
     <string name="share_rugBody" formatted="false">Vous l\'avez tissé prière après prière. Voulez-vous le partager ? C\'est gratuit, sans publicité.</string>
     <string name="share_rugRemind" formatted="false">Votre tapis tissé attend toujours. Partagez-le avec un ami quand vous voulez.</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
-    <string name="settings_showNowPill" formatted="false">Prochaine prière sur les autres onglets</string>
-    <string name="settings_showNowPillSub" formatted="false">Une petite ligne en haut des autres onglets. Touchez-la pour revenir à Prière.</string>
+    <string name="settings_showNowPill" formatted="false">Ligne de la prochaine prière</string>
+    <string name="settings_showNowPillSub" formatted="false">Une petite ligne en haut des autres onglets.</string>
+    <string name="settings_groupOtherTabs" formatted="false">Sur les autres onglets</string>
+    <string name="settings_seeIt" formatted="false">Voir</string>
+    <string name="settings_hidePreview" formatted="false">Masquer</string>
+    <string name="settings_playAgain" formatted="false">Rejouer</string>
+    <string name="settings_surpriseQibla" formatted="false">Quand vous faites face à la qibla</string>
+    <string name="settings_surpriseFriday" formatted="false">Le vendredi</string>
+    <string name="settings_surpriseAlert" formatted="false">Quand vous réglez l\'alerte {name}</string>
+    <string name="settings_surpriseRamadan" formatted="false">Pendant le Ramadan</string>
+    <string name="settings_surpriseIftar" formatted="false">Le cadran prend une lueur chaude 20 minutes après {name}.</string>
+    <string name="nowLine_tip" formatted="false">Touchez pour revenir à Prière. Maintenez appuyé pour masquer.</string>
+    <string name="nowLine_goPrayer" formatted="false">Aller à Prière</string>
+    <string name="nowLine_hide" formatted="false">Masquer cette ligne</string>
+    <string name="nowLine_backIn" formatted="false">Réactivez-la dans Réglages, Texte et heure</string>
     <string name="today_aboutTimes" formatted="false">À propos de ces horaires</string>
     <string name="settings_groupDevices" formatted="false">Sur vos appareils</string>
     <string name="settings_footDevices" formatted="false">Les heures de prière sur l\'écran d\'accueil, l\'écran verrouillé et votre montre, et le passage à un nouveau téléphone.</string>

@@ -138,28 +138,28 @@ struct RootView: View {
                 // A Mac has no compass, so the Qibla tab is left out there.
                 #if !targetEnvironment(macCatalyst)
                 QiblaView()
+                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.qibla")) } icon: { Image("Tab-qibla") } }
                     .tag(AppModel.Tab.qibla)
                 #endif
                 FalakView(isTab: true)
+                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.falak")) } icon: { Image("Tab-falak") } }
                     .tag(AppModel.Tab.falak)
                 NearbyView()
+                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.masjid")) } icon: { Image("Tab-masjid") } }
                     .tag(AppModel.Tab.nearby)
                 SettingsView(isTab: true)
+                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label(W("tab.settings"), systemImage: "slider.horizontal.3") }
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
-            // The next prayer on every tab but Prayer. Off in Settings, Next prayer on other tabs.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if model.prefs.showNowPill && model.selectedTab != .today { NowPill() }
-            }
             // The web app's tab bar: outline icons, the look's accent on the open tab.
             // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
@@ -235,6 +235,20 @@ private struct MacKeepReading: ViewModifier {
             content.environment(\.layoutDirection, model.appWordsLang.isRightToLeft ? .rightToLeft : .leftToRight)
         } else {
             content
+        }
+    }
+}
+
+/// The next prayer on every tab but Prayer, in its own row above the tab. It sits on each tab rather
+/// than on the TabView: an inset on the TabView never reached the tabs' own navigation bars, so the
+/// line floated over the large titles, the Settings search field and the map buttons.
+/// Off in Settings, Text and time, Next prayer line, or by touching and holding the line.
+private struct NowLineRow: ViewModifier {
+    @Environment(AppModel.self) private var model
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .top, spacing: 0) {
+            if model.prefs.showNowPill { NowPill() }
         }
     }
 }

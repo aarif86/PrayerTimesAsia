@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UserNotifications
 
 /// Settings, laid out the way Apple lays out its own: a short main page of rows
@@ -704,6 +705,8 @@ private struct AccuracyPage: View {
 
 private struct LookPage: View {
     @Environment(AppModel.self) private var model
+    /// The one preview open under its switch, so the page stays calm: See it opens one, Hide or another See it closes it.
+    @State private var open: LookPreview?
 
     var body: some View {
         @Bindable var model = model
@@ -719,22 +722,14 @@ private struct LookPage: View {
                 Text(W("settings.groupTime"))
             }
             Section {
-                Toggle(isOn: $model.prefs.showNowPill) {
-                    Text(W("settings.showNowPill"))
-                    Text(W("settings.showNowPillSub"))
-                }
-                Toggle(isOn: $model.prefs.showSunnah) {
-                    Text(W("settings.showSunnah"))
-                    Text(W("settings.showSunnahSub"))
-                }
-                Toggle(isOn: $model.prefs.showOpening) {
-                    Text(W("settings.openingDial"))
-                    Text(W("settings.openingDialSub"))
-                }
-                Toggle(isOn: $model.prefs.littleSurprises) {
-                    Text(W("settings.surprises"))
-                    Text(W("settings.surprisesSub"))
-                }
+                row(.nowLine, isOn: $model.prefs.showNowPill, title: "settings.showNowPill", sub: "settings.showNowPillSub")
+            } header: {
+                Text(W("settings.groupOtherTabs"))
+            }
+            Section {
+                row(.sunnah, isOn: $model.prefs.showSunnah, title: "settings.showSunnah", sub: "settings.showSunnahSub")
+                row(.dial, isOn: $model.prefs.showOpening, title: "settings.openingDial", sub: "settings.openingDialSub")
+                row(.surprises, isOn: $model.prefs.littleSurprises, title: "settings.surprises", sub: "settings.surprisesSub")
             } header: {
                 Text(W("settings.groupOnScreen"))
             } footer: {
@@ -742,6 +737,165 @@ private struct LookPage: View {
             }
         }
         .settingsPage(W("settings.textTime"))
+    }
+
+    /// A switch with its short line, a See it button, and (when open) what the switch shows.
+    private func row(_ which: LookPreview, isOn: Binding<Bool>, title: String, sub: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: isOn) {
+                Text(W(title))
+                Text(W(sub))
+            }
+            Button {
+                withAnimation(.easeInOut(duration: 0.25)) { open = open == which ? nil : which }
+            } label: {
+                Text(W(open == which ? "settings.hidePreview" : "settings.seeIt"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.accentText)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityHint(W(title))
+            if open == which {
+                LookPreviewView(which: which)
+                    .padding(.bottom, 4)
+                    .transition(.opacity)
+            }
+        }
+    }
+}
+
+private enum LookPreview { case nowLine, sunnah, dial, surprises }
+
+/// What each Text and time switch shows, drawn with the app's own pieces so it matches the real thing.
+private struct LookPreviewView: View {
+    @Environment(AppModel.self) private var model
+    let which: LookPreview
+
+    var body: some View {
+        Group {
+            switch which {
+            case .nowLine: nowLine
+            case .sunnah: sunnah
+            case .dial: OpeningPreview()
+            case .surprises: SurprisesPreview()
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    // The real line, ticking, on a strip of page under it.
+    private var nowLine: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            VStack(spacing: 6) {
+                NowLineChip(line: NowLine.text(model, at: context.date) ?? W("tab.prayer"))
+                RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.06)).frame(height: 10).padding(.horizontal, 28)
+                RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.04)).frame(height: 10).padding(.horizontal, 56)
+            }
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .allowsHitTesting(false)
+    }
+
+    // A Zohor row as it looks with Show more open: the time, and the sunnah chips under it.
+    private var sunnah: some View {
+        let accent = model.prefs.todayStyle.palette.accent
+        let time = model.day(containing: Date())?.times[.dhuhr]
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(Prayer.dhuhr.name(model.naming)).font(.headline)
+                Spacer()
+                if let time { Text(model.formatted(time)).font(.headline.monospacedDigit()) }
+            }
+            HStack(spacing: 8) {
+                ForEach(Sunnah.groups(for: .dhuhr), id: \.id) { g in
+                    Text(W(g.chipKey, ["n": g.rakaat]))
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(accent)
+                        .padding(.horizontal, 9).padding(.vertical, 2)
+                        .overlay(Capsule().strokeBorder(accent, lineWidth: 1.5))
+                }
+            }
+        }
+        .padding(14)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .allowsHitTesting(false)
+    }
+}
+
+/// The opening dial, small, playing once, with Play again.
+private struct OpeningPreview: View {
+    @State private var playing = true
+    @State private var round = 0
+
+    var body: some View {
+        ZStack {
+            Brand.nightNavy
+            if playing {
+                OpeningView(isShowing: $playing)
+                    .frame(width: 360, height: 400)
+                    .scaleEffect(0.6)
+                    .id(round)
+            } else {
+                Button {
+                    round += 1
+                    playing = true
+                } label: {
+                    Label(W("settings.playAgain"), systemImage: "play.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16).padding(.vertical, 8)
+                        .background(.white.opacity(0.15), in: Capsule())
+                }
+                .buttonStyle(.borderless)
+            }
+        }
+        .frame(height: 240)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// One little surprise at a time, moving on by itself every few seconds, with dots to tap.
+private struct SurprisesPreview: View {
+    @Environment(AppModel.self) private var model
+    @State private var index = 0
+    private let timer = Timer.publish(every: 3.5, on: .main, in: .common).autoconnect()
+
+    private var items: [(when: String, line: String)] {
+        let n = model.naming
+        return [
+            (W("settings.surpriseQibla"), W("qibla.lockedLine")),
+            (W("settings.surpriseFriday"), W("today.jumuahLine")),
+            (W("settings.surpriseAlert", ["name": Prayer.fajr.name(n)]), W("alerts.fajrSet", ["name": Prayer.fajr.name(n)])),
+            (W("settings.surpriseRamadan"), W("settings.surpriseIftar", ["name": Prayer.maghrib.name(n)])),
+        ]
+    }
+
+    var body: some View {
+        let item = items[index]
+        VStack(spacing: 10) {
+            VStack(spacing: 4) {
+                Text(item.when).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text(item.line).font(.callout).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .id(index)
+            .transition(.opacity)
+            HStack(spacing: 8) {
+                ForEach(items.indices, id: \.self) { i in
+                    Button { withAnimation { index = i } } label: {
+                        Circle().fill(i == index ? Theme.gold : Color.primary.opacity(0.2)).frame(width: 7, height: 7)
+                            .frame(width: 22, height: 22)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(items[i].when)
+                }
+            }
+        }
+        .padding(14)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .onReceive(timer) { _ in withAnimation(.easeInOut(duration: 0.3)) { index = (index + 1) % items.count } }
     }
 }
 
@@ -1360,6 +1514,10 @@ private struct SettingsSearchResults: View {
             hit("settings.appearance", page: lookKey, "textformat.size", .purple, .look, "dark mode light auto night theme"),
             hit("settings.biggerText", page: lookKey, "textformat.size", .purple, .look, "font size large readable accessibility"),
             hit("settings.hour24", page: lookKey, "textformat.size", .purple, .look, "time format 12 hour am pm military"),
+            hit("settings.showNowPill", page: lookKey, "textformat.size", .purple, .look, "next prayer countdown left to pray top line banner hide other tabs"),
+            hit("settings.showSunnah", page: lookKey, "textformat.size", .purple, .look, "sunnah rawatib before after rakaat chips"),
+            hit("settings.openingDial", page: lookKey, "textformat.size", .purple, .look, "opening animation splash start moving dial"),
+            hit("settings.surprises", page: lookKey, "textformat.size", .purple, .look, "little surprises touches jumuah friday qibla glow"),
             hit("settings.language", page: "settings.language", "globe", .blue, .language, "english malay bahasa indonesia french turkish arabic urdu bengali"),
             hit(lock, page: lock, "applewatch", .indigo, .lockScreen, "widget widgets home screen lock screen countdown live activity apple watch wear"),
             hit("settings.funReminders", page: alerts, "sparkles", Theme.calmTile, .alerts, "fun rhyme bulletin surprise playful lines notification text"),

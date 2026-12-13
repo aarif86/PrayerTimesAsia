@@ -88,6 +88,15 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prayertimesasia.app.AppState
+import com.prayertimesasia.core.Sunnah
+import com.prayertimesasia.core.OpeningMove
+import com.prayertimesasia.app.ui.theme.OpeningScreen
+import com.prayertimesasia.app.ui.theme.Brand
+import com.prayertimesasia.app.ui.today.nowLineText
+import com.prayertimesasia.app.ui.today.NowLineChip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.LaunchedEffect
 import com.prayertimesasia.app.BuildConfig
 import com.prayertimesasia.app.CalendarFile
 import com.prayertimesasia.app.R
@@ -653,14 +662,129 @@ private fun LookPage(state: AppState) {
     Section(tr(R.string.settings_groupTime)) {
         SwitchRow(tr(R.string.settings_hour24), p.use24Hour) { on -> state.update { it.copy(use24Hour = on) } }
     }
-    Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
+    // One preview open at a time under its switch, so the page stays calm.
+    var open by rememberSaveable { mutableStateOf<String?>(null) }
+    fun flip(which: String) { open = if (open == which) null else which }
+    Section(tr(R.string.settings_groupOtherTabs)) {
         SwitchRow(tr(R.string.settings_showNowPill), p.showNowPill, tr(R.string.settings_showNowPillSub)) { on -> state.update { it.copy(showNowPill = on) } }
+        SeeItRow(open == "now") { flip("now") }
+        if (open == "now") NowLinePreview(state)
+    }
+    Section(tr(R.string.settings_groupOnScreen), tr(R.string.settings_lookTip)) {
         SwitchRow(tr(R.string.settings_showSunnah), p.showSunnah, tr(R.string.settings_showSunnahSub)) { on -> state.update { it.copy(showSunnah = on) } }
+        SeeItRow(open == "sunnah") { flip("sunnah") }
+        if (open == "sunnah") SunnahPreview(state)
         SwitchRow(tr(R.string.settings_openingDial), p.showOpening, tr(R.string.settings_openingDialSub)) { on ->
             state.update { it.copy(showOpening = on) }
         }
+        SeeItRow(open == "dial") { flip("dial") }
+        if (open == "dial") OpeningPreview()
         SwitchRow(tr(R.string.settings_surprises), p.littleSurprises, tr(R.string.settings_surprisesSub)) { on ->
             state.update { it.copy(littleSurprises = on) }
+        }
+        SeeItRow(open == "surprises") { flip("surprises") }
+        if (open == "surprises") SurprisesPreview(state)
+    }
+}
+
+/** "See it" under a switch, or "Hide" when its preview is open. */
+@Composable
+private fun SeeItRow(isOpen: Boolean, onClick: () -> Unit) {
+    val accent = if (LocalLookForm.current) LocalLook.current.c.accentText else Palette.sunArc
+    Text(
+        tr(if (isOpen) R.string.settings_hidePreview else R.string.settings_seeIt),
+        fontSize = subText(), fontWeight = FontWeight.SemiBold, color = accent,
+        modifier = Modifier.clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp).semantics { role = Role.Button },
+    )
+}
+
+@Composable
+private fun PreviewBox(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp).clip(RoundedCornerShape(14.dp))
+            .background(fg().copy(alpha = 0.05f)).padding(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, content = content,
+    )
+}
+
+// The real line, ticking with the app's clock.
+@Composable
+private fun NowLinePreview(state: AppState) = PreviewBox {
+    NowLineChip(nowLineText(state) ?: tr(R.string.tab_prayer))
+    Spacer(Modifier.height(8.dp))
+    Box(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(RoundedCornerShape(6.dp)).background(fg().copy(alpha = 0.06f)))
+}
+
+// A Zohor row as it looks with Show more open: the time, and the sunnah chips under it.
+@Composable
+private fun SunnahPreview(state: AppState) = PreviewBox {
+    val r = state.resolver
+    val accent = LocalLook.current.appAccent
+    val time = r.day(state.now)?.let { it.times[Prayer.DHUHR] }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(Prayer.DHUHR.name(r.naming), fontSize = rowText(), fontWeight = FontWeight.SemiBold, color = fg(), modifier = Modifier.weight(1f))
+        if (time != null) Text(r.formatted(time), fontSize = rowText(), fontWeight = FontWeight.SemiBold, color = fg())
+    }
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Sunnah.forPrayer(Prayer.DHUHR).forEach { g ->
+            Text(
+                tr(if (g.before) R.string.sunnah_before else R.string.sunnah_after, "n" to g.rakaat),
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = accent,
+                modifier = Modifier.border(1.5.dp, accent, RoundedCornerShape(50)).padding(horizontal = 9.dp, vertical = 2.dp),
+            )
+        }
+    }
+}
+
+// The opening dial, small, playing once, with Play again.
+@Composable
+private fun OpeningPreview() {
+    val context = LocalContext.current
+    val reduceMotion = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
+    var round by remember { mutableStateOf(0) }
+    var playing by remember { mutableStateOf(true) }
+    Box(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp).height(240.dp)
+            .clip(RoundedCornerShape(14.dp)).background(Brand.nightNavy),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (playing) {
+            val move = remember(round) { OpeningMove.entries.random() }
+            Box(Modifier.requiredSize(width = 360.dp, height = 400.dp).graphicsLayer { scaleX = 0.6f; scaleY = 0.6f }) {
+                OpeningScreen(move, reduceMotion) { playing = false }
+            }
+        } else {
+            Text(
+                tr(R.string.settings_playAgain), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.15f))
+                    .clickable { round++; playing = true }.padding(horizontal = 16.dp, vertical = 8.dp).semantics { role = Role.Button },
+            )
+        }
+    }
+}
+
+// One little surprise at a time, moving on every few seconds, with dots to tap.
+@Composable
+private fun SurprisesPreview(state: AppState) {
+    val n = state.resolver.naming
+    val fajr = Prayer.FAJR.name(n)
+    val items = listOf(
+        tr(R.string.settings_surpriseQibla) to tr(R.string.qibla_lockedLine),
+        tr(R.string.settings_surpriseFriday) to tr(R.string.today_jumuahLine),
+        tr(R.string.settings_surpriseAlert, "name" to fajr) to tr(R.string.alerts_fajrSet, "name" to fajr),
+        tr(R.string.settings_surpriseRamadan) to tr(R.string.settings_surpriseIftar, "name" to Prayer.MAGHRIB.name(n)),
+    )
+    var index by remember { mutableStateOf(0) }
+    LaunchedEffect(index) { kotlinx.coroutines.delay(3500); index = (index + 1) % items.size }
+    PreviewBox {
+        Text(items[index].first, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = fg2(), textAlign = TextAlign.Center)
+        Text(items[index].second, fontSize = 15.sp, color = fg(), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp).heightIn(min = 44.dp))
+        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            items.indices.forEach { i ->
+                Box(Modifier.size(22.dp).clickable { index = i }.semantics { contentDescription = items[i].first }, contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(7.dp).clip(CircleShape).background(if (i == index) Palette.gold else fg().copy(alpha = 0.2f)))
+                }
+            }
         }
     }
 }

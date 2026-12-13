@@ -1,6 +1,17 @@
 package com.prayertimesasia.app.ui.today
 
 import androidx.compose.foundation.background
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -177,30 +188,70 @@ fun SimplePage(state: AppState, day: PrayerDay, current: Pair<Prayer, Instant>?,
     }
 }
 
-/**
- * The next prayer on every tab but Prayer: one quiet line, tap to go back to Prayer.
- * "Zohor 19m left to pray", "1h 05m until Asar", "Zohor in 53m". Same words as the Prayer screen.
- */
-@Composable
-fun NowPill(state: AppState) {
+/** The words on the next-prayer line, shared by the line itself and its preview in Settings. */
+fun nowLineText(state: AppState): String? {
     val now = state.now
     val r = state.resolver
-    val next = r.next(now) ?: return
-    val lead = PrayerLead.of(r.current(now), next) ?: return
+    val next = r.next(now) ?: return null
+    val lead = PrayerLead.of(r.current(now), next) ?: return null
     val count = Countdown.of(state, now, next)
     // The text already names the prayer after "until"; otherwise the name leads.
     val name = if (count.toNext && count.label.isNotEmpty()) "" else r.prayerName(lead.prayer, lead.time)
-    val line = if (name.isEmpty()) count.text else "$name ${count.text}"
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalArrangement = Arrangement.Center) {
-        Row(
-            Modifier.clip(RoundedCornerShape(50)).background(Palette.gold.copy(alpha = 0.16f))
-                .clickable { state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
-                .padding(horizontal = 14.dp, vertical = 7.dp)
-                .semantics { contentDescription = line },
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Spacer(Modifier.size(10.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Palette.gold))
-            Text(line, style = Txt.subheadlineSemibold, color = Palette.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    return if (name.isEmpty()) count.text else "$name ${count.text}"
+}
+
+/** The calm chip: a small gold dot and one line on a soft capsule with a hairline edge. */
+@Composable
+fun NowLineChip(line: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.clip(RoundedCornerShape(50)).background(Palette.gold.copy(alpha = 0.12f))
+            .border(1.dp, Palette.primary.copy(alpha = 0.08f), RoundedCornerShape(50))
+            .padding(horizontal = 13.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Spacer(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Palette.gold))
+        Text(line, style = Txt.footnoteSemibold, color = Palette.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/**
+ * The next prayer on every tab but Prayer: one quiet line in its own row above the page.
+ * Tap to go back to Prayer; press and hold for Go to Prayer or Hide this line. The first time it
+ * shows, a small tip says both. "Zohor 19m left to pray", "1h 05m until Asar", "Zohor in 53m".
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun NowPill(state: AppState) {
+    val line = nowLineText(state) ?: return
+    var menu by remember { mutableStateOf(false) }
+    val tip = tr(R.string.nowLine_tip)
+    val hideLabel = tr(R.string.nowLine_hide)
+    fun goToPrayer() { state.update { it.copy(nowLineTipSeen = true) }; state.selectedTab = com.prayertimesasia.app.Tab.PRAYER }
+    fun hide() { state.update { it.copy(nowLineTipSeen = true, showNowPill = false) } }
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box {
+            NowLineChip(
+                line,
+                Modifier.clip(RoundedCornerShape(50))
+                    .combinedClickable(onLongClickLabel = hideLabel, onLongClick = { menu = true }, onClick = { goToPrayer() })
+                    .semantics { contentDescription = line },
+            )
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(text = { Text(tr(R.string.nowLine_goPrayer)) }, onClick = { menu = false; goToPrayer() })
+                DropdownMenuItem(text = { Text(hideLabel) }, onClick = { menu = false; hide() })
+                Text(
+                    tr(R.string.nowLine_backIn), style = Txt.caption, color = Palette.secondary,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).widthIn(max = 240.dp),
+                )
+            }
+        }
+        if (!state.prefs.nowLineTipSeen) {
+            Text(
+                tip, style = Txt.caption, color = Palette.secondary, textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 2.dp),
+            )
+            // One time only: once the tip has been on screen and the person moves on, it never comes back.
+            DisposableEffect(Unit) { onDispose { state.update { it.copy(nowLineTipSeen = true) } } }
         }
     }
 }

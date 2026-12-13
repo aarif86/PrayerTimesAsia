@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">İpucu. Namaz ekranının üstündeki iki yuvarlak düğme de görünümü değiştirir.</string>
     <string name="settings_appearanceFoot" formatted="false">Otomatik, bulunduğunuz yerin gökyüzünü izler.</string>
     <string name="settings_openingDial" formatted="false">Uygulama açılınca hareketli kadran</string>
-    <string name="settings_openingDialSub" formatted="false">Doğrudan vakitlerinize açmak için kapatın</string>
+    <string name="settings_openingDialSub" formatted="false">Uygulama açılırken kısa bir hareket.</string>
     <string name="settings_surprises" formatted="false">Küçük sürprizler</string>
-    <string name="settings_surprisesSub" formatted="false">Kıbleye döndüğünüzde hafif bir parıltı gibi sakin dokunuşlar. İstemezseniz kapatın.</string>
+    <string name="settings_surprisesSub" formatted="false">Birkaç sakin dokunuş.</string>
     <string name="qibla_lockedLine" formatted="false">Dünyanın dört bir yanındaki Müslümanlarla aynı yöne dönüksünüz.</string>
     <string name="alerts_fajrSet" formatted="false">{name} bildirimi kuruldu. İyi uykular.</string>
     <string name="today_jumuahLine" formatted="false">Bugün Cuma. Yapabilirseniz erken gidin.</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">Ramazan\'da iki kat dokur.</string>
     <string name="sunnah_note" formatted="false">Sayılar Şafii mezhebine göredir. Lütfen yerel dini kurumunuzu izleyin.</string>
     <string name="settings_showSunnah" formatted="false">Sünnet namazları göster</string>
-    <string name="settings_showSunnahSub" formatted="false">Daha fazla göster açıkken her namazın altında sade bir satır.</string>
+    <string name="settings_showSunnahSub" formatted="false">Her namazın altında, Daha fazla göster içinde.</string>
     <string name="share_rugTitle" formatted="false">Seccaden dokundu</string>
     <string name="share_rugBody" formatted="false">Bunu namaz namaz dokudunuz. Paylaşmak ister misiniz? Ücretsiz, reklamsız.</string>
     <string name="share_rugRemind" formatted="false">Dokunmuş seccadeniz hâlâ bekliyor. İstediğiniz zaman bir arkadaşınızla paylaşın.</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
-    <string name="settings_showNowPill" formatted="false">Diğer sekmelerde sıradaki namaz</string>
-    <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır. Namaza dönmek için dokunun.</string>
+    <string name="settings_showNowPill" formatted="false">Sıradaki namaz satırı</string>
+    <string name="settings_showNowPillSub" formatted="false">Diğer sekmelerin üstünde küçük bir satır.</string>
+    <string name="settings_groupOtherTabs" formatted="false">Diğer sekmelerde</string>
+    <string name="settings_seeIt" formatted="false">Göster</string>
+    <string name="settings_hidePreview" formatted="false">Gizle</string>
+    <string name="settings_playAgain" formatted="false">Tekrar oynat</string>
+    <string name="settings_surpriseQibla" formatted="false">Kıbleye döndüğünüzde</string>
+    <string name="settings_surpriseFriday" formatted="false">Cuma günleri</string>
+    <string name="settings_surpriseAlert" formatted="false">{name} bildirimini kurduğunuzda</string>
+    <string name="settings_surpriseRamadan" formatted="false">Ramazanda</string>
+    <string name="settings_surpriseIftar" formatted="false">{name} sonrası 20 dakika kadran sıcak bir ışıkla parlar.</string>
+    <string name="nowLine_tip" formatted="false">Namaza dönmek için dokunun. Gizlemek için basılı tutun.</string>
+    <string name="nowLine_goPrayer" formatted="false">Namaza git</string>
+    <string name="nowLine_hide" formatted="false">Bu satırı gizle</string>
+    <string name="nowLine_backIn" formatted="false">Ayarlar, Yazı ve saat bölümünden yeniden açın</string>
     <string name="today_aboutTimes" formatted="false">Bu vakitler hakkında</string>
     <string name="settings_groupDevices" formatted="false">Cihazlarınızda</string>
     <string name="settings_footDevices" formatted="false">Ana Ekranda, Kilit Ekranında ve saatinizde namaz vakitleri ile yeni telefona geçiş.</string>

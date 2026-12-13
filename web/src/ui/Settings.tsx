@@ -8,8 +8,10 @@ import { NAMING_LABEL, NAMING_LANGUAGE, NAMING_STYLES, PRAYERS, type NamingStyle
 import { flag, profileMethod } from '../core/regions'
 import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
 import { APP_LANGUAGES, type AppLanguage, TODAY_STYLES, type Appearance, type TodayStyle } from '../services/prefs'
-import { browserLocales, store, useStore } from '../services/store'
-import { openSheet, Segmented, SelectItem, ToggleItem } from './common'
+import { browserLocales, store, useNow, useStore } from '../services/store'
+import { openSheet, Segmented, SelectItem, Switch, ToggleItem } from './common'
+import { NowLineChip, nowLineWords } from './nowLine'
+import { sunnahFor } from '../core/sunnah'
 import { FunPicker } from './FunReminders'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
@@ -191,6 +193,10 @@ function searchHits(query: string): SearchHit[] {
     { title: tr('settings.appearance'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'dark mode light auto night theme' },
     { title: tr('settings.biggerText'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'font size large readable accessibility' },
     { title: tr('settings.hour24'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'time format 12 hour am pm military' },
+    { title: tr('settings.showNowPill'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'next prayer countdown left to pray top line banner hide other tabs' },
+    { title: tr('settings.showSunnah'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'sunnah rawatib before after rakaat chips' },
+    { title: tr('settings.openingDial'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'opening animation splash start moving dial' },
+    { title: tr('settings.surprises'), page: lookPage, icon: L, color: '#bf5af2', dest: 'look', words: 'little surprises touches jumuah friday qibla glow' },
     { title: tr('settings.language'), page: tr('settings.language'), icon: <Globe size={17} />, color: '#0a84ff', dest: 'language', words: 'english malay bahasa indonesia french turkish arabic urdu bengali' },
     { title: tr('settings.ramadan'), page: tr('settings.ramadan'), icon: <MoonStar size={17} />, color: '#3a3480', dest: 'ramadan', words: 'fasting puasa sahur suhoor iftar berbuka imsak' },
     { title: tr('settings.trackerOn'), page: tr('settings.trackerOn'), icon: <CircleCheck size={17} />, color: '#30d158', dest: 'tracker', words: 'tick log prayed streak ring rest days rug haid nifas' },
@@ -477,11 +483,6 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
       </Group>
 
       <Group>
-        <ToggleItem label={tr('settings.showNowPill')} sub={tr('settings.showNowPillSub')} on={p.showNowPill} onChange={(v) => store.update((x) => { x.showNowPill = v })} />
-        <ToggleItem label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah} onChange={(v) => store.update((x) => { x.showSunnah = v })} />
-      </Group>
-
-      <Group>
         <NavItem icon={<Clock size={17} />} color="#ff453a" label={tr('settings.timeWrong')} onClick={() => openSheet({ kind: 'feedback', about: 'time' })} />
       </Group>
 
@@ -510,16 +511,127 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
 
 function LookPage() {
   const p = useStore().prefs
+  // One preview open at a time under its switch, so the page stays calm.
+  const [open, setOpen] = useState<LookPreviewKind | null>(null)
+  const row = (kind: LookPreviewKind) => ({ kind, open, setOpen })
   return (
     <>
-      <Group foot={tr('settings.lookTip')}>
+      <Group>
         <ToggleItem label={tr('settings.biggerText')} on={p.largeText} onChange={(v) => store.update((x) => { x.largeText = v })}
           sub={tr('settings.biggerTextSub')} />
         <ToggleItem label={tr('settings.hour24')} on={p.use24Hour} onChange={(v) => store.update((x) => { x.use24Hour = v })} />
-        <ToggleItem label={tr('settings.openingDial')} sub={tr('settings.openingDialSub')} on={p.showOpening} onChange={(v) => store.update((x) => { x.showOpening = v })} />
-        <ToggleItem label={tr('settings.surprises')} sub={tr('settings.surprisesSub')} on={p.littleSurprises} onChange={(v) => store.update((x) => { x.littleSurprises = v })} />
+      </Group>
+      <Group title={tr('settings.groupOtherTabs')}>
+        <PreviewToggle {...row('now')} label={tr('settings.showNowPill')} sub={tr('settings.showNowPillSub')} on={p.showNowPill}
+          onChange={(v) => store.update((x) => { x.showNowPill = v })} />
+      </Group>
+      <Group title={tr('settings.groupOnScreen')} foot={tr('settings.lookTip')}>
+        <PreviewToggle {...row('sunnah')} label={tr('settings.showSunnah')} sub={tr('settings.showSunnahSub')} on={p.showSunnah}
+          onChange={(v) => store.update((x) => { x.showSunnah = v })} />
+        <PreviewToggle {...row('dial')} label={tr('settings.openingDial')} sub={tr('settings.openingDialSub')} on={p.showOpening}
+          onChange={(v) => store.update((x) => { x.showOpening = v })} />
+        <PreviewToggle {...row('surprises')} label={tr('settings.surprises')} sub={tr('settings.surprisesSub')} on={p.littleSurprises}
+          onChange={(v) => store.update((x) => { x.littleSurprises = v })} />
       </Group>
     </>
+  )
+}
+
+type LookPreviewKind = 'now' | 'sunnah' | 'dial' | 'surprises'
+
+/** A switch with its short line, a See it button, and (when open) what the switch shows. */
+function PreviewToggle({ kind, open, setOpen, label, sub, on, onChange }: {
+  kind: LookPreviewKind; open: LookPreviewKind | null; setOpen: (k: LookPreviewKind | null) => void
+  label: string; sub: string; on: boolean; onChange: (v: boolean) => void
+}) {
+  const isOpen = open === kind
+  return (
+    <>
+      <div class="item">
+        <span class="label">{label}<span class="sub">{sub}</span>
+          <button class="see-it" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : kind)}>{isOpen ? tr('settings.hidePreview') : tr('settings.seeIt')}</button>
+        </span>
+        <Switch on={on} onChange={onChange} label={label} />
+      </div>
+      {isOpen && (
+        <div class="look-preview">
+          {kind === 'now' && <NowLinePreview />}
+          {kind === 'sunnah' && <SunnahPreview />}
+          {kind === 'dial' && <DialPreview />}
+          {kind === 'surprises' && <SurprisesPreview />}
+        </div>
+      )}
+    </>
+  )
+}
+
+// The real line, ticking.
+function NowLinePreview() {
+  const s = useStore()
+  const now = useNow(30_000)
+  const words = nowLineWords(s, now)
+  return (
+    <div class="look-preview-page" aria-hidden="true">
+      <span class="now-pill">{words ? <NowLineChip lead={words.lead} text={words.text} /> : tr('tab.prayer')}</span>
+      <i /><i />
+    </div>
+  )
+}
+
+// A Zohor row as it looks with Show more open: the time, and the sunnah chips under it.
+function SunnahPreview() {
+  const s = useStore()
+  const day = s.day(Date.now())
+  return (
+    <div class="look-preview-card">
+      <div class="look-preview-row"><b>{s.name('dhuhr')}</b>{day && <span class="mono">{s.formatted(day.times.dhuhr)}</span>}</div>
+      <div class="look-preview-chips">
+        {sunnahFor('dhuhr').map((g) => <span>{g.when === 'before' ? tr('sunnah.before', { n: g.rakaat }) : tr('sunnah.after', { n: g.rakaat })}</span>)}
+      </div>
+    </div>
+  )
+}
+
+// The app's dial on Night Navy, turning in once the way it does as the app opens, with Play again.
+function DialPreview() {
+  const [round, setRound] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  useEffect(() => {
+    setPlaying(true)
+    const id = window.setTimeout(() => setPlaying(false), 1400)
+    return () => window.clearTimeout(id)
+  }, [round])
+  return (
+    <div class="look-preview-dial">
+      <img key={round} src="icons/dial.svg" alt="" class={playing ? 'play' : ''} />
+      {!playing && <button class="look-preview-again" onClick={() => setRound(round + 1)}>{tr('settings.playAgain')}</button>}
+    </div>
+  )
+}
+
+// One little surprise at a time, moving on every few seconds, with dots to tap.
+function SurprisesPreview() {
+  const s = useStore()
+  const [index, setIndex] = useState(0)
+  const fajr = s.name('fajr')
+  const items: [string, string][] = [
+    [tr('settings.surpriseQibla'), tr('qibla.lockedLine')],
+    [tr('settings.surpriseFriday'), tr('today.jumuahLine')],
+    [tr('settings.surpriseAlert', { name: fajr }), tr('alerts.fajrSet', { name: fajr })],
+    [tr('settings.surpriseRamadan'), tr('settings.surpriseIftar', { name: s.name('maghrib') })],
+  ]
+  useEffect(() => {
+    const id = window.setTimeout(() => setIndex((index + 1) % items.length), 3500)
+    return () => window.clearTimeout(id)
+  }, [index])
+  return (
+    <div class="look-preview-card look-preview-surprise">
+      <small>{items[index][0]}</small>
+      <p>{items[index][1]}</p>
+      <div class="look-preview-dots">
+        {items.map((it, i) => <button aria-label={it[0]} aria-current={i === index} onClick={() => setIndex(i)}><i /></button>)}
+      </div>
+    </div>
   )
 }
 

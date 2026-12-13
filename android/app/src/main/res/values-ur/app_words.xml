@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">مشورہ۔ نماز اسکرین کے اوپر دو گول بٹن بھی انداز بدلتے ہیں۔</string>
     <string name="settings_appearanceFoot" formatted="false">خودکار آپ کی جگہ کے آسمان کے مطابق چلتا ہے۔</string>
     <string name="settings_openingDial" formatted="false">ایپ کھلنے پر متحرک ڈائل</string>
-    <string name="settings_openingDialSub" formatted="false">سیدھے اپنے اوقات پر کھولنے کے لیے بند کریں</string>
+    <string name="settings_openingDialSub" formatted="false">ایپ کھلتے وقت ایک مختصر حرکت۔</string>
     <string name="settings_surprises" formatted="false">چھوٹی حیرتیں</string>
-    <string name="settings_surprisesSub" formatted="false">خاموش لمسات، جیسے قبلہ رخ ہونے پر ہلکی چمک۔ نہ چاہیں تو بند کریں۔</string>
+    <string name="settings_surprisesSub" formatted="false">چند خاموش لمسات۔</string>
     <string name="qibla_lockedLine" formatted="false">آپ کا رخ اسی طرف ہے جس طرف دنیا بھر کے مسلمانوں کا۔</string>
     <string name="alerts_fajrSet" formatted="false">{name} کی اطلاع لگ گئی۔ آرام سے سوئیں۔</string>
     <string name="today_jumuahLine" formatted="false">آج جمعہ ہے۔ ہو سکے تو جلدی جائیں۔</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">رمضان میں یہ دوگنا بنتی ہے۔</string>
     <string name="sunnah_note" formatted="false">تعداد شافعی مذہب کے مطابق ہے۔ براہ کرم اپنے مقامی مذہبی ادارے کی پیروی کریں۔</string>
     <string name="settings_showSunnah" formatted="false">سنت نمازیں دکھائیں</string>
-    <string name="settings_showSunnahSub" formatted="false">جب مزید دکھائیں کھلا ہو تو ہر نماز کے نیچے ایک ہلکی سطر۔</string>
+    <string name="settings_showSunnahSub" formatted="false">ہر نماز کے نیچے، مزید دکھائیں میں۔</string>
     <string name="share_rugTitle" formatted="false">آپ کی جائے نماز بُن گئی</string>
     <string name="share_rugBody" formatted="false">آپ نے یہ ایک ایک نماز کر کے بُنی۔ کیا آپ اسے شیئر کرنا چاہیں گے؟ یہ مفت ہے، بغیر اشتہارات کے۔</string>
     <string name="share_rugRemind" formatted="false">آپ کی بُنی ہوئی جائے نماز ابھی انتظار میں ہے۔ جب چاہیں کسی دوست کے ساتھ شیئر کریں۔</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
-    <string name="settings_showNowPill" formatted="false">دوسرے ٹیبز پر اگلی نماز</string>
-    <string name="settings_showNowPillSub" formatted="false">دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔ نماز پر واپس جانے کے لیے اسے چھوئیں۔</string>
+    <string name="settings_showNowPill" formatted="false">اگلی نماز کی سطر</string>
+    <string name="settings_showNowPillSub" formatted="false">دوسرے ٹیبز کے اوپر ایک چھوٹی سطر۔</string>
+    <string name="settings_groupOtherTabs" formatted="false">دوسرے ٹیبز پر</string>
+    <string name="settings_seeIt" formatted="false">دیکھیں</string>
+    <string name="settings_hidePreview" formatted="false">چھپائیں</string>
+    <string name="settings_playAgain" formatted="false">دوبارہ چلائیں</string>
+    <string name="settings_surpriseQibla" formatted="false">جب آپ قبلہ رخ ہوں</string>
+    <string name="settings_surpriseFriday" formatted="false">جمعہ کے دن</string>
+    <string name="settings_surpriseAlert" formatted="false">جب آپ {name} کی اطلاع لگائیں</string>
+    <string name="settings_surpriseRamadan" formatted="false">رمضان میں</string>
+    <string name="settings_surpriseIftar" formatted="false">{name} کے بعد 20 منٹ تک ڈائل گرم روشنی سے چمکتا ہے۔</string>
+    <string name="nowLine_tip" formatted="false">نماز پر واپس جانے کے لیے چھوئیں۔ چھپانے کے لیے دبا کر رکھیں۔</string>
+    <string name="nowLine_goPrayer" formatted="false">نماز پر جائیں</string>
+    <string name="nowLine_hide" formatted="false">یہ سطر چھپائیں</string>
+    <string name="nowLine_backIn" formatted="false">اسے ترتیبات، متن اور وقت میں دوبارہ آن کریں</string>
     <string name="today_aboutTimes" formatted="false">ان اوقات کے بارے میں</string>
     <string name="settings_groupDevices" formatted="false">آپ کے آلات پر</string>
     <string name="settings_footDevices" formatted="false">ہوم اسکرین، لاک اسکرین اور گھڑی پر نماز کے اوقات، اور نئے فون پر منتقلی۔</string>

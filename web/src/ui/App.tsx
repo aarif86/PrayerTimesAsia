@@ -16,7 +16,8 @@ import { takeMoveFromLink } from './moveLink'
 import { FlightSheet } from './Flight'
 import { AlertsHelpSheet, CalendarSheet, CreditsSheet, InstallSheet, JourneySheet, MakersSheet, PlacesSheet, SanadSheet } from './Sheets'
 import { SKY, skyAt } from './sky'
-import { countdown, TodayScreen } from './Today'
+import { TodayScreen } from './Today'
+import { NowPill } from './nowLine'
 import { RamadanSheet } from './Ramadan'
 import { VERSION } from './version'
 import { WakeUpSheet } from './WakeUp'
@@ -291,21 +292,3 @@ function Feature({ icon, title, detail }: { icon: preact.ComponentChildren; titl
   )
 }
 
-/** The next prayer on every tab but Prayer: one quiet line, tap to go back. Off with Settings, Next prayer on other tabs. */
-function NowPill() {
-  const s = useStore()
-  const now = useNow(30_000)
-  if (!s.prefs.showNowPill) return null
-  const next = s.next(now)
-  const c = countdown(now)
-  if (!next || !c.text) return null
-  const w = s.window(now)
-  // The text already names the prayer after "until"; otherwise lead with the name ("Zohor 19m left to pray", "Zohor in 53m").
-  const lead = c.toNext ? (c.label ? '' : s.name(next.prayer, next.time)) : w ? s.name(w.prayer, w.start) : ''
-  const label = lead ? `${lead} ${c.text}` : c.text
-  return (
-    <button class="now-pill" onClick={() => { s.setTab('today'); document.getElementById('main')?.scrollTo({ top: 0 }) }} aria-label={label}>
-      <span class="now-dot" aria-hidden="true" />{lead && <b>{lead}</b>}<span>{c.text}</span>
-    </button>
-  )
-}

@@ -111,6 +111,8 @@ export interface Preferences {
   showSunnah: boolean
   /** The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings). */
   showNowPill: boolean
+  /** The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown. */
+  nowLineTipSeen: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
@@ -277,6 +279,7 @@ export const DEFAULT_PREFS: Preferences = {
   sunnahLog: {},
   showSunnah: true,
   showNowPill: true,
+  nowLineTipSeen: false,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},

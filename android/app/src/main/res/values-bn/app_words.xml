@@ -1125,9 +1125,9 @@
     <string name="settings_lookTip" formatted="false">টিপ। নামাজ স্ক্রিনের উপরের দুটি গোল বোতামও চেহারা বদলায়।</string>
     <string name="settings_appearanceFoot" formatted="false">স্বয়ংক্রিয় আপনার জায়গার আকাশ অনুসরণ করে।</string>
     <string name="settings_openingDial" formatted="false">অ্যাপ খুললে চলমান ডায়াল</string>
-    <string name="settings_openingDialSub" formatted="false">সরাসরি সময়ে খুলতে বন্ধ করুন</string>
+    <string name="settings_openingDialSub" formatted="false">অ্যাপ খোলার সময় একটি ছোট নড়াচড়া।</string>
     <string name="settings_surprises" formatted="false">ছোট চমক</string>
-    <string name="settings_surprisesSub" formatted="false">শান্ত ছোঁয়া, যেমন কিবলামুখী হলে হালকা আভা। না চাইলে বন্ধ করুন।</string>
+    <string name="settings_surprisesSub" formatted="false">কিছু শান্ত ছোঁয়া।</string>
     <string name="qibla_lockedLine" formatted="false">আপনি সেই দিকেই মুখ করেছেন যেদিকে সারা বিশ্বের মুসলিমরা।</string>
     <string name="alerts_fajrSet" formatted="false">{name} এর বিজ্ঞপ্তি সেট হয়েছে। ভালো ঘুম হোক।</string>
     <string name="today_jumuahLine" formatted="false">আজ জুমার দিন। পারলে আগে যান।</string>
@@ -1966,7 +1966,7 @@
     <string name="sunnah_weavesRamadan" formatted="false">রমজানে এটি দ্বিগুণ বোনে।</string>
     <string name="sunnah_note" formatted="false">সংখ্যাগুলো শাফেয়ি মাযহাব অনুযায়ী। অনুগ্রহ করে আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষকে অনুসরণ করুন।</string>
     <string name="settings_showSunnah" formatted="false">সুন্নত নামাজ দেখান</string>
-    <string name="settings_showSunnahSub" formatted="false">আরও দেখান খোলা থাকলে প্রতিটি নামাজের নিচে একটি হালকা লাইন।</string>
+    <string name="settings_showSunnahSub" formatted="false">আরও দেখান খুললে প্রতিটি নামাজের নিচে।</string>
     <string name="share_rugTitle" formatted="false">আপনার জায়নামাজ বোনা হয়েছে</string>
     <string name="share_rugBody" formatted="false">আপনি এটি এক এক নামাজ করে বুনেছেন। শেয়ার করতে চান? এটি বিনামূল্যে, কোনো বিজ্ঞাপন নেই।</string>
     <string name="share_rugRemind" formatted="false">আপনার বোনা জায়নামাজ এখনো অপেক্ষা করছে। যখন খুশি বন্ধুর সাথে শেয়ার করুন।</string>
@@ -2487,8 +2487,21 @@
     <string name="notify_travShortenJoin" formatted="false">Traveller, you may shorten to 2 rakaat and join with {name}.</string>
     <string name="notify_travShorten" formatted="false">Traveller, you may shorten to 2 rakaat.</string>
     <string name="notify_travAsrJoined" formatted="false">If you joined it with {name}, you are done.</string>
-    <string name="settings_showNowPill" formatted="false">অন্য ট্যাবে পরের নামাজ</string>
-    <string name="settings_showNowPillSub" formatted="false">অন্য ট্যাবের উপরে একটি ছোট লাইন। নামাজে ফিরতে এতে চাপুন।</string>
+    <string name="settings_showNowPill" formatted="false">পরের নামাজের লাইন</string>
+    <string name="settings_showNowPillSub" formatted="false">অন্য ট্যাবের উপরে একটি ছোট লাইন।</string>
+    <string name="settings_groupOtherTabs" formatted="false">অন্য ট্যাবে</string>
+    <string name="settings_seeIt" formatted="false">দেখুন</string>
+    <string name="settings_hidePreview" formatted="false">লুকান</string>
+    <string name="settings_playAgain" formatted="false">আবার চালান</string>
+    <string name="settings_surpriseQibla" formatted="false">যখন আপনি কিবলামুখী হন</string>
+    <string name="settings_surpriseFriday" formatted="false">শুক্রবারে</string>
+    <string name="settings_surpriseAlert" formatted="false">যখন আপনি {name} এর বিজ্ঞপ্তি সেট করেন</string>
+    <string name="settings_surpriseRamadan" formatted="false">রমজানে</string>
+    <string name="settings_surpriseIftar" formatted="false">{name} এর পর 20 মিনিট ডায়ালে উষ্ণ আভা থাকে।</string>
+    <string name="nowLine_tip" formatted="false">নামাজে ফিরতে চাপুন। লুকাতে চেপে ধরে রাখুন।</string>
+    <string name="nowLine_goPrayer" formatted="false">নামাজে যান</string>
+    <string name="nowLine_hide" formatted="false">এই লাইনটি লুকান</string>
+    <string name="nowLine_backIn" formatted="false">সেটিংস, লেখা ও সময় থেকে আবার চালু করুন</string>
     <string name="today_aboutTimes" formatted="false">এই সময়গুলো সম্পর্কে</string>
     <string name="settings_groupDevices" formatted="false">আপনার ডিভাইসে</string>
     <string name="settings_footDevices" formatted="false">হোম স্ক্রিন, লক স্ক্রিন ও ঘড়িতে নামাজের সময়, আর নতুন ফোনে যাওয়া।</string>

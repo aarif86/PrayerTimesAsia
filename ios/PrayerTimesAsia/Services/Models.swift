@@ -373,6 +373,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var showSunnah = true
     /// The small next-prayer line at the top of the other tabs (Qibla, Falak, Masjid, Settings).
     var showNowPill = true
+    /// The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown.
+    var nowLineTipSeen = false
     /// Threads already woven from days older than the history kept, so a rug never unweaves (Core/Rugs.swift).
     /// Half threads come from sunnah ticks.
     var rugArchived = 0.0
@@ -629,6 +631,7 @@ struct Preferences: Codable, Equatable, Sendable {
         sunnahLog = v(.sunnahLog, d.sunnahLog)
         showSunnah = v(.showSunnah, d.showSunnah)
         showNowPill = v(.showNowPill, d.showNowPill)
+        nowLineTipSeen = v(.nowLineTipSeen, d.nowLineTipSeen)
         rugArchived = v(.rugArchived, d.rugArchived)
         ramadanPicks = v(.ramadanPicks, d.ramadanPicks)
         ramadanEarned = v(.ramadanEarned, d.ramadanEarned)
