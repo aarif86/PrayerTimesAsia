@@ -11,7 +11,11 @@
 # work, so every night has a marker to roll back to. It only adds tags and releases;
 # it never changes code, branches, the website or the apps.
 #
-# Restore from a bundle:  git clone prayertimesasia-full-<date>.bundle prayertimesasia
+# GitHub takes release files up to 2 GB each, so the bundle is saved in parts
+# (.bundle.part00, .part01 ...). Restore:
+#   cat prayertimesasia-full-<date>.bundle.part* > prayertimesasia-full-<date>.bundle
+#   git clone prayertimesasia-full-<date>.bundle prayertimesasia
+# Older backups (before Dec 2026) are a single .bundle file: just git clone it.
 
 name: Backup
 
@@ -85,10 +89,16 @@ jobs:
           git clone -q "prayertimesasia-full-$TAG.bundle" check
           git -C check fsck --no-progress
           rm -rf check
-          sha256sum * > SHA256SUMS
+          # GitHub refuses release files of 2 GB or more, so save the bundle in parts.
+          bundle="prayertimesasia-full-$TAG.bundle"
+          sha256sum "$bundle" > SHA256SUMS
+          split -b 1900M -d -a 2 "$bundle" "$bundle.part"
+          rm "$bundle"
+          sha256sum "$bundle".part* branch-heads.txt >> SHA256SUMS
+          parts=$(ls "$bundle".part* | wc -l)
           count=$(wc -l < branch-heads.txt)
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
             --title "Backup $TAG" \
-            --notes "Full backup: $count branches and all history. Restore with git clone prayertimesasia-full-$TAG.bundle prayertimesasia" \
-            prayertimesasia-full-$TAG.bundle branch-heads.txt SHA256SUMS
+            --notes "Full backup: $count branches and all history, in $parts part(s). Restore with: cat $bundle.part* > $bundle && git clone $bundle prayertimesasia" \
+            "$bundle".part* branch-heads.txt SHA256SUMS
           echo "Saved $count branches as release **$TAG**" >> "$GITHUB_STEP_SUMMARY"
