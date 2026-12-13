@@ -1,0 +1,56 @@
+name: Quick guide pictures
+
+# Takes fresh quick guide pictures from the latest web app on a free Linux runner and
+# keeps them as a download (guide-shots). Copy them into the apps with
+# python3 tools/build_guide_words.py. Needs no secrets.
+on:
+  pull_request:
+    paths: ['web/scripts/guide-shots.mjs', '.github/workflows/guide-shots.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        working-directory: web
+        run: npm ci
+      - name: Build
+        working-directory: web
+        run: npm run build
+        env:
+          BASE_PATH: /PrayerTimesAsia/
+      - name: Take the pictures
+        working-directory: web
+        run: |
+          command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
+          if [ -z "$chrome" ]; then npx playwright install chromium; fi
+          CHROMIUM_PATH="$chrome" node scripts/guide-shots.mjs
+          mkdir -p "$RUNNER_TEMP/out/steps" && cp src/assets/guide/steps/*.webp "$RUNNER_TEMP/out/steps/" && cp ../data/guide-shots.json "$RUNNER_TEMP/out/"
+          cp node_modules/.guide-shots/*.png "$RUNNER_TEMP/out/" || true
+      - name: Copy the pictures into the iPhone and Android apps and save them on this branch
+        run: |
+          pip install --quiet pillow
+          python3 tools/build_guide_words.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A web/src/assets/guide/steps data/guide-shots.json ios/PrayerTimesAsia/Resources/Assets.xcassets android/app/src/main/res/drawable-nodpi web/src/core/guideWordsData.ts ios/PrayerTimesAsia/Core/GuideWordsData.swift android/core/src/main/kotlin/com/prayertimesasia/core/GuideWordsData.kt
+          git diff --cached --quiet || { git commit -m "Quick guide: fresh pictures from the latest app"; git push; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide-shots
+          path: ${{ runner.temp }}/out
+          retention-days: 14

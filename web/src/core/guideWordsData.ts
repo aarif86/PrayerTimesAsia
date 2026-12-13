@@ -2,6 +2,10 @@
 
 export const GUIDE_CARD_IDS = ['prayer', 'buttons', 'tracker', 'looks', 'alerts', 'qibla', 'masjid', 'travel', 'trips', 'falak', 'print', 'yours'] as const
 
+export const GUIDE_TOUR_IDS = ['prayer', 'alerts', 'qibla', 'looks'] as const
+
+export const GUIDE_MORE_IDS = ['masjid', 'tracker', 'travel', 'trips', 'falak', 'print', 'yours'] as const
+
 export const GUIDE_WORDS_DATA = {
   en: {
     hello: 'Assalamualaikum. A quick look around.',
@@ -75,7 +79,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Tap Show more for Duha and the night',
     prayer_5: 'Here they are. Tap Show less to tidy up',
     btn_menu: 'Tap the alarm clock for Alerts and alarms',
-    alerts_4: 'Pick Off, Notify or Alarm for each prayer',
+    alerts_4: 'Choose how each prayer reminds you',
     alerts_5: 'Ask for a reminder earlier, and a Fajr wake up alarm',
     travel_5: 'Tap Location',
     falak_3: 'It can show the time now, too',
@@ -90,6 +94,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'With Musafir mode on, My journeys keeps your trips. Tap Plan my flight prayers, pick where you land and your flight times, and see each prayer before you fly, in the air and after you land. It shows the Qibla on the plane too.',
     trips_2: 'Tap Plan my flight prayers',
     trips_3: 'Pick where you land and your flight times',
+    done_title: 'You are all set',
+    done_body: 'Want to see more? Tap any of these. You can find them again in Settings, under Help.',
+    masjid_short: 'Find the nearest and get directions',
+    tracker_short: 'Tick your prayers and keep your streak',
+    travel_short: 'Shorten and join prayers on a trip',
+    trips_short: 'Plan each prayer before you fly',
+    falak_short: 'Read the time from a shadow',
+    print_short: 'Free timetables for home or your masjid',
+    yours_short: 'Tap the date for Ramadan and Eid',
+    close: 'Close',
   },
   ms: {
     hello: 'Assalamualaikum. Mari lihat sepintas lalu.',
@@ -163,7 +177,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Ketik Lihat lagi untuk Duha dan waktu malam',
     prayer_5: 'Inilah dia. Ketik Lihat sedikit untuk meringkaskan',
     btn_menu: 'Ketik jam penggera untuk Makluman dan penggera',
-    alerts_4: 'Pilih Mati, Makluman atau Penggera bagi setiap solat',
+    alerts_4: 'Pilih cara setiap solat mengingatkan anda',
     alerts_5: 'Minta peringatan lebih awal, dan penggera bangun Subuh',
     travel_5: 'Ketik Lokasi',
     falak_3: 'Ia juga boleh menunjukkan waktu sekarang',
@@ -178,6 +192,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'Apabila Mod musafir dihidupkan, Perjalanan saya menyimpan perjalanan anda. Ketik Rancang solat penerbangan saya, pilih tempat anda mendarat dan waktu penerbangan anda, dan lihat setiap solat sebelum berlepas, di udara dan selepas mendarat. Ia juga menunjukkan Kiblat di dalam pesawat.',
     trips_2: 'Ketik Rancang solat penerbangan saya',
     trips_3: 'Pilih tempat anda mendarat dan waktu penerbangan anda',
+    done_title: 'Anda sudah bersedia',
+    done_body: 'Mahu lihat lagi? Ketik mana-mana di bawah. Anda boleh membukanya semula di Tetapan, di bawah Bantuan.',
+    masjid_short: 'Cari yang terdekat dan dapatkan arah',
+    tracker_short: 'Tandakan solat anda dan kekalkan rentetan',
+    travel_short: 'Jamak dan qasar solat semasa musafir',
+    trips_short: 'Rancang setiap solat sebelum terbang',
+    falak_short: 'Baca waktu daripada bayang',
+    print_short: 'Jadual waktu percuma untuk rumah atau masjid anda',
+    yours_short: 'Ketik tarikh untuk Ramadan dan Hari Raya',
+    close: 'Tutup',
   },
   id: {
     hello: 'Assalamualaikum. Mari lihat sekilas.',
@@ -251,7 +275,7 @@ export const GUIDE_WORDS_DATA = {
     prayer_4: 'Ketuk Lihat lainnya untuk Duha dan waktu malam',
     prayer_5: 'Inilah dia. Ketuk Lihat lebih sedikit untuk meringkas',
     btn_menu: 'Ketuk jam alarm untuk Pemberitahuan dan alarm',
-    alerts_4: 'Pilih Nonaktif, Beri tahu atau Alarm untuk tiap salat',
+    alerts_4: 'Pilih cara tiap salat mengingatkan Anda',
     alerts_5: 'Minta pengingat lebih awal, dan alarm bangun Subuh',
     travel_5: 'Ketuk Lokasi',
     falak_3: 'Waktu sekarang juga bisa ditampilkan',
@@ -266,6 +290,16 @@ export const GUIDE_WORDS_DATA = {
     trips_body: 'Saat Mode musafir menyala, Perjalanan saya menyimpan perjalanan Anda. Ketuk Rencanakan salat penerbangan saya, pilih tempat Anda mendarat dan jam penerbangan Anda, lalu lihat setiap salat sebelum berangkat, di udara dan setelah mendarat. Kiblat di pesawat juga ditampilkan.',
     trips_2: 'Ketuk Rencanakan salat penerbangan saya',
     trips_3: 'Pilih tempat Anda mendarat dan jam penerbangan Anda',
+    done_title: 'Anda sudah siap',
+    done_body: 'Mau lihat lagi? Ketuk salah satu di bawah. Anda dapat membukanya lagi di Pengaturan, di bagian Bantuan.',
+    masjid_short: 'Temukan yang terdekat dan dapatkan arah',
+    tracker_short: 'Centang salat Anda dan jaga rentetan',
+    travel_short: 'Jamak dan qasar salat saat bepergian',
+    trips_short: 'Rencanakan tiap salat sebelum terbang',
+    falak_short: 'Baca waktu dari bayangan',
+    print_short: 'Jadwal gratis untuk rumah atau masjid Anda',
+    yours_short: 'Ketuk tanggal untuk Ramadan dan Idulfitri',
+    close: 'Tutup',
   },
 } as const
 
@@ -278,7 +312,7 @@ export const GUIDE_STEPS_DATA = {
     { shot: 'home_next', x: 0.822, y: 0.326, w: 0.112, h: 0.052, say: 'prayer_2', tap: true },
     { shot: 'tomorrow', x: 0.168, y: 0.328, w: 0.654, h: 0.049, say: 'prayer_3', tap: false },
     { shot: 'more', x: 0.053, y: 0.731, w: 0.893, h: 0.052, say: 'prayer_4', tap: true },
-    { shot: 'more_open', x: 0.053, y: 0.663, w: 0.893, h: 0.052, say: 'prayer_5', tap: false },
+    { shot: 'more_open', x: 0.053, y: 0.615, w: 0.893, h: 0.052, say: 'prayer_5', tap: false },
   ],
   buttons: [
     { shot: 'btn_alarm', x: 0.705, y: 0.023, w: 0.112, h: 0.052, say: 'btn_menu', tap: true },
@@ -291,31 +325,31 @@ export const GUIDE_STEPS_DATA = {
   ],
   looks: [
     { shot: 'settings_tab', x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: 'looks_1', tap: true },
-    { shot: 'settings_looks', x: 0.051, y: 0.104, w: 0.898, h: 0.3, say: 'looks_2', tap: true },
-    { shot: 'look_gold', x: 0.613, y: 0.155, w: 0.336, h: 0.246, say: 'looks_3', tap: false },
-    { shot: 'look_dark', x: 0.043, y: 0.155, w: 0.336, h: 0.246, say: 'looks_4', tap: false },
+    { shot: 'settings_looks', x: 0.051, y: 0.209, w: 0.898, h: 0.3, say: 'looks_2', tap: true },
+    { shot: 'look_gold', x: 0.613, y: 0.261, w: 0.336, h: 0.246, say: 'looks_3', tap: false },
+    { shot: 'look_dark', x: 0.043, y: 0.261, w: 0.336, h: 0.246, say: 'looks_4', tap: false },
   ],
   alerts: [
     { shot: 'btn_alarm', x: 0.705, y: 0.023, w: 0.112, h: 0.052, say: 'alerts_1', tap: true },
-    { shot: 'alarm_all', x: 0.053, y: 0.535, w: 0.893, h: 0.072, say: 'alerts_2', tap: false },
-    { shot: 'alarm_test', x: 0.094, y: 0.398, w: 0.343, h: 0.052, say: 'alerts_3', tap: false },
-    { shot: 'alarm_each', x: 0.053, y: 0.606, w: 0.893, h: 0.137, say: 'alerts_4', tap: false },
-    { shot: 'alarm_early', x: 0.053, y: 0.478, w: 0.893, h: 0.073, say: 'alerts_5', tap: false },
+    { shot: 'alarm_all', x: 0.053, y: 0.23, w: 0.893, h: 0.072, say: 'alerts_2', tap: false },
+    { shot: 'alarm_test', x: 0.094, y: 0.316, w: 0.343, h: 0.052, say: 'alerts_3', tap: false },
+    { shot: 'alarm_each', x: 0.053, y: 0.302, w: 0.893, h: 0.123, say: 'alerts_4', tap: false },
+    { shot: 'alarm_early', x: 0.053, y: 0.34, w: 0.893, h: 0.093, say: 'alerts_5', tap: false },
   ],
   qibla: [
     { shot: 'qibla_tab', x: 0.229, y: 0.921, w: 0.181, h: 0.063, say: 'qibla_1', tap: true },
-    { shot: 'qibla', x: 0.067, y: 0.129, w: 0.865, h: 0.399, say: 'qibla_2', tap: false },
+    { shot: 'qibla', x: 0.067, y: 0.174, w: 0.865, h: 0.399, say: 'qibla_2', tap: false },
   ],
   masjid: [
     { shot: 'masjid_tab', x: 0.59, y: 0.921, w: 0.181, h: 0.063, say: 'masjid_1', tap: true },
-    { shot: 'masjid', x: 0.089, y: 0.716, w: 0.822, h: 0.076, say: 'masjid_2', tap: false },
+    { shot: 'masjid', x: 0.089, y: 0.737, w: 0.822, h: 0.076, say: 'masjid_2', tap: false },
   ],
   travel: [
     { shot: 'settings_tab', x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: 'travel_1', tap: true },
-    { shot: 'travel_row', x: 0.053, y: 0.314, w: 0.893, h: 0.061, say: 'travel_5', tap: true },
-    { shot: 'musafir_switch', x: 0.053, y: 0.318, w: 0.893, h: 0.091, say: 'travel_2', tap: true },
+    { shot: 'travel_row', x: 0.053, y: 0.776, w: 0.893, h: 0.061, say: 'travel_5', tap: true },
+    { shot: 'musafir_switch', x: 0.053, y: 0.363, w: 0.893, h: 0.091, say: 'travel_2', tap: true },
     { shot: 'musafir_line', x: 0.051, y: 0.475, w: 0.796, h: 0.051, say: 'travel_3', tap: true },
-    { shot: 'journey', x: 0.196, y: 0.134, w: 0.71, h: 0.067, say: 'travel_4', tap: false },
+    { shot: 'journey', x: 0.196, y: 0.185, w: 0.71, h: 0.067, say: 'travel_4', tap: false },
   ],
   trips: [
     { shot: 'musafir_line', x: 0.051, y: 0.475, w: 0.796, h: 0.051, say: 'travel_3', tap: true },
@@ -324,17 +358,17 @@ export const GUIDE_STEPS_DATA = {
   ],
   falak: [
     { shot: 'falak_tab', x: 0.41, y: 0.921, w: 0.181, h: 0.063, say: 'falak_1', tap: true },
-    { shot: 'falak', x: 0.053, y: 0.189, w: 0.893, h: 0.204, say: 'falak_2', tap: false },
-    { shot: 'falak_now', x: 0.503, y: 0.13, w: 0.218, h: 0.042, say: 'falak_3', tap: false },
+    { shot: 'falak', x: 0.053, y: 0.234, w: 0.893, h: 0.204, say: 'falak_2', tap: false },
+    { shot: 'falak_now', x: 0.503, y: 0.174, w: 0.218, h: 0.042, say: 'falak_3', tap: false },
   ],
   print: [
     { shot: 'settings_tab', x: 0.771, y: 0.921, w: 0.181, h: 0.063, say: 'travel_1', tap: true },
     { shot: 'print_row', x: 0.053, y: 0.698, w: 0.893, h: 0.093, say: 'print_2', tap: true },
-    { shot: 'print_page', x: 0.041, y: 0.185, w: 0.919, h: 0.371, say: 'print_3', tap: false },
+    { shot: 'print_page', x: 0.041, y: 0.185, w: 0.919, h: 0.37, say: 'print_3', tap: false },
   ],
   yours: [
     { shot: 'date', x: 0.168, y: 0.327, w: 0.654, h: 0.051, say: 'yours_1', tap: true },
     { shot: 'calendar', x: 0.214, y: 0.063, w: 0.578, h: 0.026, say: 'yours_2', tap: false },
-    { shot: 'help', x: 0.053, y: 0.159, w: 0.893, h: 0.061, say: 'yours_3', tap: true },
+    { shot: 'help', x: 0.053, y: 0.204, w: 0.893, h: 0.061, say: 'yours_3', tap: true },
   ],
 } as const

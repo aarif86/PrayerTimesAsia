@@ -4,6 +4,8 @@ package com.prayertimesasia.core
 
 internal object GuideWordsData {
     val cards: List<String> = listOf("prayer", "buttons", "tracker", "looks", "alerts", "qibla", "masjid", "travel", "trips", "falak", "print", "yours")
+    val tour: List<String> = listOf("prayer", "alerts", "qibla", "looks")
+    val more: List<String> = listOf("masjid", "tracker", "travel", "trips", "falak", "print", "yours")
 
     val data: Map<RamadanContent.Lang, Map<String, String>> = mapOf(
         RamadanContent.Lang.EN to mapOf(
@@ -78,7 +80,7 @@ internal object GuideWordsData {
             "prayer_4" to "Tap Show more for Duha and the night",
             "prayer_5" to "Here they are. Tap Show less to tidy up",
             "btn_menu" to "Tap the alarm clock for Alerts and alarms",
-            "alerts_4" to "Pick Off, Notify or Alarm for each prayer",
+            "alerts_4" to "Choose how each prayer reminds you",
             "alerts_5" to "Ask for a reminder earlier, and a Fajr wake up alarm",
             "travel_5" to "Tap Location",
             "falak_3" to "It can show the time now, too",
@@ -93,6 +95,16 @@ internal object GuideWordsData {
             "trips_body" to "With Musafir mode on, My journeys keeps your trips. Tap Plan my flight prayers, pick where you land and your flight times, and see each prayer before you fly, in the air and after you land. It shows the Qibla on the plane too.",
             "trips_2" to "Tap Plan my flight prayers",
             "trips_3" to "Pick where you land and your flight times",
+            "done_title" to "You are all set",
+            "done_body" to "Want to see more? Tap any of these. You can find them again in Settings, under Help.",
+            "masjid_short" to "Find the nearest and get directions",
+            "tracker_short" to "Tick your prayers and keep your streak",
+            "travel_short" to "Shorten and join prayers on a trip",
+            "trips_short" to "Plan each prayer before you fly",
+            "falak_short" to "Read the time from a shadow",
+            "print_short" to "Free timetables for home or your masjid",
+            "yours_short" to "Tap the date for Ramadan and Eid",
+            "close" to "Close",
         ),
         RamadanContent.Lang.MS to mapOf(
             "hello" to "Assalamualaikum. Mari lihat sepintas lalu.",
@@ -166,7 +178,7 @@ internal object GuideWordsData {
             "prayer_4" to "Ketik Lihat lagi untuk Duha dan waktu malam",
             "prayer_5" to "Inilah dia. Ketik Lihat sedikit untuk meringkaskan",
             "btn_menu" to "Ketik jam penggera untuk Makluman dan penggera",
-            "alerts_4" to "Pilih Mati, Makluman atau Penggera bagi setiap solat",
+            "alerts_4" to "Pilih cara setiap solat mengingatkan anda",
             "alerts_5" to "Minta peringatan lebih awal, dan penggera bangun Subuh",
             "travel_5" to "Ketik Lokasi",
             "falak_3" to "Ia juga boleh menunjukkan waktu sekarang",
@@ -181,6 +193,16 @@ internal object GuideWordsData {
             "trips_body" to "Apabila Mod musafir dihidupkan, Perjalanan saya menyimpan perjalanan anda. Ketik Rancang solat penerbangan saya, pilih tempat anda mendarat dan waktu penerbangan anda, dan lihat setiap solat sebelum berlepas, di udara dan selepas mendarat. Ia juga menunjukkan Kiblat di dalam pesawat.",
             "trips_2" to "Ketik Rancang solat penerbangan saya",
             "trips_3" to "Pilih tempat anda mendarat dan waktu penerbangan anda",
+            "done_title" to "Anda sudah bersedia",
+            "done_body" to "Mahu lihat lagi? Ketik mana-mana di bawah. Anda boleh membukanya semula di Tetapan, di bawah Bantuan.",
+            "masjid_short" to "Cari yang terdekat dan dapatkan arah",
+            "tracker_short" to "Tandakan solat anda dan kekalkan rentetan",
+            "travel_short" to "Jamak dan qasar solat semasa musafir",
+            "trips_short" to "Rancang setiap solat sebelum terbang",
+            "falak_short" to "Baca waktu daripada bayang",
+            "print_short" to "Jadual waktu percuma untuk rumah atau masjid anda",
+            "yours_short" to "Ketik tarikh untuk Ramadan dan Hari Raya",
+            "close" to "Tutup",
         ),
         RamadanContent.Lang.ID to mapOf(
             "hello" to "Assalamualaikum. Mari lihat sekilas.",
@@ -254,7 +276,7 @@ internal object GuideWordsData {
             "prayer_4" to "Ketuk Lihat lainnya untuk Duha dan waktu malam",
             "prayer_5" to "Inilah dia. Ketuk Lihat lebih sedikit untuk meringkas",
             "btn_menu" to "Ketuk jam alarm untuk Pemberitahuan dan alarm",
-            "alerts_4" to "Pilih Nonaktif, Beri tahu atau Alarm untuk tiap salat",
+            "alerts_4" to "Pilih cara tiap salat mengingatkan Anda",
             "alerts_5" to "Minta pengingat lebih awal, dan alarm bangun Subuh",
             "travel_5" to "Ketuk Lokasi",
             "falak_3" to "Waktu sekarang juga bisa ditampilkan",
@@ -269,6 +291,16 @@ internal object GuideWordsData {
             "trips_body" to "Saat Mode musafir menyala, Perjalanan saya menyimpan perjalanan Anda. Ketuk Rencanakan salat penerbangan saya, pilih tempat Anda mendarat dan jam penerbangan Anda, lalu lihat setiap salat sebelum berangkat, di udara dan setelah mendarat. Kiblat di pesawat juga ditampilkan.",
             "trips_2" to "Ketuk Rencanakan salat penerbangan saya",
             "trips_3" to "Pilih tempat Anda mendarat dan jam penerbangan Anda",
+            "done_title" to "Anda sudah siap",
+            "done_body" to "Mau lihat lagi? Ketuk salah satu di bawah. Anda dapat membukanya lagi di Pengaturan, di bagian Bantuan.",
+            "masjid_short" to "Temukan yang terdekat dan dapatkan arah",
+            "tracker_short" to "Centang salat Anda dan jaga rentetan",
+            "travel_short" to "Jamak dan qasar salat saat bepergian",
+            "trips_short" to "Rencanakan tiap salat sebelum terbang",
+            "falak_short" to "Baca waktu dari bayangan",
+            "print_short" to "Jadwal gratis untuk rumah atau masjid Anda",
+            "yours_short" to "Ketuk tanggal untuk Ramadan dan Idulfitri",
+            "close" to "Tutup",
         ),
     )
 
@@ -279,7 +311,7 @@ internal object GuideWordsData {
             GuideStep("home_next", 0.822f, 0.326f, 0.112f, 0.052f, "prayer_2", true),
             GuideStep("tomorrow", 0.168f, 0.328f, 0.654f, 0.049f, "prayer_3", false),
             GuideStep("more", 0.053f, 0.731f, 0.893f, 0.052f, "prayer_4", true),
-            GuideStep("more_open", 0.053f, 0.663f, 0.893f, 0.052f, "prayer_5", false),
+            GuideStep("more_open", 0.053f, 0.615f, 0.893f, 0.052f, "prayer_5", false),
         ),
         "buttons" to listOf(
             GuideStep("btn_alarm", 0.705f, 0.023f, 0.112f, 0.052f, "btn_menu", true),
@@ -292,31 +324,31 @@ internal object GuideWordsData {
         ),
         "looks" to listOf(
             GuideStep("settings_tab", 0.771f, 0.921f, 0.181f, 0.063f, "looks_1", true),
-            GuideStep("settings_looks", 0.051f, 0.104f, 0.898f, 0.3f, "looks_2", true),
-            GuideStep("look_gold", 0.613f, 0.155f, 0.336f, 0.246f, "looks_3", false),
-            GuideStep("look_dark", 0.043f, 0.155f, 0.336f, 0.246f, "looks_4", false),
+            GuideStep("settings_looks", 0.051f, 0.209f, 0.898f, 0.3f, "looks_2", true),
+            GuideStep("look_gold", 0.613f, 0.261f, 0.336f, 0.246f, "looks_3", false),
+            GuideStep("look_dark", 0.043f, 0.261f, 0.336f, 0.246f, "looks_4", false),
         ),
         "alerts" to listOf(
             GuideStep("btn_alarm", 0.705f, 0.023f, 0.112f, 0.052f, "alerts_1", true),
-            GuideStep("alarm_all", 0.053f, 0.535f, 0.893f, 0.072f, "alerts_2", false),
-            GuideStep("alarm_test", 0.094f, 0.398f, 0.343f, 0.052f, "alerts_3", false),
-            GuideStep("alarm_each", 0.053f, 0.606f, 0.893f, 0.137f, "alerts_4", false),
-            GuideStep("alarm_early", 0.053f, 0.478f, 0.893f, 0.073f, "alerts_5", false),
+            GuideStep("alarm_all", 0.053f, 0.23f, 0.893f, 0.072f, "alerts_2", false),
+            GuideStep("alarm_test", 0.094f, 0.316f, 0.343f, 0.052f, "alerts_3", false),
+            GuideStep("alarm_each", 0.053f, 0.302f, 0.893f, 0.123f, "alerts_4", false),
+            GuideStep("alarm_early", 0.053f, 0.34f, 0.893f, 0.093f, "alerts_5", false),
         ),
         "qibla" to listOf(
             GuideStep("qibla_tab", 0.229f, 0.921f, 0.181f, 0.063f, "qibla_1", true),
-            GuideStep("qibla", 0.067f, 0.129f, 0.865f, 0.399f, "qibla_2", false),
+            GuideStep("qibla", 0.067f, 0.174f, 0.865f, 0.399f, "qibla_2", false),
         ),
         "masjid" to listOf(
             GuideStep("masjid_tab", 0.59f, 0.921f, 0.181f, 0.063f, "masjid_1", true),
-            GuideStep("masjid", 0.089f, 0.716f, 0.822f, 0.076f, "masjid_2", false),
+            GuideStep("masjid", 0.089f, 0.737f, 0.822f, 0.076f, "masjid_2", false),
         ),
         "travel" to listOf(
             GuideStep("settings_tab", 0.771f, 0.921f, 0.181f, 0.063f, "travel_1", true),
-            GuideStep("travel_row", 0.053f, 0.314f, 0.893f, 0.061f, "travel_5", true),
-            GuideStep("musafir_switch", 0.053f, 0.318f, 0.893f, 0.091f, "travel_2", true),
+            GuideStep("travel_row", 0.053f, 0.776f, 0.893f, 0.061f, "travel_5", true),
+            GuideStep("musafir_switch", 0.053f, 0.363f, 0.893f, 0.091f, "travel_2", true),
             GuideStep("musafir_line", 0.051f, 0.475f, 0.796f, 0.051f, "travel_3", true),
-            GuideStep("journey", 0.196f, 0.134f, 0.71f, 0.067f, "travel_4", false),
+            GuideStep("journey", 0.196f, 0.185f, 0.71f, 0.067f, "travel_4", false),
         ),
         "trips" to listOf(
             GuideStep("musafir_line", 0.051f, 0.475f, 0.796f, 0.051f, "travel_3", true),
@@ -325,18 +357,18 @@ internal object GuideWordsData {
         ),
         "falak" to listOf(
             GuideStep("falak_tab", 0.41f, 0.921f, 0.181f, 0.063f, "falak_1", true),
-            GuideStep("falak", 0.053f, 0.189f, 0.893f, 0.204f, "falak_2", false),
-            GuideStep("falak_now", 0.503f, 0.13f, 0.218f, 0.042f, "falak_3", false),
+            GuideStep("falak", 0.053f, 0.234f, 0.893f, 0.204f, "falak_2", false),
+            GuideStep("falak_now", 0.503f, 0.174f, 0.218f, 0.042f, "falak_3", false),
         ),
         "print" to listOf(
             GuideStep("settings_tab", 0.771f, 0.921f, 0.181f, 0.063f, "travel_1", true),
             GuideStep("print_row", 0.053f, 0.698f, 0.893f, 0.093f, "print_2", true),
-            GuideStep("print_page", 0.041f, 0.185f, 0.919f, 0.371f, "print_3", false),
+            GuideStep("print_page", 0.041f, 0.185f, 0.919f, 0.37f, "print_3", false),
         ),
         "yours" to listOf(
             GuideStep("date", 0.168f, 0.327f, 0.654f, 0.051f, "yours_1", true),
             GuideStep("calendar", 0.214f, 0.063f, 0.578f, 0.026f, "yours_2", false),
-            GuideStep("help", 0.053f, 0.159f, 0.893f, 0.061f, "yours_3", true),
+            GuideStep("help", 0.053f, 0.204f, 0.893f, 0.061f, "yours_3", true),
         ),
     )
 }
