@@ -26,6 +26,8 @@ import com.prayertimesasia.core.Rugs
 import com.prayertimesasia.core.Sunnah
 import com.prayertimesasia.core.nextAlertChoice
 import com.prayertimesasia.core.withAlertChoice
+import com.prayertimesasia.core.withAlertOf
+import com.prayertimesasia.core.alertMode
 import com.prayertimesasia.core.withAlertMode
 import com.prayertimesasia.core.withFridayMode
 import com.prayertimesasia.core.PrayerDay
@@ -518,7 +520,8 @@ class AppState(
             log = log - oldest
             madeLog = madeLog - oldest
         }
-        p.copy(prayedLog = log, madeUpLog = madeLog, rugArchived = archived)
+        // The first tick shows the person has found it, so the tick tip on the Prayer screen never comes back.
+        p.copy(prayedLog = log, madeUpLog = madeLog, rugArchived = archived, tickTipSeen = p.tickTipSeen || !remove)
     }
 
     /** Tick or untick a sunnah. Only used while the tracker is on. Kept apart from the five so streaks and the Ramadan count never see it. */
@@ -792,6 +795,27 @@ class AppState(
 
     /** The bell on the Prayer screen: Off, then Notify, then Alarm. */
     fun cycleAlert(prayer: Prayer) = setAlertChoice(prayer, prefs.nextAlertChoice(prayer, com.prayertimesasia.app.alarms.Azan.isAvailable(context)))
+
+    /** What a bell tap on the Prayer screen just set, and the settings from before it for Undo. */
+    class BellNote(val prayer: Prayer, val choice: com.prayertimesasia.core.AlertChoice, val before: Preferences)
+
+    /** The short note at the bottom of the Prayer screen after a bell tap. Lives in memory only. */
+    var bellNote by mutableStateOf<BellNote?>(null)
+
+    /** A bell tap on a prayer row: the next choice, as [cycleAlert], and a note that says what it did. */
+    fun bellTap(prayer: Prayer) {
+        val before = prefs
+        val next = before.nextAlertChoice(prayer, com.prayertimesasia.app.alarms.Azan.isAvailable(context))
+        bellNote = BellNote(prayer, next, before)
+        setAlertChoice(prayer, next)
+    }
+
+    /** Undo on the bell note: that prayer's alert exactly as it was before the tap, planned again like any change. */
+    fun undoBell(note: BellNote) {
+        bellNote = null
+        if (prefs.withAlertOf(note.before, note.prayer).alertMode(note.prayer) == com.prayertimesasia.core.AlertMode.OFF) stopRinging()
+        update { it.withAlertOf(note.before, note.prayer) }
+    }
 
     /** Off, Notify or Alarm for Leave for Jumaat. */
     fun setFridayMode(mode: com.prayertimesasia.core.AlertMode) {

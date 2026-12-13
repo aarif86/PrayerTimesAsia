@@ -2538,4 +2538,5 @@
     <string name="verify_kindHeard" formatted="false">Duyulan ezan</string>
     <string name="alerts_tahajjudRow" formatted="false">Teheccüd alarmı</string>
     <string name="alerts_tahajjudRowSub" formatted="false">{fajr} öncesi nafile gece namazı için uyandırır.</string>
+    <string name="today_tickTipShort" formatted="false">{name} kıldınız mı? İşaretlemek için dokunun.</string>
 </resources>

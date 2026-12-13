@@ -1095,10 +1095,34 @@ struct FunRemindersPage: View {
 
     var body: some View {
         @Bindable var model = model
+        let sample = FunSample(model)
         Form {
             Section {
+                FunBanner(name: sample.name, line: sample.alertLine(model.prefs.funReminders, model))
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            } header: {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(W("settings.funLead"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .textCase(nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(W("settings.funNext"))
+                }
+            }
+            Section {
                 Picker(W("settings.funReminders"), selection: $model.prefs.funReminders) {
-                    ForEach(FunMode.allCases) { mode in Text(funModeName(mode)).tag(mode) }
+                    ForEach(FunMode.allCases) { mode in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(funModeName(mode))
+                            Text(sample.rowLine(mode, model))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .tag(mode)
+                    }
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
@@ -1107,6 +1131,90 @@ struct FunRemindersPage: View {
             }
         }
         .settingsPage(W("settings.funReminders"))
+    }
+}
+
+/// The prayer the Fun reminders page shows lines for: the next of today's five still to come, or Asar
+/// when all five have passed, with the same date facts the real alert uses (AppModel scheduleNotifications).
+private struct FunSample {
+    let prayer: Prayer
+    let name: String
+    let friday: Bool
+    let ramadanDay: Bool
+    let ramadan: Bool
+    let hijriDay: Int
+    let year: Int, month: Int, day: Int
+
+    @MainActor init(_ model: AppModel, now: Date = .now) {
+        let today = model.day(containing: now)
+        let shown = today.flatMap { d in Prayer.obligatory.first { d.time($0) > now } } ?? .asr
+        let time = today?.time(shown) ?? now
+        let isFriday = model.isFriday(time)
+        prayer = shown
+        friday = isFriday
+        name = shown.name(model.naming, isFriday: isFriday)
+        ramadanDay = model.isRamadanDay(time)
+        ramadan = model.isRamadanConfirmed(time)
+        hijriDay = model.hijri(of: time).day
+        if let today {
+            year = today.year; month = today.month; day = today.day
+        } else {
+            var cal = Calendar(identifier: .gregorian)
+            cal.timeZone = model.timeZone
+            let c = cal.dateComponents([.year, .month, .day], from: now)
+            year = c.year ?? 2026; month = c.month ?? 1; day = c.day ?? 1
+        }
+    }
+
+    private func fun(_ mode: FunMode, _ lang: RamadanContent.Lang, ramadan: Bool, friday: Bool) -> String? {
+        FunLines.line(mode, lang: lang, prayer: prayer, friday: friday, ramadan: ramadan, hijriDay: hijriDay,
+                      year: year, month: month, day: day, name: name)
+    }
+
+    @MainActor private func plain(_ model: AppModel) -> String {
+        AlertLines.line(model.appLang, prayer: prayer, friday: friday, year: year, month: month, day: day, name: name)
+    }
+
+    /// The body of the next alert for this style, built the way the real alert builds it.
+    @MainActor func alertLine(_ mode: FunMode, _ model: AppModel) -> String {
+        if prayer == .maghrib && ramadanDay {
+            return (mode != .surprise || !ramadan ? nil : fun(mode, model.appLang, ramadan: true, friday: false)) ?? W("notify.breakFast")
+        }
+        return fun(mode, model.appLang, ramadan: ramadan, friday: friday) ?? plain(model)
+    }
+
+    /// One sample line under each style. The theme lines are English only for now, so they show in English
+    /// whatever the app language (the footer says so).
+    @MainActor func rowLine(_ mode: FunMode, _ model: AppModel) -> String {
+        switch mode {
+        case .surprise: return W("settings.funSurpriseSample")
+        case .plain: return plain(model)
+        default: return fun(mode, .en, ramadan: ramadan, friday: friday) ?? plain(model)
+        }
+    }
+}
+
+/// The next alert, drawn like a notification on the Lock Screen: the app's icon, the prayer, the line.
+private struct FunBanner: View {
+    let name: String
+    let line: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image("AppIconImage")
+                .resizable()
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.subheadline.weight(.semibold))
+                Text(line).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }
 

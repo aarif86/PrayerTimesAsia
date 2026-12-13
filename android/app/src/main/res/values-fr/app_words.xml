@@ -2538,4 +2538,5 @@
     <string name="verify_kindHeard" formatted="false">Adhan entendu</string>
     <string name="alerts_tahajjudRow" formatted="false">Réveil du tahajjud</string>
     <string name="alerts_tahajjudRowSub" formatted="false">Vous réveille pour la prière de nuit facultative avant {fajr}.</string>
+    <string name="today_tickTipShort" formatted="false">Vous avez prié {name} ? Touchez pour la cocher.</string>
 </resources>

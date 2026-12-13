@@ -121,6 +121,9 @@ import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.FunMode
+import com.prayertimesasia.core.FunLines
+import com.prayertimesasia.core.AlertLines
+import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.JakimZones
 import com.prayertimesasia.core.Nudge
 import com.prayertimesasia.core.NamingStyle
@@ -689,7 +692,7 @@ private fun LookPage(state: AppState) {
 
 /** "See it" under a switch, or "Hide" when its preview is open. */
 @Composable
-private fun SeeItRow(isOpen: Boolean, onClick: () -> Unit) {
+internal fun SeeItRow(isOpen: Boolean, onClick: () -> Unit) {
     val accent = if (LocalLookForm.current) LocalLook.current.c.accentText else Palette.sunArc
     Text(
         tr(if (isOpen) R.string.settings_hidePreview else R.string.settings_seeIt),
@@ -699,7 +702,7 @@ private fun SeeItRow(isOpen: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun PreviewBox(content: @Composable ColumnScope.() -> Unit) {
+internal fun PreviewBox(content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp).clip(RoundedCornerShape(14.dp))
             .background(fg().copy(alpha = 0.05f)).padding(14.dp),
@@ -870,12 +873,76 @@ internal fun funLabel(mode: FunMode): String = tr(when (mode) {
     FunMode.ARABIC -> R.string.settings_funArabic
 })
 
+/**
+ * Fun reminders: a plain line on what they change, the next alert drawn as it will arrive, and
+ * every style with a real line of its own for that same prayer. Tap a style to pick it.
+ */
 @Composable
 internal fun FunPage(state: AppState) {
     val p = state.prefs
+    val r = state.resolver
+    val today = r.day(state.now)
+    Text(tr(R.string.settings_funLead), fontSize = subText(), color = fg2(),
+        modifier = Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 14.dp))
+    if (today == null) {
+        Section(null, tr(R.string.settings_funFoot)) {
+            PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
+                FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
+        }
+        return
+    }
+    // The next of the five prayers today, or Asar once they have all passed.
+    val prayer = Prayer.obligatory.firstOrNull { today.time(it) > state.now } ?: Prayer.ASR
+    val time = today.time(prayer)
+    val name = r.prayerName(prayer, time)
+    val friday = r.isFriday(time)
+    // The same lines the real alert uses (AlarmScheduler): the fun line, or the plain one.
+    fun funLine(mode: FunMode, lang: RamadanContent.Lang): String? = FunLines.line(mode, lang, prayer, friday,
+        r.isRamadanConfirmed(time), r.hijriOf(time).day, today.year, today.month, today.day, name)
+    val plain = AlertLines.line(r.appLang, prayer, friday, today.year, today.month, today.day, name)
+    Section(tr(R.string.settings_funNext)) {
+        FunBanner(name, funLine(p.funReminders, r.appLang) ?: plain)
+    }
+    val surprise = tr(R.string.settings_funSurpriseSample)
     Section(null, tr(R.string.settings_funFoot)) {
-        PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
-            FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
+        FunMode.entries.forEach { m ->
+            // The fun lines are English only by design, so each theme shows its English line (the footer says so).
+            val sample = when (m) {
+                FunMode.SURPRISE -> surprise
+                FunMode.PLAIN -> plain
+                else -> funLine(m, RamadanContent.Lang.EN) ?: plain
+            }
+            FunStyleRow(funLabel(m), sample, p.funReminders == m) { state.update { it.copy(funReminders = m) } }
+        }
+    }
+}
+
+/** The next alert as a notification banner: the app's icon, the prayer's name in bold, and the line. */
+@Composable
+private fun FunBanner(name: String, line: String) {
+    Row(
+        Modifier.fillMaxWidth().padding(12.dp).clip(RoundedCornerShape(16.dp)).background(fg().copy(alpha = 0.06f))
+            .padding(12.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Image(painterResource(R.drawable.app_icon_card), null, Modifier.size(24.dp).clip(RoundedCornerShape(6.dp)))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, fontSize = subText(), fontWeight = FontWeight.Bold, color = fg())
+            Text(line, fontSize = subText(), color = fg())
+        }
+    }
+}
+
+/** One style: its name, a sample line under it, and a check mark when it is the one picked. */
+@Composable
+private fun FunStyleRow(label: String, sample: String, picked: Boolean, onClick: () -> Unit) {
+    val accent = if (LocalLookForm.current) LocalLook.current.c.accentText else Palette.sunArc
+    RowShell(onClick, modifier = Modifier.semantics(mergeDescendants = true) { role = Role.RadioButton; selected = picked }) {
+        Column(Modifier.weight(1f)) {
+            Text(label, fontSize = rowText(), color = fg())
+            Text(sample, fontSize = subText(), color = fg2(), modifier = Modifier.padding(top = 2.dp))
+        }
+        Icon(LineIcons.of("check"), null, Modifier.size(20.dp), tint = if (picked) accent else Color.Transparent)
     }
 }
 
@@ -1122,7 +1189,7 @@ private fun RowShell(onClick: (() -> Unit)?, description: String? = null, modifi
 fun ValueRow(label: String, value: String, onClick: (() -> Unit)? = null) = ValueRow(label, value, onClick, chevron = false)
 
 @Composable
-private fun ValueRow(label: String, value: String, onClick: (() -> Unit)?, chevron: Boolean) = RowShell(onClick) {
+internal fun ValueRow(label: String, value: String, onClick: (() -> Unit)?, chevron: Boolean) = RowShell(onClick) {
     Text(label, fontSize = rowText(), color = fg(), modifier = Modifier.weight(1f))
     Text(value, fontSize = valueText(), color = fg2(), maxLines = 2, textAlign = TextAlign.End, modifier = Modifier.widthIn(max = 200.dp))
     if (chevron) Icon(LineIcons.of("chevron-right"), null, Modifier.size(16.dp), tint = fg3())

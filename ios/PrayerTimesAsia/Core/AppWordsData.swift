@@ -2539,6 +2539,7 @@ extension AppWords {
         "verify.kindHeard": "Azan heard",
         "alerts.tahajjudRow": "Tahajjud alarm",
         "alerts.tahajjudRowSub": "Wakes you for the optional night prayer before {fajr}.",
+        "today.tickTipShort": "Prayed {name}? Tap it to tick it off.",
     ]
 
     static let msLines: [String: String] = [
@@ -5079,6 +5080,7 @@ extension AppWords {
         "verify.kindHeard": "Azan didengar",
         "alerts.tahajjudRow": "Penggera tahajjud",
         "alerts.tahajjudRowSub": "Mengejutkan anda untuk solat malam sunat sebelum {fajr}.",
+        "today.tickTipShort": "Sudah solat {name}? Ketik untuk tandakan.",
     ]
 
     static let idLines: [String: String] = [
@@ -7619,6 +7621,7 @@ extension AppWords {
         "verify.kindHeard": "Azan terdengar",
         "alerts.tahajjudRow": "Alarm tahajud",
         "alerts.tahajjudRowSub": "Membangunkan Anda untuk salat malam sunah sebelum {fajr}.",
+        "today.tickTipShort": "Sudah salat {name}? Ketuk untuk mencentang.",
     ]
 
     static let arLines: [String: String] = [
@@ -10159,6 +10162,7 @@ extension AppWords {
         "verify.kindHeard": "أذان سمعته",
         "alerts.tahajjudRow": "منبه التهجد",
         "alerts.tahajjudRowSub": "يوقظك لصلاة الليل النافلة قبل {fajr}.",
+        "today.tickTipShort": "صليت {name}؟ اضغط عليها لتعليمها.",
     ]
 
     static let urLines: [String: String] = [
@@ -12699,6 +12703,7 @@ extension AppWords {
         "verify.kindHeard": "سنی گئی اذان",
         "alerts.tahajjudRow": "تہجد کا الارم",
         "alerts.tahajjudRowSub": "{fajr} سے پہلے نفل رات کی نماز کے لیے جگاتا ہے۔",
+        "today.tickTipShort": "{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔",
     ]
 
     static let bnLines: [String: String] = [
@@ -15239,6 +15244,7 @@ extension AppWords {
         "verify.kindHeard": "শোনা আজান",
         "alerts.tahajjudRow": "তাহাজ্জুদের অ্যালার্ম",
         "alerts.tahajjudRowSub": "{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।",
+        "today.tickTipShort": "{name} পড়েছেন? টিক দিতে চাপুন।",
     ]
 
     static let trLines: [String: String] = [
@@ -17779,6 +17785,7 @@ extension AppWords {
         "verify.kindHeard": "Duyulan ezan",
         "alerts.tahajjudRow": "Teheccüd alarmı",
         "alerts.tahajjudRowSub": "{fajr} öncesi nafile gece namazı için uyandırır.",
+        "today.tickTipShort": "{name} kıldınız mı? İşaretlemek için dokunun.",
     ]
 
     static let frLines: [String: String] = [
@@ -20319,5 +20326,6 @@ extension AppWords {
         "verify.kindHeard": "Adhan entendu",
         "alerts.tahajjudRow": "Réveil du tahajjud",
         "alerts.tahajjudRowSub": "Vous réveille pour la prière de nuit facultative avant {fajr}.",
+        "today.tickTipShort": "Vous avez prié {name} ? Touchez pour la cocher.",
     ]
 }

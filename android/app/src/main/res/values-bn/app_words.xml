@@ -2538,4 +2538,5 @@
     <string name="verify_kindHeard" formatted="false">শোনা আজান</string>
     <string name="alerts_tahajjudRow" formatted="false">তাহাজ্জুদের অ্যালার্ম</string>
     <string name="alerts_tahajjudRowSub" formatted="false">{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।</string>
+    <string name="today_tickTipShort" formatted="false">{name} পড়েছেন? টিক দিতে চাপুন।</string>
 </resources>

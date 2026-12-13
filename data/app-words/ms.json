@@ -2535,5 +2535,6 @@
   "verify.kindMethod": "Kaedah",
   "verify.kindHeard": "Azan didengar",
   "alerts.tahajjudRow": "Penggera tahajjud",
-  "alerts.tahajjudRowSub": "Mengejutkan anda untuk solat malam sunat sebelum {fajr}."
+  "alerts.tahajjudRowSub": "Mengejutkan anda untuk solat malam sunat sebelum {fajr}.",
+  "today.tickTipShort": "Sudah solat {name}? Ketik untuk tandakan."
 }

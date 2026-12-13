@@ -10,6 +10,17 @@ class AlertModeTest {
     /** Someone who has not turned alerts on (before the new-install default). */
     private val OLD = Preferences(notificationsEnabled = false)
 
+    @Test fun bellUndoPutsThePrayerBackExactly() {
+        // Azan off for the app, Asar on Notification: a tap to Azan, then Undo.
+        val start = Preferences(azanSound = false, wakeUp = WakeUpTiming.FAJR_MINUS_30)
+        val tapped = start.withAlertChoice(AlertChoice.AZAN, Prayer.ASR)
+        assertEquals(start, tapped.withAlertOf(start, Prayer.ASR))
+        // An alarm and its timing come back, and Subuh's tahajjud alarm too.
+        val alarm = start.withAlarm(Prayer.ASR, PrayerAlarmTiming.PLUS_15)
+        assertEquals(alarm, alarm.withAlertChoice(AlertChoice.OFF, Prayer.ASR).withAlertOf(alarm, Prayer.ASR))
+        assertEquals(start, start.withAlertChoice(AlertChoice.OFF, Prayer.FAJR).withAlertOf(start, Prayer.FAJR))
+    }
+
     @Test fun newInstallIsNotifyForFivePrayersAndOffForSunrise() {
         val p = Preferences()
         Prayer.obligatory.forEach { assertEquals(AlertMode.NOTIFY, p.alertMode(it)) }

@@ -2535,5 +2535,6 @@
   "verify.kindMethod": "Metode",
   "verify.kindHeard": "Azan terdengar",
   "alerts.tahajjudRow": "Alarm tahajud",
-  "alerts.tahajjudRowSub": "Membangunkan Anda untuk salat malam sunah sebelum {fajr}."
+  "alerts.tahajjudRowSub": "Membangunkan Anda untuk salat malam sunah sebelum {fajr}.",
+  "today.tickTipShort": "Sudah salat {name}? Ketuk untuk mencentang."
 }

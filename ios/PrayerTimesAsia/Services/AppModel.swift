@@ -646,6 +646,8 @@ final class AppModel {
 
     private func store(_ set: Set<Prayer>, _ madeUp: Set<Prayer>, _ key: String) {
         prefs.prayedLog[key] = set.isEmpty ? nil : set
+        // The first tick: the tick tip on the Prayer screen has done its job and never comes back.
+        if !set.isEmpty && !prefs.tickTipSeen { prefs.tickTipSeen = true }
         let kept = madeUp.intersection(set)
         prefs.madeUpLog[key] = kept.isEmpty ? nil : kept
         // Keep about a year of history. The threads of the day that drops off stay woven in the rug.

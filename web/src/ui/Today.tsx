@@ -11,7 +11,7 @@ import { stopAlarm } from '../services/alarmSound'
 import type { PrayerDay } from '../core/engine'
 import { parameterSummary } from '../core/methods'
 import { isInAsia, placeProfile } from '../core/place'
-import { isObligatory, lead, openPrayer, PRAYERS, type Prayer } from '../core/prayer'
+import { isObligatory, lead, OBLIGATORY, openPrayer, PRAYERS, type Prayer } from '../core/prayer'
 import { LONG_DAYS_WORDS } from '../core/longDays'
 import { flag } from '../core/regions'
 import { noonDaysAfter } from '../core/tz'
@@ -19,7 +19,7 @@ import { nudgeAt } from '../core/window'
 import { alertSupport, permission, requestPermission } from '../services/notifications'
 import { readString, writeString } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
-import { cycleAlert, ModeIcon, modeWord, WakeChip } from './WakeUp'
+import { cycleAlert, keepAlertForUndo, ModeIcon, modeWord, WakeChip } from './WakeUp'
 import { alertChoice, alertMode, allFiveNotify } from '../core/alertMode'
 import { azanAvailable } from '../services/azan'
 import { fmtDate, openSheet, useDayRequests, short, SourceLine, Switch, TimeText } from './common'
@@ -40,15 +40,22 @@ import { jumuahStart } from '../services/notifications'
 type Moment = { prayer: Prayer; time: number } | null
 
 
-/** The new style's name, shown for a moment after switching. */
-function useToast(): [string | null, (s: string) => void] {
-  const [toast, setToast] = useState<string | null>(null)
+/**
+ * A short note on the Prayer screen. A plain one shows for a moment. One with Undo (what the bell
+ * just did) sits at the bottom for about 4 seconds; Undo puts back what was there before.
+ */
+type Toast = { text: string; sub?: string; undo?: () => void }
+
+function useToast(): [Toast | null, (t: Toast | string) => void, () => void] {
+  const [toast, setToast] = useState<Toast | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>()
-  return [toast, (s: string) => {
-    setToast(s)
+  const hide = () => { clearTimeout(timer.current); setToast(null) }
+  return [toast, (t: Toast | string) => {
+    const next = typeof t === 'string' ? { text: t } : t
+    setToast(next)
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setToast(null), 1400)
-  }]
+    timer.current = setTimeout(() => setToast(null), next.undo ? 4000 : 1400)
+  }, hide]
 }
 
 async function turnOnAlerts(only?: Prayer) {
@@ -61,14 +68,19 @@ async function turnOnAlerts(only?: Prayer) {
   })
 }
 
-/** The bell: Off, then Notify, then Alarm. The first time, alerts were never on: start with this prayer only. */
+/**
+ * The bell: Off, then Notify, then Alarm. The first time, alerts were never on: start with this prayer only.
+ * A short note at the bottom says what the tap did, with Undo.
+ */
 function toggleNotify(prayer: Prayer) {
   if (!store.prefs.notificationsEnabled && alertMode(store.prefs, prayer) === 'off' && alertSupport() !== 'supported') { openSheet({ kind: 'alerts-help' }); return }
-  announce(cycleAlert(prayer))
+  const undo = keepAlertForUndo(prayer)
+  const words = cycleAlert(prayer)
+  announce(words)
   // Little surprise: a warm word when the Fajr alert is switched on.
-  if (prayer === 'fajr' && store.prefs.littleSurprises && alertMode(store.prefs, prayer) !== 'off') {
-    window.dispatchEvent(new CustomEvent('pta-toast', { detail: tr('alerts.fajrSet', { name: store.name(prayer) }) }))
-  }
+  const warm = prayer === 'fajr' && store.prefs.littleSurprises && alertMode(store.prefs, prayer) !== 'off'
+  const toast: Toast = { text: words, sub: warm ? tr('alerts.fajrSet', { name: store.name(prayer) }) : undefined, undo: () => announce(undo()) }
+  window.dispatchEvent(new CustomEvent('pta-toast', { detail: toast }))
 }
 
 /** The bell on Dhuha, the middle of the night and the last third: Off, Notify, Alarm. */
@@ -122,9 +134,9 @@ export function TodayScreen() {
   useDayRequests(setOffset)
   usePullToRecheck()
   const [showMore, setShowMoreState] = useState(() => s.demo ? s.demo.more : readString('today.showMore') === '1')
-  const [toast, showToast] = useToast()
+  const [toast, showToast, hideToast] = useToast()
   useEffect(() => {
-    const on = (e: Event) => showToast(String((e as CustomEvent).detail))
+    const on = (e: Event) => { const d = (e as CustomEvent).detail; showToast(typeof d === 'string' ? d : d as Toast) }
     window.addEventListener('pta-toast', on)
     return () => window.removeEventListener('pta-toast', on)
   }, [])
@@ -155,14 +167,21 @@ export function TodayScreen() {
       {style === 'bands' && <BandsPage c={ctx} />}
       {style === 'simple' && <SimplePage c={ctx} />}
       {style === 'gold' && <GoldPage c={ctx} />}
-      {toast && <div class="toast" role="status">{toast}</div>}
+      {toast && !toast.undo && <div class="toast" role="status">{toast.text}</div>}
+      {/* The bell note: the screen reader already hears it from bell-status, so it is not a live region too. */}
+      {toast?.undo && (
+        <div class="toast toast-undo">
+          <span class="toast-text">{toast.text}{toast.sub && <small>{toast.sub}</small>}</span>
+          <button onClick={() => { const u = toast.undo!; hideToast(); u() }}>{tr('common.undo')}</button>
+        </div>
+      )}
     </div>
   )
 }
 
 interface Ctx {
   now: number; day: PrayerDay; shown: PrayerDay; offset: number; setOffset: (n: number) => void
-  showMore: boolean; setShowMore: (v: boolean) => void; showToast: (s: string) => void
+  showMore: boolean; setShowMore: (v: boolean) => void; showToast: (t: Toast | string) => void
   current: Moment; next: Moment
 }
 
@@ -538,6 +557,26 @@ function PrayerList({ c, fill, slim, footer }: { c: Ctx; fill: boolean; slim?: b
   )
 }
 
+/**
+ * Once ever, on every look: how to tick a prayer. Shows while the tracker is on, nothing has ever been
+ * ticked, and one of today's five has begun without a tick. The first tick or the close ends it for good.
+ * Kept on this device only (tickTipSeen), like the next-prayer line's tip.
+ */
+function TickTip({ c }: { c: Ctx }) {
+  const p = store.prefs
+  if (c.offset !== 0 || !p.trackerEnabled || p.tickTipSeen || Object.keys(p.prayedLog).length > 0) return null
+  if (store.trackerPaused || store.isExcusedKey(store.dayKey(c.now))) return null
+  const passed = OBLIGATORY.filter((x) => c.day.times[x] <= c.now && !store.isPrayed(x, c.day.times[x]))
+  const last = passed[passed.length - 1]
+  if (!last) return null
+  return (
+    <div class="tick-tip" role="note">
+      <span>{tr('today.tickTipShort', { name: store.name(last, c.day.times[last]) })}</span>
+      <button class="x" aria-label={tr('common.close')} onClick={() => store.update((x) => { x.tickTipSeen = true })}><X size={14} strokeWidth={3} /></button>
+    </div>
+  )
+}
+
 /** All five on Notify and the browser lets us show them: only then is it true to say so. */
 function allFiveOn(): boolean {
   return allFiveNotify(store.prefs) && permission() === 'granted'
@@ -711,6 +750,7 @@ function SimplePage({ c }: { c: Ctx }) {
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
+      <TickTip c={c} />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
       <NotePrompt c={c} />
       <Offer c={c} />
@@ -766,6 +806,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
+      <TickTip c={c} />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
       <SourceLine day={c.shown} />
       <NotePrompt c={c} />
@@ -810,6 +851,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={now} />
       <DayNavigator c={c} slim />
+      <TickTip c={c} />
       <PrayerList c={c} fill slim footer={<ShowMoreLink c={c} />} />
       <SourceLine day={c.shown} />
       <NotePrompt c={c} />
@@ -844,6 +886,7 @@ function BandsPage({ c }: { c: Ctx }) {
         <ArrivalCard />
       <CityNotice />
       {c.offset === 0 && <TodayNotes now={c.now} />}
+        <TickTip c={c} />
       </div>
       <div class="bands-date">
         <button aria-label={tr('today.prevDay')} onClick={() => c.setOffset(offset - 1)}><ChevronLeft size={20} strokeWidth={2.6} /></button>

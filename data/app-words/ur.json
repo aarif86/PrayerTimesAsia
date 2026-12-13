@@ -2535,5 +2535,6 @@
   "verify.kindMethod": "طریقہ",
   "verify.kindHeard": "سنی گئی اذان",
   "alerts.tahajjudRow": "تہجد کا الارم",
-  "alerts.tahajjudRowSub": "{fajr} سے پہلے نفل رات کی نماز کے لیے جگاتا ہے۔"
+  "alerts.tahajjudRowSub": "{fajr} سے پہلے نفل رات کی نماز کے لیے جگاتا ہے۔",
+  "today.tickTipShort": "{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔"
 }
