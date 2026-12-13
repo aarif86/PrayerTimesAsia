@@ -2528,5 +2528,6 @@
   "verify.kindMethod": "Méthode",
   "verify.kindHeard": "Adhan entendu",
   "alerts.tahajjudRow": "Réveil du tahajjud",
-  "alerts.tahajjudRowSub": "Vous réveille pour la prière de nuit facultative avant {fajr}."
+  "alerts.tahajjudRowSub": "Vous réveille pour la prière de nuit facultative avant {fajr}.",
+  "today.tickTipShort": "Vous avez prié {name} ? Touchez pour la cocher."
 }

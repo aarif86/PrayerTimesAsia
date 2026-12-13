@@ -2528,5 +2528,6 @@
   "verify.kindMethod": "Method",
   "verify.kindHeard": "Azan heard",
   "alerts.tahajjudRow": "Tahajjud alarm",
-  "alerts.tahajjudRowSub": "Wakes you for the optional night prayer before {fajr}."
+  "alerts.tahajjudRowSub": "Wakes you for the optional night prayer before {fajr}.",
+  "today.tickTipShort": "Prayed {name}? Tap it to tick it off."
 }

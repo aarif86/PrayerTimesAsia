@@ -7,7 +7,7 @@ import { NUDGE_PRAYERS } from '../core/nudge'
 import { sourceAuthority } from '../core/official'
 import type { SourceGrade } from '../core/sources'
 import { store } from '../services/store'
-import { appLocale, methodName, tr } from '../core/appWords'
+import { appLocale, gradeTitle, methodName, tr } from '../core/appWords'
 import { timeKindTitle } from '../core/timeKind'
 
 /** A time with its AM/PM set smaller on the same baseline. Never wraps. */
@@ -187,7 +187,7 @@ export function SourceBadge({ day, compact }: { day: PrayerDay; compact?: boolea
 }
 
 /**
- * The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A".
+ * The plain source line under the prayer list: "Times from JAKIM, 2026 timetable · Grade A, Official".
  * Where the person has matched their masjid it adds which prayers they moved.
  */
 export function sourceLineText(day: PrayerDay): string {
@@ -198,7 +198,7 @@ export function sourceLineText(day: PrayerDay): string {
   const base = kind === 'published' ? tr('source.line.published', { authority, year: day.year })
     : kind === 'masjid' ? tr('source.line.masjid', { authority })
     : tr('source.line.worked', { authority: kind === 'calculated' ? store.method.name : authority })
-  return `${base} · ${tr('source.grade')} ${day.grade}`
+  return `${base} · ${tr('source.gradeWord', { grade: day.grade, name: gradeTitle(day.grade) })}`
 }
 
 /** "Maghrib +2 min, set by you" for each moved prayer, or an empty list. */

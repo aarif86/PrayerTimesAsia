@@ -380,6 +380,8 @@ data class Preferences(
     val showNowPill: Boolean = true,
     /** The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown. */
     val nowLineTipSeen: Boolean = false,
+    /** The one-time tip on the Prayer screen ("Prayed Zohor? Tap it to tick it off.") was closed, or a prayer was ticked. Stays on this phone. */
+    val tickTipSeen: Boolean = false,
     /** Ramadan rug picked to work toward, by Hijri year ("1448" to "ramadan/rawdah-green"). */
     val ramadanPicks: Map<String, String> = emptyMap(),
     /** Ramadan rugs earned, by Hijri year. Kept on this phone like the rest of the tracker. */

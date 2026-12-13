@@ -2528,5 +2528,6 @@
   "verify.kindMethod": "Yöntem",
   "verify.kindHeard": "Duyulan ezan",
   "alerts.tahajjudRow": "Teheccüd alarmı",
-  "alerts.tahajjudRowSub": "{fajr} öncesi nafile gece namazı için uyandırır."
+  "alerts.tahajjudRowSub": "{fajr} öncesi nafile gece namazı için uyandırır.",
+  "today.tickTipShort": "{name} kıldınız mı? İşaretlemek için dokunun."
 }

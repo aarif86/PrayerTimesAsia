@@ -2531,4 +2531,5 @@
     <string name="verify_kindHeard" formatted="false">Azan heard</string>
     <string name="alerts_tahajjudRow" formatted="false">Tahajjud alarm</string>
     <string name="alerts_tahajjudRowSub" formatted="false">Wakes you for the optional night prayer before {fajr}.</string>
+    <string name="today_tickTipShort" formatted="false">Prayed {name}? Tap it to tick it off.</string>
 </resources>

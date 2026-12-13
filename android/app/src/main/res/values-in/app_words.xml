@@ -2531,4 +2531,5 @@
     <string name="verify_kindHeard" formatted="false">Azan terdengar</string>
     <string name="alerts_tahajjudRow" formatted="false">Alarm tahajud</string>
     <string name="alerts_tahajjudRowSub" formatted="false">Membangunkan Anda untuk salat malam sunah sebelum {fajr}.</string>
+    <string name="today_tickTipShort" formatted="false">Sudah salat {name}? Ketuk untuk mencentang.</string>
 </resources>

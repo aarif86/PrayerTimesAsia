@@ -204,6 +204,7 @@ private fun ListPageV12(
                 Prompts(f, hadith = !simple)
                 if (f.state.prefs.musafirEnabled && !f.state.prefs.musafirChipDismissed && f.state.resolver.musafirStatus(f.now)?.isTraveller == true) MusafirChip(f.state)
                 DayNavigatorV12(f, setOffset, openCalendar, col)
+                TickTip(f, col)
             }
             PrayerCard(f, setOffset, col, simpleRow)
             Column(Modifier.onSizeChanged { bottomH = with(density) { it.height.toDp() } },
@@ -700,6 +701,35 @@ private fun PrayerRowV12(
 
 private fun day(f: TodayFrame) = f.shown
 
+/**
+ * One time only, above today's list: "Prayed Zohor? Tap it to tick it off. Hold it for made up." For someone with
+ * the tracker on who has never ticked a prayer, once one of today's five has passed unticked. Gone for good after
+ * the first tick or a tap on its close button (tickTipSeen, kept on this phone only, like the next-prayer line's tip).
+ */
+@Composable
+private fun TickTip(f: TodayFrame, col: PageColors) {
+    val state = f.state
+    val p = state.prefs
+    if (!f.isToday || !p.trackerEnabled || p.trackerPausedSince != null || p.tickTipSeen || p.prayedLog.isNotEmpty()) return
+    val r = state.resolver
+    // The most recent of today's five that has passed and is not ticked.
+    val prayer = Prayer.obligatory.lastOrNull { val t = f.day.time(it); t <= f.now && !r.isPrayed(it, t) } ?: return
+    val close = tr(R.string.common_close)
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(col.accent.copy(alpha = 0.12f)).padding(start = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(tr(R.string.today_tickTip, "name" to r.prayerName(prayer, f.day.time(prayer))), fontFamily = Body,
+            fontSize = if (LocalLook.current.simple) 17.sp else 14.sp, color = col.fg,
+            modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).clickable { state.update { it.copy(tickTipSeen = true) } }
+                .semantics { contentDescription = close; role = Role.Button },
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.x(), null, Modifier.size(18.dp), tint = col.fg2) }
+    }
+}
+
 /** A row that wraps its pieces onto a second line when they don't fit (the web's flex-wrap). */
 @Composable
 private fun FlowLine(content: @Composable androidx.compose.foundation.layout.FlowRowScope.() -> Unit) {
@@ -723,7 +753,7 @@ private fun BellV12(state: AppState, prayer: Prayer, mode: AlertChoice, col: Pag
                 onClickLabel = "Change to ${state.prefs.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = "Open $name in Alerts and alarms",
                 onLongClick = { state.openAlerts(prayer.raw) },
-                onClick = { state.cycleAlert(prayer) },
+                onClick = { state.bellTap(prayer) },
             )
             .semantics { contentDescription = "$name alert"; stateDescription = mode.word; role = Role.Button },
         contentAlignment = Alignment.Center,
@@ -869,6 +899,7 @@ private fun BandsV12(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> 
                     }
                 }
                 Prompts(f)
+                TickTip(f, col)
             }
             // One line date between two hairlines.
             val hair = col.hair
@@ -910,7 +941,8 @@ private fun BandsV12(f: TodayFrame, setOffset: (Int) -> Unit, openPlaces: () -> 
             }
             Column(Modifier.onSizeChanged { footH = with(density) { it.height.toDp() } }.padding(horizontal = 20.dp).padding(top = 4.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    SourceLine(f, col, size = 13.sp, color = col.fg2) { openSanad(f.shown) }
+                    // The line now ends with the grade's word, so it gives way to Show more rather than pushing it off.
+                    SourceLine(f, col, Modifier.weight(1f, fill = false), size = 13.sp, color = col.fg2) { openSanad(f.shown) }
                     Spacer(Modifier.weight(1f))
                     val more = state.prefs.showMore
                     Row(Modifier.heightIn(min = 48.dp).clickable { state.update { it.copy(showMore = !it.showMore) } }.padding(horizontal = 4.dp),
@@ -955,7 +987,7 @@ private fun BandV12(
                 onClickLabel = if (trackable) (if (prayed) "Mark as not prayed" else "Mark as prayed") else if (hideBell) "Open Alerts and alarms" else "Change to ${p.nextAlertChoice(prayer, azanAvailable()).word}",
                 onLongClickLabel = if (trackable) markMadeUp else "Open $name in Alerts and alarms",
                 onLongClick = { if (trackable) state.toggleMadeUp(prayer, time) else state.openAlerts(prayer.raw) },
-                onClick = { if (trackable) state.togglePrayed(prayer, time) else if (hideBell) state.openAlerts() else state.cycleAlert(prayer) },
+                onClick = { if (trackable) state.togglePrayed(prayer, time) else if (hideBell) state.openAlerts() else state.bellTap(prayer) },
             )
             .semantics(mergeDescendants = true) {
                 contentDescription = "$name, ${r.formatted(time)}${if (isCurrent) ", now" else ""}${if (prayed) ", prayed" else ""}, ${mode.word}"

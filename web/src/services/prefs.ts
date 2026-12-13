@@ -113,6 +113,8 @@ export interface Preferences {
   showNowPill: boolean
   /** The one-time tip under that line ("Tap to go back to Prayer. Touch and hold to hide.") was shown. */
   nowLineTipSeen: boolean
+  /** The one-time tip on the Prayer screen ("Prayed Zohor? Tap it to tick it off.") was closed, or a prayer was ticked. */
+  tickTipSeen: boolean
   /** Rug threads from days older than the kept history, so the collection never shrinks. See core/rugs.ts. */
   rugArchived: number
   /** Ramadan rug picked to work toward, by Hijri year: {"1448": "ramadan/rawdah-green"}. */
@@ -280,6 +282,7 @@ export const DEFAULT_PREFS: Preferences = {
   showSunnah: true,
   showNowPill: true,
   nowLineTipSeen: false,
+  tickTipSeen: false,
   rugArchived: 0,
   ramadanPicks: {},
   ramadanEarned: {},

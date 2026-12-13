@@ -12,7 +12,7 @@ import { browserLocales, store, useNow, useStore } from '../services/store'
 import { openSheet, Segmented, SelectItem, Switch, ToggleItem } from './common'
 import { NowLineChip, nowLineWords } from './nowLine'
 import { sunnahFor } from '../core/sunnah'
-import { FunPicker } from './FunReminders'
+import { FunRemindersPage } from './FunReminders'
 import { ourCards } from '../core/communityCards'
 import { MakersCard, PICKS_NAME } from './Makers'
 import { TabJourney } from './icons'
@@ -694,11 +694,7 @@ function TrackerPage() {
 }
 
 function FunPage() {
-  return (
-    <Group foot={tr('settings.funFoot')}>
-      <FunPicker />
-    </Group>
-  )
+  return <FunRemindersPage />
 }
 
 function HadithPage() {

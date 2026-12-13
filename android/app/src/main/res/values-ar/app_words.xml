@@ -2531,4 +2531,5 @@
     <string name="verify_kindHeard" formatted="false">أذان سمعته</string>
     <string name="alerts_tahajjudRow" formatted="false">منبه التهجد</string>
     <string name="alerts_tahajjudRowSub" formatted="false">يوقظك لصلاة الليل النافلة قبل {fajr}.</string>
+    <string name="today_tickTipShort" formatted="false">صليت {name}؟ اضغط عليها لتعليمها.</string>
 </resources>

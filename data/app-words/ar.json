@@ -2528,5 +2528,6 @@
   "verify.kindMethod": "طريقة الحساب",
   "verify.kindHeard": "أذان سمعته",
   "alerts.tahajjudRow": "منبه التهجد",
-  "alerts.tahajjudRowSub": "يوقظك لصلاة الليل النافلة قبل {fajr}."
+  "alerts.tahajjudRowSub": "يوقظك لصلاة الليل النافلة قبل {fajr}.",
+  "today.tickTipShort": "صليت {name}؟ اضغط عليها لتعليمها."
 }

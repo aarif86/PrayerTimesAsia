@@ -2528,5 +2528,6 @@
   "verify.kindMethod": "পদ্ধতি",
   "verify.kindHeard": "শোনা আজান",
   "alerts.tahajjudRow": "তাহাজ্জুদের অ্যালার্ম",
-  "alerts.tahajjudRowSub": "{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।"
+  "alerts.tahajjudRowSub": "{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।",
+  "today.tickTipShort": "{name} পড়েছেন? টিক দিতে চাপুন।"
 }
