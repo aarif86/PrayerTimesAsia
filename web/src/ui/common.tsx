@@ -64,6 +64,7 @@ export type SheetKind =
   | { kind: 'journey' } | { kind: 'niat' } | { kind: 'level' } | { kind: 'ar' } | { kind: 'falak-expert' } | { kind: 'shadow-steps' } | { kind: 'shadow-camera' } | { kind: 'alerts-help' } | { kind: 'credits' } | { kind: 'install' }
   | { kind: 'move-out' } | { kind: 'move-in'; code?: string } | { kind: 'tracker' } | { kind: 'log-prayer'; prayer: Prayer; t: number } | { kind: 'log-catchup' } | { kind: 'tracker-day'; key: string } | { kind: 'sunnah'; prayer: Prayer; t: number } | { kind: 'ramadan' } | { kind: 'wakeup'; prayer?: Prayer | 'friday'; view?: 'check' }
   | { kind: 'guide' } | { kind: 'feedback'; about?: 'kind' | 'idea' | 'time' | 'broke' } | { kind: 'review' } | { kind: 'suggest-room'; near?: Coordinates }
+  | { kind: 'kaaba-start' } | { kind: 'kaaba'; id?: string } | { kind: 'kaaba-list' }
 
 let current: SheetKind | null = null
 const listeners = new Set<() => void>()

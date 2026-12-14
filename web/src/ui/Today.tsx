@@ -36,6 +36,7 @@ import { ShareNudgeCard } from './ShareNudge'
 import { SunnahLine, sunnahShown } from './Sunnah'
 import { blessedNote, tr } from '../core/appWords'
 import { jumuahStart } from '../services/notifications'
+import { KaabaAskCard } from './KaabaJourney'
 
 type Moment = { prayer: Prayer; time: number } | null
 
@@ -747,6 +748,7 @@ function SimplePage({ c }: { c: Ctx }) {
       <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
       <ArrivalCard />
       <CityNotice />
+      <KaabaAskCard />
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
@@ -803,6 +805,7 @@ function CentrePage({ c, gold }: { c: Ctx; gold?: boolean }) {
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
+      <KaabaAskCard />
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={c.now} />
       <DayNavigator c={c} slim />
@@ -848,6 +851,7 @@ function SunPathPage({ c }: { c: Ctx }) {
       <PrayerHadith c={c} />
       <ArrivalCard />
       <CityNotice />
+      <KaabaAskCard />
       {c.offset === 0 && <TodayNotes now={c.now} />}
       <MusafirChip now={now} />
       <DayNavigator c={c} slim />
@@ -885,6 +889,7 @@ function BandsPage({ c }: { c: Ctx }) {
         <ShareNudgeCard now={c.now} offset={c.offset} nextAt={c.next?.time ?? null} />
         <ArrivalCard />
       <CityNotice />
+      <KaabaAskCard />
       {c.offset === 0 && <TodayNotes now={c.now} />}
         <TickTip c={c} />
       </div>

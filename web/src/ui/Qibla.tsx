@@ -5,6 +5,7 @@ import { angleDelta, compassPoint, distanceKm, KAABA, qiblaBearing } from '../co
 import { useCompass } from '../services/sensors'
 import { useStore } from '../services/store'
 import { QiblaMapButton } from './QiblaMap'
+import { KaabaAskCard, KaabaEntry } from './KaabaJourney'
 import { appLocale, tr, trWith } from '../core/appWords'
 
 /** Lights up inside 4°, goes out past 6°, so it doesn't flicker at the edge. */
@@ -141,6 +142,8 @@ export function QiblaScreen() {
       {said}
       {body}
       {lock && <div class="q-lock-line" aria-hidden="true">{tr('qibla.lockedLine')}</div>}
+      <KaabaAskCard />
+      <KaabaEntry />
       <div class="q-card steps">
         <div class="headline" style={{ marginBottom: '12px' }}>{tr('qibla.howTo')}</div>
         {askFirst && (

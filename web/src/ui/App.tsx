@@ -42,6 +42,9 @@ const MasjidLinkSheet = later(() => import('./MyMasjid').then((m) => m.MasjidLin
 const MoveInSheet = later(() => import('./Move').then((m) => m.MoveInSheet))
 const MoveOutSheet = later(() => import('./Move').then((m) => m.MoveOutSheet))
 import { AllSetCard } from './AllSet'
+const KaabaStartSheet = later(() => import('./KaabaJourney').then((m) => m.KaabaStartSheet))
+const KaabaJourneySheet = later(() => import('./KaabaJourney').then((m) => m.KaabaJourneySheet))
+const KaabaListSheet = later(() => import('./KaabaJourney').then((m) => m.KaabaListSheet))
 const Guide = later(() => import('./Guide').then((m) => m.Guide))
 
 /**
@@ -247,6 +250,9 @@ export function App() {
       {sheet?.kind === 'feedback' && <FeedbackSheet about={sheet.about} />}
       {sheet?.kind === 'review' && <ReviewSheet />}
       {sheet?.kind === 'suggest-room' && <SuggestRoomSheet near={sheet.near} />}
+      {sheet?.kind === 'kaaba-start' && <KaabaStartSheet />}
+      {sheet?.kind === 'kaaba' && <KaabaJourneySheet id={sheet.id} />}
+      {sheet?.kind === 'kaaba-list' && <KaabaListSheet />}
       {s.pendingMasjid && !sheet && <MasjidLinkSheet m={s.pendingMasjid} />}
       {sheet?.kind === 'move-out' && <MoveOutSheet />}
       {sheet?.kind === 'move-in' && <MoveInSheet code={sheet.code} />}

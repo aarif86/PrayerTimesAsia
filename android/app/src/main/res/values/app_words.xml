@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">Tahajjud alarm</string>
     <string name="alerts_tahajjudRowSub" formatted="false">Wakes you for the optional night prayer before {fajr}.</string>
     <string name="today_tickTipShort" formatted="false">Prayed {name}? Tap it to tick it off.</string>
+    <string name="kaaba_question" formatted="false">Going for Umrah or Hajj?</string>
+    <string name="kaaba_start" formatted="false">Start my journey</string>
+    <string name="kaaba_title" formatted="false">Journey to the Kaaba</string>
+    <string name="kaaba_toGo" formatted="false">{dist} to go</string>
+    <string name="kaaba_aboutM" formatted="false">about {n} m</string>
+    <string name="kaaba_umrah" formatted="false">Umrah</string>
+    <string name="kaaba_hajj" formatted="false">Hajj</string>
+    <string name="kaaba_visit" formatted="false">Visit</string>
+    <string name="kaaba_startingFrom" formatted="false">Starting from {place}</string>
+    <string name="kaaba_startNow" formatted="false">Start now</string>
+    <string name="kaaba_toTheKaaba" formatted="false">to the Kaaba</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}, day {n}</string>
+    <string name="kaaba_imHere" formatted="false">I\'m here</string>
+    <string name="kaaba_atHaram" formatted="false">I\'m at Masjid al-Haram</string>
+    <string name="kaaba_seeKaaba" formatted="false">I can see the Kaaba</string>
+    <string name="kaaba_markedHere" formatted="false">This stop is marked. Tap I\'m here again in the next city.</string>
+    <string name="kaaba_tipTitle" formatted="false">Tap I\'m here in each new city</string>
+    <string name="kaaba_tipLine" formatted="false">If you forget, the app asks once when you open it somewhere new. Nothing tracks you in the background.</string>
+    <string name="kaaba_haram" formatted="false">Masjid al-Haram</string>
+    <string name="kaaba_kaaba" formatted="false">Kaaba</string>
+    <string name="kaaba_arrived" formatted="false">You\'ve arrived</string>
+    <string name="kaaba_fromPlace" formatted="false">{dist} from {place}</string>
+    <string name="kaaba_statStops" formatted="false">stops</string>
+    <string name="kaaba_statTurned" formatted="false">qibla turned</string>
+    <string name="kaaba_statDays" formatted="false">days on the way</string>
+    <string name="kaaba_shareCard" formatted="false">Share your Journey card</string>
+    <string name="kaaba_undo" formatted="false">Take back the last stop</string>
+    <string name="kaaba_end" formatted="false">End this journey</string>
+    <string name="kaaba_welcome" formatted="false">Welcome to {place}</string>
+    <string name="kaaba_askLine" formatted="false">Mark this stop on your Journey to the Kaaba? {dist} to go.</string>
+    <string name="kaaba_markStop" formatted="false">Mark this stop</string>
+    <string name="kaaba_mine" formatted="false">My journeys to the Kaaba</string>
+    <string name="kaaba_startNew" formatted="false">Start a new journey</string>
+    <string name="kaaba_delete" formatted="false">Delete this journey</string>
+    <string name="kaaba_private" formatted="false">Your journey stays on this device. Nothing is shared unless you share it.</string>
+    <string name="kaaba_underWay" formatted="false">{dist} to go, last marked in {place}</string>
+    <string name="kaaba_globe" formatted="false">Globe with your route to the Kaaba</string>
+    <string name="kaaba_cardFrom" formatted="false">{place} to the Kaaba, {month}</string>
+    <string name="kaaba_honest" formatted="false">Distances are rounded, because a phone\'s location is only good to tens of metres.</string>
 </resources>

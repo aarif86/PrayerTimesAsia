@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">তাহাজ্জুদের অ্যালার্ম</string>
     <string name="alerts_tahajjudRowSub" formatted="false">{fajr} এর আগে নফল রাতের নামাজের জন্য জাগায়।</string>
     <string name="today_tickTipShort" formatted="false">{name} পড়েছেন? টিক দিতে চাপুন।</string>
+    <string name="kaaba_question" formatted="false">উমরাহ বা হজে যাচ্ছেন?</string>
+    <string name="kaaba_start" formatted="false">আমার যাত্রা শুরু করুন</string>
+    <string name="kaaba_title" formatted="false">কাবার পথে যাত্রা</string>
+    <string name="kaaba_toGo" formatted="false">আর {dist}</string>
+    <string name="kaaba_aboutM" formatted="false">প্রায় {n} মি</string>
+    <string name="kaaba_umrah" formatted="false">উমরাহ</string>
+    <string name="kaaba_hajj" formatted="false">হজ</string>
+    <string name="kaaba_visit" formatted="false">সফর</string>
+    <string name="kaaba_startingFrom" formatted="false">{place} থেকে শুরু</string>
+    <string name="kaaba_startNow" formatted="false">এখন শুরু করুন</string>
+    <string name="kaaba_toTheKaaba" formatted="false">কাবা পর্যন্ত</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}, দিন {n}</string>
+    <string name="kaaba_imHere" formatted="false">আমি এখানে</string>
+    <string name="kaaba_atHaram" formatted="false">আমি মসজিদুল হারামে</string>
+    <string name="kaaba_seeKaaba" formatted="false">আমি কাবা দেখতে পাচ্ছি</string>
+    <string name="kaaba_markedHere" formatted="false">এই থামাটি চিহ্নিত হয়েছে। পরের শহরে আবার আমি এখানে চাপুন।</string>
+    <string name="kaaba_tipTitle" formatted="false">প্রতিটি নতুন শহরে আমি এখানে চাপুন</string>
+    <string name="kaaba_tipLine" formatted="false">ভুলে গেলে, নতুন জায়গায় অ্যাপ খুললে অ্যাপ একবার জিজ্ঞেস করবে। পেছনে কিছুই আপনাকে অনুসরণ করে না।</string>
+    <string name="kaaba_haram" formatted="false">মসজিদুল হারাম</string>
+    <string name="kaaba_kaaba" formatted="false">কাবা</string>
+    <string name="kaaba_arrived" formatted="false">আপনি পৌঁছে গেছেন</string>
+    <string name="kaaba_fromPlace" formatted="false">{place} থেকে {dist}</string>
+    <string name="kaaba_statStops" formatted="false">থামা</string>
+    <string name="kaaba_statTurned" formatted="false">কিবলা ঘুরেছে</string>
+    <string name="kaaba_statDays" formatted="false">পথে দিন</string>
+    <string name="kaaba_shareCard" formatted="false">আপনার যাত্রা কার্ড শেয়ার করুন</string>
+    <string name="kaaba_undo" formatted="false">শেষ থামা ফিরিয়ে নিন</string>
+    <string name="kaaba_end" formatted="false">এই যাত্রা শেষ করুন</string>
+    <string name="kaaba_welcome" formatted="false">{place} এ স্বাগতম</string>
+    <string name="kaaba_askLine" formatted="false">কাবার পথে যাত্রায় এই থামা চিহ্নিত করবেন? আর {dist}।</string>
+    <string name="kaaba_markStop" formatted="false">থামা চিহ্নিত করুন</string>
+    <string name="kaaba_mine" formatted="false">কাবার পথে আমার যাত্রা</string>
+    <string name="kaaba_startNew" formatted="false">নতুন যাত্রা শুরু করুন</string>
+    <string name="kaaba_delete" formatted="false">এই যাত্রা মুছুন</string>
+    <string name="kaaba_private" formatted="false">আপনার যাত্রা এই ডিভাইসেই থাকে। আপনি শেয়ার না করলে কিছুই শেয়ার হয় না।</string>
+    <string name="kaaba_underWay" formatted="false">আর {dist}, শেষ চিহ্নিত {place}</string>
+    <string name="kaaba_globe" formatted="false">কাবা পর্যন্ত আপনার পথসহ গ্লোব</string>
+    <string name="kaaba_cardFrom" formatted="false">{place} থেকে কাবা, {month}</string>
+    <string name="kaaba_honest" formatted="false">দূরত্ব আনুমানিক, কারণ ফোনের অবস্থান কয়েক দশ মিটার পর্যন্ত সঠিক।</string>
 </resources>

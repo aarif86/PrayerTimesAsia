@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">Teheccüd alarmı</string>
     <string name="alerts_tahajjudRowSub" formatted="false">{fajr} öncesi nafile gece namazı için uyandırır.</string>
     <string name="today_tickTipShort" formatted="false">{name} kıldınız mı? İşaretlemek için dokunun.</string>
+    <string name="kaaba_question" formatted="false">Umreye ya da hacca mı gidiyorsunuz?</string>
+    <string name="kaaba_start" formatted="false">Yolculuğumu başlat</string>
+    <string name="kaaba_title" formatted="false">Kâbe\'ye yolculuk</string>
+    <string name="kaaba_toGo" formatted="false">{dist} kaldı</string>
+    <string name="kaaba_aboutM" formatted="false">yaklaşık {n} m</string>
+    <string name="kaaba_umrah" formatted="false">Umre</string>
+    <string name="kaaba_hajj" formatted="false">Hac</string>
+    <string name="kaaba_visit" formatted="false">Ziyaret</string>
+    <string name="kaaba_startingFrom" formatted="false">{place} çıkışlı</string>
+    <string name="kaaba_startNow" formatted="false">Şimdi başlat</string>
+    <string name="kaaba_toTheKaaba" formatted="false">Kâbe\'ye</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}, {n}. gün</string>
+    <string name="kaaba_imHere" formatted="false">Buradayım</string>
+    <string name="kaaba_atHaram" formatted="false">Mescid-i Haram\'dayım</string>
+    <string name="kaaba_seeKaaba" formatted="false">Kâbe\'yi görüyorum</string>
+    <string name="kaaba_markedHere" formatted="false">Bu durak işaretlendi. Bir sonraki şehirde yine Buradayım\'a dokunun.</string>
+    <string name="kaaba_tipTitle" formatted="false">Her yeni şehirde Buradayım\'a dokunun</string>
+    <string name="kaaba_tipLine" formatted="false">Unutursanız uygulama yeni bir yerde açtığınızda bir kez sorar. Arka planda sizi hiçbir şey izlemez.</string>
+    <string name="kaaba_haram" formatted="false">Mescid-i Haram</string>
+    <string name="kaaba_kaaba" formatted="false">Kâbe</string>
+    <string name="kaaba_arrived" formatted="false">Vardınız</string>
+    <string name="kaaba_fromPlace" formatted="false">{place} çıkışlı {dist}</string>
+    <string name="kaaba_statStops" formatted="false">durak</string>
+    <string name="kaaba_statTurned" formatted="false">kıble döndü</string>
+    <string name="kaaba_statDays" formatted="false">gün yolda</string>
+    <string name="kaaba_shareCard" formatted="false">Yolculuk kartınızı paylaşın</string>
+    <string name="kaaba_undo" formatted="false">Son durağı geri al</string>
+    <string name="kaaba_end" formatted="false">Bu yolculuğu bitir</string>
+    <string name="kaaba_welcome" formatted="false">{place} şehrine hoş geldiniz</string>
+    <string name="kaaba_askLine" formatted="false">Bu durağı Kâbe yolculuğunuza ekleyelim mi? {dist} kaldı.</string>
+    <string name="kaaba_markStop" formatted="false">Durağı işaretle</string>
+    <string name="kaaba_mine" formatted="false">Kâbe yolculuklarım</string>
+    <string name="kaaba_startNew" formatted="false">Yeni yolculuk başlat</string>
+    <string name="kaaba_delete" formatted="false">Bu yolculuğu sil</string>
+    <string name="kaaba_private" formatted="false">Yolculuğunuz bu cihazda kalır. Siz paylaşmadıkça hiçbir şey paylaşılmaz.</string>
+    <string name="kaaba_underWay" formatted="false">{dist} kaldı, son durak {place}</string>
+    <string name="kaaba_globe" formatted="false">Kâbe\'ye rotanızı gösteren küre</string>
+    <string name="kaaba_cardFrom" formatted="false">{place} çıkışlı Kâbe yolculuğu, {month}</string>
+    <string name="kaaba_honest" formatted="false">Mesafeler yuvarlanır, çünkü telefonun konumu ancak onlarca metre hassastır.</string>
 </resources>

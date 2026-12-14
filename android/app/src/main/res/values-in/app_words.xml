@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">Alarm tahajud</string>
     <string name="alerts_tahajjudRowSub" formatted="false">Membangunkan Anda untuk salat malam sunah sebelum {fajr}.</string>
     <string name="today_tickTipShort" formatted="false">Sudah salat {name}? Ketuk untuk mencentang.</string>
+    <string name="kaaba_question" formatted="false">Akan berangkat umrah atau haji?</string>
+    <string name="kaaba_start" formatted="false">Mulai perjalanan saya</string>
+    <string name="kaaba_title" formatted="false">Perjalanan ke Ka\'bah</string>
+    <string name="kaaba_toGo" formatted="false">{dist} lagi</string>
+    <string name="kaaba_aboutM" formatted="false">sekitar {n} m</string>
+    <string name="kaaba_umrah" formatted="false">Umrah</string>
+    <string name="kaaba_hajj" formatted="false">Haji</string>
+    <string name="kaaba_visit" formatted="false">Ziarah</string>
+    <string name="kaaba_startingFrom" formatted="false">Berangkat dari {place}</string>
+    <string name="kaaba_startNow" formatted="false">Mulai sekarang</string>
+    <string name="kaaba_toTheKaaba" formatted="false">ke Ka\'bah</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}, hari ke {n}</string>
+    <string name="kaaba_imHere" formatted="false">Saya di sini</string>
+    <string name="kaaba_atHaram" formatted="false">Saya di Masjidil Haram</string>
+    <string name="kaaba_seeKaaba" formatted="false">Saya melihat Ka\'bah</string>
+    <string name="kaaba_markedHere" formatted="false">Persinggahan ini sudah ditandai. Ketuk Saya di sini lagi di kota berikutnya.</string>
+    <string name="kaaba_tipTitle" formatted="false">Ketuk Saya di sini di setiap kota baru</string>
+    <string name="kaaba_tipLine" formatted="false">Jika lupa, aplikasi akan bertanya sekali saat Anda membukanya di tempat baru. Tidak ada yang melacak Anda di latar belakang.</string>
+    <string name="kaaba_haram" formatted="false">Masjidil Haram</string>
+    <string name="kaaba_kaaba" formatted="false">Ka\'bah</string>
+    <string name="kaaba_arrived" formatted="false">Anda telah tiba</string>
+    <string name="kaaba_fromPlace" formatted="false">{dist} dari {place}</string>
+    <string name="kaaba_statStops" formatted="false">persinggahan</string>
+    <string name="kaaba_statTurned" formatted="false">kiblat berputar</string>
+    <string name="kaaba_statDays" formatted="false">hari di perjalanan</string>
+    <string name="kaaba_shareCard" formatted="false">Bagikan kartu Perjalanan Anda</string>
+    <string name="kaaba_undo" formatted="false">Batalkan persinggahan terakhir</string>
+    <string name="kaaba_end" formatted="false">Akhiri perjalanan ini</string>
+    <string name="kaaba_welcome" formatted="false">Selamat datang di {place}</string>
+    <string name="kaaba_askLine" formatted="false">Tandai persinggahan ini di Perjalanan ke Ka\'bah Anda? {dist} lagi.</string>
+    <string name="kaaba_markStop" formatted="false">Tandai persinggahan</string>
+    <string name="kaaba_mine" formatted="false">Perjalanan saya ke Ka\'bah</string>
+    <string name="kaaba_startNew" formatted="false">Mulai perjalanan baru</string>
+    <string name="kaaba_delete" formatted="false">Hapus perjalanan ini</string>
+    <string name="kaaba_private" formatted="false">Perjalanan Anda tetap di perangkat ini. Tidak ada yang dibagikan kecuali Anda membagikannya.</string>
+    <string name="kaaba_underWay" formatted="false">{dist} lagi, terakhir ditandai di {place}</string>
+    <string name="kaaba_globe" formatted="false">Globe dengan rute Anda ke Ka\'bah</string>
+    <string name="kaaba_cardFrom" formatted="false">{place} ke Ka\'bah, {month}</string>
+    <string name="kaaba_honest" formatted="false">Jarak dibulatkan karena lokasi ponsel hanya akurat dalam puluhan meter.</string>
 </resources>
