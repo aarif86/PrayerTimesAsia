@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">منبه التهجد</string>
     <string name="alerts_tahajjudRowSub" formatted="false">يوقظك لصلاة الليل النافلة قبل {fajr}.</string>
     <string name="today_tickTipShort" formatted="false">صليت {name}؟ اضغط عليها لتعليمها.</string>
+    <string name="kaaba_question" formatted="false">هل أنت ذاهب للعمرة أو الحج؟</string>
+    <string name="kaaba_start" formatted="false">ابدأ رحلتي</string>
+    <string name="kaaba_title" formatted="false">الرحلة إلى الكعبة</string>
+    <string name="kaaba_toGo" formatted="false">باقي {dist}</string>
+    <string name="kaaba_aboutM" formatted="false">نحو {n} م</string>
+    <string name="kaaba_umrah" formatted="false">عمرة</string>
+    <string name="kaaba_hajj" formatted="false">حج</string>
+    <string name="kaaba_visit" formatted="false">زيارة</string>
+    <string name="kaaba_startingFrom" formatted="false">الانطلاق من {place}</string>
+    <string name="kaaba_startNow" formatted="false">ابدأ الآن</string>
+    <string name="kaaba_toTheKaaba" formatted="false">إلى الكعبة</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}، اليوم {n}</string>
+    <string name="kaaba_imHere" formatted="false">أنا هنا</string>
+    <string name="kaaba_atHaram" formatted="false">أنا في المسجد الحرام</string>
+    <string name="kaaba_seeKaaba" formatted="false">أرى الكعبة</string>
+    <string name="kaaba_markedHere" formatted="false">تم تسجيل هذه المحطة. اضغط أنا هنا مرة أخرى في المدينة التالية.</string>
+    <string name="kaaba_tipTitle" formatted="false">اضغط أنا هنا في كل مدينة جديدة</string>
+    <string name="kaaba_tipLine" formatted="false">إن نسيت، يسألك التطبيق مرة واحدة عندما تفتحه في مكان جديد. لا شيء يتتبعك في الخلفية.</string>
+    <string name="kaaba_haram" formatted="false">المسجد الحرام</string>
+    <string name="kaaba_kaaba" formatted="false">الكعبة</string>
+    <string name="kaaba_arrived" formatted="false">لقد وصلت</string>
+    <string name="kaaba_fromPlace" formatted="false">{dist} من {place}</string>
+    <string name="kaaba_statStops" formatted="false">محطات</string>
+    <string name="kaaba_statTurned" formatted="false">تحوّل القبلة</string>
+    <string name="kaaba_statDays" formatted="false">أيام في الطريق</string>
+    <string name="kaaba_shareCard" formatted="false">شارك بطاقة رحلتك</string>
+    <string name="kaaba_undo" formatted="false">تراجع عن آخر محطة</string>
+    <string name="kaaba_end" formatted="false">إنهاء هذه الرحلة</string>
+    <string name="kaaba_welcome" formatted="false">أهلاً بك في {place}</string>
+    <string name="kaaba_askLine" formatted="false">تسجيل هذه المحطة في رحلتك إلى الكعبة؟ باقي {dist}.</string>
+    <string name="kaaba_markStop" formatted="false">سجّل المحطة</string>
+    <string name="kaaba_mine" formatted="false">رحلاتي إلى الكعبة</string>
+    <string name="kaaba_startNew" formatted="false">ابدأ رحلة جديدة</string>
+    <string name="kaaba_delete" formatted="false">حذف هذه الرحلة</string>
+    <string name="kaaba_private" formatted="false">تبقى رحلتك على هذا الجهاز. لا يُشارك شيء إلا إذا شاركته أنت.</string>
+    <string name="kaaba_underWay" formatted="false">باقي {dist}، آخر محطة {place}</string>
+    <string name="kaaba_globe" formatted="false">كرة أرضية عليها طريقك إلى الكعبة</string>
+    <string name="kaaba_cardFrom" formatted="false">من {place} إلى الكعبة، {month}</string>
+    <string name="kaaba_honest" formatted="false">المسافات مقرّبة، لأن موقع الهاتف دقيق في حدود عشرات الأمتار فقط.</string>
 </resources>

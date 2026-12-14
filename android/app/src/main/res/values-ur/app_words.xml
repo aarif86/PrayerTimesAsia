@@ -2539,4 +2539,43 @@
     <string name="alerts_tahajjudRow" formatted="false">تہجد کا الارم</string>
     <string name="alerts_tahajjudRowSub" formatted="false">{fajr} سے پہلے نفل رات کی نماز کے لیے جگاتا ہے۔</string>
     <string name="today_tickTipShort" formatted="false">{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔</string>
+    <string name="kaaba_question" formatted="false">عمرہ یا حج پر جا رہے ہیں؟</string>
+    <string name="kaaba_start" formatted="false">میرا سفر شروع کریں</string>
+    <string name="kaaba_title" formatted="false">کعبہ کی طرف سفر</string>
+    <string name="kaaba_toGo" formatted="false">{dist} باقی</string>
+    <string name="kaaba_aboutM" formatted="false">تقریباً {n} میٹر</string>
+    <string name="kaaba_umrah" formatted="false">عمرہ</string>
+    <string name="kaaba_hajj" formatted="false">حج</string>
+    <string name="kaaba_visit" formatted="false">زیارت</string>
+    <string name="kaaba_startingFrom" formatted="false">{place} سے آغاز</string>
+    <string name="kaaba_startNow" formatted="false">ابھی شروع کریں</string>
+    <string name="kaaba_toTheKaaba" formatted="false">کعبہ تک</string>
+    <string name="kaaba_kindDay" formatted="false">{kind}، دن {n}</string>
+    <string name="kaaba_imHere" formatted="false">میں یہاں ہوں</string>
+    <string name="kaaba_atHaram" formatted="false">میں مسجد الحرام میں ہوں</string>
+    <string name="kaaba_seeKaaba" formatted="false">مجھے کعبہ نظر آ رہا ہے</string>
+    <string name="kaaba_markedHere" formatted="false">یہ پڑاؤ درج ہو گیا۔ اگلے شہر میں دوبارہ میں یہاں ہوں دبائیں۔</string>
+    <string name="kaaba_tipTitle" formatted="false">ہر نئے شہر میں میں یہاں ہوں دبائیں</string>
+    <string name="kaaba_tipLine" formatted="false">اگر بھول جائیں تو نئی جگہ ایپ کھولنے پر ایپ ایک بار پوچھے گی۔ پس منظر میں کچھ بھی آپ کا پیچھا نہیں کرتا۔</string>
+    <string name="kaaba_haram" formatted="false">مسجد الحرام</string>
+    <string name="kaaba_kaaba" formatted="false">کعبہ</string>
+    <string name="kaaba_arrived" formatted="false">آپ پہنچ گئے</string>
+    <string name="kaaba_fromPlace" formatted="false">{place} سے {dist}</string>
+    <string name="kaaba_statStops" formatted="false">پڑاؤ</string>
+    <string name="kaaba_statTurned" formatted="false">قبلہ کا رخ بدلا</string>
+    <string name="kaaba_statDays" formatted="false">راستے کے دن</string>
+    <string name="kaaba_shareCard" formatted="false">اپنا سفر کارڈ شیئر کریں</string>
+    <string name="kaaba_undo" formatted="false">آخری پڑاؤ واپس لیں</string>
+    <string name="kaaba_end" formatted="false">یہ سفر ختم کریں</string>
+    <string name="kaaba_welcome" formatted="false">{place} میں خوش آمدید</string>
+    <string name="kaaba_askLine" formatted="false">اس پڑاؤ کو کعبہ کے سفر میں درج کریں؟ {dist} باقی۔</string>
+    <string name="kaaba_markStop" formatted="false">پڑاؤ درج کریں</string>
+    <string name="kaaba_mine" formatted="false">کعبہ کی طرف میرے سفر</string>
+    <string name="kaaba_startNew" formatted="false">نیا سفر شروع کریں</string>
+    <string name="kaaba_delete" formatted="false">یہ سفر حذف کریں</string>
+    <string name="kaaba_private" formatted="false">آپ کا سفر اسی آلے پر رہتا ہے۔ جب تک آپ شیئر نہ کریں کچھ شیئر نہیں ہوتا۔</string>
+    <string name="kaaba_underWay" formatted="false">{dist} باقی، آخری پڑاؤ {place}</string>
+    <string name="kaaba_globe" formatted="false">کعبہ تک آپ کے راستے والا گلوب</string>
+    <string name="kaaba_cardFrom" formatted="false">{place} سے کعبہ تک، {month}</string>
+    <string name="kaaba_honest" formatted="false">فاصلے گول کیے گئے ہیں، کیونکہ فون کا مقام صرف دسیوں میٹر تک درست ہوتا ہے۔</string>
 </resources>

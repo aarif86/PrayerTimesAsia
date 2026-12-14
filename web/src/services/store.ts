@@ -15,6 +15,7 @@ import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
+import { isActive, markAsked, markHere, newJourney, shouldAsk, undoLast, type JourneyKind, type KaabaJourney } from '../core/kaabaJourney'
 import { sunnahDayThreads, type SunnahId } from '../core/sunnah'
 import { canSetRest, cappedThreads, countRamadanDays, dayState, dayThreads, effectiveToday, nextLastSeen, RAMADAN_EARNING_ENABLED, RAMADAN_REQUIRED_DAYS, startDay, type DayState, ramadanGrant, ramadanPickLocked, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
@@ -55,6 +56,8 @@ const DATA_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/mai
 
 /** The last place GPS found (stays in this browser). */
 const LAST_GPS_KEY = 'ptasia.lastGpsPlace'
+/** Journeys to the Kaaba (stays in this browser, never sent). */
+const KAABA_KEY = 'ptasia.kaabaJourneys'
 
 class AppStore {
   prefs: Preferences
@@ -66,6 +69,10 @@ class AppStore {
   private noticeBase: Place | null = null
   tab: Tab = 'today'
   showJourney = false
+  /** Journeys to the Kaaba, newest first. */
+  kaabaJourneys: KaabaJourney[] = []
+  /** "Mark this stop?" for a journey under way, after arriving somewhere new. Memory only. */
+  kaabaAsk: Place | null = null
   mosques: MosqueDataset = { version: 1, licence: 'CC-BY-4.0', mosques: [] }
   calendar: CalendarDataset = BUNDLED_CALENDAR
   /** A masjid from a screen's QR code, waiting for the user to say yes. */
@@ -90,6 +97,8 @@ class AppStore {
     // "Finding where you are" while the browser gets a fresh fix.
     if (!this.demo) { this.gpsPlace = readJSON<Place>(LAST_GPS_KEY); this.noticeBase = this.prefs.useGPS ? this.gpsPlace : this.prefs.manualPlace }
     if (this.demo && new URLSearchParams(location.search).get('masjid') === 'link') this.pendingMasjid = DEMO_MASJID
+    this.kaabaJourneys = this.demo ? demoKaaba(this.demo, new URLSearchParams(location.search).get('kaaba')) : (readJSON<KaabaJourney[]>(KAABA_KEY) ?? [])
+    this.askKaabaStop(this.activePlace)
     if (typeof location !== 'undefined' && !this.demo) {
       this.readMasjidLink()
       window.addEventListener('hashchange', () => { this.readMasjidLink(); this.emit() })
@@ -979,6 +988,53 @@ class AppStore {
   }
 
   dismissCityNotice(): void { this.cityNotice = null; this.emit() }
+
+  // MARK: Journey to the Kaaba
+
+  /** The journey under way, if any. */
+  get kaabaJourney(): KaabaJourney | null { return this.kaabaJourneys.find((j) => isActive(j)) ?? null }
+
+  private saveKaaba(list: KaabaJourney[]): void {
+    this.kaabaJourneys = list
+    if (!this.demo) writeJSON(KAABA_KEY, list)
+    this.emit()
+  }
+
+  private replaceKaaba(j: KaabaJourney): void { this.saveKaaba(this.kaabaJourneys.map((x) => x.id === j.id ? j : x)) }
+
+  startKaabaJourney(kind: JourneyKind): void {
+    const here = this.activePlace
+    if (!here || this.kaabaJourney) return
+    this.kaabaAsk = null
+    this.saveKaaba([newJourney(kind, here, this.now()), ...this.kaabaJourneys].slice(0, 20))
+  }
+
+  /** "I'm here": marks the place the app is showing now. */
+  markKaabaHere(): void {
+    const j = this.kaabaJourney, here = this.kaabaAsk ?? this.activePlace
+    this.kaabaAsk = null
+    if (j && here) this.replaceKaaba(markHere(j, here, this.now()))
+    else this.emit()
+  }
+
+  /** Not now: asks again only in the next new country. */
+  dismissKaabaAsk(): void {
+    const j = this.kaabaJourney, code = this.kaabaAsk?.countryCode
+    this.kaabaAsk = null
+    if (j) this.replaceKaaba(markAsked(j, code))
+    else this.emit()
+  }
+
+  undoKaabaStop(): void { const j = this.kaabaJourney ?? this.kaabaJourneys[0]; if (j) this.replaceKaaba(undoLast(j)) }
+
+  /** Stops the journey where it is and keeps it in the list. */
+  endKaabaJourney(): void { const j = this.kaabaJourney; if (j) this.replaceKaaba({ ...j, doneAt: this.now() }) }
+
+  deleteKaabaJourney(id: string): void { this.saveKaaba(this.kaabaJourneys.filter((j) => j.id !== id)) }
+
+  private askKaabaStop(place: Place | null): void {
+    if (place && place.name !== 'Current location' && shouldAsk(this.kaabaJourney, place)) this.kaabaAsk = place
+  }
   private forceFix = false
 
   private handleFix(lat: number, lng: number): void {
@@ -1039,6 +1095,7 @@ class AppStore {
   /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
   private arrived(place: Place): void {
     this.noticeCityChange(place)
+    this.askKaabaStop(place)
     this.update((p) => {
       if (!p.home && place.countryCode && place.name !== 'Current location') p.home = place
       const code = place.countryCode
@@ -1148,6 +1205,24 @@ export function browserLocales(): string[] {
   } catch { /* storage blocked */ }
   try { out.push(...(navigator.languages?.length ? navigator.languages : [navigator.language || 'en'])) } catch { out.push('en') }
   return out
+}
+
+/** Screenshots only (?demo&kaaba=start|doha|jeddah|haram|done): a made-up Umrah from Singapore, in memory. */
+function demoKaaba(demo: Demo, step: string | null): KaabaJourney[] {
+  const order = ['start', 'doha', 'jeddah', 'haram', 'done']
+  const upto = order.indexOf(step ?? '')
+  if (upto < 0) return []
+  const t0 = (demo.now ?? Date.UTC(2026, 11, 17, 12)) - 2 * 86_400_000
+  const places = [
+    { name: 'Singapore', countryCode: 'SG', coordinates: { latitude: 1.3521, longitude: 103.8198 } },
+    { name: 'Doha', countryCode: 'QA', coordinates: { latitude: 25.2731, longitude: 51.6081 } },
+    { name: 'Jeddah', countryCode: 'SA', coordinates: { latitude: 21.6796, longitude: 39.1565 } },
+    { name: 'Makkah', countryCode: 'SA', coordinates: { latitude: 21.4229, longitude: 39.8262 } },
+  ]
+  let j = newJourney('umrah', places[0], t0, 'demo')
+  for (let i = 1; i <= Math.min(upto, 3); i++) j = markHere(j, places[i], t0 + i * 12 * 3600_000)
+  if (upto === 4) j = markHere(j, places[3], t0 + 40 * 3600_000)
+  return [j]
 }
 
 function parseDemo(): Demo | null {
