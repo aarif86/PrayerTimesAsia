@@ -202,8 +202,10 @@ private struct LargeTextModifier: ViewModifier {
     let on: Bool
     @Environment(\.dynamicTypeSize) private var phone
 
+    // One branch only. An if/else here gave the whole app a new identity when the switch moved,
+    // which closed Settings, Text and time and dropped the user back on the main Settings page.
     func body(content: Content) -> some View {
-        if on { content.dynamicTypeSize(max(phone, .xxxLarge)) } else { content }
+        content.dynamicTypeSize(on ? max(phone, .xxxLarge) : phone)
     }
 }
 
