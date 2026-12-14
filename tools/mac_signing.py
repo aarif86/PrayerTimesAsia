@@ -105,7 +105,18 @@ def make():
     def save():
         json.dump(made, open(f'{OUT}/made.json', 'w'))
 
-    app_cert, p12 = make_cert('DISTRIBUTION', password)
+    # Apple allows only a few Apple Distribution certificates per team, and the iPhone side uses
+    # them too. When Apple refuses a new one, use the Mac-only kind, which has its own allowance
+    # and is accepted by the Mac App Store, so no existing certificate has to be revoked.
+    try:
+        app_cert, p12 = make_cert('DISTRIBUTION', password)
+        app_identity = 'Apple Distribution'
+    except urllib.error.HTTPError as e:
+        if e.code != 409:
+            raise
+        print('Apple Distribution is full; using a 3rd Party Mac Developer Application certificate instead.')
+        app_cert, p12 = make_cert('MAC_APP_DISTRIBUTION', password)
+        app_identity = '3rd Party Mac Developer Application'
     made['certs'].append(app_cert); save()
     open(f'{OUT}/app.p12', 'wb').write(p12)
     inst_cert, p12 = make_cert('MAC_INSTALLER_DISTRIBUTION', password)
@@ -119,7 +130,8 @@ def make():
         open(f'{OUT}/{fname}.provisionprofile', 'wb').write(content)
         names[fname] = name
     with open(os.environ['GITHUB_ENV'], 'a') as env:
-        env.write(f'P12_PASSWORD={password}\nMAC_APP_PROFILE={names["app"]}\nMAC_WIDGETS_PROFILE={names["widgets"]}\n')
+        env.write(f'P12_PASSWORD={password}\nMAC_APP_PROFILE={names["app"]}\nMAC_WIDGETS_PROFILE={names["widgets"]}\n'
+                  f'MAC_APP_IDENTITY={app_identity}\n')
     print('Made 2 certificates and 2 profiles:', names)
 
 

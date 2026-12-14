@@ -115,7 +115,7 @@ jobs:
             -destination 'generic/platform=macOS,variant=Mac Catalyst' \
             -archivePath build/PrayerTimesAsiaMac.xcarchive \
             CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
+            CODE_SIGN_IDENTITY="${MAC_APP_IDENTITY:-Apple Distribution}" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             DEVELOPMENT_TEAM="$TEAM_ID" 2>&1 | tee build-mac.log | tail -n 60
 
@@ -132,7 +132,7 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
-            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>signingCertificate</key><string>${MAC_APP_IDENTITY:-Apple Distribution}</string>
             <key>installerSigningCertificate</key><string>3rd Party Mac Developer Installer</string>
             <key>destination</key><string>export</string>
             <key>provisioningProfiles</key>
