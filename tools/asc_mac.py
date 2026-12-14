@@ -4,7 +4,7 @@
   MODE=ensure python3 tools/asc_mac.py   # make sure a macOS version exists (used before the build upload)
   MODE=read   python3 tools/asc_mac.py   # show the macOS version, its build, text and screenshots
   MODE=write  python3 tools/asc_mac.py   # fill text (EN/MS/ID), Mac screenshots, review note, pick the newest build
-  MODE=submit python3 tools/asc_mac.py   # send the macOS version to App Review (manual, or RELEASE=auto)
+  MODE=submit python3 tools/asc_mac.py   # attach the newest processed build, send to App Review (manual, or RELEASE=auto)
 
 Version number comes from ios/project.yml. Categories, age rating and privacy are
 shared with the iPhone app and already set. Nothing reaches the Mac App Store until
@@ -15,6 +15,7 @@ import hashlib
 import os
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +82,7 @@ def main():
     vid = v["id"]
     state = v["attributes"]["appStoreState"]
     if MODE in ("write", "submit") and state not in (
-            "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"):
+            "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"):
         sys.exit(f"macOS {version} is {state}, so it can't be changed or sent. Nothing done.")
     locs = {l["attributes"]["locale"]: l for l in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]}
     builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.platform]=MAC_OS"
@@ -137,6 +138,26 @@ def main():
         return
 
     if MODE == "submit":
+        # Attach the newest processed build, so a rejected binary (INVALID_BINARY) is replaced in the same run.
+        want = os.environ.get("BUILD", "").strip()
+        valid = []
+        # With BUILD set, wait (up to an hour) for that build to be uploaded and processed by Apple.
+        for _ in range(120 if want else 1):
+            builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.platform]=MAC_OS"
+                                 f"&filter[preReleaseVersion.version]={version}&sort=-uploadedDate&limit=10")["data"]
+            valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")
+                     and (not want or b["attributes"]["version"] == want)]
+            bad = [b for b in builds if want and b["attributes"]["version"] == want
+                   and b["attributes"]["processingState"] in ("FAILED", "INVALID")]
+            if valid or bad:
+                break
+            print(f"Waiting for Mac build {want} to be uploaded and processed.")
+            time.sleep(30)
+        if not valid:
+            sys.exit(f"Mac build {want or ''} is not ready. Nothing sent.")
+        call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build",
+             {"data": {"type": "builds", "id": valid[0]["id"]}})
+        print("Picked build", valid[0]["attributes"]["version"])
         call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {"type": "appStoreVersions", "id": vid,
             "attributes": {"releaseType": RELEASE_TYPE}}})
         for locale, l in locs.items():
@@ -146,14 +167,34 @@ def main():
                     "type": "appStoreVersionLocalizations", "id": l["id"],
                     "attributes": {"whatsNew": mac_words(text, locale.split("-")[0])}}})
                 print("OK", locale, "what's new")
-        sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
-            "attributes": {"platform": "MAC_OS"},
-            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
-        call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
-            "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
-                              "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
-        call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-            "attributes": {"submitted": True}}})
+        # Reuse a Mac submission that is still open (one left from the rejected build), or start one.
+        open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=MAC_OS"
+                                f"&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES")["data"]
+        if open_subs:
+            sub = open_subs[0]
+            print("Using the open Mac submission", sub["id"], sub["attributes"].get("state"))
+        else:
+            sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
+                "attributes": {"platform": "MAC_OS"},
+                "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
+        items = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items")["data"]
+        if not items:
+            call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+                "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
+                                  "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+        # Apple needs a few minutes after a new build is attached before the version can be sent.
+        for attempt in range(1, 21):
+            try:
+                call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions",
+                    "id": sub["id"], "attributes": {"submitted": True}}})
+                break
+            except RuntimeError as e:
+                if "not ready to be submitted" not in str(e) or attempt == 20:
+                    st = call("GET", f"/v1/appStoreVersions/{vid}")["data"]["attributes"]["appStoreState"]
+                    print("Version state now:", st)
+                    raise
+                print(f"Apple says the version isn't ready yet (try {attempt} of 20). Waiting 30 seconds.")
+                time.sleep(30)
         print(f"Sent macOS {version} to App Review.",
               "It goes live by itself once approved." if RELEASE_TYPE == "AFTER_APPROVAL" else "Release stays manual.")
 
