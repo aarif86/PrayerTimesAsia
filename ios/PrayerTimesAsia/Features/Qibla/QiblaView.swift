@@ -111,6 +111,12 @@ struct QiblaView: View {
                     .font(.subheadline).foregroundStyle(Theme.accentText).multilineTextAlignment(.center)
                     .padding(.top, 12).padding(.horizontal, 24)
             }
+            // Journey to the Kaaba: the question in a new country, then the quiet card.
+            Group {
+                if model.kaabaAsk != nil && model.kaabaJourney != nil { KaabaAskCard().padding(.top, 16) }
+                KaabaEntry().padding(.top, 22)
+            }
+            .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
             steps(location: location)
                 .padding(.top, 22)
                 .padding(.horizontal, look == .bands ? 24 : Theme.gutter)

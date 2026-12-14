@@ -1789,6 +1789,8 @@ private struct WrongPlaceLines: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Journey to the Kaaba: "Mark this stop?" once in a new country, also here on the Prayer screen.
+            if model.kaabaAsk != nil && model.kaabaJourney != nil { KaabaAskCard().padding(.bottom, 8) }
             if let city = model.cityNotice {
                 HStack(spacing: 0) {
                     Button { model.dismissCityNotice(); showPlaces = true } label: {
