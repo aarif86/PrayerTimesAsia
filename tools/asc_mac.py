@@ -15,6 +15,7 @@ import hashlib
 import os
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -168,8 +169,19 @@ def main():
             call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
                 "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
                                   "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
-        call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-            "attributes": {"submitted": True}}})
+        # Apple needs a few minutes after a new build is attached before the version can be sent.
+        for attempt in range(1, 21):
+            try:
+                call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions",
+                    "id": sub["id"], "attributes": {"submitted": True}}})
+                break
+            except RuntimeError as e:
+                if "not ready to be submitted" not in str(e) or attempt == 20:
+                    st = call("GET", f"/v1/appStoreVersions/{vid}")["data"]["attributes"]["appStoreState"]
+                    print("Version state now:", st)
+                    raise
+                print(f"Apple says the version isn't ready yet (try {attempt} of 20). Waiting 30 seconds.")
+                time.sleep(30)
         print(f"Sent macOS {version} to App Review.",
               "It goes live by itself once approved." if RELEASE_TYPE == "AFTER_APPROVAL" else "Release stays manual.")
 
