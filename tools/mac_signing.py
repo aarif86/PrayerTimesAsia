@@ -97,6 +97,8 @@ def make_profile(name, ident, cert_id):
 
 
 def make():
+    if os.environ.get('REMOVE_LEFTOVER_CERT'):
+        remove_leftover(os.environ['REMOVE_LEFTOVER_CERT'].strip())
     password = secrets.token_hex(12)
     stamp = time.strftime('%m%d%H%M')
     made = {'certs': [], 'profiles': []}
@@ -105,18 +107,7 @@ def make():
     def save():
         json.dump(made, open(f'{OUT}/made.json', 'w'))
 
-    # Apple allows only a few Apple Distribution certificates per team, and the iPhone side uses
-    # them too. When Apple refuses a new one, use the Mac-only kind, which has its own allowance
-    # and is accepted by the Mac App Store, so no existing certificate has to be revoked.
-    try:
-        app_cert, p12 = make_cert('DISTRIBUTION', password)
-        app_identity = 'Apple Distribution'
-    except urllib.error.HTTPError as e:
-        if e.code != 409:
-            raise
-        print('Apple Distribution is full; using a 3rd Party Mac Developer Application certificate instead.')
-        app_cert, p12 = make_cert('MAC_APP_DISTRIBUTION', password)
-        app_identity = '3rd Party Mac Developer Application'
+    app_cert, p12 = make_cert('DISTRIBUTION', password)
     made['certs'].append(app_cert); save()
     open(f'{OUT}/app.p12', 'wb').write(p12)
     inst_cert, p12 = make_cert('MAC_INSTALLER_DISTRIBUTION', password)
@@ -130,8 +121,7 @@ def make():
         open(f'{OUT}/{fname}.provisionprofile', 'wb').write(content)
         names[fname] = name
     with open(os.environ['GITHUB_ENV'], 'a') as env:
-        env.write(f'P12_PASSWORD={password}\nMAC_APP_PROFILE={names["app"]}\nMAC_WIDGETS_PROFILE={names["widgets"]}\n'
-                  f'MAC_APP_IDENTITY={app_identity}\n')
+        env.write(f'P12_PASSWORD={password}\nMAC_APP_PROFILE={names["app"]}\nMAC_WIDGETS_PROFILE={names["widgets"]}\n')
     print('Made 2 certificates and 2 profiles:', names)
 
 
@@ -141,17 +131,33 @@ def cleanup():
         print('Nothing was made, nothing to remove.')
         return
     made = json.load(open(path))
-    for pid in made['profiles']:
-        try:
-            call('DELETE', f'/v1/profiles/{pid}')
-        except Exception:
-            pass
-    for cid in made['certs']:
-        try:
-            call('DELETE', f'/v1/certificates/{cid}')
-        except Exception:
-            pass
-    print('Removed what this run made.')
+    left = []
+    for path in [f'/v1/profiles/{pid}' for pid in made['profiles']] + [f'/v1/certificates/{cid}' for cid in made['certs']]:
+        for attempt in range(3):
+            try:
+                call('DELETE', path)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break  # already gone
+            except Exception as e:  # a timeout here once left a certificate behind
+                print(f'DELETE {path} try {attempt + 1}: {e}')
+            time.sleep(5)
+        else:
+            left.append(path)
+    if left:
+        print('Could NOT remove:', ', '.join(left))
+    else:
+        print('Removed what this run made.')
+
+
+def remove_leftover(cert_id):
+    """Revoke one named Apple Distribution certificate a past run failed to remove (owner's say-so only)."""
+    c = call('GET', f'/v1/certificates/{cert_id}')['data']['attributes']
+    if c.get('certificateType') != 'DISTRIBUTION':
+        raise SystemExit(f'{cert_id} is {c.get("certificateType")}, not an Apple Distribution certificate; left alone.')
+    print(f'Revoking leftover {cert_id}: {c.get("name")} expires {c.get("expirationDate")}')
+    call('DELETE', f'/v1/certificates/{cert_id}')
 
 
 if __name__ == '__main__':

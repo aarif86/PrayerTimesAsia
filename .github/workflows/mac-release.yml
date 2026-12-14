@@ -16,6 +16,9 @@ on:
       mode:
         description: build (sign and check only) or upload (send to App Store Connect)
         default: build
+      remove_leftover_cert:
+        description: "Only on the owner's say-so: id of one Apple Distribution certificate an earlier run failed to remove"
+        default: ''
 
 permissions:
   contents: read   # read only. Nothing here writes to the repo.
@@ -72,6 +75,7 @@ jobs:
       - name: Make this build's Mac certificates and profiles
         env:
           OUT: ${{ runner.temp }}/macsign
+          REMOVE_LEFTOVER_CERT: ${{ github.event.inputs.remove_leftover_cert }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
@@ -115,7 +119,7 @@ jobs:
             -destination 'generic/platform=macOS,variant=Mac Catalyst' \
             -archivePath build/PrayerTimesAsiaMac.xcarchive \
             CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="${MAC_APP_IDENTITY:-Apple Distribution}" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             DEVELOPMENT_TEAM="$TEAM_ID" 2>&1 | tee build-mac.log | tail -n 60
 
@@ -132,7 +136,7 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
-            <key>signingCertificate</key><string>${MAC_APP_IDENTITY:-Apple Distribution}</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
             <key>installerSigningCertificate</key><string>3rd Party Mac Developer Installer</string>
             <key>destination</key><string>export</string>
             <key>provisioningProfiles</key>
