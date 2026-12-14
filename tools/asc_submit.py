@@ -25,22 +25,19 @@ BUILD = os.environ.get("BUILD", "").strip()
 # RELEASE=auto: the version goes live by itself once Apple approves it (owner's word, 14 Dec 2026).
 RELEASE_TYPE = "AFTER_APPROVAL" if os.environ.get("RELEASE", "").strip().lower() == "auto" else "MANUAL"
 
-WHATS_NEW = {  # 1.2.4
-    "en": ("The calendar opens again without closing the app. Settings has a new On your devices group, and Fun "
-           "reminders are now in Alerts and alarms, under Reminders. The Prayer screen shows one short note above "
-           "the times, with the rest under About these times. New quick guide cards for the prayer tracker and "
-           "prayers on a flight. Hadith cards show their grade, more words are in Arabic, Urdu, Bangla, Turkish and "
-           "French, and there are smaller fixes."),
-    "ms": ("Kalendar kini dibuka tanpa menutup aplikasi. Tetapan ada kumpulan baharu Pada peranti anda, dan "
-           "Peringatan ceria kini dalam Makluman dan penggera, di bawah Peringatan. Skrin Solat menunjukkan satu nota "
-           "ringkas di atas waktu, selebihnya di bawah Tentang waktu ini. Kad panduan ringkas baharu untuk penjejak "
-           "solat dan solat dalam penerbangan. Kad hadis menunjukkan gred hadis, lebih banyak perkataan dalam bahasa "
-           "Arab, Urdu, Bengali, Turki dan Perancis, serta pembetulan kecil."),
-    "id": ("Kalender kini terbuka tanpa menutup aplikasi. Pengaturan punya grup baru Di perangkat Anda, dan "
-           "Pengingat ceria kini ada di Pemberitahuan dan alarm, di bawah Pengingat. Layar Salat menampilkan satu "
-           "catatan singkat di atas waktu, sisanya di bawah Tentang waktu ini. Kartu panduan singkat baru untuk "
-           "pelacak salat dan salat di pesawat. Kartu hadis menampilkan derajat hadisnya, lebih banyak kata dalam "
-           "bahasa Arab, Urdu, Bengali, Turki dan Prancis, serta perbaikan kecil."),
+WHATS_NEW = {  # 1.2.5
+    "en": ("Singapore now shows the official MUIS times for 2027, and Malaysia gets JAKIM's own times for next "
+           "year. Pick MUIS or JAKIM near its country and the app uses that authority's own timetable. Turning "
+           "Bigger text on or off keeps you on the Text and time page. The next prayer line leaves room for the tabs "
+           "on the Falak and Masjid screens. Smaller fixes too."),
+    "ms": ("Singapura kini menunjukkan waktu rasmi MUIS bagi 2027, dan Malaysia mendapat waktu JAKIM sendiri bagi "
+           "tahun hadapan. Pilih MUIS atau JAKIM berhampiran negaranya dan aplikasi menggunakan jadual pihak berkuasa "
+           "itu sendiri. Menghidupkan atau mematikan Teks lebih besar kekal di halaman Teks dan masa. Baris solat "
+           "seterusnya memberi ruang kepada tab di skrin Falak dan Masjid. Serta pembetulan kecil."),
+    "id": ("Singapura kini menampilkan waktu resmi MUIS untuk 2027, dan Malaysia mendapat waktu JAKIM sendiri untuk "
+           "tahun depan. Pilih MUIS atau JAKIM di dekat negaranya dan aplikasi memakai jadwal otoritas itu sendiri. "
+           "Menyalakan atau mematikan Teks lebih besar kini tetap di halaman Teks dan waktu. Baris salat berikutnya "
+           "memberi ruang untuk tab di layar Falak dan Masjid. Serta perbaikan kecil."),
 }
 
 

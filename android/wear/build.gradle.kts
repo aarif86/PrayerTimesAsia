@@ -20,7 +20,7 @@ android {
         // Phone and watch bundles share one Play listing, so their version numbers must differ.
         // The Play release workflow passes a separate, much higher number for the watch.
         versionCode = providers.environmentVariable("WEAR_VERSION_CODE").orNull?.toIntOrNull() ?: 1
-        versionName = "1.2.0"
+        versionName = "1.2.1"
     }
 
     // The same shared debug key as the phone app, so test builds of both install together.
