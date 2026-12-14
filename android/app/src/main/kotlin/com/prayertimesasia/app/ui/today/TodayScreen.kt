@@ -320,7 +320,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
 }
 
 /** The notes that can sit above the times, most pressing first. */
-private enum class TodayNote { MOON, SEASON_RAMADAN, SOURCE_AWAY, SELANGOR, LONG_DAYS, SEASON, JUMUAH, QADR }
+private enum class TodayNote { MOON, RAJAB, SEASON_RAMADAN, SOURCE_AWAY, SELANGOR, LONG_DAYS, SEASON, JUMUAH, QADR }
 
 @Composable
 private fun todayNotes(f: TodayFrame): List<TodayNote> {
@@ -331,6 +331,8 @@ private fun todayNotes(f: TodayFrame): List<TodayNote> {
     val invite = MoonSighting.invite(f.state.directories.calendar, r.activePlace?.countryCode, zoned)
     return buildList {
         if (invite != null && !MoonWatch.isHandled(context, invite)) add(TodayNote.MOON)
+        // 1 Rajab only: the dua note comes first.
+        if (r.rajabNote(f.now) != null) add(TodayNote.RAJAB)
         // In Ramadan the fasting card comes before every other note.
         if (phase == Season.Phase.RAMADAN) add(TodayNote.SEASON_RAMADAN)
         if (r.sourceAwayKey() != null && r.awayFromSourceCountry != null) add(TodayNote.SOURCE_AWAY)
@@ -349,6 +351,7 @@ private fun todayNotes(f: TodayFrame): List<TodayNote> {
 private fun TodayNoteView(f: TodayFrame, note: TodayNote) {
     when (note) {
         TodayNote.MOON -> MoonInviteCard(f.state)
+        TodayNote.RAJAB -> RajabNote(f.state, f.now)
         TodayNote.SEASON_RAMADAN, TodayNote.SEASON -> SeasonCard(f.state, f.now)
         TodayNote.SOURCE_AWAY -> SourceAwayNote(f.state)
         TodayNote.SELANGOR -> SelangorNote(f.state, f.now)

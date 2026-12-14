@@ -1582,12 +1582,14 @@ private struct TodayNotes: View {
 
 /// The notes that can sit above the times, most pressing first.
 private enum TodayNote: Hashable {
-    case moon, sourceAway, selangor, longDays, season, jumuah, qadr
+    case moon, rajab, sourceAway, selangor, longDays, season, jumuah, qadr
 
     @MainActor static func showing(_ model: AppModel, now: Date) -> [TodayNote] {
         var notes: [TodayNote] = []
         let phase = model.season(at: now).phase
         if moonInvite(model, now: now) { notes.append(.moon) }
+        // 1 Rajab only: the dua note comes first.
+        if model.rajabNote(now) != nil { notes.append(.rajab) }
         // In Ramadan the fasting card comes before every other note.
         if phase == .ramadan { notes.append(.season) }
         if model.sourceAwayNote() != nil { notes.append(.sourceAway) }
@@ -1621,6 +1623,7 @@ private struct TodayNoteView: View {
     var body: some View {
         switch note {
         case .moon: MoonInviteCard(now: now)
+        case .rajab: RajabNote(now: now)
         case .sourceAway: SourceAwayNote()
         case .selangor: SelangorNote(now: now)
         case .longDays: LongDaysNote(now: now)
@@ -1711,6 +1714,35 @@ private struct LongDaysNote: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
+                    Button { withAnimation(.snappy) { model.closeLongDaysNote(key) } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(w.close)
+                }
+            }
+        }
+    }
+}
+
+/// 1 Rajab only: the dua many Muslims make, closable.
+private struct RajabNote: View {
+    @Environment(AppModel.self) private var model
+    let now: Date
+
+    var body: some View {
+        if let key = model.rajabNote(now) {
+            let w = RajabDua.words(model.appLang)
+            GlassCard {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(spacing: 6) {
+                        Text(w.title).font(.headline)
+                        Text(RajabDua.arabic).font(.title2).multilineTextAlignment(.center)
+                            .environment(\.layoutDirection, .rightToLeft)
+                        Text(w.meaning).font(.subheadline).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        Text(w.weak).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity)
                     Button { withAnimation(.snappy) { model.closeLongDaysNote(key) } } label: {
                         Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
                     }
