@@ -23,7 +23,8 @@ import java.time.ZonedDateTime
  *         --es tab prayer --es now 2026-10-25T20:49:00+08:00 --ez more false
  *
  * variant: home (Pasir Ris, Singapore), travel (just landed in Hanoi), visitor
- * (from Sydney in Kuala Lumpur) or makkah. Nothing in demo mode is saved.
+ * (from Sydney in Kuala Lumpur) or makkah. --es kaaba jeddah adds a Journey to the
+ * Kaaba up to that stop. Nothing in demo mode is saved.
  */
 data class DemoConfig(
     val variant: String = "home",
@@ -39,6 +40,8 @@ data class DemoConfig(
     val reviewStores: Boolean = false,
     /** --es season ramadan (or sighting, last_ten, raya, syawal): the tester's Ramadan preview. */
     val season: com.prayertimesasia.core.SeasonPreview = com.prayertimesasia.core.SeasonPreview.OFF,
+    /** --es kaaba start|doha|jeddah|haram|done: a made-up Umrah from Singapore on the Journey to the Kaaba (as the web's &kaaba=). */
+    val kaaba: String? = null,
 ) {
     val pasirRis = Place(id = "demo-pasir-ris", name = "Pasir Ris", countryCode = "SG", countryName = "Singapore",
         timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.3721, 103.9474))
@@ -56,6 +59,7 @@ data class DemoConfig(
             trackerEnabled = true, prayedLog = log, appearance = appearance, todayStyle = style, showMore = showMore,
         )
         if (review) p = p.copy(openDayCount = 10)
+        if (kaaba != null) p = p.copy(kaabaJourneys = com.prayertimesasia.core.Kaaba.demo(kaaba, nowForStreak.toEpochMilli()))
         if (season != com.prayertimesasia.core.SeasonPreview.OFF) {
             p = p.copy(seasonPreview = season, khatamPlan = true,
                 fastLog = (1..10).associate { back ->
@@ -134,6 +138,7 @@ data class DemoConfig(
                 season = pick(com.prayertimesasia.core.SeasonPreview.entries.toTypedArray(), intent.getStringExtra("season")) {
                     listOf(it.name, it.name.replace("_", ""))
                 } ?: com.prayertimesasia.core.SeasonPreview.OFF,
+                kaaba = intent.getStringExtra("kaaba"),
             )
         }
     }

@@ -19,6 +19,7 @@ import com.prayertimesasia.core.withAllFive
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.Coordinates
+import com.prayertimesasia.core.Kaaba
 import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
@@ -46,6 +47,14 @@ import com.prayertimesasia.app.ui.components.word
 import com.prayertimesasia.app.alarms.Notifications
 
 enum class Tab { PRAYER, QIBLA, FALAK, MASJID, SETTINGS }
+
+/** The Journey to the Kaaba sheets (ui/qibla/KaabaJourney.kt). */
+sealed class KaabaSheet {
+    data object Start : KaabaSheet()
+    /** One journey: the one under way when [id] is null. */
+    data class Journey(val id: String? = null) : KaabaSheet()
+    data object Past : KaabaSheet()
+}
 
 /** What the activity can ask the user for; the app state asks through it. */
 interface Permissions {
@@ -136,6 +145,11 @@ class AppState(
     var showDayRequest by mutableStateOf<Int?>(null)
     /** A masjid from a screen's QR code, waiting for the user to say yes. */
     var pendingMasjid by mutableStateOf<MasjidLink?>(null)
+    /** The Journey to the Kaaba sheet that is open, or null. */
+    var kaabaSheet by mutableStateOf<KaabaSheet?>(null)
+    /** A new country (or Makkah) not yet marked on the journey under way. In memory only: asked once, when the app opens there. */
+    var kaabaAsk by mutableStateOf<Place?>(null)
+        private set
     var locationRequested by mutableStateOf(false)
     var permissions: Permissions? = null
     /** Screenshots: pretend the phone faces the qibla. */
@@ -216,9 +230,9 @@ class AppState(
         store?.save(prefs)
         // Ticking a prayer in the tracker shouldn't reschedule every alarm.
         val a = prefs.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
-            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
+            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet(), kaabaJourneys = emptyList())
         val b = old.copy(prayedLog = emptyMap(), madeUpLog = emptyMap(), rugArchived = 0, sunnahLog = emptyMap(), sunnahArchived = 0.0, showSunnah = true, showNowPill = true, ramadanPicks = emptyMap(), ramadanEarned = emptyMap(), trackerStart = null, trackerLastSeen = null, fairFrom = null, madeUpToday = emptyMap(), rugChosen = emptyList(), excusedDays = emptySet(), trackerPausedSince = null, showMore = false,
-            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet())
+            fastLog = emptyMap(), fastOwed = emptyList(), fastMadeUp = 0, restEndedAt = null, restReason = "", tarawihLog = emptySet(), tarawihRakaat = null, quranLog = emptySet(), zakatPaid = emptySet(), kaabaJourneys = emptyList())
         if (a == b) {
             // Starting or ending rest days changes which alerts are quiet (the pause itself is blanked above).
             if (old.trackerPausedSince != prefs.trackerPausedSince) rescheduleAlerts()
@@ -247,7 +261,7 @@ class AppState(
 
     // MARK: Follow me when I travel
 
-    init { ensureTrackerStart(); if (sideEffects) applyFollowing() }
+    init { ensureTrackerStart(); if (sideEffects) applyFollowing(); askKaabaStop(resolver.activePlace) }
 
     /** Watches for big moves when the switch is on and the phone allows it; stops otherwise. */
     fun applyFollowing() {
@@ -393,6 +407,7 @@ class AppState(
     /** Travel mode: notice a new country, remember when we got here, show the welcome card. */
     private fun arrived(place: Place) {
         noticeCityChange(place)
+        askKaabaStop(place)
         update { prev ->
             var p = prev
             if (p.home == null && place.countryCode != null && place.name != "Current location") p = p.copy(home = place)
@@ -406,6 +421,56 @@ class AppState(
             }
             p
         }
+    }
+
+    // MARK: Journey to the Kaaba (core Kaaba.kt). Stays on this phone until it is shared.
+
+    /** The journey under way, if any. */
+    val kaabaJourney: Kaaba.Journey? get() = prefs.kaabaJourneys.firstOrNull { it.isActive }
+
+    private val nowMillis: Long get() = now.toEpochMilli()
+
+    private fun replaceKaaba(j: Kaaba.Journey) = update { p -> p.copy(kaabaJourneys = p.kaabaJourneys.map { if (it.id == j.id) j else it }) }
+
+    /** Start from where the phone is now. Only one journey runs at a time; keeps the last 20. */
+    fun startKaabaJourney(kind: Kaaba.Kind) {
+        val here = resolver.activePlace ?: return
+        if (kaabaJourney != null) return
+        kaabaAsk = null
+        update { it.copy(kaabaJourneys = (listOf(Kaaba.start(kind, Kaaba.Here.of(here), nowMillis)) + it.kaabaJourneys).take(20)) }
+    }
+
+    /** "I'm here": marks the place the app asked about, else where the phone is now. */
+    fun markKaabaHere() {
+        val j = kaabaJourney ?: return
+        val here = kaabaAsk ?: resolver.activePlace ?: return
+        kaabaAsk = null
+        replaceKaaba(Kaaba.markHere(j, Kaaba.Here.of(here), nowMillis))
+    }
+
+    /** "Not now" on the question: not asked again in this country. */
+    fun dismissKaabaAsk() {
+        val j = kaabaJourney
+        val code = kaabaAsk?.countryCode
+        kaabaAsk = null
+        if (j != null) replaceKaaba(Kaaba.markAsked(j, code))
+    }
+
+    /** Takes back the last stop (never the first), on the journey under way or the latest one. */
+    fun undoKaabaStop() {
+        val j = kaabaJourney ?: prefs.kaabaJourneys.firstOrNull() ?: return
+        replaceKaaba(Kaaba.undoLast(j))
+    }
+
+    fun endKaabaJourney() {
+        val j = kaabaJourney ?: return
+        replaceKaaba(j.copy(doneAt = nowMillis))
+    }
+
+    fun deleteKaabaJourney(id: String) = update { p -> p.copy(kaabaJourneys = p.kaabaJourneys.filter { it.id != id }) }
+
+    private fun askKaabaStop(place: Place?) {
+        if (place != null && place.name != "Current location" && Kaaba.shouldAsk(kaabaJourney, Kaaba.Here.of(place))) kaabaAsk = place
     }
 
     // MARK: Fair calendar (core Rugs.kt)

@@ -233,6 +233,10 @@ private fun QiblaContent(state: AppState, place: Place) {
             Text(tr(R.string.qibla_lockedLine), style = lookText(15.sp), color = look.c.accentText, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 12.dp, start = 24.dp, end = 24.dp).alpha(lockAlpha))
         }
+        // Journey to the Kaaba: the question in a new country, then the quiet card (KaabaJourney.kt).
+        val side = Modifier.padding(horizontal = if (look.bands) 24.dp else 0.dp)
+        KaabaAskCard(state, Modifier.padding(top = 16.dp).then(side))
+        KaabaEntry(state, Modifier.padding(top = 22.dp).then(side))
         Steps(compass || state.demoAligned || fixedHeading != null, live, sunPath = look.sunPath, bearing = bearing,
             modifier = Modifier.padding(top = 22.dp).padding(horizontal = if (look.bands) 24.dp else 0.dp))
         TellUsLine(state, Reviews.NoteKind.BROKE, look.c.tx2)

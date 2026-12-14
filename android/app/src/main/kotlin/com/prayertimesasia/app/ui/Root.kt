@@ -244,6 +244,12 @@ private fun RootContent(state: AppState) {
             state.pendingMasjid?.let { link ->
                 AppSheet({ state.pendingMasjid = null }) { MasjidLinkSheetContent(state, link) }
             }
+            when (val k = state.kaabaSheet) {
+                com.prayertimesasia.app.KaabaSheet.Start -> AppSheet({ state.kaabaSheet = null }) { com.prayertimesasia.app.ui.qibla.KaabaStartSheet(state) }
+                is com.prayertimesasia.app.KaabaSheet.Journey -> AppSheet({ state.kaabaSheet = null }) { com.prayertimesasia.app.ui.qibla.KaabaJourneySheet(state, k.id) }
+                com.prayertimesasia.app.KaabaSheet.Past -> AppSheet({ state.kaabaSheet = null }) { com.prayertimesasia.app.ui.qibla.KaabaListSheet(state) }
+                null -> {}
+            }
             // The quick guide no longer opens by itself: a small tip on the Prayer screen offers it, and Settings, Help opens it too.
             if (state.showTourRequest) GuideDialog(state) { state.showTourRequest = false }
         }
