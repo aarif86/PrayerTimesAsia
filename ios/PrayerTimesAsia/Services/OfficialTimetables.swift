@@ -131,10 +131,19 @@ final class OfficialTimetables {
 
     /// Which official table applies, if any. Only when the method in use is that
     /// authority's own - a user who pinned another method gets that method.
+    /// Choosing MUIS or JAKIM near (not only inside) its country uses that
+    /// authority's own table too, e.g. JAKIM's Johor zone from Singapore.
     static func source(for place: Place, method: CalculationMethod, zoneOverride: String?) -> Source? {
-        switch (place.countryCode?.uppercased(), method.id) {
-        case ("SG", "muis"): return .muis
-        case ("MY", "jakim"): return .jakim(zone: zoneOverride ?? nearestJakimZone(to: place.coordinates))
+        let country = place.countryCode?.uppercased()
+        if method.id == "muis", country == "SG" || Geo.distanceKm(place.coordinates, singaporeCentre) <= nearbyKm {
+            return .muis
+        }
+        if method.id == "jakim" {
+            if country == "MY" || zoneOverride != nil { return .jakim(zone: zoneOverride ?? nearestJakimZone(to: place.coordinates)) }
+            if let near = nearestJakimZoneAndDistance(to: place.coordinates), near.1 <= nearbyKm { return .jakim(zone: near.0) }
+            return nil
+        }
+        switch (country, method.id) {
         case ("ID", "kemenag"):
             guard let name = place.district ?? place.region ?? (place.name == "Current location" ? nil : place.name)
             else { return nil }
@@ -207,13 +216,24 @@ final class OfficialTimetables {
     }
 
     static func nearestJakimZone(to c: Coordinates) -> String {
-        var best = ("WLY01", Double.greatestFiniteMagnitude)
+        nearestJakimZoneAndDistance(to: c)?.0 ?? "WLY01"
+    }
+
+    static func nearestJakimZoneAndDistance(to c: Coordinates) -> (String, Double)? {
+        var best: (String, Double)?
         for (zone, lat, lng) in JakimZones.points {
             let d = Geo.distanceKm(c, Coordinates(latitude: lat, longitude: lng))
-            if d < best.1 { best = (zone, d) }
+            if d < (best?.1 ?? .greatestFiniteMagnitude) { best = (zone, d) }
         }
-        return best.0
+        return best
     }
+
+    /// Central Singapore, and how far from an authority's area its own table is
+    /// still used when you choose that authority (Johor Bahru to Singapore is ~25 km).
+    static let singaporeCentre = Coordinates(latitude: 1.3521, longitude: 103.8198)
+    static let nearbyKm = 40.0
+    /// MUIS years published as a PDF but not yet on data.gov.sg (tools/publish_muis.py).
+    static let muisFeed = URL(string: "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/sg-muis.json")!
 
     func times(_ source: Source, year: Int, month: Int, day: Int) -> [Prayer: String]? {
         _ = revision
@@ -245,8 +265,14 @@ final class OfficialTimetables {
             let table: [String: [String: String]]
             switch source {
             case .muis:
-                guard let dataset = await Self.muisDataset(year: year) else { throw URLError(.fileDoesNotExist) }
-                table = try await Self.fetchMUIS(dataset: dataset)
+                // data.gov.sg first; a year MUIS has published but data.gov.sg
+                // hasn't yet comes from the app's own feed of MUIS's timetable.
+                if let dataset = await Self.muisDataset(year: year),
+                   let fromDataset = try? await Self.fetchMUIS(dataset: dataset), fromDataset.count > 25 {
+                    table = fromDataset
+                } else {
+                    table = try Self.parseLondon(try await Self.get(Self.muisFeed)).filter { $0.key.hasPrefix("\(year)-") }
+                }
             case .jakim(let zone):
                 table = try await Self.fetchJAKIM(zone: zone, year: year)
             case .kemenag(let regency):
@@ -290,7 +316,20 @@ final class OfficialTimetables {
         c.queryItems = [.init(name: "r", value: "esolatApi/takwimsolat"),
                         .init(name: "period", value: "year"),
                         .init(name: "zone", value: zone)]
-        let data = try await get(c.url!)
+        let thisYear = try parseJAKIM(try await get(c.url!), year: year)
+        if thisYear.count > 25 { return thisYear }
+        // period=year is only the current year. Another year (next year, read in
+        // December) is asked for as a date range.
+        c.queryItems = [.init(name: "r", value: "esolatApi/takwimsolat"),
+                        .init(name: "period", value: "duration"),
+                        .init(name: "zone", value: zone)]
+        var request = URLRequest(url: c.url!, timeoutInterval: 30)
+        request.httpMethod = "POST"
+        request.setValue("PrayerTimesAsia/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.httpBody = Data("datestart=\(year)-01-01&dateend=\(year)-12-31".utf8)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return try parseJAKIM(data, year: year)
     }
 

@@ -2529,6 +2529,8 @@
   "alerts.seeAway": "Dehors",
   "today.tickTip": "Vous avez prié {name} ? Touchez pour la cocher. Maintenez pour une prière rattrapée.",
   "source.gradeWord": "Niveau {grade}, {name}",
+  "source.noTable": "Pas encore de calendrier {authority} pour cette date",
+  "source.noTableDetail": "L'application n'a pas encore le calendrier de {authority} pour cette date. Il se peut qu'il ne soit pas publié, ou pas encore téléchargé. En attendant, ces horaires sont calculés avec la méthode {authority} et peuvent différer d'une ou deux minutes.",
   "alerts.alarmNote26": "Un réveil sonne même en mode Silencieux et Concentration, comme l'app Horloge. Touchez Arrêter pour le couper. Répéter 5 min le fait sonner encore une fois 5 minutes plus tard.",
   "settings.qiyamAbout": "Vers {time} ici.",
   "verify.kindTimetable": "Horaires",

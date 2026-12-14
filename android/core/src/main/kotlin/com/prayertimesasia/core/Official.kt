@@ -116,10 +116,19 @@ object Official {
      * Which official table applies, if any. Only when the method in use is that
      * authority's own - a user who pinned another method gets that method.
      */
-    fun source(place: Place, method: CalculationMethod, zoneOverride: String?): OfficialSource? =
-        when (place.countryCode?.uppercase() to method.id) {
-            "SG" to "muis" -> OfficialSource.Muis
-            "MY" to "jakim" -> OfficialSource.Jakim(zoneOverride ?: nearestJakimZone(place.coordinates))
+    fun source(place: Place, method: CalculationMethod, zoneOverride: String?): OfficialSource? {
+        val country = place.countryCode?.uppercase()
+        // Choosing MUIS or JAKIM near (not only inside) its country uses that
+        // authority's own table too, e.g. JAKIM's Johor zone from Singapore.
+        if (method.id == "muis" && (country == "SG" || Geo.distanceKm(place.coordinates, SINGAPORE_CENTRE) <= NEARBY_KM)) {
+            return OfficialSource.Muis
+        }
+        if (method.id == "jakim") {
+            if (country == "MY" || zoneOverride != null) return OfficialSource.Jakim(zoneOverride ?: nearestJakimZone(place.coordinates))
+            val near = nearestJakimZoneAndDistance(place.coordinates)
+            return if (near != null && near.second <= NEARBY_KM) OfficialSource.Jakim(near.first) else null
+        }
+        return when (country to method.id) {
             "ID" to "kemenag" -> {
                 val name = place.district ?: place.region ?: (if (place.name == "Current location") null else place.name)
                 name?.let { OfficialSource.Kemenag(it) }
@@ -130,6 +139,15 @@ object Official {
                 if (Geo.distanceKm(place.coordinates, LONDON_CENTRE) <= LONDON_RADIUS_KM) OfficialSource.London else null
             else -> null
         }
+    }
+
+    /** Central Singapore, and how far from an authority's area its own table is still used when you choose it. */
+    val SINGAPORE_CENTRE = Coordinates(1.3521, 103.8198)
+    const val NEARBY_KM = 40.0
+    /** MUIS years published as a PDF but not yet on data.gov.sg (tools/publish_muis.py). */
+    const val MUIS_FEED = "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/sg-muis.json"
+    /** e-Solat's period=year is only the current year; another year is asked for as a date range (POST datestart, dateend). */
+    fun jakimRangeUrl(zone: String) = "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=duration&zone=$zone"
 
     const val LONDON_FEED = "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/gb-london.json"
     /** Central London; the timetable is for Greater London. */
@@ -194,13 +212,15 @@ object Official {
         return out
     }
 
-    fun nearestJakimZone(c: Coordinates): String {
-        var best = "WLY01" to Double.MAX_VALUE
+    fun nearestJakimZone(c: Coordinates): String = nearestJakimZoneAndDistance(c)?.first ?: "WLY01"
+
+    fun nearestJakimZoneAndDistance(c: Coordinates): Pair<String, Double>? {
+        var best: Pair<String, Double>? = null
         for ((zone, lat, lng) in JakimZones.points) {
             val d = Geo.distanceKm(c, Coordinates(lat, lng))
-            if (d < best.second) best = zone to d
+            if (d < (best?.second ?: Double.MAX_VALUE)) best = zone to d
         }
-        return best.first
+        return best
     }
 
     private val json = Json { ignoreUnknownKeys = true }

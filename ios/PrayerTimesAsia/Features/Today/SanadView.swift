@@ -101,7 +101,8 @@ struct SanadSheet: View {
                             Text(day.officialSource ?? model.method.name).font(.subheadline)
                             Text(model.timeKind(day).explanation).font(.footnote).foregroundStyle(.secondary)
                             Text(detail).font(.footnote).foregroundStyle(.secondary)
-                            Text(W("source.gradeName", ["grade": day.grade.rawValue, "name": day.grade.title]))
+                            Text(model.missingTableAuthority(day).map { W("source.noTableDetail", ["authority": $0]) }
+                                 ?? W("source.gradeName", ["grade": day.grade.rawValue, "name": day.grade.title]))
                                 .font(.footnote).foregroundStyle(.secondary)
                             Text(W("settings.followAuthority")).font(.footnote).foregroundStyle(.secondary)
                             if model.selangorNotice(day.time(.dhuhr)) {

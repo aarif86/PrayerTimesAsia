@@ -75,10 +75,18 @@ class OfficialRepository(context: Context) {
             if (failed != null && System.currentTimeMillis() - failed < 30 * 60_000L) return@withContext false
             val table: OfficialTable = when (source) {
                 OfficialSource.Muis -> {
-                    val dataset = muisDataset(year) ?: error("No MUIS dataset for $year")
-                    Official.parseMuis(Http.get(Official.muisUrl(dataset)))
+                    // data.gov.sg first; a year MUIS has published but data.gov.sg hasn't
+                    // yet comes from the app's own feed of MUIS's timetable.
+                    val fromDataset = muisDataset(year)?.let { runCatching { Official.parseMuis(Http.get(Official.muisUrl(it))) }.getOrNull() }
+                    if (fromDataset != null && fromDataset.size > 25) fromDataset
+                    else Official.parseLondon(Http.get(Official.MUIS_FEED)).filterKeys { it.startsWith("$year-") }
                 }
-                is OfficialSource.Jakim -> Official.parseJakim(Http.get(Official.jakimUrl(source.zone)), year)
+                is OfficialSource.Jakim -> {
+                    val thisYear = Official.parseJakim(Http.get(Official.jakimUrl(source.zone)), year)
+                    if (thisYear.size > 25) thisYear
+                    else Official.parseJakim(Http.postForm(Official.jakimRangeUrl(source.zone),
+                        mapOf("datestart" to "$year-01-01", "dateend" to "$year-12-31")), year)
+                }
                 is OfficialSource.Kemenag -> fetchKemenag(source.regency, year)
                 OfficialSource.London -> Official.parseLondon(Http.get(Official.LONDON_FEED)).filterKeys { it.startsWith("$year-") }
                 is OfficialSource.Brunei -> Official.parseLondon(Http.get(Official.bruneiFeed(source.zone))).filterKeys { it.startsWith("$year-") }

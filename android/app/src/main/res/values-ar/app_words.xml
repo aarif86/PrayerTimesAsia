@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">خارج المنزل</string>
     <string name="today_tickTip" formatted="false">صليت {name}؟ اضغط عليها لتعليمها. اضغط مطولًا للقضاء.</string>
     <string name="source_gradeWord" formatted="false">الدرجة {grade}، {name}</string>
+    <string name="source_noTable" formatted="false">لا يوجد جدول {authority} لهذا التاريخ بعد</string>
+    <string name="source_noTableDetail" formatted="false">لا يتوفر في التطبيق جدول {authority} لهذا التاريخ بعد. ربما لم يُنشر، أو لم يُنزَّل. وحتى يصل، تُحسب هذه الأوقات بطريقة {authority} وقد تختلف بدقيقة أو دقيقتين.</string>
     <string name="alerts_alarmNote26" formatted="false">يرن المنبه حتى في الوضع الصامت ووضع التركيز، مثل تطبيق الساعة. اضغط إيقاف لإنهائه. الغفوة 5 دقائق تعيده مرة أخرى بعد 5 دقائق.</string>
     <string name="settings_qiyamAbout" formatted="false">نحو {time} هنا.</string>
     <string name="verify_kindTimetable" formatted="false">جدول المواقيت</string>

@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">Away</string>
     <string name="today_tickTip" formatted="false">Prayed {name}? Tap it to tick it off. Hold it for made up.</string>
     <string name="source_gradeWord" formatted="false">Grade {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">No {authority} timetable for this date yet</string>
+    <string name="source_noTableDetail" formatted="false">The app doesn\'t have {authority}\'s timetable for this date yet. It may not be published, or it hasn\'t downloaded. Until it arrives, these times are worked out with the {authority} method and can differ by a minute or two.</string>
     <string name="alerts_alarmNote26" formatted="false">An alarm rings even in Silent mode and Focus, like the Clock app. Tap Stop to end it. Snooze 5 min rings it once more in 5 minutes.</string>
     <string name="settings_qiyamAbout" formatted="false">About {time} here.</string>
     <string name="verify_kindTimetable" formatted="false">Timetable</string>

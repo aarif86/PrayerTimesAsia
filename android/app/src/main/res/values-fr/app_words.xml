@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">Dehors</string>
     <string name="today_tickTip" formatted="false">Vous avez prié {name} ? Touchez pour la cocher. Maintenez pour une prière rattrapée.</string>
     <string name="source_gradeWord" formatted="false">Niveau {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">Pas encore de calendrier {authority} pour cette date</string>
+    <string name="source_noTableDetail" formatted="false">L\'application n\'a pas encore le calendrier de {authority} pour cette date. Il se peut qu\'il ne soit pas publié, ou pas encore téléchargé. En attendant, ces horaires sont calculés avec la méthode {authority} et peuvent différer d\'une ou deux minutes.</string>
     <string name="alerts_alarmNote26" formatted="false">Un réveil sonne même en mode Silencieux et Concentration, comme l\'app Horloge. Touchez Arrêter pour le couper. Répéter 5 min le fait sonner encore une fois 5 minutes plus tard.</string>
     <string name="settings_qiyamAbout" formatted="false">Vers {time} ici.</string>
     <string name="verify_kindTimetable" formatted="false">Horaires</string>

@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">Di luar</string>
     <string name="today_tickTip" formatted="false">Sudah salat {name}? Ketuk untuk mencentang. Tekan lama untuk qada.</string>
     <string name="source_gradeWord" formatted="false">Tingkat {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">Belum ada jadwal {authority} untuk tanggal ini</string>
+    <string name="source_noTableDetail" formatted="false">Aplikasi belum memiliki jadwal {authority} untuk tanggal ini. Mungkin belum diterbitkan, atau belum diunduh. Sampai jadwal itu tersedia, waktu ini dihitung dengan metode {authority} dan bisa berbeda satu atau dua menit.</string>
     <string name="alerts_alarmNote26" formatted="false">Alarm berbunyi meski dalam mode Senyap dan Fokus, seperti app Jam. Ketuk Berhenti untuk mengakhirinya. Tunda 5 mnt membunyikannya sekali lagi 5 menit kemudian.</string>
     <string name="settings_qiyamAbout" formatted="false">Sekitar {time} di sini.</string>
     <string name="verify_kindTimetable" formatted="false">Jadwal</string>

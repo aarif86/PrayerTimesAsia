@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">Dışarıda</string>
     <string name="today_tickTip" formatted="false">{name} kıldınız mı? İşaretlemek için dokunun. Kaza için basılı tutun.</string>
     <string name="source_gradeWord" formatted="false">Derece {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">Bu tarih için henüz {authority} takvimi yok</string>
+    <string name="source_noTableDetail" formatted="false">Uygulamada bu tarih için henüz {authority} takvimi yok. Yayımlanmamış ya da indirilmemiş olabilir. Gelene kadar bu vakitler {authority} yöntemiyle hesaplanır ve bir iki dakika farklı olabilir.</string>
     <string name="alerts_alarmNote26" formatted="false">Alarm, Saat uygulaması gibi Sessiz modda ve Odak\'ta bile çalar. Bitirmek için Durdur\'a dokunun. 5 dk ertele onu 5 dakika sonra bir kez daha çaldırır.</string>
     <string name="settings_qiyamAbout" formatted="false">Burada yaklaşık {time}.</string>
     <string name="verify_kindTimetable" formatted="false">Vakit cetveli</string>

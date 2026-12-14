@@ -191,10 +191,22 @@ export function sameSource(a: OfficialSource | null, b: OfficialSource | null): 
 }
 
 /** Which official table applies, if any. Only when the method in use is that authority's own. */
+/** Central Singapore, and how far from an authority's area its own table is still used when you choose it. */
+export const SINGAPORE_CENTRE: Coordinates = { latitude: 1.3521, longitude: 103.8198 }
+export const NEARBY_KM = 40
+/** MUIS years published as a PDF but not yet on data.gov.sg (tools/publish_muis.py). */
+export const MUIS_FEED = `${FEEDS_BASE}sg-muis.json`
+
 export function officialSourceFor(place: Place, method: CalculationMethod, zoneOverride: string | null | undefined): OfficialSource | null {
   const code = place.countryCode?.toUpperCase()
-  if (code === 'SG' && method.id === 'muis') return { kind: 'muis' }
-  if (code === 'MY' && method.id === 'jakim') return { kind: 'jakim', zone: zoneOverride ?? nearestJakimZone(place.coordinates) }
+  // Choosing MUIS or JAKIM near (not only inside) its country uses that
+  // authority's own table too, e.g. JAKIM's Johor zone from Singapore.
+  if (method.id === 'muis' && (code === 'SG' || distanceKm(place.coordinates, SINGAPORE_CENTRE) <= NEARBY_KM)) return { kind: 'muis' }
+  if (method.id === 'jakim') {
+    if (code === 'MY' || zoneOverride) return { kind: 'jakim', zone: zoneOverride ?? nearestJakimZone(place.coordinates) }
+    const near = nearestJakimZoneAndDistance(place.coordinates)
+    return near && near.km <= NEARBY_KM ? { kind: 'jakim', zone: near.zone } : null
+  }
   if (code === 'ID' && method.id === 'kemenag') {
     const name = place.district ?? place.region ?? (place.name === 'Current location' ? null : place.name)
     return name ? { kind: 'kemenag', regency: name } : null
@@ -206,10 +218,14 @@ export function officialSourceFor(place: Place, method: CalculationMethod, zoneO
 }
 
 export function nearestJakimZone(c: Coordinates): string {
-  let best = 'WLY01', bestKm = Number.MAX_VALUE
+  return nearestJakimZoneAndDistance(c)?.zone ?? 'WLY01'
+}
+
+export function nearestJakimZoneAndDistance(c: Coordinates): { zone: string; km: number } | null {
+  let best: { zone: string; km: number } | null = null
   for (const [zone, lat, lng] of JAKIM_POINTS) {
     const d = distanceKm(c, { latitude: lat, longitude: lng })
-    if (d < bestKm) { best = zone; bestKm = d }
+    if (!best || d < best.km) best = { zone, km: d }
   }
   return best
 }

@@ -61,6 +61,21 @@ class OfficialTest {
         assertEquals("kemenag-BANDUNG-2026", OfficialSource.Kemenag("Kota Bandung").cacheKey(2026))
     }
 
+    @Test fun choosingAnAuthorityNearItsCountryUsesItsOwnTable() {
+        // JAKIM chosen in Singapore: JAKIM's nearest zone table (Johor), not only its formula.
+        val pasirRis = Place(name = "Pasir Ris", countryCode = "SG", countryName = "Singapore", timeZoneId = "Asia/Singapore",
+            coordinates = Coordinates(1.3721, 103.9474))
+        assertEquals(OfficialSource.Jakim("JHR02"), Official.source(pasirRis, CalculationMethod.JAKIM, null))
+        assertEquals(OfficialSource.Jakim("JHR01"), Official.source(pasirRis, CalculationMethod.JAKIM, "JHR01"))
+        val jb = Place(name = "JB", countryCode = "MY", countryName = "Malaysia", timeZoneId = "Asia/Kuala_Lumpur",
+            coordinates = Coordinates(1.4927, 103.7414))
+        assertEquals(OfficialSource.Muis, Official.source(jb, CalculationMethod.MUIS, null))
+        val london = Place(name = "London", countryCode = "GB", countryName = "United Kingdom", timeZoneId = "Europe/London",
+            coordinates = Coordinates(51.5, -0.12))
+        assertNull(Official.source(london, CalculationMethod.JAKIM, null))
+        assertNull(Official.source(london, CalculationMethod.MUIS, null))
+    }
+
     private val cities = listOf(
         "1201" to "KAB. BANDUNG", "1202" to "KAB. BANDUNG BARAT", "1219" to "KOTA BANDUNG",
         "1204" to "KAB. BOGOR", "1222" to "KOTA BOGOR", "1301" to "KOTA JAKARTA",

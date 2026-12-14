@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">گھر سے باہر</string>
     <string name="today_tickTip" formatted="false">{name} پڑھ لی؟ نشان لگانے کے لیے تھپتھپائیں۔ قضا کے لیے دبا کر رکھیں۔</string>
     <string name="source_gradeWord" formatted="false">درجہ {grade}، {name}</string>
+    <string name="source_noTable" formatted="false">اس تاریخ کے لیے ابھی {authority} کا ٹائم ٹیبل نہیں</string>
+    <string name="source_noTableDetail" formatted="false">ایپ میں اس تاریخ کے لیے ابھی {authority} کا ٹائم ٹیبل نہیں ہے۔ ہو سکتا ہے یہ شائع نہ ہوا ہو، یا ڈاؤن لوڈ نہ ہوا ہو۔ اس کے آنے تک یہ اوقات {authority} کے طریقے سے نکالے جاتے ہیں اور ایک دو منٹ کا فرق ہو سکتا ہے۔</string>
     <string name="alerts_alarmNote26" formatted="false">الارم سائلنٹ اور فوکس میں بھی بجتا ہے، گھڑی ایپ کی طرح۔ بند کرنے کے لیے روکیں تھپتھپائیں۔ 5 منٹ اسنوز اسے 5 منٹ بعد ایک بار پھر بجاتا ہے۔</string>
     <string name="settings_qiyamAbout" formatted="false">یہاں تقریباً {time}۔</string>
     <string name="verify_kindTimetable" formatted="false">اوقات کا جدول</string>

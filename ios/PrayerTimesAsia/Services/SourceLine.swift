@@ -17,8 +17,18 @@ extension AppModel {
         case .formula: base = W("source.line.worked", ["authority": authority])
         case .calculated: base = W("source.line.worked", ["authority": method.name])
         }
+        if let missing = missingTableAuthority(day) {
+            return "\(base) · \(W("source.noTable", ["authority": missing]))"
+        }
         // The letter carries its word, so a D or an F never reads like a failing mark.
         return "\(base) · \(W("source.gradeWord", ["grade": day.grade.rawValue, "name": day.grade.title]))"
+    }
+
+    /// The authority whose published timetable doesn't cover this day yet (not published,
+    /// or not downloaded), so the day is worked out with its method. Nil otherwise.
+    func missingTableAuthority(_ day: PrayerDay) -> String? {
+        guard day.grade == .calculated, let source = officialSource else { return nil }
+        return source.authority
     }
 
     /// "Maghrib +2 min, set by you" for each prayer the person moved.

@@ -19,7 +19,7 @@ import { alertSupport } from '../services/notifications'
 import { isDesktopApp } from '../services/desktop'
 import { fetchOK } from '../services/storage'
 import { store, useNow, useStore } from '../services/store'
-import { closeSheet, fmtDate, GRADE_TINT, Segmented, Sheet, openSheet, ToggleItem } from './common'
+import { closeSheet, fmtDate, GRADE_TINT, missingTableAuthority, Segmented, Sheet, openSheet, ToggleItem } from './common'
 import { TabJourney } from './icons'
 import { setFlightDestination } from './Flight'
 import { HijriMonthCard } from './HijriCalendar'
@@ -261,7 +261,9 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
             <div class="subhead">{day.officialSource ?? s.method.name}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{timeKindExplanation(kind)}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{detail}</div>
-            <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
+            <div class="footnote secondary" style={{ marginTop: '4px' }}>{missingTableAuthority(day)
+              ? tr('source.noTableDetail', { authority: missingTableAuthority(day)! })
+              : tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('settings.followAuthority')}</div>
             {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>

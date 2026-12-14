@@ -2529,6 +2529,8 @@
   "alerts.seeAway": "Di luar",
   "today.tickTip": "Sudah salat {name}? Ketuk untuk mencentang. Tekan lama untuk qada.",
   "source.gradeWord": "Tingkat {grade}, {name}",
+  "source.noTable": "Belum ada jadwal {authority} untuk tanggal ini",
+  "source.noTableDetail": "Aplikasi belum memiliki jadwal {authority} untuk tanggal ini. Mungkin belum diterbitkan, atau belum diunduh. Sampai jadwal itu tersedia, waktu ini dihitung dengan metode {authority} dan bisa berbeda satu atau dua menit.",
   "alerts.alarmNote26": "Alarm berbunyi meski dalam mode Senyap dan Fokus, seperti app Jam. Ketuk Berhenti untuk mengakhirinya. Tunda 5 mnt membunyikannya sekali lagi 5 menit kemudian.",
   "settings.qiyamAbout": "Sekitar {time} di sini.",
   "verify.kindTimetable": "Jadwal",

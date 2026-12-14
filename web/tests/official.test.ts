@@ -84,6 +84,24 @@ describe('Official timetables', () => {
     expect(officialSourceFor(kl, METHODS.mwl, null)).toBeNull()
     const sg: Place = { id: 'sg', name: 'SG', countryCode: 'SG', countryName: 'Singapore', timeZoneID: 'Asia/Singapore', coordinates: { latitude: 1.35, longitude: 103.82 } }
     expect(officialSourceFor(sg, METHODS.muis, null)).toEqual({ kind: 'muis' })
+    // Choosing JAKIM in Singapore uses JAKIM's own nearest zone table (Johor), not only its formula.
+    const pasirRis: Place = { ...sg, id: 'pr', coordinates: { latitude: 1.3721, longitude: 103.9474 } }
+    expect(officialSourceFor(pasirRis, METHODS.jakim, null)).toEqual({ kind: 'jakim', zone: 'JHR02' })
+    expect(officialSourceFor(pasirRis, METHODS.jakim, 'JHR01')).toEqual({ kind: 'jakim', zone: 'JHR01' })
+    // Far from Malaysia or Singapore, choosing the method only uses the formula.
+    const london: Place = { id: 'ldn', name: 'London', countryCode: 'GB', countryName: 'United Kingdom', timeZoneID: 'Europe/London', coordinates: { latitude: 51.5, longitude: -0.12 } }
+    expect(officialSourceFor(london, METHODS.jakim, null)).toBeNull()
+    expect(officialSourceFor(london, METHODS.muis, null)).toBeNull()
+    // Johor Bahru choosing MUIS gets MUIS's table.
+    const jb: Place = { id: 'jb', name: 'JB', countryCode: 'MY', countryName: 'Malaysia', timeZoneID: 'Asia/Kuala_Lumpur', coordinates: { latitude: 1.4927, longitude: 103.7414 } }
+    expect(officialSourceFor(jb, METHODS.muis, null)).toEqual({ kind: 'muis' })
+  })
+
+  it('MUIS 2027 timetable file has every day, as MUIS printed it', async () => {
+    const { readFileSync } = await import('node:fs')
+    const doc = JSON.parse(readFileSync(new URL('../../data/muis/2027.json', import.meta.url), 'utf8')) as { days: Record<string, string[]> }
+    expect(Object.keys(doc.days)).toHaveLength(365)
+    expect(doc.days['2027-01-06']).toEqual(['05:47', '07:10', '13:12', '16:36', '19:13', '20:27'])
   })
 
   it('matches Kemenag cities by name', () => {
