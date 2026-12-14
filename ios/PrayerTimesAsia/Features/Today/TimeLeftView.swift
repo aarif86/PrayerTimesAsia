@@ -215,6 +215,7 @@ struct NowPill: View {
 }
 
 /// The words on the line, shared by the line itself and its preview in Settings.
+@MainActor
 enum NowLine {
     static func text(_ model: AppModel, at now: Date) -> String? {
         guard let next = model.next(after: now), let lead = PrayerLead(current: model.current(at: now), next: next) else { return nil }

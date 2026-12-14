@@ -3,8 +3,10 @@ name: Mac app to App Store Connect
 # By hand only, after the owner says go. Builds the Mac app (Mac Catalyst) signed
 # for the Mac App Store, and in "upload" mode sends it to App Store Connect.
 # Signing: tools/mac_signing.py asks Apple (through the App Store Connect key, which
-# must be an Admin key) for a fresh Mac certificate and profiles for this one build,
-# and removes them again at the end. Uses these secrets, same as the iPhone release:
+# must be an Admin key) for a fresh Mac certificate and profiles for this one build.
+# A plain build removes them again at the end. An upload keeps them, because Apple
+# checks the installer certificate again when the build is sent for review (a revoked
+# one gets ITMS-90721). The next upload removes the ones the last upload kept. Uses these secrets, same as the iPhone release:
 #   APPLE_TEAM_ID, APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_KEY_BASE64, CI_KEYCHAIN_PASSWORD
 
 on:
@@ -14,6 +16,13 @@ on:
       mode:
         description: build (sign and check only) or upload (send to App Store Connect)
         default: build
+      remove_leftover_cert:
+        description: "Only on the owner's say-so: id of one Apple Distribution certificate an earlier run failed to remove"
+        default: ''
+
+permissions:
+  contents: read   # read only. Nothing here writes to the repo.
+  actions: read    # to fetch the record of the certificates the last upload kept
 
 concurrency:
   group: mac-release
@@ -44,9 +53,29 @@ jobs:
           mkdir -p ~/.appstoreconnect/private_keys
           echo -n "$APPLE_API_KEY_BASE64" | base64 -D -o ~/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY_ID}.p8
 
+      - name: Remove the certificates and profiles the last upload kept
+        if: github.event.inputs.mode == 'upload'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PREV: ${{ runner.temp }}/prevsign
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
+          mkdir -p "$PREV"
+          ID=$(gh api "repos/$REPO/actions/artifacts?name=mac-signing-kept&per_page=1" --jq '.artifacts[0].id // empty')
+          if [ -z "$ID" ]; then echo "No record from an earlier upload."; exit 0; fi
+          gh api "repos/$REPO/actions/artifacts/$ID/zip" > "$PREV/kept.zip"
+          unzip -o -q "$PREV/kept.zip" -d "$PREV"
+          OUT="$PREV" python3 ../tools/mac_signing.py cleanup || true
+
       - name: Make this build's Mac certificates and profiles
         env:
           OUT: ${{ runner.temp }}/macsign
+          REMOVE_LEFTOVER_CERT: ${{ github.event.inputs.remove_leftover_cert }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
@@ -133,6 +162,7 @@ jobs:
         run: MODE=ensure python3 ../tools/asc_mac.py
 
       - name: Send to App Store Connect
+        id: upload
         if: github.event.inputs.mode == 'upload'
         env:
           KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
@@ -151,13 +181,25 @@ jobs:
           path: ios/build-mac.log
           if-no-files-found: warn
 
+      # An upload that went through keeps its certificates until the next upload,
+      # so App Review still finds the installer certificate valid.
+      - name: Keep a record of this upload's certificates and profiles
+        if: always() && steps.upload.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-signing-kept
+          path: ${{ runner.temp }}/macsign/made.json
+          retention-days: 90
+
       - name: Remove this build's certificates and profiles from the developer account
-        if: always()
+        if: always() && steps.upload.outcome != 'success'
         env:
           OUT: ${{ runner.temp }}/macsign
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
-        run: |
-          python3 ../tools/mac_signing.py cleanup || true
-          security delete-keychain "$RUNNER_TEMP/mac-signing.keychain-db" || true
+        run: python3 ../tools/mac_signing.py cleanup || true
+
+      - name: Remove the signing keychain from this runner
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/mac-signing.keychain-db" || true
