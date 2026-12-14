@@ -53,6 +53,21 @@ final class OfficialTimetablesTests: XCTestCase {
         XCTAssertEqual(OfficialTimetables.source(for: sg, method: .muis, zoneOverride: nil), .muis)
     }
 
+    func testChoosingAnAuthorityNearItsCountryUsesItsOwnTable() {
+        // JAKIM chosen in Singapore: JAKIM's nearest zone table (Johor), not only its formula.
+        let pasirRis = Place(name: "Pasir Ris", countryCode: "SG", countryName: "Singapore", timeZoneID: "Asia/Singapore",
+                             coordinates: Coordinates(latitude: 1.3721, longitude: 103.9474))
+        XCTAssertEqual(OfficialTimetables.source(for: pasirRis, method: .jakim, zoneOverride: nil), .jakim(zone: "JHR02"))
+        XCTAssertEqual(OfficialTimetables.source(for: pasirRis, method: .jakim, zoneOverride: "JHR01"), .jakim(zone: "JHR01"))
+        let jb = Place(name: "JB", countryCode: "MY", countryName: "Malaysia", timeZoneID: "Asia/Kuala_Lumpur",
+                       coordinates: Coordinates(latitude: 1.4927, longitude: 103.7414))
+        XCTAssertEqual(OfficialTimetables.source(for: jb, method: .muis, zoneOverride: nil), .muis)
+        let london = Place(name: "London", countryCode: "GB", countryName: "United Kingdom", timeZoneID: "Europe/London",
+                           coordinates: Coordinates(latitude: 51.5, longitude: -0.12))
+        XCTAssertNil(OfficialTimetables.source(for: london, method: .jakim, zoneOverride: nil))
+        XCTAssertNil(OfficialTimetables.source(for: london, method: .muis, zoneOverride: nil))
+    }
+
     func testLondonUnifiedInLondonOnly() throws {
         func gb(_ lat: Double, _ lng: Double) -> Place {
             Place(name: "x", countryCode: "GB", countryName: "United Kingdom", timeZoneID: "Europe/London",

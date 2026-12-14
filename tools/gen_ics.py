@@ -9,6 +9,7 @@ workflow publishes them on the `feeds` branch; the app links to them as
 webcal://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/<name>.ics
 """
 import datetime as dt
+import glob
 import json
 import os
 import sys
@@ -88,14 +89,49 @@ def muis_days():
                 m += 12 * 60
             o[k] = m
         days.append((dt.date.fromisoformat(r[c['date']][:10]), o))
+    # Years MUIS has published as a PDF but not yet on data.gov.sg (tools/publish_muis.py).
+    have = {d for d, _ in days}
+    for path in sorted(glob.glob(os.path.join(HERE, '..', 'data', 'muis', '*.json'))):
+        for day, row in json.load(open(path))['days'].items():
+            date = dt.date.fromisoformat(day)
+            if date not in have:
+                fajr, _sunrise, dhuhr, asr, maghrib, isha = (hm(t) for t in row)
+                days.append((date, dict(fajr=fajr, dhuhr=dhuhr, asr=asr, maghrib=maghrib, isha=isha)))
     return sorted(days)
+
+
+def jakim_rows(data):
+    return [(jakim_date(r['date']), dict(fajr=hm(r['fajr']), dhuhr=hm(r['dhuhr']), asr=hm(r['asr']),
+                                         maghrib=hm(r['maghrib']), isha=hm(r['isha'])))
+            for r in data.get('prayerTime') or []]
 
 
 def jakim_days(zone):
     data = fetch(f"https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone={zone}")
-    return sorted((jakim_date(r['date']), dict(fajr=hm(r['fajr']), dhuhr=hm(r['dhuhr']), asr=hm(r['asr']),
-                                               maghrib=hm(r['maghrib']), isha=hm(r['isha'])))
-                  for r in data.get('prayerTime') or [])
+    days = dict(jakim_rows(data))
+    # From November, add next year too, so calendars and the web app's fallback
+    # don't run out on 31 December. JAKIM publishes the new year in the autumn.
+    today = dt.date.today()
+    if today.month >= 11:
+        nxt = today.year + 1
+        try:
+            more = post_form(f"https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=duration&zone={zone}",
+                             dict(datestart=f'{nxt}-01-01', dateend=f'{nxt}-12-31'))
+            for date, row in jakim_rows(more):
+                if date.year == nxt:
+                    days.setdefault(date, row)
+        except Exception as e:  # noqa: BLE001
+            print(f'my-{zone.lower()}: {nxt} not read ({e})')
+    return sorted(days.items())
+
+
+def post_form(url, fields):
+    import urllib.parse
+    import urllib.request
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(fields).encode(),
+                                 headers={'User-Agent': 'PrayerTimesAsia feeds', 'Content-Type': 'application/x-www-form-urlencoded'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
 
 
 def main():

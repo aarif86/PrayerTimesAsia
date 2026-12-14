@@ -1,5 +1,5 @@
 import {
-  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, LONDON_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
+  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, LONDON_FEED, MUIS_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
   type OfficialSource, type Table,
 } from '../core/official'
 import type { Prayer } from '../core/prayer'
@@ -128,6 +128,19 @@ export async function ensureTable(source: OfficialSource, year: number, tz: stri
           if (Object.keys(table).length > 25) { store(source, year, table, 'authority'); return true }
         } catch { /* fall through to the feed */ }
       }
+    }
+    if (source.kind === 'muis') {
+      // A year MUIS has published as a PDF but data.gov.sg hasn't yet (with sunrise).
+      const r = await fetchOK(MUIS_FEED, 20000)
+      let got = false
+      if (r) {
+        try {
+          for (const [y, table] of splitByYear(parseLondon(await r.json()))) {
+            if (Object.keys(table).length > 25 && !tableFor(source, y)) { store(source, y, table, 'feed'); if (y === year) got = true }
+          }
+        } catch { /* fall through to the calendar feed */ }
+      }
+      if (got) return true
     }
     if (source.kind === 'muis' || source.kind === 'jakim') {
       const years = await fromFeed(source, tz)
