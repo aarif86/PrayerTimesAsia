@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">বাইরে</string>
     <string name="today_tickTip" formatted="false">{name} পড়েছেন? টিক দিতে চাপুন। কাজার জন্য চেপে ধরুন।</string>
     <string name="source_gradeWord" formatted="false">গ্রেড {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">এই তারিখের জন্য এখনো {authority} সময়সূচি নেই</string>
+    <string name="source_noTableDetail" formatted="false">অ্যাপে এই তারিখের জন্য এখনো {authority} এর সময়সূচি নেই। হয়তো এটি প্রকাশিত হয়নি, বা ডাউনলোড হয়নি। এটি না আসা পর্যন্ত এই সময়গুলো {authority} পদ্ধতিতে হিসাব করা হয় এবং এক দুই মিনিট পার্থক্য হতে পারে।</string>
     <string name="alerts_alarmNote26" formatted="false">অ্যালার্ম সাইলেন্ট আর ফোকাসেও বাজে, ঘড়ি অ্যাপের মতো। থামাতে স্টপ চাপুন। ৫ মিনিট স্নুজ ৫ মিনিট পরে আরেকবার বাজায়।</string>
     <string name="settings_qiyamAbout" formatted="false">এখানে প্রায় {time}।</string>
     <string name="verify_kindTimetable" formatted="false">সময়সূচি</string>

@@ -2529,6 +2529,8 @@
   "alerts.seeAway": "Away",
   "today.tickTip": "Prayed {name}? Tap it to tick it off. Hold it for made up.",
   "source.gradeWord": "Grade {grade}, {name}",
+  "source.noTable": "No {authority} timetable for this date yet",
+  "source.noTableDetail": "The app doesn't have {authority}'s timetable for this date yet. It may not be published, or it hasn't downloaded. Until it arrives, these times are worked out with the {authority} method and can differ by a minute or two.",
   "alerts.alarmNote26": "An alarm rings even in Silent mode and Focus, like the Clock app. Tap Stop to end it. Snooze 5 min rings it once more in 5 minutes.",
   "settings.qiyamAbout": "About {time} here.",
   "verify.kindTimetable": "Timetable",

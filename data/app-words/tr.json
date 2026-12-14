@@ -2529,6 +2529,8 @@
   "alerts.seeAway": "Dışarıda",
   "today.tickTip": "{name} kıldınız mı? İşaretlemek için dokunun. Kaza için basılı tutun.",
   "source.gradeWord": "Derece {grade}, {name}",
+  "source.noTable": "Bu tarih için henüz {authority} takvimi yok",
+  "source.noTableDetail": "Uygulamada bu tarih için henüz {authority} takvimi yok. Yayımlanmamış ya da indirilmemiş olabilir. Gelene kadar bu vakitler {authority} yöntemiyle hesaplanır ve bir iki dakika farklı olabilir.",
   "alerts.alarmNote26": "Alarm, Saat uygulaması gibi Sessiz modda ve Odak'ta bile çalar. Bitirmek için Durdur'a dokunun. 5 dk ertele onu 5 dakika sonra bir kez daha çaldırır.",
   "settings.qiyamAbout": "Burada yaklaşık {time}.",
   "verify.kindTimetable": "Vakit cetveli",

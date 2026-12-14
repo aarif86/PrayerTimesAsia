@@ -199,7 +199,18 @@ export function sourceLineText(day: PrayerDay): string {
   const base = kind === 'published' ? tr('source.line.published', { authority, year: day.year })
     : kind === 'masjid' ? tr('source.line.masjid', { authority })
     : tr('source.line.worked', { authority: kind === 'calculated' ? store.method.name : authority })
-  return `${base} · ${tr('source.gradeWord', { grade: day.grade, name: gradeTitle(day.grade) })}`
+  const missing = missingTableAuthority(day)
+  return missing
+    ? `${base} · ${tr('source.noTable', { authority: missing })}`
+    : `${base} · ${tr('source.gradeWord', { grade: day.grade, name: gradeTitle(day.grade) })}`
+}
+
+/**
+ * The authority whose published timetable doesn't cover this day yet (not published,
+ * or not downloaded), so the day is worked out with its method. Null otherwise.
+ */
+export function missingTableAuthority(day: PrayerDay): string | null {
+  return day.grade === 'D' && store.officialSource ? sourceAuthority(store.officialSource) : null
 }
 
 /** "Maghrib +2 min, set by you" for each moved prayer, or an empty list. */

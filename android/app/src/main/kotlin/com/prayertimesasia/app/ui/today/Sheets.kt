@@ -105,8 +105,17 @@ fun sourceLineText(r: Resolver, d: PrayerDay): String {
         TimeKind.CALCULATED -> tr(R.string.source_line_worked, "authority" to r.method.name)
         else -> tr(R.string.source_line_worked, "authority" to authority)
     }
+    val missing = missingTableAuthority(r, d)
+    if (missing != null) return "$base · ${tr(R.string.source_noTable, "authority" to missing)}"
     return "$base · ${tr(R.string.source_gradeWord, "grade" to d.grade.code, "name" to gradeName(d.grade))}"
 }
+
+/**
+ * The authority whose published timetable doesn't cover this day yet (not published,
+ * or not downloaded), so the day is worked out with its method. Null otherwise.
+ */
+fun missingTableAuthority(r: Resolver, d: PrayerDay): String? =
+    if (d.grade == SourceGrade.CALCULATED) r.officialSource?.authority else null
 
 /** The grade's title in the app's words: Official, Masjid confirmed, Community verified, Calculated, Falak (observed). */
 @Composable
@@ -220,7 +229,9 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
                     Text(day.officialSource ?: r.method.name, style = Txt.subheadline, color = Palette.primary)
                     Text(timeKindExplanation(r.timeKind(day)), style = Txt.footnote, color = Palette.secondary)
                     Text(detail, style = Txt.footnote, color = Palette.secondary)
-                    Text("Grade ${day.grade.code} · ${day.grade.title}", style = Txt.footnote, color = Palette.secondary)
+                    val missing = missingTableAuthority(r, day)
+                    Text(if (missing != null) tr(R.string.source_noTableDetail, "authority" to missing) else "Grade ${day.grade.code} · ${day.grade.title}",
+                        style = Txt.footnote, color = Palette.secondary)
                     Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
                     if (r.selangorNotice(day.time(Prayer.DHUHR))) {
                         Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)

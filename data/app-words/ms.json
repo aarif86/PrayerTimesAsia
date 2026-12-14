@@ -2529,6 +2529,8 @@
   "alerts.seeAway": "Di luar",
   "today.tickTip": "Sudah solat {name}? Ketik untuk tandakan. Tekan lama untuk qada.",
   "source.gradeWord": "Gred {grade}, {name}",
+  "source.noTable": "Tiada jadual waktu {authority} untuk tarikh ini lagi",
+  "source.noTableDetail": "Aplikasi belum ada jadual waktu {authority} untuk tarikh ini. Mungkin ia belum diterbitkan, atau belum dimuat turun. Sehingga ia tiba, waktu ini dikira dengan kaedah {authority} dan mungkin berbeza seminit dua.",
   "alerts.alarmNote26": "Penggera berbunyi walaupun dalam mod Senyap dan Fokus, seperti aplikasi Jam. Ketik Henti untuk menamatkannya. Tunda 5 min membunyikannya sekali lagi selepas 5 minit.",
   "settings.qiyamAbout": "Kira kira {time} di sini.",
   "verify.kindTimetable": "Jadual",

@@ -2531,6 +2531,8 @@
     <string name="alerts_seeAway" formatted="false">Di luar</string>
     <string name="today_tickTip" formatted="false">Sudah solat {name}? Ketik untuk tandakan. Tekan lama untuk qada.</string>
     <string name="source_gradeWord" formatted="false">Gred {grade}, {name}</string>
+    <string name="source_noTable" formatted="false">Tiada jadual waktu {authority} untuk tarikh ini lagi</string>
+    <string name="source_noTableDetail" formatted="false">Aplikasi belum ada jadual waktu {authority} untuk tarikh ini. Mungkin ia belum diterbitkan, atau belum dimuat turun. Sehingga ia tiba, waktu ini dikira dengan kaedah {authority} dan mungkin berbeza seminit dua.</string>
     <string name="alerts_alarmNote26" formatted="false">Penggera berbunyi walaupun dalam mod Senyap dan Fokus, seperti aplikasi Jam. Ketik Henti untuk menamatkannya. Tunda 5 min membunyikannya sekali lagi selepas 5 minit.</string>
     <string name="settings_qiyamAbout" formatted="false">Kira kira {time} di sini.</string>
     <string name="verify_kindTimetable" formatted="false">Jadual</string>
