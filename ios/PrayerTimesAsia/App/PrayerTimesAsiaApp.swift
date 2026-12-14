@@ -143,13 +143,12 @@ struct RootView: View {
                     .tabItem { Label { Text(W("tab.qibla")) } icon: { Image("Tab-qibla") } }
                     .tag(AppModel.Tab.qibla)
                 #endif
+                // Falak and Masjid put the line inside their own NavigationStack (see NowLineRow).
                 FalakView(isTab: true)
-                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.falak")) } icon: { Image("Tab-falak") } }
                     .tag(AppModel.Tab.falak)
                 NearbyView()
-                    .modifier(NowLineRow())
                     .modifier(MacKeepReading())
                     .tabItem { Label { Text(W("tab.masjid")) } icon: { Image("Tab-masjid") } }
                     .tag(AppModel.Tab.nearby)
@@ -242,8 +241,12 @@ private struct MacKeepReading: ViewModifier {
 /// The next prayer on every tab but Prayer, in its own row above the tab. It sits on each tab rather
 /// than on the TabView: an inset on the TabView never reached the tabs' own navigation bars, so the
 /// line floated over the large titles, the Settings search field and the map buttons.
+/// Qibla (no NavigationStack) and Settings (large title) take it from outside. Falak (bar hidden)
+/// and Masjid (inline bar over a map) put it on the content inside their own NavigationStack,
+/// because an inset from outside the stack never moved their bar or scroll view down (1038 showed
+/// the line on the Falak title and on the Masjid bar).
 /// Off in Settings, Text and time, Next prayer line, or by touching and holding the line.
-private struct NowLineRow: ViewModifier {
+struct NowLineRow: ViewModifier {
     @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {

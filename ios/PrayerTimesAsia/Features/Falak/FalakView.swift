@@ -68,6 +68,8 @@ struct FalakView: View {
                     Text(W("falak.choosePlace")).font(.headline)
                 }
             }
+            // On the tab, the next-prayer line sits above the title, inside this stack so the page moves down for it.
+            .modifier(NowLineIfTab(isTab: isTab))
             .foregroundStyle(look.palette.tx)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -737,5 +739,13 @@ private struct SkySignsCard: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title). \(text)")
+    }
+}
+
+/// The next-prayer line only when Falak is the main tab, not when it opens as a sheet.
+private struct NowLineIfTab: ViewModifier {
+    let isTab: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+        if isTab { content.modifier(NowLineRow()) } else { content }
     }
 }

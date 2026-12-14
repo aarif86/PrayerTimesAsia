@@ -98,6 +98,9 @@ struct NearbyView: View {
                 let list = visible(at: now)
                 layout(list: list, now: now)
             }
+            // The next-prayer line sits just under the bar (refresh, title, info), inside this stack so the
+            // map, its buttons and the list all move down for it.
+            .modifier(NowLineRow())
             .background(SkyNow())
             .navigationTitle(W("masjid.title"))
             .navigationBarTitleDisplayMode(.inline)
