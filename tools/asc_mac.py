@@ -139,9 +139,22 @@ def main():
 
     if MODE == "submit":
         # Attach the newest processed build, so a rejected binary (INVALID_BINARY) is replaced in the same run.
-        valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")]
+        want = os.environ.get("BUILD", "").strip()
+        valid = []
+        # With BUILD set, wait (up to an hour) for that build to be uploaded and processed by Apple.
+        for _ in range(120 if want else 1):
+            builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.platform]=MAC_OS"
+                                 f"&filter[preReleaseVersion.version]={version}&sort=-uploadedDate&limit=10")["data"]
+            valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")
+                     and (not want or b["attributes"]["version"] == want)]
+            bad = [b for b in builds if want and b["attributes"]["version"] == want
+                   and b["attributes"]["processingState"] in ("FAILED", "INVALID")]
+            if valid or bad:
+                break
+            print(f"Waiting for Mac build {want} to be uploaded and processed.")
+            time.sleep(30)
         if not valid:
-            sys.exit("No processed Mac build yet. Nothing sent.")
+            sys.exit(f"Mac build {want or ''} is not ready. Nothing sent.")
         call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build",
              {"data": {"type": "builds", "id": valid[0]["id"]}})
         print("Picked build", valid[0]["attributes"]["version"])
