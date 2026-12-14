@@ -55,14 +55,29 @@ def make_cert(kind, password):
     csr = x509.CertificateSigningRequestBuilder().subject_name(
         x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Prayer Times Asia Mac')])).sign(key, hashes.SHA256())
     csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
-    r = call('POST', '/v1/certificates', {'data': {'type': 'certificates', 'attributes': {
-        'certificateType': kind, 'csrContent': csr_pem}}})
+    try:
+        r = call('POST', '/v1/certificates', {'data': {'type': 'certificates', 'attributes': {
+            'certificateType': kind, 'csrContent': csr_pem}}})
+    except urllib.error.HTTPError:
+        show_certs()
+        raise
     cert_id = r['data']['id']
     der = base64.b64decode(r['data']['attributes']['certificateContent'])
     cert = x509.load_der_x509_certificate(der)
     p12 = pkcs12.serialize_key_and_certificates(
         b'pta-mac', key, cert, None, serialization.BestAvailableEncryption(password.encode()))
     return cert_id, p12
+
+
+def show_certs():
+    """Print the account's certificates (read only), so a refused request shows what is in the way."""
+    try:
+        for c in call('GET', '/v1/certificates?limit=200')['data']:
+            a = c['attributes']
+            print(f"  certificate {c['id']}: {a.get('certificateType')} {a.get('displayName') or a.get('name')} "
+                  f"platform={a.get('platform')} expires={a.get('expirationDate')}")
+    except Exception as e:
+        print('  could not list certificates:', e)
 
 
 def bundle_id(identifier):
