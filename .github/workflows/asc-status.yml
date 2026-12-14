@@ -1,6 +1,6 @@
 name: TestFlight status
 
-# Manual: shows build processing state and internal group assignment via the
+# Manual: shows build processing state, internal group assignment and recent Xcode Cloud builds via the
 # App Store Connect API (same secrets as release.yml).
 
 on:

@@ -46,3 +46,26 @@ for g in groups:
     gb = get(f"/v1/betaGroups/{g['id']}/builds")['data']
     print(f"Group '{ga['name']}': internal={ga.get('isInternalGroup')} "
           f"autoDistribute={ga.get('hasAccessToAllBuilds')} builds={[x['attributes']['version'] for x in gb]}")
+
+# Xcode Cloud: the last few builds, how each ended, and the first errors of any that failed.
+try:
+    products = get(f"/v1/ciProducts?filter[app]={app['id']}")['data']
+    if not products:
+        print('Xcode Cloud: no product for this app.')
+    else:
+        runs = get(f"/v1/ciProducts/{products[0]['id']}/buildRuns?limit=5&sort=-number")['data']
+        for r in runs:
+            a = r['attributes']
+            print(f"Xcode Cloud build {a.get('number')}: {a.get('executionProgress')} {a.get('completionStatus')} "
+                  f"started={a.get('startedDate')} finished={a.get('finishedDate')} issues={a.get('issueCounts')}")
+            if a.get('completionStatus') in ('FAILED', 'ERRORED'):
+                for act in get(f"/v1/ciBuildRuns/{r['id']}/actions")['data']:
+                    aa = act['attributes']
+                    print(f"  action {aa.get('name')} ({aa.get('actionType')}): {aa.get('completionStatus')} {aa.get('issueCounts')}")
+                    if aa.get('completionStatus') in ('FAILED', 'ERRORED'):
+                        for i in get(f"/v1/ciBuildActions/{act['id']}/issues?limit=10")['data'][:10]:
+                            ia = i['attributes']
+                            src = (ia.get('fileSource') or {}).get('path', '')
+                            print(f"    {ia.get('issueType')}: {(ia.get('message') or '')[:300]} {src}")
+except Exception as e:  # never let this extra section hide the TestFlight lines above
+    print('Xcode Cloud: could not read builds:', e)
