@@ -32,7 +32,7 @@ extension Kaaba.Here {
 // MARK: Words
 
 enum KaabaWords {
-    static var locale: Locale { Locale(identifier: AppWords.code(AppLanguage.shared.lang)) }
+    static var locale: Locale { AppWords.formatLocale }
 
     static func num(_ n: Int) -> String { n.formatted(.number.locale(locale)) }
 
