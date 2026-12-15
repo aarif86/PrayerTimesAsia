@@ -1755,6 +1755,8 @@ final class AppModel {
     /// Settings, Help us fix things, Clear my data: back to a fresh install on this phone.
     func clearAllData() {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        // Prayer alarms too: with no place left, nothing else would ever cancel them.
+        Task { _ = await WakeUpAlarm.schedule([]) }
         EventLog.clear()
         SettingsBackup.clear()
         TrackerSync.clear()
