@@ -124,9 +124,10 @@ object Official {
             return OfficialSource.Muis
         }
         if (method.id == "jakim") {
-            if (country == "MY" || zoneOverride != null) return OfficialSource.Jakim(zoneOverride ?: nearestJakimZone(place.coordinates))
+            if (country == "MY") return OfficialSource.Jakim(zoneOverride ?: nearestJakimZone(place.coordinates))
+            // A pinned zone only counts near Malaysia: its table holds Malaysian clock times.
             val near = nearestJakimZoneAndDistance(place.coordinates)
-            return if (near != null && near.second <= NEARBY_KM) OfficialSource.Jakim(near.first) else null
+            return if (near != null && near.second <= NEARBY_KM) OfficialSource.Jakim(zoneOverride ?: near.first) else null
         }
         return when (country to method.id) {
             "ID" to "kemenag" -> {
