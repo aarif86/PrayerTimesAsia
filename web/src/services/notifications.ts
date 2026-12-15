@@ -405,7 +405,7 @@ export function scheduleAlerts(): void {
     return
   }
     // A minute of grace: a second alert due at the very same time as the one just played must still fire.
-    const next = upcomingAlerts(now, 60_000).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
+  const next = upcomingAlerts(now, 60_000).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
   if (!next) return
   // Timers drift while a tab sleeps; re-arm at most every minute and fire within 60 s of the time.
   const wait = Math.min(next.at - now, 60_000)
