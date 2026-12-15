@@ -147,7 +147,7 @@ struct PlacesView: View {
                     }
                 }
             }
-            .tint(.primary)
+            .tint(Theme.calm)
             .overlay { if resolving { ProgressView() } }
             .sheet(isPresented: $pickingHome) { PlacesView(purpose: .home) }
             .sheet(isPresented: $showPlan) { JourneyView() }

@@ -96,3 +96,28 @@ struct CalmHomeBadge: View {
             .accessibilityHidden(true)
     }
 }
+
+/// Every switch in the app: Dusk Indigo when on in Light, Kiswah Gold in Dark, a soft grey when off.
+/// Never black and never orange (owner rule 10 Dec 2026). VoiceOver still reads it as a normal switch.
+struct CalmToggleStyle: ToggleStyle {
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            configuration.label
+            Spacer(minLength: 8)
+            ZStack(alignment: configuration.isOn ? .trailing : .leading) {
+                Capsule().fill(configuration.isOn ? Theme.calm : Color.secondary.opacity(0.35))
+                Circle().fill(configuration.isOn ? Theme.onCalm : Color.white)
+                    .shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)
+                    .padding(2.5)
+            }
+            .frame(width: 51, height: 31)
+            .animation(.easeInOut(duration: 0.18), value: configuration.isOn)
+            .opacity(enabled ? 1 : 0.4)
+            .onTapGesture { configuration.isOn.toggle() }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { configuration.isOn.toggle() }
+        .accessibilityRepresentation { Toggle(configuration) }
+    }
+}

@@ -159,6 +159,7 @@ struct RootView: View {
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
+            .modifier(CalmSwitches())
             // The web app's tab bar: outline icons, the look's accent on the open tab.
             // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
@@ -255,5 +256,12 @@ struct NowLineRow: ViewModifier {
         content.safeAreaInset(edge: .top, spacing: 0) {
             if model.prefs.showNowPill { NowPill() }
         }
+    }
+}
+
+/// The calm switch look everywhere, except on a Mac where the system switch stays.
+private struct CalmSwitches: ViewModifier {
+    func body(content: Content) -> some View {
+        if Device.isMac { content } else { content.toggleStyle(CalmToggleStyle()) }
     }
 }
