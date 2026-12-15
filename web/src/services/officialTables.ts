@@ -168,12 +168,14 @@ export async function ensureTable(source: OfficialSource, year: number, tz: stri
       const id = cities ? matchKemenagCity([source.regency], cities) : null
       if (id) {
         const table: Table = {}
+        let missed = false
         for (let month = 1; month <= 12; month++) {
           const r = await fetchOK(`https://api.myquran.com/v2/sholat/jadwal/${id}/${year}/${String(month).padStart(2, '0')}`, 12000)
-          if (!r) { if (month === 1) break; continue }
-          try { Object.assign(table, parseKemenag(await r.json())) } catch { /* skip month */ }
+          if (!r) { missed = true; if (month === 1) break; continue }
+          try { Object.assign(table, parseKemenag(await r.json())) } catch { missed = true }
         }
-        if (Object.keys(table).length > 25) { store(source, year, table, 'authority'); return true }
+        // A year with a month missing is not kept: it would never be fetched again and the gap would stay on the calculation.
+        if (!missed && Object.keys(table).length > 25) { store(source, year, table, 'authority'); return true }
       }
     }
     failedAt.set(key, Date.now())
