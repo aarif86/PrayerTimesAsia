@@ -19,6 +19,17 @@ enum WidgetBridge {
         LiveCountdown.refresh(model, snapshot: snapshot)
     }
 
+    /// The widgets count the Hijri date from Umm al-Qura plus a number of days. The app counts it from
+    /// the chosen authority's own calendar (JAKIM, MUIS, Kemenag), which can be a day apart. Work out
+    /// the one number of days that makes the widget say what the app says today.
+    static func effectiveHijriAdjustment(_ model: AppModel, place: Place) -> Int {
+        let tz = TimeZone(identifier: place.timeZoneID) ?? .current
+        let noon = model.noon(.now, plus: 0)
+        let app = model.hijri(of: noon)
+        for adj in [0, -1, 1, -2, 2] where Hijri.date(noon, timeZone: tz, adjustment: adj) == app { return adj }
+        return model.prefs.hijriAdjustment
+    }
+
     /// What the widgets show, built from the app's resolver.
     static func snapshot(_ model: AppModel) -> WidgetSnapshot? {
         guard let place = model.activePlace else { return nil }
@@ -43,7 +54,7 @@ enum WidgetBridge {
             sourceLabel: today?.officialSource ?? model.method.shortName,
             days: days,
             updated: .now,
-            hijriAdjustment: model.prefs.hijriAdjustment,
+            hijriAdjustment: effectiveHijriAdjustment(model, place: place),
             style: model.prefs.todayStyle,
             fasts: fasts,
             fastWords: .init(imsak: words(.imsak), berbuka: words(.berbuka)),
