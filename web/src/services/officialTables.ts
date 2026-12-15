@@ -173,7 +173,9 @@ export async function ensureTable(source: OfficialSource, year: number, tz: stri
           if (!r) { if (month === 1) break; continue }
           try { Object.assign(table, parseKemenag(await r.json())) } catch { /* skip month */ }
         }
-        if (Object.keys(table).length > 25) { store(source, year, table, 'authority'); return true }
+        // A year with most of it missing is not kept: it would never be fetched again and the gap would stay on the calculation.
+        // One or two missing months are tolerated, so one bad month does not lose the rest.
+        if (Object.keys(table).length >= 300) { store(source, year, table, 'authority'); return true }
       }
     }
     failedAt.set(key, Date.now())
