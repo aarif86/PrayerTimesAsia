@@ -157,6 +157,7 @@ final class AppModel {
         backgroundMovePending = false
         // The place, the times and the widgets are written by now (adopt runs first).
         WidgetBridge.publish(self)
+        EventLog.record(.moveWidgetsRefreshed)
         defer { endBackgroundMoveTask() }
         guard let code = place.countryCode, let before = countryBeforeBackgroundMove, before != code,
               place.name != "Current location" else { return }
@@ -1183,6 +1184,7 @@ final class AppModel {
                 guard let mark = placemarks?.first else {
                     // A newer lookup replaced this one. It will report for itself.
                     if (error as? CLError)?.code == .geocodeCanceled { return }
+                    if self.backgroundMovePending { EventLog.record(.moveLookupFailed) }
                     // Weak roaming data can fail the name lookup. Try once more a few seconds later,
                     // only while iOS still lets the app run and the fix is fresh.
                     if self.backgroundMovePending, let fix = self.lastBackgroundFix {
