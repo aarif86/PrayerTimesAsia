@@ -293,8 +293,9 @@ object AlarmScheduler {
                 when {
                     a.kind == Kind.REFRESH -> am.set(AlarmManager.RTC, t, pi)
                     // A wake-up is a real alarm: the clock icon shows in the status bar and
-                    // battery saving never holds it back.
-                    a.kind == Kind.WAKE && exact -> am.setAlarmClock(AlarmManager.AlarmClockInfo(t, openApp(context)), pi)
+                    // battery saving never holds it back. setAlarmClock needs no exact-alarm
+                    // permission, so it is used even when that permission is off.
+                    a.kind == Kind.WAKE -> am.setAlarmClock(AlarmManager.AlarmClockInfo(t, openApp(context)), pi)
                     exact -> am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi)
                     else -> am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi)
                 }
@@ -364,10 +365,8 @@ object AlarmScheduler {
         val code = alert.id.hashCode().toString()
         val snoozes = sp.getStringSet(SNOOZE_KEY, emptySet())!!.filterNot { it.substringBefore('|') == code }.toSet() + "$code|$t"
         sp.edit().putStringSet(SNOOZE_KEY, snoozes).apply()
-        val exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()
         try {
-            if (exact) am.setAlarmClock(AlarmManager.AlarmClockInfo(t, openApp(context)), pi)
-            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi)
+            am.setAlarmClock(AlarmManager.AlarmClockInfo(t, openApp(context)), pi)
         } catch (_: SecurityException) {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi)
         }
