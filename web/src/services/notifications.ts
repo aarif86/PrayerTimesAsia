@@ -123,7 +123,7 @@ export function nextJumuahLeave(now: number): { leave: number; start: number; se
 }
 
 /** The alerts for the next two days, as the iOS scheduler builds them. */
-export function upcomingAlerts(now: number): Alert[] {
+export function upcomingAlerts(now: number, graceMs = 0): Alert[] {
   const place = store.activePlace
   const prefs = store.prefs
   const atHome = prefs.reminderMinutesBefore
@@ -131,7 +131,7 @@ export function upcomingAlerts(now: number): Alert[] {
   if (!place) return []
   const away = isAway(prefs.home, prefs.homeConfirmed, place)
   const anyEarly = atHome > 0 || (away && prefs.awayReminder && Object.values(prefs.awayMinutes).some((m) => m > 0))
-  const wake = wakeUps(now, 2).map((w) => ({ id: w.id, title: w.title, body: w.body, at: w.at }))
+  const wake = wakeUps(now - graceMs, 2).map((w) => ({ id: w.id, title: w.title, body: w.body, at: w.at }))
   const trackerOn = prefs.trackerEnabled && !store.trackerPaused
   const nudges = trackerOn && prefs.windowNudge
   const endOn = Object.values(prefs.endMinutes).some((m) => m > 0)
@@ -270,7 +270,7 @@ export function upcomingAlerts(now: number): Alert[] {
       out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (travel ? `\n${travel}` : ''), at: time, prayer, silent })
     }
   }
-  return [...out, ...wake].filter((a) => a.at > now).sort((a, b) => a.at - b.at)
+  return [...out, ...wake].filter((a) => a.at > now - graceMs).sort((a, b) => a.at - b.at)
 }
 
 
@@ -395,7 +395,7 @@ export function scheduleAlerts(): void {
   const now = Date.now()
   // In the Windows app the shell keeps time, so alerts arrive with the window closed too.
   if (isDesktopApp()) {
-    syncAlerts(upcomingAlerts(now).filter((a) => a.at > now - 60_000).map((a) => {
+    syncAlerts(upcomingAlerts(now, 60_000).map((a) => {
       const alarm = isAlarm(a.id)
       const quiet = !!a.silent
       const azan = !alarm && !quiet && !!a.prayer && azanPlays(store.prefs, a.prayer)
@@ -404,7 +404,8 @@ export function scheduleAlerts(): void {
     }).filter((a): a is NonNullable<typeof a> => a !== null))
     return
   }
-    const next = upcomingAlerts(now).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
+    // A minute of grace: a second alert due at the very same time as the one just played must still fire.
+    const next = upcomingAlerts(now, 60_000).find((a) => !fired.has(a.id) && !alreadyFired(a.id))
   if (!next) return
   // Timers drift while a tab sleeps; re-arm at most every minute and fire within 60 s of the time.
   const wait = Math.min(next.at - now, 60_000)

@@ -37,6 +37,14 @@ describe('prayer alerts', () => {
     expect(upcomingAlerts(sg(2026, 11, 16, 9))).toEqual([])
   })
 
+  it('keeps an alert due at the same moment as the one just played', () => {
+    use(SG, { notificationsEnabled: true })
+    const dhuhr = upcomingAlerts(sg(2026, 11, 16, 9))[0]
+    // The timer fires a moment after the time; with a minute of grace that alert is still listed, without it it is not.
+    expect(upcomingAlerts(dhuhr.at + 5).some((a) => a.id === dhuhr.id)).toBe(false)
+    expect(upcomingAlerts(dhuhr.at + 5, 60_000).some((a) => a.id === dhuhr.id)).toBe(true)
+  })
+
   it('lists the coming prayers in order, all in the future, each once', () => {
     use(SG, { notificationsEnabled: true })
     const now = sg(2026, 11, 16, 9)
