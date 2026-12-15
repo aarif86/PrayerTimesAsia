@@ -345,6 +345,8 @@ data class Preferences(
     /** "Your times follow another country" notes closed, one per method and country ("jakim>SG"). Stays on this phone. */
     val sourceAwayClosed: List<String> = emptyList(),
     val trip: List<TripStop> = emptyList(),
+    /** Journeys to the Kaaba, newest first (Kaaba.kt). Stays on this phone. */
+    val kaabaJourneys: List<Kaaba.Journey> = emptyList(),
 
     // Prayer tracker (opt-in)
     val trackerEnabled: Boolean = true,

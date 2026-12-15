@@ -315,6 +315,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
     }
     if (arrivalDue) ArrivalCard(f.state)
     WrongPlaceLines(f.state)
+    com.prayertimesasia.app.ui.qibla.KaabaAskCard(f.state)
     if (f.offset == 0 && !alertsDue && p.arrivalBannerDismissed) TourTip(f.state)
     if (f.offset == 0) TodayNotes(f)
 }
