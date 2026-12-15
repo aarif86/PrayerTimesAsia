@@ -139,8 +139,9 @@ final class OfficialTimetables {
             return .muis
         }
         if method.id == "jakim" {
-            if country == "MY" || zoneOverride != nil { return .jakim(zone: zoneOverride ?? nearestJakimZone(to: place.coordinates)) }
-            if let near = nearestJakimZoneAndDistance(to: place.coordinates), near.1 <= nearbyKm { return .jakim(zone: near.0) }
+            if country == "MY" { return .jakim(zone: zoneOverride ?? nearestJakimZone(to: place.coordinates)) }
+            // A pinned zone only counts near Malaysia: its table holds Malaysian clock times.
+            if let near = nearestJakimZoneAndDistance(to: place.coordinates), near.1 <= nearbyKm { return .jakim(zone: zoneOverride ?? near.0) }
             return nil
         }
         switch (country, method.id) {
