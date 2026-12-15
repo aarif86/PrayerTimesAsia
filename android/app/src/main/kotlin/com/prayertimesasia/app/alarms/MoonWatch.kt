@@ -70,6 +70,11 @@ object MoonWatch {
         schedule(context, 60_000L)
     }
 
+    /** After a restart or an app update the waiting alarm is gone: set the check again if the person is still waiting. */
+    fun resume(context: Context) {
+        if (context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("authority", null) != null) schedule(context, 60_000L)
+    }
+
     private fun schedule(context: Context, delayMs: Long) {
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager? ?: return
         val pi = PendingIntent.getBroadcast(context, 7311, Intent(context, MoonReceiver::class.java),
