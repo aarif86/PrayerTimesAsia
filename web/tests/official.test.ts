@@ -81,6 +81,9 @@ describe('Official timetables', () => {
     const kl: Place = { id: 'kl', name: 'KL', countryCode: 'MY', countryName: 'Malaysia', timeZoneID: 'Asia/Kuala_Lumpur', coordinates: { latitude: 3.1478, longitude: 101.6953 } }
     expect(officialSourceFor(kl, METHODS.jakim, null)).toEqual({ kind: 'jakim', zone: 'WLY01' })
     expect(officialSourceFor(kl, METHODS.jakim, 'SGR01')).toEqual({ kind: 'jakim', zone: 'SGR01' })
+    // A pinned zone is not used far from Malaysia (London would read Malaysian clock times as its own).
+    const farAway: Place = { id: 'ldn', name: 'London', countryCode: 'GB', countryName: 'United Kingdom', timeZoneID: 'Europe/London', coordinates: { latitude: 51.5, longitude: -0.12 } }
+    expect(officialSourceFor(farAway, METHODS.jakim, 'SGR01')).toBeNull()
     expect(officialSourceFor(kl, METHODS.mwl, null)).toBeNull()
     const sg: Place = { id: 'sg', name: 'SG', countryCode: 'SG', countryName: 'Singapore', timeZoneID: 'Asia/Singapore', coordinates: { latitude: 1.35, longitude: 103.82 } }
     expect(officialSourceFor(sg, METHODS.muis, null)).toEqual({ kind: 'muis' })

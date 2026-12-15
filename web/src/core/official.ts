@@ -203,9 +203,10 @@ export function officialSourceFor(place: Place, method: CalculationMethod, zoneO
   // authority's own table too, e.g. JAKIM's Johor zone from Singapore.
   if (method.id === 'muis' && (code === 'SG' || distanceKm(place.coordinates, SINGAPORE_CENTRE) <= NEARBY_KM)) return { kind: 'muis' }
   if (method.id === 'jakim') {
-    if (code === 'MY' || zoneOverride) return { kind: 'jakim', zone: zoneOverride ?? nearestJakimZone(place.coordinates) }
+    if (code === 'MY') return { kind: 'jakim', zone: zoneOverride ?? nearestJakimZone(place.coordinates) }
+    // A pinned zone only counts near Malaysia: its table holds Malaysian clock times, so far away they would be read in the wrong time zone.
     const near = nearestJakimZoneAndDistance(place.coordinates)
-    return near && near.km <= NEARBY_KM ? { kind: 'jakim', zone: near.zone } : null
+    return near && near.km <= NEARBY_KM ? { kind: 'jakim', zone: zoneOverride ?? near.zone } : null
   }
   if (code === 'ID' && method.id === 'kemenag') {
     const name = place.district ?? place.region ?? (place.name === 'Current location' ? null : place.name)
