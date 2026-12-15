@@ -170,6 +170,7 @@ struct RootView: View {
             .sheet(isPresented: $model.showJourney) { JourneyView() }
             .sheet(isPresented: $model.showWakeUp) { WakeUpView() }
             .sheet(item: $model.pendingMasjid) { MasjidLinkSheet(link: $0) }
+            .sheet(item: $model.kaabaSheet) { KaabaSheetView(sheet: $0) }
             // The quick guide no longer opens by itself: a small tip on the Prayer screen offers it
             // (it sets showTourRequest), and Settings, Help opens it too.
             .fullScreenCover(isPresented: $showGuide, onDismiss: { model.prefs.guideShown = true }) { GuideView() }

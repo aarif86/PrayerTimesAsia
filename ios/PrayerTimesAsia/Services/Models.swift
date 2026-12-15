@@ -566,6 +566,8 @@ struct Preferences: Codable, Equatable, Sendable {
     var reviewDraft = ""
     /// When Apple's own star box was last asked for (seconds since 1970), 0 = never.
     var starBoxAskedAt: Double = 0
+    /// Journey to the Kaaba, newest first; at most one under way. Kept on this phone only.
+    var kaabaJourneys: [Kaaba.Journey] = []
 
     private static let key = "preferences.v1"
 
@@ -718,6 +720,7 @@ struct Preferences: Codable, Equatable, Sendable {
         reviewTappedAt = v(.reviewTappedAt, d.reviewTappedAt)
         reviewDraft = v(.reviewDraft, d.reviewDraft)
         starBoxAskedAt = v(.starBoxAskedAt, d.starBoxAskedAt)
+        kaabaJourneys = v(.kaabaJourneys, d.kaabaJourneys)
         // One Off, Notify or Alarm per prayer in Alerts and alarms (AlertMode.swift).
         unifyAlerts()
     }

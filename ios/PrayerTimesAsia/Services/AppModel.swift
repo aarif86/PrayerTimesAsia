@@ -55,6 +55,11 @@ final class AppModel {
     var showTourRequest = false
     /// A masjid from a screen's QR code, waiting for the user to say yes.
     var pendingMasjid: MasjidLink?
+    /// The Journey to the Kaaba sheet that is open, or nil.
+    var kaabaSheet: KaabaSheet?
+    /// A new country (or Makkah) not yet marked on the journey under way. In memory only:
+    /// asked once, when the app opens there.
+    private(set) var kaabaAsk: Place?
 
     /// `settings` is not a tab; `-tab settings` opens the Settings sheet.
     enum Tab: String, Hashable { case today, qibla, falak, nearby, journey, wakeup, settings }
@@ -87,6 +92,7 @@ final class AppModel {
             location.onFix = { [weak self] fix in self?.backgroundFix(fix) }
             if prefs.followTravel { location.setFollowing(true) }
         }
+        askKaabaStop(activePlace)
     }
 
     // MARK: Follow me when I travel
@@ -255,6 +261,8 @@ final class AppModel {
         p.appearance = args.contains("-light") ? .light : args.contains("-auto") ? .system : .dark
         p.todayStyle = args.contains("-sunpath") ? .sunPath : args.contains("-bands") ? .bands : args.contains("-simple") ? .simple : args.contains("-gold") ? .gold : .centre
         if args.contains("-masjid") { p.myMasjid = demoMasjid }
+        // `-kaaba <step>` (screenshots): a journey to the Kaaba up to start, doha, jeddah, haram or done.
+        if let i = args.firstIndex(of: "-kaaba"), i + 1 < args.count { p.kaabaJourneys = Kaaba.demo(args[i + 1], now: Kaaba.millis(.now)) }
         // -arrival: the Welcome card at home too (as after a reinstall).
         if args.contains("-arrival") { p.arrivalBannerDismissed = false }
         if args.contains("-largetext") { p.largeText = true }
@@ -1020,6 +1028,7 @@ final class AppModel {
         a.tarawihRakaat = nil; b.tarawihRakaat = nil
         a.quranLog = []; b.quranLog = []
         a.zakatPaid = []; b.zakatPaid = []
+        a.kaabaJourneys = []; b.kaabaJourneys = []
         guard a != b else {
             // ...unless a nudge is waiting on that tick (or the pause) to be dropped.
             // Starting or ending rest days changes which alerts are quiet.
@@ -1273,6 +1282,7 @@ final class AppModel {
             if p.trip.count > 30 { p.trip.removeLast(p.trip.count - 30) }
         }
         prefs = p
+        askKaabaStop(place)
         checkWelcomeHome()
         // Fetch this area's masjid list now, while there's signal, so the
         // Masjid tab works at once (and offline) later. Tiny, and only once a week.
@@ -1282,6 +1292,57 @@ final class AppModel {
         }
         refreshOfficialTimetable()
         scheduleNotifications()
+    }
+
+    // MARK: Journey to the Kaaba (Core/KaabaJourney.swift). Stays on this phone until it is shared.
+
+    /// The journey under way, if any.
+    var kaabaJourney: Kaaba.Journey? { prefs.kaabaJourneys.first { $0.isActive } }
+
+    private func replaceKaaba(_ j: Kaaba.Journey) {
+        prefs.kaabaJourneys = prefs.kaabaJourneys.map { $0.id == j.id ? j : $0 }
+    }
+
+    /// Start from where the phone is now. Only one journey runs at a time; keeps the last 20.
+    func startKaabaJourney(_ kind: Kaaba.Kind) {
+        guard let here = activePlace, kaabaJourney == nil else { return }
+        kaabaAsk = nil
+        prefs.kaabaJourneys = Array(([Kaaba.start(kind, from: Kaaba.Here(here), now: Kaaba.millis(.now))] + prefs.kaabaJourneys).prefix(20))
+    }
+
+    /// "I'm here": marks the place the app asked about, else where the phone is now.
+    func markKaabaHere() {
+        guard let j = kaabaJourney, let here = kaabaAsk ?? activePlace else { return }
+        kaabaAsk = nil
+        replaceKaaba(Kaaba.markHere(j, Kaaba.Here(here), now: Kaaba.millis(.now)))
+    }
+
+    /// "Not now" on the question: not asked again in this country.
+    func dismissKaabaAsk() {
+        let code = kaabaAsk?.countryCode
+        kaabaAsk = nil
+        if let j = kaabaJourney { replaceKaaba(Kaaba.markAsked(j, code)) }
+    }
+
+    /// Takes back the last stop (never the first), on the journey under way or the latest one.
+    func undoKaabaStop() {
+        guard let j = kaabaJourney ?? prefs.kaabaJourneys.first else { return }
+        replaceKaaba(Kaaba.undoLast(j))
+    }
+
+    func endKaabaJourney() {
+        guard var j = kaabaJourney else { return }
+        j.doneAt = Kaaba.millis(.now)
+        replaceKaaba(j)
+    }
+
+    func deleteKaabaJourney(_ id: String) {
+        prefs.kaabaJourneys.removeAll { $0.id == id }
+    }
+
+    private func askKaabaStop(_ place: Place?) {
+        guard let place, place.name != "Current location", Kaaba.shouldAsk(kaabaJourney, Kaaba.Here(place)) else { return }
+        kaabaAsk = place
     }
 
     /// The concession (shorten and join) can still hold at this time.
