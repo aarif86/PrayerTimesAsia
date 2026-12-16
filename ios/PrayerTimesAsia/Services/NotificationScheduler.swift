@@ -143,7 +143,9 @@ enum NotificationScheduler {
                     content.title = topUp.title
                     content.body = topUp.body
                     content.interruptionLevel = .active
-                    let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: at)
+                    var comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: at)
+                    // Pin the zone it was worked out in, so a later change of the phone's zone does not move it.
+                    comps.timeZone = Calendar.current.timeZone
                     center.add(UNNotificationRequest(identifier: "topup", content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
                 }
             }
@@ -163,7 +165,9 @@ enum NotificationScheduler {
                 content.categoryIdentifier = remindCategory
                 content.userInfo = ["name": r.name, "end": r.end.timeIntervalSince1970, "endText": r.endText]
             }
-            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: alert.fireDate)
+            var comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: alert.fireDate)
+            // Pin the zone it was worked out in, so a later change of the phone's zone does not move it.
+            comps.timeZone = Calendar.current.timeZone
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             center.add(UNNotificationRequest(identifier: alert.id, content: content, trigger: trigger))
         }
