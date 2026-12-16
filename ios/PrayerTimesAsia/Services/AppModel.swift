@@ -118,6 +118,27 @@ final class AppModel {
     @ObservationIgnored private var backgroundMovePending = false
     @ObservationIgnored private var lastBackgroundFix: CLLocation?
     @ObservationIgnored private var backgroundLookupRetried = false
+    /// Keeps the app running for a short while after iOS wakes it for a move, so the place name lookup,
+    /// the new times and the widget refresh all finish before the phone suspends the app again.
+    @ObservationIgnored private var backgroundMoveTask: UIBackgroundTaskIdentifier = .invalid
+
+    private func beginBackgroundMoveTask() {
+        guard backgroundMoveTask == .invalid else { return }
+        backgroundMoveTask = UIApplication.shared.beginBackgroundTask(withName: "travel-move") { [weak self] in
+            Task { @MainActor in self?.endBackgroundMoveTask() }
+        }
+        // Never hold on longer than 25 seconds.
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(25))
+            self?.endBackgroundMoveTask()
+        }
+    }
+
+    private func endBackgroundMoveTask() {
+        guard backgroundMoveTask != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(backgroundMoveTask)
+        backgroundMoveTask = .invalid
+    }
 
     /// A fix that arrived while the app is closed or in the background. Works the place out
     /// as usual (which also rewrites alarms and widgets), then says hello in a new country.
@@ -127,6 +148,7 @@ final class AppModel {
         // guess may already have moved lastCountryCode on).
         if !backgroundMovePending { countryBeforeBackgroundMove = prefs.lastCountryCode }
         backgroundMovePending = true
+        beginBackgroundMoveTask()
         // A border can be about 1 km wide (Woodlands to Johor Bahru), so never skip this fix as
         // "same place as before". Always work out the country.
         forceNextFix = true
@@ -139,6 +161,10 @@ final class AppModel {
     private func finishBackgroundMove(at place: Place) {
         guard backgroundMovePending else { return }
         backgroundMovePending = false
+        // The place, the times and the widgets are written by now (adopt runs first).
+        WidgetBridge.publish(self)
+        EventLog.record(.moveWidgetsRefreshed)
+        defer { endBackgroundMoveTask() }
         guard let code = place.countryCode, let before = countryBeforeBackgroundMove, before != code,
               place.name != "Current location" else { return }
         // Someone who crosses every day for work hears the Welcome once per country per day.
@@ -1167,6 +1193,7 @@ final class AppModel {
                 guard let mark = placemarks?.first else {
                     // A newer lookup replaced this one. It will report for itself.
                     if (error as? CLError)?.code == .geocodeCanceled { return }
+                    if self.backgroundMovePending { EventLog.record(.moveLookupFailed) }
                     // Weak roaming data can fail the name lookup. Try once more a few seconds later,
                     // only while iOS still lets the app run and the fix is fresh.
                     if self.backgroundMovePending, let fix = self.lastBackgroundFix {
@@ -1179,10 +1206,12 @@ final class AppModel {
                                 self.handle(location: fix)
                             } else if UIApplication.shared.applicationState == .active {
                                 self.backgroundMovePending = false
+                                self.endBackgroundMoveTask()
                             }
                             if task != .invalid { UIApplication.shared.endBackgroundTask(task) }
                         } else {
                             self.backgroundMovePending = false
+                            self.endBackgroundMoveTask()
                         }
                     }
                     return

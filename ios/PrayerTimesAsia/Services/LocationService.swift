@@ -138,12 +138,14 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
             // When iOS woke the app for a big move (Follow me when I travel), this may be the only
             // signal it sends for a border crossing. Ask once for a better fix instead of losing it.
             if following && !retryingRoughFix {
+                EventLog.record(.wakeRoughFix)
                 retryingRoughFix = true
                 manager.requestLocation()
             }
             return
         }
         retryingRoughFix = false
+        if following { EventLog.record(.wakeBigMove) }
         // Tell the app first, so it notes which country it was in before the screen reacts to the new place.
         if let onFix {
             if Thread.isMainThread { MainActor.assumeIsolated { onFix(latest) } }
@@ -157,6 +159,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     /// You stopped somewhere new. Treated like a normal fix (the usual freshness and country checks apply).
     func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {
         guard following, visit.horizontalAccuracy >= 0 else { return }
+        EventLog.record(.wakeVisit)
         let when = visit.arrivalDate == .distantPast ? Date() : visit.arrivalDate
         let fix = CLLocation(coordinate: visit.coordinate, altitude: 0, horizontalAccuracy: visit.horizontalAccuracy,
                              verticalAccuracy: -1, timestamp: max(when, Date().addingTimeInterval(-60)))
@@ -173,6 +176,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     private func requestBorderFix(_ region: CLRegion) {
         guard following, region.identifier.hasPrefix("border.") else { return }
+        EventLog.record(.wakeBorderRing)
         manager.requestLocation()
     }
 

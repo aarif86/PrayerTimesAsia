@@ -15,6 +15,13 @@ enum EventLog {
         case masjidScreen = "Masjid screen shown"
         case settingsScreen = "Settings screen shown"
         case reportOpened = "Problem report opened"
+        // Follow me when I travel: what woke the app and what it did, so a missed border switch can be traced.
+        case wakeBorderRing = "Woken by a border ring"
+        case wakeVisit = "Woken by a stop (visit)"
+        case wakeBigMove = "Woken by a big move"
+        case wakeRoughFix = "Rough fix, asked again"
+        case moveLookupFailed = "Place name lookup failed in the background"
+        case moveWidgetsRefreshed = "New place found, widgets refreshed in the background"
     }
 
     private static let key = "pta.eventLog"
