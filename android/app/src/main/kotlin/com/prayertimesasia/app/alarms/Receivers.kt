@@ -244,6 +244,7 @@ private fun refresh(context: Context, pending: BroadcastReceiver.PendingResult) 
     CoroutineScope(Dispatchers.Main).launch {
         try {
             AlarmScheduler.reschedule(context, app.state.resolver)
+            MoonWatch.resume(context)
             app.state.applyFollowing()
             WidgetUpdater.updateAll(context)
         } finally {
