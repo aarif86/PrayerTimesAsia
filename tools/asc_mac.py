@@ -69,6 +69,18 @@ def main():
         print("macOS version", a["versionString"], a["appStoreState"], v["id"])
     # Work only on the version in ios/project.yml, never on one that is already live.
     mine = [v for v in have if v["attributes"]["versionString"] == version]
+    # Apple allows one unsent version at a time. If an older one was never sent
+    # (for example 1.2.4 still being prepared), give it the new number instead of
+    # making another, which Apple refuses with 409.
+    editable = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")
+    if not mine:
+        old = [v for v in have if v["attributes"]["appStoreState"] in editable]
+        if old:
+            o = old[0]
+            print("Renaming the unsent macOS version", o["attributes"]["versionString"], "to", version)
+            r = call("PATCH", f"/v1/appStoreVersions/{o['id']}", {"data": {
+                "type": "appStoreVersions", "id": o["id"], "attributes": {"versionString": version}}})
+            mine = [r["data"]]
     if not mine:
         r = call("POST", "/v1/appStoreVersions", {"data": {
             "type": "appStoreVersions",
