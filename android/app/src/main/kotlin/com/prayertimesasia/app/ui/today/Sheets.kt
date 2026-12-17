@@ -107,6 +107,7 @@ fun sourceLineText(r: Resolver, d: PrayerDay): String {
     }
     val missing = missingTableAuthority(r, d)
     if (missing != null) return "$base · ${tr(R.string.source_noTable, "authority" to missing)}"
+    if (d.grade == SourceGrade.CALCULATED) return "$base · ${tr(R.string.source_notChecked)}"
     return "$base · ${tr(R.string.source_gradeWord, "grade" to d.grade.code, "name" to gradeName(d.grade))}"
 }
 
