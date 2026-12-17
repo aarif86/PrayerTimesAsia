@@ -1,0 +1,53 @@
+# Codemagic build for TestFlight only. Starts ONLY when someone presses
+# "Start new build" in Codemagic (no triggers below). It uploads to TestFlight
+# and never submits anything to the App Store. GitHub still does tests and
+# everything else. See docs/codemagic-testflight.md.
+workflows:
+  ios-testflight:
+    name: iPhone to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: PrayerTimesAsia   # name of the API key saved in Codemagic
+    environment:
+      xcode: latest
+      # The existing Apple Distribution certificate (uploaded once in Codemagic
+      # under Settings > Code signing identities) and the 4 profiles fetched there.
+      ios_signing:
+        certificates:
+          - pta_distribution
+        provisioning_profiles:
+          - Prayer Times Asia
+          - Prayer Times Asia Widgets
+          - Prayer Times Asia Watch
+          - Prayer Times Asia Watch Widgets
+      vars:
+        APP_STORE_APPLE_ID: 6825604927
+        BUNDLE_ID: com.prayertimesasia.app
+        TEAM_ID: U5RH897WA9
+    scripts:
+      - name: Install XcodeGen and make the project
+        script: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Use the profiles in the project
+        script: xcode-project use-profiles --project ios/PrayerTimesAsia.xcodeproj
+      - name: Next build number (one above the latest on TestFlight)
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          echo "NEXT_BUILD=$((LATEST + 1))" >> "$CM_ENV"
+      - name: Build the .ipa
+        script: |
+          cd ios
+          xcode-project build-ipa \
+            --project PrayerTimesAsia.xcodeproj \
+            --scheme PrayerTimesAsia \
+            --archive-flags="CURRENT_PROJECT_VERSION=$NEXT_BUILD"
+    artifacts:
+      - ios/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false          # upload only, nothing goes to review
+        submit_to_app_store: false           # never ships to the store
