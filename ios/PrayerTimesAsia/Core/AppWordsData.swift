@@ -678,7 +678,7 @@ extension AppWords {
         "journey.fasting": "Fasting on this journey",
         "journey.fastingHelp": "As a traveller you may choose not to fast, and replace the day after Ramadan. If fasting is easy, fasting is better. The day counts as travel when you left home before Fajr. Mark it on your Ramadan page so it is counted for you. Ask your local religious authority when unsure.",
         "journey.openRamadan": "Open Ramadan",
-        "journey.combined": "Combined windows today",
+        "journey.combined": "You can join your prayers today",
         "journey.jamakExplain": "Jamak taqdim means praying both in the first prayer's time. Jamak ta'khir means praying both in the second prayer's time.",
         "journey.neverJoined": "{name} is never joined.",
         "journey.home": "Home",
@@ -2581,6 +2581,13 @@ extension AppWords {
         "kaaba.globe": "Globe with your route to the Kaaba",
         "kaaba.cardFrom": "{place} to the Kaaba, {month}",
         "kaaba.honest": "Distances are rounded, because a phone's location is only good to tens of metres.",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 
     static let msLines: [String: String] = [
@@ -3260,7 +3267,7 @@ extension AppWords {
         "journey.fasting": "Berpuasa dalam perjalanan ini",
         "journey.fastingHelp": "Sebagai musafir anda boleh memilih untuk tidak berpuasa, dan menggantikannya selepas Ramadan. Jika berpuasa mudah, berpuasa lebih baik. Hari itu dikira musafir jika anda meninggalkan rumah sebelum Subuh. Tandakannya di halaman Ramadan anda supaya ia dikira. Tanya pihak berkuasa agama tempatan anda jika kurang pasti.",
         "journey.openRamadan": "Buka Ramadan",
-        "journey.combined": "Waktu jamak hari ini",
+        "journey.combined": "Anda boleh jamak solat hari ini",
         "journey.jamakExplain": "Jamak taqdim bermaksud menunaikan kedua dalam waktu solat pertama. Jamak takhir bermaksud menunaikan kedua dalam waktu solat kedua.",
         "journey.neverJoined": "{name} tidak pernah dijamak.",
         "journey.home": "Rumah",
@@ -5163,6 +5170,13 @@ extension AppWords {
         "kaaba.globe": "Glob dengan laluan anda ke Kaabah",
         "kaaba.cardFrom": "{place} ke Kaabah, {month}",
         "kaaba.honest": "Jarak dibundarkan kerana lokasi telefon hanya tepat dalam puluhan meter.",
+        "journey.joinLead": "Solat kedua-duanya awal, dalam waktu solat pertama, atau lewat, dalam waktu solat kedua.",
+        "journey.pairAnd": "{a} dan {b}",
+        "journey.windowRange": "{from} hingga {to}",
+        "journey.windowBest": "{from} hingga {to} adalah terbaik",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} tidak pernah dijamak. Sentiasa ikut pihak berkuasa agama tempatan anda.",
+        "source.notChecked": "Belum disemak dengan jadual rasmi",
     ]
 
     static let idLines: [String: String] = [
@@ -5842,7 +5856,7 @@ extension AppWords {
         "journey.fasting": "Puasa dalam perjalanan ini",
         "journey.fastingHelp": "Sebagai musafir Anda boleh memilih tidak berpuasa, dan menggantinya setelah Ramadan. Jika berpuasa terasa mudah, berpuasa lebih baik. Hari itu terhitung safar jika Anda meninggalkan rumah sebelum Subuh. Tandai di halaman Ramadan Anda agar dihitung. Tanyakan otoritas agama setempat jika ragu.",
         "journey.openRamadan": "Buka Ramadan",
-        "journey.combined": "Waktu jamak hari ini",
+        "journey.combined": "Anda boleh menjamak salat hari ini",
         "journey.jamakExplain": "Jamak taqdim berarti salat keduanya di waktu salat pertama. Jamak takhir berarti salat keduanya di waktu salat kedua.",
         "journey.neverJoined": "{name} tidak pernah dijamak.",
         "journey.home": "Rumah",
@@ -7745,6 +7759,13 @@ extension AppWords {
         "kaaba.globe": "Globe dengan rute Anda ke Ka'bah",
         "kaaba.cardFrom": "{place} ke Ka'bah, {month}",
         "kaaba.honest": "Jarak dibulatkan karena lokasi ponsel hanya akurat dalam puluhan meter.",
+        "journey.joinLead": "Salat keduanya lebih awal, di waktu salat pertama, atau lebih akhir, di waktu salat kedua.",
+        "journey.pairAnd": "{a} dan {b}",
+        "journey.windowRange": "{from} sampai {to}",
+        "journey.windowBest": "{from} sampai {to} waktu terbaik",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} tidak pernah dijamak. Selalu ikuti otoritas keagamaan setempat Anda.",
+        "source.notChecked": "Belum dicocokkan dengan jadwal resmi",
     ]
 
     static let arLines: [String: String] = [
@@ -10327,6 +10348,13 @@ extension AppWords {
         "kaaba.globe": "كرة أرضية عليها طريقك إلى الكعبة",
         "kaaba.cardFrom": "من {place} إلى الكعبة، {month}",
         "kaaba.honest": "المسافات مقرّبة، لأن موقع الهاتف دقيق في حدود عشرات الأمتار فقط.",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 
     static let urLines: [String: String] = [
@@ -12909,6 +12937,13 @@ extension AppWords {
         "kaaba.globe": "کعبہ تک آپ کے راستے والا گلوب",
         "kaaba.cardFrom": "{place} سے کعبہ تک، {month}",
         "kaaba.honest": "فاصلے گول کیے گئے ہیں، کیونکہ فون کا مقام صرف دسیوں میٹر تک درست ہوتا ہے۔",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 
     static let bnLines: [String: String] = [
@@ -15491,6 +15526,13 @@ extension AppWords {
         "kaaba.globe": "কাবা পর্যন্ত আপনার পথসহ গ্লোব",
         "kaaba.cardFrom": "{place} থেকে কাবা, {month}",
         "kaaba.honest": "দূরত্ব আনুমানিক, কারণ ফোনের অবস্থান কয়েক দশ মিটার পর্যন্ত সঠিক।",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 
     static let trLines: [String: String] = [
@@ -18073,6 +18115,13 @@ extension AppWords {
         "kaaba.globe": "Kâbe'ye rotanızı gösteren küre",
         "kaaba.cardFrom": "{place} çıkışlı Kâbe yolculuğu, {month}",
         "kaaba.honest": "Mesafeler yuvarlanır, çünkü telefonun konumu ancak onlarca metre hassastır.",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 
     static let frLines: [String: String] = [
@@ -20655,5 +20704,12 @@ extension AppWords {
         "kaaba.globe": "Globe avec votre trajet vers la Kaaba",
         "kaaba.cardFrom": "De {place} à la Kaaba, {month}",
         "kaaba.honest": "Les distances sont arrondies, car la position d'un téléphone n'est précise qu'à quelques dizaines de mètres.",
+        "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+        "journey.pairAnd": "{a} and {b}",
+        "journey.windowRange": "{from} to {to}",
+        "journey.windowBest": "{from} to {to} is best",
+        "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+        "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+        "source.notChecked": "Not yet checked against an official timetable",
     ]
 }

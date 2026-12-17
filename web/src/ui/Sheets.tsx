@@ -431,10 +431,19 @@ export function JourneySheet() {
       )}
       {on && status?.kind === 'traveller' && s.asrSchool !== 'hanafi' && today && tomorrow && (
         <div class="glass card" style={{ marginTop: '16px' }}>
-          <div class="row"><span class="caps" style={{ opacity: 0.7 }}>{tr('journey.combined')}</span><span class="spacer" /><span class="caption" style={{ opacity: 0.6, fontWeight: 600 }}>{tr('falak.pendingReview')}</span></div>
-          <div class="row headline" style={{ marginTop: '10px' }}><span>{s.name('dhuhr')} + {s.name('asr')}</span><span class="spacer" /><span class="mono">{s.formatted(today.times.dhuhr)} – {s.formatted(today.times.maghrib)}</span></div>
-          <div class="row headline" style={{ marginTop: '6px' }}><span>{s.name('maghrib')} + {s.name('isha')}</span><span class="spacer" /><span class="mono">{s.formatted(today.times.maghrib)} – {s.formatted(tomorrow.times.fajr)}</span></div>
-          <p class="footnote" style={{ opacity: 0.85 }}>{tr('journey.jamakExplain')} {tr('journey.neverJoined', { name: s.name('fajr') })}</p>
+          <div class="caps" style={{ opacity: 0.7 }}>{tr('journey.combined')}</div>
+          <p class="footnote" style={{ opacity: 0.85, margin: '8px 0 0' }}>{tr('journey.joinLead')}</p>
+          <div style={{ marginTop: '10px' }}>
+            <div class="headline">{tr('journey.pairAnd', { a: s.name('dhuhr'), b: s.name('asr') })}</div>
+            <div class="mono">{tr('journey.windowRange', { from: s.formatted(today.times.dhuhr), to: s.formatted(today.times.maghrib) })}</div>
+            <div class="footnote" style={{ opacity: 0.8 }}>{tr('journey.pairRakaat', { a: s.name('dhuhr'), na: 2, b: s.name('asr'), nb: 2 })}</div>
+          </div>
+          <div style={{ marginTop: '10px' }}>
+            <div class="headline">{tr('journey.pairAnd', { a: s.name('maghrib'), b: s.name('isha') })}</div>
+            <div class="mono">{tr('journey.windowBest', { from: s.formatted(today.times.maghrib), to: s.formatted(Math.ceil((today.times.maghrib + (tomorrow.times.fajr - today.times.maghrib) / 2) / 60_000) * 60_000) })}</div>
+            <div class="footnote" style={{ opacity: 0.8 }}>{tr('journey.pairRakaat', { a: s.name('maghrib'), na: 3, b: s.name('isha'), nb: 2 })}</div>
+          </div>
+          <p class="footnote" style={{ opacity: 0.85 }}>{tr('journey.joinFoot', { name: s.name('fajr') })}</p>
         </div>
       )}
       <button class="glass card row" style={{ marginTop: '16px', width: '100%', textAlign: 'left' }} onClick={() => openSheet({ kind: 'flight' })}>

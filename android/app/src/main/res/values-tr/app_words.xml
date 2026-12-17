@@ -2580,4 +2580,11 @@
     <string name="kaaba_globe" formatted="false">Kâbe\'ye rotanızı gösteren küre</string>
     <string name="kaaba_cardFrom" formatted="false">{place} çıkışlı Kâbe yolculuğu, {month}</string>
     <string name="kaaba_honest" formatted="false">Mesafeler yuvarlanır, çünkü telefonun konumu ancak onlarca metre hassastır.</string>
+    <string name="journey_joinLead" formatted="false">Pray both early, in the first prayer\'s time, or late, in the second prayer\'s time.</string>
+    <string name="journey_pairAnd" formatted="false">{a} and {b}</string>
+    <string name="journey_windowRange" formatted="false">{from} to {to}</string>
+    <string name="journey_windowBest" formatted="false">{from} to {to} is best</string>
+    <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
+    <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
+    <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
 </resources>

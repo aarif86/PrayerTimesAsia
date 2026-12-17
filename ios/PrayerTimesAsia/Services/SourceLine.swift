@@ -20,6 +20,7 @@ extension AppModel {
         if let missing = missingTableAuthority(day) {
             return "\(base) · \(W("source.noTable", ["authority": missing]))"
         }
+        if day.grade == .calculated { return "\(base) · \(W("source.notChecked"))" }
         // The letter carries its word, so a D or an F never reads like a failing mark.
         return "\(base) · \(W("source.gradeWord", ["grade": day.grade.rawValue, "name": day.grade.title]))"
     }

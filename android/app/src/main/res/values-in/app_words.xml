@@ -677,7 +677,7 @@
     <string name="journey_fasting" formatted="false">Puasa dalam perjalanan ini</string>
     <string name="journey_fastingHelp" formatted="false">Sebagai musafir Anda boleh memilih tidak berpuasa, dan menggantinya setelah Ramadan. Jika berpuasa terasa mudah, berpuasa lebih baik. Hari itu terhitung safar jika Anda meninggalkan rumah sebelum Subuh. Tandai di halaman Ramadan Anda agar dihitung. Tanyakan otoritas agama setempat jika ragu.</string>
     <string name="journey_openRamadan" formatted="false">Buka Ramadan</string>
-    <string name="journey_combined" formatted="false">Waktu jamak hari ini</string>
+    <string name="journey_combined" formatted="false">Anda boleh menjamak salat hari ini</string>
     <string name="journey_jamakExplain" formatted="false">Jamak taqdim berarti salat keduanya di waktu salat pertama. Jamak takhir berarti salat keduanya di waktu salat kedua.</string>
     <string name="journey_neverJoined" formatted="false">{name} tidak pernah dijamak.</string>
     <string name="journey_home" formatted="false">Rumah</string>
@@ -2580,4 +2580,11 @@
     <string name="kaaba_globe" formatted="false">Globe dengan rute Anda ke Ka\'bah</string>
     <string name="kaaba_cardFrom" formatted="false">{place} ke Ka\'bah, {month}</string>
     <string name="kaaba_honest" formatted="false">Jarak dibulatkan karena lokasi ponsel hanya akurat dalam puluhan meter.</string>
+    <string name="journey_joinLead" formatted="false">Salat keduanya lebih awal, di waktu salat pertama, atau lebih akhir, di waktu salat kedua.</string>
+    <string name="journey_pairAnd" formatted="false">{a} dan {b}</string>
+    <string name="journey_windowRange" formatted="false">{from} sampai {to}</string>
+    <string name="journey_windowBest" formatted="false">{from} sampai {to} waktu terbaik</string>
+    <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
+    <string name="journey_joinFoot" formatted="false">{name} tidak pernah dijamak. Selalu ikuti otoritas keagamaan setempat Anda.</string>
+    <string name="source_notChecked" formatted="false">Belum dicocokkan dengan jadwal resmi</string>
 </resources>

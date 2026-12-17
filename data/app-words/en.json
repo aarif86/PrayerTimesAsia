@@ -675,7 +675,7 @@
   "journey.fasting": "Fasting on this journey",
   "journey.fastingHelp": "As a traveller you may choose not to fast, and replace the day after Ramadan. If fasting is easy, fasting is better. The day counts as travel when you left home before Fajr. Mark it on your Ramadan page so it is counted for you. Ask your local religious authority when unsure.",
   "journey.openRamadan": "Open Ramadan",
-  "journey.combined": "Combined windows today",
+  "journey.combined": "You can join your prayers today",
   "journey.jamakExplain": "Jamak taqdim means praying both in the first prayer's time. Jamak ta'khir means praying both in the second prayer's time.",
   "journey.neverJoined": "{name} is never joined.",
   "journey.home": "Home",
@@ -2577,5 +2577,12 @@
   "kaaba.underWay": "{dist} to go, last marked in {place}",
   "kaaba.globe": "Globe with your route to the Kaaba",
   "kaaba.cardFrom": "{place} to the Kaaba, {month}",
-  "kaaba.honest": "Distances are rounded, because a phone's location is only good to tens of metres."
+  "kaaba.honest": "Distances are rounded, because a phone's location is only good to tens of metres.",
+  "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+  "journey.pairAnd": "{a} and {b}",
+  "journey.windowRange": "{from} to {to}",
+  "journey.windowBest": "{from} to {to} is best",
+  "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+  "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+  "source.notChecked": "Not yet checked against an official timetable"
 }

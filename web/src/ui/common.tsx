@@ -202,6 +202,7 @@ export function sourceLineText(day: PrayerDay): string {
   const missing = missingTableAuthority(day)
   return missing
     ? `${base} · ${tr('source.noTable', { authority: missing })}`
+    : day.grade === 'D' ? `${base} · ${tr('source.notChecked')}`
     : `${base} · ${tr('source.gradeWord', { grade: day.grade, name: gradeTitle(day.grade) })}`
 }
 

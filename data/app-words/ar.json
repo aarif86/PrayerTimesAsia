@@ -2577,5 +2577,12 @@
   "kaaba.underWay": "باقي {dist}، آخر محطة {place}",
   "kaaba.globe": "كرة أرضية عليها طريقك إلى الكعبة",
   "kaaba.cardFrom": "من {place} إلى الكعبة، {month}",
-  "kaaba.honest": "المسافات مقرّبة، لأن موقع الهاتف دقيق في حدود عشرات الأمتار فقط."
+  "kaaba.honest": "المسافات مقرّبة، لأن موقع الهاتف دقيق في حدود عشرات الأمتار فقط.",
+  "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+  "journey.pairAnd": "{a} and {b}",
+  "journey.windowRange": "{from} to {to}",
+  "journey.windowBest": "{from} to {to} is best",
+  "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+  "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+  "source.notChecked": "Not yet checked against an official timetable"
 }
