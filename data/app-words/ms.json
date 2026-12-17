@@ -675,7 +675,7 @@
   "journey.fasting": "Berpuasa dalam perjalanan ini",
   "journey.fastingHelp": "Sebagai musafir anda boleh memilih untuk tidak berpuasa, dan menggantikannya selepas Ramadan. Jika berpuasa mudah, berpuasa lebih baik. Hari itu dikira musafir jika anda meninggalkan rumah sebelum Subuh. Tandakannya di halaman Ramadan anda supaya ia dikira. Tanya pihak berkuasa agama tempatan anda jika kurang pasti.",
   "journey.openRamadan": "Buka Ramadan",
-  "journey.combined": "Waktu jamak hari ini",
+  "journey.combined": "Anda boleh jamak solat hari ini",
   "journey.jamakExplain": "Jamak taqdim bermaksud menunaikan kedua dalam waktu solat pertama. Jamak takhir bermaksud menunaikan kedua dalam waktu solat kedua.",
   "journey.neverJoined": "{name} tidak pernah dijamak.",
   "journey.home": "Rumah",
@@ -2577,5 +2577,12 @@
   "kaaba.underWay": "{dist} lagi, kali terakhir ditanda di {place}",
   "kaaba.globe": "Glob dengan laluan anda ke Kaabah",
   "kaaba.cardFrom": "{place} ke Kaabah, {month}",
-  "kaaba.honest": "Jarak dibundarkan kerana lokasi telefon hanya tepat dalam puluhan meter."
+  "kaaba.honest": "Jarak dibundarkan kerana lokasi telefon hanya tepat dalam puluhan meter.",
+  "journey.joinLead": "Solat kedua-duanya awal, dalam waktu solat pertama, atau lewat, dalam waktu solat kedua.",
+  "journey.pairAnd": "{a} dan {b}",
+  "journey.windowRange": "{from} hingga {to}",
+  "journey.windowBest": "{from} hingga {to} adalah terbaik",
+  "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+  "journey.joinFoot": "{name} tidak pernah dijamak. Sentiasa ikut pihak berkuasa agama tempatan anda.",
+  "source.notChecked": "Belum disemak dengan jadual rasmi"
 }

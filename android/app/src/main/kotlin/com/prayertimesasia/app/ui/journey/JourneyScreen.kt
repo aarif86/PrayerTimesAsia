@@ -159,14 +159,17 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
             if (state.prefs.musafirEnabled && status?.isTraveller == true && r.asrSchool != AsrSchool.HANAFI && today != null && tomorrow != null) {
                 GlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row {
-                            Text("COMBINED WINDOWS TODAY", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f),
-                                modifier = Modifier.weight(1f))
-                            Text(tr(R.string.falak_pendingReview), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Palette.primary.copy(alpha = 0.6f))
-                        }
-                        Window(state, Prayer.DHUHR, Prayer.ASR, today.time(Prayer.DHUHR), today.time(Prayer.MAGHRIB))
-                        Window(state, Prayer.MAGHRIB, Prayer.ISHA, today.time(Prayer.MAGHRIB), tomorrow.time(Prayer.FAJR))
-                        Text("Jamak taqdim means praying both in the first prayer's time. Jamak ta'khir means praying both in the second prayer's time. ${Prayer.FAJR.name(r.naming)} is never joined.",
+                        Text(tr(R.string.journey_combined).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+                        Text(tr(R.string.journey_joinLead), style = Txt.footnote, color = Palette.primary.copy(alpha = 0.85f))
+                        val maghribAt = today.time(Prayer.MAGHRIB)
+                        val night = java.time.Duration.between(maghribAt, tomorrow.time(Prayer.FAJR)).toMillis()
+                        val midMs = Math.ceil((maghribAt.toEpochMilli() + night / 2.0) / 60_000.0).toLong() * 60_000L
+                        val midnight = Instant.ofEpochMilli(midMs)
+                        JoinPair(state, Prayer.DHUHR, Prayer.ASR, 2, 2,
+                            tr(R.string.journey_windowRange, "from" to r.formatted(today.time(Prayer.DHUHR)), "to" to r.formatted(maghribAt)))
+                        JoinPair(state, Prayer.MAGHRIB, Prayer.ISHA, 3, 2,
+                            tr(R.string.journey_windowBest, "from" to r.formatted(maghribAt), "to" to r.formatted(midnight)))
+                        Text(tr(R.string.journey_joinFoot, "name" to Prayer.FAJR.name(r.naming)),
                             style = Txt.footnote, color = Palette.primary.copy(alpha = 0.85f))
                     }
                 }
@@ -407,11 +410,13 @@ private fun PlanTable(state: AppState) {
 }
 
 @Composable
-private fun Window(state: AppState, a: Prayer, b: Prayer, from: Instant, to: Instant) {
+private fun JoinPair(state: AppState, a: Prayer, b: Prayer, na: Int, nb: Int, range: String) {
     val r = state.resolver
-    Row {
-        Text("${a.name(r.naming)} + ${b.name(r.naming)}", style = Txt.headline, color = Palette.primary, modifier = Modifier.weight(1f))
-        Text("${r.formatted(from)} – ${r.formatted(to)}", style = Txt.headline.copy(fontFeatureSettings = "tnum"), color = Palette.primary)
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(tr(R.string.journey_pairAnd, "a" to a.name(r.naming), "b" to b.name(r.naming)), style = Txt.headline, color = Palette.primary)
+        Text(range, style = Txt.headline.copy(fontFeatureSettings = "tnum"), color = Palette.primary)
+        Text(tr(R.string.journey_pairRakaat, "a" to a.name(r.naming), "na" to na, "b" to b.name(r.naming), "nb" to nb),
+            style = Txt.footnote, color = Palette.primary.copy(alpha = 0.8f))
     }
 }
 

@@ -677,7 +677,7 @@
     <string name="journey_fasting" formatted="false">Berpuasa dalam perjalanan ini</string>
     <string name="journey_fastingHelp" formatted="false">Sebagai musafir anda boleh memilih untuk tidak berpuasa, dan menggantikannya selepas Ramadan. Jika berpuasa mudah, berpuasa lebih baik. Hari itu dikira musafir jika anda meninggalkan rumah sebelum Subuh. Tandakannya di halaman Ramadan anda supaya ia dikira. Tanya pihak berkuasa agama tempatan anda jika kurang pasti.</string>
     <string name="journey_openRamadan" formatted="false">Buka Ramadan</string>
-    <string name="journey_combined" formatted="false">Waktu jamak hari ini</string>
+    <string name="journey_combined" formatted="false">Anda boleh jamak solat hari ini</string>
     <string name="journey_jamakExplain" formatted="false">Jamak taqdim bermaksud menunaikan kedua dalam waktu solat pertama. Jamak takhir bermaksud menunaikan kedua dalam waktu solat kedua.</string>
     <string name="journey_neverJoined" formatted="false">{name} tidak pernah dijamak.</string>
     <string name="journey_home" formatted="false">Rumah</string>
@@ -2580,4 +2580,11 @@
     <string name="kaaba_globe" formatted="false">Glob dengan laluan anda ke Kaabah</string>
     <string name="kaaba_cardFrom" formatted="false">{place} ke Kaabah, {month}</string>
     <string name="kaaba_honest" formatted="false">Jarak dibundarkan kerana lokasi telefon hanya tepat dalam puluhan meter.</string>
+    <string name="journey_joinLead" formatted="false">Solat kedua-duanya awal, dalam waktu solat pertama, atau lewat, dalam waktu solat kedua.</string>
+    <string name="journey_pairAnd" formatted="false">{a} dan {b}</string>
+    <string name="journey_windowRange" formatted="false">{from} hingga {to}</string>
+    <string name="journey_windowBest" formatted="false">{from} hingga {to} adalah terbaik</string>
+    <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
+    <string name="journey_joinFoot" formatted="false">{name} tidak pernah dijamak. Sentiasa ikut pihak berkuasa agama tempatan anda.</string>
+    <string name="source_notChecked" formatted="false">Belum disemak dengan jadual rasmi</string>
 </resources>

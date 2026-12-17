@@ -149,25 +149,25 @@ struct JourneyView: View {
         if let today = model.day(containing: .now), let tomorrow = model.day(containing: model.noon(.now, plus: 1)) {
             GlassCard {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Text(W("journey.combined").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
-                        Spacer()
-                        Text(W("falak.pendingReview")).font(.caption2.weight(.semibold)).opacity(0.6)
-                    }
-                    window(.dhuhr, .asr, from: today.time(.dhuhr), to: today.time(.maghrib))
-                    window(.maghrib, .isha, from: today.time(.maghrib), to: tomorrow.time(.fajr))
-                    Text(W("phone.journey.jamakExplain", ["name": Prayer.fajr.name(model.naming)]))
+                    Text(W("journey.combined").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
+                    Text(W("journey.joinLead")).font(.footnote).opacity(0.85)
+                    let night = tomorrow.time(.fajr).timeIntervalSince(today.time(.maghrib))
+                    let midnight = Date(timeIntervalSince1970: ceil((today.time(.maghrib).timeIntervalSince1970 + night / 2) / 60) * 60)
+                    pair(.dhuhr, .asr, 2, 2, W("journey.windowRange", ["from": model.formatted(today.time(.dhuhr)), "to": model.formatted(today.time(.maghrib))]))
+                    pair(.maghrib, .isha, 3, 2, W("journey.windowBest", ["from": model.formatted(today.time(.maghrib)), "to": model.formatted(midnight)]))
+                    Text(W("journey.joinFoot", ["name": Prayer.fajr.name(model.naming)]))
                         .font(.footnote).opacity(0.85)
                 }
             }
         }
     }
 
-    private func window(_ a: Prayer, _ b: Prayer, from start: Date, to end: Date) -> some View {
-        HStack {
-            Text("\(a.name(model.naming)) + \(b.name(model.naming))").font(.headline)
-            Spacer()
-            Text("\(model.formatted(start)) – \(model.formatted(end))").font(.headline).monospacedDigit()
+    private func pair(_ a: Prayer, _ b: Prayer, _ na: Int, _ nb: Int, _ range: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(W("journey.pairAnd", ["a": a.name(model.naming), "b": b.name(model.naming)])).font(.headline)
+            Text(range).font(.headline).monospacedDigit()
+            Text(W("journey.pairRakaat", ["a": a.name(model.naming), "na": na, "b": b.name(model.naming), "nb": nb]))
+                .font(.footnote).opacity(0.8)
         }
     }
 

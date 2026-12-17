@@ -677,7 +677,7 @@
     <string name="journey_fasting" formatted="false">Fasting on this journey</string>
     <string name="journey_fastingHelp" formatted="false">As a traveller you may choose not to fast, and replace the day after Ramadan. If fasting is easy, fasting is better. The day counts as travel when you left home before Fajr. Mark it on your Ramadan page so it is counted for you. Ask your local religious authority when unsure.</string>
     <string name="journey_openRamadan" formatted="false">Open Ramadan</string>
-    <string name="journey_combined" formatted="false">Combined windows today</string>
+    <string name="journey_combined" formatted="false">You can join your prayers today</string>
     <string name="journey_jamakExplain" formatted="false">Jamak taqdim means praying both in the first prayer\'s time. Jamak ta\'khir means praying both in the second prayer\'s time.</string>
     <string name="journey_neverJoined" formatted="false">{name} is never joined.</string>
     <string name="journey_home" formatted="false">Home</string>
@@ -2580,4 +2580,11 @@
     <string name="kaaba_globe" formatted="false">Globe with your route to the Kaaba</string>
     <string name="kaaba_cardFrom" formatted="false">{place} to the Kaaba, {month}</string>
     <string name="kaaba_honest" formatted="false">Distances are rounded, because a phone\'s location is only good to tens of metres.</string>
+    <string name="journey_joinLead" formatted="false">Pray both early, in the first prayer\'s time, or late, in the second prayer\'s time.</string>
+    <string name="journey_pairAnd" formatted="false">{a} and {b}</string>
+    <string name="journey_windowRange" formatted="false">{from} to {to}</string>
+    <string name="journey_windowBest" formatted="false">{from} to {to} is best</string>
+    <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
+    <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
+    <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
 </resources>

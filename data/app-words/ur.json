@@ -2577,5 +2577,12 @@
   "kaaba.underWay": "{dist} باقی، آخری پڑاؤ {place}",
   "kaaba.globe": "کعبہ تک آپ کے راستے والا گلوب",
   "kaaba.cardFrom": "{place} سے کعبہ تک، {month}",
-  "kaaba.honest": "فاصلے گول کیے گئے ہیں، کیونکہ فون کا مقام صرف دسیوں میٹر تک درست ہوتا ہے۔"
+  "kaaba.honest": "فاصلے گول کیے گئے ہیں، کیونکہ فون کا مقام صرف دسیوں میٹر تک درست ہوتا ہے۔",
+  "journey.joinLead": "Pray both early, in the first prayer's time, or late, in the second prayer's time.",
+  "journey.pairAnd": "{a} and {b}",
+  "journey.windowRange": "{from} to {to}",
+  "journey.windowBest": "{from} to {to} is best",
+  "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
+  "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
+  "source.notChecked": "Not yet checked against an official timetable"
 }

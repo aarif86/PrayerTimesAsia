@@ -2580,4 +2580,11 @@
     <string name="kaaba_globe" formatted="false">কাবা পর্যন্ত আপনার পথসহ গ্লোব</string>
     <string name="kaaba_cardFrom" formatted="false">{place} থেকে কাবা, {month}</string>
     <string name="kaaba_honest" formatted="false">দূরত্ব আনুমানিক, কারণ ফোনের অবস্থান কয়েক দশ মিটার পর্যন্ত সঠিক।</string>
+    <string name="journey_joinLead" formatted="false">Pray both early, in the first prayer\'s time, or late, in the second prayer\'s time.</string>
+    <string name="journey_pairAnd" formatted="false">{a} and {b}</string>
+    <string name="journey_windowRange" formatted="false">{from} to {to}</string>
+    <string name="journey_windowBest" formatted="false">{from} to {to} is best</string>
+    <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
+    <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
+    <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
 </resources>
