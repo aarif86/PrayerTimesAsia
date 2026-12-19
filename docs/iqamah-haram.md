@@ -52,3 +52,8 @@ Subuh 15 to 25, Zohor 15 to 20, Asar 15 to 20, Maghrib 5 to 10, Isyak 10 to 20.
 - Friday is the other case: a first adhan about 30 min before Jumuah time, then the second adhan and khutbah. Source is a pilgrim guide (https://thegatetoharamain.com/guides/friday-prayer-in-makkah-and-madinah-what-pakistani-pilgrims-need-to-know/). Makkah Newspaper headlines say the gap between the Friday adhans at the Haram was changed, but I could not open the articles, so the exact minutes are unconfirmed.
 - Ramadan: no extra call at the Haram found. Fajr and Maghrib azan mark imsak and iftar. Tarawih follows Isyak.
 - Zohor, Asar, Maghrib, Isyak on normal days: one azan, then a wait to iqamah.
+
+## Real readings (owner, in the Haram)
+| Date | Prayer | Azan | Iqamah called | Gap |
+|---|---|---|---|---|
+| 19 Dec 2026 | Subuh | 5:32 am | about 5:48 am (not yet at 5:43) | about 16 min |
