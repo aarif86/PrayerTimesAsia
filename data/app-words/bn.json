@@ -2656,5 +2656,19 @@
   "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
   "haram.setSoon": "Jamaah soon",
   "haram.setSoonNote": "About 5 minutes before the usual start.",
-  "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates."
+  "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
+  "haram.sahurTitle": "Sahur time",
+  "haram.sahurEnds": "Sahur ends in {time}",
+  "haram.sahurBody": "Imsak is at {imsak}. {name} azan follows at {azan}.",
+  "haram.nodeSahur": "Sahur",
+  "haram.nodeTaraweeh": "Taraweeh",
+  "haram.nodeAfterJanazah": "After Janazah",
+  "haram.janazahThenTaraweeh": "Janazah, then Taraweeh",
+  "haram.janazahThenTaraweehBody": "Isyak jamaah is done. A Janazah prayer often comes first, then Taraweeh begins.",
+  "haram.taraweehNow": "Taraweeh may have started",
+  "haram.taraweehBody": "Taraweeh follows Isyak. Check the screens inside the mosque.",
+  "haram.qiyam": "In the last 10 nights Qiyam is prayed late in the night. The time changes, so check the screens.",
+  "haram.lockAzanIn": "{name} azan in",
+  "haram.lockJamaahFrom": "Jamaah may start in",
+  "haram.lockJamaahBy": "Jamaah usually within"
 }

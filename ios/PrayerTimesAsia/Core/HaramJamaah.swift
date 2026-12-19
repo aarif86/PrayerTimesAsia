@@ -40,6 +40,10 @@ enum HaramJamaah {
     static func lead(_ prayer: Prayer) -> TimeInterval { prayer == .fajr ? 75 * 60 : 20 * 60 }
     /// How long the card stays after the usual latest time.
     static let afterGrace: TimeInterval = 15 * 60
+    /// Ramadan Isyak: the card stays this long after the usual latest time (Janazah, then the start of Taraweeh).
+    static let taraweehStay: TimeInterval = 45 * 60
+    /// Imsak is 10 minutes before Subuh, as the app shows it everywhere else.
+    static let imsakBefore: TimeInterval = 10 * 60
     /// Friday: no iqamah wait, the khutbah starts at the azan. The card stays this long after it.
     static let fridayStay: TimeInterval = 45 * 60
 
@@ -57,7 +61,7 @@ enum HaramJamaah {
     static let prayers: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
 
     /// What to show right now, or nil when it is not a time to catch jamaah.
-    static func phase(now: Date, times: [Prayer: Date], isFriday: Bool) -> Phase? {
+    static func phase(now: Date, times: [Prayer: Date], isFriday: Bool, ramadan: Bool = false) -> Phase? {
         for p in prayers {
             guard let azan = times[p], let g = gap(p) else { continue }
             let earliest = azan.addingTimeInterval(Double(g.low) * 60)
@@ -74,7 +78,7 @@ enum HaramJamaah {
                 return .waiting(prayer: p, azan: azan, earliest: earliest, latest: latest,
                                 nearly: now >= latest.addingTimeInterval(-3 * 60))
             }
-            if now > latest && now <= latest.addingTimeInterval(afterGrace) {
+            if now > latest && now <= latest.addingTimeInterval(ramadan && p == .isha ? taraweehStay : afterGrace) {
                 return .passed(prayer: p, azan: azan, latest: latest)
             }
         }

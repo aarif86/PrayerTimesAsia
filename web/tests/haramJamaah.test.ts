@@ -46,3 +46,12 @@ describe('Haram jamaah estimate', () => {
     expect(minutesLeft(at(0), at(5))).toBe(0)
   })
 })
+
+describe('Ramadan', () => {
+  it('keeps the Isyak card up for Janazah and the start of Taraweeh', () => {
+    const isha = base + 810 * MIN
+    expect(haramPhase(isha + 30 * MIN, times, false, false)).toBeNull()
+    expect(haramPhase(isha + 30 * MIN, times, false, true)).toMatchObject({ kind: 'passed', prayer: 'isha' })
+    expect(haramPhase(isha + 70 * MIN, times, false, true)).toBeNull()
+  })
+})

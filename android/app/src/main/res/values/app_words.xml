@@ -2659,4 +2659,18 @@
     <string name="haram_setSoon" formatted="false">Jamaah soon</string>
     <string name="haram_setSoonNote" formatted="false">About 5 minutes before the usual start.</string>
     <string name="haram_setFoot" formatted="false">These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.</string>
+    <string name="haram_sahurTitle" formatted="false">Sahur time</string>
+    <string name="haram_sahurEnds" formatted="false">Sahur ends in {time}</string>
+    <string name="haram_sahurBody" formatted="false">Imsak is at {imsak}. {name} azan follows at {azan}.</string>
+    <string name="haram_nodeSahur" formatted="false">Sahur</string>
+    <string name="haram_nodeTaraweeh" formatted="false">Taraweeh</string>
+    <string name="haram_nodeAfterJanazah" formatted="false">After Janazah</string>
+    <string name="haram_janazahThenTaraweeh" formatted="false">Janazah, then Taraweeh</string>
+    <string name="haram_janazahThenTaraweehBody" formatted="false">Isyak jamaah is done. A Janazah prayer often comes first, then Taraweeh begins.</string>
+    <string name="haram_taraweehNow" formatted="false">Taraweeh may have started</string>
+    <string name="haram_taraweehBody" formatted="false">Taraweeh follows Isyak. Check the screens inside the mosque.</string>
+    <string name="haram_qiyam" formatted="false">In the last 10 nights Qiyam is prayed late in the night. The time changes, so check the screens.</string>
+    <string name="haram_lockAzanIn" formatted="false">{name} azan in</string>
+    <string name="haram_lockJamaahFrom" formatted="false">Jamaah may start in</string>
+    <string name="haram_lockJamaahBy" formatted="false">Jamaah usually within</string>
 </resources>

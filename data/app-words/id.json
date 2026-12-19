@@ -2656,5 +2656,19 @@
   "haram.setFirstNote": "Sekitar 50 menit sebelum Subuh. Hanya Subuh.",
   "haram.setSoon": "Jamaah sebentar lagi",
   "haram.setSoonNote": "Sekitar 5 menit sebelum waktu biasa dimulai.",
-  "haram.setFoot": "Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan."
+  "haram.setFoot": "Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan.",
+  "haram.sahurTitle": "Waktu sahur",
+  "haram.sahurEnds": "Sahur berakhir dalam {time}",
+  "haram.sahurBody": "Imsak pukul {imsak}. Azan {name} menyusul pukul {azan}.",
+  "haram.nodeSahur": "Sahur",
+  "haram.nodeTaraweeh": "Tarawih",
+  "haram.nodeAfterJanazah": "Setelah Jenazah",
+  "haram.janazahThenTaraweeh": "Jenazah, lalu Tarawih",
+  "haram.janazahThenTaraweehBody": "Jamaah Isya sudah selesai. Salat Jenazah sering dilakukan dahulu, lalu Tarawih dimulai.",
+  "haram.taraweehNow": "Tarawih mungkin sudah dimulai",
+  "haram.taraweehBody": "Tarawih menyusul setelah Isya. Lihat layar di dalam masjid.",
+  "haram.qiyam": "Pada 10 malam terakhir, Qiyam dilaksanakan larut malam. Waktunya berubah, jadi lihat layar.",
+  "haram.lockAzanIn": "Azan {name} dalam",
+  "haram.lockJamaahFrom": "Jamaah mungkin dimulai dalam",
+  "haram.lockJamaahBy": "Jamaah biasanya dalam"
 }

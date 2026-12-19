@@ -2659,4 +2659,18 @@
     <string name="haram_setSoon" formatted="false">Jamaah sebentar lagi</string>
     <string name="haram_setSoonNote" formatted="false">Sekitar 5 menit sebelum waktu biasa dimulai.</string>
     <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan.</string>
+    <string name="haram_sahurTitle" formatted="false">Waktu sahur</string>
+    <string name="haram_sahurEnds" formatted="false">Sahur berakhir dalam {time}</string>
+    <string name="haram_sahurBody" formatted="false">Imsak pukul {imsak}. Azan {name} menyusul pukul {azan}.</string>
+    <string name="haram_nodeSahur" formatted="false">Sahur</string>
+    <string name="haram_nodeTaraweeh" formatted="false">Tarawih</string>
+    <string name="haram_nodeAfterJanazah" formatted="false">Setelah Jenazah</string>
+    <string name="haram_janazahThenTaraweeh" formatted="false">Jenazah, lalu Tarawih</string>
+    <string name="haram_janazahThenTaraweehBody" formatted="false">Jamaah Isya sudah selesai. Salat Jenazah sering dilakukan dahulu, lalu Tarawih dimulai.</string>
+    <string name="haram_taraweehNow" formatted="false">Tarawih mungkin sudah dimulai</string>
+    <string name="haram_taraweehBody" formatted="false">Tarawih menyusul setelah Isya. Lihat layar di dalam masjid.</string>
+    <string name="haram_qiyam" formatted="false">Pada 10 malam terakhir, Qiyam dilaksanakan larut malam. Waktunya berubah, jadi lihat layar.</string>
+    <string name="haram_lockAzanIn" formatted="false">Azan {name} dalam</string>
+    <string name="haram_lockJamaahFrom" formatted="false">Jamaah mungkin dimulai dalam</string>
+    <string name="haram_lockJamaahBy" formatted="false">Jamaah biasanya dalam</string>
 </resources>

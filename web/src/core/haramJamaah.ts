@@ -40,6 +40,10 @@ const MIN = 60_000
 /** How early the card appears. Subuh starts earlier so the first call before dawn is covered. */
 export const haramLead = (p: Prayer): number => (p === 'fajr' ? 75 : 20) * MIN
 export const AFTER_GRACE = 15 * MIN
+/** Ramadan Isyak: the card stays this long after the usual latest time, to cover the Janazah and the start of Taraweeh. */
+export const TARAWEEH_STAY = 45 * MIN
+/** Imsak is 10 minutes before Subuh, as the app shows it everywhere else. */
+export const IMSAK_BEFORE = 10 * MIN
 /** Friday: no iqamah wait, the khutbah starts at the azan. */
 export const FRIDAY_STAY = 45 * MIN
 
@@ -52,7 +56,7 @@ export type HaramPhase =
 const ORDER: Prayer[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
 
 /** What to show right now (times in ms), or null when it is not a time to catch jamaah. */
-export function haramPhase(now: number, times: Partial<Record<Prayer, number>>, isFriday: boolean): HaramPhase | null {
+export function haramPhase(now: number, times: Partial<Record<Prayer, number>>, isFriday: boolean, ramadan = false): HaramPhase | null {
   for (const p of ORDER) {
     const azan = times[p]
     const g = haramGap(p)
@@ -66,7 +70,7 @@ export function haramPhase(now: number, times: Partial<Record<Prayer, number>>, 
     }
     if (now >= azan - haramLead(p) && now < azan) return { kind: 'before', prayer: p, azan, firstCall: p === 'fajr' }
     if (now >= azan && now <= latest) return { kind: 'waiting', prayer: p, azan, earliest, latest, nearly: now >= latest - 3 * MIN }
-    if (now > latest && now <= latest + AFTER_GRACE) return { kind: 'passed', prayer: p, azan, latest }
+    if (now > latest && now <= latest + (ramadan && p === 'isha' ? TARAWEEH_STAY : AFTER_GRACE)) return { kind: 'passed', prayer: p, azan, latest }
   }
   return null
 }

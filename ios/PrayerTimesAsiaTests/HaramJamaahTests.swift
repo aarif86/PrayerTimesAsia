@@ -49,4 +49,11 @@ final class HaramJamaahTests: XCTestCase {
     func testNoCardBetweenPrayers() {
         XCTAssertNil(HaramJamaah.phase(now: at(7 * 60 - 60 * 3), times: times(), isFriday: false))
     }
+
+    func testRamadanIsyakCardStaysForTaraweeh() {
+        let isha = base.addingTimeInterval(810 * 60)
+        XCTAssertNil(HaramJamaah.phase(now: isha.addingTimeInterval(30 * 60), times: times(), isFriday: false, ramadan: false))
+        if case .passed(let p, _, _)? = HaramJamaah.phase(now: isha.addingTimeInterval(30 * 60), times: times(), isFriday: false, ramadan: true) { XCTAssertEqual(p, .isha) } else { XCTFail("expected passed") }
+        XCTAssertNil(HaramJamaah.phase(now: isha.addingTimeInterval(70 * 60), times: times(), isFriday: false, ramadan: true))
+    }
 }

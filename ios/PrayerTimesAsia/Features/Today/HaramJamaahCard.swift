@@ -15,10 +15,12 @@ struct HaramJamaahCard: View {
         if let place = model.activePlace,
            let site = HaramJamaah.site(at: place.coordinates),
            let day = model.day(containing: now),
-           let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: isFridayHere) {
+           let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: isFridayHere, ramadan: ramadan) {
             card(site: site, phase: phase)
         }
     }
+
+    private var ramadan: Bool { model.isRamadanDay(now) }
 
     private var isFridayHere: Bool {
         var cal = Calendar(identifier: .gregorian)
@@ -59,6 +61,12 @@ struct HaramJamaahCard: View {
                     .background(gold.opacity(0.16), in: Capsule())
             }
             content(phase)
+            if ramadan, model.hijri(of: now).day >= 21, qiyamShows(phase) {
+                Text(W("haram.qiyam")).font(.footnote).foregroundStyle(inkSoft)
+                    .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
             Text(W("haram.estimate")).font(.caption2).foregroundStyle(inkSoft.opacity(0.85)).padding(.horizontal, 2).padding(.top, 4)
         }
         .padding(EdgeInsets(top: 20, leading: 20, bottom: 16, trailing: 20))
@@ -96,14 +104,19 @@ struct HaramJamaahCard: View {
         switch phase {
         case .beforeAzan(let prayer, let azan, let firstCall):
             let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
-            let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
-            if firstCall {
+            let imsak = azan.addingTimeInterval(-HaramJamaah.imsakBefore)
+            let sahur = ramadan && prayer == .fajr && now < imsak
+            if sahur {
+                Text(W("haram.sahurTitle")).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+            } else if firstCall && !ramadan {
                 Text(W("haram.tahajjud")).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
             }
-            Text(W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
+            Text(sahur ? W("haram.sahurEnds", ["time": TodayView.short(imsak.timeIntervalSince(now))])
+                       : W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
                 .font(.system(size: 40, weight: .bold).monospacedDigit()).foregroundStyle(ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
-            Text(firstCall ? W("haram.tahajjudBody") : W("haram.beforeBody", ["low": g.low, "high": g.high]))
+            Text(sahur ? W("haram.sahurBody", ["imsak": clock(imsak), "name": name(prayer), "azan": clock(azan)])
+                       : (firstCall && !ramadan ? W("haram.tahajjudBody") : W("haram.beforeBody", ["low": g.low, "high": g.high])))
                 .font(.subheadline).foregroundStyle(inkSoft)
             timeline(prayer: prayer, azan: azan, firstCall: firstCall)
             janazahLine
@@ -121,9 +134,13 @@ struct HaramJamaahCard: View {
                 .font(.subheadline).foregroundStyle(inkSoft)
             timeline(prayer: phaseP(phase), azan: azan, firstCall: phaseP(phase) == .fajr)
             janazahLine
-        case .passed(let prayer, let azan, _):
-            Text(W("haram.passed")).font(.system(size: 32, weight: .bold)).foregroundStyle(ink)
-            Text(W("haram.passedBody")).font(.subheadline).foregroundStyle(inkSoft)
+        case .passed(let prayer, let azan, let latest):
+            let tara = ramadan && prayer == .isha
+            let janazahTime = tara && now <= latest.addingTimeInterval(HaramJamaah.afterGrace)
+            Text(tara ? (janazahTime ? W("haram.janazahThenTaraweeh") : W("haram.taraweehNow")) : W("haram.passed"))
+                .font(.system(size: 32, weight: .bold)).foregroundStyle(ink)
+            Text(tara ? (janazahTime ? W("haram.janazahThenTaraweehBody") : W("haram.taraweehBody")) : W("haram.passedBody"))
+                .font(.subheadline).foregroundStyle(inkSoft)
             timeline(prayer: prayer, azan: azan, firstCall: prayer == .fajr)
             janazahLine
         case .friday(let azan, let started):
@@ -156,6 +173,15 @@ struct HaramJamaahCard: View {
         .padding(.top, 8)
     }
 
+    /// The Qiyam line shows on Isyak only, in the last 10 nights of Ramadan.
+    private func qiyamShows(_ phase: HaramJamaah.Phase) -> Bool {
+        switch phase {
+        case .waiting(let p, _, _, _, _): return p == .isha
+        case .passed(let p, _, _): return p == .isha
+        default: return false
+        }
+    }
+
     private func phaseP(_ phase: HaramJamaah.Phase) -> Prayer {
         if case .waiting(let p, _, _, _, _) = phase { return p }
         if case .passed(let p, _, _) = phase { return p }
@@ -169,17 +195,20 @@ struct HaramJamaahCard: View {
         let earliest = azan.addingTimeInterval(Double(g.low) * 60)
         let latest = azan.addingTimeInterval(Double(g.high) * 60)
         let end = latest.addingTimeInterval(HaramJamaah.afterGrace)
-        let marks = [start, azan, earliest, latest, end]
+        let tara = ramadan && prayer == .isha
+        let marks = tara ? [azan, earliest, latest, latest.addingTimeInterval(HaramJamaah.afterGrace), latest.addingTimeInterval(HaramJamaah.taraweehStay)] : [start, azan, earliest, latest, end]
         var seg = 3
         for i in 0..<4 where now < marks[i + 1] { seg = i; break }
         let cur = seg
         let frac = min(max(now.timeIntervalSince(marks[seg]) / max(marks[seg + 1].timeIntervalSince(marks[seg]), 1), 0), 1)
         let pos = (Double(seg) + frac) / 4
-        let labels: [(String, String)] = [
-            (firstCall ? W("haram.nodeTahajjud") : W("haram.nodeReady"), clock(start)),
-            (W("haram.nodeAzanName"), clock(azan)),
-            (W("haram.nodeJamaahName"), W("haram.nodeRange", ["from": clock(earliest), "to": clock(latest)])),
-            (W("haram.nodeJanazah"), W("haram.nodeJanazahNote"))]
+        let rangeText = W("haram.nodeRange", ["from": clock(earliest), "to": clock(latest)])
+        let labels: [(String, String)] = tara
+            ? [(W("haram.nodeAzanName"), clock(azan)), (W("haram.nodeJamaahName"), rangeText),
+               (W("haram.nodeJanazah"), W("haram.nodeJanazahNote")), (W("haram.nodeTaraweeh"), W("haram.nodeAfterJanazah"))]
+            : [(ramadan && prayer == .fajr ? W("haram.nodeSahur") : (firstCall ? W("haram.nodeTahajjud") : W("haram.nodeReady")), clock(start)),
+               (W("haram.nodeAzanName"), clock(azan)), (W("haram.nodeJamaahName"), rangeText),
+               (W("haram.nodeJanazah"), W("haram.nodeJanazahNote"))]
         return VStack(spacing: 6) {
             GeometryReader { geo in
                 let w = geo.size.width
