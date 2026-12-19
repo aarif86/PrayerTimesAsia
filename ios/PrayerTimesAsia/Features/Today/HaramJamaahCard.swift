@@ -9,6 +9,7 @@ struct HaramJamaahCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
     let now: Date
+    @State private var showGuide = false
 
     var body: some View {
         if let place = model.activePlace,
@@ -47,26 +48,33 @@ struct HaramJamaahCard: View {
     @ViewBuilder
     private func card(site: HaramJamaah.Site, phase: HaramJamaah.Phase) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 siteMark(site)
-                Text(W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah").uppercased())
-                    .font(.caption2.weight(.bold)).tracking(2.2).foregroundStyle(goldText)
-                LinearGradient(colors: [gold.opacity(0.55), .clear], startPoint: .leading, endPoint: .trailing)
-                    .frame(height: 1)
+                Text(W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah"))
+                    .font(.footnote.weight(.semibold)).foregroundStyle(inkSoft)
+                Spacer(minLength: 4)
+                Text(W("haram.tag").uppercased())
+                    .font(.caption2.weight(.semibold)).tracking(1.2).foregroundStyle(goldText)
+                    .padding(.horizontal, 9).padding(.vertical, 3)
+                    .background(gold.opacity(0.16), in: Capsule())
             }
             content(phase)
-            Rectangle().fill(gold.opacity(0.22)).frame(height: 1).padding(.top, 2)
-            Text(W("haram.estimate")).font(.caption2).foregroundStyle(inkSoft.opacity(0.9))
+            Text(W("haram.estimate")).font(.caption2).foregroundStyle(inkSoft.opacity(0.85)).padding(.horizontal, 2).padding(.top, 4)
         }
         .padding(EdgeInsets(top: 20, leading: 20, bottom: 16, trailing: 20))
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(fill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: 30, style: .continuous).fill(.ultraThinMaterial)
+                RoundedRectangle(cornerRadius: 30, style: .continuous).fill(fill).opacity(scheme == .dark ? 0.82 : 0.7)
+            }
+        }
         .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .strokeBorder(LinearGradient(colors: [gold.opacity(0.95), gold.opacity(0.18), gold.opacity(0.18), gold.opacity(0.85)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 30, style: .continuous)
+                .strokeBorder(scheme == .dark ? Color.white.opacity(0.22) : Color.black.opacity(0.08), lineWidth: 0.5)
         )
-        .shadow(color: (scheme == .dark ? Color.black.opacity(0.35) : Color(red: 0.48, green: 0.34, blue: 0.04).opacity(0.16)), radius: 16, y: 8)
+        .shadow(color: (scheme == .dark ? Color.black.opacity(0.35) : Color(red: 0.48, green: 0.34, blue: 0.04).opacity(0.16)), radius: 20, y: 10)
+        .sheet(isPresented: $showGuide) { JanazahGuideView() }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("haram-jamaah-card")
     }
@@ -87,13 +95,13 @@ struct HaramJamaahCard: View {
     private func content(_ phase: HaramJamaah.Phase) -> some View {
         switch phase {
         case .beforeAzan(let prayer, let azan, let firstCall):
-            let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 25)
+            let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
             let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
             if firstCall {
-                Text(W("haram.tahajjud").uppercased()).font(.caption.weight(.bold)).tracking(1.6).foregroundStyle(goldText)
+                Text(W("haram.tahajjud")).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
             }
             Text(W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
-                .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(ink)
+                .font(.system(size: 40, weight: .bold).monospacedDigit()).foregroundStyle(ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
             Text(firstCall ? W("haram.tahajjudBody") : W("haram.beforeBody", ["low": g.low, "high": g.high]))
                 .font(.subheadline).foregroundStyle(inkSoft)
@@ -106,7 +114,7 @@ struct HaramJamaahCard: View {
             Text(now >= earliest || nearly
                  ? W("haram.upTo", ["to": highLeft])
                  : W("haram.minLeft", ["from": lowLeft, "to": highLeft]))
-                .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(ink)
+                .font(.system(size: 40, weight: .bold).monospacedDigit()).foregroundStyle(ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
             Text(nearly ? W("haram.nearBody")
                         : W("haram.waitBody", ["low": g?.low ?? 0, "high": g?.high ?? 0]))
@@ -114,24 +122,38 @@ struct HaramJamaahCard: View {
             timeline(prayer: phaseP(phase), azan: azan, firstCall: phaseP(phase) == .fajr)
             janazahLine
         case .passed(let prayer, let azan, _):
-            Text(W("haram.passed")).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
+            Text(W("haram.passed")).font(.system(size: 32, weight: .bold)).foregroundStyle(ink)
             Text(W("haram.passedBody")).font(.subheadline).foregroundStyle(inkSoft)
             timeline(prayer: prayer, azan: azan, firstCall: prayer == .fajr)
             janazahLine
         case .friday(let azan, let started):
             Text(started ? W("haram.fridayTitle")
                          : W("haram.azanIn", ["name": name(.dhuhr, friday: true), "time": TodayView.short(azan.timeIntervalSince(now))]))
-                .font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
+                .font(.system(size: 32, weight: .bold)).foregroundStyle(ink)
             Text(W("haram.fridayBody")).font(.subheadline).foregroundStyle(inkSoft)
             janazahLine
         }
     }
 
-    /// The Janazah prayer often follows the prayer. Announced, no fixed time.
+    /// The Janazah prayer often follows the prayer. Announced, no fixed time. A button opens the short guide.
     private var janazahLine: some View {
-        Text(W("haram.janazah")).font(.footnote).foregroundStyle(inkSoft)
-            .padding(.leading, 12)
-            .overlay(alignment: .leading) { Rectangle().fill(gold.opacity(0.6)).frame(width: 2) }
+        VStack(alignment: .leading, spacing: 10) {
+            Text(W("haram.janazah")).font(.footnote).foregroundStyle(inkSoft)
+                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            Button { showGuide = true } label: {
+                HStack {
+                    Text(W("haram.guideLink")).font(.subheadline.weight(.semibold)).foregroundStyle(ink)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                }
+                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                .background(gold.opacity(0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.top, 8)
     }
 
     private func phaseP(_ phase: HaramJamaah.Phase) -> Prayer {
@@ -142,7 +164,7 @@ struct HaramJamaahCard: View {
 
     /// One look, four equal parts: tahajjud (or the lead up), azan, jamaah window, Janazah. One glowing dot.
     private func timeline(prayer: Prayer, azan: Date, firstCall: Bool) -> some View {
-        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 25)
+        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
         let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
         let earliest = azan.addingTimeInterval(Double(g.low) * 60)
         let latest = azan.addingTimeInterval(Double(g.high) * 60)
@@ -153,11 +175,11 @@ struct HaramJamaahCard: View {
         let cur = seg
         let frac = min(max(now.timeIntervalSince(marks[seg]) / max(marks[seg + 1].timeIntervalSince(marks[seg]), 1), 0), 1)
         let pos = (Double(seg) + frac) / 4
-        let labels: [String] = [
-            firstCall ? W("haram.nodeTahajjud") : clock(start),
-            W("haram.nodeAzan", ["time": clock(azan)]),
-            W("haram.nodeJamaah", ["from": clock(earliest), "to": clock(latest)]),
-            W("haram.nodeJanazah")]
+        let labels: [(String, String)] = [
+            (firstCall ? W("haram.nodeTahajjud") : W("haram.nodeReady"), clock(start)),
+            (W("haram.nodeAzanName"), clock(azan)),
+            (W("haram.nodeJamaahName"), W("haram.nodeRange", ["from": clock(earliest), "to": clock(latest)])),
+            (W("haram.nodeJanazah"), W("haram.nodeJanazahNote"))]
         return VStack(spacing: 6) {
             GeometryReader { geo in
                 let w = geo.size.width
@@ -178,9 +200,12 @@ struct HaramJamaahCard: View {
             .frame(height: 12)
             HStack(alignment: .top, spacing: 4) {
                 ForEach(0..<4) { i in
-                    Text(labels[i]).font(.caption2.monospacedDigit().weight(i == cur ? .bold : .regular))
-                        .foregroundStyle(i == cur ? goldText : inkSoft)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(labels[i].0).font(.caption.weight(i == cur ? .bold : .medium))
+                            .foregroundStyle(i == cur ? goldText : inkSoft)
+                        Text(labels[i].1).font(.caption2.monospacedDigit()).foregroundStyle(inkSoft.opacity(0.85))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
         }

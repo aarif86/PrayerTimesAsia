@@ -1,4 +1,6 @@
-import { tr } from '../core/appWords'
+import { useState } from 'preact/hooks'
+import { tr, type AppWordKey } from '../core/appWords'
+import { janazahLines, type JanazahGender } from '../core/janazahText'
 import { AFTER_GRACE, haramGap, haramLead, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
 import { prayerName } from '../core/prayer'
 import { store } from '../services/store'
@@ -9,6 +11,8 @@ import { short } from './common'
  * Says how long until the usual start of jamaah after the azan. Estimates only. Muted gold on
  * deep indigo, never orange, never a dark filled button. Same card as ios HaramJamaahCard.swift.
  */
+const w = (k: string): string => tr(k as AppWordKey)
+
 function isFridayAt(now: number, tz: string): boolean {
   return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(now) === 'Fri'
 }
@@ -50,17 +54,82 @@ function HaramTimeline({ prayer, azan, now, firstCall, clock }: { prayer: Parame
   const pos = (seg + frac) * 25
   return (
     <div class="haram-tl" aria-hidden="true">
-      <div class="haram-bar">
-        <i class="done" style={{ width: `${Math.max(pos, 2)}%` }} />
-        <b class="tick" style={{ left: '25%' }} /><b class="tick" style={{ left: '50%' }} /><b class="tick" style={{ left: '75%' }} />
-        <i class="janazah-seg" />
+      <div class="haram-rail">
+        <span class="tail" />
+        <span class="fill" style={{ width: `calc(${Math.max(pos, 1)}% - 7px)` }} />
+        {[0, 1, 2, 3].map((i) => <span class={`dot${i < seg ? ' past' : ''}`} style={{ left: `${i * 25}%` }} />)}
+        <span class="now" style={{ left: `${Math.max(pos, 1)}%` }} />
       </div>
       <div class="haram-nodes">
-        <span class={seg === 0 ? 'on' : ''}>{firstCall ? tr('haram.nodeTahajjud') : clock(start)}</span>
-        <span class={seg === 1 ? 'on' : ''}>{tr('haram.nodeAzan', { time: clock(azan) })}</span>
-        <span class={seg === 2 ? 'on' : ''}>{tr('haram.nodeJamaah', { from: clock(earliest), to: clock(latest) })}</span>
-        <span class={seg === 3 ? 'on' : ''}>{tr('haram.nodeJanazah')}</span>
+        <span class={seg === 0 ? 'on' : ''}><b>{firstCall ? tr('haram.nodeTahajjud') : tr('haram.nodeReady')}</b><small>{clock(start)}</small></span>
+        <span class={seg === 1 ? 'on' : ''}><b>{tr('haram.nodeAzanName')}</b><small>{clock(azan)}</small></span>
+        <span class={seg === 2 ? 'on' : ''}><b>{tr('haram.nodeJamaahName')}</b><small>{tr('haram.nodeRange', { from: clock(earliest), to: clock(latest) })}</small></span>
+        <span class={seg === 3 ? 'on' : ''}><b>{tr('haram.nodeJanazah')}</b><small>{tr('haram.nodeJanazahNote')}</small></span>
       </div>
+    </div>
+  )
+}
+
+/** The Janazah line, with a button that opens the short steps. Show more gives Arabic, rumi and meaning. */
+function JanazahLine() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <p class="haram-janazah">{tr('haram.janazah')}</p>
+      <button type="button" class="haram-guide-link" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>{tr('haram.guideLink')}</span><span aria-hidden="true">{open ? '\u2303' : '\u203A'}</span>
+      </button>
+      {open ? <JanazahGuide /> : null}
+    </>
+  )
+}
+
+function JanazahGuide() {
+  const [more, setMore] = useState(false)
+  const [g, setG] = useState<JanazahGender>('m')
+  const L = janazahLines(g)
+  const full: Array<[string, AppWordKey, { ar: string; ru: string } | null, AppWordKey]> = [
+    ['1', 'janazah.s1t', L.fatihah, 'janazah.m1'], ['2', 'janazah.s2t', L.selawat, 'janazah.m2'],
+    ['3', 'janazah.s3t', L.deceased, 'janazah.m3'], ['4', 'janazah.s4t', L.all, 'janazah.m4'],
+    ['5', 'janazah.s5t', L.salam, 'janazah.m5'],
+  ]
+  return (
+    <div class="janazah-guide">
+      <h3>{tr('janazah.title')}</h3>
+      <p class="jz-intro">{tr('janazah.intro')}</p>
+      <ol class="jz-short">
+        {[1, 2, 3, 4, 5].map((n) => <li><b>{w(`janazah.s${n}t`)}</b><small>{w(`janazah.s${n}n`)}</small></li>)}
+      </ol>
+      <button type="button" class="jz-more" onClick={() => setMore(!more)}>{more ? tr('janazah.less') : tr('janazah.more')}</button>
+      {more ? (
+        <div class="jz-full">
+          <div class="jz-seg" role="group">
+            <button type="button" class={g === 'm' ? 'on' : ''} onClick={() => setG('m')}>{tr('janazah.man')}</button>
+            <button type="button" class={g === 'f' ? 'on' : ''} onClick={() => setG('f')}>{tr('janazah.woman')}</button>
+          </div>
+          {full.map(([n, t, line, m]) => (
+            <div class="jz-step">
+              <span class="jz-num">{n}</span>
+              <div>
+                <h4>{tr(t)}</h4>
+                {line ? <p class="jz-ar" dir="rtl" lang="ar">{line.ar}</p> : null}
+                {line ? <p class="jz-ru">{line.ru}</p> : null}
+                <p class="jz-mn">{tr(m)}</p>
+              </div>
+            </div>
+          ))}
+          <div class="jz-step">
+            <span class="jz-num">+</span>
+            <div>
+              <h4>{tr('janazah.alt')}</h4>
+              <p class="jz-ar" dir="rtl" lang="ar">{L.alt.ar}</p>
+              <p class="jz-ru">{L.alt.ru}</p>
+              <p class="jz-mn">{tr('janazah.altm')}</p>
+            </div>
+          </div>
+          <p class="jz-source">{tr('janazah.source')}</p>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -86,7 +155,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
         <div class="haram-big">{tr('haram.azanIn', { name: name(phase.prayer), time: short(phase.azan - now) })}</div>
         <p class="haram-sub">{phase.firstCall ? tr('haram.tahajjudBody') : tr('haram.beforeBody', { low: g?.low ?? 0, high: g?.high ?? 0 })}</p>
         <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.firstCall} clock={clock} />
-        <p class="haram-janazah">{tr('haram.janazah')}</p>
+        <JanazahLine />
       </>
     )
   } else if (phase.kind === 'waiting') {
@@ -98,7 +167,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
         <div class="haram-big">{now >= phase.earliest || phase.nearly ? tr('haram.upTo', { to: highLeft }) : tr('haram.minLeft', { from: lowLeft, to: highLeft })}</div>
         <p class="haram-sub">{phase.nearly ? tr('haram.nearBody') : tr('haram.waitBody', { low: g.low, high: g.high })}</p>
         <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} clock={clock} />
-        <p class="haram-janazah">{tr('haram.janazah')}</p>
+        <JanazahLine />
       </>
     )
   } else if (phase.kind === 'passed') {
@@ -107,7 +176,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
         <div class="haram-big">{tr('haram.passed')}</div>
         <p class="haram-sub">{tr('haram.passedBody')}</p>
         <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} clock={clock} />
-        <p class="haram-janazah">{tr('haram.janazah')}</p>
+        <JanazahLine />
       </>
     )
   } else {
@@ -115,7 +184,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
       <>
         <div class="haram-big">{phase.started ? tr('haram.fridayTitle') : tr('haram.azanIn', { name: name('dhuhr', true), time: short(phase.azan - now) })}</div>
         <p class="haram-sub">{tr('haram.fridayBody')}</p>
-        <p class="haram-janazah">{tr('haram.janazah')}</p>
+        <JanazahLine />
       </>
     )
   }
@@ -123,7 +192,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
   const title = tr(`haram.title${site === 'makkah' ? 'Makkah' : 'Madinah'}`)
   return (
     <section class="haram-card" aria-label={title}>
-      <div class="haram-head"><HaramMark site={site} /><span>{title}</span></div>
+      <div class="haram-head"><HaramMark site={site} /><span>{title}</span><em class="haram-tag">{tr('haram.tag')}</em></div>
       {body}
       <p class="haram-fine">{tr('haram.estimate')}</p>
     </section>

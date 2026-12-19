@@ -26,9 +26,9 @@ final class HaramJamaahTests: XCTestCase {
 
     func testWaitingThenNearlyThenPassed() {
         if case .waiting(_, _, let e, let l, let nearly)? = HaramJamaah.phase(now: at(5), times: times(), isFriday: false) {
-            XCTAssertEqual(e, at(15)); XCTAssertEqual(l, at(25)); XCTAssertFalse(nearly)
+            XCTAssertEqual(e, at(15)); XCTAssertEqual(l, at(20)); XCTAssertFalse(nearly)
         } else { XCTFail("expected waiting") }
-        if case .waiting(_, _, _, _, let nearly)? = HaramJamaah.phase(now: at(23), times: times(), isFriday: false) { XCTAssertTrue(nearly) } else { XCTFail() }
+        if case .waiting(_, _, _, _, let nearly)? = HaramJamaah.phase(now: at(18), times: times(), isFriday: false) { XCTAssertTrue(nearly) } else { XCTFail() }
         if case .passed? = HaramJamaah.phase(now: at(30), times: times(), isFriday: false) {} else { XCTFail("expected passed") }
         XCTAssertNil(HaramJamaah.phase(now: at(45), times: times(), isFriday: false))
     }

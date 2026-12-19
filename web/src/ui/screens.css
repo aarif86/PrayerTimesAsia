@@ -1831,3 +1831,68 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .haram-nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; font-size: 11px; line-height: 1.25; color: var(--hc-soft); font-variant-numeric: tabular-nums; }
 .haram-nodes span { padding-right: 2px; }
 .haram-nodes span.on { color: var(--hc-gold); font-weight: 700; }
+
+/* Apple style version of the Haram card: frosted glass, big clean number, thin timeline. */
+.haram-card {
+  --hc-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)), linear-gradient(160deg, #221E5C, #0F1238 80%);
+  padding: 20px 20px 18px; border-radius: 30px; border: 0;
+  background: var(--hc-fill);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 24px 50px rgba(8, 10, 40, 0.35);
+}
+.haram-card::before { display: none; }
+:root[data-theme="light"] .haram-card {
+  --hc-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 238, 0.75));
+  box-shadow: inset 0 0.5px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 18px 40px rgba(122, 86, 9, 0.16);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .haram-card {
+    --hc-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 238, 0.75));
+    box-shadow: inset 0 0.5px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 18px 40px rgba(122, 86, 9, 0.16);
+  }
+}
+.haram-head { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--hc-soft); }
+.haram-head::after { display: none; }
+.haram-tag { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hc-gold-text); padding: 3px 9px; border-radius: 999px; background: rgba(226, 182, 90, 0.16); }
+.haram-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--hc-gold-text); margin: 18px 0 0; }
+.haram-big { margin-top: 16px; font-size: 40px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+.haram-kicker + .haram-big { margin-top: 2px; }
+.haram-sub { margin: 10px 0 0; font-size: 15px; letter-spacing: -0.01em; }
+.haram-tl { margin-top: 26px; }
+.haram-rail { position: relative; height: 14px; }
+.haram-rail::before { content: ""; position: absolute; left: 7px; right: 0; top: 6px; height: 2px; border-radius: 1px; background: var(--hc-track); }
+.haram-rail .tail { position: absolute; left: 75%; right: 0; top: 6px; height: 0; border-top: 2px dashed var(--hc-track); }
+.haram-rail .fill { position: absolute; left: 7px; top: 6px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, rgba(226, 182, 90, 0.5), var(--hc-gold-hi)); }
+.haram-rail .dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: 2px; border-radius: 50%; background: var(--hc-track); }
+.haram-rail .dot.past { background: var(--hc-gold-hi); }
+.haram-rail .now { position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--hc-gold-hi); box-shadow: 0 0 0 5px rgba(226, 182, 90, 0.25), 0 0 16px rgba(226, 182, 90, 0.7); }
+.haram-nodes { gap: 6px; margin-top: 10px; font-size: 12px; }
+.haram-nodes span { display: block; }
+.haram-nodes b { display: block; font-weight: 500; }
+.haram-nodes small { display: block; font-size: 11px; opacity: 0.85; }
+.haram-nodes span.on { color: var(--hc-soft); font-weight: 400; }
+.haram-nodes span.on b { color: var(--hc-gold-text); font-weight: 700; }
+.haram-janazah { margin: 20px 0 0; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(226, 182, 90, 0.12); font-size: 13px; }
+.haram-guide-link { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(226, 182, 90, 0.16); color: var(--hc-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.haram-guide-link span:last-child { color: var(--hc-gold-text); font-size: 18px; }
+.haram-fine { border-top: 0; padding-top: 0; margin: 14px 2px 0; }
+.janazah-guide { margin-top: 10px; padding: 14px 14px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); }
+:root[data-theme="light"] .janazah-guide { background: rgba(255, 255, 255, 0.7); }
+.janazah-guide h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.jz-intro { margin: 0 0 6px; font-size: 14px; color: var(--hc-soft); }
+.jz-short { list-style: none; margin: 0; padding: 0; counter-reset: jz; }
+.jz-short li { counter-increment: jz; display: grid; padding: 12px 0 12px 42px; position: relative; border-top: 0.5px solid rgba(128, 128, 128, 0.25); }
+.jz-short li::before { content: counter(jz); position: absolute; left: 0; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--hc-gold-text); background: rgba(226, 182, 90, 0.18); }
+.jz-short b { font-size: 16px; font-weight: 600; }
+.jz-short small { font-size: 13px; color: var(--hc-soft); }
+.jz-more { width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 14px; background: rgba(226, 182, 90, 0.22); color: var(--hc-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.jz-seg { display: flex; gap: 4px; margin: 12px 0 4px; padding: 3px; border-radius: 12px; background: rgba(128, 128, 128, 0.2); }
+.jz-seg button { flex: 1; border: 0; padding: 7px 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.jz-seg button.on { background: rgba(226, 182, 90, 0.35); font-weight: 600; }
+.jz-step { display: flex; gap: 12px; padding: 14px 0; border-top: 0.5px solid rgba(128, 128, 128, 0.25); }
+.jz-num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--hc-gold-text); background: rgba(226, 182, 90, 0.18); }
+.jz-step h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--hc-gold-text); }
+.jz-ar { margin: 6px 0 0; font-size: 22px; line-height: 1.7; text-align: right; font-family: "Geeza Pro", "Noto Naskh Arabic", "Amiri", serif; }
+.jz-ru { margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.jz-mn { margin: 4px 0 0; font-size: 13px; color: var(--hc-soft); }
+.jz-source { margin: 6px 0 0; font-size: 12px; color: var(--hc-soft); }

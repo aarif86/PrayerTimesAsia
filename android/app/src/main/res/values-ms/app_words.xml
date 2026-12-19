@@ -2617,4 +2617,36 @@
     <string name="haram_nodeAzan" formatted="false">Azan {time}</string>
     <string name="haram_nodeJamaah" formatted="false">Jemaah {from} hingga {to}</string>
     <string name="haram_nodeJanazah" formatted="false">Jenazah</string>
+    <string name="haram_nodeAzanName" formatted="false">Azan</string>
+    <string name="haram_nodeJamaahName" formatted="false">Jemaah</string>
+    <string name="haram_nodeJanazahNote" formatted="false">Jika diumumkan</string>
+    <string name="haram_nodeReady" formatted="false">Bersedia</string>
+    <string name="haram_tag" formatted="false">Anggaran</string>
+    <string name="haram_guideLink" formatted="false">Cara solat Jenazah</string>
+    <string name="haram_guideOpen" formatted="false">Buka</string>
+    <string name="janazah_title" formatted="false">Cara solat Jenazah</string>
+    <string name="janazah_intro" formatted="false">Ikut imam. Anda berdiri sepanjang solat, tanpa rukuk dan sujud. Empat takbir, kemudian salam. Selepas takbir pertama, semuanya dibaca perlahan.</string>
+    <string name="janazah_s1t" formatted="false">Takbir, kemudian Al-Fatihah</string>
+    <string name="janazah_s1n" formatted="false">Angkat tangan dan ucap Allahu akbar. Baca Al-Fatihah perlahan.</string>
+    <string name="janazah_s2t" formatted="false">Takbir, kemudian selawat</string>
+    <string name="janazah_s2n" formatted="false">Berselawat ke atas Nabi, seperti pada tahiyyat akhir.</string>
+    <string name="janazah_s3t" formatted="false">Takbir, kemudian doa untuk si mati</string>
+    <string name="janazah_s3n" formatted="false">Pohon Allah mengampuni dan merahmati.</string>
+    <string name="janazah_s4t" formatted="false">Takbir, kemudian doa untuk kita semua</string>
+    <string name="janazah_s4n" formatted="false">Pohon pahala dan keampunan.</string>
+    <string name="janazah_s5t" formatted="false">Salam</string>
+    <string name="janazah_s5n" formatted="false">Ke kanan, kemudian ke kiri.</string>
+    <string name="janazah_more" formatted="false">Lihat lagi, dengan Arab dan rumi</string>
+    <string name="janazah_less" formatted="false">Tunjuk ringkas</string>
+    <string name="janazah_man" formatted="false">Lelaki</string>
+    <string name="janazah_woman" formatted="false">Perempuan</string>
+    <string name="janazah_m1" formatted="false">Dibaca perlahan. Boleh ucap Amin di akhir.</string>
+    <string name="janazah_m2" formatted="false">Ya Allah, limpahkan selawat dan keberkatan ke atas Muhammad dan keluarganya, sebagaimana Engkau limpahkan ke atas Ibrahim dan keluarganya. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.</string>
+    <string name="janazah_m3" formatted="false">Ya Allah, ampunilah, rahmatilah, selamatkanlah dan maafkanlah. Muliakanlah tempat singgahnya dan luaskanlah kuburnya. Bersihkanlah dosa-dosanya, gantikan dengan rumah, keluarga dan pasangan yang lebih baik, masukkanlah ke dalam syurga dan lindungilah daripada azab kubur dan azab neraka.</string>
+    <string name="janazah_m4" formatted="false">Ya Allah, janganlah Engkau halangi kami daripada pahalanya dan janganlah Engkau uji kami selepasnya. Ampunilah kami dan dia.</string>
+    <string name="janazah_m5" formatted="false">Semoga keselamatan dan rahmat Allah ke atas kamu. Ucap ke kanan, kemudian ke kiri.</string>
+    <string name="janazah_alt" formatted="false">Atau doa ringkas yang anda tahu</string>
+    <string name="janazah_altm" formatted="false">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka. Al-Baqarah 2.201.</string>
+    <string name="janazah_source" formatted="false">Rumi ialah panduan untuk dibaca bersama, dengan maksud di bawahnya. Sumber ialah Sahih Muslim 963 untuk doa si mati dan Ibn Majah 1498 untuk doa kita semua. Sila rujuk pihak berkuasa agama tempatan anda.</string>
+    <string name="haram_nodeRange" formatted="false">{from} hingga {to}</string>
 </resources>

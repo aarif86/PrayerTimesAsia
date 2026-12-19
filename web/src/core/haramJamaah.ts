@@ -27,11 +27,11 @@ export interface Gap { low: number; high: number }
 /** Minutes after the azan. Ranges from reports, not an official table. */
 export function haramGap(p: Prayer): Gap | null {
   switch (p) {
-    case 'fajr': return { low: 15, high: 25 }
-    case 'dhuhr': return { low: 15, high: 20 }
-    case 'asr': return { low: 15, high: 20 }
+    case 'fajr': return { low: 15, high: 20 }
+    case 'dhuhr': return { low: 8, high: 13 }
+    case 'asr': return { low: 8, high: 13 }
     case 'maghrib': return { low: 5, high: 10 }
-    case 'isha': return { low: 10, high: 20 }
+    case 'isha': return { low: 8, high: 13 }
     default: return null
   }
 }

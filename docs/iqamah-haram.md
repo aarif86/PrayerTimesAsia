@@ -57,3 +57,7 @@ Subuh 15 to 25, Zohor 15 to 20, Asar 15 to 20, Maghrib 5 to 10, Isyak 10 to 20.
 | Date | Prayer | Azan | Iqamah called | Gap |
 |---|---|---|---|---|
 | 19 Dec 2026 | Subuh | 5:32 am | about 5:48 am (not yet at 5:43) | about 16 min |
+| 19 Dec 2026 | Zohor | 12:18 pm | about 12:28 pm (screenshot times, owner says about 10 min) | about 10 min |
+| 19 Dec 2026 | Isyak | 7:13 pm | about 7:23 pm (owner says about 10 min) | about 10 min |
+
+Range now used in the mockup: Subuh 15 to 20, Zohor and Asar 8 to 13 (Asar not yet observed), Maghrib 5 to 10 (not yet observed), Isyak 8 to 13. One reading each so far, widened a little.

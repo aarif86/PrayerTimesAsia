@@ -1,0 +1,108 @@
+import SwiftUI
+
+/// How to pray Salat Janazah. Short steps first. "Show more" gives Arabic, rumi and the meaning of each part.
+/// Texts live in Core/JanazahText.swift (same in every language). Words around them come from the word list.
+struct JanazahGuideView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
+    @State private var more = false
+    @State private var gender: JanazahText.Gender = .man
+
+    private var gold: Color { Color(red: 0.886, green: 0.714, blue: 0.353) }
+    private var goldText: Color { scheme == .dark ? gold : Color(red: 0.48, green: 0.34, blue: 0.04) }
+
+    private var shortSteps: [(String, String)] {
+        [(W("janazah.s1t"), W("janazah.s1n")), (W("janazah.s2t"), W("janazah.s2n")), (W("janazah.s3t"), W("janazah.s3n")),
+         (W("janazah.s4t"), W("janazah.s4n")), (W("janazah.s5t"), W("janazah.s5n"))]
+    }
+
+    private struct FullStep { let n: String, title: String, line: JanazahText.Line, meaning: String }
+    private var fullSteps: [FullStep] {
+        [FullStep(n: "1", title: W("janazah.s1t"), line: JanazahText.fatihah, meaning: W("janazah.m1")),
+         FullStep(n: "2", title: W("janazah.s2t"), line: JanazahText.selawat, meaning: W("janazah.m2")),
+         FullStep(n: "3", title: W("janazah.s3t"), line: JanazahText.deceased(gender), meaning: W("janazah.m3")),
+         FullStep(n: "4", title: W("janazah.s4t"), line: JanazahText.all(gender), meaning: W("janazah.m4")),
+         FullStep(n: "5", title: W("janazah.s5t"), line: JanazahText.salam, meaning: W("janazah.m5"))]
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(W("janazah.intro")).font(.subheadline).foregroundStyle(.secondary)
+                    VStack(spacing: 0) {
+                        ForEach(Array(shortSteps.enumerated()), id: \.offset) { i, step in
+                            HStack(alignment: .top, spacing: 12) {
+                                badge("\(i + 1)")
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(step.0).font(.body.weight(.semibold))
+                                    Text(step.1).font(.footnote).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .padding(.vertical, 12)
+                            if i < shortSteps.count - 1 { Divider() }
+                        }
+                    }
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.2)) { more.toggle() }
+                    } label: {
+                        Text(more ? W("janazah.less") : W("janazah.more"))
+                            .font(.body.weight(.semibold)).foregroundStyle(.primary)
+                            .frame(maxWidth: .infinity).padding(.vertical, 12)
+                            .background(gold.opacity(0.22), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    if more { fullVersion }
+                }
+                .padding(20)
+            }
+            .navigationTitle(W("janazah.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                }
+            }
+        }
+        .presentationDetents([.large])
+    }
+
+    @ViewBuilder
+    private var fullVersion: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Picker("", selection: $gender) {
+                Text(W("janazah.man")).tag(JanazahText.Gender.man)
+                Text(W("janazah.woman")).tag(JanazahText.Gender.woman)
+            }
+            .pickerStyle(.segmented)
+            .padding(.bottom, 8)
+            ForEach(fullSteps, id: \.n) { step in
+                stepBlock(badgeText: step.n, title: step.title, line: step.line, meaning: step.meaning)
+                Divider()
+            }
+            stepBlock(badgeText: "+", title: W("janazah.alt"), line: JanazahText.alt, meaning: W("janazah.altm"))
+            Text(W("janazah.source")).font(.caption).foregroundStyle(.secondary).padding(.top, 10)
+        }
+    }
+
+    private func stepBlock(badgeText: String, title: String, line: JanazahText.Line, meaning: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            badge(badgeText)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                Text(line.ar).font(.system(size: 22)).lineSpacing(8)
+                    .frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
+                Text(line.ru).font(.body.weight(.semibold))
+                Text(meaning).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 14)
+    }
+
+    private func badge(_ text: String) -> some View {
+        Text(text).font(.footnote.weight(.bold)).foregroundStyle(goldText)
+            .frame(width: 28, height: 28)
+            .background(gold.opacity(0.18), in: Circle())
+    }
+}
