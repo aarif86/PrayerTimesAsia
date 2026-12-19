@@ -50,17 +50,23 @@ struct HaramJamaahCard: View {
             HStack(spacing: 8) {
                 Image(systemName: "moon.stars.fill").foregroundStyle(goldText).accessibilityHidden(true)
                 Text(W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah").uppercased())
-                    .font(.caption.weight(.heavy)).tracking(1.2).foregroundStyle(goldText)
-                Spacer(minLength: 0)
+                    .font(.caption2.weight(.bold)).tracking(2.2).foregroundStyle(goldText)
+                LinearGradient(colors: [gold.opacity(0.55), .clear], startPoint: .leading, endPoint: .trailing)
+                    .frame(height: 1)
             }
             content(phase)
-            Text(W("haram.estimate")).font(.caption2).foregroundStyle(inkSoft)
+            Rectangle().fill(gold.opacity(0.22)).frame(height: 1).padding(.top, 2)
+            Text(W("haram.estimate")).font(.caption2).foregroundStyle(inkSoft.opacity(0.9))
         }
-        .padding(16)
+        .padding(EdgeInsets(top: 20, leading: 20, bottom: 16, trailing: 20))
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(fill, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).strokeBorder(gold.opacity(0.9), lineWidth: 1.5))
-        .overlay(RoundedRectangle(cornerRadius: Theme.corner - 5, style: .continuous).strokeBorder(gold.opacity(0.35), lineWidth: 0.75).padding(5))
+        .background(fill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .strokeBorder(LinearGradient(colors: [gold.opacity(0.95), gold.opacity(0.18), gold.opacity(0.18), gold.opacity(0.85)],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+        )
+        .shadow(color: (scheme == .dark ? Color.black.opacity(0.35) : Color(red: 0.48, green: 0.34, blue: 0.04).opacity(0.16)), radius: 16, y: 8)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("haram-jamaah-card")
     }
@@ -70,7 +76,7 @@ struct HaramJamaahCard: View {
         switch phase {
         case .beforeAzan(let prayer, let azan, let firstCall):
             Text(W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
-                .font(.title2.weight(.bold)).foregroundStyle(ink)
+                .font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
             if firstCall {
                 Text(W("haram.firstCallBody")).font(.subheadline).foregroundStyle(inkSoft)
                 steps(prayer: prayer, azan: azan)
@@ -86,19 +92,19 @@ struct HaramJamaahCard: View {
             Text(now >= earliest || nearly
                  ? W("haram.upTo", ["to": highLeft])
                  : W("haram.minLeft", ["from": lowLeft, "to": highLeft]))
-                .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(ink)
+                .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(ink)
                 .minimumScaleFactor(0.6).lineLimit(1)
             Text(nearly ? W("haram.nearBody")
                         : W("haram.waitBody", ["low": g?.low ?? 0, "high": g?.high ?? 0]))
                 .font(.subheadline).foregroundStyle(inkSoft)
             bar(azan: azan, earliest: earliest, latest: latest)
         case .passed:
-            Text(W("haram.passed")).font(.title2.weight(.bold)).foregroundStyle(ink)
+            Text(W("haram.passed")).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
             Text(W("haram.passedBody")).font(.subheadline).foregroundStyle(inkSoft)
         case .friday(let azan, let started):
             Text(started ? W("haram.fridayTitle")
                          : W("haram.azanIn", ["name": name(.dhuhr, friday: true), "time": TodayView.short(azan.timeIntervalSince(now))]))
-                .font(.title2.weight(.bold)).foregroundStyle(ink)
+                .font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
             Text(W("haram.fridayBody")).font(.subheadline).foregroundStyle(inkSoft)
         }
     }
@@ -139,13 +145,19 @@ struct HaramJamaahCard: View {
         let from = earliest.timeIntervalSince(azan) / span
         return VStack(spacing: 4) {
             GeometryReader { geo in
+                let w = geo.size.width
                 ZStack(alignment: .leading) {
-                    Capsule().fill(inkSoft.opacity(0.18))
-                    Capsule().fill(gold.opacity(0.28)).frame(width: geo.size.width * (1 - from)).offset(x: geo.size.width * from)
-                    Capsule().fill(gold).frame(width: max(geo.size.width * done, 8))
+                    Capsule().fill(inkSoft.opacity(0.16)).frame(height: 6)
+                    Capsule().strokeBorder(gold.opacity(0.7), lineWidth: 1).frame(width: w * (1 - from), height: 6).offset(x: w * from)
+                    Capsule().fill(LinearGradient(colors: [gold.opacity(0.55), gold], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(w * done, 6), height: 6)
+                    Circle().fill(Color(red: 0.95, green: 0.86, blue: 0.63)).frame(width: 12, height: 12)
+                        .shadow(color: gold.opacity(0.8), radius: 6)
+                        .offset(x: max(w * done - 6, 0))
                 }
+                .frame(height: 12)
             }
-            .frame(height: 10)
+            .frame(height: 12)
             HStack {
                 Text(W("haram.azanAt", ["time": clock(azan)]))
                 Spacer()
@@ -154,6 +166,7 @@ struct HaramJamaahCard: View {
                 Text(clock(latest))
             }
             .font(.caption2.monospacedDigit()).foregroundStyle(inkSoft)
+            .padding(.top, 2)
         }
         .accessibilityHidden(true)
     }
