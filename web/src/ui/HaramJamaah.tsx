@@ -1,5 +1,5 @@
 import { tr } from '../core/appWords'
-import { haramGap, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
+import { haramGap, haramLead, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
 import { prayerName } from '../core/prayer'
 import { store } from '../services/store'
 import { short } from './common'
@@ -53,20 +53,21 @@ export function HaramJamaahCard({ now }: { now: number }) {
 
   let body
   if (phase.kind === 'before') {
+    const g = haramGap(phase.prayer)
+    const start = phase.azan - haramLead(phase.prayer)
+    const done = Math.min(Math.max((now - start) / (phase.azan - start), 0), 1)
     body = (
       <>
+        {phase.firstCall ? <div class="haram-kicker">{tr('haram.tahajjud')}</div> : null}
         <div class="haram-big">{tr('haram.azanIn', { name: name(phase.prayer), time: short(phase.azan - now) })}</div>
-        {phase.firstCall ? (
-          <>
-            <p class="haram-sub">{tr('haram.firstCallBody')}</p>
-            <ol class="haram-steps">
-              <li class="s0"><b>{tr('haram.stepFirst')}</b><small>{tr('haram.stepFirstNote')}</small></li>
-              <li class="s1"><b>{tr('haram.stepAzan', { name: name(phase.prayer), time: clock(phase.azan) })}</b><small>{tr('haram.stepAzanNote')}</small></li>
-              <li class="s2"><b>{range(phase.azan, phase.prayer)}</b><small>{tr('haram.stepJamaahNote')}</small></li>
-              <li class="s3"><b>{tr('haram.stepJanazah')}</b><small>{tr('haram.stepJanazahNote')}</small></li>
-            </ol>
-          </>
-        ) : <p class="haram-sub gold-line">{range(phase.azan, phase.prayer)}</p>}
+        <p class="haram-sub">{phase.firstCall ? tr('haram.tahajjudBody') : tr('haram.beforeBody', { low: g?.low ?? 0, high: g?.high ?? 0 })}</p>
+        <div class="haram-bar" aria-hidden="true">
+          <i class="done" style={{ width: `${Math.max(done * 100, 3)}%` }} />
+        </div>
+        <div class="haram-scale" aria-hidden="true">
+          <span>{phase.firstCall ? tr('haram.tahajjud') : clock(start)}</span><span>{tr('haram.azanAt', { time: clock(phase.azan) })}</span>
+        </div>
+        <p class="haram-janazah gold-line">{range(phase.azan, phase.prayer)}. {tr('haram.janazah')}</p>
       </>
     )
   } else if (phase.kind === 'waiting') {

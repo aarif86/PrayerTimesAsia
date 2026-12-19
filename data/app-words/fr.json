@@ -2607,5 +2607,8 @@
   "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
   "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
   "haram.stepJanazah": "Janazah prayer, if announced",
-  "haram.stepJanazahNote": "Often right after the prayer. No fixed time."
+  "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
+  "haram.tahajjud": "Tahajjud time",
+  "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
+  "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan."
 }

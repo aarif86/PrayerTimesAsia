@@ -2610,4 +2610,7 @@
     <string name="haram_janazah" formatted="false">A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.</string>
     <string name="haram_stepJanazah" formatted="false">Janazah prayer, if announced</string>
     <string name="haram_stepJanazahNote" formatted="false">Often right after the prayer. No fixed time.</string>
+    <string name="haram_tahajjud" formatted="false">Tahajjud time</string>
+    <string name="haram_tahajjudBody" formatted="false">The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.</string>
+    <string name="haram_beforeBody" formatted="false">Jamaah usually starts about {low} to {high} minutes after the azan.</string>
 </resources>

@@ -1823,3 +1823,4 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 
 .haram-mark { flex: none; }
 .haram-head { gap: 12px; }
+.haram-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hc-gold); margin: 12px 0 2px; }

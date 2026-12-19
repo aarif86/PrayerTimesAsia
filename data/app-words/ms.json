@@ -2607,5 +2607,8 @@
   "haram.estimate": "Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.",
   "haram.janazah": "Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.",
   "haram.stepJanazah": "Solat jenazah, jika diumumkan",
-  "haram.stepJanazahNote": "Selalunya terus selepas solat. Tiada waktu tetap."
+  "haram.stepJanazahNote": "Selalunya terus selepas solat. Tiada waktu tetap.",
+  "haram.tahajjud": "Waktu tahajud",
+  "haram.tahajjudBody": "Seruan awal yang mungkin anda dengar sekarang ialah untuk tahajud. Ia belum waktu solat. Azan ialah seruan yang kedua.",
+  "haram.beforeBody": "Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan."
 }

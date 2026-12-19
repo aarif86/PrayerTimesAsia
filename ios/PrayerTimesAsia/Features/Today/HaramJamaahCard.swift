@@ -87,16 +87,21 @@ struct HaramJamaahCard: View {
     private func content(_ phase: HaramJamaah.Phase) -> some View {
         switch phase {
         case .beforeAzan(let prayer, let azan, let firstCall):
-            Text(W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
-                .font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
+            let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 25)
+            let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
             if firstCall {
-                Text(W("haram.firstCallBody")).font(.subheadline).foregroundStyle(inkSoft)
-                steps(prayer: prayer, azan: azan)
-            } else if let g = HaramJamaah.gap(prayer) {
-                Text(W("haram.stepJamaah", ["from": clock(azan.addingTimeInterval(Double(g.low) * 60)),
-                                            "to": clock(azan.addingTimeInterval(Double(g.high) * 60))]))
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(goldText)
+                Text(W("haram.tahajjud").uppercased()).font(.caption.weight(.bold)).tracking(1.6).foregroundStyle(goldText)
             }
+            Text(W("haram.azanIn", ["name": name(prayer), "time": TodayView.short(azan.timeIntervalSince(now))]))
+                .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(ink)
+                .minimumScaleFactor(0.6).lineLimit(1)
+            Text(firstCall ? W("haram.tahajjudBody") : W("haram.beforeBody", ["low": g.low, "high": g.high]))
+                .font(.subheadline).foregroundStyle(inkSoft)
+            leadBar(start: start, azan: azan, startLabel: firstCall ? W("haram.tahajjud") : clock(start))
+            Text(W("haram.stepJamaah", ["from": clock(azan.addingTimeInterval(Double(g.low) * 60)),
+                                        "to": clock(azan.addingTimeInterval(Double(g.high) * 60))]))
+                .font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+            janazahLine
         case .waiting(_, let azan, let earliest, let latest, let nearly):
             let highLeft = HaramJamaah.minutesLeft(latest, from: now)
             let lowLeft = HaramJamaah.minutesLeft(earliest, from: now)
@@ -136,29 +141,33 @@ struct HaramJamaahCard: View {
         return .fajr
     }
 
-    /// First call, azan, jamaah: three quiet steps before Subuh.
-    private func steps(prayer: Prayer, azan: Date) -> some View {
-        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 25)
-        return VStack(alignment: .leading, spacing: 8) {
-            step(W("haram.stepFirst"), W("haram.stepFirstNote"), state: 0)
-            step(W("haram.stepAzan", ["name": name(prayer), "time": clock(azan)]), W("haram.stepAzanNote"), state: 1)
-            step(W("haram.stepJamaah", ["from": clock(azan.addingTimeInterval(Double(g.low) * 60)),
-                                        "to": clock(azan.addingTimeInterval(Double(g.high) * 60))]),
-                 W("haram.stepJamaahNote"), state: 2)
-            step(W("haram.stepJanazah"), W("haram.stepJanazahNote"), state: 2)
-        }
-        .padding(.top, 2)
-    }
-
-    private func step(_ title: String, _ note: String, state: Int) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Circle().strokeBorder(gold, lineWidth: 2).background(Circle().fill(state == 1 ? gold : gold.opacity(state == 0 ? 0.25 : 0)))
-                .frame(width: 14, height: 14).padding(.top, 3).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(ink)
-                Text(note).font(.caption).foregroundStyle(inkSoft)
+    /// From the start of the card (tahajjud before Subuh) to the azan.
+    private func leadBar(start: Date, azan: Date, startLabel: String) -> some View {
+        let span = max(azan.timeIntervalSince(start), 1)
+        let done = min(max(now.timeIntervalSince(start) / span, 0), 1)
+        return VStack(spacing: 4) {
+            GeometryReader { geo in
+                let w = geo.size.width
+                ZStack(alignment: .leading) {
+                    Capsule().fill(inkSoft.opacity(0.16)).frame(height: 6)
+                    Capsule().fill(LinearGradient(colors: [gold.opacity(0.55), gold], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(w * done, 6), height: 6)
+                    Circle().fill(Color(red: 0.95, green: 0.86, blue: 0.63)).frame(width: 12, height: 12)
+                        .shadow(color: gold.opacity(0.8), radius: 6)
+                        .offset(x: max(w * done - 6, 0))
+                }
+                .frame(height: 12)
             }
+            .frame(height: 12)
+            HStack {
+                Text(startLabel)
+                Spacer()
+                Text(W("haram.azanAt", ["time": clock(azan)]))
+            }
+            .font(.caption2.monospacedDigit()).foregroundStyle(inkSoft)
+            .padding(.top, 2)
         }
+        .accessibilityHidden(true)
     }
 
     /// Azan to the usual latest time, with the likely window shaded.
