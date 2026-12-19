@@ -48,7 +48,7 @@ struct HaramJamaahCard: View {
     private func card(site: HaramJamaah.Site, phase: HaramJamaah.Phase) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: "moon.stars.fill").foregroundStyle(goldText).accessibilityHidden(true)
+                siteMark(site)
                 Text(W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah").uppercased())
                     .font(.caption2.weight(.bold)).tracking(2.2).foregroundStyle(goldText)
                 LinearGradient(colors: [gold.opacity(0.55), .clear], startPoint: .leading, endPoint: .trailing)
@@ -69,6 +69,18 @@ struct HaramJamaahCard: View {
         .shadow(color: (scheme == .dark ? Color.black.opacity(0.35) : Color(red: 0.48, green: 0.34, blue: 0.04).opacity(0.16)), radius: 16, y: 8)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("haram-jamaah-card")
+    }
+
+    /// The Ka'bah (the same mark as the Qibla compass) for Makkah, the green dome for Madinah, in a gold ringed badge.
+    @ViewBuilder
+    private func siteMark(_ site: HaramJamaah.Site) -> some View {
+        ZStack {
+            Circle().fill(gold.opacity(scheme == .dark ? 0.16 : 0.22))
+            Circle().strokeBorder(gold.opacity(0.8), lineWidth: 1)
+            if site == .makkah { KaabaMark(s: 18) } else { NabawiDomeMark(s: 22) }
+        }
+        .frame(width: 34, height: 34)
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder
@@ -180,5 +192,28 @@ struct HaramJamaahCard: View {
             .padding(.top, 2)
         }
         .accessibilityHidden(true)
+    }
+}
+
+/// Masjid Nabawi: the green dome over a cream base, with a gold finial. A plain mark, not a detailed drawing.
+struct NabawiDomeMark: View {
+    let s: CGFloat
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Circle().fill(Color(red: 0.18, green: 0.49, blue: 0.33))
+                .frame(width: s * 0.66, height: s * 0.66)
+                .position(x: s * 0.5, y: s * 0.60)
+            RoundedRectangle(cornerRadius: s * 0.06).fill(Color(red: 0.95, green: 0.92, blue: 0.85))
+                .frame(width: s * 0.84, height: s * 0.32)
+                .position(x: s * 0.5, y: s * 0.76)
+            Rectangle().fill(Color(red: 0.886, green: 0.714, blue: 0.353))
+                .frame(width: s * 0.84, height: s * 0.05)
+                .position(x: s * 0.5, y: s * 0.62)
+            Capsule().fill(Color(red: 0.886, green: 0.714, blue: 0.353))
+                .frame(width: s * 0.06, height: s * 0.18)
+                .position(x: s * 0.5, y: s * 0.20)
+        }
+        .frame(width: s, height: s)
     }
 }

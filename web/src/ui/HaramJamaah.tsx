@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-preact'
 import { tr } from '../core/appWords'
 import { haramGap, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
 import { prayerName } from '../core/prayer'
@@ -12,6 +11,28 @@ import { short } from './common'
  */
 function isFridayAt(now: number, tz: string): boolean {
   return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(now) === 'Fri'
+}
+
+/** The Ka'bah (same mark as the Qibla compass) for Makkah, the green dome for Madinah, in a gold ringed badge. */
+function HaramMark({ site }: { site: 'makkah' | 'madinah' }) {
+  return (
+    <svg class="haram-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="rgba(226,182,90,0.18)" stroke="#E2B65A" stroke-opacity="0.8" />
+      {site === 'makkah' ? (
+        <>
+          <rect x="8" y="8" width="24" height="24" rx="3.2" fill="#111" />
+          <rect x="8" y="15.5" width="24" height="3" fill="#E2B65A" />
+        </>
+      ) : (
+        <>
+          <circle cx="20" cy="22" r="10" fill="#2E7D54" />
+          <rect x="7.5" y="22" width="25" height="10" rx="1.8" fill="#F2EBD9" />
+          <rect x="7.5" y="21.5" width="25" height="1.5" fill="#E2B65A" />
+          <rect x="19.2" y="6.5" width="1.6" height="6" rx="0.8" fill="#E2B65A" />
+        </>
+      )}
+    </svg>
+  )
 }
 
 export function HaramJamaahCard({ now }: { now: number }) {
@@ -90,7 +111,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
   const title = tr(`haram.title${site === 'makkah' ? 'Makkah' : 'Madinah'}`)
   return (
     <section class="haram-card" aria-label={title}>
-      <div class="haram-head"><Sparkles size={16} aria-hidden="true" /><span>{title}</span></div>
+      <div class="haram-head"><HaramMark site={site} /><span>{title}</span></div>
       {body}
       <p class="haram-fine">{tr('haram.estimate')}</p>
     </section>
