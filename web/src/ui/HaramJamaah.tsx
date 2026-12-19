@@ -1,0 +1,94 @@
+import { Sparkles } from 'lucide-preact'
+import { tr } from '../core/appWords'
+import { haramGap, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
+import { prayerName } from '../core/prayer'
+import { store } from '../services/store'
+import { short } from './common'
+
+/**
+ * "Catch the jamaah": shown only while the place is the Masjidil Haram or Masjid Nabawi area.
+ * Says how long until the usual start of jamaah after the azan. Estimates only. Muted gold on
+ * deep indigo, never orange, never a dark filled button. Same card as ios HaramJamaahCard.swift.
+ */
+function isFridayAt(now: number, tz: string): boolean {
+  return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(now) === 'Fri'
+}
+
+export function HaramJamaahCard({ now }: { now: number }) {
+  const place = store.activePlace
+  if (!place) return null
+  const site = haramSite(place.coordinates)
+  if (!site) return null
+  const day = store.day(now)
+  if (!day) return null
+  const phase = haramPhase(now, day.times, isFridayAt(now, store.timeZone))
+  if (!phase) return null
+  const clock = (ms: number) => store.formatted(ms)
+  const name = (p: Parameters<typeof prayerName>[0], friday = false) => prayerName(p, store.naming, friday)
+  const range = (azan: number, p: Parameters<typeof haramGap>[0]) => {
+    const g = haramGap(p)
+    return g ? tr('haram.stepJamaah', { from: clock(azan + g.low * 60_000), to: clock(azan + g.high * 60_000) }) : ''
+  }
+
+  let body
+  if (phase.kind === 'before') {
+    body = (
+      <>
+        <div class="haram-big">{tr('haram.azanIn', { name: name(phase.prayer), time: short(phase.azan - now) })}</div>
+        {phase.firstCall ? (
+          <>
+            <p class="haram-sub">{tr('haram.firstCallBody')}</p>
+            <ol class="haram-steps">
+              <li class="s0"><b>{tr('haram.stepFirst')}</b><small>{tr('haram.stepFirstNote')}</small></li>
+              <li class="s1"><b>{tr('haram.stepAzan', { name: name(phase.prayer), time: clock(phase.azan) })}</b><small>{tr('haram.stepAzanNote')}</small></li>
+              <li class="s2"><b>{range(phase.azan, phase.prayer)}</b><small>{tr('haram.stepJamaahNote')}</small></li>
+            </ol>
+          </>
+        ) : <p class="haram-sub gold-line">{range(phase.azan, phase.prayer)}</p>}
+      </>
+    )
+  } else if (phase.kind === 'waiting') {
+    const g = haramGap(phase.prayer)!
+    const highLeft = minutesLeft(phase.latest, now)
+    const lowLeft = minutesLeft(phase.earliest, now)
+    const span = phase.latest - phase.azan
+    const done = Math.min(Math.max((now - phase.azan) / span, 0), 1)
+    const from = (phase.earliest - phase.azan) / span
+    body = (
+      <>
+        <div class="haram-big">{now >= phase.earliest || phase.nearly ? tr('haram.upTo', { to: highLeft }) : tr('haram.minLeft', { from: lowLeft, to: highLeft })}</div>
+        <p class="haram-sub">{phase.nearly ? tr('haram.nearBody') : tr('haram.waitBody', { low: g.low, high: g.high })}</p>
+        <div class="haram-bar" aria-hidden="true">
+          <i class="likely" style={{ left: `${from * 100}%`, width: `${(1 - from) * 100}%` }} />
+          <i class="done" style={{ width: `${Math.max(done * 100, 3)}%` }} />
+        </div>
+        <div class="haram-scale" aria-hidden="true">
+          <span>{tr('haram.azanAt', { time: clock(phase.azan) })}</span><span>{clock(phase.earliest)}</span><span>{clock(phase.latest)}</span>
+        </div>
+      </>
+    )
+  } else if (phase.kind === 'passed') {
+    body = (
+      <>
+        <div class="haram-big">{tr('haram.passed')}</div>
+        <p class="haram-sub">{tr('haram.passedBody')}</p>
+      </>
+    )
+  } else {
+    body = (
+      <>
+        <div class="haram-big">{phase.started ? tr('haram.fridayTitle') : tr('haram.azanIn', { name: name('dhuhr', true), time: short(phase.azan - now) })}</div>
+        <p class="haram-sub">{tr('haram.fridayBody')}</p>
+      </>
+    )
+  }
+
+  const title = tr(`haram.title${site === 'makkah' ? 'Makkah' : 'Madinah'}`)
+  return (
+    <section class="haram-card" aria-label={title}>
+      <div class="haram-head"><Sparkles size={16} aria-hidden="true" /><span>{title}</span></div>
+      {body}
+      <p class="haram-fine">{tr('haram.estimate')}</p>
+    </section>
+  )
+}

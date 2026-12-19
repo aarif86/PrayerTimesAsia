@@ -2587,4 +2587,24 @@
     <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
     <string name="journey_joinFoot" formatted="false">{name} tidak pernah dijamak. Selalu ikuti otoritas keagamaan setempat Anda.</string>
     <string name="source_notChecked" formatted="false">Belum dicocokkan dengan jadwal resmi</string>
+    <string name="haram_titleMakkah" formatted="false">Jemaah Masjidil Haram</string>
+    <string name="haram_titleMadinah" formatted="false">Jemaah Masjid Nabawi</string>
+    <string name="haram_azanIn" formatted="false">Azan {name} dalam {time}</string>
+    <string name="haram_firstCallBody" formatted="false">Seruan pertama yang mungkin Anda dengar adalah seruan awal untuk bangun. Itu bukan waktu salat. Azan adalah seruan yang kedua.</string>
+    <string name="haram_stepFirst" formatted="false">Seruan pertama</string>
+    <string name="haram_stepFirstNote" formatted="false">sekitar 30 sampai 60 menit sebelum Subuh, menurut laporan</string>
+    <string name="haram_stepAzan" formatted="false">Azan {name} {time}</string>
+    <string name="haram_stepAzanNote" formatted="false">Waktu salat dimulai</string>
+    <string name="haram_stepJamaah" formatted="false">Jemaah sekitar {from} sampai {to}</string>
+    <string name="haram_stepJamaahNote" formatted="false">Sudah berada di dalam saf sebelum ini</string>
+    <string name="haram_minLeft" formatted="false">{from} sampai {to} menit lagi</string>
+    <string name="haram_upTo" formatted="false">Paling lama {to} menit lagi</string>
+    <string name="haram_waitBody" formatted="false">Jemaah biasanya dimulai sekitar {low} sampai {high} menit setelah azan. Saatnya berjalan ke saf Anda.</string>
+    <string name="haram_nearBody" formatted="false">Hampir waktu yang biasa. Ambil tempat Anda dan rapatkan saf.</string>
+    <string name="haram_passed" formatted="false">Jemaah mungkin sudah dimulai</string>
+    <string name="haram_passedBody" formatted="false">Waktu yang biasa sudah lewat. Lihat layar atau dengarkan imam. Anda masih bisa ikut salat.</string>
+    <string name="haram_fridayTitle" formatted="false">Khotbah dimulai saat azan</string>
+    <string name="haram_fridayBody" formatted="false">Pada hari Jumat tidak ada waktu menunggu iqamah. Salat mengikuti khotbah. Duduklah lebih awal, halaman masjid penuh jauh sebelum azan.</string>
+    <string name="haram_azanAt" formatted="false">Azan {time}</string>
+    <string name="haram_estimate" formatted="false">Perkiraan dari laporan, bukan waktu resmi. Layar di dalam masjid adalah tanda yang sebenarnya.</string>
 </resources>

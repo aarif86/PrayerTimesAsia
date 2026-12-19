@@ -2587,4 +2587,24 @@
     <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
     <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
     <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
+    <string name="haram_titleMakkah" formatted="false">Masjidil Haram jamaah</string>
+    <string name="haram_titleMadinah" formatted="false">Masjid Nabawi jamaah</string>
+    <string name="haram_azanIn" formatted="false">{name} azan in {time}</string>
+    <string name="haram_firstCallBody" formatted="false">The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.</string>
+    <string name="haram_stepFirst" formatted="false">First call</string>
+    <string name="haram_stepFirstNote" formatted="false">about 30 to 60 min before Subuh, as reported</string>
+    <string name="haram_stepAzan" formatted="false">{name} azan {time}</string>
+    <string name="haram_stepAzanNote" formatted="false">Prayer time begins</string>
+    <string name="haram_stepJamaah" formatted="false">Jamaah about {from} to {to}</string>
+    <string name="haram_stepJamaahNote" formatted="false">Be in your row before this</string>
+    <string name="haram_minLeft" formatted="false">{from} to {to} min left</string>
+    <string name="haram_upTo" formatted="false">Up to {to} min left</string>
+    <string name="haram_waitBody" formatted="false">Jamaah usually starts about {low} to {high} minutes after the azan. Time to walk to your row.</string>
+    <string name="haram_nearBody" formatted="false">It is nearly the usual time. Take your place and close the gaps in the row.</string>
+    <string name="haram_passed" formatted="false">Jamaah may have started</string>
+    <string name="haram_passedBody" formatted="false">The usual time has passed. Check the screens or listen for the imam. You can still join the prayer.</string>
+    <string name="haram_fridayTitle" formatted="false">Khutbah starts at the azan</string>
+    <string name="haram_fridayBody" formatted="false">There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.</string>
+    <string name="haram_azanAt" formatted="false">Azan {time}</string>
+    <string name="haram_estimate" formatted="false">An estimate from reports, not an official time. The screens inside the mosque are the real signal.</string>
 </resources>
