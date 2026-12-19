@@ -2604,5 +2604,8 @@
   "haram.fridayTitle": "Khutbah bermula pada azan",
   "haram.fridayBody": "Pada hari Jumaat tiada waktu menunggu iqamah. Solat mengikuti khutbah. Duduk awal, halaman masjid penuh jauh sebelum azan.",
   "haram.azanAt": "Azan {time}",
-  "haram.estimate": "Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar."
+  "haram.estimate": "Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.",
+  "haram.janazah": "Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.",
+  "haram.stepJanazah": "Solat jenazah, jika diumumkan",
+  "haram.stepJanazahNote": "Selalunya terus selepas solat. Tiada waktu tetap."
 }

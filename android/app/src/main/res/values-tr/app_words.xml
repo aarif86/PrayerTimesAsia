@@ -2607,4 +2607,7 @@
     <string name="haram_fridayBody" formatted="false">There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.</string>
     <string name="haram_azanAt" formatted="false">Azan {time}</string>
     <string name="haram_estimate" formatted="false">An estimate from reports, not an official time. The screens inside the mosque are the real signal.</string>
+    <string name="haram_janazah" formatted="false">A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.</string>
+    <string name="haram_stepJanazah" formatted="false">Janazah prayer, if announced</string>
+    <string name="haram_stepJanazahNote" formatted="false">Often right after the prayer. No fixed time.</string>
 </resources>

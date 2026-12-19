@@ -2604,5 +2604,8 @@
   "haram.fridayTitle": "Khutbah starts at the azan",
   "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
   "haram.azanAt": "Azan {time}",
-  "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal."
+  "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+  "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+  "haram.stepJanazah": "Janazah prayer, if announced",
+  "haram.stepJanazahNote": "Often right after the prayer. No fixed time."
 }

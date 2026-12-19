@@ -1818,3 +1818,5 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .haram-bar .done { left: 0; background: linear-gradient(90deg, rgba(226, 182, 90, 0.55), var(--hc-gold)); }
 .haram-bar .done::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--hc-gold-hi); box-shadow: 0 0 0 4px rgba(226, 182, 90, 0.25), 0 0 12px rgba(226, 182, 90, 0.7); }
 .haram-scale { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; letter-spacing: 0.03em; color: var(--hc-soft); font-variant-numeric: tabular-nums; }
+
+.haram-janazah { margin: 12px 0 0; padding-left: 12px; border-left: 2px solid rgba(226, 182, 90, 0.6); font-size: 13px; line-height: 1.4; color: var(--hc-soft); }

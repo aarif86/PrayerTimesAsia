@@ -98,15 +98,25 @@ struct HaramJamaahCard: View {
                         : W("haram.waitBody", ["low": g?.low ?? 0, "high": g?.high ?? 0]))
                 .font(.subheadline).foregroundStyle(inkSoft)
             bar(azan: azan, earliest: earliest, latest: latest)
+            janazahLine
         case .passed:
             Text(W("haram.passed")).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
             Text(W("haram.passedBody")).font(.subheadline).foregroundStyle(inkSoft)
+            janazahLine
         case .friday(let azan, let started):
             Text(started ? W("haram.fridayTitle")
                          : W("haram.azanIn", ["name": name(.dhuhr, friday: true), "time": TodayView.short(azan.timeIntervalSince(now))]))
                 .font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(ink)
             Text(W("haram.fridayBody")).font(.subheadline).foregroundStyle(inkSoft)
+            janazahLine
         }
+    }
+
+    /// The Janazah prayer often follows the prayer. Announced, no fixed time.
+    private var janazahLine: some View {
+        Text(W("haram.janazah")).font(.footnote).foregroundStyle(inkSoft)
+            .padding(.leading, 12)
+            .overlay(alignment: .leading) { Rectangle().fill(gold.opacity(0.6)).frame(width: 2) }
     }
 
     private func phaseP(_ phase: HaramJamaah.Phase) -> Prayer {
@@ -123,6 +133,7 @@ struct HaramJamaahCard: View {
             step(W("haram.stepJamaah", ["from": clock(azan.addingTimeInterval(Double(g.low) * 60)),
                                         "to": clock(azan.addingTimeInterval(Double(g.high) * 60))]),
                  W("haram.stepJamaahNote"), state: 2)
+            step(W("haram.stepJanazah"), W("haram.stepJanazahNote"), state: 2)
         }
         .padding(.top, 2)
     }

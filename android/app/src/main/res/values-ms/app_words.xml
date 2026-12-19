@@ -2607,4 +2607,7 @@
     <string name="haram_fridayBody" formatted="false">Pada hari Jumaat tiada waktu menunggu iqamah. Solat mengikuti khutbah. Duduk awal, halaman masjid penuh jauh sebelum azan.</string>
     <string name="haram_azanAt" formatted="false">Azan {time}</string>
     <string name="haram_estimate" formatted="false">Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.</string>
+    <string name="haram_janazah" formatted="false">Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.</string>
+    <string name="haram_stepJanazah" formatted="false">Solat jenazah, jika diumumkan</string>
+    <string name="haram_stepJanazahNote" formatted="false">Selalunya terus selepas solat. Tiada waktu tetap.</string>
 </resources>

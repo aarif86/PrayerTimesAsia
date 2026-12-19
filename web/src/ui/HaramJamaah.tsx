@@ -42,6 +42,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
               <li class="s0"><b>{tr('haram.stepFirst')}</b><small>{tr('haram.stepFirstNote')}</small></li>
               <li class="s1"><b>{tr('haram.stepAzan', { name: name(phase.prayer), time: clock(phase.azan) })}</b><small>{tr('haram.stepAzanNote')}</small></li>
               <li class="s2"><b>{range(phase.azan, phase.prayer)}</b><small>{tr('haram.stepJamaahNote')}</small></li>
+              <li class="s3"><b>{tr('haram.stepJanazah')}</b><small>{tr('haram.stepJanazahNote')}</small></li>
             </ol>
           </>
         ) : <p class="haram-sub gold-line">{range(phase.azan, phase.prayer)}</p>}
@@ -65,6 +66,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
         <div class="haram-scale" aria-hidden="true">
           <span>{tr('haram.azanAt', { time: clock(phase.azan) })}</span><span>{clock(phase.earliest)}</span><span>{clock(phase.latest)}</span>
         </div>
+        <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )
   } else if (phase.kind === 'passed') {
@@ -72,6 +74,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
       <>
         <div class="haram-big">{tr('haram.passed')}</div>
         <p class="haram-sub">{tr('haram.passedBody')}</p>
+        <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )
   } else {
@@ -79,6 +82,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
       <>
         <div class="haram-big">{phase.started ? tr('haram.fridayTitle') : tr('haram.azanIn', { name: name('dhuhr', true), time: short(phase.azan - now) })}</div>
         <p class="haram-sub">{tr('haram.fridayBody')}</p>
+        <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )
   }

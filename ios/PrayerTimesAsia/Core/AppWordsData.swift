@@ -2608,6 +2608,9 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 
     static let msLines: [String: String] = [
@@ -5217,6 +5220,9 @@ extension AppWords {
         "haram.fridayBody": "Pada hari Jumaat tiada waktu menunggu iqamah. Solat mengikuti khutbah. Duduk awal, halaman masjid penuh jauh sebelum azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.",
+        "haram.janazah": "Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.",
+        "haram.stepJanazah": "Solat jenazah, jika diumumkan",
+        "haram.stepJanazahNote": "Selalunya terus selepas solat. Tiada waktu tetap.",
     ]
 
     static let idLines: [String: String] = [
@@ -7826,6 +7832,9 @@ extension AppWords {
         "haram.fridayBody": "Pada hari Jumat tidak ada waktu menunggu iqamah. Salat mengikuti khotbah. Duduklah lebih awal, halaman masjid penuh jauh sebelum azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "Perkiraan dari laporan, bukan waktu resmi. Layar di dalam masjid adalah tanda yang sebenarnya.",
+        "haram.janazah": "Salat jenazah sering diadakan setelah salat. Salat ini diumumkan dan tidak punya waktu tetap, jadi tetaplah di tempat Anda.",
+        "haram.stepJanazah": "Salat jenazah, jika diumumkan",
+        "haram.stepJanazahNote": "Biasanya langsung setelah salat. Tidak ada waktu tetap.",
     ]
 
     static let arLines: [String: String] = [
@@ -10435,6 +10444,9 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 
     static let urLines: [String: String] = [
@@ -13044,6 +13056,9 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 
     static let bnLines: [String: String] = [
@@ -15653,6 +15668,9 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 
     static let trLines: [String: String] = [
@@ -18262,6 +18280,9 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 
     static let frLines: [String: String] = [
@@ -20871,5 +20892,8 @@ extension AppWords {
         "haram.fridayBody": "There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.",
         "haram.azanAt": "Azan {time}",
         "haram.estimate": "An estimate from reports, not an official time. The screens inside the mosque are the real signal.",
+        "haram.janazah": "A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.",
+        "haram.stepJanazah": "Janazah prayer, if announced",
+        "haram.stepJanazahNote": "Often right after the prayer. No fixed time.",
     ]
 }
