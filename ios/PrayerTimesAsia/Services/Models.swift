@@ -348,6 +348,10 @@ struct Preferences: Codable, Equatable, Sendable {
     /// The Lock Screen prayer card (a Live Activity), from an hour before each prayer until it ends. On by default.
     var liveActivityEnabled = true
 
+    /// Masjidil Haram and Masjid Nabawi only. Both on by default. Turn off in Settings, Prayer times.
+    var haramFirstCallAlert = true
+    var haramSoonAlert = true
+
     /// "Follow me when I travel": iOS wakes the app quietly when the phone moves to a new
     /// area, so widgets, alarms and the city follow even when the app is closed. Needs
     /// "Always" location. Off until the person taps Turn on in the one-time question (travelAsked). The place stays on the phone.
@@ -625,6 +629,8 @@ struct Preferences: Codable, Equatable, Sendable {
         sourceAwayClosed = v(.sourceAwayClosed, d.sourceAwayClosed)
         trip = v(.trip, d.trip)
         liveActivityEnabled = v(.liveActivityEnabled, d.liveActivityEnabled)
+        haramFirstCallAlert = v(.haramFirstCallAlert, d.haramFirstCallAlert)
+        haramSoonAlert = v(.haramSoonAlert, d.haramSoonAlert)
         followTravel = v(.followTravel, d.followTravel)
         travelAsked = v(.travelAsked, d.travelAsked)
         trackerEnabled = v(.trackerEnabled, d.trackerEnabled)

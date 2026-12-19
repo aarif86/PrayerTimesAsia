@@ -2646,5 +2646,15 @@
   "janazah.alt": "Atau doa singkat yang Anda tahu",
   "janazah.altm": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka. Al-Baqarah 2.201.",
   "janazah.source": "Latin ialah panduan untuk dibaca bersama, dengan artinya di bawahnya. Sumbernya Sahih Muslim 963 untuk doa bagi jenazah dan Ibnu Majah 1498 untuk doa bagi kita semua. Silakan rujuk otoritas agama setempat Anda.",
-  "haram.nodeRange": "{from} sampai {to}"
+  "haram.nodeRange": "{from} sampai {to}",
+  "haram.alertFirstTitle": "Waktu tahajud",
+  "haram.alertFirstBody": "Seruan awal mungkin terdengar sekarang. Azan {name} pada {time}.",
+  "haram.alertSoonTitle": "Jamaah sebentar lagi",
+  "haram.alertSoonBody": "Jamaah {name} biasanya dimulai sekitar {from} sampai {to}. Saatnya berjalan ke saf Anda.",
+  "haram.setGroup": "Notifikasi Haram",
+  "haram.setFirst": "Seruan pertama (tahajud)",
+  "haram.setFirstNote": "Sekitar 50 menit sebelum Subuh. Hanya Subuh.",
+  "haram.setSoon": "Jamaah sebentar lagi",
+  "haram.setSoonNote": "Sekitar 5 menit sebelum waktu biasa dimulai.",
+  "haram.setFoot": "Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan."
 }

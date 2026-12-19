@@ -2649,4 +2649,14 @@
     <string name="janazah_altm" formatted="false">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka. Al-Baqarah 2.201.</string>
     <string name="janazah_source" formatted="false">Rumi ialah panduan untuk dibaca bersama, dengan maksud di bawahnya. Sumber ialah Sahih Muslim 963 untuk doa si mati dan Ibn Majah 1498 untuk doa kita semua. Sila rujuk pihak berkuasa agama tempatan anda.</string>
     <string name="haram_nodeRange" formatted="false">{from} hingga {to}</string>
+    <string name="haram_alertFirstTitle" formatted="false">Waktu tahajud</string>
+    <string name="haram_alertFirstBody" formatted="false">Seruan awal mungkin kedengaran sekarang. Azan {name} pada {time}.</string>
+    <string name="haram_alertSoonTitle" formatted="false">Jemaah tidak lama lagi</string>
+    <string name="haram_alertSoonBody" formatted="false">Jemaah {name} biasanya bermula kira-kira {from} hingga {to}. Masa untuk berjalan ke saf anda.</string>
+    <string name="haram_setGroup" formatted="false">Notifikasi Haram</string>
+    <string name="haram_setFirst" formatted="false">Seruan pertama (tahajud)</string>
+    <string name="haram_setFirstNote" formatted="false">Kira-kira 50 minit sebelum Subuh. Subuh sahaja.</string>
+    <string name="haram_setSoon" formatted="false">Jemaah tidak lama lagi</string>
+    <string name="haram_setSoonNote" formatted="false">Kira-kira 5 minit sebelum waktu biasa bermula.</string>
+    <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di kawasan Masjidil Haram dan Masjid Nabawi. Waktunya anggaran.</string>
 </resources>

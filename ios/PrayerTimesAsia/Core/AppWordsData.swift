@@ -2650,6 +2650,16 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 
     static let msLines: [String: String] = [
@@ -5301,6 +5311,16 @@ extension AppWords {
         "janazah.altm": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka. Al-Baqarah 2.201.",
         "janazah.source": "Rumi ialah panduan untuk dibaca bersama, dengan maksud di bawahnya. Sumber ialah Sahih Muslim 963 untuk doa si mati dan Ibn Majah 1498 untuk doa kita semua. Sila rujuk pihak berkuasa agama tempatan anda.",
         "haram.nodeRange": "{from} hingga {to}",
+        "haram.alertFirstTitle": "Waktu tahajud",
+        "haram.alertFirstBody": "Seruan awal mungkin kedengaran sekarang. Azan {name} pada {time}.",
+        "haram.alertSoonTitle": "Jemaah tidak lama lagi",
+        "haram.alertSoonBody": "Jemaah {name} biasanya bermula kira-kira {from} hingga {to}. Masa untuk berjalan ke saf anda.",
+        "haram.setGroup": "Notifikasi Haram",
+        "haram.setFirst": "Seruan pertama (tahajud)",
+        "haram.setFirstNote": "Kira-kira 50 minit sebelum Subuh. Subuh sahaja.",
+        "haram.setSoon": "Jemaah tidak lama lagi",
+        "haram.setSoonNote": "Kira-kira 5 minit sebelum waktu biasa bermula.",
+        "haram.setFoot": "Notifikasi ini hanya muncul di kawasan Masjidil Haram dan Masjid Nabawi. Waktunya anggaran.",
     ]
 
     static let idLines: [String: String] = [
@@ -7952,6 +7972,16 @@ extension AppWords {
         "janazah.altm": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka. Al-Baqarah 2.201.",
         "janazah.source": "Latin ialah panduan untuk dibaca bersama, dengan artinya di bawahnya. Sumbernya Sahih Muslim 963 untuk doa bagi jenazah dan Ibnu Majah 1498 untuk doa bagi kita semua. Silakan rujuk otoritas agama setempat Anda.",
         "haram.nodeRange": "{from} sampai {to}",
+        "haram.alertFirstTitle": "Waktu tahajud",
+        "haram.alertFirstBody": "Seruan awal mungkin terdengar sekarang. Azan {name} pada {time}.",
+        "haram.alertSoonTitle": "Jamaah sebentar lagi",
+        "haram.alertSoonBody": "Jamaah {name} biasanya dimulai sekitar {from} sampai {to}. Saatnya berjalan ke saf Anda.",
+        "haram.setGroup": "Notifikasi Haram",
+        "haram.setFirst": "Seruan pertama (tahajud)",
+        "haram.setFirstNote": "Sekitar 50 menit sebelum Subuh. Hanya Subuh.",
+        "haram.setSoon": "Jamaah sebentar lagi",
+        "haram.setSoonNote": "Sekitar 5 menit sebelum waktu biasa dimulai.",
+        "haram.setFoot": "Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan.",
     ]
 
     static let arLines: [String: String] = [
@@ -10603,6 +10633,16 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 
     static let urLines: [String: String] = [
@@ -13254,6 +13294,16 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 
     static let bnLines: [String: String] = [
@@ -15905,6 +15955,16 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 
     static let trLines: [String: String] = [
@@ -18556,6 +18616,16 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 
     static let frLines: [String: String] = [
@@ -21207,5 +21277,15 @@ extension AppWords {
         "janazah.altm": "Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.",
         "janazah.source": "Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.",
         "haram.nodeRange": "{from} to {to}",
+        "haram.alertFirstTitle": "Tahajjud time",
+        "haram.alertFirstBody": "The early call may be heard now. {name} azan is at {time}.",
+        "haram.alertSoonTitle": "Jamaah soon",
+        "haram.alertSoonBody": "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+        "haram.setGroup": "Haram alerts",
+        "haram.setFirst": "First call (tahajjud)",
+        "haram.setFirstNote": "About 50 minutes before Subuh. Subuh only.",
+        "haram.setSoon": "Jamaah soon",
+        "haram.setSoonNote": "About 5 minutes before the usual start.",
+        "haram.setFoot": "These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.",
     ]
 }

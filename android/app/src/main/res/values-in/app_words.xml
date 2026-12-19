@@ -2649,4 +2649,14 @@
     <string name="janazah_altm" formatted="false">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka. Al-Baqarah 2.201.</string>
     <string name="janazah_source" formatted="false">Latin ialah panduan untuk dibaca bersama, dengan artinya di bawahnya. Sumbernya Sahih Muslim 963 untuk doa bagi jenazah dan Ibnu Majah 1498 untuk doa bagi kita semua. Silakan rujuk otoritas agama setempat Anda.</string>
     <string name="haram_nodeRange" formatted="false">{from} sampai {to}</string>
+    <string name="haram_alertFirstTitle" formatted="false">Waktu tahajud</string>
+    <string name="haram_alertFirstBody" formatted="false">Seruan awal mungkin terdengar sekarang. Azan {name} pada {time}.</string>
+    <string name="haram_alertSoonTitle" formatted="false">Jamaah sebentar lagi</string>
+    <string name="haram_alertSoonBody" formatted="false">Jamaah {name} biasanya dimulai sekitar {from} sampai {to}. Saatnya berjalan ke saf Anda.</string>
+    <string name="haram_setGroup" formatted="false">Notifikasi Haram</string>
+    <string name="haram_setFirst" formatted="false">Seruan pertama (tahajud)</string>
+    <string name="haram_setFirstNote" formatted="false">Sekitar 50 menit sebelum Subuh. Hanya Subuh.</string>
+    <string name="haram_setSoon" formatted="false">Jamaah sebentar lagi</string>
+    <string name="haram_setSoonNote" formatted="false">Sekitar 5 menit sebelum waktu biasa dimulai.</string>
+    <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di area Masjidil Haram dan Masjid Nabawi. Waktunya perkiraan.</string>
 </resources>
