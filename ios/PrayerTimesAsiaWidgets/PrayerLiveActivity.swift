@@ -9,8 +9,13 @@ struct PrayerLiveActivity: Widget {
 
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
-            PrayerLockCard(state: context.state, isStale: context.isStale)
-                .activityBackgroundTint(.clear)
+            if let haram = context.state.haram {
+                HaramLockCard(card: haram)
+                    .activityBackgroundTint(Color(red: 0.10, green: 0.09, blue: 0.30).opacity(0.78))
+            } else {
+                PrayerLockCard(state: context.state, isStale: context.isStale)
+                    .activityBackgroundTint(.clear)
+            }
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {

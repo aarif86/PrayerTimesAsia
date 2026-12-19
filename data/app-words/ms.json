@@ -2670,5 +2670,6 @@
   "haram.qiyam": "Pada 10 malam terakhir, Qiyam dilakukan lewat malam. Waktunya berubah, jadi lihat skrin.",
   "haram.lockAzanIn": "Azan {name} dalam",
   "haram.lockJamaahFrom": "Jemaah mungkin bermula dalam",
-  "haram.lockJamaahBy": "Jemaah biasanya dalam"
+  "haram.lockJamaahBy": "Jemaah biasanya dalam",
+  "haram.lockSahurEnds": "Sahur tamat dalam"
 }

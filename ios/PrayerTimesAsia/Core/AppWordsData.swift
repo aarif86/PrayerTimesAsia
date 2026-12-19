@@ -2674,6 +2674,7 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 
     static let msLines: [String: String] = [
@@ -5349,6 +5350,7 @@ extension AppWords {
         "haram.lockAzanIn": "Azan {name} dalam",
         "haram.lockJamaahFrom": "Jemaah mungkin bermula dalam",
         "haram.lockJamaahBy": "Jemaah biasanya dalam",
+        "haram.lockSahurEnds": "Sahur tamat dalam",
     ]
 
     static let idLines: [String: String] = [
@@ -8024,6 +8026,7 @@ extension AppWords {
         "haram.lockAzanIn": "Azan {name} dalam",
         "haram.lockJamaahFrom": "Jamaah mungkin dimulai dalam",
         "haram.lockJamaahBy": "Jamaah biasanya dalam",
+        "haram.lockSahurEnds": "Sahur berakhir dalam",
     ]
 
     static let arLines: [String: String] = [
@@ -10699,6 +10702,7 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 
     static let urLines: [String: String] = [
@@ -13374,6 +13378,7 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 
     static let bnLines: [String: String] = [
@@ -16049,6 +16054,7 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 
     static let trLines: [String: String] = [
@@ -18724,6 +18730,7 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 
     static let frLines: [String: String] = [
@@ -21399,5 +21406,6 @@ extension AppWords {
         "haram.lockAzanIn": "{name} azan in",
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
+        "haram.lockSahurEnds": "Sahur ends in",
     ]
 }

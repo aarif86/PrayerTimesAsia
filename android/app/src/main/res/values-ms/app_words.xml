@@ -2673,4 +2673,5 @@
     <string name="haram_lockAzanIn" formatted="false">Azan {name} dalam</string>
     <string name="haram_lockJamaahFrom" formatted="false">Jemaah mungkin bermula dalam</string>
     <string name="haram_lockJamaahBy" formatted="false">Jemaah biasanya dalam</string>
+    <string name="haram_lockSahurEnds" formatted="false">Sahur tamat dalam</string>
 </resources>

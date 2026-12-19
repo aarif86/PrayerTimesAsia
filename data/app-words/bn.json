@@ -2670,5 +2670,6 @@
   "haram.qiyam": "In the last 10 nights Qiyam is prayed late in the night. The time changes, so check the screens.",
   "haram.lockAzanIn": "{name} azan in",
   "haram.lockJamaahFrom": "Jamaah may start in",
-  "haram.lockJamaahBy": "Jamaah usually within"
+  "haram.lockJamaahBy": "Jamaah usually within",
+  "haram.lockSahurEnds": "Sahur ends in"
 }
