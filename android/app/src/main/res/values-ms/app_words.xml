@@ -2613,4 +2613,8 @@
     <string name="haram_tahajjud" formatted="false">Waktu tahajud</string>
     <string name="haram_tahajjudBody" formatted="false">Seruan awal yang mungkin anda dengar sekarang ialah untuk tahajud. Ia belum waktu solat. Azan ialah seruan yang kedua.</string>
     <string name="haram_beforeBody" formatted="false">Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan.</string>
+    <string name="haram_nodeTahajjud" formatted="false">Tahajud</string>
+    <string name="haram_nodeAzan" formatted="false">Azan {time}</string>
+    <string name="haram_nodeJamaah" formatted="false">Jemaah {from} hingga {to}</string>
+    <string name="haram_nodeJanazah" formatted="false">Jenazah</string>
 </resources>

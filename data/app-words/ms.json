@@ -2610,5 +2610,9 @@
   "haram.stepJanazahNote": "Selalunya terus selepas solat. Tiada waktu tetap.",
   "haram.tahajjud": "Waktu tahajud",
   "haram.tahajjudBody": "Seruan awal yang mungkin anda dengar sekarang ialah untuk tahajud. Ia belum waktu solat. Azan ialah seruan yang kedua.",
-  "haram.beforeBody": "Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan."
+  "haram.beforeBody": "Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan.",
+  "haram.nodeTahajjud": "Tahajud",
+  "haram.nodeAzan": "Azan {time}",
+  "haram.nodeJamaah": "Jemaah {from} hingga {to}",
+  "haram.nodeJanazah": "Jenazah"
 }

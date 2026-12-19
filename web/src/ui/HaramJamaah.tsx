@@ -1,5 +1,5 @@
 import { tr } from '../core/appWords'
-import { haramGap, haramLead, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
+import { AFTER_GRACE, haramGap, haramLead, haramPhase, haramSite, minutesLeft } from '../core/haramJamaah'
 import { prayerName } from '../core/prayer'
 import { store } from '../services/store'
 import { short } from './common'
@@ -35,6 +35,36 @@ function HaramMark({ site }: { site: 'makkah' | 'madinah' }) {
   )
 }
 
+
+/** One look, four parts: tahajjud (before Subuh) or the lead up, azan, jamaah window, Janazah. Equal quarters, one glowing dot. */
+function HaramTimeline({ prayer, azan, now, firstCall, clock }: { prayer: Parameters<typeof haramGap>[0]; azan: number; now: number; firstCall: boolean; clock: (ms: number) => string }) {
+  const g = haramGap(prayer)!
+  const start = azan - haramLead(prayer)
+  const earliest = azan + g.low * 60_000
+  const latest = azan + g.high * 60_000
+  const end = latest + AFTER_GRACE
+  const marks = [start, azan, earliest, latest, end]
+  let seg = 3
+  for (let i = 0; i < 4; i++) if (now < marks[i + 1]) { seg = i; break }
+  const frac = Math.min(Math.max((now - marks[seg]) / (marks[seg + 1] - marks[seg]), 0), 1)
+  const pos = (seg + frac) * 25
+  return (
+    <div class="haram-tl" aria-hidden="true">
+      <div class="haram-bar">
+        <i class="done" style={{ width: `${Math.max(pos, 2)}%` }} />
+        <b class="tick" style={{ left: '25%' }} /><b class="tick" style={{ left: '50%' }} /><b class="tick" style={{ left: '75%' }} />
+        <i class="janazah-seg" />
+      </div>
+      <div class="haram-nodes">
+        <span class={seg === 0 ? 'on' : ''}>{firstCall ? tr('haram.nodeTahajjud') : clock(start)}</span>
+        <span class={seg === 1 ? 'on' : ''}>{tr('haram.nodeAzan', { time: clock(azan) })}</span>
+        <span class={seg === 2 ? 'on' : ''}>{tr('haram.nodeJamaah', { from: clock(earliest), to: clock(latest) })}</span>
+        <span class={seg === 3 ? 'on' : ''}>{tr('haram.nodeJanazah')}</span>
+      </div>
+    </div>
+  )
+}
+
 export function HaramJamaahCard({ now }: { now: number }) {
   const place = store.activePlace
   if (!place) return null
@@ -46,48 +76,28 @@ export function HaramJamaahCard({ now }: { now: number }) {
   if (!phase) return null
   const clock = (ms: number) => store.formatted(ms)
   const name = (p: Parameters<typeof prayerName>[0], friday = false) => prayerName(p, store.naming, friday)
-  const range = (azan: number, p: Parameters<typeof haramGap>[0]) => {
-    const g = haramGap(p)
-    return g ? tr('haram.stepJamaah', { from: clock(azan + g.low * 60_000), to: clock(azan + g.high * 60_000) }) : ''
-  }
 
   let body
   if (phase.kind === 'before') {
     const g = haramGap(phase.prayer)
-    const start = phase.azan - haramLead(phase.prayer)
-    const done = Math.min(Math.max((now - start) / (phase.azan - start), 0), 1)
     body = (
       <>
         {phase.firstCall ? <div class="haram-kicker">{tr('haram.tahajjud')}</div> : null}
         <div class="haram-big">{tr('haram.azanIn', { name: name(phase.prayer), time: short(phase.azan - now) })}</div>
         <p class="haram-sub">{phase.firstCall ? tr('haram.tahajjudBody') : tr('haram.beforeBody', { low: g?.low ?? 0, high: g?.high ?? 0 })}</p>
-        <div class="haram-bar" aria-hidden="true">
-          <i class="done" style={{ width: `${Math.max(done * 100, 3)}%` }} />
-        </div>
-        <div class="haram-scale" aria-hidden="true">
-          <span>{phase.firstCall ? tr('haram.tahajjud') : clock(start)}</span><span>{tr('haram.azanAt', { time: clock(phase.azan) })}</span>
-        </div>
-        <p class="haram-janazah gold-line">{range(phase.azan, phase.prayer)}. {tr('haram.janazah')}</p>
+        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.firstCall} clock={clock} />
+        <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )
   } else if (phase.kind === 'waiting') {
     const g = haramGap(phase.prayer)!
     const highLeft = minutesLeft(phase.latest, now)
     const lowLeft = minutesLeft(phase.earliest, now)
-    const span = phase.latest - phase.azan
-    const done = Math.min(Math.max((now - phase.azan) / span, 0), 1)
-    const from = (phase.earliest - phase.azan) / span
     body = (
       <>
         <div class="haram-big">{now >= phase.earliest || phase.nearly ? tr('haram.upTo', { to: highLeft }) : tr('haram.minLeft', { from: lowLeft, to: highLeft })}</div>
         <p class="haram-sub">{phase.nearly ? tr('haram.nearBody') : tr('haram.waitBody', { low: g.low, high: g.high })}</p>
-        <div class="haram-bar" aria-hidden="true">
-          <i class="likely" style={{ left: `${from * 100}%`, width: `${(1 - from) * 100}%` }} />
-          <i class="done" style={{ width: `${Math.max(done * 100, 3)}%` }} />
-        </div>
-        <div class="haram-scale" aria-hidden="true">
-          <span>{tr('haram.azanAt', { time: clock(phase.azan) })}</span><span>{clock(phase.earliest)}</span><span>{clock(phase.latest)}</span>
-        </div>
+        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} clock={clock} />
         <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )
@@ -96,6 +106,7 @@ export function HaramJamaahCard({ now }: { now: number }) {
       <>
         <div class="haram-big">{tr('haram.passed')}</div>
         <p class="haram-sub">{tr('haram.passedBody')}</p>
+        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} clock={clock} />
         <p class="haram-janazah">{tr('haram.janazah')}</p>
       </>
     )

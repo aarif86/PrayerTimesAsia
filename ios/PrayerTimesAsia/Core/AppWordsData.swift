@@ -2614,6 +2614,10 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 
     static let msLines: [String: String] = [
@@ -5229,6 +5233,10 @@ extension AppWords {
         "haram.tahajjud": "Waktu tahajud",
         "haram.tahajjudBody": "Seruan awal yang mungkin anda dengar sekarang ialah untuk tahajud. Ia belum waktu solat. Azan ialah seruan yang kedua.",
         "haram.beforeBody": "Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan.",
+        "haram.nodeTahajjud": "Tahajud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jemaah {from} hingga {to}",
+        "haram.nodeJanazah": "Jenazah",
     ]
 
     static let idLines: [String: String] = [
@@ -7844,6 +7852,10 @@ extension AppWords {
         "haram.tahajjud": "Waktu tahajud",
         "haram.tahajjudBody": "Seruan awal yang mungkin Anda dengar sekarang adalah untuk tahajud. Ini belum waktu salat. Azan adalah seruan yang kedua.",
         "haram.beforeBody": "Jamaah biasanya dimulai sekitar {low} sampai {high} menit setelah azan.",
+        "haram.nodeTahajjud": "Tahajud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} sampai {to}",
+        "haram.nodeJanazah": "Jenazah",
     ]
 
     static let arLines: [String: String] = [
@@ -10459,6 +10471,10 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 
     static let urLines: [String: String] = [
@@ -13074,6 +13090,10 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 
     static let bnLines: [String: String] = [
@@ -15689,6 +15709,10 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 
     static let trLines: [String: String] = [
@@ -18304,6 +18328,10 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 
     static let frLines: [String: String] = [
@@ -20919,5 +20947,9 @@ extension AppWords {
         "haram.tahajjud": "Tahajjud time",
         "haram.tahajjudBody": "The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.",
         "haram.beforeBody": "Jamaah usually starts about {low} to {high} minutes after the azan.",
+        "haram.nodeTahajjud": "Tahajjud",
+        "haram.nodeAzan": "Azan {time}",
+        "haram.nodeJamaah": "Jamaah {from} to {to}",
+        "haram.nodeJanazah": "Janazah",
     ]
 }
