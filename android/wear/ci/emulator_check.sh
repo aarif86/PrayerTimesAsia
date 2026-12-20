@@ -46,6 +46,10 @@ PY
     if [ -n "$want" ] && ! grep -q "$want" "$OUT/$look-page$page.xml" 2>/dev/null; then
       echo "Look $look page $page: did not find the word $want"; fail=1
     fi
+    # The alerts page (4) scrolls its own list first, so swipe it to the end before moving on.
+    if [ $page = 4 ]; then
+      for i in 1 2 3; do adb shell input swipe 227 390 227 70 400; sleep 1; done
+    fi
     adb shell input swipe 227 390 227 70 400
     sleep 2
   done
