@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">Ouvrez Prayer Times Asia sur votre montre pour la configurer</string>
+    <string name="setup_title">Où êtes-vous ?</string>
+    <string name="setup_use_location">Utiliser ma position</string>
+    <string name="setup_finding">Recherche de votre position…</string>
+    <string name="setup_no_location">Votre montre n\'a pas trouvé votre position. Choisissez plutôt une ville ci-dessous.</string>
+    <string name="setup_pick_city">Ou choisissez une ville</string>
+    <string name="setup_near">Près de {city}</string>
+    <string name="setup_phone_note">L\'application est aussi sur votre téléphone ? Ouvrez-la une fois et votre montre suivra ses horaires et réglages.</string>
+    <string name="change_place">Modifier</string>
+    <string name="complication_label">Prochaine prière</string>
+    <string name="tile_label">Prochaine prière</string>
+    <string name="watch_alerts_title">Alertes sur cette montre</string>
+    <string name="watch_alerts_on">Activé</string>
+    <string name="watch_alerts_off">Désactivé</string>
+    <string name="watch_alerts_note">Votre montre vibre à chaque prière d\'elle-même, même loin du téléphone. Votre téléphone n\'envoie alors plus ses alertes de prière à cette montre.</string>
+    <string name="watch_alerts_exact">Autoriser les heures exactes</string>
+    <string name="watch_alerts_no_notify">Autorisez les notifications de Prayer Times Asia dans les réglages de la montre pour recevoir les alertes.</string>
+    <string name="watch_alerts_channel">Alertes de prière</string>
+</resources>

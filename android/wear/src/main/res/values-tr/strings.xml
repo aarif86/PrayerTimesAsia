@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">Kurmak için saatinizde Prayer Times Asia\'yı açın</string>
+    <string name="setup_title">Neredesiniz?</string>
+    <string name="setup_use_location">Konumumu kullan</string>
+    <string name="setup_finding">Konumunuz bulunuyor…</string>
+    <string name="setup_no_location">Saatiniz konumunuzu bulamadı. Bunun yerine aşağıdan bir şehir seçin.</string>
+    <string name="setup_pick_city">Ya da bir şehir seçin</string>
+    <string name="setup_near">{city} yakını</string>
+    <string name="setup_phone_note">Uygulama telefonunuzda da var mı? Bir kez açın, saatiniz onun vakitlerini ve ayarlarını izler.</string>
+    <string name="change_place">Değiştir</string>
+    <string name="complication_label">Sonraki namaz</string>
+    <string name="tile_label">Sonraki namaz</string>
+    <string name="watch_alerts_title">Bu saatte bildirimler</string>
+    <string name="watch_alerts_on">Açık</string>
+    <string name="watch_alerts_off">Kapalı</string>
+    <string name="watch_alerts_note">Saatiniz her namazda, telefon uzaktayken bile kendi kendine titrer. Telefonunuz da bu saate namaz bildirimlerini göndermeyi bırakır.</string>
+    <string name="watch_alerts_exact">Tam vakitlere izin ver</string>
+    <string name="watch_alerts_no_notify">Bildirim almak için saat ayarlarında Prayer Times Asia bildirimlerine izin verin.</string>
+    <string name="watch_alerts_channel">Namaz bildirimleri</string>
+</resources>

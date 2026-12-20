@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">افتح Prayer Times Asia على ساعتك لإعداده</string>
+    <string name="setup_title">أين أنت؟</string>
+    <string name="setup_use_location">استخدم موقعي</string>
+    <string name="setup_finding">جارٍ تحديد موقعك…</string>
+    <string name="setup_no_location">لم تتمكن ساعتك من تحديد موقعك. اختر مدينة من القائمة أدناه.</string>
+    <string name="setup_pick_city">أو اختر مدينة</string>
+    <string name="setup_near">قرب {city}</string>
+    <string name="setup_phone_note">هل التطبيق على هاتفك أيضًا؟ افتحه مرة واحدة وستتبع ساعتك أوقاته وإعداداته.</string>
+    <string name="change_place">تغيير</string>
+    <string name="complication_label">الصلاة التالية</string>
+    <string name="tile_label">الصلاة التالية</string>
+    <string name="watch_alerts_title">التنبيهات على هذه الساعة</string>
+    <string name="watch_alerts_on">تشغيل</string>
+    <string name="watch_alerts_off">إيقاف</string>
+    <string name="watch_alerts_note">تهتز ساعتك عند كل صلاة من تلقاء نفسها، حتى والهاتف بعيد. ثم يتوقف هاتفك عن إرسال تنبيهات الصلاة إلى هذه الساعة.</string>
+    <string name="watch_alerts_exact">السماح بالأوقات الدقيقة</string>
+    <string name="watch_alerts_no_notify">اسمح بإشعارات Prayer Times Asia في إعدادات ساعتك لتصلك التنبيهات.</string>
+    <string name="watch_alerts_channel">تنبيهات الصلاة</string>
+</resources>

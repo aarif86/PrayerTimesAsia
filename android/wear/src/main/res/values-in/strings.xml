@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">Buka Prayer Times Asia di jam tangan Anda untuk mengaturnya</string>
+    <string name="setup_title">Anda di mana?</string>
+    <string name="setup_use_location">Pakai lokasi saya</string>
+    <string name="setup_finding">Mencari lokasi Anda…</string>
+    <string name="setup_no_location">Jam tangan Anda tidak menemukan lokasi Anda. Pilih kota di bawah saja.</string>
+    <string name="setup_pick_city">Atau pilih kota</string>
+    <string name="setup_near">Dekat {city}</string>
+    <string name="setup_phone_note">Punya aplikasinya di ponsel juga? Buka sekali dan jam tangan Anda mengikuti waktu dan pengaturannya.</string>
+    <string name="change_place">Ubah</string>
+    <string name="complication_label">Salat berikutnya</string>
+    <string name="tile_label">Salat berikutnya</string>
+    <string name="watch_alerts_title">Pemberitahuan di jam ini</string>
+    <string name="watch_alerts_on">Aktif</string>
+    <string name="watch_alerts_off">Nonaktif</string>
+    <string name="watch_alerts_note">Jam tangan Anda bergetar di setiap waktu salat dengan sendirinya, meski ponsel jauh. Ponsel Anda lalu berhenti mengirim pemberitahuan salatnya ke jam ini.</string>
+    <string name="watch_alerts_exact">Izinkan waktu tepat</string>
+    <string name="watch_alerts_no_notify">Izinkan notifikasi untuk Prayer Times Asia di pengaturan jam tangan Anda agar menerima pemberitahuan.</string>
+    <string name="watch_alerts_channel">Pemberitahuan salat</string>
+</resources>

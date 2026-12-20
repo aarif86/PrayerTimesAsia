@@ -35,6 +35,21 @@ class LocalTimesTest {
         assertNotNull(Lead.of(s, early.epochSecond))
     }
 
+    @Test fun the_phones_masjid_minutes_and_alert_choices_carry_to_the_watch() {
+        val tokyo = Cities.all.first { it.name == "Tokyo" }.place()
+        val plain = WatchSnapshot.parse(LocalTimes.snapshotJson(tokyo, now, use24Hour = true))!!
+        val keys = mapOf("fajr" to "azan", "isha" to "off")
+        val moved = WatchSnapshot.parse(
+            LocalTimes.snapshotJson(tokyo, now, use24Hour = true, PhoneSettings(nudge = mapOf("fajr" to 3), alertKeys = keys)),
+        )!!
+        val f0 = plain.entries.first { it.p == "fajr" }.t
+        val f1 = moved.entries.first { it.p == "fajr" }.t
+        assertEquals(180L, f1 - f0)
+        // Prayers with no minutes set stay where they were.
+        assertEquals(plain.entries.first { it.p == "dhuhr" }.t, moved.entries.first { it.p == "dhuhr" }.t)
+        assertEquals(keys, moved.alertKeys)
+    }
+
     @Test fun a_point_is_named_after_the_nearest_city() {
         val zone = ZoneId.of("Asia/Singapore")
         assertEquals("Pasir Ris", LocalTimes.placeFor(Coordinates(1.373, 103.949), "Near {city}", zone).name)

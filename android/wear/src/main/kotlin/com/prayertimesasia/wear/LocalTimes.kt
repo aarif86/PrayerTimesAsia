@@ -6,6 +6,7 @@ import android.location.LocationManager
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
+import com.prayertimesasia.core.AsrSchool
 import com.prayertimesasia.core.Cities
 import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.Geo
@@ -39,7 +40,7 @@ object LocalTimes {
     /** Sets the watch's own place and shows its times at once. */
     fun use(context: Context, place: Place) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(KEY_PLACE, json.encodeToString(place)).apply()
-        snapshotJson(place, Instant.now(), is24(context))?.let { SnapshotStore.save(context, it) }
+        snapshotJson(place, Instant.now(), is24(context), PhoneSettings.load(context))?.let { SnapshotStore.save(context, it) }
         NextPrayerComplication.refresh(context)
         NextPrayerTile.refresh(context)
         WatchAlerts.reschedule(context)
@@ -48,6 +49,7 @@ object LocalTimes {
     /** Forgets the watch's own place and its times, so the setup page shows again. */
     fun forget(context: Context) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().clear().apply()
+        PhoneSettings.forgetPlace(context)
         SnapshotStore.clear(context)
         NextPrayerComplication.refresh(context)
         NextPrayerTile.refresh(context)
@@ -59,18 +61,27 @@ object LocalTimes {
      * and a half (the phone away for a week, or no phone at all). Cheap: safe to call on every open.
      */
     fun refresh(context: Context) {
-        val place = place(context) ?: return
+        val settings = PhoneSettings.load(context)
+        // The watch's own place, else the phone's last place, so a watch away from the phone keeps going.
+        val place = place(context) ?: settings.place ?: return
         val now = Instant.now()
         val last = SnapshotStore.load(context)?.entries?.maxOfOrNull { it.t } ?: 0L
         if (last > now.epochSecond + 36 * 3600) return
-        snapshotJson(place, now, is24(context))?.let { SnapshotStore.save(context, it) }
+        snapshotJson(place, now, is24(context), settings)?.let { SnapshotStore.save(context, it) }
     }
 
     private fun is24(context: Context) = android.text.format.DateFormat.is24HourFormat(context)
 
     /** The snapshot the watch shows, worked out on the watch. Pure, so it is testable. */
-    fun snapshotJson(place: Place, now: Instant, use24Hour: Boolean): String? {
-        val r = Resolver(Preferences(useGPS = false, manualPlace = place, use24Hour = use24Hour), systemZone = place.zone)
+    fun snapshotJson(place: Place, now: Instant, use24Hour: Boolean, settings: PhoneSettings = PhoneSettings()): String? {
+        // The phone's own settings (masjid minutes, method, Asr) carry over to the watch's times.
+        val prefs = Preferences(
+            useGPS = false, manualPlace = place, use24Hour = use24Hour,
+            prayerNudge = settings.nudge,
+            methodOverrideId = settings.methodId,
+            asrOverride = AsrSchool.entries.firstOrNull { it.raw == settings.asr },
+        )
+        val r = Resolver(prefs, systemZone = place.zone)
         val entries = ArrayList<WatchSnapshot.Entry>()
         for (offset in DAYS) {
             val day = r.day(now, offset) ?: continue
@@ -89,6 +100,8 @@ object LocalTimes {
             lat = c.latitude, lon = c.longitude,
             qibla = bearing, qiblaPoint = Geo.compassPoint(bearing), qiblaKm = "$km km",
             fromWatch = true,
+            // Keep the phone's per-prayer alert choices for "Alerts on this watch".
+            alertKeys = settings.alertKeys,
         )
         return json.encodeToString(s)
     }
