@@ -1136,6 +1136,14 @@
     <string name="settings_surprises" formatted="false">ছোট চমক</string>
     <string name="settings_surprisesSub" formatted="false">কিছু শান্ত ছোঁয়া।</string>
     <string name="qibla_lockedLine" formatted="false">আপনি সেই দিকেই মুখ করেছেন যেদিকে সারা বিশ্বের মুসলিমরা।</string>
+    <string name="qibla_haramTitle" formatted="false">আপনি মসজিদুল হারামে আছেন</string>
+    <string name="qibla_haramFace" formatted="false">সরাসরি কাবার দিকে মুখ করুন</string>
+    <string name="qibla_haramNote" formatted="false">হারামের ভেতরে যে কাবা আপনি দেখতে পাচ্ছেন, সেদিকে মুখ করে নামাজ পড়ুন। এত কাছে ফোনের কম্পাস সঠিক নয়, তাই এখানে আমরা তীর দেখাই না।</string>
+    <string name="qibla_haramShow" formatted="false">তবু কম্পাস দেখান</string>
+    <string name="qibla_haramHide" formatted="false">কম্পাস লুকান</string>
+    <string name="qibla_nearNote" formatted="false">হারামের কাছে আপনার ফোনের অবস্থান ও কম্পাস কম নির্ভুল। তীরকে শুধু দিকনির্দেশনা ভাবুন এবং কাবা খুঁজে নিন।</string>
+    <string name="qibla_veryClose" formatted="false">খুব কাছে</string>
+    <string name="qibla_metres" formatted="false">{n} মিটার</string>
     <string name="alerts_fajrSet" formatted="false">{name} এর বিজ্ঞপ্তি সেট হয়েছে। ভালো ঘুম হোক।</string>
     <string name="today_jumuahLine" formatted="false">আজ জুমার দিন। পারলে আগে যান।</string>
     <string name="today_qadrLine" formatted="false">বেজোড় রাতগুলোর একটি। লাইলাতুল কদর খুঁজুন।</string>

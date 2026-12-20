@@ -7,6 +7,8 @@ struct QiblaView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.look) private var look
     @State private var aligned = false
+    /// Inside the Haram the dial is hidden unless the person asks for it.
+    @State private var showDial = false
     /// Heading accumulated without wrapping, so crossing north turns the dial a
     /// few degrees instead of spinning it the long way round.
     @State private var dialHeading: Double = 0
@@ -81,10 +83,15 @@ struct QiblaView: View {
         var qibla: String
         var facing: String
         var km: String
+        var zone: Geo.QiblaZone
+        /// "1,200 km", or metres when close.
+        var distText: String
     }
 
     private func reading(place: Place, bearing: Double, heading: Double?, delta: Double?) -> Reading {
         let isAligned = demoAligned || aligned
+        let rawKm = Geo.distanceKm(place.coordinates, Geo.kaaba)
+        let zone = Geo.qiblaZone(km: rawKm)
         let h = heading != nil ? dialHeading : 0
         let instruction: String
         if let delta {
@@ -99,14 +106,30 @@ struct QiblaView: View {
             instruction: instruction,
             qibla: "\(Int(bearing.rounded()))° \(Geo.compassPoint(bearing))",
             facing: heading.map { "\(Int(Astro.fix($0, 360).rounded()))°" } ?? "…",
-            km: Int(Geo.distanceKm(place.coordinates, Geo.kaaba).rounded()).formatted())
+            km: Int(rawKm.rounded()).formatted(),
+            zone: zone,
+            distText: zone == .far ? W("common.km", ["n": Int(rawKm.rounded()).formatted()])
+                                   : W("qibla.metres", ["n": Geo.nearMetres(km: rawKm).formatted()]))
     }
 
     private func page(_ r: Reading, location: LocationService, width: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            lookBody(r, width: width)
+        let inHaram = r.zone == .haram && !showDial
+        return VStack(spacing: 0) {
+            if inHaram {
+                haramBody(width: width)
+            } else {
+                lookBody(r, width: width)
+            }
+            if r.zone == .near {
+                Text(W("qibla.nearNote")).font(.subheadline).foregroundStyle(look.palette.tx2)
+                    .multilineTextAlignment(.center).padding(.top, 14).padding(.horizontal, 24)
+            }
+            if r.zone == .haram && showDial {
+                haramButton(W("qibla.haramHide")) { showDial = false }
+                    .padding(.top, 12).padding(.horizontal, Theme.gutter)
+            }
             // Little surprise: once the qibla is found, one quiet line fades in (off with the Settings switch).
-            if r.aligned && model.prefs.littleSurprises {
+            if r.aligned && !inHaram && model.prefs.littleSurprises {
                 Text(W("qibla.lockedLine"))
                     .font(.subheadline).foregroundStyle(Theme.accentText).multilineTextAlignment(.center)
                     .padding(.top, 12).padding(.horizontal, 24)
@@ -117,13 +140,51 @@ struct QiblaView: View {
                 KaabaEntry().padding(.top, 22)
             }
             .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
-            steps(location: location)
-                .padding(.top, 22)
-                .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
+            if !inHaram {
+                steps(location: location)
+                    .padding(.top, 22)
+                    .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
+            }
             TellUsLine(kind: .broke, color: look.palette.tx2)
                 .padding(.top, 8)
         }
         .padding(.bottom, 24)
+    }
+
+    /// Inside the Haram there is no arrow: face the Kaaba you can see.
+    private func haramBody(width: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            title(Theme.screenTitle)
+            VStack(spacing: 10) {
+                RoundedRectangle(cornerRadius: 12).fill(look.palette.ac)
+                    .frame(width: 72, height: 72)
+                    .overlay(alignment: .top) { Rectangle().fill(Color(red: 0.79, green: 0.64, blue: 0.29)).frame(height: 9).padding(.top, 16) }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
+                Text(W("qibla.haramTitle")).font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
+                Text(W("qibla.haramFace")).font(Theme.display(19, .semibold)).foregroundStyle(look.palette.actx)
+                Text(W("qibla.haramNote")).font(.subheadline).foregroundStyle(look.palette.tx2)
+                Text(W("qibla.veryClose")).font(.caption).textCase(.uppercase).foregroundStyle(look.palette.tx2).padding(.top, 2)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .lookCard(padding: 22)
+            .padding(.top, 18)
+            .accessibilityElement(children: .combine)
+            haramButton(W("qibla.haramShow")) { showDial = true }.padding(.top, 12)
+        }
+        .padding(.horizontal, Theme.gutter)
+    }
+
+    private func haramButton(_ text: String, action: @escaping () -> Void) -> some View {
+        let p = look.palette
+        return Button(action: action) {
+            Text(text).font(.system(size: buttonText, weight: .bold))
+                .foregroundStyle(p.onBtn)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(RoundedRectangle(cornerRadius: p.radius + 8, style: .continuous).fill(p.btn))
+        }
+        .buttonStyle(.plain)
     }
 
     private func lookBody(_ r: Reading, width: CGFloat) -> AnyView {
@@ -184,7 +245,7 @@ struct QiblaView: View {
             simpleSayView(r)
             SimpleCompass(state: r.dial, size: qiblaDialSize(screen: width, max: 300, margin: 80))
                 .padding(.top, 16)
-            Text(W("qibla.kmToMakkah", ["km": r.km]))
+            Text(r.zone == .far ? W("qibla.kmToMakkah", ["km": r.km]) : r.distText)
                 .font(Theme.display(simpleKm, .semibold))
                 .foregroundStyle(look.palette.tx2)
                 .multilineTextAlignment(.center)
@@ -214,7 +275,7 @@ struct QiblaView: View {
 
     /// Colour Bands: full width bands, square corners, the numbers as three bands.
     private func bandsBody(_ r: Reading, width: CGFloat) -> some View {
-        let rows: [(String, String)] = [(W("qibla.statQibla"), r.qibla), (W("qibla.statFace"), r.facing), (W("qibla.statDistance"), "\(r.km) km")]
+        let rows: [(String, String)] = [(W("qibla.statQibla"), r.qibla), (W("qibla.statFace"), r.facing), (W("qibla.statDistance"), r.distText)]
         return VStack(spacing: 0) {
             Text(W("tab.qibla"))
                 .font(Theme.screenTitle)
@@ -281,7 +342,7 @@ struct QiblaView: View {
         HStack(spacing: 0) {
             stat(W("qibla.statQibla"), r.qibla)
             stat(W("qibla.statFace"), r.facing)
-            stat(W("qibla.statDistance"), "\(r.km) km")
+            stat(W("qibla.statDistance"), r.distText)
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 4)

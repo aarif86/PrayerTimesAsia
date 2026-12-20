@@ -1136,6 +1136,14 @@
     <string name="settings_surprises" formatted="false">مفاجآت صغيرة</string>
     <string name="settings_surprisesSub" formatted="false">بعض اللمسات الهادئة.</string>
     <string name="qibla_lockedLine" formatted="false">أنت متجه إلى الجهة نفسها التي يتجه إليها المسلمون حول العالم.</string>
+    <string name="qibla_haramTitle" formatted="false">أنت في المسجد الحرام</string>
+    <string name="qibla_haramFace" formatted="false">استقبل الكعبة نفسها</string>
+    <string name="qibla_haramNote" formatted="false">داخل الحرم، صلِّ مستقبلًا الكعبة التي تراها. بوصلة الهاتف غير دقيقة عند هذا القرب، لذلك لا نعرض سهمًا هنا.</string>
+    <string name="qibla_haramShow" formatted="false">أظهر البوصلة على أي حال</string>
+    <string name="qibla_haramHide" formatted="false">أخفِ البوصلة</string>
+    <string name="qibla_nearNote" formatted="false">بالقرب من الحرم يكون موقع هاتفك وبوصلته أقل دقة. اعتبر السهم مجرد إرشاد وابحث عن الكعبة.</string>
+    <string name="qibla_veryClose" formatted="false">قريب جدًا</string>
+    <string name="qibla_metres" formatted="false">{n} م</string>
     <string name="alerts_fajrSet" formatted="false">ضُبط تنبيه {name}. نومًا هنيئًا.</string>
     <string name="today_jumuahLine" formatted="false">اليوم يوم الجمعة. بكّر إن استطعت.</string>
     <string name="today_qadrLine" formatted="false">ليلة من الليالي الوترية. التمس ليلة القدر.</string>

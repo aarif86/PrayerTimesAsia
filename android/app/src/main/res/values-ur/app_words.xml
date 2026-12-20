@@ -1136,6 +1136,14 @@
     <string name="settings_surprises" formatted="false">چھوٹی حیرتیں</string>
     <string name="settings_surprisesSub" formatted="false">چند خاموش لمسات۔</string>
     <string name="qibla_lockedLine" formatted="false">آپ کا رخ اسی طرف ہے جس طرف دنیا بھر کے مسلمانوں کا۔</string>
+    <string name="qibla_haramTitle" formatted="false">آپ مسجد الحرام میں ہیں</string>
+    <string name="qibla_haramFace" formatted="false">خود کعبہ کی طرف رخ کریں</string>
+    <string name="qibla_haramNote" formatted="false">حرم کے اندر اس کعبہ کی طرف رخ کر کے نماز پڑھیں جو آپ کو نظر آ رہا ہے۔ اتنے قریب فون کا قطب نما درست نہیں ہوتا، اس لیے یہاں ہم تیر نہیں دکھاتے۔</string>
+    <string name="qibla_haramShow" formatted="false">پھر بھی قطب نما دکھائیں</string>
+    <string name="qibla_haramHide" formatted="false">قطب نما چھپائیں</string>
+    <string name="qibla_nearNote" formatted="false">حرم کے قریب آپ کے فون کی جگہ اور قطب نما کم درست ہوتے ہیں۔ تیر کو صرف رہنمائی سمجھیں اور کعبہ کو دیکھیں۔</string>
+    <string name="qibla_veryClose" formatted="false">بہت قریب</string>
+    <string name="qibla_metres" formatted="false">{n} میٹر</string>
     <string name="alerts_fajrSet" formatted="false">{name} کی اطلاع لگ گئی۔ آرام سے سوئیں۔</string>
     <string name="today_jumuahLine" formatted="false">آج جمعہ ہے۔ ہو سکے تو جلدی جائیں۔</string>
     <string name="today_qadrLine" formatted="false">طاق راتوں میں سے ایک۔ لیلۃ القدر تلاش کریں۔</string>

@@ -26,6 +26,21 @@ enum Geo {
         return 2 * earthRadiusKm * asin(min(1, sqrt(h)))
     }
 
+    /// Inside this many km of the Kaaba a phone cannot point at it: location and compass errors are as big as the distance.
+    static let haramCloseKm = 0.4
+    /// Out to here the arrow still shows, with a note that it is less exact.
+    static let haramNearKm = 2.0
+
+    enum QiblaZone { case haram, near, far }
+
+    /// How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass.
+    static func qiblaZone(km: Double) -> QiblaZone {
+        km < haramCloseKm ? .haram : km < haramNearKm ? .near : .far
+    }
+
+    /// Metres to show for a short distance, in steps of 10 (never 0).
+    static func nearMetres(km: Double) -> Int { max(10, Int((km * 100).rounded()) * 10) }
+
     /// "NW", "WNW"... for the compass caption.
     static func compassPoint(_ degrees: Double) -> String {
         let points = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Check, Compass as CompassIcon, Map as MapIcon, Sun, TriangleAlert } from 'lucide-preact'
 import { fix } from '../core/astro'
-import { angleDelta, compassPoint, distanceKm, KAABA, qiblaBearing } from '../core/geo'
+import { angleDelta, compassPoint, distanceKm, KAABA, nearMetres, qiblaBearing, qiblaZone } from '../core/geo'
 import { useCompass } from '../services/sensors'
 import { useStore } from '../services/store'
 import { QiblaMapButton } from './QiblaMap'
@@ -18,6 +18,8 @@ export function QiblaScreen() {
   const demoHeading = s.demo?.heading ?? null
   const compass = useCompass(!demoAligned && demoHeading == null)
   const [aligned, setAligned] = useState(false)
+  /** Inside the Haram the dial is hidden unless the person asks for it. */
+  const [showDial, setShowDial] = useState(false)
   useEffect(() => { if (compass.state === 'active') s.usageAction('qiblaCompass') }, [compass.state])
   const dial = useRef<{ heading: number; last: number | null }>({ heading: 0, last: null })
   const bearing = place ? qiblaBearing(place.coordinates) : 0
@@ -56,7 +58,12 @@ export function QiblaScreen() {
   const rel = bearing - (heading != null ? dial.current.heading : 0)
   const statFacing = heading != null ? `${Math.round(fix(heading, 360))}°` : '…'
   const statQibla = `${Math.round(bearing)}° ${compassPoint(bearing)}`
-  const km = Math.round(distanceKm(place.coordinates, KAABA)).toLocaleString(appLocale())
+  const rawKm = distanceKm(place.coordinates, KAABA)
+  const zone = qiblaZone(rawKm)
+  const km = zone === 'far' ? Math.round(rawKm).toLocaleString(appLocale()) : ''
+  // Close in, say metres, not "0 km" or "1 km".
+  const distText = zone === 'far' ? tr('common.km', { n: km }) : tr('qibla.metres', { n: nearMetres(rawKm).toLocaleString(appLocale()) })
+  const inHaram = zone === 'haram' && !showDial
   const toSun = () => s.setTab('falak')
   const dialProps = { H: heading != null ? dial.current.heading : 0, rel, aligned: isAligned }
   const turnWord = delta != null && !isAligned ? tr(delta > 0 ? 'qibla.turnRightWord' : 'qibla.turnLeftWord') : null
@@ -74,7 +81,7 @@ export function QiblaScreen() {
     <div class="q-stats">
       <Stat label={tr('qibla.title')} value={statQibla} />
       <Stat label={tr('qibla.facingShort')} value={statFacing} />
-      <Stat label={tr('qibla.toMakkah')} value={tr('common.km', { n: km })} />
+      <Stat label={tr('qibla.toMakkah')} value={distText} />
     </div>
   )
   const sunBtn = <button class="q-btn" onClick={toSun} aria-label={tr('qibla.falakMode')}><Sun size={20} aria-hidden="true" />{tr('qibla.checkSun')}</button>
@@ -90,7 +97,7 @@ export function QiblaScreen() {
         {compassBtn}
         <BandsCompass {...dialProps} />
         <div class="q-bandstats">
-          {([[tr('qibla.title'), statQibla], [tr('qibla.facingShort'), statFacing], [tr('qibla.toMakkah'), tr('common.km', { n: km })]] as const).map(([a, b], i) => (
+          {([[tr('qibla.title'), statQibla], [tr('qibla.facingShort'), statFacing], [tr('qibla.toMakkah'), distText]] as const).map(([a, b], i) => (
             <div class="q-band" style={{ background: BC[i + 1] }}><span class="nm">{a}</span><span class="rd">{b}</span></div>
           ))}
         </div>
@@ -105,7 +112,7 @@ export function QiblaScreen() {
           : say('q-say-simple')}
         {compassBtn}
         <SimpleCompass {...dialProps} />
-        <div class="q-km">{tr('qibla.kmToMakkah', { km })}</div>
+        <div class="q-km">{zone === 'far' ? tr('qibla.kmToMakkah', { km }) : distText}</div>
         {sunBtn}
       </>
     )
@@ -136,15 +143,33 @@ export function QiblaScreen() {
     )
   }
 
-  const lock = isAligned && s.prefs.littleSurprises
+  // Inside the Haram there is no arrow: face the Kaaba you can see.
+  if (inHaram) {
+    body = (
+      <>
+        <h1 class="q-title">{tr('qibla.title')}</h1>
+        <div class="q-haram" role="status">
+          <div class="q-haram-kaaba" aria-hidden="true"><i /></div>
+          <div class="q-haram-title">{tr('qibla.haramTitle')}</div>
+          <div class="q-haram-face">{tr('qibla.haramFace')}</div>
+          <div class="q-hint">{tr('qibla.haramNote')}</div>
+          <div class="q-haram-dist">{tr('qibla.veryClose')}</div>
+        </div>
+        <button class="q-btn" onClick={() => setShowDial(true)}>{tr('qibla.haramShow')}</button>
+      </>
+    )
+  }
+  const lock = isAligned && s.prefs.littleSurprises && !inHaram
   return (
     <div class={`page qibla v12s v12q q-${look}${lock ? ' q-locked' : ''}`}>
       {said}
       {body}
+      {zone === 'near' && <div class="q-card q-near" role="note">{tr('qibla.nearNote')}</div>}
+      {zone === 'haram' && showDial && <button class="q-btn" onClick={() => setShowDial(false)}>{tr('qibla.haramHide')}</button>}
       {lock && <div class="q-lock-line" aria-hidden="true">{tr('qibla.lockedLine')}</div>}
       <KaabaAskCard />
       <KaabaEntry />
-      <div class="q-card steps">
+      {!inHaram && <div class="q-card steps">
         <div class="headline" style={{ marginBottom: '12px' }}>{tr('qibla.howTo')}</div>
         {askFirst && (
           <Step icon={<CompassIcon size={20} class="q-ac" />}>
@@ -175,7 +200,7 @@ export function QiblaScreen() {
             <div style={{ marginTop: '4px' }}><QiblaMapButton /></div>
           </>
         )}
-      </div>
+      </div>}
     </div>
   )
 }

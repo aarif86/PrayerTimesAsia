@@ -1136,6 +1136,14 @@
     <string name="settings_surprises" formatted="false">Petites surprises</string>
     <string name="settings_surprisesSub" formatted="false">Quelques discrètes attentions.</string>
     <string name="qibla_lockedLine" formatted="false">Vous faites face à la même direction que les musulmans du monde entier.</string>
+    <string name="qibla_haramTitle" formatted="false">Vous êtes à la Mosquée sacrée</string>
+    <string name="qibla_haramFace" formatted="false">Faites face à la Kaaba elle-même</string>
+    <string name="qibla_haramNote" formatted="false">À l\'intérieur du Haram, priez face à la Kaaba que vous voyez. La boussole du téléphone n\'est pas précise d\'aussi près, donc nous n\'affichons pas de flèche ici.</string>
+    <string name="qibla_haramShow" formatted="false">Afficher quand même la boussole</string>
+    <string name="qibla_haramHide" formatted="false">Masquer la boussole</string>
+    <string name="qibla_nearNote" formatted="false">Près du Haram, la position et la boussole de votre téléphone sont moins précises. Considérez la flèche comme un guide et cherchez la Kaaba.</string>
+    <string name="qibla_veryClose" formatted="false">Très proche</string>
+    <string name="qibla_metres" formatted="false">{n} m</string>
     <string name="alerts_fajrSet" formatted="false">L\'alerte {name} est réglée. Dormez bien.</string>
     <string name="today_jumuahLine" formatted="false">C\'est vendredi, jour de Joumou\'a. Allez-y tôt si vous le pouvez.</string>
     <string name="today_qadrLine" formatted="false">Une des nuits impaires. Recherchez Laylat al-Qadr.</string>

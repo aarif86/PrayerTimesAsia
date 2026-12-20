@@ -39,3 +39,18 @@ export function angleDelta(a: number, b: number): number {
   if (d > 180) d -= 360
   return d
 }
+
+/** Inside this many km of the Kaaba a phone cannot point at it: location and compass errors are as big as the distance. */
+export const HARAM_CLOSE_KM = 0.4
+/** Out to here the arrow still shows, with a note that it is less exact. */
+export const HARAM_NEAR_KM = 2
+
+/** How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass. */
+export function qiblaZone(km: number): 'haram' | 'near' | 'far' {
+  return km < HARAM_CLOSE_KM ? 'haram' : km < HARAM_NEAR_KM ? 'near' : 'far'
+}
+
+/** Metres to show for a short distance, in steps of 10 (never 0). */
+export function nearMetres(km: number): number {
+  return Math.max(10, Math.round(km * 100) * 10)
+}
