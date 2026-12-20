@@ -42,6 +42,7 @@ object LocalTimes {
         snapshotJson(place, Instant.now(), is24(context))?.let { SnapshotStore.save(context, it) }
         NextPrayerComplication.refresh(context)
         NextPrayerTile.refresh(context)
+        WatchAlerts.reschedule(context)
     }
 
     /** Forgets the watch's own place and its times, so the setup page shows again. */
@@ -50,6 +51,7 @@ object LocalTimes {
         SnapshotStore.clear(context)
         NextPrayerComplication.refresh(context)
         NextPrayerTile.refresh(context)
+        WatchAlerts.reschedule(context)
     }
 
     /**
