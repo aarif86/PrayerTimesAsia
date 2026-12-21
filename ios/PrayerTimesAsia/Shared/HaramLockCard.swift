@@ -42,6 +42,7 @@ struct HaramLockCard: View {
                         Text(card.names[i]).font(.caption2.weight(i == card.seg ? .bold : .medium))
                             .foregroundStyle(i == card.seg ? gold : .white.opacity(0.8))
                         Text(card.subs[i]).font(.system(size: 10)).monospacedDigit().foregroundStyle(.white.opacity(0.65))
+                            .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
