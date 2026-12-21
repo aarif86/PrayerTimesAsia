@@ -2671,5 +2671,9 @@
   "haram.lockAzanIn": "{name} azan in",
   "haram.lockJamaahFrom": "Jamaah may start in",
   "haram.lockJamaahBy": "Jamaah usually within",
-  "haram.lockSahurEnds": "Sahur ends in"
+  "haram.lockSahurEnds": "Sahur ends in",
+  "haram.setCard": "Show the Haram card",
+  "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+  "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+  "haram.lockErr": "The Lock Screen card could not start. {why}"
 }

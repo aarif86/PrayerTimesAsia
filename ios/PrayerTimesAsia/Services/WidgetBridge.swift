@@ -73,11 +73,13 @@ enum WidgetBridge {
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
+    /// Why the Haram Lock Screen card last failed to start, shown in Settings so it can be reported.
+    static var haramError: String?
 
     static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {
         let running = Activity<PrayerActivityAttributes>.activities
         // Masjidil Haram and Masjid Nabawi: the jamaah timeline card, from before Subuh until after the Janazah part.
-        if model.prefs.liveActivityEnabled, isAvailable, let place = model.activePlace,
+        if model.prefs.liveActivityEnabled, model.prefs.haramCard, isAvailable, let place = model.activePlace,
            let haram = haramState(model, place: place) {
             if let current = running.first, current.attributes.placeName == place.name {
                 if force || current.content.state != haram.state {
@@ -87,8 +89,13 @@ enum LiveCountdown {
                 end(Array(running.dropFirst()))
             } else {
                 end(running)
-                _ = try? Activity.request(attributes: PrayerActivityAttributes(placeName: place.name),
-                                          content: ActivityContent(state: haram.state, staleDate: haram.stale), pushType: nil)
+                do {
+                    _ = try Activity.request(attributes: PrayerActivityAttributes(placeName: place.name),
+                                             content: ActivityContent(state: haram.state, staleDate: haram.stale), pushType: nil)
+                    haramError = nil
+                } catch {
+                    haramError = error.localizedDescription
+                }
             }
             return
         }
@@ -200,6 +207,7 @@ enum LiveCountdown {
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { false }
+    static var haramError: String? { nil }
     static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {}
 }
 #endif

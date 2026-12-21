@@ -2674,4 +2674,8 @@
     <string name="haram_lockJamaahFrom" formatted="false">Jemaah mungkin bermula dalam</string>
     <string name="haram_lockJamaahBy" formatted="false">Jemaah biasanya dalam</string>
     <string name="haram_lockSahurEnds" formatted="false">Sahur tamat dalam</string>
+    <string name="haram_setCard" formatted="false">Papar kad Haram</string>
+    <string name="haram_setCardNote" formatted="false">Kad jemaah di skrin Solat dan Skrin Kunci.</string>
+    <string name="haram_lockOff" formatted="false">Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.</string>
+    <string name="haram_lockErr" formatted="false">Kad Skrin Kunci tidak dapat bermula. {why}</string>
 </resources>

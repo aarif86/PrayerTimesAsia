@@ -2671,5 +2671,9 @@
   "haram.lockAzanIn": "Azan {name} dalam",
   "haram.lockJamaahFrom": "Jemaah mungkin bermula dalam",
   "haram.lockJamaahBy": "Jemaah biasanya dalam",
-  "haram.lockSahurEnds": "Sahur tamat dalam"
+  "haram.lockSahurEnds": "Sahur tamat dalam",
+  "haram.setCard": "Papar kad Haram",
+  "haram.setCardNote": "Kad jemaah di skrin Solat dan Skrin Kunci.",
+  "haram.lockOff": "Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.",
+  "haram.lockErr": "Kad Skrin Kunci tidak dapat bermula. {why}"
 }

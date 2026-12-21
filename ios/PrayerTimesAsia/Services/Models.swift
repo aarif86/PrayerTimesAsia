@@ -351,6 +351,8 @@ struct Preferences: Codable, Equatable, Sendable {
     /// Masjidil Haram and Masjid Nabawi only. Both on by default. Turn off in Settings, Prayer times.
     var haramFirstCallAlert = true
     var haramSoonAlert = true
+    /// The Haram card itself (Prayer screen and Lock Screen). On by default.
+    var haramCard = true
 
     /// "Follow me when I travel": iOS wakes the app quietly when the phone moves to a new
     /// area, so widgets, alarms and the city follow even when the app is closed. Needs
@@ -631,6 +633,7 @@ struct Preferences: Codable, Equatable, Sendable {
         liveActivityEnabled = v(.liveActivityEnabled, d.liveActivityEnabled)
         haramFirstCallAlert = v(.haramFirstCallAlert, d.haramFirstCallAlert)
         haramSoonAlert = v(.haramSoonAlert, d.haramSoonAlert)
+        haramCard = v(.haramCard, d.haramCard)
         followTravel = v(.followTravel, d.followTravel)
         travelAsked = v(.travelAsked, d.travelAsked)
         trackerEnabled = v(.trackerEnabled, d.trackerEnabled)

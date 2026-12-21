@@ -2674,4 +2674,8 @@
     <string name="haram_lockJamaahFrom" formatted="false">Jamaah may start in</string>
     <string name="haram_lockJamaahBy" formatted="false">Jamaah usually within</string>
     <string name="haram_lockSahurEnds" formatted="false">Sahur ends in</string>
+    <string name="haram_setCard" formatted="false">Show the Haram card</string>
+    <string name="haram_setCardNote" formatted="false">The jamaah card on the Prayer screen and the Lock Screen.</string>
+    <string name="haram_lockOff" formatted="false">Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.</string>
+    <string name="haram_lockErr" formatted="false">The Lock Screen card could not start. {why}</string>
 </resources>

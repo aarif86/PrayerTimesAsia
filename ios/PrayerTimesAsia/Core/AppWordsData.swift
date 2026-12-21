@@ -2675,6 +2675,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 
     static let msLines: [String: String] = [
@@ -5351,6 +5355,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jemaah mungkin bermula dalam",
         "haram.lockJamaahBy": "Jemaah biasanya dalam",
         "haram.lockSahurEnds": "Sahur tamat dalam",
+        "haram.setCard": "Papar kad Haram",
+        "haram.setCardNote": "Kad jemaah di skrin Solat dan Skrin Kunci.",
+        "haram.lockOff": "Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.",
+        "haram.lockErr": "Kad Skrin Kunci tidak dapat bermula. {why}",
     ]
 
     static let idLines: [String: String] = [
@@ -8027,6 +8035,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah mungkin dimulai dalam",
         "haram.lockJamaahBy": "Jamaah biasanya dalam",
         "haram.lockSahurEnds": "Sahur berakhir dalam",
+        "haram.setCard": "Tampilkan kartu Haram",
+        "haram.setCardNote": "Kartu jamaah di layar Salat dan Layar Kunci.",
+        "haram.lockOff": "Live Activities dimatikan untuk aplikasi ini di Pengaturan iPhone, jadi kartu Layar Kunci tidak bisa tampil.",
+        "haram.lockErr": "Kartu Layar Kunci tidak dapat dimulai. {why}",
     ]
 
     static let arLines: [String: String] = [
@@ -10703,6 +10715,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 
     static let urLines: [String: String] = [
@@ -13379,6 +13395,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 
     static let bnLines: [String: String] = [
@@ -16055,6 +16075,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 
     static let trLines: [String: String] = [
@@ -18731,6 +18755,10 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 
     static let frLines: [String: String] = [
@@ -21407,5 +21435,9 @@ extension AppWords {
         "haram.lockJamaahFrom": "Jamaah may start in",
         "haram.lockJamaahBy": "Jamaah usually within",
         "haram.lockSahurEnds": "Sahur ends in",
+        "haram.setCard": "Show the Haram card",
+        "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
+        "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
+        "haram.lockErr": "The Lock Screen card could not start. {why}",
     ]
 }

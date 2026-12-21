@@ -12,7 +12,7 @@ struct HaramJamaahCard: View {
     @State private var showGuide = false
 
     var body: some View {
-        if let place = model.activePlace,
+        if model.prefs.haramCard, let place = model.activePlace,
            let site = HaramJamaah.site(at: place.coordinates),
            let day = model.day(containing: now),
            let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: isFridayHere, ramadan: ramadan) {
