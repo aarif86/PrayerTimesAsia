@@ -40,6 +40,13 @@ data class WatchSnapshot(
     val alertKeys: Map<String, String> = emptyMap(),
     /** True when the watch worked these out itself (LocalTimes), with no phone. The phone never sends it. */
     val fromWatch: Boolean = false,
+    /** The phone's place and its own time settings, so the watch keeps them once the phone's days run out. */
+    val phonePlace: com.prayertimesasia.core.Place? = null,
+    /** Match my masjid: prayer raw name to minutes moved. */
+    val nudge: Map<String, Int> = emptyMap(),
+    val methodId: String? = null,
+    /** "standard" or "hanafi", or null for the place's own. */
+    val asr: String? = null,
 ) {
     @Serializable
     data class Entry(val p: String, val name: String, val t: Long, val time: String)

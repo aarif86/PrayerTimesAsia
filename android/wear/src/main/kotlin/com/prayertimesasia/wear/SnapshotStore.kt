@@ -9,6 +9,8 @@ object SnapshotStore {
 
     fun save(context: Context, json: String) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(KEY, json).apply()
+        // A copy from the phone: remember its place and settings for when its days run out.
+        WatchSnapshot.parse(json)?.takeIf { !it.fromWatch }?.let { PhoneSettings.remember(context, it) }
     }
 
     fun clear(context: Context) {

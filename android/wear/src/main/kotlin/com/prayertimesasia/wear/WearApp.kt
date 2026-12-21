@@ -99,6 +99,7 @@ fun WearApp(context: Context) {
         add("ring"); add("list")
         if (s.qibla >= 0) add("qibla")
         if (s.alerts.isNotEmpty() && !s.fromWatch) add("alerts")
+        add("watchAlerts")
     }
     val pagerState = rememberPagerState { pages.size }
     VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
@@ -106,6 +107,7 @@ fun WearApp(context: Context) {
             "ring" -> RingPage(s, lead, look, nowSec)
             "list" -> ListPage(s, lead, look, nowSec) { LocalTimes.forget(context) }
             "qibla" -> QiblaPage(s, look)
+            "watchAlerts" -> WatchAlertsPage(look)
             else -> AlertsPage(s, look)
         }
     }

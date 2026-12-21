@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Prayer Times Asia</string>
+    <string name="app_name" translatable="false">Prayer Times Asia</string>
     <string name="open_phone">Open Prayer Times Asia on your watch to set it up</string>
     <string name="setup_title">Where are you?</string>
     <string name="setup_use_location">Use my location</string>
@@ -12,4 +12,11 @@
     <string name="change_place">Change</string>
     <string name="complication_label">Next prayer</string>
     <string name="tile_label">Next prayer</string>
+    <string name="watch_alerts_title">Alerts on this watch</string>
+    <string name="watch_alerts_on">On</string>
+    <string name="watch_alerts_off">Off</string>
+    <string name="watch_alerts_note">Your watch buzzes at each prayer by itself, even with your phone away. Your phone then stops sending its prayer alerts to this watch.</string>
+    <string name="watch_alerts_exact">Allow exact times</string>
+    <string name="watch_alerts_no_notify">Allow notifications for Prayer Times Asia in your watch settings to get alerts.</string>
+    <string name="watch_alerts_channel">Prayer alerts</string>
 </resources>

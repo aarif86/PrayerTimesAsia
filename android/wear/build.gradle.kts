@@ -75,6 +75,7 @@ dependencies {
     implementation(libs.play.services.wearable)
     implementation(libs.wear.complications.source)
     implementation(libs.wear.tiles)
+    implementation(libs.wear.phone.interactions) // turns off the phone's alerts on this watch when it alerts by itself
     implementation(libs.wear.protolayout)
     implementation(libs.guava)
     implementation(libs.androidx.fragment.ktx) // newer fragment than the old one other libraries pull in (Play SDK notice)

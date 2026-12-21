@@ -11,7 +11,10 @@ import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.alertChoice
 import com.prayertimesasia.core.Resolver
+import com.prayertimesasia.core.Place
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.time.Instant
@@ -93,6 +96,11 @@ object WatchSender {
                 "unitH" to JsonPrimitive(words.h),
                 "unitM" to JsonPrimitive(words.m),
                 "entries" to JsonArray(entries),
+                // So the watch keeps the same times on its own once these days run out.
+                "phonePlace" to Json.encodeToJsonElement(Place.serializer(), place),
+                "nudge" to JsonObject(r.prefs.prayerNudge.mapValues { JsonPrimitive(it.value) }),
+                "methodId" to (r.prefs.methodOverrideId?.let { JsonPrimitive(it) } ?: JsonNull),
+                "asr" to (r.prefs.asrOverride?.let { JsonPrimitive(it.raw) } ?: JsonNull),
             ),
         ).toString()
     }

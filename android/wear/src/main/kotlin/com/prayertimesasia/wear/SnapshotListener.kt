@@ -15,5 +15,7 @@ class SnapshotListener : WearableListenerService() {
         // New times: redraw the watch face and the Tile.
         NextPrayerComplication.refresh(this)
         NextPrayerTile.refresh(this)
+        // New times: move the watch's own next alert to match.
+        WatchAlerts.reschedule(this)
     }
 }
