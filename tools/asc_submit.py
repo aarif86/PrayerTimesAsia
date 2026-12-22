@@ -25,19 +25,16 @@ BUILD = os.environ.get("BUILD", "").strip()
 # RELEASE=auto: the version goes live by itself once Apple approves it (owner's word, 14 Dec 2026).
 RELEASE_TYPE = "AFTER_APPROVAL" if os.environ.get("RELEASE", "").strip().lower() == "auto" else "MANUAL"
 
-WHATS_NEW = {  # 1.2.5
-    "en": ("Singapore now shows the official MUIS times for 2027, and Malaysia gets JAKIM's own times for next "
-           "year. Pick MUIS or JAKIM near its country and the app uses that authority's own timetable. Turning "
-           "Bigger text on or off keeps you on the Text and time page. The next prayer line leaves room for the tabs "
-           "on the Falak and Masjid screens. Smaller fixes too."),
-    "ms": ("Singapura kini menunjukkan waktu rasmi MUIS bagi 2027, dan Malaysia mendapat waktu JAKIM sendiri bagi "
-           "tahun hadapan. Pilih MUIS atau JAKIM berhampiran negaranya dan aplikasi menggunakan jadual pihak berkuasa "
-           "itu sendiri. Menghidupkan atau mematikan Teks lebih besar kekal di halaman Teks dan masa. Baris solat "
-           "seterusnya memberi ruang kepada tab di skrin Falak dan Masjid. Serta pembetulan kecil."),
-    "id": ("Singapura kini menampilkan waktu resmi MUIS untuk 2027, dan Malaysia mendapat waktu JAKIM sendiri untuk "
-           "tahun depan. Pilih MUIS atau JAKIM di dekat negaranya dan aplikasi memakai jadwal otoritas itu sendiri. "
-           "Menyalakan atau mematikan Teks lebih besar kini tetap di halaman Teks dan waktu. Baris salat berikutnya "
-           "memberi ruang untuk tab di layar Falak dan Masjid. Serta perbaikan kecil."),
+WHATS_NEW = {  # 1.2.6
+    "en": ("Selangor follows JAKIM's nine district zones from 1 January 2027, so the times match your own district. "
+           "Ipoh, Teluk Intan, Bagan Serai, Rompin and Genting Highlands now use the JAKIM zone listed for them. "
+           "Brunei has its official times for 2027. Smaller fixes too."),
+    "ms": ("Selangor mengikut sembilan zon daerah JAKIM mulai 1 Januari 2027, jadi waktunya sepadan dengan daerah anda. "
+           "Ipoh, Teluk Intan, Bagan Serai, Rompin dan Genting Highlands kini menggunakan zon JAKIM yang disenaraikan "
+           "untuknya. Brunei mempunyai waktu rasmi bagi 2027. Serta pembetulan kecil."),
+    "id": ("Selangor mengikuti sembilan zona distrik JAKIM mulai 1 Januari 2027, jadi waktunya sesuai dengan distrik Anda. "
+           "Ipoh, Teluk Intan, Bagan Serai, Rompin, dan Genting Highlands kini memakai zona JAKIM yang tercantum "
+           "untuknya. Brunei memiliki waktu resmi untuk 2027. Serta perbaikan kecil."),
 }
 
 
