@@ -106,8 +106,14 @@ def jakim_rows(data):
             for r in data.get('prayerTime') or []]
 
 
+# The larger zone each of Selangor's new district codes was in until 31 December
+# 2026 (docs/selangor-2027.md). SGR01 to SGR03 existed before, so they are read as they are.
+SELANGOR_BEFORE_2027 = dict(SGR04='SGR01', SGR05='SGR01', SGR06='SGR02', SGR07='SGR02', SGR08='SGR03', SGR09='SGR03')
+
+
 def jakim_days(zone):
-    data = fetch(f"https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone={zone}")
+    this_year = SELANGOR_BEFORE_2027.get(zone, zone) if dt.date.today().year < 2027 else zone
+    data = fetch(f"https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone={this_year}")
     days = dict(jakim_rows(data))
     # From November, add next year too, so calendars and the web app's fallback
     # don't run out on 31 December. JAKIM publishes the new year in the autumn.

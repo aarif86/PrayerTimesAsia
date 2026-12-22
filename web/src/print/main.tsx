@@ -89,7 +89,8 @@ function App() {
   useEffect(() => {
     if (!official || !c.place) return
     for (const y of years.split(',').filter(Boolean).map(Number)) {
-      ensureTable(official, y, c.place.tz).then((changed) => { if (changed) setTables((n) => n + 1) })
+      const source = officialSourceForScreen(c, y)
+      if (source) ensureTable(source, y, c.place.tz).then((changed) => { if (changed) setTables((n) => n + 1) })
     }
   }, [JSON.stringify(official), years])
 

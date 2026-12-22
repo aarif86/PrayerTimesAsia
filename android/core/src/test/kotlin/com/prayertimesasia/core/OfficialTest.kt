@@ -48,11 +48,37 @@ class OfficialTest {
         assertEquals("SBH07", Official.nearestJakimZone(Coordinates(5.9804, 116.0735))) // Kota Kinabalu
     }
 
+    /** Selangor has nine district zones from 1 January 2027, and SGR01 to SGR03 are reused for three of them. */
+    @Test fun selangorZonesByYear() {
+        fun zone(lat: Double, lng: Double, year: Int, pin: String? = null): String? {
+            val p = Place(name = "T", countryCode = "MY", countryName = "Malaysia", timeZoneId = "Asia/Kuala_Lumpur", coordinates = Coordinates(lat, lng))
+            return (Official.source(p, CalculationMethod.JAKIM, pin, year) as? OfficialSource.Jakim)?.zone
+        }
+        assertEquals("SGR01", zone(3.0733, 101.5185, 2026)) // Shah Alam
+        assertEquals("SGR03", zone(3.0733, 101.5185, 2027))
+        assertEquals("SGR02", zone(3.7667, 100.9833, 2026)) // Sabak
+        assertEquals("SGR06", zone(3.7667, 100.9833, 2027))
+        assertEquals("SGR08", zone(3.0449, 101.4456, 2027)) // Klang
+        assertEquals("WLY01", zone(3.139, 101.6869, 2027)) // Kuala Lumpur
+        // An old pin keeps its meaning; a pick from the new list is that district.
+        assertEquals("SGR02", zone(3.7667, 100.9833, 2026, "SGR02"))
+        assertEquals("SGR06", zone(3.7667, 100.9833, 2027, "SGR02"))
+        assertEquals("SGR02", zone(3.0733, 101.5185, 2027, "SGR02-2027"))
+        assertEquals("SGR01", zone(3.0733, 101.5185, 2026, "SGR02-2027"))
+    }
+
+    @Test fun townsFollowESolatsOwnList() {
+        assertEquals("PRK02", Official.nearestJakimZone(Coordinates(4.5975, 101.0901))) // Ipoh
+        assertEquals("PRK05", Official.nearestJakimZone(Coordinates(4.0259, 101.0213))) // Teluk Intan
+        assertEquals("PRK06", Official.nearestJakimZone(Coordinates(5.01, 100.541))) // Bagan Serai
+        assertEquals("PHG07", Official.nearestJakimZone(Coordinates(2.8, 103.486))) // Kuala Rompin
+    }
+
     @Test fun sourceOnlyForTheAuthoritysOwnMethod() {
         val kl = Place(name = "KL", countryCode = "MY", countryName = "Malaysia", timeZoneId = "Asia/Kuala_Lumpur",
             coordinates = Coordinates(3.1478, 101.6953))
         assertEquals(OfficialSource.Jakim("WLY01"), Official.source(kl, CalculationMethod.JAKIM, null))
-        assertEquals(OfficialSource.Jakim("SGR01"), Official.source(kl, CalculationMethod.JAKIM, "SGR01"))
+        assertEquals(OfficialSource.Jakim("SGR01"), Official.source(kl, CalculationMethod.JAKIM, "SGR01", 2026))
         assertNull(Official.source(kl, CalculationMethod.MWL, null))
         val sg = Place(name = "SG", countryCode = "SG", countryName = "Singapore", timeZoneId = "Asia/Singapore",
             coordinates = Coordinates(1.35, 103.82))

@@ -1308,7 +1308,6 @@
   "nudge.later": "{name} bir dakika geç",
   "nudge.line": "{name} {n} dk, sizin ayarınız",
   "nudge.reset": "Hepsini hesaplandığı gibi geri al",
-  "source.selangor2027": "Selangor 1 Ocak 2027'de dokuz ilçe takvimine geçiyor. JAKIM yeni bölge kodlarını henüz yayımlamadı, bu yüzden şimdilik bu vakitler eski bölgeyi izler ve mescidinizden birkaç dakika farklı olabilir. JAKIM yayımladığında uygulamayı güncelleyeceğiz. Her zaman mescidinizi ve yerel dini kurumunuzu izleyin.",
   "travel.sourceTitle": "{country} dışındasınız",
   "travel.sourceBody": "Ayarlarda {method} seçtiniz, bu yüzden vakitleriniz hâlâ {country} izliyor. Burada yayımlanmış bir takvimden okunmaz, formülüyle hesaplanır. Bunun yerine bulunduğunuz yeri izleyin ya da istediğiniz buysa böyle bırakın.",
   "travel.sourceFollow": "Bulunduğum yeri izle",

@@ -453,9 +453,12 @@ final class AppModel {
     // MARK: Times
 
     /// The official table that applies here (MUIS / JAKIM), if any.
-    var officialSource: OfficialTimetables.Source? {
+    var officialSource: OfficialTimetables.Source? { officialSource(in: civil(.now).year) }
+
+    /// The official table for a day in `year`. Selangor's zone codes change on 1 January 2027.
+    func officialSource(in year: Int) -> OfficialTimetables.Source? {
         guard let place = activePlace else { return nil }
-        return OfficialTimetables.source(for: place, method: method, zoneOverride: prefs.jakimZoneOverride)
+        return OfficialTimetables.source(for: place, method: method, zoneOverride: prefs.jakimZoneOverride, year: year)
     }
 
     /// The mosque profile (Grade B) covering where you are, if any.
@@ -475,7 +478,7 @@ final class AppModel {
         var result: PrayerDay
         let computed = PrayerEngine.compute(for: date, in: place.timeZone, at: place.coordinates,
                                             method: method, asr: asrSchool)
-        if let source = officialSource,
+        if let source = officialSource(in: computed.year),
            let table = official.times(source, year: computed.year, month: computed.month, day: computed.day),
            let times = Self.times(from: table, on: computed, calendar: cal, keepAsrFrom: asrSchool == .hanafi ? computed : nil) {
             result = PrayerDay(year: computed.year, month: computed.month, day: computed.day, times: times,
@@ -530,14 +533,17 @@ final class AppModel {
 
     /// Downloads this year's official table for where you are (and next year's in December).
     func refreshOfficialTimetable() {
-        guard let source = officialSource else { return }
+        guard officialSource != nil else { return }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = timeZone
         let now = cal.dateComponents([.year, .month], from: .now)
         let years = now.month == 12 ? [now.year!, now.year! + 1] : [now.year!]
         Task {
             var changed = false
-            for year in years { changed = await official.ensure(source, year: year) || changed }
+            for year in years {
+                guard let source = officialSource(in: year) else { continue }
+                changed = await official.ensure(source, year: year) || changed
+            }
             if changed { scheduleNotifications() }
         }
     }
@@ -1474,7 +1480,7 @@ final class AppModel {
         prefs.longDaysClosed = Array((prefs.longDaysClosed.filter { $0 != key } + [key]).suffix(30))
     }
 
-    // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
+    // MARK: Time labels and travel notice (same rules as the web app)
 
     /// Whether "Match my masjid" applies here: only where the times are worked out on the phone.
     var nudgeAvailable: Bool {
@@ -1487,16 +1493,6 @@ final class AppModel {
     func timeKind(_ day: PrayerDay) -> TimeKind {
         TimeKind.of(grade: day.grade, hasOfficialTimetable: day.grade == .official && day.officialSource != nil, method: method)
     }
-
-    /// Selangor moves from three zones to nine district timetables on 1 January 2027.
-    /// Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
-    /// Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
-    func selangorNotice(_ now: Date) -> Bool {
-        guard case .jakim(let zone)? = officialSource else { return false }
-        return ["SGR01", "SGR02", "SGR03"].contains(zone) && civil(now).year >= 2027
-    }
-
-    var selangorNoteClosed: Bool { prefs.sourceAwayClosed.contains("selangor2027") }
 
     /// A method pinned in Settings and used in another country: the country the times still follow.
     var awayFromSourceCountry: CountryProfile? {

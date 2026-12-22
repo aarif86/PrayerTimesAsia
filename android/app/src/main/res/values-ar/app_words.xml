@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} أبطأ بدقيقة</string>
     <string name="nudge_line" formatted="false">{name} {n} د، ضبطتها أنت</string>
     <string name="nudge_reset" formatted="false">أعد الكل كما حُسب</string>
-    <string name="source_selangor2027" formatted="false">تتحول سلانغور إلى تسعة جداول للمقاطعات في 1 يناير 2027. لم تنشر JAKIM رموز المناطق الجديدة بعد، لذا تتبع هذه الأوقات المنطقة القديمة الآن وقد تختلف عن مسجدك ببضع دقائق. سنحدّث التطبيق عندما تنشرها JAKIM. اتبع دائمًا مسجدك والجهة الدينية المحلية.</string>
     <string name="travel_sourceTitle" formatted="false">أنت بعيد عن {country}</string>
     <string name="travel_sourceBody" formatted="false">اخترت {method} في الإعدادات، لذا ما زالت أوقاتك تتبع {country}. وهنا تُحسب بمعادلتها، لا تُقرأ من جدول منشور. اتبع مكانك الحالي بدلًا من ذلك، أو أبقه إن كان هذا ما تقصده.</string>
     <string name="travel_sourceFollow" formatted="false">اتبع مكاني الحالي</string>

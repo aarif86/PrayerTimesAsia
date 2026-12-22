@@ -321,7 +321,7 @@ internal fun ColumnScope.Prompts(f: TodayFrame, hadith: Boolean = false) {
 }
 
 /** The notes that can sit above the times, most pressing first. */
-private enum class TodayNote { MOON, RAJAB, SEASON_RAMADAN, SOURCE_AWAY, SELANGOR, LONG_DAYS, SEASON, JUMUAH, QADR }
+private enum class TodayNote { MOON, RAJAB, SEASON_RAMADAN, SOURCE_AWAY, LONG_DAYS, SEASON, JUMUAH, QADR }
 
 @Composable
 private fun todayNotes(f: TodayFrame): List<TodayNote> {
@@ -337,7 +337,6 @@ private fun todayNotes(f: TodayFrame): List<TodayNote> {
         // In Ramadan the fasting card comes before every other note.
         if (phase == Season.Phase.RAMADAN) add(TodayNote.SEASON_RAMADAN)
         if (r.sourceAwayKey() != null && r.awayFromSourceCountry != null) add(TodayNote.SOURCE_AWAY)
-        if (r.selangorNotice(f.now) && "selangor2027" !in f.state.prefs.sourceAwayClosed) add(TodayNote.SELANGOR)
         if (r.longDaysNote(f.now) != null) add(TodayNote.LONG_DAYS)
         if (phase != Season.Phase.NONE && phase != Season.Phase.RAMADAN) add(TodayNote.SEASON)
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
@@ -355,7 +354,6 @@ private fun TodayNoteView(f: TodayFrame, note: TodayNote) {
         TodayNote.RAJAB -> RajabNote(f.state, f.now)
         TodayNote.SEASON_RAMADAN, TodayNote.SEASON -> SeasonCard(f.state, f.now)
         TodayNote.SOURCE_AWAY -> SourceAwayNote(f.state)
-        TodayNote.SELANGOR -> SelangorNote(f.state, f.now)
         TodayNote.LONG_DAYS -> LongDaysNote(f.state, f.now)
         TodayNote.JUMUAH -> QuietLine(tr(R.string.today_jumuahLine))
         TodayNote.QADR -> QuietLine(tr(R.string.today_qadrLine))

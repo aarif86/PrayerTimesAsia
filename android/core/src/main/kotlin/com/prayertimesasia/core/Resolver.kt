@@ -91,7 +91,11 @@ class Resolver(
 
     /** The official table that applies here (MUIS / JAKIM / Kemenag), if any. */
     val officialSource: OfficialSource?
-        get() = activePlace?.let { Official.source(it, method, prefs.jakimZoneOverride) }
+        get() = officialSourceIn(LocalDate.now(zone).year)
+
+    /** The official table for a day in [year]. Selangor's zone codes change on 1 January 2027. */
+    fun officialSourceIn(year: Int): OfficialSource? =
+        activePlace?.let { Official.source(it, method, prefs.jakimZoneOverride, year) }
 
     /** Your masjid, when the place shown is within reach of it (not while travelling). */
     val myMasjidHere: MasjidLink?
@@ -114,7 +118,7 @@ class Resolver(
         val mosque = mosques.profile(place.coordinates)
         val zone = place.zone
         val computed = PrayerEngine.compute(containing, zone, place.coordinates, method, asrSchool)
-        val source = officialSource
+        val source = officialSourceIn(computed.year)
         val table = source?.let { officialTimes(it, computed.year, computed.month, computed.day) }
         val tableTimes = table?.let { times(it, computed, zone, keepAsrFrom = if (asrSchool == AsrSchool.HANAFI) computed else null) }
         var result: PrayerDay
@@ -426,16 +430,6 @@ class Resolver(
     /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
     fun timeKind(day: PrayerDay): TimeKind =
         TimeKind.of(day.grade, day.grade == SourceGrade.OFFICIAL && day.officialSource != null, method)
-
-    /**
-     * Selangor moves from three zones to nine district timetables on 1 January 2027.
-     * Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
-     * Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
-     */
-    fun selangorNotice(now: Instant): Boolean {
-        val src = officialSource as? OfficialSource.Jakim ?: return false
-        return src.zone in setOf("SGR01", "SGR02", "SGR03") && civil(now).year >= 2027
-    }
 
     /** A method pinned in Settings and used in another country: the country the times still follow. */
     val awayFromSourceCountry: CountryProfile?

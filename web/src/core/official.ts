@@ -197,16 +197,43 @@ export const NEARBY_KM = 40
 /** MUIS years published as a PDF but not yet on data.gov.sg (tools/publish_muis.py). */
 export const MUIS_FEED = `${FEEDS_BASE}sg-muis.json`
 
-export function officialSourceFor(place: Place, method: CalculationMethod, zoneOverride: string | null | undefined): OfficialSource | null {
+/**
+ * Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
+ * JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
+ */
+const SELANGOR_BEFORE_2027: Record<string, string> = {
+  SGR01: 'SGR01', SGR02: 'SGR01', SGR03: 'SGR01', SGR04: 'SGR01', SGR05: 'SGR01',
+  SGR06: 'SGR02', SGR07: 'SGR02', SGR08: 'SGR03', SGR09: 'SGR03',
+}
+
+/** The code e-Solat uses in `year` for one of the app's zones (JakimZones uses the 2027 codes). */
+export function jakimZoneInYear(zone: string, year: number): string {
+  return year < 2027 ? SELANGOR_BEFORE_2027[zone] ?? zone : zone
+}
+
+/** What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then is never read as the new district. */
+export function jakimPin(zone: string): string {
+  return /^SGR0[1-3]$/.test(zone) ? `${zone}-2027` : zone
+}
+
+/** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. */
+export function jakimPinZone(pin: string, c: Coordinates): string {
+  if (/^SGR0[1-3]$/.test(pin)) return nearestJakimZoneAndDistance(c, (z) => SELANGOR_BEFORE_2027[z] === pin)?.zone ?? pin
+  return pin.replace(/-2027$/, '')
+}
+
+/** `year` matters only for Selangor: whose code to ask e-Solat for on a day in that year. */
+export function officialSourceFor(place: Place, method: CalculationMethod, zoneOverride: string | null | undefined, year = new Date().getFullYear()): OfficialSource | null {
   const code = place.countryCode?.toUpperCase()
   // Choosing MUIS or JAKIM near (not only inside) its country uses that
   // authority's own table too, e.g. JAKIM's Johor zone from Singapore.
   if (method.id === 'muis' && (code === 'SG' || distanceKm(place.coordinates, SINGAPORE_CENTRE) <= NEARBY_KM)) return { kind: 'muis' }
   if (method.id === 'jakim') {
-    if (code === 'MY') return { kind: 'jakim', zone: zoneOverride ?? nearestJakimZone(place.coordinates) }
+    const pinned = zoneOverride ? jakimPinZone(zoneOverride, place.coordinates) : null
+    if (code === 'MY') return { kind: 'jakim', zone: jakimZoneInYear(pinned ?? nearestJakimZone(place.coordinates), year) }
     // A pinned zone only counts near Malaysia: its table holds Malaysian clock times, so far away they would be read in the wrong time zone.
     const near = nearestJakimZoneAndDistance(place.coordinates)
-    return near && near.km <= NEARBY_KM ? { kind: 'jakim', zone: zoneOverride ?? near.zone } : null
+    return near && near.km <= NEARBY_KM ? { kind: 'jakim', zone: jakimZoneInYear(pinned ?? near.zone, year) } : null
   }
   if (code === 'ID' && method.id === 'kemenag') {
     const name = place.district ?? place.region ?? (place.name === 'Current location' ? null : place.name)
@@ -222,9 +249,10 @@ export function nearestJakimZone(c: Coordinates): string {
   return nearestJakimZoneAndDistance(c)?.zone ?? 'WLY01'
 }
 
-export function nearestJakimZoneAndDistance(c: Coordinates): { zone: string; km: number } | null {
+export function nearestJakimZoneAndDistance(c: Coordinates, only?: (zone: string) => boolean): { zone: string; km: number } | null {
   let best: { zone: string; km: number } | null = null
   for (const [zone, lat, lng] of JAKIM_POINTS) {
+    if (only && !only(zone)) continue
     const d = distanceKm(c, { latitude: lat, longitude: lng })
     if (!best || d < best.km) best = { zone, km: d }
   }
@@ -269,10 +297,17 @@ export function parseJAKIM(json: unknown, year: number): Table {
     if (!date || !date.startsWith(`${year}-`)) continue
     const row: Partial<Record<Prayer, string>> = {}
     const map: [Prayer, unknown][] = [['fajr', r.fajr], ['sunrise', r.syuruk], ['dhuhr', r.dhuhr], ['asr', r.asr], ['maghrib', r.maghrib], ['isha', r.isha]]
-    for (const [p, v] of map) { const t = hhmm(v); if (t) row[p] = t }
+    for (const [p, v] of map) { const t = hhmm(v); if (t) row[p] = AFTERNOON.includes(p) ? afternoon(t) : t }
     if (complete(row)) out[date] = row
   }
   return out
+}
+
+/** Asar, Maghrib and Isyak are never before noon: "06:28" there is a typing slip for 18:28. */
+const AFTERNOON: Prayer[] = ['asr', 'maghrib', 'isha']
+function afternoon(t: string): string {
+  const h = parseInt(t.slice(0, 2), 10)
+  return h < 12 ? `${h + 12}${t.slice(2)}` : t
 }
 
 /** data.gov.sg: {"result":{"records":[{"Date":"2026-01-01","Subuh":"05:44","Syuruk":"07:08",...}]}} */

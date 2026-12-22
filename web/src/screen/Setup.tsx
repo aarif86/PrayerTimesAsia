@@ -15,6 +15,7 @@ import { Display } from './Display'
 import { fallbackPlace } from './place'
 import { readJSON, writeJSON } from '../services/storage'
 import { Frame } from './Frame'
+import { jakimPin } from '../core/official'
 import { name, officialSourceForScreen } from './model'
 import { SEASON_PREVIEW_LABEL, SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
 import { PAIR_CODE_RE, pairClaim, pairUpdate, saveShortLink, tidyPairCode, useLiveScreenCount } from './live'
@@ -492,8 +493,8 @@ export function Setup({ initial, now, onOpen }: { initial: ScreenConfig; now: nu
               {official?.kind === 'jakim' && (
                 <>
                   <label class="sp-small-label" for="s-zone">JAKIM zone, only if your masjid uses a different one</label>
-                  <TextField key={`${c.place?.lat},${c.place?.lng}`} id="s-zone" value={c.zone ?? ''} placeholder={official.zone} maxLength={5}
-                    parse={(v) => { const z = v.trim().toUpperCase(); return /^[A-Z]{3}\d{2}$/.test(z) ? z : null }} onChange={(v) => set({ zone: v })} />
+                  <TextField key={`${c.place?.lat},${c.place?.lng}`} id="s-zone" value={c.zone?.replace(/-2027$/, '') ?? ''} placeholder={official.zone} maxLength={5}
+                    parse={(v) => { const z = v.trim().toUpperCase(); return /^[A-Z]{3}\d{2}$/.test(z) ? jakimPin(z) : null }} onChange={(v) => set({ zone: v })} />
                 </>
               )}
               <label class="sp-check"><input type="checkbox" checked={c.report} onChange={(e) => set({ report: (e.target as HTMLInputElement).checked })} /> Count this screen as on. Every 15 minutes it sends a random code made on the TV with the country, look and language, and a few times a day the masjid's name, city and look, so we can see how many screens are running and help if something goes wrong</label>

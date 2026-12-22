@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { House, Search, X, AlarmClock, ArrowDownToLine, ArrowRightLeft, BookOpen, Briefcase, CalendarPlus, Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, Clock, Download, Gift, Globe, Hand, Info, Lightbulb, Sparkles, Mail, MapPin, MapPinned, MapPinOff, MoonStar, Printer, Share2, Smartphone, Star, TabletSmartphone, Type, UserPlus, Wrench } from 'lucide-preact'
 import { JAKIM_ZONES } from '../core/jakimZones'
 import { ALL_METHODS, CUSTOM_ANGLES, customAngles, customMethodID } from '../core/methods'
-import { feedName, FEEDS_BASE, nearestJakimZone } from '../core/official'
+import { feedName, FEEDS_BASE, jakimPin, jakimPinZone, jakimZoneInYear, nearestJakimZone } from '../core/official'
 import { NAMING_LABEL, NAMING_LANGUAGE, NAMING_STYLES, PRAYERS, type NamingStyle } from '../core/prayer'
 import { flag, profileMethod } from '../core/regions'
 import { downloadICS, anyAlarm, WORK_PRAYERS } from '../services/notifications'
@@ -443,8 +443,8 @@ function PrayerTimesPage({ openAccuracy }: { openAccuracy: () => void }) {
           options={[{ value: 'auto', label: tr('common.automaticWith', { name: s.profile.asr === 'hanafi' ? tr('settings.hanafi') : tr('settings.shafii') }) }, { value: 'standard', label: tr('settings.shafiiStandard') }, { value: 'hanafi', label: tr('settings.hanafi') }]}
           onChange={(v) => store.update((x) => { x.asrOverride = v === 'auto' ? null : (v as 'standard' | 'hanafi') })} />
         {s.method.id === 'jakim' && place && (
-          <SelectItem label={tr('settings.jakimZone')} value={p.jakimZoneOverride ?? 'auto'}
-            options={[{ value: 'auto', label: tr('common.automaticWith', { name: nearestJakimZone(place.coordinates) }) }, ...JAKIM_ZONES.map((z) => ({ value: z.id, label: `${z.id} · ${z.areas}` }))]}
+          <SelectItem label={tr('settings.jakimZone')} value={p.jakimZoneOverride ? jakimPin(jakimPinZone(p.jakimZoneOverride, place.coordinates)) : 'auto'}
+            options={[{ value: 'auto', label: tr('common.automaticWith', { name: jakimZoneInYear(nearestJakimZone(place.coordinates), s.civil(s.now()).year) }) }, ...JAKIM_ZONES.map((z) => ({ value: jakimPin(z.id), label: `${z.id} · ${z.areas}` }))]}
             onChange={(v) => store.update((x) => { x.jakimZoneOverride = v === 'auto' ? null : v })} />
         )}
       </Group>

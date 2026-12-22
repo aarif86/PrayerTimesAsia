@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} lewat seminit</string>
     <string name="nudge_line" formatted="false">{name} {n} minit, ditetapkan oleh anda</string>
     <string name="nudge_reset" formatted="false">Pulihkan semua seperti dikira</string>
-    <string name="source_selangor2027" formatted="false">Selangor bertukar kepada sembilan jadual daerah pada 1 Januari 2027. JAKIM belum menerbitkan kod zon baharu, jadi buat masa ini waktu ini mengikut zon lama dan mungkin berbeza beberapa minit daripada masjid anda. Kami akan mengemas kini aplikasi apabila JAKIM menerbitkannya. Sentiasa ikut masjid dan pihak berkuasa agama setempat anda.</string>
     <string name="travel_sourceTitle" formatted="false">Anda berada di luar {country}</string>
     <string name="travel_sourceBody" formatted="false">Anda memilih {method} dalam Tetapan, jadi waktu anda masih mengikut {country}. Di sini waktu dikira dengan formulanya, bukan dibaca daripada jadual yang diterbitkan. Ikut tempat anda berada, atau kekalkan jika itu yang anda maksudkan.</string>
     <string name="travel_sourceFollow" formatted="false">Ikut tempat saya berada</string>

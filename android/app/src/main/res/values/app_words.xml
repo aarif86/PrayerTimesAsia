@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} one minute later</string>
     <string name="nudge_line" formatted="false">{name} {n} min, set by you</string>
     <string name="nudge_reset" formatted="false">Put all back as calculated</string>
-    <string name="source_selangor2027" formatted="false">Selangor changes to nine district timetables on 1 January 2027. JAKIM has not published the new zone codes yet, so for now these times follow the old zone and can differ from your masjid by a few minutes. We will update the app when JAKIM publishes them. Always follow your masjid and your local religious authority.</string>
     <string name="travel_sourceTitle" formatted="false">You are away from {country}</string>
     <string name="travel_sourceBody" formatted="false">You chose {method} in Settings, so your times still follow {country}. Here they are worked out with its formula, not read from a published timetable. Follow where you are instead, or keep it if that is what you meant.</string>
     <string name="travel_sourceFollow" formatted="false">Follow where I am</string>

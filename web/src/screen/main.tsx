@@ -186,13 +186,13 @@ function Screen({ config, now, onEdit }: { config: ScreenConfig; now: number; on
 
   // The official table: this year's, and next year's from December. Retried every 6 hours while missing.
   useEffect(() => {
-    const source = officialSourceForScreen(config)
-    if (!source || !config.place) return
+    if (!officialSourceForScreen(config) || !config.place) return
     const tz = config.place.tz
     const fetchTables = () => {
       const z = zoned(Date.now(), tz)
       for (const y of z.month === 12 ? [z.year, z.year + 1] : [z.year]) {
-        ensureTable(source, y, tz).then((changed) => { if (changed) setTables((n) => n + 1) })
+        const source = officialSourceForScreen(config, y)
+        if (source) ensureTable(source, y, tz).then((changed) => { if (changed) setTables((n) => n + 1) })
       }
     }
     fetchTables()

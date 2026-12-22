@@ -14,6 +14,11 @@ https://github.com/ruqqq/prayertimes-database). Zones follow KHEU's own note:
 BRN01 Brunei-Muara and Temburong as printed, BRN02 Tutong one minute later,
 BRN03 Belait three minutes later.
 
+A year ruqqq hasn't added yet (2027 in December 2026) is read from
+ragibkl/simplesolat-data (MIT, https://github.com/ragibkl/simplesolat-data),
+which reads the same Taqwim. On the 51 days both had when this was added, every
+time was the same.
+
 If a year can't be read, or fails the checks, the file already on the feeds
 branch is carried over, so one bad week never takes Brunei's times away.
 """
@@ -24,8 +29,11 @@ import sys
 import urllib.request
 
 SOURCE = 'https://raw.githubusercontent.com/ruqqq/prayertimes-database/master/data/BN/{zone}/{year}.json'
+BACKUP = 'https://raw.githubusercontent.com/ragibkl/simplesolat-data/main/data/prayer-times/BN/{zone}/{year}-{month:02d}.json'
 PUBLISHED = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/{name}.json'
 UA = {'User-Agent': 'PrayerTimesAsia-feeds/1.0 (+https://prayertimes.asia)'}
+VIA = 'ruqqq/prayertimes-database (GPL 3.0)'
+BACKUP_VIA = 'ragibkl/simplesolat-data (MIT)'
 ZONES = ['BRN01', 'BRN02', 'BRN03']
 PRAYERS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']
 BRUNEI = dt.timezone(dt.timedelta(hours=8))
@@ -34,6 +42,17 @@ BRUNEI = dt.timezone(dt.timedelta(hours=8))
 def get_json(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return json.loads(r.read().decode('utf-8'))
+
+
+def backup_year(zone, year):
+    """simplesolat-data's monthly files, turned into the shape parse() reads and checks."""
+    rows = []
+    for month in range(1, 13):
+        for r in get_json(BACKUP.format(zone=zone, year=year, month=month)):
+            y, m, d = (int(x) for x in r['date'].split('-'))
+            times = [f"{r['date']}T{r[k]}:00+08:00" for k in ('fajr', 'syuruk', 'dhuhr', 'asr', 'maghrib', 'isha')]
+            rows.append(dict(year=y, month=m, date=d, times=times))
+    return rows
 
 
 def parse(data, year):
@@ -64,18 +83,22 @@ def main():
     this_year = dt.date.today().year
     for zone in ZONES:
         name = f'bn-{zone.lower()}'
-        times = {}
+        times, used = {}, []
         for year in (this_year, this_year + 1):
-            try:
-                got = parse(get_json(SOURCE.format(zone=zone, year=year)), year)
-            except Exception as e:  # noqa: BLE001
-                print(f'{name} {year}: not available ({type(e).__name__})')
-                continue
-            if len(got) < 300:
-                print(f'{name} {year}: only {len(got)} good days, skipped')
-                continue
-            print(f'{name} {year}: {len(got)} days')
-            times.update(got)
+            for via, read in ((VIA, lambda: get_json(SOURCE.format(zone=zone, year=year))),
+                              (BACKUP_VIA, lambda: backup_year(zone, year))):
+                try:
+                    got = parse(read(), year)
+                except Exception as e:  # noqa: BLE001
+                    print(f'{name} {year}: not available from {via} ({type(e).__name__})')
+                    continue
+                if len(got) < 300:
+                    print(f'{name} {year}: only {len(got)} good days from {via}, skipped')
+                    continue
+                print(f'{name} {year}: {len(got)} days from {via}')
+                times.update(got)
+                used.append(via)
+                break
         try:
             old = get_json(PUBLISHED.format(name=name))
         except Exception:  # noqa: BLE001
@@ -91,7 +114,7 @@ def main():
             print(f'{name}: keeping the published file')
         doc = dict(source="Ministry of Religious Affairs, Brunei (Taqwim)",
                    authority='Ministry of Religious Affairs, Brunei',
-                   via='ruqqq/prayertimes-database (GPL 3.0)', zone=zone,
+                   via=', '.join(dict.fromkeys(used)) or (old or {}).get('via', VIA), zone=zone,
                    generated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),
                    times=merged)
         with open(os.path.join(out, f'{name}.json'), 'w', encoding='utf-8') as f:

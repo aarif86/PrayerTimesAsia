@@ -42,11 +42,29 @@ final class OfficialTimetablesTests: XCTestCase {
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 5.9804, longitude: 116.0735)), "SBH07") // Kota Kinabalu
     }
 
+    /// Selangor has nine district zones from 1 January 2027, and SGR01 to SGR03 are reused for three of them.
+    func testSelangorZonesByYear() {
+        func zone(_ lat: Double, _ lng: Double, _ year: Int, pin: String? = nil) -> OfficialTimetables.Source? {
+            let p = Place(name: "T", countryCode: "MY", countryName: "Malaysia", timeZoneID: "Asia/Kuala_Lumpur",
+                          coordinates: Coordinates(latitude: lat, longitude: lng))
+            return OfficialTimetables.source(for: p, method: .jakim, zoneOverride: pin, year: year)
+        }
+        XCTAssertEqual(zone(3.0733, 101.5185, 2026), .jakim(zone: "SGR01")) // Shah Alam
+        XCTAssertEqual(zone(3.0733, 101.5185, 2027), .jakim(zone: "SGR03"))
+        XCTAssertEqual(zone(3.7667, 100.9833, 2026), .jakim(zone: "SGR02")) // Sabak
+        XCTAssertEqual(zone(3.7667, 100.9833, 2027), .jakim(zone: "SGR06"))
+        XCTAssertEqual(zone(3.139, 101.6869, 2027), .jakim(zone: "WLY01")) // Kuala Lumpur
+        // An old pin keeps its meaning; a pick from the new list is that district.
+        XCTAssertEqual(zone(3.7667, 100.9833, 2027, pin: "SGR02"), .jakim(zone: "SGR06"))
+        XCTAssertEqual(zone(3.0733, 101.5185, 2027, pin: "SGR02-2027"), .jakim(zone: "SGR02"))
+        XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 4.5975, longitude: 101.0901)), "PRK02") // Ipoh
+    }
+
     func testSourceOnlyForTheAuthoritysOwnMethod() {
         let kl = Place(name: "KL", countryCode: "MY", countryName: "Malaysia", timeZoneID: "Asia/Kuala_Lumpur",
                        coordinates: Coordinates(latitude: 3.1478, longitude: 101.6953))
         XCTAssertEqual(OfficialTimetables.source(for: kl, method: .jakim, zoneOverride: nil), .jakim(zone: "WLY01"))
-        XCTAssertEqual(OfficialTimetables.source(for: kl, method: .jakim, zoneOverride: "SGR01"), .jakim(zone: "SGR01"))
+        XCTAssertEqual(OfficialTimetables.source(for: kl, method: .jakim, zoneOverride: "SGR01", year: 2026), .jakim(zone: "SGR01"))
         XCTAssertNil(OfficialTimetables.source(for: kl, method: .mwl, zoneOverride: nil))
         let sg = Place(name: "SG", countryCode: "SG", countryName: "Singapore", timeZoneID: "Asia/Singapore",
                        coordinates: Coordinates(latitude: 1.35, longitude: 103.82))
