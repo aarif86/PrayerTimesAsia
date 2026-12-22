@@ -235,7 +235,7 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
   const alternates = OBLIGATORY.filter((p) => day.alternate[p] != null)
   const jamaah = OBLIGATORY.filter((p) => day.jamaah[p] != null)
   // Only when today's times really are the authority's table, not a masjid's.
-  const official = s.officialSource
+  const official = s.officialSourceIn(day.year)
   const page = day.grade === 'A' && official && day.officialSource === sourceLabel(official) ? officialPage(official) : null
   const opens = page && (page.zone
     ? tr('source.officialOpensZone', { site: page.site, zone: page.zone })
@@ -265,7 +265,6 @@ export function SanadSheet({ day }: { day: PrayerDay }) {
               ? tr('source.noTableDetail', { authority: missingTableAuthority(day)! })
               : tr('source.gradeName', { grade: day.grade, name: gradeTitle(day.grade) })}</div>
             <div class="footnote secondary" style={{ marginTop: '4px' }}>{tr('settings.followAuthority')}</div>
-            {s.selangorNotice(day.times.dhuhr) && <div class="footnote" style={{ marginTop: '8px', fontWeight: 600 }}>{tr('source.selangor2027')}</div>}
           </div>
         </div>
         {link && (
@@ -581,7 +580,7 @@ const CREDITS: [string, string, string | null][] = [
   ['FIANZ - New Zealand', 'Prayer timetables for 20 cities from the Federation of Islamic Associations of New Zealand. The app uses the city nearest to you.', 'https://fianz.com/prayer-times/'],
   ['Grande Mosquée de Paris - France', "The mosque's own method, checked against its published Paris timetable, is the default in France.", 'https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris'],
   ['Muslim Judicial Council - South Africa', "South African times match the Council's published Cape Town times.", 'https://mjc.org.za/salaah-times/'],
-  ['JAKIM zone boundaries', 'District-to-zone mapping from mptwaktusolat/malaysia.geojson; one reference point per district is used.', 'https://github.com/mptwaktusolat/malaysia.geojson'],
+  ['JAKIM zone boundaries', 'District-to-zone mapping from mptwaktusolat/malaysia.geojson, checked with ragibkl/simplesolat-data; the nearest district or town point is used.', 'https://github.com/mptwaktusolat/malaysia.geojson'],
   ['Calculation', 'In-browser solar calculation after praytimes.org; method presets as published by MUIS, JAKIM, Kemenag, the Muslim World League, Karachi, Umm al-Qura, Diyanet and others.', 'https://praytimes.org/wiki/Calculation_Methods'],
   ['Maps and places', 'Map data © OpenStreetMap contributors (ODbL), tiles © CARTO, masjid lists built weekly from OpenStreetMap with the Overpass API, place search through Nominatim.', 'https://www.openstreetmap.org/copyright'],
   ['Prayer rooms', 'The musolla database on GitHub (LGPL 3.0), started by the KalamApps and PrayerTime.SG teams and kept by volunteers, for prayer rooms in malls, schools and sports centres. Our copy and fixes are shared back in the open.', 'https://github.com/aarif86/musolla-database'],

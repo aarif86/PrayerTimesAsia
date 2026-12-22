@@ -312,8 +312,7 @@ function AlertsPrompt() {
   )
 }
 
-/** Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app. */
-type TodayNote = 'season' | 'sourceAway' | 'selangor' | 'longDays' | 'rajab'
+type TodayNote = 'season' | 'sourceAway' | 'longDays' | 'rajab'
 
 /** The notes that can sit above the times, most pressing first. In Ramadan the fasting card leads. */
 function todayNotes(now: number): TodayNote[] {
@@ -321,7 +320,6 @@ function todayNotes(now: number): TodayNote[] {
   const notes: TodayNote[] = []
   if (phase === 'ramadan') notes.push('season')
   if (store.sourceAwayNote()) notes.push('sourceAway')
-  if (store.selangorNotice(now) && !store.prefs.sourceAwayClosed.includes('selangor2027')) notes.push('selangor')
   if (store.longDaysNote(now)) notes.push('longDays')
   if (store.rajabNote(now)) notes.push('rajab')
   if (phase !== 'none' && phase !== 'ramadan') notes.push('season')
@@ -331,7 +329,6 @@ function todayNotes(now: number): TodayNote[] {
 function TodayNoteView({ note, now }: { note: TodayNote; now: number }) {
   if (note === 'season') return <SeasonCard now={now} />
   if (note === 'sourceAway') return <SourceAwayNote />
-  if (note === 'selangor') return <SelangorNote now={now} />
   if (note === 'longDays') return <LongDaysNote now={now} />
   return <RajabNote now={now} />
 }
@@ -354,19 +351,6 @@ function TodayNotes({ now }: { now: number }) {
       )}
       {open && notes.slice(1).map((n) => <TodayNoteView key={n} note={n} now={now} />)}
     </>
-  )
-}
-
-function SelangorNote({ now }: { now: number }) {
-  if (!store.selangorNotice(now) || store.prefs.sourceAwayClosed.includes('selangor2027')) return null
-  return (
-    <div class="glass card arrival long-days" role="note">
-      <div class="row" style={{ alignItems: 'flex-start', gap: '12px' }}>
-        <MapPin size={26} class="accent" style={{ flex: 'none', marginTop: '2px' }} />
-        <div style={{ flex: 1 }}><div class="subhead" style={{ opacity: 0.85 }}>{tr('source.selangor2027')}</div></div>
-        <button aria-label={tr('common.dismiss')} onClick={() => store.closeSourceAwayNote('selangor2027')} style={{ padding: '6px' }}><X size={16} strokeWidth={3} /></button>
-      </div>
-    </div>
   )
 }
 

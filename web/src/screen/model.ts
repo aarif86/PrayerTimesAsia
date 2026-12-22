@@ -68,10 +68,11 @@ export function asPlace(p: ScreenPlace): Place {
   }
 }
 
-export function officialSourceForScreen(c: ScreenConfig): OfficialSource | null {
+/** The official table for a day in `year` (this year if left out). Selangor's zone codes change on 1 January 2027. */
+export function officialSourceForScreen(c: ScreenConfig, year?: number): OfficialSource | null {
   if (!c.place) return null
   const profile = profileFor(c.place.cc) ?? FALLBACK_PROFILE
-  return officialSourceFor(asPlace(c.place), profileMethod(profile), c.zone)
+  return officialSourceFor(asPlace(c.place), profileMethod(profile), c.zone, year ?? zoned(clock(), c.place.tz).year)
 }
 
 function nextCivil(y: number, m: number, d: number): [number, number, number] {
@@ -90,7 +91,7 @@ export function screenDay(ms: number, c: ScreenConfig, lookup: RowLookup): Scree
   const coords = { latitude: place.lat, longitude: place.lng }
   const day = computeFor(ms, place.tz, coords, method, profile.asr, c.hijriAdj)
   let source = `Calculated · ${method.shortName}`
-  const official = officialSourceFor(asPlace(place), method, c.zone)
+  const official = officialSourceFor(asPlace(place), method, c.zone, day.year)
   const row = official ? lookup(official, day.year, day.month, day.day) : null
   if (official && row && row.fajr && row.dhuhr && row.asr && row.maghrib && row.isha) {
     for (const p of PRAYERS) {

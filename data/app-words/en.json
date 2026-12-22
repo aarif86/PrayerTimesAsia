@@ -1308,7 +1308,6 @@
   "nudge.later": "{name} one minute later",
   "nudge.line": "{name} {n} min, set by you",
   "nudge.reset": "Put all back as calculated",
-  "source.selangor2027": "Selangor changes to nine district timetables on 1 January 2027. JAKIM has not published the new zone codes yet, so for now these times follow the old zone and can differ from your masjid by a few minutes. We will update the app when JAKIM publishes them. Always follow your masjid and your local religious authority.",
   "travel.sourceTitle": "You are away from {country}",
   "travel.sourceBody": "You chose {method} in Settings, so your times still follow {country}. Here they are worked out with its formula, not read from a published timetable. Follow where you are instead, or keep it if that is what you meant.",
   "travel.sourceFollow": "Follow where I am",

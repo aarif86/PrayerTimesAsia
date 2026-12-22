@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} bir dakika geç</string>
     <string name="nudge_line" formatted="false">{name} {n} dk, sizin ayarınız</string>
     <string name="nudge_reset" formatted="false">Hepsini hesaplandığı gibi geri al</string>
-    <string name="source_selangor2027" formatted="false">Selangor 1 Ocak 2027\'de dokuz ilçe takvimine geçiyor. JAKIM yeni bölge kodlarını henüz yayımlamadı, bu yüzden şimdilik bu vakitler eski bölgeyi izler ve mescidinizden birkaç dakika farklı olabilir. JAKIM yayımladığında uygulamayı güncelleyeceğiz. Her zaman mescidinizi ve yerel dini kurumunuzu izleyin.</string>
     <string name="travel_sourceTitle" formatted="false">{country} dışındasınız</string>
     <string name="travel_sourceBody" formatted="false">Ayarlarda {method} seçtiniz, bu yüzden vakitleriniz hâlâ {country} izliyor. Burada yayımlanmış bir takvimden okunmaz, formülüyle hesaplanır. Bunun yerine bulunduğunuz yeri izleyin ya da istediğiniz buysa böyle bırakın.</string>
     <string name="travel_sourceFollow" formatted="false">Bulunduğum yeri izle</string>

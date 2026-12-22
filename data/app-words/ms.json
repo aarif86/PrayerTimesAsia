@@ -1308,7 +1308,6 @@
   "nudge.later": "{name} lewat seminit",
   "nudge.line": "{name} {n} minit, ditetapkan oleh anda",
   "nudge.reset": "Pulihkan semua seperti dikira",
-  "source.selangor2027": "Selangor bertukar kepada sembilan jadual daerah pada 1 Januari 2027. JAKIM belum menerbitkan kod zon baharu, jadi buat masa ini waktu ini mengikut zon lama dan mungkin berbeza beberapa minit daripada masjid anda. Kami akan mengemas kini aplikasi apabila JAKIM menerbitkannya. Sentiasa ikut masjid dan pihak berkuasa agama setempat anda.",
   "travel.sourceTitle": "Anda berada di luar {country}",
   "travel.sourceBody": "Anda memilih {method} dalam Tetapan, jadi waktu anda masih mengikut {country}. Di sini waktu dikira dengan formulanya, bukan dibaca daripada jadual yang diterbitkan. Ikut tempat anda berada, atau kekalkan jika itu yang anda maksudkan.",
   "travel.sourceFollow": "Ikut tempat saya berada",

@@ -263,7 +263,7 @@ export function sanitize(raw: unknown): ScreenConfig {
       district: typeof p.district === 'string' ? p.district.slice(0, 80) : null,
     }
   }
-  if (typeof r.zone === 'string' && /^[A-Z]{3}\d{2}$/.test(r.zone)) out.zone = r.zone
+  if (typeof r.zone === 'string' && /^[A-Z]{3}\d{2}(-2027)?$/.test(r.zone)) out.zone = r.zone
   if (NAMING.includes(r.names as NamingStyle)) out.names = r.names as NamingStyle
   out.arabic = r.arabic === true
   if (r.lang === 'en' || r.lang === 'ms' || r.lang === 'id') out.lang = r.lang

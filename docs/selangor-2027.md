@@ -1,40 +1,51 @@
 # Selangor 2027: nine district timetables
 
-Checked 29 Nov 2026 (Singapore time). Plain summary first, steps after.
+Updated 22 Dec 2026 (Singapore time). Plain summary first, details after.
 
-## What is changing
+## What changes
 
-From 1 January 2027, Selangor stops using three zones (SGR01, SGR02, SGR03) and uses nine district timetables, one each for Gombak, Hulu Langat, Hulu Selangor, Klang, Kuala Langat, Kuala Selangor, Petaling, Sabak Bernam and Sepang. The Selangor Mufti Department (Balai Cerap Selangor) announced it on 10 Nov 2026 after the Sultan's consent on 17 Nov 2025. The new way uses several reference points per district, which narrows the gap inside a zone from 4 to 6 minutes down to about 1.3 to 2.7 minutes.
+From 1 January 2027, Selangor has nine district timetables instead of three zones. JAKIM e-Solat now has them as SGR01 to SGR09. **Three codes are reused:** SGR01, SGR02 and SGR03 are single districts from 1 January, and were larger zones until 31 December 2026.
 
-Sources read: Media Selangor (10 Nov 2026), takbir.my guide, Harian Metro, Newswav.
+| Code | From 1 January 2027 | Until 31 December 2026 the district used |
+|------|---------------------|------------------------------------------|
+| SGR01 | Hulu Selangor | SGR01 |
+| SGR02 | Gombak | SGR01 |
+| SGR03 | Petaling | SGR01 |
+| SGR04 | Hulu Langat | SGR01 |
+| SGR05 | Sepang | SGR01 |
+| SGR06 | Sabak Bernam | SGR02 |
+| SGR07 | Kuala Selangor | SGR02 |
+| SGR08 | Klang | SGR03 |
+| SGR09 | Kuala Langat | SGR03 |
 
-## What our apps do today
+## An app without this change
 
-- Malaysia times come from JAKIM e-Solat by zone code. The app picks the nearest zone from one reference point per district (tools/jakim_reference_points.json, generated into web, iPhone and Android).
-- Selangor is SGR01 (Gombak, Hulu Langat, Hulu Selangor, Petaling, Sepang), SGR02 (Kuala Selangor, Sabak Bernam) and SGR03 (Klang, Kuala Langat).
-- If e-Solat has no table, the app falls back to its own calendar feed, then to its own calculation, and says "Calculated" or "Formula" on the source line. It never shows a blank.
+It keeps asking for the old code and gets another district's times from 1 January, with no error. Compared over all of 2027:
 
-## What we found
+- Sabak Bernam: 1 to 4 minutes too early, every prayer, every day.
+- Kuala Selangor: 1 to 2 minutes too early.
+- Klang and Kuala Langat: up to 2 minutes too early.
+- Gombak and Petaling: up to 1 minute early or 2 minutes late.
+- Hulu Langat and Sepang: up to 1 minute early or 3 minutes late.
+- Hulu Selangor: right.
 
-- e-Solat has NOT published new codes. SGR04 to SGR09 return "NO_RECORD". Nobody has announced which codes JAKIM will use, or whether SGR01 to SGR03 are reused.
-- So we cannot wire the nine zones in today. Doing it by guessing codes could show wrong times that look official.
-- Risk on 1 Jan 2027: if e-Solat keeps SGR01 to SGR03 as they are, our times stay the same as before but no longer match the district timetables masjids use (up to a few minutes). If e-Solat reuses a code for a different district, times could be wrong without any warning.
+Released apps also show a card from 1 January telling people in Selangor to follow their masjid.
 
-## What this change does
+## How the apps handle it
 
-- Adds a plain notice for people in Selangor's old zones from 1 Jan 2027 (a card on the Prayer screen and a line on the source sheet). It says the nine district change has started, the times follow the old zone for now, and to follow the masjid.
-- Adds `tools/check_selangor_2027.py`: one command that shows whether e-Solat returns data for SGR01 to SGR09.
+- `tools/jakim_reference_points.json` holds the nine new codes. `jakimZoneInYear` (web), `jakimZone(_:in:)` (iPhone) and `Official.jakimZoneInYear` (Android) turn a code into the one e-Solat uses for a day's year. So 31 December uses the old zone and 1 January the district, and saved tables stay under e-Solat's own code and year.
+- A zone someone pinned before this change (plain SGR01 to SGR03) keeps its meaning: from 2027 it is the district of that old zone nearest to them. A pick from the new list is saved as `SGR02-2027`.
+- The feeds workflow builds one calendar per code. A calendar someone already subscribed to by code (my-sgr01 to my-sgr03) becomes that code's new district on 1 January, because the code itself did.
+- Run `python3 tools/check_selangor_2027.py` to ask e-Solat again.
 
-## Steps when JAKIM publishes the new codes
+## How it was checked (22 Dec 2026)
 
-1. Run `python3 tools/check_selangor_2027.py`. Move on only when the new codes return days for 2027.
-2. In tools/jakim_reference_points.json, change the zone code for each Selangor district to its new code (district names are already one row each). Keep the Federal Territories (WLY01, WLY02) as they are.
-3. Run `python3 tools/gen_jakim_zones.py` (writes the iPhone file). The web copy (web/src/core/jakimZones.ts) and the Android copy (JakimZones.kt) are made from the iPhone file, so bring them in line with it. The Settings zone list reads the same files.
-4. Delete the Selangor notice: `selangorNotice` in web/src/services/store.ts, `SelangorNote` in web/src/ui/Today.tsx, and the `source.selangor2027` line in data/app-words.
-5. Check the feeds branch builds my-sgr04 to my-sgr09 (the feeds workflow builds one file per JAKIM zone).
-6. Check the zone nearest Rawang, KLIA, Shah Alam, Klang and Sabak Bernam against the Mufti's own 2027 takwim (muftiselangor.gov.my).
+- e-Solat's 2027 tables for SGR01, SGR02 and SGR03, as read by our own feeds workflow on 21 December, equal the Selangor Mufti Department's PDFs for Hulu Selangor, Gombak and Petaling on the days compared (1 to 10 January and 8 to 14 February).
+- SGR04 to SGR09 were read from [simplesolat-data](https://github.com/ragibkl/simplesolat-data), which reads e-Solat. All of them except SGR06 equal the Mufti Department's PDFs on the days compared in January and February. Sabak Bernam's PDF would not open, so SGR06 was not compared.
+- e-Solat's own zone list on its website still showed only SGR01 to SGR03.
 
-## Still needs a person
+Sources: muftiselangor.gov.my (Takwim Solat 2027), e-solat.gov.my, Media Selangor (10 Nov 2026).
 
-- Ask the Selangor Mufti Department or JAKIM which codes e-Solat will use and when (salam@ can send this).
-- Real-phone check on 1 Jan 2027 in Rawang, Shah Alam and Klang.
+## Other zones corrected at the same time
+
+e-Solat's list puts Ipoh and Batu Gajah in PRK02, Teluk Intan in PRK05, Bagan Serai and Parit Buntar in PRK06, Rompin in PHG07, and Genting Highlands and Bukit Fraser in PHG06. The apps had them in other zones, up to 3 minutes early in Ipoh. `tools/jakim_town_points.json` adds town points so places near a zone's edge find the right one. The nearest point is still a guess close to a border; a district map would be exact.

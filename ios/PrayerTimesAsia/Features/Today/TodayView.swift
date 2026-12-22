@@ -1582,7 +1582,7 @@ private struct TodayNotes: View {
 
 /// The notes that can sit above the times, most pressing first.
 private enum TodayNote: Hashable {
-    case moon, rajab, sourceAway, selangor, longDays, season, jumuah, qadr
+    case moon, rajab, sourceAway, longDays, season, jumuah, qadr
 
     @MainActor static func showing(_ model: AppModel, now: Date) -> [TodayNote] {
         var notes: [TodayNote] = []
@@ -1593,7 +1593,6 @@ private enum TodayNote: Hashable {
         // In Ramadan the fasting card comes before every other note.
         if phase == .ramadan { notes.append(.season) }
         if model.sourceAwayNote() != nil { notes.append(.sourceAway) }
-        if model.selangorNotice(now), !model.selangorNoteClosed { notes.append(.selangor) }
         if model.longDaysNote(now) != nil { notes.append(.longDays) }
         if phase != .none, phase != .ramadan { notes.append(.season) }
         // Little surprises: a quiet line on Fridays, and on the odd nights of the last ten of Ramadan.
@@ -1625,7 +1624,6 @@ private struct TodayNoteView: View {
         case .moon: MoonInviteCard(now: now)
         case .rajab: RajabNote(now: now)
         case .sourceAway: SourceAwayNote()
-        case .selangor: SelangorNote(now: now)
         case .longDays: LongDaysNote(now: now)
         case .season: SeasonCard(now: now)
         case .jumuah: quiet(W("today.jumuahLine"))
@@ -1777,32 +1775,6 @@ private struct SourceAwayNote: View {
                     }
                     Spacer(minLength: 0)
                     Button { withAnimation(.snappy) { model.closeSourceAwayNote(n.key) } } label: {
-                        Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(W("common.dismiss"))
-                }
-            }
-        }
-    }
-}
-
-/// Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app.
-private struct SelangorNote: View {
-    @Environment(AppModel.self) private var model
-    let now: Date
-
-    var body: some View {
-        if model.selangorNotice(now), !model.selangorNoteClosed {
-            GlassCard {
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "mappin.circle.fill").font(.title2).foregroundStyle(Theme.accent).accessibilityHidden(true)
-                    Text(W("source.selangor2027"))
-                        .font(.subheadline)
-                        .opacity(0.85)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
-                    Button { withAnimation(.snappy) { model.closeSourceAwayNote("selangor2027") } } label: {
                         Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

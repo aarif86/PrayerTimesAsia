@@ -1308,7 +1308,6 @@
   "nudge.later": "{name} une minute plus tard",
   "nudge.line": "{name} {n} min, réglé par vous",
   "nudge.reset": "Tout remettre comme calculé",
-  "source.selangor2027": "Le Selangor passe à neuf calendriers de district le 1er janvier 2027. JAKIM n'a pas encore publié les nouveaux codes de zone, donc pour l'instant ces horaires suivent l'ancienne zone et peuvent différer de votre mosquée de quelques minutes. Nous mettrons l'app à jour quand JAKIM les publiera. Suivez toujours votre mosquée et votre autorité religieuse locale.",
   "travel.sourceTitle": "Vous êtes loin de {country}",
   "travel.sourceBody": "Vous avez choisi {method} dans les réglages, donc vos horaires suivent toujours {country}. Ici, ils sont calculés avec sa formule, pas lus dans un calendrier publié. Suivez plutôt l'endroit où vous êtes, ou gardez-le si c'est voulu.",
   "travel.sourceFollow": "Suivre l'endroit où je suis",

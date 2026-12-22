@@ -34,6 +34,11 @@ timetables belong to their authorities and are credited in each app's Credits sc
 Brunei's timetable (Ministry of Religious Affairs, Brunei) is read by the weekly feeds
 workflow from [ruqqq/prayertimes-database](https://github.com/ruqqq/prayertimes-database),
 which is under the GNU GPL 3.0, and published on the `feeds` branch with that source named.
+A year it doesn't have yet is read from [ragibkl/simplesolat-data](https://github.com/ragibkl/simplesolat-data) (MIT).
+
+JAKIM's zones by town were checked against [ragibkl/simplesolat-data](https://github.com/ragibkl/simplesolat-data)
+(MIT licence, district map from OpenStreetMap contributors under the ODbL), by the maker of simplesolat, who also
+told us about JAKIM's Selangor zones for 2027.
 
 ## The name and logo
 

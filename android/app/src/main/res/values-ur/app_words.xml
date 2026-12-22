@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} ایک منٹ بعد</string>
     <string name="nudge_line" formatted="false">{name} {n} منٹ، آپ نے رکھا</string>
     <string name="nudge_reset" formatted="false">سب کچھ واپس حساب کے مطابق کریں</string>
-    <string name="source_selangor2027" formatted="false">سلانگور 1 جنوری 2027 سے نو ضلعی ٹائم ٹیبلز پر جا رہا ہے۔ JAKIM نے نئے زون کوڈ ابھی شائع نہیں کیے، اس لیے فی الحال یہ اوقات پرانے زون کے مطابق ہیں اور آپ کی مسجد سے چند منٹ مختلف ہو سکتے ہیں۔ JAKIM کے شائع کرنے پر ہم ایپ اپ ڈیٹ کریں گے۔ ہمیشہ اپنی مسجد اور مقامی مذہبی ادارے کی پیروی کریں۔</string>
     <string name="travel_sourceTitle" formatted="false">آپ {country} سے دور ہیں</string>
     <string name="travel_sourceBody" formatted="false">آپ نے سیٹنگز میں {method} چنا، اس لیے آپ کے اوقات ابھی بھی {country} کے مطابق ہیں۔ یہاں یہ اس کے فارمولے سے نکالے جاتے ہیں، شائع شدہ ٹائم ٹیبل سے نہیں۔ اس کے بجائے جہاں آپ ہیں اس کی پیروی کریں، یا اگر یہی مقصد تھا تو رہنے دیں۔</string>
     <string name="travel_sourceFollow" formatted="false">جہاں میں ہوں اس کی پیروی کریں</string>
