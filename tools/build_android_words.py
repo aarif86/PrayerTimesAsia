@@ -49,7 +49,7 @@ def xml(lang: str) -> str:
 
 
 CORE = ROOT / "android/core/src/main/kotlin/com/prayertimesasia/core/NotifyWordsData.kt"
-NOTIFY = [k for k in words["en"] if k.startswith(("notify.", "phone.notify."))]
+NOTIFY = [k for k in words["en"] if k.startswith(("notify.", "phone.notify.", "haram.alert"))]
 
 
 def kt_escape(s: str) -> str:
