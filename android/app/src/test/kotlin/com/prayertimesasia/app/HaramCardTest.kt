@@ -1,9 +1,10 @@
 package com.prayertimesasia.app
 
 import android.content.Context
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -19,7 +20,6 @@ import com.prayertimesasia.app.data.Directories
 import com.prayertimesasia.app.data.OfficialRepository
 import com.prayertimesasia.app.ui.PrayerTimesRoot
 import com.prayertimesasia.app.ui.SkyTheme
-import com.prayertimesasia.app.ui.theme.LivingSkyBackground
 import com.prayertimesasia.app.ui.today.JanazahGuideContent
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.Prayer
@@ -68,7 +68,12 @@ class HaramCardTest {
     private fun guide(name: String, a: Appearance, open: Boolean) {
         val s = state(demo(at(5, 40), a))
         compose.setContent {
-            SkyTheme(s) { Box(Modifier.fillMaxSize()) { LivingSkyBackground(s.skyNow); JanazahGuideContent(open) } }
+            SkyTheme(s) {
+                // The bottom sheet's own colours (AppSheet).
+                val dark = a == Appearance.DARK
+                Surface(Modifier.fillMaxSize(), color = if (dark) Color(0xFF15182E) else Color(0xFFF5F5F9),
+                    contentColor = if (dark) Color.White else Color(0xFF111114)) { JanazahGuideContent(open) }
+            }
         }
         compose.waitForIdle()
         if (open) compose.onNodeWithText("Group").performScrollTo()

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -185,7 +186,7 @@ private fun Timeline(r: com.prayertimesasia.core.Resolver, prayer: Prayer, azan:
         tr(R.string.haram_nodeAzanName) to r.formatted(azan), tr(R.string.haram_nodeJamaahName) to range,
         tr(R.string.haram_nodeJanazah) to tr(R.string.haram_nodeJanazahNote),
     )
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(14.dp)) {
             val w = maxWidth
             Box(Modifier.align(Alignment.CenterStart).fillMaxWidth().height(6.dp).background(InkSoft.copy(alpha = 0.16f), CircleShape))
@@ -226,12 +227,12 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
             }
         }
         Text(tr(if (more) R.string.janazah_less else R.string.janazah_more), style = Txt.bodySemibold, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().minTouch().clip(RoundedCornerShape(14.dp)).background(Gold.copy(alpha = 0.22f)).clickable { more = !more }.padding(vertical = 12.dp))
+            modifier = Modifier.fillMaxWidth().minTouch().clip(RoundedCornerShape(14.dp)).background(Gold.copy(alpha = 0.22f)).clickable { more = !more }.padding(vertical = 12.dp).wrapContentHeight())
         if (more) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman).forEach { (g, label) ->
                     Text(tr(label), Modifier.weight(1f).minTouch().clip(RoundedCornerShape(12.dp))
-                        .background(if (who == g) Gold.copy(alpha = 0.35f) else Gold.copy(alpha = 0.1f)).clickable { who = g }.padding(vertical = 10.dp),
+                        .background(if (who == g) Gold.copy(alpha = 0.35f) else Gold.copy(alpha = 0.1f)).clickable { who = g }.padding(vertical = 10.dp).wrapContentHeight(),
                         textAlign = TextAlign.Center, style = Txt.subheadlineSemibold)
                 }
             }
