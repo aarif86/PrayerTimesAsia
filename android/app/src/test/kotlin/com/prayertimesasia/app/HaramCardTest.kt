@@ -22,6 +22,8 @@ import com.prayertimesasia.app.ui.PrayerTimesRoot
 import com.prayertimesasia.app.ui.SkyTheme
 import com.prayertimesasia.app.ui.today.JanazahGuideContent
 import com.prayertimesasia.core.Appearance
+import com.prayertimesasia.core.Coordinates
+import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.Resolver
 import com.prayertimesasia.core.TodayStyle
@@ -58,11 +60,15 @@ class HaramCardTest {
             localeOverride = Locale("en", "AU")).also { Demo.seed(it, d) }
     }
 
-    private fun shoot(name: String, d: DemoConfig) {
+    private val madinah = Place(id = "demo-madinah", name = "Madinah", countryCode = "SA", countryName = "Saudi Arabia",
+        timeZoneId = "Asia/Riyadh", coordinates = Coordinates(24.46727, 39.61098))
+
+    private fun shoot(name: String, d: DemoConfig, place: Place? = null, title: String = "Masjidil Haram Jamaah") {
         val s = state(d)
+        if (place != null) s.update { it.copy(manualPlace = place) }
         compose.setContent { PrayerTimesRoot(s) }
         compose.waitForIdle()
-        compose.onNodeWithText("Masjidil Haram Jamaah").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(title).performScrollTo().assertIsDisplayed()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-$name.png")
     }
 
@@ -89,6 +95,8 @@ class HaramCardTest {
     @Test fun waiting_simple() = shoot("waiting-simple-light", demo(at(12, 22), Appearance.LIGHT, TodayStyle.SIMPLE))
     @Test fun waiting_sunpath() = shoot("waiting-sunpath-dark", demo(at(5, 36), Appearance.DARK, TodayStyle.SUN_PATH))
     @Test fun waiting_gold() = shoot("waiting-gold-dark", demo(at(5, 36), Appearance.DARK, TodayStyle.GOLD))
+    @Test fun madinah_light() = shoot("madinah-light", demo(at(17, 42), Appearance.LIGHT), madinah, "Masjid Nabawi Jamaah")
+    @Test fun madinah_dark() = shoot("madinah-dark", demo(at(17, 42), Appearance.DARK), madinah, "Masjid Nabawi Jamaah")
     @Test fun guide_short_light() = guide("guide-short-light", Appearance.LIGHT, false)
     @Test fun guide_full_dark() = guide("guide-full-dark", Appearance.DARK, true)
     @Test fun guide_full_light() = guide("guide-full-light", Appearance.LIGHT, true)
