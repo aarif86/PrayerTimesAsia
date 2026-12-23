@@ -207,52 +207,54 @@ private fun Timeline(r: com.prayertimesasia.core.Resolver, prayer: Prayer, azan:
 
 /** How to pray Janazah: short steps first, "Show more" gives Arabic, rumi and the meaning. Group is the usual case, so it comes first. */
 @Composable
-private fun JanazahGuideSheet(onDismiss: () -> Unit) {
-    var more by rememberSaveable { mutableStateOf(false) }
+private fun JanazahGuideSheet(onDismiss: () -> Unit) = AppSheet(onDismiss) { JanazahGuideContent() }
+
+/** The page itself, without the sheet, so the screenshot tests can draw it. */
+@Composable
+internal fun JanazahGuideContent(startOpen: Boolean = false) {
+    var more by rememberSaveable { mutableStateOf(startOpen) }
     var who by rememberSaveable { mutableStateOf(JanazahText.Gender.GROUP) }
-    AppSheet(onDismiss) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(tr(R.string.janazah_title), style = Txt.title3)
-            Text(tr(R.string.janazah_intro), style = Txt.subheadline, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
-            val short = listOf(R.string.janazah_s1t to R.string.janazah_s1n, R.string.janazah_s2t to R.string.janazah_s2n, R.string.janazah_s3t to R.string.janazah_s3n,
-                R.string.janazah_s4t to R.string.janazah_s4n, R.string.janazah_s5t to R.string.janazah_s5n)
-            short.forEachIndexed { i, (t, n) ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Badge("${i + 1}")
-                    Column { Text(tr(t), style = Txt.bodySemibold); Text(tr(n), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary) }
-                }
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(tr(R.string.janazah_title), style = Txt.title3)
+        Text(tr(R.string.janazah_intro), style = Txt.subheadline, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+        val short = listOf(R.string.janazah_s1t to R.string.janazah_s1n, R.string.janazah_s2t to R.string.janazah_s2n, R.string.janazah_s3t to R.string.janazah_s3n,
+            R.string.janazah_s4t to R.string.janazah_s4n, R.string.janazah_s5t to R.string.janazah_s5n)
+        short.forEachIndexed { i, (t, n) ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Badge("${i + 1}")
+                Column { Text(tr(t), style = Txt.bodySemibold); Text(tr(n), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary) }
             }
-            Text(tr(if (more) R.string.janazah_less else R.string.janazah_more), style = Txt.bodySemibold, textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().minTouch().clip(RoundedCornerShape(14.dp)).background(Gold.copy(alpha = 0.22f)).clickable { more = !more }.padding(vertical = 12.dp))
-            if (more) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman).forEach { (g, label) ->
-                        Text(tr(label), Modifier.weight(1f).minTouch().clip(RoundedCornerShape(12.dp))
-                            .background(if (who == g) Gold.copy(alpha = 0.35f) else Gold.copy(alpha = 0.1f)).clickable { who = g }.padding(vertical = 10.dp),
-                            textAlign = TextAlign.Center, style = Txt.subheadlineSemibold)
-                    }
-                }
-                val steps = listOf(
-                    Triple(R.string.janazah_s1t, JanazahText.FATIHAH, R.string.janazah_m1), Triple(R.string.janazah_s2t, JanazahText.SELAWAT, R.string.janazah_m2),
-                    Triple(R.string.janazah_s3t, JanazahText.deceased(who), R.string.janazah_m3), Triple(R.string.janazah_s4t, JanazahText.all(who), R.string.janazah_m4),
-                    Triple(R.string.janazah_s5t, JanazahText.SALAM, R.string.janazah_m5),
-                    Triple(R.string.janazah_alt, JanazahText.ALT, R.string.janazah_altm),
-                )
-                steps.forEachIndexed { i, (t, line, m) ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Badge(if (i == 5) "+" else "${i + 1}")
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(tr(t), style = Txt.footnoteSemibold, color = com.prayertimesasia.app.ui.theme.Palette.goldText)
-                            Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
-                            Text(line.ru, style = Txt.bodySemibold)
-                            Text(tr(m), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
-                        }
-                    }
-                }
-                Text(tr(R.string.janazah_source), style = Txt.caption, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
-            }
-            Spacer(Modifier.height(24.dp))
         }
+        Text(tr(if (more) R.string.janazah_less else R.string.janazah_more), style = Txt.bodySemibold, textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().minTouch().clip(RoundedCornerShape(14.dp)).background(Gold.copy(alpha = 0.22f)).clickable { more = !more }.padding(vertical = 12.dp))
+        if (more) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman).forEach { (g, label) ->
+                    Text(tr(label), Modifier.weight(1f).minTouch().clip(RoundedCornerShape(12.dp))
+                        .background(if (who == g) Gold.copy(alpha = 0.35f) else Gold.copy(alpha = 0.1f)).clickable { who = g }.padding(vertical = 10.dp),
+                        textAlign = TextAlign.Center, style = Txt.subheadlineSemibold)
+                }
+            }
+            val steps = listOf(
+                Triple(R.string.janazah_s1t, JanazahText.FATIHAH, R.string.janazah_m1), Triple(R.string.janazah_s2t, JanazahText.SELAWAT, R.string.janazah_m2),
+                Triple(R.string.janazah_s3t, JanazahText.deceased(who), R.string.janazah_m3), Triple(R.string.janazah_s4t, JanazahText.all(who), R.string.janazah_m4),
+                Triple(R.string.janazah_s5t, JanazahText.SALAM, R.string.janazah_m5),
+                Triple(R.string.janazah_alt, JanazahText.ALT, R.string.janazah_altm),
+            )
+            steps.forEachIndexed { i, (t, line, m) ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Badge(if (i == 5) "+" else "${i + 1}")
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(tr(t), style = Txt.footnoteSemibold, color = com.prayertimesasia.app.ui.theme.Palette.goldText)
+                        Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
+                        Text(line.ru, style = Txt.bodySemibold)
+                        Text(tr(m), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+                    }
+                }
+            }
+            Text(tr(R.string.janazah_source), style = Txt.caption, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+        }
+        Spacer(Modifier.height(24.dp))
     }
 }
 
