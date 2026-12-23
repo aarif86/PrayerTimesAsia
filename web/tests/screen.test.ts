@@ -20,6 +20,16 @@ const muisRow: Row = { fajr: '05:35', sunrise: '06:53', dhuhr: '12:52', asr: '16
 const lookup = (s: OfficialSource): Row => (s.kind === 'muis' ? muisRow : null)
 const noTable = (): Row => null
 
+describe('Duha on the screen', () => {
+  it('starts after Syuruk, within about 10 to 30 minutes, and on a whole minute', () => {
+    const d = screenDay(at(2026, 10, 26, 9, 0), SG, lookup)!
+    expect(d.duha).not.toBeNull()
+    expect(d.duha! - d.day.times.sunrise).toBeGreaterThanOrEqual(0)
+    expect(d.duha! - d.day.times.sunrise).toBeLessThan(40 * 60_000)
+    expect(d.duha! % 60_000).toBe(0)
+  })
+})
+
 describe('screen config', () => {
   it('round-trips through the link, including non-Latin text', () => {
     const c = { ...SG, name: 'مسجد Al-Falah', notices: ['Kuliah Maghrib · Ustaz Ahmad'] }

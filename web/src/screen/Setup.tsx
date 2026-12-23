@@ -36,6 +36,7 @@ const LAYOUT_CHOICES: { id: ScreenLayout; label: string; hint: string }[] = [
   { id: 'big', label: 'Big notice, time below', hint: 'Notices in big letters, with the clock and times below.' },
   { id: 'port', label: 'Portrait with slides', hint: 'For a TV turned on its side: times on top, slides below.' },
   { id: 'portT', label: 'Portrait, times only', hint: 'For a TV turned on its side: tall, easy times.' },
+  { id: 'haram', label: 'Portrait, English and Arabic', hint: 'For a TV turned on its side: big clock, both dates, each prayer in English and Arabic, Sunrise and Duha, and the time to the next azan.' },
 ]
 
 const TONE_LABEL: Record<SlideTone, string> = { navy: 'Navy', gold: 'Gold', green: 'Green', light: 'Light' }
@@ -48,7 +49,7 @@ const SITE = `${BASE}../`
 function LayoutThumb({ layout }: { layout: ScreenLayout }) {
   return (
     <span class={`lt lt-${layout}${PORTRAIT_LAYOUTS.includes(layout) ? ' lt-portrait' : ''}`} aria-hidden="true">
-      <i class="c" /><i class="t" />{layout !== 'full' && layout !== 'portT' && <i class="s" />}{LAYOUTS_WITH_NOTICE_BAR.includes(layout) && layout !== 'full' && <i class="n" />}
+      <i class="c" /><i class="t" />{layout !== 'full' && layout !== 'portT' && layout !== 'haram' && <i class="s" />}{LAYOUTS_WITH_NOTICE_BAR.includes(layout) && layout !== 'full' && <i class="n" />}
     </span>
   )
 }
