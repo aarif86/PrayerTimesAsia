@@ -470,6 +470,10 @@ data class Preferences(
     val showOpening: Boolean = true,
     /** Small quiet touches (a line when the qibla is found, a warm word when the Fajr alert is set). Off means none. */
     val littleSurprises: Boolean = true,
+    /** Masjidil Haram and Masjid Nabawi only: the jamaah card, and its two alerts. All on by default. */
+    val haramCard: Boolean = true,
+    val haramFirstCallAlert: Boolean = true,
+    val haramSoonAlert: Boolean = true,
     /**
      * The quick guide (swipe cards) was seen or skipped; Settings > Help opens it again.
      * Null until set; anything not true shows it once. A new key (the old one was "guideSeen"),

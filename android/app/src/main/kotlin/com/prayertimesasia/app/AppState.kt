@@ -657,7 +657,7 @@ class AppState(
     fun toggleTarawih(key: String) = update { p -> p.copy(tarawihLog = if (key in p.tarawihLog) p.tarawihLog - key else p.tarawihLog + key) }
     fun toggleJuz(key: String) = update { p -> p.copy(quranLog = if (key in p.quranLog) p.quranLog - key else p.quranLog + key) }
 
-    /** A Ramadan alert switch: asks for notification permission when turned on. */
+    /** A Ramadan or Haram alert switch: asks for notification permission when turned on. */
     fun setRamadanAlert(on: Boolean, apply: (Preferences, Boolean) -> Preferences) {
         if (!on) { update { apply(it, false) }; return }
         scope.launch {

@@ -54,6 +54,10 @@ internal object NotifyWordsData {
             "notify.travShortenJoin" to "Traveller, you may shorten to 2 rakaat and join with {name}.",
             "notify.travShorten" to "Traveller, you may shorten to 2 rakaat.",
             "notify.travAsrJoined" to "If you joined it with {name}, you are done.",
+            "haram.alertFirstTitle" to "Tahajjud time",
+            "haram.alertFirstBody" to "The early call may be heard now. {name} azan is at {time}.",
+            "haram.alertSoonTitle" to "Jamaah soon",
+            "haram.alertSoonBody" to "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
@@ -105,6 +109,10 @@ internal object NotifyWordsData {
             "notify.travShortenJoin" to "Musafir, anda boleh qasar kepada 2 rakaat dan jamak dengan {name}.",
             "notify.travShorten" to "Musafir, anda boleh qasar kepada 2 rakaat.",
             "notify.travAsrJoined" to "Jika anda sudah menjamakkannya dengan {name}, anda sudah selesai.",
+            "haram.alertFirstTitle" to "Waktu tahajud",
+            "haram.alertFirstBody" to "Seruan awal mungkin kedengaran sekarang. Azan {name} pada {time}.",
+            "haram.alertSoonTitle" to "Jemaah tidak lama lagi",
+            "haram.alertSoonBody" to "Jemaah {name} biasanya bermula kira-kira {from} hingga {to}. Masa untuk berjalan ke saf anda.",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
@@ -156,6 +164,10 @@ internal object NotifyWordsData {
             "notify.travShortenJoin" to "Musafir, Anda boleh mengqasar menjadi 2 rakaat dan menjamak dengan {name}.",
             "notify.travShorten" to "Musafir, Anda boleh mengqasar menjadi 2 rakaat.",
             "notify.travAsrJoined" to "Jika Anda sudah menjamaknya dengan {name}, Anda sudah selesai.",
+            "haram.alertFirstTitle" to "Waktu tahajud",
+            "haram.alertFirstBody" to "Seruan awal mungkin terdengar sekarang. Azan {name} pada {time}.",
+            "haram.alertSoonTitle" to "Jamaah sebentar lagi",
+            "haram.alertSoonBody" to "Jamaah {name} biasanya dimulai sekitar {from} sampai {to}. Saatnya berjalan ke saf Anda.",
         ),
     )
 }

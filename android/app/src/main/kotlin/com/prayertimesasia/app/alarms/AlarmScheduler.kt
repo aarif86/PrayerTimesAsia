@@ -105,6 +105,29 @@ object AlarmScheduler {
                     j.second, r.formatted(j.at), j.where)
                 out += Alert("$key-jumuah", title, body, at, Kind.JUMUAH, silent = r.isSilent(at, Prayer.DHUHR))
             }
+            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own
+            // switch and works with the prayer alerts off, as on iPhone.
+            if (!quiet && com.prayertimesasia.core.HaramJamaah.site(place.coordinates) != null) {
+                for (prayer in listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)) {
+                    val azan = day.time(prayer)
+                    val name = r.prayerName(prayer, azan)
+                    val id = "$key-${prayer.raw}"
+                    if (prayer == Prayer.FAJR && p.haramFirstCallAlert) {
+                        val at = azan.minusSeconds(50 * 60L)
+                        out += Alert("$id-haramfirst", NotifyWords.line(r.appLang, "haram.alertFirstTitle"),
+                            NotifyWords.line(r.appLang, "haram.alertFirstBody", "name" to name, "time" to r.formatted(azan)),
+                            at, Kind.EARLY, silent = r.isSilent(at, prayer))
+                    }
+                    val gap = com.prayertimesasia.core.HaramJamaah.gap(prayer)
+                    if (p.haramSoonAlert && gap != null && !(prayer == Prayer.DHUHR && r.isFriday(azan))) {
+                        val at = azan.plusSeconds(maxOf(gap.low - 5, 2) * 60L)
+                        out += Alert("$id-haramsoon", NotifyWords.line(r.appLang, "haram.alertSoonTitle"),
+                            NotifyWords.line(r.appLang, "haram.alertSoonBody", "name" to name,
+                                "from" to r.formatted(azan.plusSeconds(gap.low * 60L)), "to" to r.formatted(azan.plusSeconds(gap.high * 60L))),
+                            at, Kind.EARLY, silent = r.isSilent(at, prayer))
+                    }
+                }
+            }
             val atHome = p.reminderMinutesBefore
             val away = AwayReminder.isAway(p.home, p.homeConfirmed, place)
             val anyEarly = atHome > 0 || (away && p.awayReminder && p.awayMinutes.values.any { it > 0 })
