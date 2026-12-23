@@ -105,8 +105,9 @@ object AlarmScheduler {
                     j.second, r.formatted(j.at), j.where)
                 out += Alert("$key-jumuah", title, body, at, Kind.JUMUAH, silent = r.isSilent(at, Prayer.DHUHR))
             }
-            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own switch.
-            if (!quiet && p.notificationsEnabled && com.prayertimesasia.core.HaramJamaah.site(place.coordinates) != null) {
+            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own
+            // switch and works with the prayer alerts off, as on iPhone.
+            if (!quiet && com.prayertimesasia.core.HaramJamaah.site(place.coordinates) != null) {
                 for (prayer in listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)) {
                     val azan = day.time(prayer)
                     val name = r.prayerName(prayer, azan)

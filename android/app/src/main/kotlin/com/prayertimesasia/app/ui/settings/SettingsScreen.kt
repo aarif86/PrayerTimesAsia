@@ -562,8 +562,8 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
     if (r.activePlace?.let { com.prayertimesasia.core.HaramJamaah.site(it.coordinates) } != null) {
         Section(tr(R.string.haram_setGroup), tr(R.string.haram_setFoot)) {
             SwitchRow(tr(R.string.haram_setCard), p.haramCard, tr(R.string.haram_setCardNote)) { on -> state.update { it.copy(haramCard = on) } }
-            SwitchRow(tr(R.string.haram_setFirst), p.haramFirstCallAlert, tr(R.string.haram_setFirstNote)) { on -> state.update { it.copy(haramFirstCallAlert = on) } }
-            SwitchRow(tr(R.string.haram_setSoon), p.haramSoonAlert, tr(R.string.haram_setSoonNote)) { on -> state.update { it.copy(haramSoonAlert = on) } }
+            SwitchRow(tr(R.string.haram_setFirst), p.haramFirstCallAlert, tr(R.string.haram_setFirstNote)) { on -> state.setRamadanAlert(on) { q, v -> q.copy(haramFirstCallAlert = v) } }
+            SwitchRow(tr(R.string.haram_setSoon), p.haramSoonAlert, tr(R.string.haram_setSoonNote)) { on -> state.setRamadanAlert(on) { q, v -> q.copy(haramSoonAlert = v) } }
         }
     }
     Section(tr(R.string.settings_groupSource), "${r.sourceShort} ${tr(R.string.settings_followAuthority)}") {
