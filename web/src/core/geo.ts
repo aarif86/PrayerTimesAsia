@@ -45,9 +45,15 @@ export const HARAM_CLOSE_KM = 0.4
 /** Out to here the arrow still shows, with a note that it is less exact. */
 export const HARAM_NEAR_KM = 2
 
-/** How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass. */
-export function qiblaZone(km: number): 'haram' | 'near' | 'far' {
-  return km < HARAM_CLOSE_KM ? 'haram' : km < HARAM_NEAR_KM ? 'near' : 'far'
+/**
+ * How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass.
+ * `picked` means the place was chosen by hand: "Makkah" in the city list is the Kaaba itself, so it says
+ * nothing about where the person stands. A fix rougher than the Haram ring cannot say they are inside it.
+ */
+export function qiblaZone(km: number, picked = false, accuracyMetres = 0): 'haram' | 'picked' | 'near' | 'far' {
+  if (km >= HARAM_NEAR_KM) return 'far'
+  if (picked) return 'picked'
+  return km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000 ? 'haram' : 'near'
 }
 
 /** Metres to show for a short distance, in steps of 10 (never 0). */

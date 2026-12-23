@@ -39,13 +39,18 @@ object Geo {
     /** Out to here the arrow still shows, with a note that it is less exact. */
     const val HARAM_NEAR_KM = 2.0
 
-    enum class QiblaZone { HARAM, NEAR, FAR }
+    enum class QiblaZone { HARAM, PICKED, NEAR, FAR }
 
-    /** How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass. */
-    fun qiblaZone(km: Double): QiblaZone = when {
-        km < HARAM_CLOSE_KM -> QiblaZone.HARAM
-        km < HARAM_NEAR_KM -> QiblaZone.NEAR
-        else -> QiblaZone.FAR
+    /**
+     * How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass.
+     * [picked] means the place was chosen by hand: "Makkah" in the city list is the Kaaba itself, so it says
+     * nothing about where the person stands. A fix rougher than the Haram ring cannot say they are inside it.
+     */
+    fun qiblaZone(km: Double, picked: Boolean = false, accuracyMetres: Double = 0.0): QiblaZone = when {
+        km >= HARAM_NEAR_KM -> QiblaZone.FAR
+        picked -> QiblaZone.PICKED
+        km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000 -> QiblaZone.HARAM
+        else -> QiblaZone.NEAR
     }
 
     /** Metres to show for a short distance, in steps of 10 (never 0). */

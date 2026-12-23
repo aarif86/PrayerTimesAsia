@@ -96,7 +96,20 @@ private fun QiblaContent(state: AppState, place: Place) {
     val view = LocalView.current
     val look = LocalLook.current
     val compass = remember { hasCompass(context) }
-    val bearing = Geo.qiblaBearing(place.coordinates)
+    // Inside the Haram the dial is hidden unless the person asks for it.
+    var showDial by remember { mutableStateOf(false) }
+    // The newest fix when location is on. The saved place only changes after 2 km, which is fine for
+    // prayer times but not for a direction this close to the Kaaba.
+    val fix = if (state.prefs.useGPS && state.sideEffects) state.liveSpot else null
+    val spot = fix?.first ?: place.coordinates
+    val picked = state.sideEffects && !(state.prefs.useGPS && state.gpsPlace != null)
+    val rawKm = Geo.distanceKm(spot, Geo.kaaba)
+    val zone = Geo.qiblaZone(rawKm, picked, fix?.second ?: 0.0)
+    val inHaram = zone == Geo.QiblaZone.HARAM && !showDial
+    // No arrow on screen, so nothing lines up and the phone does not tap.
+    val noArrow = inHaram || zone == Geo.QiblaZone.PICKED
+    LaunchedEffect(Unit) { if (Geo.distanceKm(place.coordinates, Geo.kaaba) < 20) state.refreshLocation() }
+    val bearing = Geo.qiblaBearing(spot)
     val fixedHeading = state.demoHeading
     val live by rememberHeading(place.coordinates, enabled = !state.demoAligned && fixedHeading == null)
     val heading: Double? = when {
@@ -104,10 +117,8 @@ private fun QiblaContent(state: AppState, place: Place) {
         fixedHeading != null -> fixedHeading
         else -> live?.degrees
     }
-    val delta = heading?.let { Geo.angleDelta(bearing, it) }
+    val delta = if (noArrow) null else heading?.let { Geo.angleDelta(bearing, it) }
     var aligned by remember { mutableStateOf(state.demoAligned) }
-    // Inside the Haram the dial is hidden unless the person asks for it.
-    var showDial by remember { mutableStateOf(false) }
     aligned = state.demoAligned || nextAligned(aligned, delta)
     // Heading accumulated without wrapping, so crossing north turns the dial a few degrees, not the long way round.
     val acc = remember { HeadingSum() }
@@ -138,9 +149,6 @@ private fun QiblaContent(state: AppState, place: Place) {
         delta > 0 -> tr(R.string.qibla_turnRightAbout, "deg" to step)
         else -> tr(R.string.qibla_turnLeftAbout, "deg" to step)
     }
-    val rawKm = Geo.distanceKm(place.coordinates, Geo.kaaba)
-    val zone = Geo.qiblaZone(rawKm)
-    val inHaram = zone == Geo.QiblaZone.HARAM && !showDial
     val km = NumberFormat.getIntegerInstance(Locale.US).format(rawKm.roundToInt())
     val statQibla = "${bearing.roundToInt()}° ${Geo.compassPoint(bearing)}"
     val statFacing = heading?.let { "${Astro.fix(it, 360.0).roundToInt() % 360}°" } ?: "…"
@@ -178,21 +186,26 @@ private fun QiblaContent(state: AppState, place: Place) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when {
+            zone == Geo.QiblaZone.PICKED -> {
+                // Picked by hand this close to the Kaaba: the app cannot know the direction until it knows where you are.
+                Title()
+                NoArrowCard(tr(R.string.welcome_useLocation), { state.useGPS() }) {
+                    Text(tr(R.string.qibla_pickedTitle), style = lookText(22.sp, FontWeight.Bold), color = look.c.tx, textAlign = TextAlign.Center)
+                    Text(tr(R.string.qibla_pickedNote, "place" to place.name), style = lookText(15.sp), color = look.c.tx2, textAlign = TextAlign.Center)
+                    if (state.prefs.useGPS && !state.location.hasPermission) {
+                        Text(tr(R.string.qibla_pickedBlocked), style = lookText(15.sp, FontWeight.SemiBold), color = look.c.tx, textAlign = TextAlign.Center)
+                    }
+                }
+            }
             inHaram -> {
                 // No arrow here: face the Kaaba you can see.
-                val side = Modifier.padding(horizontal = if (look.bands) 24.dp else 0.dp)
                 Title()
-                Column(Modifier.fillMaxWidth().padding(top = 18.dp).then(side).lookCard(look).padding(horizontal = 18.dp, vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF111111)).clearAndSetSemantics { }, contentAlignment = Alignment.TopCenter) {
-                        Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(9.dp).background(Color(0xFFC9A24A)))
-                    }
+                NoArrowCard(tr(R.string.qibla_haramShow), { showDial = true }) {
                     Text(tr(R.string.qibla_haramTitle), style = lookText(22.sp, FontWeight.Bold), color = look.c.tx, textAlign = TextAlign.Center)
                     Text(tr(R.string.qibla_haramFace), style = lookText(19.sp, FontWeight.SemiBold), color = look.c.accentText, textAlign = TextAlign.Center)
                     Text(tr(R.string.qibla_haramNote), style = lookText(15.sp), color = look.c.tx2, textAlign = TextAlign.Center)
                     Text(tr(R.string.qibla_veryClose).uppercase(), style = lookText(12.sp, FontWeight.Medium).copy(letterSpacing = 0.9.sp), color = look.c.tx2)
                 }
-                LookButton(tr(R.string.qibla_haramShow), null, Modifier.padding(top = 12.dp).then(side)) { showDial = true }
             }
             look.bands -> {
                 Box(Modifier.fillMaxWidth().heightIn(min = 80.dp).background(BandColors[0]).padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {
@@ -259,7 +272,7 @@ private fun QiblaContent(state: AppState, place: Place) {
             LookButton(tr(R.string.qibla_haramHide), null, Modifier.padding(top = 12.dp).padding(horizontal = if (look.bands) 24.dp else 0.dp)) { showDial = false }
         }
         // Little surprise: once the qibla is found, one quiet line fades in (off with the Settings switch).
-        val lockShown = aligned && !inHaram && state.prefs.littleSurprises
+        val lockShown = aligned && !noArrow && state.prefs.littleSurprises
         val lockAlpha by animateFloatAsState(if (lockShown) 1f else 0f, tween(1200), label = "lock")
         if (lockShown) {
             Text(tr(R.string.qibla_lockedLine), style = lookText(15.sp), color = look.c.accentText, textAlign = TextAlign.Center,
@@ -269,7 +282,7 @@ private fun QiblaContent(state: AppState, place: Place) {
         val side = Modifier.padding(horizontal = if (look.bands) 24.dp else 0.dp)
         KaabaAskCard(state, Modifier.padding(top = 16.dp).then(side))
         KaabaEntry(state, Modifier.padding(top = 22.dp).then(side))
-        if (!inHaram) {
+        if (!noArrow) {
             Steps(compass || state.demoAligned || fixedHeading != null, live, sunPath = look.sunPath, bearing = bearing,
                 modifier = Modifier.padding(top = 22.dp).padding(horizontal = if (look.bands) 24.dp else 0.dp))
         }
@@ -279,6 +292,21 @@ private fun QiblaContent(state: AppState, place: Place) {
 
 /** The heading added up without wrapping (the web keeps this in a ref, not in state). */
 private class HeadingSum { var heading = 0.0; var last: Double? = null }
+
+/** The Kaaba, a few lines and one button, in place of the dial. */
+@Composable
+private fun NoArrowCard(button: String, onClick: () -> Unit, lines: @Composable ColumnScope.() -> Unit) {
+    val look = LocalLook.current
+    val side = Modifier.padding(horizontal = if (look.bands) 24.dp else 0.dp)
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp).then(side).lookCard(look).padding(horizontal = 18.dp, vertical = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF111111)).clearAndSetSemantics { }, contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(9.dp).background(Color(0xFFC9A24A)))
+        }
+        lines()
+    }
+    LookButton(button, null, Modifier.padding(top = 12.dp).then(side), onClick = onClick)
+}
 
 /** How to use it, step by step, plus a calibration note only when needed. */
 @Composable

@@ -1144,6 +1144,9 @@
     <string name="qibla_nearNote" formatted="false">Di dekat Masjidil Haram, lokasi dan kompas ponsel kurang tepat. Anggap panah sebagai petunjuk saja dan carilah Kakbah.</string>
     <string name="qibla_veryClose" formatted="false">Sangat dekat</string>
     <string name="qibla_metres" formatted="false">{n} m</string>
+    <string name="qibla_pickedTitle" formatted="false">Nyalakan lokasi untuk arah yang tepat</string>
+    <string name="qibla_pickedNote" formatted="false">Anda memilih {place} sebagai tempat Anda, jadi aplikasi tidak tahu posisi Anda yang sebenarnya. Sedekat ini dengan Kakbah, lokasi asli Anda diperlukan untuk menunjukkan arah yang benar.</string>
+    <string name="qibla_pickedBlocked" formatted="false">Lokasi dimatikan untuk aplikasi ini. Nyalakan di pengaturan, lalu kembali ke sini.</string>
     <string name="alerts_fajrSet" formatted="false">Pengingat {name} sudah diatur. Selamat beristirahat.</string>
     <string name="today_jumuahLine" formatted="false">Hari ini hari Jumat. Berangkatlah lebih awal jika bisa.</string>
     <string name="today_qadrLine" formatted="false">Salah satu malam ganjil. Carilah Lailatul Qadar.</string>

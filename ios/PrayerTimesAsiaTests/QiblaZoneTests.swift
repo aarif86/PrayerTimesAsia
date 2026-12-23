@@ -11,6 +11,17 @@ final class QiblaZoneTests: XCTestCase {
         XCTAssertEqual(Geo.qiblaZone(km: 2), .far)
     }
 
+    func testPickedPlaceIsNeverTheHaram() {
+        XCTAssertEqual(Geo.qiblaZone(km: 0, picked: true), .picked)
+        XCTAssertEqual(Geo.qiblaZone(km: 1.9, picked: true), .picked)
+        XCTAssertEqual(Geo.qiblaZone(km: 2, picked: true), .far)
+    }
+
+    func testRoughFixIsNotInsideTheHaram() {
+        XCTAssertEqual(Geo.qiblaZone(km: 0.1, accuracyMetres: 65), .haram)
+        XCTAssertEqual(Geo.qiblaZone(km: 0.1, accuracyMetres: 1500), .near)
+    }
+
     func testMetresNeverZero() {
         XCTAssertEqual(Geo.nearMetres(km: 0), 10)
         XCTAssertEqual(Geo.nearMetres(km: 0.123), 120)

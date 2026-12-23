@@ -13,6 +13,17 @@ class QiblaZoneTest {
         assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.0))
     }
 
+    @Test fun pickedPlaceIsNeverTheHaram() {
+        assertEquals(Geo.QiblaZone.PICKED, Geo.qiblaZone(0.0, picked = true))
+        assertEquals(Geo.QiblaZone.PICKED, Geo.qiblaZone(1.9, picked = true))
+        assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.0, picked = true))
+    }
+
+    @Test fun roughFixIsNotInsideTheHaram() {
+        assertEquals(Geo.QiblaZone.HARAM, Geo.qiblaZone(0.1, accuracyMetres = 65.0))
+        assertEquals(Geo.QiblaZone.NEAR, Geo.qiblaZone(0.1, accuracyMetres = 1500.0))
+    }
+
     @Test fun metresNeverZero() {
         assertEquals(10, Geo.nearMetres(0.0))
         assertEquals(120, Geo.nearMetres(0.123))

@@ -106,6 +106,10 @@ class AppState(
     var fajrSetCount by mutableStateOf(0)
         private set
 
+    /** The newest fix, also when it is too close to the last one to change the place. For the Qibla near the Kaaba. In memory only. */
+    var liveSpot by mutableStateOf<Pair<com.prayertimesasia.core.Coordinates, Double>?>(null)
+        private set
+
     /** Showing the last known place while the phone checks where it is now. */
     val isCheckingLocation: Boolean
         get() = prefs.useGPS && location.hasPermission && !hasFreshFix && gpsPlace != null
@@ -303,6 +307,8 @@ class AppState(
 
     fun onLocation(location: Location) {
         hasFreshFix = true
+        liveSpot = com.prayertimesasia.core.Coordinates(location.latitude, location.longitude) to
+            (if (location.hasAccuracy()) location.accuracy.toDouble() else 0.0)
         // Show times at once with an offline guess (the phone's time zone gives the
         // country) when we've moved, then refine with the geocoder's town name.
         val guess = this.location.offlinePlace(location)

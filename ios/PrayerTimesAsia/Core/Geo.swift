@@ -31,11 +31,15 @@ enum Geo {
     /// Out to here the arrow still shows, with a note that it is less exact.
     static let haramNearKm = 2.0
 
-    enum QiblaZone { case haram, near, far }
+    enum QiblaZone { case haram, picked, near, far }
 
     /// How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass.
-    static func qiblaZone(km: Double) -> QiblaZone {
-        km < haramCloseKm ? .haram : km < haramNearKm ? .near : .far
+    /// `picked` means the place was chosen by hand: "Makkah" in the city list is the Kaaba itself, so it says
+    /// nothing about where the person stands. A fix rougher than the Haram ring cannot say they are inside it.
+    static func qiblaZone(km: Double, picked: Bool = false, accuracyMetres: Double = 0) -> QiblaZone {
+        if km >= haramNearKm { return .far }
+        if picked { return .picked }
+        return km < haramCloseKm && accuracyMetres <= haramCloseKm * 1000 ? .haram : .near
     }
 
     /// Metres to show for a short distance, in steps of 10 (never 0).
