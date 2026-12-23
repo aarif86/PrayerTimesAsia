@@ -3,6 +3,7 @@ package com.prayertimesasia.core
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -32,6 +33,23 @@ object Geo {
         val h = sin(dp / 2) * sin(dp / 2) + cos(p1) * cos(p2) * sin(dl / 2) * sin(dl / 2)
         return 2 * EARTH_RADIUS_KM * asin(min(1.0, sqrt(h)))
     }
+
+    /** Inside this many km of the Kaaba a phone cannot point at it: location and compass errors are as big as the distance. */
+    const val HARAM_CLOSE_KM = 0.4
+    /** Out to here the arrow still shows, with a note that it is less exact. */
+    const val HARAM_NEAR_KM = 2.0
+
+    enum class QiblaZone { HARAM, NEAR, FAR }
+
+    /** How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass. */
+    fun qiblaZone(km: Double): QiblaZone = when {
+        km < HARAM_CLOSE_KM -> QiblaZone.HARAM
+        km < HARAM_NEAR_KM -> QiblaZone.NEAR
+        else -> QiblaZone.FAR
+    }
+
+    /** Metres to show for a short distance, in steps of 10 (never 0). */
+    fun nearMetres(km: Double): Int = max(10, Math.round(km * 100).toInt() * 10)
 
     private val points = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
         "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")

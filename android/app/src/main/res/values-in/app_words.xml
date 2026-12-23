@@ -1136,6 +1136,14 @@
     <string name="settings_surprises" formatted="false">Kejutan kecil</string>
     <string name="settings_surprisesSub" formatted="false">Beberapa sentuhan halus.</string>
     <string name="qibla_lockedLine" formatted="false">Anda menghadap arah yang sama dengan umat Islam di seluruh dunia.</string>
+    <string name="qibla_haramTitle" formatted="false">Anda berada di Masjidil Haram</string>
+    <string name="qibla_haramFace" formatted="false">Hadap langsung ke Kakbah</string>
+    <string name="qibla_haramNote" formatted="false">Di dalam Masjidil Haram, salatlah menghadap Kakbah yang Anda lihat. Kompas ponsel tidak tepat pada jarak sedekat ini, jadi kami tidak menampilkan panah di sini.</string>
+    <string name="qibla_haramShow" formatted="false">Tampilkan kompas tetap</string>
+    <string name="qibla_haramHide" formatted="false">Sembunyikan kompas</string>
+    <string name="qibla_nearNote" formatted="false">Di dekat Masjidil Haram, lokasi dan kompas ponsel kurang tepat. Anggap panah sebagai petunjuk saja dan carilah Kakbah.</string>
+    <string name="qibla_veryClose" formatted="false">Sangat dekat</string>
+    <string name="qibla_metres" formatted="false">{n} m</string>
     <string name="alerts_fajrSet" formatted="false">Pengingat {name} sudah diatur. Selamat beristirahat.</string>
     <string name="today_jumuahLine" formatted="false">Hari ini hari Jumat. Berangkatlah lebih awal jika bisa.</string>
     <string name="today_qadrLine" formatted="false">Salah satu malam ganjil. Carilah Lailatul Qadar.</string>
