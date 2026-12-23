@@ -37,6 +37,7 @@ import { SunnahLine, sunnahShown } from './Sunnah'
 import { blessedNote, tr } from '../core/appWords'
 import { jumuahStart } from '../services/notifications'
 import { KaabaAskCard } from './KaabaJourney'
+import { HaramJamaahCard } from './HaramJamaah'
 
 type Moment = { prayer: Prayer; time: number } | null
 
@@ -338,9 +339,12 @@ function TodayNotes({ now }: { now: number }) {
   useStore()
   const [open, setOpen] = useState(false)
   const notes = todayNotes(now)
-  if (notes.length === 0) return null
+  // Only inside the two Harams, and only around the azan (core/haramJamaah.ts).
+  const haram = <HaramJamaahCard now={now} />
+  if (notes.length === 0) return haram
   return (
     <>
+      {haram}
       <TodayNoteView note={notes[0]} now={now} />
       {notes.length > 1 && (
         <button class="about-times" aria-expanded={open} onClick={() => setOpen(!open)}>

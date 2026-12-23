@@ -1554,6 +1554,8 @@ private struct TodayNotes: View {
     @State private var showAbout = false
 
     var body: some View {
+        // Only inside the two Harams, and only around the azan (Core/HaramJamaah.swift).
+        HaramJamaahCard(now: now)
         TourTip()
         let notes = TodayNote.showing(model, now: now)
         if let first = notes.first {

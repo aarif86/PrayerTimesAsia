@@ -510,6 +510,7 @@ private struct PrayerTimesPage: View {
     var body: some View {
         @Bindable var model = model
         Form {
+            HaramAlertsSection()
             Section {
                 LabeledContent(W("settings.countryRules"), value: model.profile.code.isEmpty ? model.profile.name : "\(model.profile.flag) \(model.profile.name)")
                 LabeledContent(W("settings.timesFrom"), value: model.method.shortName)

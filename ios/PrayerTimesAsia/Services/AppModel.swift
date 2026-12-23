@@ -1872,6 +1872,7 @@ final class AppModel {
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
+        let haramHere = HaramJamaah.site(at: place.coordinates)
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
         let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
@@ -1933,6 +1934,25 @@ final class AppModel {
                                     title: W("notify.jumuah30Title", ["name": Prayer.dhuhr.name(naming, isFriday: true)]),
                                     body: W("notify.jumuah30Body", ["time": formatted(start)]),
                                     fireDate: at, silent: isSilent(at, prayer: .dhuhr)))
+            }
+            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own switch.
+            if !quiet, haramHere != nil {
+                for prayer in [Prayer.fajr, .dhuhr, .asr, .maghrib, .isha] {
+                    let azan = pd.time(prayer)
+                    let name = prayer.name(naming, isFriday: isFriday(azan))
+                    let base = "\(pd.year)-\(pd.month)-\(pd.day)-\(prayer.rawValue)"
+                    if prayer == .fajr, prefs.haramFirstCallAlert {
+                        alerts.append(.init(id: base + "-haramfirst", title: W("haram.alertFirstTitle"),
+                                            body: W("haram.alertFirstBody", ["name": name, "time": formatted(azan)]),
+                                            fireDate: azan.addingTimeInterval(-50 * 60), silent: isSilent(azan.addingTimeInterval(-50 * 60), prayer: prayer)))
+                    }
+                    if prefs.haramSoonAlert, !(prayer == .dhuhr && isFriday(azan)), let g = HaramJamaah.gap(prayer) {
+                        let at = azan.addingTimeInterval(Double(max(g.low - 5, 2)) * 60)
+                        alerts.append(.init(id: base + "-haramsoon", title: W("haram.alertSoonTitle"),
+                                            body: W("haram.alertSoonBody", ["name": name, "from": formatted(azan.addingTimeInterval(Double(g.low) * 60)), "to": formatted(azan.addingTimeInterval(Double(g.high) * 60))]),
+                                            fireDate: at, silent: isSilent(at, prayer: prayer)))
+                    }
+                }
             }
             for prayer in Prayer.allCases where prefs.notifyPrayers.contains(prayer) {
                 let time = pd.time(prayer)
@@ -2001,7 +2021,7 @@ final class AppModel {
             !(a.id.hasSuffix("-early") && nudgeTimes.contains { abs($0.timeIntervalSince(a.fireDate)) < 90 })
         }
         let notificationAlerts = ramadan + deduped
-        let notificationsOn = onTime || anyEarly || nudges || (jumuah > 0 && !prefs.jumuahLeaveAlarm) || !ramadan.isEmpty
+        let notificationsOn = onTime || anyEarly || nudges || (haramHere != nil && (prefs.haramFirstCallAlert || prefs.haramSoonAlert)) || (jumuah > 0 && !prefs.jumuahLeaveAlarm) || !ramadan.isEmpty
         // Demo screenshots never ask for alarm permission.
         let isDemo = ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-demo") }
         Task {
