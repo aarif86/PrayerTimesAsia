@@ -133,15 +133,18 @@ final class OfficialTimetables {
     /// authority's own - a user who pinned another method gets that method.
     /// Choosing MUIS or JAKIM near (not only inside) its country uses that
     /// authority's own table too, e.g. JAKIM's Johor zone from Singapore.
-    static func source(for place: Place, method: CalculationMethod, zoneOverride: String?) -> Source? {
+    /// `year` matters only for Selangor: whose code to ask e-Solat for on a day in that year.
+    static func source(for place: Place, method: CalculationMethod, zoneOverride: String?,
+                       year: Int = Calendar(identifier: .gregorian).component(.year, from: .now)) -> Source? {
         let country = place.countryCode?.uppercased()
         if method.id == "muis", country == "SG" || Geo.distanceKm(place.coordinates, singaporeCentre) <= nearbyKm {
             return .muis
         }
         if method.id == "jakim" {
-            if country == "MY" { return .jakim(zone: zoneOverride ?? nearestJakimZone(to: place.coordinates)) }
+            let pinned = zoneOverride.map { jakimPinZone($0, near: place.coordinates) }
+            if country == "MY" { return .jakim(zone: jakimZone(pinned ?? nearestJakimZone(to: place.coordinates), in: year)) }
             // A pinned zone only counts near Malaysia: its table holds Malaysian clock times.
-            if let near = nearestJakimZoneAndDistance(to: place.coordinates), near.1 <= nearbyKm { return .jakim(zone: zoneOverride ?? near.0) }
+            if let near = nearestJakimZoneAndDistance(to: place.coordinates), near.1 <= nearbyKm { return .jakim(zone: jakimZone(pinned ?? near.0, in: year)) }
             return nil
         }
         switch (country, method.id) {
@@ -220,9 +223,37 @@ final class OfficialTimetables {
         nearestJakimZoneAndDistance(to: c)?.0 ?? "WLY01"
     }
 
-    static func nearestJakimZoneAndDistance(to c: Coordinates) -> (String, Double)? {
+    /// Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
+    /// JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
+    private static let selangorBefore2027: [String: String] = [
+        "SGR01": "SGR01", "SGR02": "SGR01", "SGR03": "SGR01", "SGR04": "SGR01", "SGR05": "SGR01",
+        "SGR06": "SGR02", "SGR07": "SGR02", "SGR08": "SGR03", "SGR09": "SGR03",
+    ]
+    private static let reusedZones: Set<String> = ["SGR01", "SGR02", "SGR03"]
+
+    /// The code e-Solat uses in `year` for one of the app's zones (JakimZones uses the 2027 codes).
+    static func jakimZone(_ zone: String, in year: Int) -> String {
+        year < 2027 ? selangorBefore2027[zone] ?? zone : zone
+    }
+
+    /// What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then
+    /// is never read as the new district.
+    static func jakimPin(_ zone: String) -> String {
+        reusedZones.contains(zone) ? "\(zone)-2027" : zone
+    }
+
+    /// The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old,
+    /// larger zones: the nearest of its districts.
+    static func jakimPinZone(_ pin: String, near c: Coordinates) -> String {
+        if reusedZones.contains(pin) {
+            return nearestJakimZoneAndDistance(to: c, only: { selangorBefore2027[$0] == pin })?.0 ?? pin
+        }
+        return pin.hasSuffix("-2027") ? String(pin.dropLast(5)) : pin
+    }
+
+    static func nearestJakimZoneAndDistance(to c: Coordinates, only: (String) -> Bool = { _ in true }) -> (String, Double)? {
         var best: (String, Double)?
-        for (zone, lat, lng) in JakimZones.points {
+        for (zone, lat, lng) in JakimZones.points where only(zone) {
             let d = Geo.distanceKm(c, Coordinates(latitude: lat, longitude: lng))
             if d < (best?.1 ?? .greatestFiniteMagnitude) { best = (zone, d) }
         }
@@ -347,10 +378,16 @@ final class OfficialTimetables {
             let values = [Prayer.fajr: r.fajr, .sunrise: r.syuruk, .dhuhr: r.dhuhr, .asr: r.asr,
                           .maghrib: r.maghrib, .isha: r.isha]
             var row: [String: String] = [:]
-            for (p, v) in values { if let t = hhmm(v) { row[p.rawValue] = t } }
+            for (p, v) in values { if let t = hhmm(v) { row[p.rawValue] = [.asr, .maghrib, .isha].contains(p) ? afternoon(t) : t } }
             if row.count == 6 { out[date] = row }
         }
         return out
+    }
+
+    /// Asar, Maghrib and Isyak are never before noon: "06:28" there is a typing slip for 18:28.
+    private static func afternoon(_ t: String) -> String {
+        guard let h = Int(t.prefix(2)), h < 12 else { return t }
+        return "\(h + 12)\(t.dropFirst(2))"
     }
 
     private static let malayMonths: [String: Int] = [

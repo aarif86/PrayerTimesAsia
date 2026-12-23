@@ -502,22 +502,6 @@ fun SourceAwayNote(state: AppState) {
     }
 }
 
-/** Selangor's nine district timetables from 1 January 2027, before the new zone codes are in the app. */
-@Composable
-fun SelangorNote(state: AppState, now: Instant) {
-    val r = state.resolver
-    if (!r.selangorNotice(now) || "selangor2027" in state.prefs.sourceAwayClosed) return
-    val dismiss = tr(R.string.common_dismiss)
-    GlassCard {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.Place, null, Modifier.size(26.dp), tint = Palette.accent)
-            Text(tr(R.string.source_selangor2027), Modifier.weight(1f), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
-            Icon(Icons.Filled.Close, dismiss, Modifier.size(48.dp).clip(CircleShape)
-                .clickable { state.update { p -> p.copy(sourceAwayClosed = (p.sourceAwayClosed - "selangor2027" + "selangor2027").takeLast(30)) } }.padding(16.dp), tint = Palette.primary)
-        }
-    }
-}
-
 /**
  * The quiet "You are now in ... Times updated." line (fades after about 10 seconds, tap opens the Location
  * card). The "Date looks a day off?" fix lives in the Calendar sheet.

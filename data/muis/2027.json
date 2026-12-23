@@ -1,7 +1,7 @@
 {
  "source": "MUIS, Majlis Ugama Islam Singapura, Prayer Timetable 2027 (PDF on muis.gov.sg, Media > Islamic Calendar)",
  "read": "2026-12-14",
- "note": "MUIS's 2027 timetable is not on data.gov.sg yet. Copied from MUIS's own PDF and read twice; every day matched. The 2-minute steps on 8 Feb (Maghrib 7:21 to 7:23) and 10 Mar (7:20 to 7:18) are as printed. tools/publish_muis.py publishes it to the apps as sg-muis.json on the feeds branch. When data.gov.sg adds the 2027 dataset, put its id in config/official-sources.json; the apps then read data.gov.sg first.",
+ "note": "MUIS's 2027 timetable is not on data.gov.sg yet. Copied from MUIS's own PDF and read twice, then checked against github.com/ragibkl/simplesolat-data on 22 December 2026, which found one slip (3 July, Maghrib 7:15). The 2-minute steps on 8 Feb (Maghrib 7:21 to 7:23) and 10 Mar (7:20 to 7:18) are as printed. tools/publish_muis.py publishes it to the apps as sg-muis.json on the feeds branch. When data.gov.sg adds the 2027 dataset, put its id in config/official-sources.json; the apps then read data.gov.sg first.",
  "order": ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"],
  "timeZone": "Asia/Singapore",
  "days": {
@@ -188,7 +188,7 @@
   "2027-06-30": ["05:39", "07:03", "13:10", "16:35", "19:15", "20:30"],
   "2027-07-01": ["05:40", "07:03", "13:10", "16:35", "19:15", "20:30"],
   "2027-07-02": ["05:40", "07:04", "13:10", "16:35", "19:15", "20:30"],
-  "2027-07-03": ["05:40", "07:04", "13:11", "16:36", "19:16", "20:30"],
+  "2027-07-03": ["05:40", "07:04", "13:11", "16:36", "19:15", "20:30"],
   "2027-07-04": ["05:40", "07:04", "13:11", "16:36", "19:16", "20:30"],
   "2027-07-05": ["05:41", "07:04", "13:11", "16:36", "19:16", "20:31"],
   "2027-07-06": ["05:41", "07:04", "13:11", "16:36", "19:16", "20:31"],

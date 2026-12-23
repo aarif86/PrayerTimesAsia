@@ -22,7 +22,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 
 ### Checks by people
 
-- [ ] **Selangor nine districts, 1 January 2027** - JAKIM had not published the new zone codes (checked 29 Nov). Ask JAKIM or the Selangor Mufti Department which codes e-Solat will use, then follow [docs/selangor-2027.md](docs/selangor-2027.md). Until then the apps show a plain notice from 1 January.
+- [ ] **Selangor nine districts, 1 January 2027** - JAKIM published the nine codes in December 2026 and the apps now use them (see [docs/selangor-2027.md](docs/selangor-2027.md)). Left: release the phone apps with it, and compare one phone in Shah Alam, Klang and Sabak Bernam with the masjid's timetable in January.
 - [ ] **Hadith grades** - a scholar glances at the grades added in #491 (Tirmidhi 747 hasan, Tirmidhi 807 sahih, Abu Dawud 393 hasan sahih, Abu Dawud 400 sahih).
 - [ ] **Falak committee review** - send [docs/falak-review.md](docs/falak-review.md) to the MUIS Falak Committee. Their notes go on the board.
 - [ ] **Worldwide sources** - read [docs/worldwide-times.md](docs/worldwide-times.md) (ideally with the falak committee) and tell Claude anything to change.

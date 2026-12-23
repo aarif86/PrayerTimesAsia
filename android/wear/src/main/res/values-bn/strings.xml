@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">সেট আপ করতে আপনার ঘড়িতে Prayer Times Asia খুলুন</string>
+    <string name="setup_title">আপনি কোথায়?</string>
+    <string name="setup_use_location">আমার অবস্থান ব্যবহার করুন</string>
+    <string name="setup_finding">আপনার অবস্থান খোঁজা হচ্ছে…</string>
+    <string name="setup_no_location">আপনার ঘড়ি আপনার অবস্থান খুঁজে পায়নি। তার বদলে নিচ থেকে একটি শহর বেছে নিন।</string>
+    <string name="setup_pick_city">অথবা একটি শহর বেছে নিন</string>
+    <string name="setup_near">{city}-এর কাছে</string>
+    <string name="setup_phone_note">আপনার ফোনেও অ্যাপটি আছে? একবার খুলুন, তাহলে আপনার ঘড়ি এর সময় ও সেটিংস মেনে চলবে।</string>
+    <string name="change_place">বদলান</string>
+    <string name="complication_label">পরের নামাজ</string>
+    <string name="tile_label">পরের নামাজ</string>
+    <string name="watch_alerts_title">এই ঘড়িতে বিজ্ঞপ্তি</string>
+    <string name="watch_alerts_on">চালু</string>
+    <string name="watch_alerts_off">বন্ধ</string>
+    <string name="watch_alerts_note">ফোন দূরে থাকলেও আপনার ঘড়ি প্রতিটি নামাজে নিজে থেকেই কাঁপে। তখন আপনার ফোন এই ঘড়িতে নামাজের বিজ্ঞপ্তি পাঠানো বন্ধ করে।</string>
+    <string name="watch_alerts_exact">সঠিক সময়ের অনুমতি দিন</string>
+    <string name="watch_alerts_no_notify">বিজ্ঞপ্তি পেতে ঘড়ির সেটিংসে Prayer Times Asia-র বিজ্ঞপ্তির অনুমতি দিন।</string>
+    <string name="watch_alerts_channel">নামাজের বিজ্ঞপ্তি</string>
+</resources>

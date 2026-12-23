@@ -328,9 +328,12 @@ class AppStore {
     return musafirStatus(this.prefs.home?.coordinates, place.coordinates, this.daysHere(now), this.musafirRules, this.prefs.stayLonger)
   }
 
-  get officialSource(): OfficialSource | null {
+  get officialSource(): OfficialSource | null { return this.officialSourceIn(zoned(this.now(), this.timeZone).year) }
+
+  /** The official table for a day in `year`. Selangor's zone codes change on 1 January 2027. */
+  officialSourceIn(year: number): OfficialSource | null {
     const place = this.activePlace
-    return place ? officialSourceFor(place, this.method, this.prefs.jakimZoneOverride) : null
+    return place ? officialSourceFor(place, this.method, this.prefs.jakimZoneOverride, year) : null
   }
 
   /** Whether "Match my masjid" applies here: only where the times are worked out on the device. */
@@ -345,16 +348,6 @@ class AppStore {
   /** What kind of time a day's times are: published timetable, formula, masjid timetable or calculated. */
   timeKindOf(day: PrayerDay): TimeKind {
     return timeKind(day.grade, day.grade === 'A' && day.officialSource != null, this.method)
-  }
-
-  /**
-   * Selangor moves from three zones to nine district timetables on 1 January 2027.
-   * Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
-   * Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
-   */
-  selangorNotice(now: number): boolean {
-    const src = this.officialSource
-    return src?.kind === 'jakim' && /^SGR0[1-3]$/.test(src.zone) && this.civil(now).year >= 2027
   }
 
   /** A method pinned in Settings, used in another country: the country the times still follow. */
@@ -389,7 +382,7 @@ class AppStore {
     const tz = place.timeZoneID
     const mosque = mosqueNear(this.mosques, place.coordinates)
     const computed = computeFor(ms, tz, place.coordinates, this.method, this.asrSchool)
-    const source = this.officialSource
+    const source = this.officialSourceIn(computed.year)
     const row = source ? rowFor(source, computed.year, computed.month, computed.day) : null
     let result: PrayerDay
     if (source && row && row.fajr && row.dhuhr && row.asr && row.maghrib && row.isha) {
@@ -1131,12 +1124,12 @@ class AppStore {
 
   /** Downloads this year's official table for where you are (and next year's in December). */
   refreshOfficial(): void {
-    const source = this.officialSource
-    if (!source) return
+    if (!this.officialSource) return
     const z = zoned(this.now(), this.timeZone)
     const years = z.month === 12 ? [z.year, z.year + 1] : [z.year]
     for (const y of years) {
-      ensureTable(source, y, this.timeZone).then((changed) => { if (changed) this.emit() })
+      const source = this.officialSourceIn(y)
+      if (source) ensureTable(source, y, this.timeZone).then((changed) => { if (changed) this.emit() })
     }
   }
 

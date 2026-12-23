@@ -598,10 +598,11 @@ private fun PrayerTimesPage(state: AppState, openTimeNote: () -> Unit, openAccur
             p.asrOverride) { a -> state.update { it.copy(asrOverride = a) } }
         val place = r.activePlace
         if (r.method.id == "jakim" && place != null) {
-            val autoZone = automatic(Official.nearestJakimZone(place.coordinates))
-            PickerRow(tr(R.string.settings_jakimZone), p.jakimZoneOverride ?: autoZone,
-                listOf<Pair<String, String?>>(autoZone to null) + JakimZones.zones.map { "${it.id} · ${it.areas}" to it.id },
-                p.jakimZoneOverride) { z -> state.update { it.copy(jakimZoneOverride = z) } }
+            val autoZone = automatic(Official.jakimZoneInYear(Official.nearestJakimZone(place.coordinates), LocalDate.now(r.zone).year))
+            val pinned = p.jakimZoneOverride?.let { Official.jakimPin(Official.jakimPinZone(it, place.coordinates)) }
+            PickerRow(tr(R.string.settings_jakimZone), pinned?.removeSuffix("-2027") ?: autoZone,
+                listOf<Pair<String, String?>>(autoZone to null) + JakimZones.zones.map { "${it.id} · ${it.areas}" to Official.jakimPin(it.id) },
+                pinned) { z -> state.update { it.copy(jakimZoneOverride = z) } }
         }
     }
     if (r.nudgeAvailable) {

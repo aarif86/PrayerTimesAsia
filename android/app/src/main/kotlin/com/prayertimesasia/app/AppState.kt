@@ -907,12 +907,12 @@ class AppState(
     fun refreshOfficialTimetable() {
         if (!sideEffects) return
         val r = resolver
-        val source = r.officialSource ?: return
+        if (r.officialSource == null) return
         val today = LocalDate.now(r.zone)
         val years = if (today.monthValue == 12) listOf(today.year, today.year + 1) else listOf(today.year)
         scope.launch {
             var changed = false
-            for (y in years) changed = official.ensure(source, y) || changed
+            for (y in years) r.officialSourceIn(y)?.let { changed = official.ensure(it, y) || changed }
             if (changed) rescheduleAlerts()
         }
     }

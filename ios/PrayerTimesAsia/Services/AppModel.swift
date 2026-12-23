@@ -453,9 +453,12 @@ final class AppModel {
     // MARK: Times
 
     /// The official table that applies here (MUIS / JAKIM), if any.
-    var officialSource: OfficialTimetables.Source? {
+    var officialSource: OfficialTimetables.Source? { officialSource(in: civil(.now).year) }
+
+    /// The official table for a day in `year`. Selangor's zone codes change on 1 January 2027.
+    func officialSource(in year: Int) -> OfficialTimetables.Source? {
         guard let place = activePlace else { return nil }
-        return OfficialTimetables.source(for: place, method: method, zoneOverride: prefs.jakimZoneOverride)
+        return OfficialTimetables.source(for: place, method: method, zoneOverride: prefs.jakimZoneOverride, year: year)
     }
 
     /// The mosque profile (Grade B) covering where you are, if any.
@@ -475,7 +478,7 @@ final class AppModel {
         var result: PrayerDay
         let computed = PrayerEngine.compute(for: date, in: place.timeZone, at: place.coordinates,
                                             method: method, asr: asrSchool)
-        if let source = officialSource,
+        if let source = officialSource(in: computed.year),
            let table = official.times(source, year: computed.year, month: computed.month, day: computed.day),
            let times = Self.times(from: table, on: computed, calendar: cal, keepAsrFrom: asrSchool == .hanafi ? computed : nil) {
             result = PrayerDay(year: computed.year, month: computed.month, day: computed.day, times: times,
@@ -530,14 +533,17 @@ final class AppModel {
 
     /// Downloads this year's official table for where you are (and next year's in December).
     func refreshOfficialTimetable() {
-        guard let source = officialSource else { return }
+        guard officialSource != nil else { return }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = timeZone
         let now = cal.dateComponents([.year, .month], from: .now)
         let years = now.month == 12 ? [now.year!, now.year! + 1] : [now.year!]
         Task {
             var changed = false
-            for year in years { changed = await official.ensure(source, year: year) || changed }
+            for year in years {
+                guard let source = officialSource(in: year) else { continue }
+                changed = await official.ensure(source, year: year) || changed
+            }
             if changed { scheduleNotifications() }
         }
     }
@@ -1474,7 +1480,7 @@ final class AppModel {
         prefs.longDaysClosed = Array((prefs.longDaysClosed.filter { $0 != key } + [key]).suffix(30))
     }
 
-    // MARK: Time labels, travel notice and Selangor 2027 (same rules as the web app)
+    // MARK: Time labels and travel notice (same rules as the web app)
 
     /// Whether "Match my masjid" applies here: only where the times are worked out on the phone.
     var nudgeAvailable: Bool {
@@ -1487,16 +1493,6 @@ final class AppModel {
     func timeKind(_ day: PrayerDay) -> TimeKind {
         TimeKind.of(grade: day.grade, hasOfficialTimetable: day.grade == .official && day.officialSource != nil, method: method)
     }
-
-    /// Selangor moves from three zones to nine district timetables on 1 January 2027.
-    /// Until JAKIM's new zone codes are in the app, say so for Selangor's old zones.
-    /// Remove this (and docs/selangor-2027.md's step 4) once the new zones are wired.
-    func selangorNotice(_ now: Date) -> Bool {
-        guard case .jakim(let zone)? = officialSource else { return false }
-        return ["SGR01", "SGR02", "SGR03"].contains(zone) && civil(now).year >= 2027
-    }
-
-    var selangorNoteClosed: Bool { prefs.sourceAwayClosed.contains("selangor2027") }
 
     /// A method pinned in Settings and used in another country: the country the times still follow.
     var awayFromSourceCountry: CountryProfile? {
@@ -1876,6 +1872,7 @@ final class AppModel {
         let here = place.isInAsia ? "\(place.name) \(place.profile.flag)" : place.name
         let maghribAlertOn = onTime && prefs.notifyPrayers.contains(.maghrib)
         let lineLang = appLang
+        let haramHere = HaramJamaah.site(at: place.coordinates)
         var ramadan: [NotificationScheduler.Alert] = []
         // iOS keeps at most 64 pending, so fewer days when there are more alerts a day.
         let perDay = (onTime ? 6 : 0) + (anyEarly ? 6 : 0) + ((nudges || endOn) ? 4 : 0) + (jumuah > 0 ? 1 : 0)
@@ -1937,6 +1934,25 @@ final class AppModel {
                                     title: W("notify.jumuah30Title", ["name": Prayer.dhuhr.name(naming, isFriday: true)]),
                                     body: W("notify.jumuah30Body", ["time": formatted(start)]),
                                     fireDate: at, silent: isSilent(at, prayer: .dhuhr)))
+            }
+            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own switch.
+            if !quiet, haramHere != nil {
+                for prayer in [Prayer.fajr, .dhuhr, .asr, .maghrib, .isha] {
+                    let azan = pd.time(prayer)
+                    let name = prayer.name(naming, isFriday: isFriday(azan))
+                    let base = "\(pd.year)-\(pd.month)-\(pd.day)-\(prayer.rawValue)"
+                    if prayer == .fajr, prefs.haramFirstCallAlert {
+                        alerts.append(.init(id: base + "-haramfirst", title: W("haram.alertFirstTitle"),
+                                            body: W("haram.alertFirstBody", ["name": name, "time": formatted(azan)]),
+                                            fireDate: azan.addingTimeInterval(-50 * 60), silent: isSilent(azan.addingTimeInterval(-50 * 60), prayer: prayer)))
+                    }
+                    if prefs.haramSoonAlert, !(prayer == .dhuhr && isFriday(azan)), let g = HaramJamaah.gap(prayer) {
+                        let at = azan.addingTimeInterval(Double(max(g.low - 5, 2)) * 60)
+                        alerts.append(.init(id: base + "-haramsoon", title: W("haram.alertSoonTitle"),
+                                            body: W("haram.alertSoonBody", ["name": name, "from": formatted(azan.addingTimeInterval(Double(g.low) * 60)), "to": formatted(azan.addingTimeInterval(Double(g.high) * 60))]),
+                                            fireDate: at, silent: isSilent(at, prayer: prayer)))
+                    }
+                }
             }
             for prayer in Prayer.allCases where prefs.notifyPrayers.contains(prayer) {
                 let time = pd.time(prayer)
@@ -2005,7 +2021,7 @@ final class AppModel {
             !(a.id.hasSuffix("-early") && nudgeTimes.contains { abs($0.timeIntervalSince(a.fireDate)) < 90 })
         }
         let notificationAlerts = ramadan + deduped
-        let notificationsOn = onTime || anyEarly || nudges || (jumuah > 0 && !prefs.jumuahLeaveAlarm) || !ramadan.isEmpty
+        let notificationsOn = onTime || anyEarly || nudges || (haramHere != nil && (prefs.haramFirstCallAlert || prefs.haramSoonAlert)) || (jumuah > 0 && !prefs.jumuahLeaveAlarm) || !ramadan.isEmpty
         // Demo screenshots never ask for alarm permission.
         let isDemo = ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-demo") }
         Task {

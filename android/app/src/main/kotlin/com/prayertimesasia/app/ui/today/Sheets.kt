@@ -215,7 +215,7 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
         else -> r.sourceSummary
     }
     // Only when today's times really are the authority's table, not a masjid's.
-    val page = r.officialSource?.takeIf { day.grade == SourceGrade.OFFICIAL && day.officialSource == it.label }?.page
+    val page = r.officialSourceIn(day.year)?.takeIf { day.grade == SourceGrade.OFFICIAL && day.officialSource == it.label }?.page
     // Where the app works the times out with a named authority's own method, link that authority to compare.
     val methodPage = if (page == null && day.grade == SourceGrade.CALCULATED && r.profile.source == TimesSource.AUTHORITY &&
         r.method.id == r.profile.methodId) AuthorityPage.forCountry(r.profile.code) else null
@@ -234,9 +234,6 @@ fun SanadSheetContent(state: AppState, day: PrayerDay) {
                     Text(if (missing != null) tr(R.string.source_noTableDetail, "authority" to missing) else "Grade ${day.grade.code} · ${day.grade.title}",
                         style = Txt.footnote, color = Palette.secondary)
                     Text(tr(R.string.settings_followAuthority), style = Txt.footnote, color = Palette.secondary)
-                    if (r.selangorNotice(day.time(Prayer.DHUHR))) {
-                        Text(tr(R.string.source_selangor2027), style = Txt.footnoteSemibold, color = Palette.primary)
-                    }
                 }
             }
             val link: Triple<String, String, String>? = if (page != null) {

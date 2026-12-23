@@ -33,22 +33,28 @@ PY
   done
   if [ $shown = 0 ]; then echo "Look $look: the watch did not show prayer times"; fail=1; fi
   # Flip through the pages. The watch screen is 454 pixels wide and tall, so swipe a long way.
-  for page in 1 2 3 4; do
+  for page in 1 2 3 4 5; do
     adb exec-out screencap -p > "$OUT/$look-page$page.png"
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$look-page$page.xml" >/dev/null 2>&1
     case $page in
       2) want="Maghrib" ;;
       3) want="Qibla" ;;
       4) want="Alerts" ;;
+      5) want="Alerts on this watch" ;;
       *) want="" ;;
     esac
     if [ -n "$want" ] && ! grep -q "$want" "$OUT/$look-page$page.xml" 2>/dev/null; then
       echo "Look $look page $page: did not find the word $want"; fail=1
     fi
+    # The alerts page (4) scrolls its own list first, so swipe it to the end before moving on.
+    if [ $page = 4 ]; then
+      for i in 1 2 3; do adb shell input swipe 227 390 227 70 400; sleep 1; done
+    fi
     adb shell input swipe 227 390 227 70 400
     sleep 2
   done
-  # Tap the middle of the alerts page to make sure a tap does not crash it.
+  # Back up from "Alerts on this watch" to the alerts page, then tap its middle to make sure a tap does not crash it.
+  adb shell input swipe 227 70 227 390 400; sleep 2
   adb shell input tap 227 227; sleep 2
   adb exec-out screencap -p > "$OUT/$look-after-tap.png"
   if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in" ; then echo "CRASH in look $look"; fail=1; fi

@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} lewat seminit</string>
     <string name="nudge_line" formatted="false">{name} {n} minit, ditetapkan oleh anda</string>
     <string name="nudge_reset" formatted="false">Pulihkan semua seperti dikira</string>
-    <string name="source_selangor2027" formatted="false">Selangor bertukar kepada sembilan jadual daerah pada 1 Januari 2027. JAKIM belum menerbitkan kod zon baharu, jadi buat masa ini waktu ini mengikut zon lama dan mungkin berbeza beberapa minit daripada masjid anda. Kami akan mengemas kini aplikasi apabila JAKIM menerbitkannya. Sentiasa ikut masjid dan pihak berkuasa agama setempat anda.</string>
     <string name="travel_sourceTitle" formatted="false">Anda berada di luar {country}</string>
     <string name="travel_sourceBody" formatted="false">Anda memilih {method} dalam Tetapan, jadi waktu anda masih mengikut {country}. Di sini waktu dikira dengan formulanya, bukan dibaca daripada jadual yang diterbitkan. Ikut tempat anda berada, atau kekalkan jika itu yang anda maksudkan.</string>
     <string name="travel_sourceFollow" formatted="false">Ikut tempat saya berada</string>
@@ -2587,4 +2586,97 @@
     <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
     <string name="journey_joinFoot" formatted="false">{name} tidak pernah dijamak. Sentiasa ikut pihak berkuasa agama tempatan anda.</string>
     <string name="source_notChecked" formatted="false">Belum disemak dengan jadual rasmi</string>
+    <string name="haram_titleMakkah" formatted="false">Jemaah Masjidil Haram</string>
+    <string name="haram_titleMadinah" formatted="false">Jemaah Masjid Nabawi</string>
+    <string name="haram_azanIn" formatted="false">Azan {name} dalam {time}</string>
+    <string name="haram_firstCallBody" formatted="false">Seruan pertama yang mungkin anda dengar ialah seruan awal untuk bangun. Ia bukan waktu solat. Azan ialah seruan yang kedua.</string>
+    <string name="haram_stepFirst" formatted="false">Seruan pertama</string>
+    <string name="haram_stepFirstNote" formatted="false">kira-kira 30 hingga 60 minit sebelum Subuh, menurut laporan</string>
+    <string name="haram_stepAzan" formatted="false">Azan {name} {time}</string>
+    <string name="haram_stepAzanNote" formatted="false">Waktu solat bermula</string>
+    <string name="haram_stepJamaah" formatted="false">Jemaah kira-kira {from} hingga {to}</string>
+    <string name="haram_stepJamaahNote" formatted="false">Berada di dalam saf sebelum ini</string>
+    <string name="haram_minLeft" formatted="false">{from} hingga {to} minit lagi</string>
+    <string name="haram_upTo" formatted="false">Paling lama {to} minit lagi</string>
+    <string name="haram_waitBody" formatted="false">Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan. Masa untuk berjalan ke saf anda.</string>
+    <string name="haram_nearBody" formatted="false">Hampir waktu yang biasa. Ambil tempat anda dan rapatkan saf.</string>
+    <string name="haram_passed" formatted="false">Jemaah mungkin sudah bermula</string>
+    <string name="haram_passedBody" formatted="false">Waktu yang biasa sudah berlalu. Lihat skrin atau dengar imam. Anda masih boleh menyertai solat.</string>
+    <string name="haram_fridayTitle" formatted="false">Khutbah bermula pada azan</string>
+    <string name="haram_fridayBody" formatted="false">Pada hari Jumaat tiada waktu menunggu iqamah. Solat mengikuti khutbah. Duduk awal, halaman masjid penuh jauh sebelum azan.</string>
+    <string name="haram_azanAt" formatted="false">Azan {time}</string>
+    <string name="haram_estimate" formatted="false">Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.</string>
+    <string name="haram_janazah" formatted="false">Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.</string>
+    <string name="haram_stepJanazah" formatted="false">Solat jenazah, jika diumumkan</string>
+    <string name="haram_stepJanazahNote" formatted="false">Selalunya terus selepas solat. Tiada waktu tetap.</string>
+    <string name="haram_tahajjud" formatted="false">Waktu tahajud</string>
+    <string name="haram_tahajjudBody" formatted="false">Seruan awal yang mungkin anda dengar sekarang ialah untuk tahajud. Ia belum waktu solat. Azan ialah seruan yang kedua.</string>
+    <string name="haram_beforeBody" formatted="false">Jemaah biasanya bermula kira-kira {low} hingga {high} minit selepas azan.</string>
+    <string name="haram_nodeTahajjud" formatted="false">Tahajud</string>
+    <string name="haram_nodeAzan" formatted="false">Azan {time}</string>
+    <string name="haram_nodeJamaah" formatted="false">Jemaah {from} hingga {to}</string>
+    <string name="haram_nodeJanazah" formatted="false">Jenazah</string>
+    <string name="haram_nodeAzanName" formatted="false">Azan</string>
+    <string name="haram_nodeJamaahName" formatted="false">Iqamah</string>
+    <string name="haram_nodeJanazahNote" formatted="false">Jika diumumkan</string>
+    <string name="haram_nodeReady" formatted="false">Bersedia</string>
+    <string name="haram_tag" formatted="false">Anggaran</string>
+    <string name="haram_guideLink" formatted="false">Cara solat Jenazah</string>
+    <string name="haram_guideOpen" formatted="false">Buka</string>
+    <string name="janazah_title" formatted="false">Cara solat Jenazah</string>
+    <string name="janazah_intro" formatted="false">Ikut imam. Anda berdiri sepanjang solat, tanpa rukuk dan sujud. Empat takbir, kemudian salam. Selepas takbir pertama, semuanya dibaca perlahan.</string>
+    <string name="janazah_s1t" formatted="false">Takbir, kemudian Al-Fatihah</string>
+    <string name="janazah_s1n" formatted="false">Angkat tangan dan ucap Allahu akbar. Baca Al-Fatihah perlahan.</string>
+    <string name="janazah_s2t" formatted="false">Takbir, kemudian selawat</string>
+    <string name="janazah_s2n" formatted="false">Berselawat ke atas Nabi, seperti pada tahiyyat akhir.</string>
+    <string name="janazah_s3t" formatted="false">Takbir, kemudian doa untuk si mati</string>
+    <string name="janazah_s3n" formatted="false">Pohon Allah mengampuni dan merahmati.</string>
+    <string name="janazah_s4t" formatted="false">Takbir, kemudian doa untuk kita semua</string>
+    <string name="janazah_s4n" formatted="false">Pohon pahala dan keampunan.</string>
+    <string name="janazah_s5t" formatted="false">Salam</string>
+    <string name="janazah_s5n" formatted="false">Ke kanan, kemudian ke kiri.</string>
+    <string name="janazah_more" formatted="false">Lihat lagi, dengan Arab dan rumi</string>
+    <string name="janazah_less" formatted="false">Tunjuk ringkas</string>
+    <string name="janazah_man" formatted="false">Lelaki</string>
+    <string name="janazah_woman" formatted="false">Perempuan</string>
+    <string name="janazah_m1" formatted="false">Dibaca perlahan. Boleh ucap Amin di akhir.</string>
+    <string name="janazah_m2" formatted="false">Ya Allah, limpahkan selawat dan keberkatan ke atas Muhammad dan keluarganya, sebagaimana Engkau limpahkan ke atas Ibrahim dan keluarganya. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.</string>
+    <string name="janazah_m3" formatted="false">Ya Allah, ampunilah, rahmatilah, selamatkanlah dan maafkanlah. Muliakanlah tempat singgahnya dan luaskanlah kuburnya. Bersihkanlah dosa-dosanya, gantikan dengan rumah, keluarga dan pasangan yang lebih baik, masukkanlah ke dalam syurga dan lindungilah daripada azab kubur dan azab neraka.</string>
+    <string name="janazah_m4" formatted="false">Ya Allah, janganlah Engkau halangi kami daripada pahalanya dan janganlah Engkau uji kami selepasnya. Ampunilah kami dan dia.</string>
+    <string name="janazah_m5" formatted="false">Semoga keselamatan dan rahmat Allah ke atas kamu. Ucap ke kanan, kemudian ke kiri.</string>
+    <string name="janazah_alt" formatted="false">Atau doa ringkas yang anda tahu</string>
+    <string name="janazah_altm" formatted="false">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka. Al-Baqarah 2.201.</string>
+    <string name="janazah_source" formatted="false">Rumi ialah panduan untuk dibaca bersama, dengan maksud di bawahnya. Sumber ialah Sahih Muslim 963 untuk doa si mati dan Ibn Majah 1498 untuk doa kita semua. Sila rujuk pihak berkuasa agama tempatan anda.</string>
+    <string name="haram_nodeRange" formatted="false">{from} hingga {to}</string>
+    <string name="haram_alertFirstTitle" formatted="false">Waktu tahajud</string>
+    <string name="haram_alertFirstBody" formatted="false">Seruan awal mungkin kedengaran sekarang. Azan {name} pada {time}.</string>
+    <string name="haram_alertSoonTitle" formatted="false">Jemaah tidak lama lagi</string>
+    <string name="haram_alertSoonBody" formatted="false">Jemaah {name} biasanya bermula kira-kira {from} hingga {to}. Masa untuk berjalan ke saf anda.</string>
+    <string name="haram_setGroup" formatted="false">Notifikasi Haram</string>
+    <string name="haram_setFirst" formatted="false">Seruan pertama (tahajud)</string>
+    <string name="haram_setFirstNote" formatted="false">Kira-kira 50 minit sebelum Subuh. Subuh sahaja.</string>
+    <string name="haram_setSoon" formatted="false">Jemaah tidak lama lagi</string>
+    <string name="haram_setSoonNote" formatted="false">Kira-kira 5 minit sebelum waktu biasa bermula.</string>
+    <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di kawasan Masjidil Haram dan Masjid Nabawi. Waktunya anggaran.</string>
+    <string name="haram_sahurTitle" formatted="false">Waktu sahur</string>
+    <string name="haram_sahurEnds" formatted="false">Sahur tamat dalam {time}</string>
+    <string name="haram_sahurBody" formatted="false">Imsak pada {imsak}. Azan {name} menyusul pada {azan}.</string>
+    <string name="haram_nodeSahur" formatted="false">Sahur</string>
+    <string name="haram_nodeTaraweeh" formatted="false">Tarawih</string>
+    <string name="haram_nodeAfterJanazah" formatted="false">Selepas Jenazah</string>
+    <string name="haram_janazahThenTaraweeh" formatted="false">Jenazah, kemudian Tarawih</string>
+    <string name="haram_janazahThenTaraweehBody" formatted="false">Jemaah Isyak sudah selesai. Solat Jenazah selalunya dahulu, kemudian Tarawih bermula.</string>
+    <string name="haram_taraweehNow" formatted="false">Tarawih mungkin sudah bermula</string>
+    <string name="haram_taraweehBody" formatted="false">Tarawih menyusul selepas Isyak. Lihat skrin di dalam masjid.</string>
+    <string name="haram_qiyam" formatted="false">Pada 10 malam terakhir, Qiyam dilakukan lewat malam. Waktunya berubah, jadi lihat skrin.</string>
+    <string name="haram_lockAzanIn" formatted="false">Azan {name} dalam</string>
+    <string name="haram_lockJamaahFrom" formatted="false">Jemaah mungkin bermula dalam</string>
+    <string name="haram_lockJamaahBy" formatted="false">Jemaah biasanya dalam</string>
+    <string name="haram_lockSahurEnds" formatted="false">Sahur tamat dalam</string>
+    <string name="haram_setCard" formatted="false">Papar kad Haram</string>
+    <string name="haram_setCardNote" formatted="false">Kad jemaah di skrin Solat dan Skrin Kunci.</string>
+    <string name="haram_lockOff" formatted="false">Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.</string>
+    <string name="haram_lockErr" formatted="false">Kad Skrin Kunci tidak dapat bermula. {why}</string>
+    <string name="janazah_group" formatted="false">Kumpulan</string>
+    <string name="haram_hide" formatted="false">Sembunyikan kad ini</string>
 </resources>

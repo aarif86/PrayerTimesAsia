@@ -73,9 +73,32 @@ enum WidgetBridge {
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
+    /// Why the Haram Lock Screen card last failed to start, shown in Settings so it can be reported.
+    static var haramError: String?
 
     static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {
         let running = Activity<PrayerActivityAttributes>.activities
+        // Masjidil Haram and Masjid Nabawi: the jamaah timeline card, from before Subuh until after the Janazah part.
+        if model.prefs.liveActivityEnabled, model.prefs.haramCard, isAvailable, let place = model.activePlace,
+           let haram = haramState(model, place: place) {
+            if let current = running.first, current.attributes.placeName == place.name {
+                if force || current.content.state != haram.state {
+                    let update = ActivityContent(state: haram.state, staleDate: haram.stale)
+                    Task { await current.update(update) }
+                }
+                end(Array(running.dropFirst()))
+            } else {
+                end(running)
+                do {
+                    _ = try Activity.request(attributes: PrayerActivityAttributes(placeName: place.name),
+                                             content: ActivityContent(state: haram.state, staleDate: haram.stale), pushType: nil)
+                    haramError = nil
+                } catch {
+                    haramError = error.localizedDescription
+                }
+            }
+            return
+        }
         guard model.prefs.liveActivityEnabled, isAvailable, let place = model.activePlace,
               let full = snapshot ?? WidgetBridge.snapshot(model),
               let window = LiveCardWindow.current(full, at: .now) else {
@@ -117,6 +140,62 @@ enum LiveCountdown {
                                   content: content(state), pushType: nil)
     }
 
+    /// The state for the Haram card, or nil when it is not a time for it (or it is Friday Zohor, which uses the normal card).
+    private static func haramState(_ model: AppModel, place: Place) -> (state: PrayerActivityAttributes.ContentState, stale: Date)? {
+        let now = Date.now
+        let ramadan = model.isRamadanDay(now)
+        guard let site = HaramJamaah.site(at: place.coordinates), let day = model.day(containing: now),
+              let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: model.isFriday(now), ramadan: ramadan) else { return nil }
+        let prayer: Prayer, azan: Date
+        var label = "", kicker: String? = nil, countTo: Date? = nil
+        switch phase {
+        case .friday: return nil
+        case .beforeAzan(let p, let a, let firstCall):
+            prayer = p; azan = a
+            let imsak = a.addingTimeInterval(-HaramJamaah.imsakBefore)
+            if ramadan && p == .fajr && now < imsak {
+                kicker = W("haram.sahurTitle"); label = W("haram.lockSahurEnds"); countTo = imsak
+            } else {
+                if firstCall && !ramadan { kicker = W("haram.tahajjud") }
+                label = W("haram.lockAzanIn", ["name": p.name(model.naming)]); countTo = a
+            }
+        case .waiting(let p, let a, let earliest, let latest, _):
+            prayer = p; azan = a
+            if now < earliest { label = W("haram.lockJamaahFrom"); countTo = earliest } else { label = W("haram.lockJamaahBy"); countTo = latest }
+        case .passed(let p, let a, let latest):
+            prayer = p; azan = a
+            let tara = ramadan && p == .isha
+            label = tara ? (now <= latest.addingTimeInterval(HaramJamaah.afterGrace) ? W("haram.janazahThenTaraweeh") : W("haram.taraweehNow")) : W("haram.passed")
+        }
+        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
+        let earliest = azan.addingTimeInterval(Double(g.low) * 60)
+        let latest = azan.addingTimeInterval(Double(g.high) * 60)
+        let tara = ramadan && prayer == .isha
+        let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
+        let marks = tara ? [azan, earliest, latest, latest.addingTimeInterval(HaramJamaah.afterGrace), latest.addingTimeInterval(HaramJamaah.taraweehStay)]
+                         : [start, azan, earliest, latest, latest.addingTimeInterval(HaramJamaah.afterGrace)]
+        var seg = 3
+        for i in 0..<4 where now < marks[i + 1] { seg = i; break }
+        let range = W("haram.nodeRange", ["from": model.formatted(earliest), "to": model.formatted(latest)])
+        let names: [String]
+        let subs: [String]
+        if tara {
+            names = [W("haram.nodeAzanName"), W("haram.nodeJamaahName"), W("haram.nodeJanazah"), W("haram.nodeTaraweeh")]
+            subs = [model.formatted(azan), range, W("haram.nodeJanazahNote"), W("haram.nodeAfterJanazah")]
+        } else {
+            names = [ramadan && prayer == .fajr ? W("haram.nodeSahur") : (prayer == .fajr ? W("haram.nodeTahajjud") : W("haram.nodeReady")),
+                     W("haram.nodeAzanName"), W("haram.nodeJamaahName"), W("haram.nodeJanazah")]
+            subs = [model.formatted(start), model.formatted(azan), range, W("haram.nodeJanazahNote")]
+        }
+        let card = PrayerActivityAttributes.HaramCard(
+            title: W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah"), tag: W("haram.tag"),
+            kicker: kicker, label: label, countTo: countTo, start: marks[0], end: marks[4], seg: seg, names: names, subs: subs)
+        let state = PrayerActivityAttributes.ContentState(
+            prayerName: prayer.name(model.naming), symbol: prayer.symbol, time: azan, timeText: model.formatted(azan),
+            endsAt: marks[4], snapshot: nil, updated: nil, haram: card)
+        return (state, marks[4])
+    }
+
     static func end(_ activities: [Activity<PrayerActivityAttributes>]) {
         for activity in activities {
             Task { await activity.end(nil, dismissalPolicy: .immediate) }
@@ -128,6 +207,7 @@ enum LiveCountdown {
 @MainActor
 enum LiveCountdown {
     static var isAvailable: Bool { false }
+    static var haramError: String? { nil }
     static func refresh(_ model: AppModel, snapshot: WidgetSnapshot? = nil, force: Bool = false) {}
 }
 #endif

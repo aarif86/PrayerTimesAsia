@@ -105,9 +105,6 @@ struct SanadSheet: View {
                                  ?? W("source.gradeName", ["grade": day.grade.rawValue, "name": day.grade.title]))
                                 .font(.footnote).foregroundStyle(.secondary)
                             Text(W("settings.followAuthority")).font(.footnote).foregroundStyle(.secondary)
-                            if model.selangorNotice(day.time(.dhuhr)) {
-                                Text(W("source.selangor2027")).font(.footnote.weight(.semibold))
-                            }
                         }
                     }
                     .padding(.vertical, 4)
@@ -197,7 +194,7 @@ struct SanadSheet: View {
 
     /// Only when today's times really are the authority's table, not a masjid's.
     private var officialPage: OfficialTimetables.Source.Page? {
-        guard day.grade == .official, let source = model.officialSource,
+        guard day.grade == .official, let source = model.officialSource(in: day.year),
               day.officialSource == source.label else { return nil }
         return source.page
     }

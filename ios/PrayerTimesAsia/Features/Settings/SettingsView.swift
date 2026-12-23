@@ -510,6 +510,7 @@ private struct PrayerTimesPage: View {
     var body: some View {
         @Bindable var model = model
         Form {
+            HaramAlertsSection()
             Section {
                 LabeledContent(W("settings.countryRules"), value: model.profile.code.isEmpty ? model.profile.name : "\(model.profile.flag) \(model.profile.name)")
                 LabeledContent(W("settings.timesFrom"), value: model.method.shortName)
@@ -568,10 +569,14 @@ private struct PrayerTimesPage: View {
                     ForEach(AsrSchool.allCases) { Text($0.label).tag(AsrSchool?.some($0)) }
                 }
                 if model.method.id == "jakim", let place = model.activePlace {
-                    Picker(W("settings.jakimZone"), selection: $model.prefs.jakimZoneOverride) {
-                        Text(W("common.automaticWith", ["name": OfficialTimetables.nearestJakimZone(to: place.coordinates)])).tag(String?.none)
+                    let auto = OfficialTimetables.jakimZone(OfficialTimetables.nearestJakimZone(to: place.coordinates), in: model.civil(.now).year)
+                    Picker(W("settings.jakimZone"), selection: Binding(
+                        get: { model.prefs.jakimZoneOverride.map { OfficialTimetables.jakimPin(OfficialTimetables.jakimPinZone($0, near: place.coordinates)) } },
+                        set: { model.prefs.jakimZoneOverride = $0 }
+                    )) {
+                        Text(W("common.automaticWith", ["name": auto])).tag(String?.none)
                         ForEach(JakimZones.zones) { zone in
-                            Text("\(zone.id) · \(zone.areas)").tag(String?.some(zone.id))
+                            Text("\(zone.id) · \(zone.areas)").tag(String?.some(OfficialTimetables.jakimPin(zone.id)))
                         }
                     }
                 }

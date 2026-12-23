@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { compute } from '../src/core/engine'
 import { METHODS } from '../src/core/methods'
 import {
-  jakimDate, looksLikePrayerSpace, matchKemenagCity, nearestJakimZone, officialSourceFor,
+  jakimDate, looksLikePrayerSpace, matchKemenagCity, jakimPin, jakimPinZone, nearestJakimZone, officialSourceFor,
   parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
 } from '../src/core/official'
 import type { Place } from '../src/core/place'
@@ -80,7 +80,7 @@ describe('Official timetables', () => {
   it("uses an official source only for the authority's own method", () => {
     const kl: Place = { id: 'kl', name: 'KL', countryCode: 'MY', countryName: 'Malaysia', timeZoneID: 'Asia/Kuala_Lumpur', coordinates: { latitude: 3.1478, longitude: 101.6953 } }
     expect(officialSourceFor(kl, METHODS.jakim, null)).toEqual({ kind: 'jakim', zone: 'WLY01' })
-    expect(officialSourceFor(kl, METHODS.jakim, 'SGR01')).toEqual({ kind: 'jakim', zone: 'SGR01' })
+    expect(officialSourceFor(kl, METHODS.jakim, 'SGR01', 2026)).toEqual({ kind: 'jakim', zone: 'SGR01' })
     // A pinned zone is not used far from Malaysia (London would read Malaysian clock times as its own).
     const farAway: Place = { id: 'ldn', name: 'London', countryCode: 'GB', countryName: 'United Kingdom', timeZoneID: 'Europe/London', coordinates: { latitude: 51.5, longitude: -0.12 } }
     expect(officialSourceFor(farAway, METHODS.jakim, 'SGR01')).toBeNull()
@@ -169,5 +169,62 @@ describe('Masjid profiles (Grade B)', () => {
     const muis = compute(2026, 10, 22, sg, METHODS.muis, 'standard')
     const other = { ...muis, times: { ...muis.times, fajr: muis.times.fajr + 3 * 60_000, isha: muis.times.isha + 2 * 60_000 } }
     expect(Object.keys(disagreements(muis, other))).toEqual(['fajr'])
+  })
+})
+
+describe('Selangor from 1 January 2027 (nine districts, three codes reused)', () => {
+  const my = (latitude: number, longitude: number): Place => ({
+    id: 't', name: 'T', countryCode: 'MY', countryName: 'Malaysia', timeZoneID: 'Asia/Kuala_Lumpur', coordinates: { latitude, longitude },
+  })
+  const zone = (p: Place, year: number, pin: string | null = null) => {
+    const s = officialSourceFor(p, METHODS.jakim, pin, year)
+    return s?.kind === 'jakim' ? s.zone : null
+  }
+  // place, zone until 31 Dec 2026, zone from 1 Jan 2027
+  const towns: [string, number, number, string, string][] = [
+    ['Kuala Kubu Bharu', 3.5667, 101.6583, 'SGR01', 'SGR01'], ['Rawang', 3.3213, 101.5767, 'SGR01', 'SGR02'],
+    ['Shah Alam', 3.0733, 101.5185, 'SGR01', 'SGR03'], ['Petaling Jaya', 3.1073, 101.6067, 'SGR01', 'SGR03'],
+    ['Kajang', 2.9935, 101.7874, 'SGR01', 'SGR04'], ['Cyberjaya', 2.9213, 101.6559, 'SGR01', 'SGR05'],
+    ['Sabak', 3.7667, 100.9833, 'SGR02', 'SGR06'], ['Kuala Selangor', 3.3397, 101.25, 'SGR02', 'SGR07'],
+    ['Klang', 3.0449, 101.4456, 'SGR03', 'SGR08'], ['Banting', 2.8167, 101.5, 'SGR03', 'SGR09'],
+    ['Kuala Lumpur', 3.139, 101.6869, 'WLY01', 'WLY01'], ['Putrajaya', 2.9264, 101.6964, 'WLY01', 'WLY01'],
+  ]
+  it('asks for the old zone in 2026 and the district in 2027', () => {
+    for (const [name, lat, lng, before, after] of towns) {
+      expect(zone(my(lat, lng), 2026), `${name} 2026`).toBe(before)
+      expect(zone(my(lat, lng), 2027), `${name} 2027`).toBe(after)
+    }
+  })
+  it('keeps what an old pin meant: the district of that zone nearest to you', () => {
+    const sabak = my(3.7667, 100.9833), shahAlam = my(3.0733, 101.5185)
+    expect(zone(sabak, 2026, 'SGR02')).toBe('SGR02')
+    expect(zone(sabak, 2027, 'SGR02')).toBe('SGR06') // not Gombak, the new SGR02
+    expect(zone(shahAlam, 2027, 'SGR01')).toBe('SGR03')
+    expect(zone(shahAlam, 2027, 'WLY01')).toBe('WLY01')
+  })
+  it('a district picked from the new list is that district', () => {
+    const shahAlam = my(3.0733, 101.5185)
+    expect(jakimPin('SGR02')).toBe('SGR02-2027')
+    expect(jakimPin('SGR06')).toBe('SGR06')
+    expect(jakimPinZone('SGR02-2027', shahAlam.coordinates)).toBe('SGR02')
+    expect(zone(shahAlam, 2026, 'SGR02-2027')).toBe('SGR01') // Gombak was in the old SGR01
+    expect(zone(shahAlam, 2027, 'SGR02-2027')).toBe('SGR02')
+    expect(zone(shahAlam, 2026, 'SGR08')).toBe('SGR03')
+  })
+})
+
+describe('JAKIM zones that follow e-Solat\'s own list', () => {
+  it('puts these towns in the zone e-Solat names for them', () => {
+    const towns: [string, number, number, string][] = [
+      ['Ipoh', 4.5975, 101.0901, 'PRK02'], ['Batu Gajah', 4.469, 101.041, 'PRK02'], ['Teluk Intan', 4.0259, 101.0213, 'PRK05'],
+      ['Bagan Serai', 5.01, 100.541, 'PRK06'], ['Parit Buntar', 5.127, 100.493, 'PRK06'], ['Tanjung Malim', 3.685, 101.519, 'PRK01'],
+      ['Kuala Rompin', 2.8, 103.486, 'PHG07'], ['Muadzam Shah', 3.062, 103.083, 'PHG02'], ['Genting Highlands', 3.4236, 101.7932, 'PHG06'],
+      ['Tampin', 2.4708, 102.23, 'NGS01'], ['Sik', 5.815, 100.736, 'KDH03'],
+    ]
+    for (const [name, latitude, longitude, zone] of towns) expect(nearestJakimZone({ latitude, longitude }), name).toBe(zone)
+  })
+  it('reads an afternoon time typed without 12 hours', () => {
+    const row = { date: '20-Mei-2027', fajr: '04:45:00', syuruk: '06:03:00', dhuhr: '12:18:00', asr: '15:41:00', maghrib: '06:28:00', isha: '19:41:00' }
+    expect(parseJAKIM({ prayerTime: [row] }, 2027)['2027-05-20'].maghrib).toBe('18:28')
   })
 })

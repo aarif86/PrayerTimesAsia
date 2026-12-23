@@ -1,5 +1,6 @@
 package com.prayertimesasia.core
 
+import java.time.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -115,8 +116,9 @@ object Official {
     /**
      * Which official table applies, if any. Only when the method in use is that
      * authority's own - a user who pinned another method gets that method.
+     * [year] matters only for Selangor: whose code to ask e-Solat for on a day in that year.
      */
-    fun source(place: Place, method: CalculationMethod, zoneOverride: String?): OfficialSource? {
+    fun source(place: Place, method: CalculationMethod, zoneOverride: String?, year: Int = LocalDate.now().year): OfficialSource? {
         val country = place.countryCode?.uppercase()
         // Choosing MUIS or JAKIM near (not only inside) its country uses that
         // authority's own table too, e.g. JAKIM's Johor zone from Singapore.
@@ -124,10 +126,11 @@ object Official {
             return OfficialSource.Muis
         }
         if (method.id == "jakim") {
-            if (country == "MY") return OfficialSource.Jakim(zoneOverride ?: nearestJakimZone(place.coordinates))
+            val pinned = zoneOverride?.let { jakimPinZone(it, place.coordinates) }
+            if (country == "MY") return OfficialSource.Jakim(jakimZoneInYear(pinned ?: nearestJakimZone(place.coordinates), year))
             // A pinned zone only counts near Malaysia: its table holds Malaysian clock times.
             val near = nearestJakimZoneAndDistance(place.coordinates)
-            return if (near != null && near.second <= NEARBY_KM) OfficialSource.Jakim(zoneOverride ?: near.first) else null
+            return if (near != null && near.second <= NEARBY_KM) OfficialSource.Jakim(jakimZoneInYear(pinned ?: near.first, year)) else null
         }
         return when (country to method.id) {
             "ID" to "kemenag" -> {
@@ -141,6 +144,27 @@ object Official {
             else -> null
         }
     }
+
+    /**
+     * Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
+     * JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
+     */
+    private val SELANGOR_BEFORE_2027 = mapOf(
+        "SGR01" to "SGR01", "SGR02" to "SGR01", "SGR03" to "SGR01", "SGR04" to "SGR01", "SGR05" to "SGR01",
+        "SGR06" to "SGR02", "SGR07" to "SGR02", "SGR08" to "SGR03", "SGR09" to "SGR03",
+    )
+    private val REUSED = setOf("SGR01", "SGR02", "SGR03")
+
+    /** The code e-Solat uses in [year] for one of the app's zones (JakimZones uses the 2027 codes). */
+    fun jakimZoneInYear(zone: String, year: Int): String = if (year < 2027) SELANGOR_BEFORE_2027[zone] ?: zone else zone
+
+    /** What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then is never read as the new district. */
+    fun jakimPin(zone: String): String = if (zone in REUSED) "$zone-2027" else zone
+
+    /** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. */
+    fun jakimPinZone(pin: String, c: Coordinates): String =
+        if (pin in REUSED) nearestJakimZoneAndDistance(c) { SELANGOR_BEFORE_2027[it] == pin }?.first ?: pin
+        else pin.removeSuffix("-2027")
 
     /** Central Singapore, and how far from an authority's area its own table is still used when you choose it. */
     val SINGAPORE_CENTRE = Coordinates(1.3521, 103.8198)
@@ -215,9 +239,10 @@ object Official {
 
     fun nearestJakimZone(c: Coordinates): String = nearestJakimZoneAndDistance(c)?.first ?: "WLY01"
 
-    fun nearestJakimZoneAndDistance(c: Coordinates): Pair<String, Double>? {
+    fun nearestJakimZoneAndDistance(c: Coordinates, only: (String) -> Boolean = { true }): Pair<String, Double>? {
         var best: Pair<String, Double>? = null
         for ((zone, lat, lng) in JakimZones.points) {
+            if (!only(zone)) continue
             val d = Geo.distanceKm(c, Coordinates(lat, lng))
             if (d < (best?.second ?: Double.MAX_VALUE)) best = zone to d
         }
@@ -243,10 +268,17 @@ object Official {
             if (!date.startsWith("$year-")) continue
             val values = mapOf(Prayer.FAJR to "fajr", Prayer.SUNRISE to "syuruk", Prayer.DHUHR to "dhuhr",
                 Prayer.ASR to "asr", Prayer.MAGHRIB to "maghrib", Prayer.ISHA to "isha")
-            val row = values.mapNotNull { (p, k) -> r.string(k)?.let(::hhmm)?.let { p.raw to it } }.toMap()
+            val row = values.mapNotNull { (p, k) -> r.string(k)?.let(::hhmm)?.let { p.raw to if (p in AFTERNOON) afternoon(it) else it } }.toMap()
             if (row.size == 6) out[date] = row
         }
         return out
+    }
+
+    /** Asar, Maghrib and Isyak are never before noon: "06:28" there is a typing slip for 18:28. */
+    private val AFTERNOON = setOf(Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)
+    private fun afternoon(t: String): String {
+        val h = t.take(2).toInt()
+        return if (h < 12) "${h + 12}${t.drop(2)}" else t
     }
 
     private val malayMonths = mapOf(

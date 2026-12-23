@@ -1,48 +1,62 @@
 #!/usr/bin/env python3
-"""Has JAKIM e-Solat published Selangor's new district zones for 2027 yet?
+"""Do JAKIM e-Solat's nine Selangor zones still say what the apps expect?
 
-    python3 tools/check_selangor_2027.py
+    python3 tools/check_selangor_2027.py [YEAR]
 
-Selangor moves from three zones (SGR01 to SGR03) to nine district timetables
-on 1 January 2027. Until e-Solat publishes the new zone codes and a 2027 table
-for them, the apps keep using the old three zones. This prints what e-Solat
-returns now for the old codes and for the likely new ones (SGR04 to SGR09), so
-the owner or a thread can see in one command whether it is time to wire the
-new zones in (see docs/selangor-2027.md).
+From 1 January 2027 e-Solat uses SGR01 to SGR09 for Selangor's nine districts.
+This asks e-Solat for each code's year and compares 1 January with
+the Selangor Mufti Department's own district timetables (muftiselangor.gov.my,
+Takwim Solat 2027), so a changed code or a swapped district shows up at once.
+See docs/selangor-2027.md.
 """
 import json
 import sys
+import time
+import urllib.parse
 import urllib.request
 
-ZONES = [f"SGR{n:02d}" for n in range(1, 10)]
-URL = "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone={zone}"
+URL = "https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=duration&zone={zone}"
+KEYS = ("fajr", "syuruk", "dhuhr", "asr", "maghrib", "isha")
+# 1 January 2027, read from the Mufti Department's PDFs on 22 December 2026.
+# None: that district's PDF could not be read then, so only the day count is checked.
+MUFTI = {
+    "SGR01": ("Hulu Selangor", "06:06 07:18 13:20 16:42 19:16 20:31"),
+    "SGR02": ("Gombak", "06:04 07:18 13:19 16:42 19:16 20:31"),
+    "SGR03": ("Petaling", "06:04 07:18 13:19 16:42 19:16 20:31"),
+    "SGR04": ("Hulu Langat", "06:03 07:17 13:18 16:41 19:16 20:30"),
+    "SGR05": ("Sepang", "06:03 07:17 13:19 16:42 19:17 20:31"),
+    "SGR06": ("Sabak Bernam", None),
+    "SGR07": ("Kuala Selangor", "06:06 07:19 13:20 16:43 19:17 20:32"),
+    "SGR08": ("Klang", "06:05 07:18 13:20 16:43 19:18 20:32"),
+    "SGR09": ("Kuala Langat", "06:04 07:18 13:20 16:43 19:18 20:32"),
+}
 
 
-def fetch(zone: str):
-    req = urllib.request.Request(URL.format(zone=zone), headers={"User-Agent": "PrayerTimesAsia-check"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+def fetch(zone: str, year: int):
+    body = urllib.parse.urlencode({"datestart": f"{year}-01-01", "dateend": f"{year}-12-31"}).encode()
+    req = urllib.request.Request(URL.format(zone=zone), data=body, headers={"User-Agent": "PrayerTimesAsia-check"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8")).get("prayerTime") or []
 
 
 def main() -> int:
-    published = 0
-    for zone in ZONES:
+    year = int(sys.argv[1]) if len(sys.argv) > 1 else 2027
+    bad = 0
+    for zone, (district, expected) in MUFTI.items():
         try:
-            data = fetch(zone)
+            rows = fetch(zone, year)
         except Exception as e:  # network or JSON problem: say so, keep going
-            print(f"{zone}: could not read ({e})")
+            print(f"{zone} {district}: could not read ({e})")
+            bad += 1
             continue
-        rows = data.get("prayerTime")
-        if isinstance(rows, list) and rows:
-            years = sorted({r.get("date", "")[-4:] for r in rows if isinstance(r, dict)})
-            print(f"{zone}: {len(rows)} days, year {', '.join(years)}")
-            published += 1
-        else:
-            print(f"{zone}: no data ({data.get('status', 'unknown')})")
-    print()
-    print(f"{published} of {len(ZONES)} zones return a table right now.")
-    print("Wire the nine zones in only when SGR04 to SGR09 (or whatever codes JAKIM announces) return 2027 days.")
-    return 0
+        first = " ".join(rows[0][k][:5] for k in KEYS) if rows else "no days"
+        ok = len(rows) >= 365 and (year != 2027 or expected is None or first == expected)
+        bad += not ok
+        note = "ok" if ok else f"CHECK, the Mufti Department has {expected}"
+        print(f"{zone} {district}: {len(rows)} days, 1 Jan {first}  {note}")
+        time.sleep(1)  # be gentle with e-Solat
+    print(f"\n{9 - bad} of 9 zones as expected.")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

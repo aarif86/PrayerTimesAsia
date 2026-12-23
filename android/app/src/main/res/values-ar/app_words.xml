@@ -1310,7 +1310,6 @@
     <string name="nudge_later" formatted="false">{name} أبطأ بدقيقة</string>
     <string name="nudge_line" formatted="false">{name} {n} د، ضبطتها أنت</string>
     <string name="nudge_reset" formatted="false">أعد الكل كما حُسب</string>
-    <string name="source_selangor2027" formatted="false">تتحول سلانغور إلى تسعة جداول للمقاطعات في 1 يناير 2027. لم تنشر JAKIM رموز المناطق الجديدة بعد، لذا تتبع هذه الأوقات المنطقة القديمة الآن وقد تختلف عن مسجدك ببضع دقائق. سنحدّث التطبيق عندما تنشرها JAKIM. اتبع دائمًا مسجدك والجهة الدينية المحلية.</string>
     <string name="travel_sourceTitle" formatted="false">أنت بعيد عن {country}</string>
     <string name="travel_sourceBody" formatted="false">اخترت {method} في الإعدادات، لذا ما زالت أوقاتك تتبع {country}. وهنا تُحسب بمعادلتها، لا تُقرأ من جدول منشور. اتبع مكانك الحالي بدلًا من ذلك، أو أبقه إن كان هذا ما تقصده.</string>
     <string name="travel_sourceFollow" formatted="false">اتبع مكاني الحالي</string>
@@ -2587,4 +2586,97 @@
     <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
     <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
     <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
+    <string name="haram_titleMakkah" formatted="false">Masjidil Haram Jamaah</string>
+    <string name="haram_titleMadinah" formatted="false">Masjid Nabawi Jamaah</string>
+    <string name="haram_azanIn" formatted="false">{name} azan in {time}</string>
+    <string name="haram_firstCallBody" formatted="false">The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.</string>
+    <string name="haram_stepFirst" formatted="false">First call</string>
+    <string name="haram_stepFirstNote" formatted="false">about 30 to 60 min before Subuh, as reported</string>
+    <string name="haram_stepAzan" formatted="false">{name} azan {time}</string>
+    <string name="haram_stepAzanNote" formatted="false">Prayer time begins</string>
+    <string name="haram_stepJamaah" formatted="false">Jamaah about {from} to {to}</string>
+    <string name="haram_stepJamaahNote" formatted="false">Be in your row before this</string>
+    <string name="haram_minLeft" formatted="false">{from} to {to} min left</string>
+    <string name="haram_upTo" formatted="false">Up to {to} min left</string>
+    <string name="haram_waitBody" formatted="false">Jamaah usually starts about {low} to {high} minutes after the azan. Time to walk to your row.</string>
+    <string name="haram_nearBody" formatted="false">It is nearly the usual time. Take your place and close the gaps in the row.</string>
+    <string name="haram_passed" formatted="false">Jamaah may have started</string>
+    <string name="haram_passedBody" formatted="false">The usual time has passed. Check the screens or listen for the imam. You can still join the prayer.</string>
+    <string name="haram_fridayTitle" formatted="false">Khutbah starts at the azan</string>
+    <string name="haram_fridayBody" formatted="false">There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.</string>
+    <string name="haram_azanAt" formatted="false">Azan {time}</string>
+    <string name="haram_estimate" formatted="false">An estimate from reports, not an official time. The screens inside the mosque are the real signal.</string>
+    <string name="haram_janazah" formatted="false">A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.</string>
+    <string name="haram_stepJanazah" formatted="false">Janazah prayer, if announced</string>
+    <string name="haram_stepJanazahNote" formatted="false">Often right after the prayer. No fixed time.</string>
+    <string name="haram_tahajjud" formatted="false">Tahajjud time</string>
+    <string name="haram_tahajjudBody" formatted="false">The early call you may hear now is for tahajjud. It is not prayer time yet. The azan is the second call.</string>
+    <string name="haram_beforeBody" formatted="false">Jamaah usually starts about {low} to {high} minutes after the azan.</string>
+    <string name="haram_nodeTahajjud" formatted="false">Tahajjud</string>
+    <string name="haram_nodeAzan" formatted="false">Azan {time}</string>
+    <string name="haram_nodeJamaah" formatted="false">Jamaah {from} to {to}</string>
+    <string name="haram_nodeJanazah" formatted="false">Janazah</string>
+    <string name="haram_nodeAzanName" formatted="false">Azan</string>
+    <string name="haram_nodeJamaahName" formatted="false">Iqamah</string>
+    <string name="haram_nodeJanazahNote" formatted="false">If announced</string>
+    <string name="haram_nodeReady" formatted="false">Get ready</string>
+    <string name="haram_tag" formatted="false">Estimate</string>
+    <string name="haram_guideLink" formatted="false">How to pray Janazah</string>
+    <string name="haram_guideOpen" formatted="false">Open</string>
+    <string name="janazah_title" formatted="false">How to pray Janazah</string>
+    <string name="janazah_intro" formatted="false">Follow the imam. You stand the whole time, with no ruku and no sujud. Four takbirs, then the salam. After the first takbir everything is said quietly.</string>
+    <string name="janazah_s1t" formatted="false">Takbir, then Al-Fatihah</string>
+    <string name="janazah_s1n" formatted="false">Raise your hands and say Allahu akbar. Read Al-Fatihah quietly.</string>
+    <string name="janazah_s2t" formatted="false">Takbir, then selawat</string>
+    <string name="janazah_s2n" formatted="false">Send blessings on the Prophet, as in the last tahiyyat.</string>
+    <string name="janazah_s3t" formatted="false">Takbir, then dua for the one who passed</string>
+    <string name="janazah_s3n" formatted="false">Ask Allah to forgive and have mercy.</string>
+    <string name="janazah_s4t" formatted="false">Takbir, then dua for all of us</string>
+    <string name="janazah_s4n" formatted="false">Ask for the reward and for forgiveness.</string>
+    <string name="janazah_s5t" formatted="false">Salam</string>
+    <string name="janazah_s5n" formatted="false">To the right, and then to the left.</string>
+    <string name="janazah_more" formatted="false">Show more, with Arabic and rumi</string>
+    <string name="janazah_less" formatted="false">Show less</string>
+    <string name="janazah_man" formatted="false">Man</string>
+    <string name="janazah_woman" formatted="false">Woman</string>
+    <string name="janazah_m1" formatted="false">Said quietly. You may say Amin at the end.</string>
+    <string name="janazah_m2" formatted="false">O Allah, send blessings and favour on Muhammad and his family, as You did on Ibrahim and his family. You are Praiseworthy and Glorious.</string>
+    <string name="janazah_m3" formatted="false">O Allah, forgive, have mercy, keep safe and pardon. Honour the place and make the grave wide. Wash away the faults, give a better home, family and spouse, admit into Paradise and protect from the punishment of the grave and the Fire.</string>
+    <string name="janazah_m4" formatted="false">O Allah, do not deprive us of the reward, and do not test us after. Forgive us and the one who passed.</string>
+    <string name="janazah_m5" formatted="false">Peace and the mercy of Allah be on you. Said to the right, and then to the left.</string>
+    <string name="janazah_alt" formatted="false">Or a simple dua you know</string>
+    <string name="janazah_altm" formatted="false">Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.</string>
+    <string name="janazah_source" formatted="false">Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.</string>
+    <string name="haram_nodeRange" formatted="false">{from} to {to}</string>
+    <string name="haram_alertFirstTitle" formatted="false">Tahajjud time</string>
+    <string name="haram_alertFirstBody" formatted="false">The early call may be heard now. {name} azan is at {time}.</string>
+    <string name="haram_alertSoonTitle" formatted="false">Jamaah soon</string>
+    <string name="haram_alertSoonBody" formatted="false">{name} jamaah usually starts about {from} to {to}. Time to walk to your row.</string>
+    <string name="haram_setGroup" formatted="false">Haram alerts</string>
+    <string name="haram_setFirst" formatted="false">First call (tahajjud)</string>
+    <string name="haram_setFirstNote" formatted="false">About 50 minutes before Subuh. Subuh only.</string>
+    <string name="haram_setSoon" formatted="false">Jamaah soon</string>
+    <string name="haram_setSoonNote" formatted="false">About 5 minutes before the usual start.</string>
+    <string name="haram_setFoot" formatted="false">These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.</string>
+    <string name="haram_sahurTitle" formatted="false">Sahur time</string>
+    <string name="haram_sahurEnds" formatted="false">Sahur ends in {time}</string>
+    <string name="haram_sahurBody" formatted="false">Imsak is at {imsak}. {name} azan follows at {azan}.</string>
+    <string name="haram_nodeSahur" formatted="false">Sahur</string>
+    <string name="haram_nodeTaraweeh" formatted="false">Taraweeh</string>
+    <string name="haram_nodeAfterJanazah" formatted="false">After Janazah</string>
+    <string name="haram_janazahThenTaraweeh" formatted="false">Janazah, then Taraweeh</string>
+    <string name="haram_janazahThenTaraweehBody" formatted="false">Isyak jamaah is done. A Janazah prayer often comes first, then Taraweeh begins.</string>
+    <string name="haram_taraweehNow" formatted="false">Taraweeh may have started</string>
+    <string name="haram_taraweehBody" formatted="false">Taraweeh follows Isyak. Check the screens inside the mosque.</string>
+    <string name="haram_qiyam" formatted="false">In the last 10 nights Qiyam is prayed late in the night. The time changes, so check the screens.</string>
+    <string name="haram_lockAzanIn" formatted="false">{name} azan in</string>
+    <string name="haram_lockJamaahFrom" formatted="false">Jamaah may start in</string>
+    <string name="haram_lockJamaahBy" formatted="false">Jamaah usually within</string>
+    <string name="haram_lockSahurEnds" formatted="false">Sahur ends in</string>
+    <string name="haram_setCard" formatted="false">Show the Haram card</string>
+    <string name="haram_setCardNote" formatted="false">The jamaah card on the Prayer screen and the Lock Screen.</string>
+    <string name="haram_lockOff" formatted="false">Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.</string>
+    <string name="haram_lockErr" formatted="false">The Lock Screen card could not start. {why}</string>
+    <string name="janazah_group" formatted="false">Group</string>
+    <string name="haram_hide" formatted="false">Hide this card</string>
 </resources>

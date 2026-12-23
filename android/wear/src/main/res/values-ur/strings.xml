@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine drafts: a native speaker should read them before release. -->
+<resources>
+    <string name="open_phone">سیٹ اپ کرنے کے لیے اپنی گھڑی پر Prayer Times Asia کھولیں</string>
+    <string name="setup_title">آپ کہاں ہیں؟</string>
+    <string name="setup_use_location">میرا مقام استعمال کریں</string>
+    <string name="setup_finding">آپ کا مقام تلاش ہو رہا ہے…</string>
+    <string name="setup_no_location">آپ کی گھڑی آپ کا مقام نہیں ڈھونڈ سکی۔ اس کی جگہ نیچے سے شہر چنیں۔</string>
+    <string name="setup_pick_city">یا شہر چنیں</string>
+    <string name="setup_near">{city} کے قریب</string>
+    <string name="setup_phone_note">کیا ایپ آپ کے فون پر بھی ہے؟ اسے ایک بار کھولیں اور آپ کی گھڑی اس کے اوقات اور ترتیبات پر چلے گی۔</string>
+    <string name="change_place">بدلیں</string>
+    <string name="complication_label">اگلی نماز</string>
+    <string name="tile_label">اگلی نماز</string>
+    <string name="watch_alerts_title">اس گھڑی پر اطلاعات</string>
+    <string name="watch_alerts_on">آن</string>
+    <string name="watch_alerts_off">بند</string>
+    <string name="watch_alerts_note">آپ کی گھڑی ہر نماز پر خود ہی تھرتھراتی ہے، چاہے فون دور ہو۔ پھر آپ کا فون اس گھڑی کو نماز کی اطلاعات بھیجنا بند کر دیتا ہے۔</string>
+    <string name="watch_alerts_exact">درست اوقات کی اجازت دیں</string>
+    <string name="watch_alerts_no_notify">اطلاعات پانے کے لیے گھڑی کی ترتیبات میں Prayer Times Asia کی اطلاعات کی اجازت دیں۔</string>
+    <string name="watch_alerts_channel">نماز کی اطلاعات</string>
+</resources>
