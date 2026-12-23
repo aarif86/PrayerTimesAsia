@@ -156,7 +156,7 @@ struct QiblaView: View {
         VStack(spacing: 0) {
             title(Theme.screenTitle)
             VStack(spacing: 10) {
-                RoundedRectangle(cornerRadius: 12).fill(look.palette.ac)
+                RoundedRectangle(cornerRadius: 12).fill(Color(white: 0.07))
                     .frame(width: 72, height: 72)
                     .overlay(alignment: .top) { Rectangle().fill(Color(red: 0.79, green: 0.64, blue: 0.29)).frame(height: 9).padding(.top, 16) }
                     .clipShape(RoundedRectangle(cornerRadius: 12))

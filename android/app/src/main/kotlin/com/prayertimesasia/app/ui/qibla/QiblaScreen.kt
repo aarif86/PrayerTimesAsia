@@ -184,7 +184,7 @@ private fun QiblaContent(state: AppState, place: Place) {
                 Title()
                 Column(Modifier.fillMaxWidth().padding(top = 18.dp).then(side).lookCard(look).padding(horizontal = 18.dp, vertical = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)).background(look.c.accent).clearAndSetSemantics { }, contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF111111)).clearAndSetSemantics { }, contentAlignment = Alignment.TopCenter) {
                         Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(9.dp).background(Color(0xFFC9A24A)))
                     }
                     Text(tr(R.string.qibla_haramTitle), style = lookText(22.sp, FontWeight.Bold), color = look.c.tx, textAlign = TextAlign.Center)

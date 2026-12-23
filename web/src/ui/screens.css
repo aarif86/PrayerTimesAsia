@@ -1133,7 +1133,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .v12q .q-card { width: 100%; margin-top: 22px; padding: 16px; background: var(--s-card); border: 1px solid var(--s-strk); border-radius: var(--s-r); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 /* Inside the Haram: no arrow, face the Kaaba itself */
 .v12q .q-haram { width: 100%; margin-top: 18px; padding: 28px 18px 22px; text-align: center; background: var(--s-card); border: 1px solid var(--s-strk); border-radius: var(--s-r); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.v12q .q-haram-kaaba { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 10px; background: var(--s-ac); position: relative; overflow: hidden; }
+.v12q .q-haram-kaaba { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 10px; background: #111; position: relative; overflow: hidden; }
 .v12q .q-haram-kaaba i { position: absolute; left: 0; right: 0; top: 16px; height: 9px; background: #c9a24a; }
 .v12q .q-haram-title { font: 700 22px var(--font-display); }
 .v12q .q-haram-face { font: 600 19px var(--font-display); margin-top: 8px; color: var(--s-ac); }
