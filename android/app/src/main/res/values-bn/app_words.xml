@@ -2587,8 +2587,8 @@
     <string name="journey_pairRakaat" formatted="false">{a} {na} rakaat, {b} {nb} rakaat</string>
     <string name="journey_joinFoot" formatted="false">{name} is never joined. Follow your local religious authority.</string>
     <string name="source_notChecked" formatted="false">Not yet checked against an official timetable</string>
-    <string name="haram_titleMakkah" formatted="false">Masjidil Haram jamaah</string>
-    <string name="haram_titleMadinah" formatted="false">Masjid Nabawi jamaah</string>
+    <string name="haram_titleMakkah" formatted="false">Masjidil Haram Jamaah</string>
+    <string name="haram_titleMadinah" formatted="false">Masjid Nabawi Jamaah</string>
     <string name="haram_azanIn" formatted="false">{name} azan in {time}</string>
     <string name="haram_firstCallBody" formatted="false">The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.</string>
     <string name="haram_stepFirst" formatted="false">First call</string>
@@ -2618,7 +2618,7 @@
     <string name="haram_nodeJamaah" formatted="false">Jamaah {from} to {to}</string>
     <string name="haram_nodeJanazah" formatted="false">Janazah</string>
     <string name="haram_nodeAzanName" formatted="false">Azan</string>
-    <string name="haram_nodeJamaahName" formatted="false">Jamaah</string>
+    <string name="haram_nodeJamaahName" formatted="false">Iqamah</string>
     <string name="haram_nodeJanazahNote" formatted="false">If announced</string>
     <string name="haram_nodeReady" formatted="false">Get ready</string>
     <string name="haram_tag" formatted="false">Estimate</string>
@@ -2678,4 +2678,6 @@
     <string name="haram_setCardNote" formatted="false">The jamaah card on the Prayer screen and the Lock Screen.</string>
     <string name="haram_lockOff" formatted="false">Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.</string>
     <string name="haram_lockErr" formatted="false">The Lock Screen card could not start. {why}</string>
+    <string name="janazah_group" formatted="false">Group</string>
+    <string name="haram_hide" formatted="false">Hide this card</string>
 </resources>

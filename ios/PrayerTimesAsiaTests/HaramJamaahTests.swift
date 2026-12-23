@@ -42,7 +42,7 @@ final class HaramJamaahTests: XCTestCase {
     func testMaghribIsShort() {
         let m = base.addingTimeInterval(12 * 3600)
         if case .waiting(_, _, _, let l, _)? = HaramJamaah.phase(now: m.addingTimeInterval(60), times: times(), isFriday: false) {
-            XCTAssertEqual(l, m.addingTimeInterval(600))
+            XCTAssertEqual(l, m.addingTimeInterval(480))
         } else { XCTFail() }
     }
 

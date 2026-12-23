@@ -87,7 +87,7 @@ function JanazahLine() {
 
 function JanazahGuide() {
   const [more, setMore] = useState(false)
-  const [g, setG] = useState<JanazahGender>('m')
+  const [g, setG] = useState<JanazahGender>('g')
   const L = janazahLines(g)
   const full: Array<[string, AppWordKey, { ar: string; ru: string } | null, AppWordKey]> = [
     ['1', 'janazah.s1t', L.fatihah, 'janazah.m1'], ['2', 'janazah.s2t', L.selawat, 'janazah.m2'],
@@ -105,6 +105,7 @@ function JanazahGuide() {
       {more ? (
         <div class="jz-full">
           <div class="jz-seg" role="group">
+            <button type="button" class={g === 'g' ? 'on' : ''} onClick={() => setG('g')}>{tr('janazah.group')}</button>
             <button type="button" class={g === 'm' ? 'on' : ''} onClick={() => setG('m')}>{tr('janazah.man')}</button>
             <button type="button" class={g === 'f' ? 'on' : ''} onClick={() => setG('f')}>{tr('janazah.woman')}</button>
           </div>
@@ -135,8 +136,13 @@ function JanazahGuide() {
   )
 }
 
+const HIDE_KEY = 'pta.haramCardHidden'
+const hiddenToday = (now: number) => { try { return localStorage.getItem(HIDE_KEY) === new Date(now).toDateString() } catch { return false } }
+
 export function HaramJamaahCard({ now }: { now: number }) {
+  const [hidden, setHidden] = useState(() => hiddenToday(now))
   const place = store.activePlace
+  if (hidden) return null
   if (!place) return null
   const site = haramSite(place.coordinates)
   if (!site) return null
@@ -198,7 +204,9 @@ export function HaramJamaahCard({ now }: { now: number }) {
   const title = tr(`haram.title${site === 'makkah' ? 'Makkah' : 'Madinah'}`)
   return (
     <section class="haram-card" aria-label={title}>
-      <div class="haram-head"><HaramMark site={site} /><span>{title}</span><em class="haram-tag">{tr('haram.tag')}</em></div>
+      <div class="haram-head"><HaramMark site={site} /><span>{title}</span><em class="haram-tag">{tr('haram.tag')}</em>
+        <button type="button" class="haram-x" aria-label={tr('haram.hide')} onClick={() => { try { localStorage.setItem(HIDE_KEY, new Date(now).toDateString()) } catch { /* private mode */ } setHidden(true) }}>×</button>
+      </div>
       {body}
       {ramadan && store.hijriOf(now).day >= 21 && phase.kind !== 'before' && phase.kind !== 'friday' && phase.prayer === 'isha' ? <p class="haram-janazah">{tr('haram.qiyam')}</p> : null}
       <p class="haram-fine">{tr('haram.estimate')}</p>

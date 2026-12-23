@@ -17,6 +17,7 @@ struct HaramJamaahCard: View {
            let day = model.day(containing: now),
            let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: isFridayHere, ramadan: ramadan) {
             card(site: site, phase: phase)
+                .padding(.bottom, 16)
         }
     }
 
@@ -59,6 +60,16 @@ struct HaramJamaahCard: View {
                     .font(.caption2.weight(.semibold)).tracking(1.2).foregroundStyle(goldText)
                     .padding(.horizontal, 9).padding(.vertical, 3)
                     .background(gold.opacity(0.16), in: Capsule())
+                Button {
+                    model.prefs.haramCard = false
+                    LiveCountdown.refresh(model, force: true)
+                } label: {
+                    Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(inkSoft)
+                        .frame(width: 28, height: 28)
+                        .background(inkSoft.opacity(0.14), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(W("haram.hide"))
             }
             content(phase)
             if ramadan, model.hijri(of: now).day >= 21, qiyamShows(phase) {

@@ -61,3 +61,5 @@ Subuh 15 to 25, Zohor 15 to 20, Asar 15 to 20, Maghrib 5 to 10, Isyak 10 to 20.
 | 19 Dec 2026 | Isyak | 7:13 pm | about 7:23 pm (owner says about 10 min) | about 10 min |
 
 Range now used in the mockup: Subuh 15 to 20, Zohor and Asar 8 to 13 (Asar not yet observed), Maghrib 5 to 10 (not yet observed), Isyak 8 to 13. One reading each so far, widened a little.
+
+Reading 23 Dec 2026, Madinah (Masjid Nabawi), Maghrib: azan 5:40 pm, iqamah 5:46 pm (gap 6 min). Maghrib range now 5 to 8.

@@ -2616,7 +2616,7 @@
   "haram.nodeJamaah": "Jamaah {from} sampai {to}",
   "haram.nodeJanazah": "Jenazah",
   "haram.nodeAzanName": "Azan",
-  "haram.nodeJamaahName": "Jamaah",
+  "haram.nodeJamaahName": "Iqamah",
   "haram.nodeJanazahNote": "Jika diumumkan",
   "haram.nodeReady": "Bersiap",
   "haram.tag": "Perkiraan",
@@ -2675,5 +2675,7 @@
   "haram.setCard": "Tampilkan kartu Haram",
   "haram.setCardNote": "Kartu jamaah di layar Salat dan Layar Kunci.",
   "haram.lockOff": "Live Activities dimatikan untuk aplikasi ini di Pengaturan iPhone, jadi kartu Layar Kunci tidak bisa tampil.",
-  "haram.lockErr": "Kartu Layar Kunci tidak dapat dimulai. {why}"
+  "haram.lockErr": "Kartu Layar Kunci tidak dapat dimulai. {why}",
+  "janazah.group": "Kelompok",
+  "haram.hide": "Sembunyikan kartu ini"
 }

@@ -2616,7 +2616,7 @@
   "haram.nodeJamaah": "Jemaah {from} hingga {to}",
   "haram.nodeJanazah": "Jenazah",
   "haram.nodeAzanName": "Azan",
-  "haram.nodeJamaahName": "Jemaah",
+  "haram.nodeJamaahName": "Iqamah",
   "haram.nodeJanazahNote": "Jika diumumkan",
   "haram.nodeReady": "Bersedia",
   "haram.tag": "Anggaran",
@@ -2675,5 +2675,7 @@
   "haram.setCard": "Papar kad Haram",
   "haram.setCardNote": "Kad jemaah di skrin Solat dan Skrin Kunci.",
   "haram.lockOff": "Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.",
-  "haram.lockErr": "Kad Skrin Kunci tidak dapat bermula. {why}"
+  "haram.lockErr": "Kad Skrin Kunci tidak dapat bermula. {why}",
+  "janazah.group": "Kumpulan",
+  "haram.hide": "Sembunyikan kad ini"
 }

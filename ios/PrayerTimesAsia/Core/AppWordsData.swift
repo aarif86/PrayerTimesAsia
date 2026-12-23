@@ -2588,8 +2588,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -2619,7 +2619,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -2679,6 +2679,8 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 
     static let msLines: [String: String] = [
@@ -5299,7 +5301,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jemaah {from} hingga {to}",
         "haram.nodeJanazah": "Jenazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jemaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "Jika diumumkan",
         "haram.nodeReady": "Bersedia",
         "haram.tag": "Anggaran",
@@ -5359,6 +5361,8 @@ extension AppWords {
         "haram.setCardNote": "Kad jemaah di skrin Solat dan Skrin Kunci.",
         "haram.lockOff": "Live Activities dimatikan untuk app ini dalam Tetapan iPhone, jadi kad Skrin Kunci tidak boleh dipaparkan.",
         "haram.lockErr": "Kad Skrin Kunci tidak dapat bermula. {why}",
+        "janazah.group": "Kumpulan",
+        "haram.hide": "Sembunyikan kad ini",
     ]
 
     static let idLines: [String: String] = [
@@ -7979,7 +7983,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} sampai {to}",
         "haram.nodeJanazah": "Jenazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "Jika diumumkan",
         "haram.nodeReady": "Bersiap",
         "haram.tag": "Perkiraan",
@@ -8039,6 +8043,8 @@ extension AppWords {
         "haram.setCardNote": "Kartu jamaah di layar Salat dan Layar Kunci.",
         "haram.lockOff": "Live Activities dimatikan untuk aplikasi ini di Pengaturan iPhone, jadi kartu Layar Kunci tidak bisa tampil.",
         "haram.lockErr": "Kartu Layar Kunci tidak dapat dimulai. {why}",
+        "janazah.group": "Kelompok",
+        "haram.hide": "Sembunyikan kartu ini",
     ]
 
     static let arLines: [String: String] = [
@@ -10628,8 +10634,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -10659,7 +10665,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -10719,6 +10725,8 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 
     static let urLines: [String: String] = [
@@ -13308,8 +13316,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -13339,7 +13347,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -13399,6 +13407,8 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 
     static let bnLines: [String: String] = [
@@ -15988,8 +15998,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -16019,7 +16029,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -16079,6 +16089,8 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 
     static let trLines: [String: String] = [
@@ -18668,8 +18680,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -18699,7 +18711,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -18759,6 +18771,8 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 
     static let frLines: [String: String] = [
@@ -21348,8 +21362,8 @@ extension AppWords {
         "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
         "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
         "source.notChecked": "Not yet checked against an official timetable",
-        "haram.titleMakkah": "Masjidil Haram jamaah",
-        "haram.titleMadinah": "Masjid Nabawi jamaah",
+        "haram.titleMakkah": "Masjidil Haram Jamaah",
+        "haram.titleMadinah": "Masjid Nabawi Jamaah",
         "haram.azanIn": "{name} azan in {time}",
         "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
         "haram.stepFirst": "First call",
@@ -21379,7 +21393,7 @@ extension AppWords {
         "haram.nodeJamaah": "Jamaah {from} to {to}",
         "haram.nodeJanazah": "Janazah",
         "haram.nodeAzanName": "Azan",
-        "haram.nodeJamaahName": "Jamaah",
+        "haram.nodeJamaahName": "Iqamah",
         "haram.nodeJanazahNote": "If announced",
         "haram.nodeReady": "Get ready",
         "haram.tag": "Estimate",
@@ -21439,5 +21453,7 @@ extension AppWords {
         "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
         "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
         "haram.lockErr": "The Lock Screen card could not start. {why}",
+        "janazah.group": "Group",
+        "haram.hide": "Hide this card",
     ]
 }

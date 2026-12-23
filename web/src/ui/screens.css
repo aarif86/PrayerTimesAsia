@@ -1771,7 +1771,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
   --hc-gold: #E2B65A; --hc-gold-hi: #F3DCA0; --hc-gold-text: #E8C676; --hc-ink: #F7F5FF; --hc-soft: rgba(236, 238, 255, 0.72);
   --hc-fill: radial-gradient(120% 90% at 100% 0%, rgba(226, 182, 90, 0.16), transparent 55%), linear-gradient(160deg, #221E5C, #0F1238 70%);
   --hc-track: rgba(255, 255, 255, 0.12);
-  position: relative; margin: 0 0 14px; padding: 20px 20px 16px; border-radius: 26px; overflow: hidden;
+  position: relative; margin: 0 0 24px; padding: 20px 20px 16px; border-radius: 26px; overflow: hidden;
   color: var(--hc-ink);
   border: 1px solid transparent;
   background: var(--hc-fill) padding-box, linear-gradient(135deg, var(--hc-gold-hi), rgba(226, 182, 90, 0.18) 38%, rgba(226, 182, 90, 0.18) 62%, var(--hc-gold)) border-box;
@@ -1896,3 +1896,6 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .jz-ru { margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .jz-mn { margin: 4px 0 0; font-size: 13px; color: var(--hc-soft); }
 .jz-source { margin: 6px 0 0; font-size: 12px; color: var(--hc-soft); }
+
+.haram-x { margin-left: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; line-height: 1; color: var(--hc-soft); background: rgba(255, 255, 255, 0.12); }
+:root[data-theme="light"] .haram-x { background: rgba(21, 26, 69, 0.1); }

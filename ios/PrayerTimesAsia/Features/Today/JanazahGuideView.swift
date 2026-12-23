@@ -6,7 +6,7 @@ struct JanazahGuideView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     @State private var more = false
-    @State private var gender: JanazahText.Gender = .man
+    @State private var gender: JanazahText.Gender = .group
 
     private var gold: Color { Color(red: 0.886, green: 0.714, blue: 0.353) }
     private var goldText: Color { scheme == .dark ? gold : Color(red: 0.48, green: 0.34, blue: 0.04) }
@@ -72,6 +72,7 @@ struct JanazahGuideView: View {
     private var fullVersion: some View {
         VStack(alignment: .leading, spacing: 0) {
             Picker("", selection: $gender) {
+                Text(W("janazah.group")).tag(JanazahText.Gender.group)
                 Text(W("janazah.man")).tag(JanazahText.Gender.man)
                 Text(W("janazah.woman")).tag(JanazahText.Gender.woman)
             }

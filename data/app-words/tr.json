@@ -2585,8 +2585,8 @@
   "journey.pairRakaat": "{a} {na} rakaat, {b} {nb} rakaat",
   "journey.joinFoot": "{name} is never joined. Follow your local religious authority.",
   "source.notChecked": "Not yet checked against an official timetable",
-  "haram.titleMakkah": "Masjidil Haram jamaah",
-  "haram.titleMadinah": "Masjid Nabawi jamaah",
+  "haram.titleMakkah": "Masjidil Haram Jamaah",
+  "haram.titleMadinah": "Masjid Nabawi Jamaah",
   "haram.azanIn": "{name} azan in {time}",
   "haram.firstCallBody": "The first call you may hear is the early call to wake up. It is not prayer time. The azan is the second call.",
   "haram.stepFirst": "First call",
@@ -2616,7 +2616,7 @@
   "haram.nodeJamaah": "Jamaah {from} to {to}",
   "haram.nodeJanazah": "Janazah",
   "haram.nodeAzanName": "Azan",
-  "haram.nodeJamaahName": "Jamaah",
+  "haram.nodeJamaahName": "Iqamah",
   "haram.nodeJanazahNote": "If announced",
   "haram.nodeReady": "Get ready",
   "haram.tag": "Estimate",
@@ -2675,5 +2675,7 @@
   "haram.setCard": "Show the Haram card",
   "haram.setCardNote": "The jamaah card on the Prayer screen and the Lock Screen.",
   "haram.lockOff": "Live Activities are off for this app in iPhone Settings, so the Lock Screen card cannot show.",
-  "haram.lockErr": "The Lock Screen card could not start. {why}"
+  "haram.lockErr": "The Lock Screen card could not start. {why}",
+  "janazah.group": "Group",
+  "haram.hide": "Hide this card"
 }

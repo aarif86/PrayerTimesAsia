@@ -18,7 +18,7 @@ describe('Haram jamaah estimate', () => {
   })
   it('has a range for each prayer and none for sunrise', () => {
     expect(haramGap('fajr')).toEqual({ low: 15, high: 20 })
-    expect(haramGap('maghrib')).toEqual({ low: 5, high: 10 })
+    expect(haramGap('maghrib')).toEqual({ low: 5, high: 8 })
     expect(haramGap('sunrise')).toBeNull()
   })
   it('shows the first call before Subuh', () => {
@@ -36,7 +36,7 @@ describe('Haram jamaah estimate', () => {
     expect(haramPhase(at(430), times, true)).toMatchObject({ kind: 'friday', started: true })
   })
   it('keeps Maghrib short', () => {
-    expect(haramPhase(at(721), times, false)).toMatchObject({ kind: 'waiting', prayer: 'maghrib', latest: at(730) })
+    expect(haramPhase(at(721), times, false)).toMatchObject({ kind: 'waiting', prayer: 'maghrib', latest: at(728) })
   })
   it('shows nothing between prayers', () => {
     expect(haramPhase(at(240), times, false)).toBeNull()
