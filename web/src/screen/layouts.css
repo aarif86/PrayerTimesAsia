@@ -279,3 +279,45 @@
 /* Dark mode: the "next prayer" name in the pill fell under 4.5:1 for Isha purple on dark blue and grey.
    A lighter mix keeps it readable whatever the time of day. */
 .scr:not(.scr-light) .scr-next-name { color: color-mix(in srgb, var(--tint) 40%, #fff); }
+
+/* MARK: Layout "haram" (portrait): a tall board in the style of the Haramain screens, in our own design.
+   Big clock, both dates, each prayer in English and Arabic, Sunrise and Duha, and a green bar to the next azan. */
+
+.lay-haram { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "head" "left" "bar" "foot"; }
+.lay-haram .lay-right { display: none; }
+.lay-haram .lay-head { flex-direction: row; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 0.6) calc(var(--u) * 2); }
+.lay-haram .lay-title h1 { font-size: calc(var(--u) * 4.4); }
+.lay-haram .lay-title p { font-size: calc(var(--u) * 3); margin: 0; }
+/* The dates sit on their own band, big enough to read from across the hall. */
+.lay-haram .lay-date { order: 3; flex: 0 0 100%; display: flex; justify-content: space-between; gap: calc(var(--u) * 2); text-align: left; white-space: normal; font-size: calc(var(--u) * 3.4); color: var(--fg); padding: calc(var(--u) * 1.3) 0; border-block: 2px solid var(--gold-ink, var(--gold)); }
+.lay-haram .lay-date br { display: none; }
+.lay-haram .lay-date::first-line { font-weight: 600; }
+.lay-haram .scr-hero { justify-items: center; text-align: center; }
+.lay-haram .scr-big { font-size: calc(var(--u) * 19); text-align: center; }
+.lay-haram .scr-hero .scr-next, .lay-haram .scr-hero .scr-progress { display: none; }
+.lay-haram .lay-left { gap: calc(var(--u) * 1.4); }
+.lay-haram .haram-times { gap: calc(var(--u) * 0.8); }
+.lay-haram .haram-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); border-radius: calc(var(--u) * 1.8); padding: 0 calc(var(--u) * 2.6); background: var(--fill); }
+.lay-haram .haram-row .scr-name { font-size: calc(var(--u) * 3.8); }
+.lay-haram .haram-mid { display: grid; justify-items: center; align-content: center; padding-inline: calc(var(--u) * 1.6); }
+.lay-haram .haram-row .scr-t { font-size: min(calc(var(--u) * 8.6), var(--tcap)); justify-self: center; }
+.lay-haram .haram-row .scr-iq { font-size: calc(var(--u) * 2.4); }
+.lay-haram .haram-row .scr-iq .scr-t { font-size: 1em; font-weight: 600; }
+.lay-haram .haram-ar { font-family: var(--arabic); font-size: calc(var(--u) * 5.2); font-weight: 600; text-align: right; justify-self: end; line-height: 1.3; }
+.lay-haram .haram-row.on { background: color-mix(in srgb, var(--gold-ink, var(--gold)) 16%, var(--fill)); box-shadow: inset 0 0 0 calc(var(--u) * 0.2) var(--gold-ink, var(--gold)); }
+.lay-haram .haram-row.on .scr-name { color: inherit; }
+.lay-haram .haram-row.passed { opacity: 0.7; }
+.lay-haram .haram-extras { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 0.8); flex: none; }
+.lay-haram .haram-extra { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.4) calc(var(--u) * 2.4); border-radius: calc(var(--u) * 1.8); background: var(--fill); }
+.lay-haram .haram-extra-name { display: grid; line-height: 1.25; }
+.lay-haram .haram-extra-name b { font-size: calc(var(--u) * 2.8); font-weight: 600; }
+.lay-haram .haram-extra-name i { font-style: normal; font-family: var(--arabic); font-size: calc(var(--u) * 3); color: var(--fg2); }
+.lay-haram .haram-extra .scr-t { font-size: min(calc(var(--u) * 5.8), var(--tcap)); font-weight: 700; }
+/* The green bar: always green, white writing, in light and dark. */
+.lay-haram .haram-next { margin: 0; flex: none; display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 2); padding: calc(var(--u) * 1.8) calc(var(--u) * 3); border-radius: calc(var(--u) * 2.2); background: #1d5a45; color: #fff; }
+.lay-haram .haram-next-label { display: grid; line-height: 1.3; }
+.lay-haram .haram-next-label b { font-size: calc(var(--u) * 3.6); font-weight: 600; }
+.lay-haram .haram-next-label i { font-style: normal; font-family: var(--arabic); font-size: calc(var(--u) * 3); opacity: 0.85; }
+.lay-haram .haram-next-time { font-size: calc(var(--u) * 9); font-weight: 800; font-variant-numeric: tabular-nums; }
+.lay-haram .lay-bar .scr-notice { font-size: calc(var(--u) * 3.2); }
+.lay-haram .lay-bar { border-radius: calc(var(--u) * 3); }

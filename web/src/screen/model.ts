@@ -1,7 +1,7 @@
 import { computeFor, type PrayerDay } from '../core/engine'
 import { defaultAuthority, type CalendarAnnouncement, type HijriEvent, type MonthStart } from '../core/calendarSanad'
 import { gregorianFromHijri, type HijriDate } from '../core/hijri'
-import { qiblaDays, sunPosition } from '../core/falak'
+import { qiblaDays, solarNoon, sunPosition, timeWhenAltitude } from '../core/falak'
 import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart, previewShift, type CivilDay } from '../core/season'
 import { officialSourceFor, sourceLabel, type OfficialSource } from '../core/official'
 import type { Place } from '../core/place'
@@ -26,6 +26,8 @@ export interface ScreenDay {
   ramadan: boolean
   /** Ramadan: 10 minutes before Subuh, as MUIS, JAKIM and Kemenag publish it. */
   imsak: number | null
+  /** When Duha (Dhuha) begins: the sun 4.5 degrees up, never before Syuruk. The same rule as the app's Show more. */
+  duha: number | null
   source: string
   /** The Hijri date as the masjid's authority counts it. */
   hijri: HijriDate
@@ -141,7 +143,9 @@ export function screenDay(ms: number, c: ScreenConfig, lookup: RowLookup): Scree
   }
   const raya = hijri.month === 10 && hijri.day === 1
   const eid = raya && c.ramadan.eidAt ? at(c.ramadan.eidAt) : null
-  return { day, iqamah, friday, ramadan, imsak: ramadan ? day.times.fajr - 10 * 60_000 : null, source, hijri, tarawih, qiyam, eid, raya }
+  const dh = timeWhenAltitude(4.5, solarNoon(day.year, day.month, day.day, coords.longitude), coords, false)
+  const duha = dh == null ? null : Math.ceil(Math.max(dh, day.times.sunrise) / 60_000) * 60_000
+  return { day, iqamah, friday, ramadan, imsak: ramadan ? day.times.fajr - 10 * 60_000 : null, duha, source, hijri, tarawih, qiyam, eid, raya }
 }
 
 export type Phase =
@@ -301,6 +305,7 @@ export const ARABIC: Record<Prayer, string> = {
   fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
 }
 export const ARABIC_FRIDAY = 'الجمعة'
+export const ARABIC_DUHA = 'الضحى'
 
 export function name(p: Prayer, style: NamingStyle, friday: boolean, arabic: boolean): string {
   if (arabic) return p === 'dhuhr' && friday ? ARABIC_FRIDAY : ARABIC[p]
@@ -314,7 +319,7 @@ export function inFridayWindow(weekday: number, now: number, maghrib: number, dh
 
 export interface Words {
   next: string; iqamah: string; azan: string; iqamahIn: string; silence: string; inPrayer: string
-  khutbah: string; khutbahIn: string; imsak: string; iftar: string; ends: (n: string) => string; fullScreen: string
+  khutbah: string; khutbahIn: string; imsak: string; duha: string; nextAzan: string; iftar: string; ends: (n: string) => string; fullScreen: string
   edit: string; source: string; getApp: string; noPlace: string
   nowTag: string; inTag: (d: string) => string; scan: string
   clockOff: (min: number, slow: boolean) => string; friday: string
@@ -330,7 +335,7 @@ export interface Words {
 export const WORDS: Record<ScreenLanguage, Words> = {
   en: {
     next: 'Next', iqamah: 'Iqamah', azan: 'Azan', iqamahIn: 'Iqamah in', silence: 'Please silence your phone',
-    inPrayer: 'Prayer in progress', khutbah: 'Khutbah', khutbahIn: 'Khutbah in', imsak: 'Imsak', iftar: 'Iftar', ends: (n) => `${n} ends`,
+    inPrayer: 'Prayer in progress', khutbah: 'Khutbah', khutbahIn: 'Khutbah in', imsak: 'Imsak', duha: 'Duha', nextAzan: 'Next azan after', iftar: 'Iftar', ends: (n) => `${n} ends`,
     fullScreen: 'Press OK or click for full screen', edit: 'Edit screen', source: 'Times', getApp: 'Prayer times on your phone',
     noPlace: 'Choose the masjid\'s location to show prayer times.',
     nowTag: 'Now', inTag: (d) => `in ${d}`, scan: 'Scan for iqamah times',
@@ -343,7 +348,7 @@ export const WORDS: Record<ScreenLanguage, Words> = {
   },
   ms: {
     next: 'Seterusnya', iqamah: 'Iqamah', azan: 'Azan', iqamahIn: 'Iqamah dalam', silence: 'Sila senyapkan telefon bimbit anda',
-    inPrayer: 'Solat sedang didirikan', khutbah: 'Khutbah', khutbahIn: 'Khutbah dalam', imsak: 'Imsak', iftar: 'Berbuka', ends: (n) => `Tamat ${n}`,
+    inPrayer: 'Solat sedang didirikan', khutbah: 'Khutbah', khutbahIn: 'Khutbah dalam', imsak: 'Imsak', duha: 'Dhuha', nextAzan: 'Azan seterusnya dalam', iftar: 'Berbuka', ends: (n) => `Tamat ${n}`,
     fullScreen: 'Tekan OK atau klik untuk skrin penuh', edit: 'Ubah skrin', source: 'Waktu', getApp: 'Waktu solat di telefon anda',
     noPlace: 'Pilih lokasi masjid untuk memaparkan waktu solat.',
     nowTag: 'Sekarang', inTag: (d) => `${d} lagi`, scan: 'Imbas untuk waktu iqamah',
@@ -356,7 +361,7 @@ export const WORDS: Record<ScreenLanguage, Words> = {
   },
   id: {
     next: 'Berikutnya', iqamah: 'Iqamah', azan: 'Azan', iqamahIn: 'Iqamah dalam', silence: 'Mohon nonaktifkan nada dering ponsel',
-    inPrayer: 'Salat sedang berlangsung', khutbah: 'Khutbah', khutbahIn: 'Khutbah dalam', imsak: 'Imsak', iftar: 'Berbuka', ends: (n) => `Akhir ${n}`,
+    inPrayer: 'Salat sedang berlangsung', khutbah: 'Khutbah', khutbahIn: 'Khutbah dalam', imsak: 'Imsak', duha: 'Dhuha', nextAzan: 'Azan berikutnya dalam', iftar: 'Berbuka', ends: (n) => `Akhir ${n}`,
     fullScreen: 'Tekan OK atau klik untuk layar penuh', edit: 'Ubah layar', source: 'Jadwal', getApp: 'Jadwal salat di ponsel Anda',
     noPlace: 'Pilih lokasi masjid untuk menampilkan jadwal salat.',
     nowTag: 'Sekarang', inTag: (d) => `${d} lagi`, scan: 'Pindai untuk jadwal iqamah',

@@ -259,7 +259,7 @@ select.sp-input option { background: #161a36; color: #fff; }
 .lt-big { grid-template: "s s" 2fr "c t" 1fr / 1fr 2fr; }
 .lt-big .s { background: #7a82c4; }
 .lt-port { grid-template: "c" 0.8fr "t" 1.2fr "s" 1.2fr "n" 0.4fr / 1fr; width: 36px; height: 62px; justify-self: center; }
-.lt-portT { grid-template: "c" 0.8fr "t" 2fr / 1fr; width: 36px; height: 62px; justify-self: center; }
+.lt-portT, .lt-haram { grid-template: "c" 0.8fr "t" 2fr / 1fr; width: 36px; height: 62px; justify-self: center; }
 .lt .c { grid-area: c; } .lt .t { grid-area: t; } .lt .s { grid-area: s; } .lt .n { grid-area: n; }
 
 /* Slides */
