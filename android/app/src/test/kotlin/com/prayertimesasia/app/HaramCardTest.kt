@@ -51,9 +51,10 @@ class HaramCardTest {
     private fun demo(now: Instant, a: Appearance, style: TodayStyle = TodayStyle.CENTRE) =
         DemoConfig(variant = "makkah", style = style, appearance = a, now = now)
 
+    /** Hadith cards off, so the pictures show only the card (owner, 24 Dec 2026). */
     private fun state(d: DemoConfig): AppState {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
-        return AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), d.preferences(), fixedNow = d.now, sideEffects = false,
+        return AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), d.preferences().copy(showHadith = false), fixedNow = d.now, sideEffects = false,
             localeOverride = Locale("en", "AU")).also { Demo.seed(it, d) }
     }
 
