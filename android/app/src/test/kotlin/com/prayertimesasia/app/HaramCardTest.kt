@@ -101,6 +101,18 @@ class HaramCardTest {
     @Test fun guide_full_dark() = guide("guide-full-dark", Appearance.DARK, true)
     @Test fun guide_full_light() = guide("guide-full-light", Appearance.LIGHT, true)
 
+    @Test fun stepFourHasTwoChoicesBeforeTheSalam() {
+        val s = state(demo(at(5, 40), Appearance.LIGHT))
+        compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Rabbana atina", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Simple").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Rabbana atina", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Allahumma la tahrimna", substring = true).assertDoesNotExist()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step4-simple-light.png")
+    }
+
     @Test fun xHidesTheCard() {
         val s = state(demo(at(5, 36), Appearance.DARK))
         compose.setContent { PrayerTimesRoot(s) }
@@ -118,7 +130,7 @@ class HaramCardTest {
         val on = plan(prefs)
         val fajr = Resolver(prefs, locale = Locale("en", "SG")).day(now)!!.time(Prayer.FAJR)
         assertEquals(fajr.minusSeconds(3000), on.first { it.id.endsWith("-haramfirst") }.at)
-        assertEquals(fajr.plusSeconds(600), on.first { it.id.endsWith("-haramsoon") }.at)
+        assertEquals(fajr.plusSeconds(540), on.first { it.id.endsWith("-haramsoon") }.at)
         assertTrue(plan(prefs.copy(notificationsEnabled = false)).any { it.id.endsWith("-haramsoon") })
         assertTrue(plan(prefs.copy(haramFirstCallAlert = false, haramSoonAlert = false)).none { "-haram" in it.id })
         assertTrue(plan(prefs.copy(manualPlace = DemoConfig().pasirRis)).none { "-haram" in it.id })

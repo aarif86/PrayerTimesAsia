@@ -167,7 +167,7 @@ enum LiveCountdown {
             let tara = ramadan && p == .isha
             label = tara ? (now <= latest.addingTimeInterval(HaramJamaah.afterGrace) ? W("haram.janazahThenTaraweeh") : W("haram.taraweehNow")) : W("haram.passed")
         }
-        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
+        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 14, high: 20)
         let earliest = azan.addingTimeInterval(Double(g.low) * 60)
         let latest = azan.addingTimeInterval(Double(g.high) * 60)
         let tara = ramadan && prayer == .isha

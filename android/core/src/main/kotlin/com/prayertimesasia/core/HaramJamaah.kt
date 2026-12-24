@@ -26,9 +26,9 @@ object HaramJamaah {
 
     /** Minutes after the azan. */
     fun gap(prayer: Prayer): Gap? = when (prayer) {
-        Prayer.FAJR -> Gap(15, 20)
+        Prayer.FAJR -> Gap(14, 20)
         Prayer.DHUHR -> Gap(8, 13)
-        Prayer.ASR -> Gap(8, 13)
+        Prayer.ASR -> Gap(8, 15)
         Prayer.MAGHRIB -> Gap(5, 8)
         Prayer.ISHA -> Gap(8, 13)
         else -> null

@@ -114,7 +114,7 @@ struct HaramJamaahCard: View {
     private func content(_ phase: HaramJamaah.Phase) -> some View {
         switch phase {
         case .beforeAzan(let prayer, let azan, let firstCall):
-            let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
+            let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 14, high: 20)
             let imsak = azan.addingTimeInterval(-HaramJamaah.imsakBefore)
             let sahur = ramadan && prayer == .fajr && now < imsak
             if sahur {
@@ -201,7 +201,7 @@ struct HaramJamaahCard: View {
 
     /// One look, four equal parts: tahajjud (or the lead up), azan, jamaah window, Janazah. One glowing dot.
     private func timeline(prayer: Prayer, azan: Date, firstCall: Bool) -> some View {
-        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 15, high: 20)
+        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 14, high: 20)
         let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
         let earliest = azan.addingTimeInterval(Double(g.low) * 60)
         let latest = azan.addingTimeInterval(Double(g.high) * 60)

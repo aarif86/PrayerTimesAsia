@@ -87,7 +87,7 @@ struct HijriMonthCard: View {
                         }
                         if IslamicDays.of(sel.h).contains(where: { $0.kind == .rejabStart }) {
                             let rw = RajabDua.words(model.appLang)
-                            Text(RajabDua.arabic).font(.title3).padding(.top, 6)
+                            Text(RajabDua.arabic).font(.title3).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
                                 .environment(\.layoutDirection, .rightToLeft)
                             Text(rw.meaning).font(.subheadline)
                             Text(rw.weak).font(.caption).foregroundStyle(.secondary)

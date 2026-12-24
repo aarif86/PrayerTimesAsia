@@ -7,6 +7,8 @@ struct JanazahGuideView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var more = false
     @State private var gender: JanazahText.Gender = .group
+    /// Step 4 has two choices: the recommended dua, or a simple one most people know.
+    @State private var simple = false
 
     private var gold: Color { Color(red: 0.886, green: 0.714, blue: 0.353) }
     private var goldText: Color { scheme == .dark ? gold : Color(red: 0.48, green: 0.34, blue: 0.04) }
@@ -21,7 +23,8 @@ struct JanazahGuideView: View {
         [FullStep(n: "1", title: W("janazah.s1t"), line: JanazahText.fatihah, meaning: W("janazah.m1")),
          FullStep(n: "2", title: W("janazah.s2t"), line: JanazahText.selawat, meaning: W("janazah.m2")),
          FullStep(n: "3", title: W("janazah.s3t"), line: JanazahText.deceased(gender), meaning: W("janazah.m3")),
-         FullStep(n: "4", title: W("janazah.s4t"), line: JanazahText.all(gender), meaning: W("janazah.m4")),
+         FullStep(n: "4", title: W("janazah.s4t"), line: simple ? JanazahText.alt : JanazahText.all(gender),
+                  meaning: simple ? W("janazah.altm") : W("janazah.m4")),
          FullStep(n: "5", title: W("janazah.s5t"), line: JanazahText.salam, meaning: W("janazah.m5"))]
     }
 
@@ -80,9 +83,8 @@ struct JanazahGuideView: View {
             .padding(.bottom, 8)
             ForEach(fullSteps, id: \.n) { step in
                 stepBlock(badgeText: step.n, title: step.title, line: step.line, meaning: step.meaning)
-                Divider()
+                if step.n != "5" { Divider() }
             }
-            stepBlock(badgeText: "+", title: W("janazah.alt"), line: JanazahText.alt, meaning: W("janazah.altm"))
             Text(W("janazah.source")).font(.caption).foregroundStyle(.secondary).padding(.top, 10)
         }
     }
@@ -92,10 +94,22 @@ struct JanazahGuideView: View {
             badge(badgeText)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                if badgeText == "4" {
+                    Picker("", selection: $simple) {
+                        Text(W("janazah.recommended")).tag(false)
+                        Text(W("janazah.simple")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .padding(.vertical, 4)
+                }
+                // fixedSize: without it iOS measures tall Arabic lines short and ends a long dua in "…".
                 Text(line.ar).font(.system(size: 22)).lineSpacing(8)
-                    .frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
-                Text(line.ru).font(.body.weight(.semibold))
-                Text(meaning).font(.footnote).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.trailing)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                Text(line.ru).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                Text(meaning).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, 14)

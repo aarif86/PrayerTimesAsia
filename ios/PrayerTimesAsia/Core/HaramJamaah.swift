@@ -26,9 +26,9 @@ enum HaramJamaah {
     /// Minutes after the azan. Ranges from reports, not an official table.
     static func gap(_ prayer: Prayer) -> Gap? {
         switch prayer {
-        case .fajr: Gap(low: 15, high: 20)
+        case .fajr: Gap(low: 14, high: 20)
         case .dhuhr: Gap(low: 8, high: 13)
-        case .asr: Gap(low: 8, high: 13)
+        case .asr: Gap(low: 8, high: 15)
         case .maghrib: Gap(low: 5, high: 8)
         case .isha: Gap(low: 8, high: 13)
         case .sunrise: nil

@@ -1900,6 +1900,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .jz-seg button.on { background: rgba(226, 182, 90, 0.35); font-weight: 600; }
 .jz-step { display: flex; gap: 12px; padding: 14px 0; border-top: 0.5px solid rgba(128, 128, 128, 0.25); }
 .jz-num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--hc-gold-text); background: rgba(226, 182, 90, 0.18); }
+.jz-step > div { flex: 1; min-width: 0; }
 .jz-step h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--hc-gold-text); }
 .jz-ar { margin: 6px 0 0; font-size: 22px; line-height: 1.7; text-align: right; font-family: "Geeza Pro", "Noto Naskh Arabic", "Amiri", serif; }
 .jz-ru { margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; }

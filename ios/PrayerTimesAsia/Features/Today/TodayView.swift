@@ -1737,7 +1737,7 @@ private struct RajabNote: View {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(spacing: 6) {
                         Text(w.title).font(.headline)
-                        Text(RajabDua.arabic).font(.title2).multilineTextAlignment(.center)
+                        Text(RajabDua.arabic).font(.title2).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                             .environment(\.layoutDirection, .rightToLeft)
                         Text(w.meaning).font(.subheadline).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         Text(w.weak).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
