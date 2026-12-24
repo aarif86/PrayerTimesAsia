@@ -6,9 +6,9 @@ import { SunPath } from '../ui/Dials'
 import { LivingSky } from '../ui/LivingSky'
 import { skyAt } from '../ui/sky'
 import { startOfDay } from '../core/tz'
-import { LAYOUTS_WITH_NOTICE_BAR, LAYOUTS_WITH_SLIDES, SLIDE_SECONDS, type ScreenConfig, type ScreenLayout, type ScreenSlide } from './config'
+import { LAYOUTS_WITH_NOTICE_BAR, OBLIGATORY_PRAYERS, LAYOUTS_WITH_SLIDES, SLIDE_SECONDS, type ScreenConfig, type ScreenLayout, type ScreenSlide } from './config'
 import { FrameShape } from './Frame'
-import { clockParts, gregorianDate, name, phaseAt, screenDay, WORDS, type ScreenDay } from './model'
+import { ARABIC, ARABIC_DUHA, ARABIC_FRIDAY, clockParts, countdown, gregorianDate, name, phaseAt, screenDay, WORDS, type ScreenDay } from './model'
 import { Brand, FridayLine, Hero, lengthClass, Notice, QrCard, RamadanRibbon, Time } from './parts'
 
 /**
@@ -17,9 +17,9 @@ import { Brand, FridayLine, Hero, lengthClass, Notice, QrCard, RamadanRibbon, Ti
  */
 export function effectiveLayout(layout: ScreenLayout, portrait: boolean): ScreenLayout {
   if (layout === 'full') return 'full'
-  if (portrait) return layout === 'big' || layout === 'portT' ? layout : 'port'
+  if (portrait) return layout === 'big' || layout === 'portT' || layout === 'haram' ? layout : 'port'
   if (layout === 'port') return 'splitN'
-  if (layout === 'portT') return 'split'
+  if (layout === 'portT' || layout === 'haram') return 'split'
   return layout
 }
 
@@ -81,7 +81,7 @@ export function LayoutDisplay({ config: c, now, arabicTurn = false }: { config: 
       </div>
       {!(hide.date && hide.hijri) && (
         <p class={`lay-date${hide.date ? ' only-hijri' : ''}`}>
-          {!hide.date && gregorianDate(now, tz, c.lang)}{!hide.date && !hide.hijri && <br />}{!hide.hijri && formatHijriDate(today.hijri, hijriStyle)}
+          {!hide.date && <span>{gregorianDate(now, tz, c.lang)}</span>}{!hide.date && !hide.hijri && <br />}{!hide.hijri && <span>{formatHijriDate(today.hijri, hijriStyle)}</span>}
         </p>
       )}
     </header>
@@ -106,6 +106,38 @@ export function LayoutDisplay({ config: c, now, arabicTurn = false }: { config: 
     </footer>
   )
 
+  if (layout === 'haram') {
+    // "Next azan after": Syuruk is not an azan, so after Subuh the count runs to Zohor.
+    const nextAzan = phase.kind === 'waiting' ? OBLIGATORY_PRAYERS.map((p) => sd.day.times[p]).find((t) => t > now) ?? phase.at : null
+    return (
+      <div class={`scr lay lay-haram lay-look-${c.look} scr-${phase.kind} scr-${c.mode}${hide.clock ? ' scr-no-clock' : ''}`} style={{ '--tint': `var(--t-${tint})` }}>
+        {sky && <LivingSky colors={skyAt(now, today.day)} scheme={c.mode} soft={false} />}
+        {sky && c.mode === 'dark' && <div class="scr-shade" aria-hidden="true" />}
+        {head}
+        <div class="lay-left">
+          <div class="lay-hero"><Hero phase={phase} now={now} config={c} label={label} /></div>
+          {ribbons}
+          {showTimes && <HaramTimes sd={sd} now={now} config={c} focus={focus} isToday={isToday} />}
+          {showTimes && <HaramExtras sd={sd} config={c} />}
+          {showTimes && nextAzan != null && !hide.countdown && (
+            <p class="haram-next">
+              <span class="haram-next-label"><b>{w.nextAzan}</b><i lang="ar" dir="rtl">الأذان التالي بعد</i></span>
+              <span class="haram-next-time">{countdown(nextAzan - now)}</span>
+            </p>
+          )}
+        </div>
+        {bar}
+        {foot}
+        {phase.kind === 'prayer' && (
+          <div class="scr-dim" role="status">
+            <p>{label(phase.prayer)}</p>
+            <h2>{w.inPrayer}</h2>
+            {!hide.clock && <p class="scr-dim-clock">{clockParts(now, tz, c.h24).time}</p>}
+          </div>
+        )}
+      </div>
+    )
+  }
   return (
     <div class={`scr lay lay-${layout} lay-look-${c.look} scr-${phase.kind} scr-${c.mode}${hide.clock ? ' scr-no-clock' : ''}`} style={{ '--tint': `var(--t-${tint})` }}>
       {sky && <LivingSky colors={skyAt(now, today.day)} scheme={c.mode} soft={false} />}
@@ -153,6 +185,52 @@ function TimesList({ sd, now, config: c, label, focus, isToday, variant }: {
         )
       })}
     </ol>
+  )
+}
+
+/** Haramain-style rows: the English name on the left, the time in the middle, the Arabic name on the right. Always both languages. */
+function HaramTimes({ sd, now, config: c, focus, isToday }: { sd: ScreenDay; now: number; config: ScreenConfig; focus: Prayer; isToday: boolean }) {
+  const w = WORDS[c.lang]
+  const tz = c.place!.tz
+  return (
+    <ol class={`lay-times haram-times${c.showIqamah ? '' : ' no-iq'}`}>
+      {PRAYERS.filter((p) => p !== 'sunrise').map((p) => {
+        const on = p === focus
+        const iq = !c.showIqamah ? undefined : sd.iqamah[p as Exclude<Prayer, 'sunrise'>]
+        const passed = isToday && !on && sd.day.times[p] <= now
+        const friday = p === 'dhuhr' && sd.friday
+        return (
+          <li key={p} class={`lay-row haram-row p-${p}${on ? ' on' : ''}${passed ? ' passed' : ''}`} style={{ '--tint': `var(--t-${p})` }}>
+            <span class="scr-name">{name(p, c.names, sd.friday, false)}</span>
+            <span class="haram-mid">
+              <Time ms={sd.day.times[p]} tz={tz} h24={c.h24} />
+              {iq != null && <span class="scr-iq">{friday && c.jumuah ? w.khutbah : w.iqamah} <Time ms={iq} tz={tz} h24={c.h24} small /></span>}
+            </span>
+            <span class="haram-ar" lang="ar" dir="rtl">{friday ? ARABIC_FRIDAY : ARABIC[p]}</span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+/** Sunrise and Duha, side by side under the five prayers. */
+function HaramExtras({ sd, config: c }: { sd: ScreenDay; config: ScreenConfig }) {
+  const w = WORDS[c.lang]
+  const tz = c.place!.tz
+  const items: { key: string; label: string; ar: string; ms: number | null }[] = [
+    { key: 'sunrise', label: name('sunrise', c.names, false, false), ar: ARABIC.sunrise, ms: sd.day.times.sunrise },
+    { key: 'duha', label: w.duha, ar: ARABIC_DUHA, ms: sd.duha },
+  ]
+  return (
+    <div class="haram-extras">
+      {items.filter((i) => i.ms != null).map((i) => (
+        <p key={i.key} class="haram-extra">
+          <span class="haram-extra-name"><b>{i.label}</b><i lang="ar" dir="rtl">{i.ar}</i></span>
+          <Time ms={i.ms!} tz={tz} h24={c.h24} />
+        </p>
+      ))}
+    </div>
   )
 }
 

@@ -363,6 +363,8 @@ private fun TodayNoteView(f: TodayFrame, note: TodayNote) {
 /** At most one note shows above the times; the rest wait behind "About these times", which opens them in place. */
 @Composable
 private fun TodayNotes(f: TodayFrame) {
+    // Only inside the two Harams, and only around the azan (core/HaramJamaah.kt).
+    HaramJamaahCard(f)
     val notes = todayNotes(f)
     val first = notes.firstOrNull() ?: return
     var open by rememberSaveable { mutableStateOf(false) }

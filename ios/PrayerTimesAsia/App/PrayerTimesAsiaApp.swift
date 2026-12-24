@@ -14,6 +14,7 @@ struct PrayerTimesAsiaApp: App {
         let model = AppModel()
         _model = State(initialValue: model)
         CrashNote.shared.start()
+        Self.styleTabBar()
         // Set while the app starts, so a tap on "Remind me in 10 min" that opens the app is not lost.
         UNUserNotificationCenter.current().delegate = ForegroundAlerts.shared
         #if !targetEnvironment(macCatalyst)
@@ -22,6 +23,26 @@ struct PrayerTimesAsiaApp: App {
         #if !targetEnvironment(macCatalyst)
         // The card's refresh button runs in the app.
         LiveCardHooks.refresh = { [model] in LiveCountdown.refresh(model, force: true) }
+        #endif
+    }
+
+    /// Selected tab: the calm colour (Kiswah Gold in Dark, Dusk Indigo in Light), never black.
+    /// Not used on a Mac, where the side bar keeps its own look.
+    private static func styleTabBar() {
+        #if !targetEnvironment(macCatalyst)
+        let calm = UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0.886, green: 0.714, blue: 0.353, alpha: 1)
+            : UIColor(red: 0.227, green: 0.204, blue: 0.502, alpha: 1) }
+        let item = UITabBarItemAppearance()
+        item.selected.iconColor = calm
+        item.selected.titleTextAttributes = [.foregroundColor: calm]
+        let bar = UITabBarAppearance()
+        bar.configureWithDefaultBackground()
+        bar.stackedLayoutAppearance = item
+        bar.inlineLayoutAppearance = item
+        bar.compactInlineLayoutAppearance = item
+        UITabBar.appearance().standardAppearance = bar
+        UITabBar.appearance().scrollEdgeAppearance = bar
         #endif
     }
 
@@ -155,7 +176,9 @@ struct RootView: View {
                 SettingsView(isTab: true)
                     .modifier(NowLineRow())
                     .modifier(MacKeepReading())
-                    .tabItem { Label(W("tab.settings"), systemImage: "slider.horizontal.3") }
+                    // Plain one-colour symbol. The app-wide grey foreground levels above made this
+                    // symbol draw in layers, which showed as black lines inside the dark selected pill.
+                    .tabItem { Label { Text(W("tab.settings")) } icon: { Image(systemName: "slider.horizontal.3").symbolRenderingMode(.monochrome).foregroundStyle(.tint) } }
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
