@@ -2658,7 +2658,8 @@
     <string name="janazah_m3" formatted="false">O Allah, forgive, have mercy, keep safe and pardon. Honour the place and make the grave wide. Wash away the faults, give a better home, family and spouse, admit into Paradise and protect from the punishment of the grave and the Fire.</string>
     <string name="janazah_m4" formatted="false">O Allah, do not deprive us of the reward, and do not test us after. Forgive us and the one who passed.</string>
     <string name="janazah_m5" formatted="false">Peace and the mercy of Allah be on you. Said to the right, and then to the left.</string>
-    <string name="janazah_alt" formatted="false">Or a simple dua you know</string>
+    <string name="janazah_recommended" formatted="false">Recommended</string>
+    <string name="janazah_simple" formatted="false">Simple</string>
     <string name="janazah_altm" formatted="false">Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.</string>
     <string name="janazah_source" formatted="false">Rumi is a guide to read along, with the meaning under it. Sources are Sahih Muslim 963 for the dua for the one who passed and Ibn Majah 1498 for the dua for all of us. Please check with your local religious authority.</string>
     <string name="haram_nodeRange" formatted="false">{from} to {to}</string>

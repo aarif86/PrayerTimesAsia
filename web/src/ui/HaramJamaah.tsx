@@ -88,10 +88,12 @@ function JanazahLine() {
 function JanazahGuide() {
   const [more, setMore] = useState(false)
   const [g, setG] = useState<JanazahGender>('g')
+  /** Step 4 has two choices: the recommended dua, or a simple one most people know. */
+  const [simple, setSimple] = useState(false)
   const L = janazahLines(g)
   const full: Array<[string, AppWordKey, { ar: string; ru: string } | null, AppWordKey]> = [
     ['1', 'janazah.s1t', L.fatihah, 'janazah.m1'], ['2', 'janazah.s2t', L.selawat, 'janazah.m2'],
-    ['3', 'janazah.s3t', L.deceased, 'janazah.m3'], ['4', 'janazah.s4t', L.all, 'janazah.m4'],
+    ['3', 'janazah.s3t', L.deceased, 'janazah.m3'], ['4', 'janazah.s4t', simple ? L.alt : L.all, simple ? 'janazah.altm' : 'janazah.m4'],
     ['5', 'janazah.s5t', L.salam, 'janazah.m5'],
   ]
   return (
@@ -114,21 +116,18 @@ function JanazahGuide() {
               <span class="jz-num">{n}</span>
               <div>
                 <h4>{tr(t)}</h4>
+                {n === '4' ? (
+                  <div class="jz-seg" role="group">
+                    <button type="button" class={simple ? '' : 'on'} aria-pressed={!simple} onClick={() => setSimple(false)}>{tr('janazah.recommended')}</button>
+                    <button type="button" class={simple ? 'on' : ''} aria-pressed={simple} onClick={() => setSimple(true)}>{tr('janazah.simple')}</button>
+                  </div>
+                ) : null}
                 {line ? <p class="jz-ar" dir="rtl" lang="ar">{line.ar}</p> : null}
                 {line ? <p class="jz-ru">{line.ru}</p> : null}
                 <p class="jz-mn">{tr(m)}</p>
               </div>
             </div>
           ))}
-          <div class="jz-step">
-            <span class="jz-num">+</span>
-            <div>
-              <h4>{tr('janazah.alt')}</h4>
-              <p class="jz-ar" dir="rtl" lang="ar">{L.alt.ar}</p>
-              <p class="jz-ru">{L.alt.ru}</p>
-              <p class="jz-mn">{tr('janazah.altm')}</p>
-            </div>
-          </div>
           <p class="jz-source">{tr('janazah.source')}</p>
         </div>
       ) : null}

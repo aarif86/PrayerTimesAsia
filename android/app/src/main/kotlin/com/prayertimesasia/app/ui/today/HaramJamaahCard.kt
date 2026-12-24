@@ -246,6 +246,8 @@ private fun JanazahGuideSheet(onDismiss: () -> Unit) = AppSheet(onDismiss) { Jan
 /** The page itself, without the sheet, so the screenshot tests can draw it. */
 @Composable
 internal fun JanazahGuideContent(startOpen: Boolean = false) {
+    // Step 4 has two choices: the recommended dua, or a simple one most people know.
+    var simple by rememberSaveable { mutableStateOf(false) }
     var more by rememberSaveable { mutableStateOf(startOpen) }
     var who by rememberSaveable { mutableStateOf(JanazahText.Gender.GROUP) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -262,24 +264,18 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
         Text(tr(if (more) R.string.janazah_less else R.string.janazah_more), style = Txt.bodySemibold, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().minTouch().clip(RoundedCornerShape(14.dp)).background(Gold.copy(alpha = 0.22f)).clickable { more = !more }.padding(vertical = 12.dp).wrapContentHeight())
         if (more) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman).forEach { (g, label) ->
-                    Text(tr(label), Modifier.weight(1f).minTouch().clip(RoundedCornerShape(12.dp))
-                        .background(if (who == g) Gold.copy(alpha = 0.35f) else Gold.copy(alpha = 0.1f)).clickable { who = g }.padding(vertical = 10.dp).wrapContentHeight(),
-                        textAlign = TextAlign.Center, style = Txt.subheadlineSemibold)
-                }
-            }
+            Choices(listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman), who) { who = it }
             val steps = listOf(
                 Triple(R.string.janazah_s1t, JanazahText.FATIHAH, R.string.janazah_m1), Triple(R.string.janazah_s2t, JanazahText.SELAWAT, R.string.janazah_m2),
-                Triple(R.string.janazah_s3t, JanazahText.deceased(who), R.string.janazah_m3), Triple(R.string.janazah_s4t, JanazahText.all(who), R.string.janazah_m4),
+                Triple(R.string.janazah_s3t, JanazahText.deceased(who), R.string.janazah_m3), Triple(R.string.janazah_s4t, if (simple) JanazahText.ALT else JanazahText.all(who), if (simple) R.string.janazah_altm else R.string.janazah_m4),
                 Triple(R.string.janazah_s5t, JanazahText.SALAM, R.string.janazah_m5),
-                Triple(R.string.janazah_alt, JanazahText.ALT, R.string.janazah_altm),
             )
             steps.forEachIndexed { i, (t, line, m) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Badge(if (i == 5) "+" else "${i + 1}")
+                    Badge("${i + 1}")
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(tr(t), style = Txt.footnoteSemibold, color = com.prayertimesasia.app.ui.theme.Palette.goldText)
+                        if (i == 3) Choices(listOf(false to R.string.janazah_recommended, true to R.string.janazah_simple), simple) { simple = it }
                         Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
                         Text(line.ru, style = Txt.bodySemibold)
                         Text(tr(m), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
@@ -289,6 +285,18 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
             Text(tr(R.string.janazah_source), style = Txt.caption, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
         }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** A row of equal pills, one of them on. */
+@Composable
+private fun <T> Choices(options: List<Pair<T, Int>>, selected: T, onPick: (T) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { (value, label) ->
+            Text(tr(label), Modifier.weight(1f).minTouch().clip(RoundedCornerShape(12.dp))
+                .background(Gold.copy(alpha = if (selected == value) 0.35f else 0.1f)).clickable { onPick(value) }.padding(vertical = 10.dp).wrapContentHeight(),
+                textAlign = TextAlign.Center, style = Txt.subheadlineSemibold)
+        }
     }
 }
 
