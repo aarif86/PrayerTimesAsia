@@ -386,6 +386,8 @@ class AppState(
         spotAsk = SpotAsk.ASKING
         val picked = prefs.manualPlace
         val wasGps = prefs.useGPS
+        // A new question starts from nothing, so an earlier, sharper fix cannot turn the new ones away.
+        if (!wasGps) liveSpot = null
         scope.launch {
             // Also asked when only approximate location is allowed: near the Kaaba that is too rough.
             if (!location.hasPrecisePermission) permissions?.location()

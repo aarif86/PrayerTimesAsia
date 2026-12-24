@@ -7,6 +7,7 @@ type Bad = (e: unknown) => void
 let ask: { ok: Ok; bad: Bad; options: PositionOptions } | null = null
 let watch: { ok: Ok; bad: Bad } | null = null
 let lastId = 0
+let rough: Ok | null = null
 const cleared: number[] = []
 
 const at = (latitude: number, longitude: number, accuracy: number) => ({ coords: { latitude, longitude, accuracy }, timestamp: Date.now() })
@@ -19,8 +20,8 @@ beforeEach(() => {
   ask = null; watch = null; cleared.length = 0
   vi.stubGlobal('navigator', Object.assign(Object.create(globalThis.navigator ?? {}), {
     geolocation: {
-      // The low accuracy request that follows once location is on is never answered here.
-      getCurrentPosition: () => {},
+      // The low accuracy request that follows once location is on.
+      getCurrentPosition: (ok: Ok) => { rough = ok },
       watchPosition: (ok: Ok, bad: Bad, options: PositionOptions) => { ask = { ok, bad, options }; watch = ask; return ++lastId },
       clearWatch: (id: number) => { cleared.push(id) },
     },
@@ -66,6 +67,14 @@ describe('use my location near the Kaaba', () => {
     expect(store.liveSpot).toBeNull()
     stop()
     expect(cleared).toEqual([lastId])
+  })
+  it('a rough answer right after does not replace the good fix', () => {
+    store.useExactSpot()
+    ask!.bad({ code: 2, PERMISSION_DENIED: 1 })
+    expect(store.spotAsk).toBe('asking')
+    ask!.ok(at(1.3521, 103.9448, 12))
+    rough!(at(1.4655, 103.7578, 9000))
+    expect([store.activePlace!.countryCode, store.gpsStatus]).toEqual(['SG', 'ok'])
   })
   it('a place picked while waiting wins over the late fix', () => {
     store.useExactSpot()

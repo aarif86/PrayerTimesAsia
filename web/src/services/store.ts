@@ -56,9 +56,9 @@ const DATA_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/mai
 
 /** The last place GPS found (stays in this browser). */
 const LAST_GPS_KEY = 'ptasia.lastGpsPlace'
-/** Journeys to the Kaaba (stays in this browser, never sent). */
 /** A fix rougher than this can be across a border, so it never changes the place from the Qibla screen. */
 const ROUGH_METRES = 1000
+/** Journeys to the Kaaba (stays in this browser, never sent). */
 const KAABA_KEY = 'ptasia.kaabaJourneys'
 
 class AppStore {
@@ -964,7 +964,15 @@ class AppStore {
     if (!('geolocation' in navigator)) { this.gpsStatus = 'unavailable'; this.emit(); return }
     this.gpsStatus = 'locating'
     this.emit()
-    const onFix = (pos: GeolocationPosition) => this.handleFix(pos.coords.latitude, pos.coords.longitude)
+    const onFix = (pos: GeolocationPosition) => {
+      // A rough guess can land across a border, so it never replaces a good fix from the last two minutes.
+      if (pos.coords.accuracy > 3000 && this.liveSpot && this.liveSpot.accuracy < ROUGH_METRES && Date.now() - this.liveSpot.at < 120_000) {
+        this.gpsStatus = 'ok'
+        this.emit()
+        return
+      }
+      this.handleFix(pos.coords.latitude, pos.coords.longitude)
+    }
     const onError = (err: GeolocationPositionError) => {
       this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable'
       this.emit()
@@ -1062,6 +1070,8 @@ class AppStore {
       (err) => {
         if (done) return
         const denied = err.code === err.PERMISSION_DENIED
+        // A passing "position unavailable" is common indoors, so keep waiting until the time is up.
+        if (err.code === 2) { timer ??= setTimeout(giveUp, 20_000); return }
         finish(denied ? 'idle' : 'failed')
         if (denied) this.gpsStatus = 'denied'
         this.emit()

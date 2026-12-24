@@ -147,6 +147,9 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         dropOldSpot()
     }
 
+    /// A new question starts from nothing, so an earlier, sharper fix cannot turn the new ones away.
+    func forgetSpot() { spot = nil }
+
     private func dropOldSpot() {
         if let spot, spot.timestamp.timeIntervalSinceNow < -120 { self.spot = nil }
     }

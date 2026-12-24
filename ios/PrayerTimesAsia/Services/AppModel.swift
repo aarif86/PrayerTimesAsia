@@ -1299,6 +1299,7 @@ final class AppModel {
         guard !Self.isDemo, spotAsk != .asking, !location.isDenied else { return }
         spotAsk = .asking
         let picked = prefs.manualPlace, wasGPS = prefs.useGPS
+        if !wasGPS { location.forgetSpot() }
         Task { @MainActor in
             if !location.isAuthorized { location.requestPermission() }
             while location.authorization == .notDetermined { try? await Task.sleep(for: .milliseconds(300)) }
