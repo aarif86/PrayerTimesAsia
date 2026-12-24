@@ -479,6 +479,13 @@ export function JourneySheet() {
           )
         })()}
       </div>
+      {on && (status?.kind === 'traveller' || status?.kind === 'settled') && (
+        <div class="glass card" style={{ marginTop: '16px' }}>
+          <div class="caps" style={{ opacity: 0.7, marginBottom: '6px' }}>{tr('journey.newJourney')}</div>
+          <p class="footnote" style={{ opacity: 0.85, margin: '0 0 10px' }}>{tr('journey.newJourneyHelp', { km: Math.trunc(rules.thresholdKm) })}</p>
+          <button class="pill-btn" onClick={() => s.startNewJourney()}>{tr('journey.newJourneyButton')}</button>
+        </div>
+      )}
       {on && (status?.kind === 'traveller' || s.prefs.stayLonger) && (
         <div class="glass card" style={{ marginTop: '16px' }}>
           <div class="caps" style={{ opacity: 0.7, marginBottom: '10px' }}>{tr('journey.stayTitle')}</div>

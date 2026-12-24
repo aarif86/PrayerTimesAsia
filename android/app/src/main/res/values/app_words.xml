@@ -2411,6 +2411,9 @@
     <string name="journey_stayShort" formatted="false">{max} days or less</string>
     <string name="journey_stayLong" formatted="false">More than {max} days</string>
     <string name="journey_stayHelp" formatted="false">Choose this if you know your plan. If you will stay longer, the travel concession ends here and you pray in full. The day you arrive and the day you leave are not counted.</string>
+    <string name="journey_newJourney" formatted="false">Arrived somewhere new</string>
+    <string name="journey_newJourneyHelp" formatted="false">Did you leave where you were staying and travel {km} km or more to somewhere new, even in the same country? Start the count again here. Your home stays the same.</string>
+    <string name="journey_newJourneyButton" formatted="false">I have arrived somewhere new</string>
     <string name="journey_settledChosen" formatted="false">You said you will stay more than {max} days, so pray in full. You can change this any time.</string>
     <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
     <string name="journey_dayOfIn" formatted="false">Day {n} of {max} in {place}</string>

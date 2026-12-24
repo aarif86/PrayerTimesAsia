@@ -12,7 +12,7 @@ import { addDays, authorityDate, baseHijri, civilKey, communityHijri, daysApart,
 import { masjidProfile, MY_MASJID_RADIUS_KM, parseMasjidLink, type MasjidLink } from '../core/masjidLink'
 import { methodWithId, type CalculationMethod } from '../core/methods'
 import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
-import { musafirStatus, type MusafirRules, type MusafirStatus } from '../core/musafir'
+import { musafirStatus, startsNewStay, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
 import { isActive, markAsked, markHere, newJourney, shouldAsk, undoLast, type JourneyKind, type KaabaJourney } from '../core/kaabaJourney'
@@ -1195,13 +1195,33 @@ class AppStore {
         const firstEver = p.lastCountryCode == null
         p.lastCountryCode = code
         p.arrivedAt = this.now()
+        p.stayFrom = place.coordinates
         p.musafirChipDismissed = false
         p.stayLonger = false
         p.wasTraveller = false
         p.arrivalBannerDismissed = firstEver
         p.trip = [{ countryCode: code, countryName: place.countryName ?? code, placeName: place.name, arrived: this.now() }, ...p.trip].slice(0, 30)
+      } else if (p.arrivedAt != null && place.name !== 'Current location') {
+        // Same country. Remember where this stay began, and start a new count after a trip of the travel distance (Makkah to Taif).
+        if (!p.stayFrom) p.stayFrom = place.coordinates
+        else if (startsNewStay(p.home?.coordinates, p.stayFrom, place.coordinates, this.musafirRules)) this.restartStay(p, place)
       }
     })
+  }
+
+  private restartStay(p: Preferences, place: Place): void {
+    p.arrivedAt = this.now()
+    p.stayFrom = place.coordinates
+    p.musafirChipDismissed = false
+    p.stayLonger = false
+    p.wasTraveller = false
+  }
+
+  /** "Start a new journey from here": the stay count starts again where you are now. Home does not change. */
+  startNewJourney(): void {
+    const place = this.activePlace
+    if (!place) return
+    this.update((p) => this.restartStay(p, place))
   }
 
   /** One quiet line when the city changes, also inside the same country. */

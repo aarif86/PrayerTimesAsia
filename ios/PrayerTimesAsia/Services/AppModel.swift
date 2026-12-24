@@ -1336,6 +1336,22 @@ final class AppModel {
     /// "Yes, this is home" for the home the app guessed.
     func confirmHome() { prefs.homeConfirmed = true }
 
+    private func restartStay(_ p: inout Preferences, at place: Place) {
+        p.arrivedAt = .now
+        p.stayFrom = place.coordinates
+        p.musafirChipDismissed = false
+        p.stayLonger = false
+        p.wasTraveller = false
+    }
+
+    /// "Start a new journey from here": the stay count starts again where you are now. Home does not change.
+    func startNewJourney() {
+        guard let place = activePlace else { return }
+        var p = prefs
+        restartStay(&p, at: place)
+        prefs = p
+    }
+
     /// Travel mode: notice a new country, remember when we got here, show the welcome card.
     private func arrived(at place: Place) {
         noticeCityChange(place)
@@ -1345,6 +1361,7 @@ final class AppModel {
             let isFirstEver = p.lastCountryCode == nil
             p.lastCountryCode = code
             p.arrivedAt = .now
+            p.stayFrom = place.coordinates
             p.musafirChipDismissed = false
             p.stayLonger = false
             p.wasTraveller = false
@@ -1352,6 +1369,15 @@ final class AppModel {
             p.trip.insert(TripStop(countryCode: code, countryName: place.countryName ?? code,
                                    placeName: place.name, arrived: .now), at: 0)
             if p.trip.count > 30 { p.trip.removeLast(p.trip.count - 30) }
+        } else if p.arrivedAt != nil, place.name != "Current location" {
+            // Same country. Remember where this stay began, and start a new count after a trip of the travel distance (Makkah to Taif).
+            if let from = p.stayFrom {
+                if Musafir.startsNewStay(home: p.home?.coordinates, stayFrom: from, current: place.coordinates, rules: musafirRules) {
+                    restartStay(&p, at: place)
+                }
+            } else {
+                p.stayFrom = place.coordinates
+            }
         }
         prefs = p
         askKaabaStop(place)
