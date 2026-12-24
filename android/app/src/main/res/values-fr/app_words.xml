@@ -1149,7 +1149,7 @@
     <string name="qibla_pickedBlocked" formatted="false">La position est désactivée. Activez cette option dans vos réglages, puis revenez ici.</string>
     <string name="qibla_unsureTitle" formatted="false">Recherche de votre position exacte</string>
     <string name="qibla_unsureNote" formatted="false">Si près de la Kaaba, l\'application doit savoir exactement où vous êtes avant d\'afficher une flèche. Dans la mosquée, suivez les rangs autour de vous. Pour une meilleure position, autorisez la position exacte et essayez à ciel ouvert.</string>
-    <string name="qibla_noFix" formatted="false">Votre téléphone n\'a pas envoyé de position. Réessayez à ciel ouvert.</string>
+    <string name="qibla_noFix" formatted="false">Votre téléphone n\'a pas trouvé votre position exacte. Autorisez la position exacte et réessayez à ciel ouvert.</string>
     <string name="alerts_fajrSet" formatted="false">L\'alerte {name} est réglée. Dormez bien.</string>
     <string name="today_jumuahLine" formatted="false">C\'est vendredi, jour de Joumou\'a. Allez-y tôt si vous le pouvez.</string>
     <string name="today_qadrLine" formatted="false">Une des nuits impaires. Recherchez Laylat al-Qadr.</string>

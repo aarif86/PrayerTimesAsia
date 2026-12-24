@@ -1147,7 +1147,7 @@
   "qibla.pickedBlocked": "Location is off. Turn it on in your settings, then come back here.",
   "qibla.unsureTitle": "Finding your exact location",
   "qibla.unsureNote": "This close to the Kaaba the app must know exactly where you are before it shows an arrow. Inside the mosque, follow the rows around you. For a better location, allow precise location and try under the open sky.",
-  "qibla.noFix": "Your phone did not send a location. Try again under the open sky.",
+  "qibla.noFix": "Your phone could not find your exact location. Allow precise location and try again under the open sky.",
   "alerts.fajrSet": "{name} alert is set. Sleep well.",
   "today.jumuahLine": "It is Jumuah today. Go early if you can.",
   "today.qadrLine": "One of the odd nights. Seek Laylat al-Qadr.",

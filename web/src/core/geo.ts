@@ -56,7 +56,8 @@ export const NOT_LIVE_METRES = 2000
 export function qiblaZone(km: number, accuracyMetres = 0): 'haram' | 'unsure' | 'near' | 'far' {
   if (km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000) return 'haram'
   if (accuracyMetres >= km * 1000) return 'unsure'
-  return km < HARAM_NEAR_KM ? 'near' : 'far'
+  // Further out the note also shows while the fix is rough enough to turn the arrow by about 15 degrees.
+  return km < HARAM_NEAR_KM || accuracyMetres > km * 250 ? 'near' : 'far'
 }
 
 /**

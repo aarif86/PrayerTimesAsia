@@ -1149,7 +1149,7 @@
     <string name="qibla_pickedBlocked" formatted="false">Location is off. Turn it on in your settings, then come back here.</string>
     <string name="qibla_unsureTitle" formatted="false">Finding your exact location</string>
     <string name="qibla_unsureNote" formatted="false">This close to the Kaaba the app must know exactly where you are before it shows an arrow. Inside the mosque, follow the rows around you. For a better location, allow precise location and try under the open sky.</string>
-    <string name="qibla_noFix" formatted="false">Your phone did not send a location. Try again under the open sky.</string>
+    <string name="qibla_noFix" formatted="false">Your phone could not find your exact location. Allow precise location and try again under the open sky.</string>
     <string name="alerts_fajrSet" formatted="false">{name} alert is set. Sleep well.</string>
     <string name="today_jumuahLine" formatted="false">It is Jumuah today. Go early if you can.</string>
     <string name="today_qadrLine" formatted="false">One of the odd nights. Seek Laylat al-Qadr.</string>

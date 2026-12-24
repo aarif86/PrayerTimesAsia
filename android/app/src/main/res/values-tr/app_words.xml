@@ -1149,7 +1149,7 @@
     <string name="qibla_pickedBlocked" formatted="false">Konum kapalı. Ayarlardan açın, sonra buraya dönün.</string>
     <string name="qibla_unsureTitle" formatted="false">Tam konumunuz bulunuyor</string>
     <string name="qibla_unsureNote" formatted="false">Kâbe\'ye bu kadar yakınken uygulama ok göstermeden önce tam olarak nerede olduğunuzu bilmelidir. Mescidin içinde çevrenizdeki safları izleyin. Daha iyi bir konum için kesin konuma izin verin ve açık havada deneyin.</string>
-    <string name="qibla_noFix" formatted="false">Telefonunuz konum göndermedi. Açık havada yeniden deneyin.</string>
+    <string name="qibla_noFix" formatted="false">Telefonunuz tam konumunuzu bulamadı. Kesin konuma izin verin ve açık havada yeniden deneyin.</string>
     <string name="alerts_fajrSet" formatted="false">{name} bildirimi kuruldu. İyi uykular.</string>
     <string name="today_jumuahLine" formatted="false">Bugün Cuma. Yapabilirseniz erken gidin.</string>
     <string name="today_qadrLine" formatted="false">Tek gecelerden biri. Kadir Gecesi\'ni arayın.</string>

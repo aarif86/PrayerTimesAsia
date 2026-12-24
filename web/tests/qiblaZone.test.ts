@@ -13,7 +13,8 @@ describe('qibla near the Haram', () => {
   it('never says you are in the Haram for a place that is not a live fix', () => {
     expect(qiblaZone(0, NOT_LIVE_METRES)).toBe('unsure')
     expect(qiblaZone(1.9, NOT_LIVE_METRES)).toBe('unsure')
-    expect(qiblaZone(2.1, NOT_LIVE_METRES)).toBe('far')
+    expect(qiblaZone(2.1, NOT_LIVE_METRES)).toBe('near')
+    expect(qiblaZone(8.1, NOT_LIVE_METRES)).toBe('far')
   })
   it('shows no arrow when the fix is rougher than the distance', () => {
     expect(qiblaZone(0.1, 65)).toBe('haram')

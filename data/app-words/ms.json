@@ -1147,7 +1147,7 @@
   "qibla.pickedBlocked": "Lokasi dimatikan. Hidupkannya dalam tetapan, kemudian kembali ke sini.",
   "qibla.unsureTitle": "Mencari lokasi tepat anda",
   "qibla.unsureNote": "Pada jarak sedekat ini dengan Kaabah, aplikasi perlu tahu kedudukan tepat anda sebelum menunjukkan anak panah. Di dalam masjid, ikutlah saf di sekeliling anda. Untuk lokasi yang lebih baik, benarkan lokasi tepat dan cuba di kawasan terbuka.",
-  "qibla.noFix": "Telefon anda tidak menghantar lokasi. Cuba lagi di kawasan terbuka.",
+  "qibla.noFix": "Telefon anda tidak dapat mencari lokasi tepat anda. Benarkan lokasi tepat dan cuba lagi di kawasan terbuka.",
   "alerts.fajrSet": "Peringatan {name} telah ditetapkan. Selamat berehat.",
   "today.jumuahLine": "Hari ini hari Jumaat. Pergilah awal jika boleh.",
   "today.qadrLine": "Salah satu malam ganjil. Carilah Lailatul Qadar.",

@@ -1149,7 +1149,7 @@
     <string name="qibla_pickedBlocked" formatted="false">Lokasi dimatikan. Nyalakan di pengaturan, lalu kembali ke sini.</string>
     <string name="qibla_unsureTitle" formatted="false">Mencari lokasi tepat Anda</string>
     <string name="qibla_unsureNote" formatted="false">Sedekat ini dengan Kakbah, aplikasi harus tahu posisi tepat Anda sebelum menampilkan panah. Di dalam masjid, ikuti saf di sekitar Anda. Untuk lokasi yang lebih baik, izinkan lokasi akurat dan coba di tempat terbuka.</string>
-    <string name="qibla_noFix" formatted="false">Ponsel Anda tidak mengirim lokasi. Coba lagi di tempat terbuka.</string>
+    <string name="qibla_noFix" formatted="false">Ponsel tidak dapat menemukan lokasi tepat Anda. Izinkan lokasi akurat dan coba lagi di tempat terbuka.</string>
     <string name="alerts_fajrSet" formatted="false">Pengingat {name} sudah diatur. Selamat beristirahat.</string>
     <string name="today_jumuahLine" formatted="false">Hari ini hari Jumat. Berangkatlah lebih awal jika bisa.</string>
     <string name="today_qadrLine" formatted="false">Salah satu malam ganjil. Carilah Lailatul Qadar.</string>

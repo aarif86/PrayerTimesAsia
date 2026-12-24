@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Check, Compass as CompassIcon, Map as MapIcon, Sun, TriangleAlert } from 'lucide-preact'
 import { fix } from '../core/astro'
-import { angleDelta, compassPoint, distanceKm, KAABA, nearMetres, NOT_LIVE_METRES, qiblaBearing, qiblaZone } from '../core/geo'
+import { angleDelta, compassPoint, distanceKm, HARAM_NEAR_KM, KAABA, nearMetres, NOT_LIVE_METRES, qiblaBearing, qiblaZone } from '../core/geo'
 import { useCompass } from '../services/sensors'
 import { useStore } from '../services/store'
 import { QiblaMapButton } from './QiblaMap'
@@ -76,9 +76,10 @@ export function QiblaScreen() {
   const rel = bearing - (heading != null ? dial.current.heading : 0)
   const statFacing = heading != null ? `${Math.round(fix(heading, 360))}°` : '…'
   const statQibla = `${Math.round(bearing)}° ${compassPoint(bearing)}`
-  const km = zone === 'far' ? Math.round(rawKm).toLocaleString(appLocale()) : ''
+  const inKm = rawKm >= HARAM_NEAR_KM
+  const km = inKm ? Math.round(rawKm).toLocaleString(appLocale()) : ''
   // Close in, say metres, not "0 km" or "1 km".
-  const distText = zone === 'far' ? tr('common.km', { n: km }) : tr('qibla.metres', { n: nearMetres(rawKm).toLocaleString(appLocale()) })
+  const distText = inKm ? tr('common.km', { n: km }) : tr('qibla.metres', { n: nearMetres(rawKm).toLocaleString(appLocale()) })
   const toSun = () => s.setTab('falak')
   const dialProps = { H: heading != null ? dial.current.heading : 0, rel, aligned: isAligned }
   const turnWord = delta != null && !isAligned ? tr(delta > 0 ? 'qibla.turnRightWord' : 'qibla.turnLeftWord') : null
@@ -127,7 +128,7 @@ export function QiblaScreen() {
           : say('q-say-simple')}
         {compassBtn}
         <SimpleCompass {...dialProps} />
-        <div class="q-km">{zone === 'far' ? tr('qibla.kmToMakkah', { km }) : distText}</div>
+        <div class="q-km">{inKm ? tr('qibla.kmToMakkah', { km }) : distText}</div>
         {sunBtn}
       </>
     )

@@ -42,7 +42,8 @@ enum Geo {
     static func qiblaZone(km: Double, accuracyMetres: Double = 0) -> QiblaZone {
         if km < haramCloseKm && accuracyMetres <= haramCloseKm * 1000 { return .haram }
         if accuracyMetres >= km * 1000 { return .unsure }
-        return km < haramNearKm ? .near : .far
+        // Further out the note also shows while the fix is rough enough to turn the arrow by about 15 degrees.
+        return km < haramNearKm || accuracyMetres > km * 250 ? .near : .far
     }
 
     /// Should a new fix replace the last one? A phone mixes good GPS fixes with rough Wi-Fi or cell ones.

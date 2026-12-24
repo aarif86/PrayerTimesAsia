@@ -74,9 +74,14 @@ struct QiblaView: View {
         .task { if location.heading != nil { model.usageAction("qiblaCompass") } }
         .onChange(of: location.heading != nil) { _, has in if has { model.usageAction("qiblaCompass") } }
         .onChange(of: aligned) { _, now in if now { model.usageAction("qiblaFaced") } }
-        .onDisappear { location.endHeading(); onScreen = false }
-        .onChange(of: wantsPrecise, initial: true) { _, wants in
-            if wants { location.beginPrecise() } else { location.endPrecise() }
+        .onDisappear { location.endHeading(); location.endPrecise(); onScreen = false }
+        .task(id: wantsPrecise) {
+            guard wantsPrecise else { location.endPrecise(); return }
+            location.beginPrecise()
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(15))
+                if !Task.isCancelled { location.renewPrecise() }
+            }
         }
     }
 
@@ -123,6 +128,8 @@ struct QiblaView: View {
         var qibla: String
         var facing: String
         var km: String
+        /// Far enough to say kilometres.
+        var inKm: Bool
         var zone: Geo.QiblaZone
         /// "1,200 km", or metres when close.
         var distText: String
@@ -147,8 +154,9 @@ struct QiblaView: View {
             qibla: "\(Int(bearing.rounded()))° \(Geo.compassPoint(bearing))",
             facing: heading.map { "\(Int(Astro.fix($0, 360).rounded()))°" } ?? "…",
             km: Int(rawKm.rounded()).formatted(),
+            inKm: rawKm >= Geo.haramNearKm,
             zone: zone,
-            distText: zone == .far ? W("common.km", ["n": Int(rawKm.rounded()).formatted()])
+            distText: rawKm >= Geo.haramNearKm ? W("common.km", ["n": Int(rawKm.rounded()).formatted()])
                                    : W("qibla.metres", ["n": Geo.nearMetres(km: rawKm).formatted()]))
     }
 
@@ -221,7 +229,7 @@ struct QiblaView: View {
                 .font(.subheadline).foregroundStyle(look.palette.tx2)
             if location.isDenied {
                 Text(W("qibla.pickedBlocked")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
-            } else if model.spotAsk == .failed, picked || location.spot == nil {
+            } else if model.spotAsk == .failed {
                 Text(W("qibla.noFix")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
             }
         }
@@ -320,7 +328,7 @@ struct QiblaView: View {
             simpleSayView(r)
             SimpleCompass(state: r.dial, size: qiblaDialSize(screen: width, max: 300, margin: 80))
                 .padding(.top, 16)
-            Text(r.zone == .far ? W("qibla.kmToMakkah", ["km": r.km]) : r.distText)
+            Text(r.inKm ? W("qibla.kmToMakkah", ["km": r.km]) : r.distText)
                 .font(Theme.display(simpleKm, .semibold))
                 .foregroundStyle(look.palette.tx2)
                 .multilineTextAlignment(.center)

@@ -27,6 +27,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var headingClients = 0
     @ObservationIgnored private var precise = false
+    /// A good fix came while precise, so the normal one-fix request is answered too.
+    @ObservationIgnored private var preciseGotFix = false
     /// One extra fresh-fix request after a rough background fix, so it cannot loop.
     @ObservationIgnored private var retryingRoughFix = false
 
@@ -117,7 +119,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func beginPrecise() {
         guard !precise else { return }
         precise = true
-        if let spot, spot.timestamp.timeIntervalSinceNow < -120 { self.spot = nil }
+        preciseGotFix = false
+        dropOldSpot()
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
         if isAuthorized { manager.startUpdatingLocation() }
@@ -129,11 +132,29 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         manager.stopUpdatingLocation()
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
         manager.distanceFilter = 500
+        // Closed before any good fix came: the rest of the app still waits for its one fix.
+        if !preciseGotFix { refresh() }
+    }
+
+    /// Called now and then while precise. After two minutes with no fix the person may have walked on,
+    /// and an old spot is worse than none.
+    func renewPrecise() {
+        guard precise else { return }
+        if let spot, spot.timestamp.timeIntervalSinceNow < -60, isAuthorized {
+            manager.stopUpdatingLocation()
+            manager.startUpdatingLocation()
+        }
+        dropOldSpot()
+    }
+
+    private func dropOldSpot() {
+        if let spot, spot.timestamp.timeIntervalSinceNow < -120 { self.spot = nil }
     }
 
     private func takeSpot(_ fix: CLLocation) {
         // The first answer is often a saved one from minutes ago.
         guard fix.timestamp.timeIntervalSinceNow > -30 else { return }
+        if fix.horizontalAccuracy < 1000 { preciseGotFix = true }
         if let old = spot, !Geo.betterFix(oldAgeSeconds: fix.timestamp.timeIntervalSince(old.timestamp),
                                           oldAccuracy: old.horizontalAccuracy, newAccuracy: fix.horizontalAccuracy,
                                           movedMetres: fix.distance(from: old)) { return }
@@ -175,7 +196,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         if latest.horizontalAccuracy > 3000 && manager.accuracyAuthorization == .fullAccuracy {
             // When iOS woke the app for a big move (Follow me when I travel), this may be the only
             // signal it sends for a border crossing. Ask once for a better fix instead of losing it.
-            if following && !retryingRoughFix {
+            if following && !retryingRoughFix && !precise {
                 EventLog.record(.wakeRoughFix)
                 retryingRoughFix = true
                 manager.requestLocation()

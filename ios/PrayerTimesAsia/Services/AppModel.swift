@@ -1298,13 +1298,17 @@ final class AppModel {
     func useExactSpot() {
         guard !Self.isDemo, spotAsk != .asking, !location.isDenied else { return }
         spotAsk = .asking
+        let picked = prefs.manualPlace, wasGPS = prefs.useGPS
         Task { @MainActor in
             if !location.isAuthorized { location.requestPermission() }
             while location.authorization == .notDetermined { try? await Task.sleep(for: .milliseconds(300)) }
             guard location.isAuthorized else { spotAsk = .idle; return }
             let asked = Date()
             while asked.timeIntervalSinceNow > -20 {
-                if let fix = location.spot, fix.timestamp > asked.addingTimeInterval(-5) {
+                // Another place was picked while waiting. That choice wins.
+                guard prefs.useGPS == wasGPS, prefs.manualPlace == picked else { spotAsk = .idle; return }
+                // A rough fix can be across a border, so wait for a good one.
+                if let fix = location.spot, fix.horizontalAccuracy < 1000, fix.timestamp > asked.addingTimeInterval(-5) {
                     spotAsk = .idle
                     if !prefs.useGPS {
                         forceNextFix = true

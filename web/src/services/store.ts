@@ -57,6 +57,8 @@ const DATA_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/mai
 /** The last place GPS found (stays in this browser). */
 const LAST_GPS_KEY = 'ptasia.lastGpsPlace'
 /** Journeys to the Kaaba (stays in this browser, never sent). */
+/** A fix rougher than this can be across a border, so it never changes the place from the Qibla screen. */
+const ROUGH_METRES = 1000
 const KAABA_KEY = 'ptasia.kaabaJourneys'
 
 class AppStore {
@@ -990,12 +992,11 @@ class AppStore {
    */
   watchNearKaaba(): () => void {
     if (this.demo || !('geolocation' in navigator)) return () => {}
-    if (this.liveSpot && Date.now() - this.liveSpot.at > 120_000) { this.liveSpot = null; this.emit() }
-    const id = navigator.geolocation.watchPosition(
+    const start = () => navigator.geolocation.watchPosition(
       (pos) => {
         const { latitude, longitude, accuracy } = pos.coords
         this.takeSpot({ latitude, longitude }, accuracy)
-        if (accuracy < 1000) this.handleFix(latitude, longitude)
+        if (accuracy < ROUGH_METRES) this.handleFix(latitude, longitude)
       },
       (err) => {
         if (err.code !== err.PERMISSION_DENIED) return
@@ -1003,14 +1004,24 @@ class AppStore {
         this.liveSpot = null
         this.emit()
       }, { enableHighAccuracy: true, maximumAge: 10_000 })
-    return () => navigator.geolocation.clearWatch(id)
+    const age = () => this.liveSpot ? Date.now() - this.liveSpot.at : 0
+    const drop = () => { if (age() > 120_000) { this.liveSpot = null; this.emit() } }
+    drop()
+    let id = start()
+    // Some browsers go quiet while the phone lies still, so ask again after a minute. After two minutes
+    // with no answer the person may have walked on, and an old spot is worse than none.
+    const timer = setInterval(() => {
+      if (age() > 60_000) { navigator.geolocation.clearWatch(id); id = start() }
+      drop()
+    }, 15_000)
+    return () => { clearInterval(timer); navigator.geolocation.clearWatch(id) }
   }
 
   private takeSpot(coordinates: Place['coordinates'], accuracy: number): void {
     const old = this.liveSpot, at = Date.now()
     if (old && !betterFix((at - old.at) / 1000, old.accuracy, accuracy, distanceKm(old.coordinates, coordinates) * 1000)) return
     this.liveSpot = { coordinates, accuracy, at }
-    if (this.spotAsk === 'failed') this.spotAsk = 'idle'
+    if (this.spotAsk === 'failed' && accuracy < ROUGH_METRES) this.spotAsk = 'idle'
     this.emit()
   }
 
@@ -1021,24 +1032,41 @@ class AppStore {
   useExactSpot(): void {
     if (this.demo || this.spotAsk === 'asking') return
     if (!('geolocation' in navigator)) { this.spotAsk = 'failed'; this.emit(); return }
+    const { useGPS } = this.prefs, picked = this.prefs.manualPlace?.id
     this.spotAsk = 'asking'
     this.emit()
-    navigator.geolocation.getCurrentPosition(
+    let done = false
+    const finish = (state: 'idle' | 'failed') => {
+      done = true
+      clearTimeout(timer)
+      navigator.geolocation.clearWatch(id)
+      this.spotAsk = state
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    // A rough first fix can be across a border, so keep listening until a good one comes.
+    const id = navigator.geolocation.watchPosition(
       (pos) => {
+        if (done) return
+        timer ??= setTimeout(giveUp, 20_000)
         const { latitude, longitude, accuracy } = pos.coords
-        this.spotAsk = 'idle'
+        // Another place was picked while waiting. That choice wins.
+        if (this.prefs.useGPS !== useGPS || this.prefs.manualPlace?.id !== picked) { finish('idle'); this.emit(); return }
+        if (accuracy >= ROUGH_METRES) return
+        finish('idle')
         this.liveSpot = null
         this.takeSpot({ latitude, longitude }, accuracy)
         this.forceFix = true
         this.handleFix(latitude, longitude)
-        if (!this.prefs.useGPS) this.useGPS()
+        if (!useGPS) this.useGPS()
       },
       (err) => {
+        if (done) return
         const denied = err.code === err.PERMISSION_DENIED
-        this.spotAsk = denied ? 'idle' : 'failed'
+        finish(denied ? 'idle' : 'failed')
         if (denied) this.gpsStatus = 'denied'
         this.emit()
       }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+    const giveUp = () => { if (!done) { finish('failed'); this.emit() } }
   }
 
   dismissCityNotice(): void { this.cityNotice = null; this.emit() }

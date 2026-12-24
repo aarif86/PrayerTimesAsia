@@ -52,7 +52,8 @@ object Geo {
     fun qiblaZone(km: Double, accuracyMetres: Double = 0.0): QiblaZone = when {
         km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000 -> QiblaZone.HARAM
         accuracyMetres >= km * 1000 -> QiblaZone.UNSURE
-        km < HARAM_NEAR_KM -> QiblaZone.NEAR
+        // Further out the note also shows while the fix is rough enough to turn the arrow by about 15 degrees.
+        km < HARAM_NEAR_KM || accuracyMetres > km * 250 -> QiblaZone.NEAR
         else -> QiblaZone.FAR
     }
 

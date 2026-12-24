@@ -16,7 +16,8 @@ class QiblaZoneTest {
     @Test fun placeThatIsNotLiveIsNeverTheHaram() {
         assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(0.0, Geo.NOT_LIVE_METRES))
         assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(1.9, Geo.NOT_LIVE_METRES))
-        assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.1, Geo.NOT_LIVE_METRES))
+        assertEquals(Geo.QiblaZone.NEAR, Geo.qiblaZone(2.1, Geo.NOT_LIVE_METRES))
+        assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(8.1, Geo.NOT_LIVE_METRES))
     }
 
     @Test fun roughFixGivesNoArrow() {

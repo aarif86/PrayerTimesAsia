@@ -6,6 +6,7 @@ type Ok = (p: unknown) => void
 type Bad = (e: unknown) => void
 let ask: { ok: Ok; bad: Bad; options: PositionOptions } | null = null
 let watch: { ok: Ok; bad: Bad } | null = null
+let lastId = 0
 const cleared: number[] = []
 
 const at = (latitude: number, longitude: number, accuracy: number) => ({ coords: { latitude, longitude, accuracy }, timestamp: Date.now() })
@@ -18,8 +19,9 @@ beforeEach(() => {
   ask = null; watch = null; cleared.length = 0
   vi.stubGlobal('navigator', Object.assign(Object.create(globalThis.navigator ?? {}), {
     geolocation: {
-      getCurrentPosition: (ok: Ok, bad: Bad, options: PositionOptions) => { ask = { ok, bad, options } },
-      watchPosition: (ok: Ok, bad: Bad) => { watch = { ok, bad }; return 7 },
+      // The low accuracy request that follows once location is on is never answered here.
+      getCurrentPosition: () => {},
+      watchPosition: (ok: Ok, bad: Bad, options: PositionOptions) => { ask = { ok, bad, options }; watch = ask; return ++lastId },
       clearWatch: (id: number) => { cleared.push(id) },
     },
   }))
@@ -37,6 +39,8 @@ describe('use my location near the Kaaba', () => {
     expect(store.spotAsk).toBe('asking')
     expect(ask!.options.enableHighAccuracy).toBe(true)
     expect(store.activePlace!.name).toBe('Makkah')
+    ask!.ok(at(21.9, 39.5, 9000))
+    expect([store.prefs.useGPS, store.spotAsk]).toEqual([false, 'asking'])
     ask!.ok(at(21.4232, 39.8268, 12))
     expect(store.prefs.useGPS).toBe(true)
     expect(store.activePlace!.countryCode).toBe('SA')
@@ -61,6 +65,25 @@ describe('use my location near the Kaaba', () => {
     watch!.bad(refused)
     expect(store.liveSpot).toBeNull()
     stop()
-    expect(cleared).toEqual([7])
+    expect(cleared).toEqual([lastId])
+  })
+  it('a place picked while waiting wins over the late fix', () => {
+    store.useExactSpot()
+    store.choose({ ...makkah, id: 'tk', name: 'Tokyo', countryCode: 'JP', coordinates: { latitude: 35.68, longitude: 139.76 } })
+    ask!.ok(at(21.4232, 39.8268, 12))
+    expect([store.prefs.useGPS, store.spotAsk, store.activePlace!.name]).toEqual([false, 'idle', 'Tokyo'])
+  })
+  it('gives up after 20 seconds of rough fixes, and drops a spot with no news for two minutes', () => {
+    vi.useFakeTimers()
+    store.useExactSpot()
+    ask!.ok(at(21.9, 39.5, 9000))
+    vi.advanceTimersByTime(20_001)
+    expect([store.prefs.useGPS, store.spotAsk]).toEqual([false, 'failed'])
+    const stop = store.watchNearKaaba()
+    watch!.ok(at(21.4232, 39.8268, 10))
+    vi.advanceTimersByTime(136_000)
+    expect(store.liveSpot).toBeNull()
+    stop()
+    vi.useRealTimers()
   })
 })

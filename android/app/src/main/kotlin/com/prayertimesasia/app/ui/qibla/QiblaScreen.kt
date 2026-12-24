@@ -69,6 +69,7 @@ import com.prayertimesasia.core.Astro
 import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Reviews
+import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
@@ -113,6 +114,12 @@ private fun QiblaContent(state: AppState, place: Place) {
         resumes++
         if (following) state.startPreciseSpot()
         onPauseOrDispose { state.stopPreciseSpot() }
+    }
+    LaunchedEffect(following) {
+        while (following) {
+            delay(15_000)
+            state.dropOldSpot()
+        }
     }
     val fix = if (nearKaaba && state.prefs.useGPS) state.liveSpot else null
     val spot = fix?.coordinates ?: place.coordinates
@@ -165,7 +172,8 @@ private fun QiblaContent(state: AppState, place: Place) {
     val statQibla = "${bearing.roundToInt()}° ${Geo.compassPoint(bearing)}"
     val statFacing = heading?.let { "${Astro.fix(it, 360.0).roundToInt() % 360}°" } ?: "…"
     // Close in, say metres, not "0 km" or "1 km".
-    val statKm = if (zone == Geo.QiblaZone.FAR) tr(R.string.common_km, "n" to km)
+    val inKm = rawKm >= Geo.HARAM_NEAR_KM
+    val statKm = if (inKm) tr(R.string.common_km, "n" to km)
         else tr(R.string.qibla_metres, "n" to NumberFormat.getIntegerInstance(Locale.US).format(Geo.nearMetres(rawKm)))
     val dial = DialInput(heading = dialHeading.toFloat(), rel = (bearing - (if (heading != null) dialHeading else 0.0)).toFloat(), aligned = aligned)
     val toSun = { state.selectedTab = Tab.FALAK }
@@ -243,7 +251,7 @@ private fun QiblaContent(state: AppState, place: Place) {
                     Say(28, FontWeight.Bold, lineHeight = 1.15f, modifier = Modifier.padding(bottom = 8.dp))
                 }
                 Box(Modifier.padding(top = 28.dp)) { SimpleCompass(dial) }
-                Text(if (zone == Geo.QiblaZone.FAR) tr(R.string.qibla_kmToMakkah, "km" to km) else statKm, style = lookText(23.sp, FontWeight.SemiBold), color = look.c.tx2,
+                Text(if (inKm) tr(R.string.qibla_kmToMakkah, "km" to km) else statKm, style = lookText(23.sp, FontWeight.SemiBold), color = look.c.tx2,
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp))
                 LookButton(tr(R.string.qibla_checkSun), LookIcons.get("sun"), Modifier.padding(top = 14.dp), big = true, onClickLabel = sunLabel, onClick = toSun)
             }
@@ -328,7 +336,7 @@ private fun UnsureCard(state: AppState, place: Place, resumes: Int) {
             color = look.c.tx2, textAlign = TextAlign.Center)
         val problem = when {
             !phoneOn || refused -> tr(R.string.qibla_pickedBlocked)
-            ask == AppState.SpotAsk.FAILED && (picked || state.liveSpot == null) -> tr(R.string.qibla_noFix)
+            ask == AppState.SpotAsk.FAILED -> tr(R.string.qibla_noFix)
             else -> null
         }
         if (problem != null) Text(problem, style = lookText(15.sp, FontWeight.SemiBold), color = look.c.tx, textAlign = TextAlign.Center)

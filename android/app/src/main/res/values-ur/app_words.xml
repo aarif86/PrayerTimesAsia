@@ -1149,7 +1149,7 @@
     <string name="qibla_pickedBlocked" formatted="false">لوکیشن بند ہے۔ سیٹنگز میں اسے آن کریں، پھر یہاں واپس آئیں۔</string>
     <string name="qibla_unsureTitle" formatted="false">آپ کی درست جگہ معلوم کی جا رہی ہے</string>
     <string name="qibla_unsureNote" formatted="false">کعبہ کے اتنے قریب تیر دکھانے سے پہلے ایپ کو معلوم ہونا چاہیے کہ آپ ٹھیک کہاں ہیں۔ مسجد کے اندر اپنے اردگرد کی صفوں کی پیروی کریں۔ بہتر لوکیشن کے لیے درست لوکیشن کی اجازت دیں اور کھلے آسمان کے نیچے کوشش کریں۔</string>
-    <string name="qibla_noFix" formatted="false">آپ کے فون نے لوکیشن نہیں بھیجی۔ کھلے آسمان کے نیچے دوبارہ کوشش کریں۔</string>
+    <string name="qibla_noFix" formatted="false">آپ کا فون آپ کی درست جگہ معلوم نہیں کر سکا۔ درست لوکیشن کی اجازت دیں اور کھلے آسمان کے نیچے دوبارہ کوشش کریں۔</string>
     <string name="alerts_fajrSet" formatted="false">{name} کی اطلاع لگ گئی۔ آرام سے سوئیں۔</string>
     <string name="today_jumuahLine" formatted="false">آج جمعہ ہے۔ ہو سکے تو جلدی جائیں۔</string>
     <string name="today_qadrLine" formatted="false">طاق راتوں میں سے ایک۔ لیلۃ القدر تلاش کریں۔</string>

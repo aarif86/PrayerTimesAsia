@@ -353,7 +353,7 @@ class AppState(
     /** The Qibla screen is open near the Kaaba: follow precise fixes until [stopPreciseSpot]. */
     fun startPreciseSpot() {
         if (!sideEffects) return
-        liveSpot?.let { if (android.os.SystemClock.elapsedRealtime() - it.at > 120_000) liveSpot = null }
+        dropOldSpot()
         if (!location.hasPermission || !location.isPhoneLocationOn) liveSpot = null
         location.startPrecise { fix ->
             val at = android.os.SystemClock.elapsedRealtime()
@@ -368,6 +368,12 @@ class AppState(
         }
     }
 
+    /** After two minutes with no fix the person may have walked on, and an old spot is worse than none. */
+    fun dropOldSpot() {
+        val spot = liveSpot ?: return
+        if (android.os.SystemClock.elapsedRealtime() - spot.at > 120_000) liveSpot = null
+    }
+
     fun stopPreciseSpot() = location.stopPrecise()
 
     /**
@@ -378,14 +384,19 @@ class AppState(
     fun useExactSpot() {
         if (!sideEffects || spotAsk == SpotAsk.ASKING) return
         spotAsk = SpotAsk.ASKING
+        val picked = prefs.manualPlace
+        val wasGps = prefs.useGPS
         scope.launch {
             // Also asked when only approximate location is allowed: near the Kaaba that is too rough.
             if (!location.hasPrecisePermission) permissions?.location()
             if (!location.hasPermission) { spotAsk = SpotAsk.REFUSED; return@launch }
             val asked = android.os.SystemClock.elapsedRealtime()
             val spot = withTimeoutOrNull(20_000) {
-                snapshotFlow { liveSpot }.first { it != null && it.at > asked - 5_000 }
+                // A rough fix can be across a border, so wait for a good one.
+                snapshotFlow { liveSpot }.first { it != null && it.accuracy < 1000 && it.at > asked - 5_000 }
             }
+            // Another place was picked while waiting. That choice wins.
+            if (prefs.useGPS != wasGps || prefs.manualPlace != picked) { spotAsk = SpotAsk.IDLE; return@launch }
             if (spot != null && !prefs.useGPS) {
                 val fix = Location("qibla").apply {
                     latitude = spot.coordinates.latitude

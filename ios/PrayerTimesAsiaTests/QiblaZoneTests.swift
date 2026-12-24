@@ -14,7 +14,8 @@ final class QiblaZoneTests: XCTestCase {
     func testPlaceThatIsNotLiveIsNeverTheHaram() {
         XCTAssertEqual(Geo.qiblaZone(km: 0, accuracyMetres: Geo.notLiveMetres), .unsure)
         XCTAssertEqual(Geo.qiblaZone(km: 1.9, accuracyMetres: Geo.notLiveMetres), .unsure)
-        XCTAssertEqual(Geo.qiblaZone(km: 2.1, accuracyMetres: Geo.notLiveMetres), .far)
+        XCTAssertEqual(Geo.qiblaZone(km: 2.1, accuracyMetres: Geo.notLiveMetres), .near)
+        XCTAssertEqual(Geo.qiblaZone(km: 8.1, accuracyMetres: Geo.notLiveMetres), .far)
     }
 
     func testRoughFixGivesNoArrow() {
