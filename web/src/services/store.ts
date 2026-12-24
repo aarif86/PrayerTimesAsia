@@ -3,7 +3,7 @@ import { computeBlessed, type BlessedTime } from '../core/blessed'
 import { defaultAuthority, type CalendarAnnouncement, type CalendarDataset, type HijriEvent } from '../core/calendarSanad'
 import { computeFor, ordered, type PrayerDay } from '../core/engine'
 import { openWindow, type PrayerWindow } from '../core/window'
-import { distanceKm, KAABA } from '../core/geo'
+import { betterFix, distanceKm, KAABA } from '../core/geo'
 import { formatHijriDate, gregorianFromHijri, type HijriDate } from '../core/hijri'
 import { MISSED, type FastMark } from '../core/ramadanContent'
 import { endPauseLinked, fastMarkFor, pauseLinked, setFastLinked, toggleExcusedLinked } from '../core/womensDays'
@@ -56,6 +56,8 @@ const DATA_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/mai
 
 /** The last place GPS found (stays in this browser). */
 const LAST_GPS_KEY = 'ptasia.lastGpsPlace'
+/** A fix rougher than this can be across a border, so it never changes the place from the Qibla screen. */
+const ROUGH_METRES = 1000
 /** Journeys to the Kaaba (stays in this browser, never sent). */
 const KAABA_KEY = 'ptasia.kaabaJourneys'
 
@@ -64,6 +66,10 @@ class AppStore {
   demo: Demo | null
   gpsPlace: Place | null = null
   gpsStatus: GpsStatus = 'idle'
+  /** The newest precise fix, only while the Qibla screen is open near the Kaaba. In memory only. */
+  liveSpot: { coordinates: Place['coordinates']; accuracy: number; at: number } | null = null
+  /** The "Use my location" button on the Qibla screen: waiting for a fix, or none came. */
+  spotAsk: 'idle' | 'asking' | 'failed' = 'idle'
   /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
   cityNotice: { name: string; at: number } | null = null
   private noticeBase: Place | null = null
@@ -958,7 +964,15 @@ class AppStore {
     if (!('geolocation' in navigator)) { this.gpsStatus = 'unavailable'; this.emit(); return }
     this.gpsStatus = 'locating'
     this.emit()
-    const onFix = (pos: GeolocationPosition) => this.handleFix(pos.coords.latitude, pos.coords.longitude)
+    const onFix = (pos: GeolocationPosition) => {
+      // A rough guess can land across a border, so it never replaces a good fix from the last two minutes.
+      if (pos.coords.accuracy > 3000 && this.liveSpot && this.liveSpot.accuracy < ROUGH_METRES && Date.now() - this.liveSpot.at < 120_000) {
+        this.gpsStatus = 'ok'
+        this.emit()
+        return
+      }
+      this.handleFix(pos.coords.latitude, pos.coords.longitude)
+    }
     const onError = (err: GeolocationPositionError) => {
       this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable'
       this.emit()
@@ -978,6 +992,91 @@ class AppStore {
       (pos) => { this.forceFix = true; this.handleFix(pos.coords.latitude, pos.coords.longitude) },
       (err) => { this.gpsStatus = err.code === err.PERMISSION_DENIED ? 'denied' : (this.gpsPlace ? 'ok' : 'unavailable'); this.emit() },
       { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+  }
+
+  /**
+   * Near the Kaaba a few hundred metres matter, and the saved place only moves after about half a kilometre,
+   * so the Qibla screen follows precise fixes while it is open. Returns the function that stops it.
+   */
+  watchNearKaaba(): () => void {
+    if (this.demo || !('geolocation' in navigator)) return () => {}
+    const start = () => navigator.geolocation.watchPosition(
+      (pos) => {
+        const { latitude, longitude, accuracy } = pos.coords
+        this.takeSpot({ latitude, longitude }, accuracy)
+        if (accuracy < ROUGH_METRES) this.handleFix(latitude, longitude)
+      },
+      (err) => {
+        if (err.code !== err.PERMISSION_DENIED) return
+        this.gpsStatus = 'denied'
+        this.liveSpot = null
+        this.emit()
+      }, { enableHighAccuracy: true, maximumAge: 10_000 })
+    const age = () => this.liveSpot ? Date.now() - this.liveSpot.at : 0
+    const drop = () => { if (age() > 120_000) { this.liveSpot = null; this.emit() } }
+    drop()
+    let id = start()
+    // Some browsers go quiet while the phone lies still, so ask again after a minute. After two minutes
+    // with no answer the person may have walked on, and an old spot is worse than none.
+    const timer = setInterval(() => {
+      if (age() > 60_000) { navigator.geolocation.clearWatch(id); id = start() }
+      drop()
+    }, 15_000)
+    return () => { clearInterval(timer); navigator.geolocation.clearWatch(id) }
+  }
+
+  private takeSpot(coordinates: Place['coordinates'], accuracy: number): void {
+    const old = this.liveSpot, at = Date.now()
+    if (old && !betterFix((at - old.at) / 1000, old.accuracy, accuracy, distanceKm(old.coordinates, coordinates) * 1000)) return
+    this.liveSpot = { coordinates, accuracy, at }
+    if (this.spotAsk === 'failed' && accuracy < ROUGH_METRES) this.spotAsk = 'idle'
+    this.emit()
+  }
+
+  /**
+   * "Use my location" on the Qibla screen near the Kaaba. The picked place stays in use until a precise fix is
+   * here: an older saved place could be another country, and would change the prayer times and alerts.
+   */
+  useExactSpot(): void {
+    if (this.demo || this.spotAsk === 'asking') return
+    if (!('geolocation' in navigator)) { this.spotAsk = 'failed'; this.emit(); return }
+    const { useGPS } = this.prefs, picked = this.prefs.manualPlace?.id
+    this.spotAsk = 'asking'
+    this.emit()
+    let done = false
+    const finish = (state: 'idle' | 'failed') => {
+      done = true
+      clearTimeout(timer)
+      navigator.geolocation.clearWatch(id)
+      this.spotAsk = state
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    // A rough first fix can be across a border, so keep listening until a good one comes.
+    const id = navigator.geolocation.watchPosition(
+      (pos) => {
+        if (done) return
+        timer ??= setTimeout(giveUp, 20_000)
+        const { latitude, longitude, accuracy } = pos.coords
+        // Another place was picked while waiting. That choice wins.
+        if (this.prefs.useGPS !== useGPS || this.prefs.manualPlace?.id !== picked) { finish('idle'); this.emit(); return }
+        if (accuracy >= ROUGH_METRES) return
+        finish('idle')
+        this.liveSpot = null
+        this.takeSpot({ latitude, longitude }, accuracy)
+        this.forceFix = true
+        this.handleFix(latitude, longitude)
+        if (!useGPS) this.useGPS()
+      },
+      (err) => {
+        if (done) return
+        const denied = err.code === err.PERMISSION_DENIED
+        // A passing "position unavailable" is common indoors, so keep waiting until the time is up.
+        if (err.code === 2) { timer ??= setTimeout(giveUp, 20_000); return }
+        finish(denied ? 'idle' : 'failed')
+        if (denied) this.gpsStatus = 'denied'
+        this.emit()
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 })
+    const giveUp = () => { if (!done) { finish('failed'); this.emit() } }
   }
 
   dismissCityNotice(): void { this.cityNotice = null; this.emit() }

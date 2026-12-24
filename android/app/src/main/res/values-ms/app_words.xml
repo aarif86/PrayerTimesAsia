@@ -1144,6 +1144,12 @@
     <string name="qibla_nearNote" formatted="false">Berhampiran Masjidil Haram, lokasi dan kompas telefon kurang tepat. Anggap anak panah sebagai panduan sahaja dan cari Kaabah.</string>
     <string name="qibla_veryClose" formatted="false">Sangat dekat</string>
     <string name="qibla_metres" formatted="false">{n} m</string>
+    <string name="qibla_pickedTitle" formatted="false">Hidupkan lokasi untuk arah yang tepat</string>
+    <string name="qibla_pickedNote" formatted="false">Anda memilih {place} sebagai tempat anda, jadi aplikasi tidak tahu kedudukan anda yang sebenar. Pada jarak sedekat ini dengan Kaabah, lokasi sebenar anda diperlukan untuk menunjukkan arah yang betul.</string>
+    <string name="qibla_pickedBlocked" formatted="false">Lokasi dimatikan. Hidupkannya dalam tetapan, kemudian kembali ke sini.</string>
+    <string name="qibla_unsureTitle" formatted="false">Mencari lokasi tepat anda</string>
+    <string name="qibla_unsureNote" formatted="false">Pada jarak sedekat ini dengan Kaabah, aplikasi perlu tahu kedudukan tepat anda sebelum menunjukkan anak panah. Di dalam masjid, ikutlah saf di sekeliling anda. Untuk lokasi yang lebih baik, benarkan lokasi tepat dan cuba di kawasan terbuka.</string>
+    <string name="qibla_noFix" formatted="false">Telefon anda tidak dapat mencari lokasi tepat anda. Benarkan lokasi tepat dan cuba lagi di kawasan terbuka.</string>
     <string name="alerts_fajrSet" formatted="false">Peringatan {name} telah ditetapkan. Selamat berehat.</string>
     <string name="today_jumuahLine" formatted="false">Hari ini hari Jumaat. Pergilah awal jika boleh.</string>
     <string name="today_qadrLine" formatted="false">Salah satu malam ganjil. Carilah Lailatul Qadar.</string>

@@ -1288,6 +1288,43 @@ final class AppModel {
         if let gpsPlace { arrived(at: gpsPlace) }
     }
 
+    enum SpotAsk { case idle, asking, failed }
+    /// "Use my location" on the Qibla screen: waiting for a fix, or none came.
+    private(set) var spotAsk = SpotAsk.idle
+
+    /// "Use my location" on the Qibla screen near the Kaaba. The picked place stays in use until a precise fix is
+    /// here: an older saved place could be another country, and would change the prayer times and alerts.
+    /// The Qibla screen keeps the precise fixes coming while this waits.
+    func useExactSpot() {
+        guard !Self.isDemo, spotAsk != .asking, !location.isDenied else { return }
+        spotAsk = .asking
+        let picked = prefs.manualPlace, wasGPS = prefs.useGPS
+        if !wasGPS { location.forgetSpot() }
+        Task { @MainActor in
+            if !location.isAuthorized { location.requestPermission() }
+            while location.authorization == .notDetermined { try? await Task.sleep(for: .milliseconds(300)) }
+            guard location.isAuthorized else { spotAsk = .idle; return }
+            let asked = Date()
+            while asked.timeIntervalSinceNow > -20 {
+                // Another place was picked while waiting. That choice wins.
+                guard prefs.useGPS == wasGPS, prefs.manualPlace == picked else { spotAsk = .idle; return }
+                // A rough fix can be across a border, so wait for a good one.
+                if let fix = location.spot, fix.horizontalAccuracy < 1000, fix.timestamp > asked.addingTimeInterval(-5) {
+                    spotAsk = .idle
+                    if !prefs.useGPS {
+                        forceNextFix = true
+                        handle(location: fix)
+                        prefs.useGPS = true
+                        if let gpsPlace { arrived(at: gpsPlace) }
+                    }
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(300))
+            }
+            spotAsk = .failed
+        }
+    }
+
     /// Home, picked by the user. Also counts as saying "this is home".
     func setHome(_ place: Place) {
         var p = prefs

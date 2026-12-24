@@ -1144,6 +1144,12 @@
     <string name="qibla_nearNote" formatted="false">হারামের কাছে আপনার ফোনের অবস্থান ও কম্পাস কম নির্ভুল। তীরকে শুধু দিকনির্দেশনা ভাবুন এবং কাবা খুঁজে নিন।</string>
     <string name="qibla_veryClose" formatted="false">খুব কাছে</string>
     <string name="qibla_metres" formatted="false">{n} মিটার</string>
+    <string name="qibla_pickedTitle" formatted="false">সঠিক দিকের জন্য লোকেশন চালু করুন</string>
+    <string name="qibla_pickedNote" formatted="false">আপনি {place} বেছে নিয়েছেন, তাই অ্যাপ জানে না আপনি ঠিক কোথায় আছেন। কাবার এত কাছে সঠিক দিক দেখাতে আপনার আসল লোকেশন দরকার।</string>
+    <string name="qibla_pickedBlocked" formatted="false">লোকেশন বন্ধ আছে। সেটিংসে চালু করে এখানে ফিরে আসুন।</string>
+    <string name="qibla_unsureTitle" formatted="false">আপনার সঠিক অবস্থান খোঁজা হচ্ছে</string>
+    <string name="qibla_unsureNote" formatted="false">কাবার এত কাছে তীর দেখানোর আগে অ্যাপকে জানতে হবে আপনি ঠিক কোথায় আছেন। মসজিদের ভেতরে আপনার চারপাশের কাতার অনুসরণ করুন। আরও ভালো অবস্থানের জন্য সঠিক লোকেশনের অনুমতি দিন এবং খোলা আকাশের নিচে চেষ্টা করুন।</string>
+    <string name="qibla_noFix" formatted="false">আপনার ফোন আপনার সঠিক অবস্থান খুঁজে পায়নি। সঠিক লোকেশনের অনুমতি দিন এবং খোলা আকাশের নিচে আবার চেষ্টা করুন।</string>
     <string name="alerts_fajrSet" formatted="false">{name} এর বিজ্ঞপ্তি সেট হয়েছে। ভালো ঘুম হোক।</string>
     <string name="today_jumuahLine" formatted="false">আজ জুমার দিন। পারলে আগে যান।</string>
     <string name="today_qadrLine" formatted="false">বেজোড় রাতগুলোর একটি। লাইলাতুল কদর খুঁজুন।</string>

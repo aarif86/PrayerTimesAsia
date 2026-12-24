@@ -1144,6 +1144,12 @@
     <string name="qibla_nearNote" formatted="false">Harem\'in yakınında telefonunuzun konumu ve pusulası daha az doğrudur. Oku yalnızca bir rehber sayın ve Kâbe\'yi arayın.</string>
     <string name="qibla_veryClose" formatted="false">Çok yakın</string>
     <string name="qibla_metres" formatted="false">{n} m</string>
+    <string name="qibla_pickedTitle" formatted="false">Tam yön için konumu açın</string>
+    <string name="qibla_pickedNote" formatted="false">Yeriniz olarak {place} seçtiniz, bu yüzden uygulama tam olarak nerede olduğunuzu bilmiyor. Kâbe\'ye bu kadar yakınken doğru yönü göstermek için gerçek konumunuz gerekir.</string>
+    <string name="qibla_pickedBlocked" formatted="false">Konum kapalı. Ayarlardan açın, sonra buraya dönün.</string>
+    <string name="qibla_unsureTitle" formatted="false">Tam konumunuz bulunuyor</string>
+    <string name="qibla_unsureNote" formatted="false">Kâbe\'ye bu kadar yakınken uygulama ok göstermeden önce tam olarak nerede olduğunuzu bilmelidir. Mescidin içinde çevrenizdeki safları izleyin. Daha iyi bir konum için kesin konuma izin verin ve açık havada deneyin.</string>
+    <string name="qibla_noFix" formatted="false">Telefonunuz tam konumunuzu bulamadı. Kesin konuma izin verin ve açık havada yeniden deneyin.</string>
     <string name="alerts_fajrSet" formatted="false">{name} bildirimi kuruldu. İyi uykular.</string>
     <string name="today_jumuahLine" formatted="false">Bugün Cuma. Yapabilirseniz erken gidin.</string>
     <string name="today_qadrLine" formatted="false">Tek gecelerden biri. Kadir Gecesi\'ni arayın.</string>

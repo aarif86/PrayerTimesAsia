@@ -105,6 +105,9 @@ class MainActivity : ComponentActivity(), Permissions {
 
     override fun onDestroy() {
         if (state.permissions === this) state.permissions = null
+        // Nobody will answer this screen's question any more, so whoever waits for it must not wait for ever.
+        pending?.complete(false)
+        pending = null
         super.onDestroy()
     }
 

@@ -8,6 +8,8 @@ import Observation
 final class LocationService: NSObject, CLLocationManagerDelegate {
     private(set) var authorization: CLAuthorizationStatus = .notDetermined
     private(set) var location: CLLocation?
+    /// The newest precise fix, only kept up to date between beginPrecise and endPrecise (Qibla near the Kaaba).
+    private(set) var spot: CLLocation?
     /// Degrees clockwise from true north (magnetic if true north is unavailable).
     private(set) var heading: Double?
     /// Negative means invalid; large values mean the compass needs calibrating.
@@ -24,6 +26,9 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     var hasAlways: Bool { authorization == .authorizedAlways }
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var headingClients = 0
+    @ObservationIgnored private var precise = false
+    /// A good fix came while precise, so the normal one-fix request is answered too.
+    @ObservationIgnored private var preciseGotFix = false
     /// One extra fresh-fix request after a rough background fix, so it cannot loop.
     @ObservationIgnored private var retryingRoughFix = false
 
@@ -104,8 +109,59 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     /// A brand new fix on request ("Check my location again", pull down to refresh).
     func requestFresh() {
-        guard isAuthorized else { return }
+        // While precise fixes are streaming in, one extra request would only stop the stream.
+        guard isAuthorized, !precise else { return }
         manager.requestLocation()
+    }
+
+    /// Near the Kaaba a few hundred metres matter, so while the Qibla screen is open there the GPS stays on
+    /// and follows a person walking. Always paired with endPrecise.
+    func beginPrecise() {
+        guard !precise else { return }
+        precise = true
+        preciseGotFix = false
+        dropOldSpot()
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = kCLDistanceFilterNone
+        if isAuthorized { manager.startUpdatingLocation() }
+    }
+
+    func endPrecise() {
+        guard precise else { return }
+        precise = false
+        manager.stopUpdatingLocation()
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager.distanceFilter = 500
+        // Closed before any good fix came: the rest of the app still waits for its one fix.
+        if !preciseGotFix { refresh() }
+    }
+
+    /// Called now and then while precise. After two minutes with no fix the person may have walked on,
+    /// and an old spot is worse than none.
+    func renewPrecise() {
+        guard precise else { return }
+        if let spot, spot.timestamp.timeIntervalSinceNow < -60, isAuthorized {
+            manager.stopUpdatingLocation()
+            manager.startUpdatingLocation()
+        }
+        dropOldSpot()
+    }
+
+    /// A new question starts from nothing, so an earlier, sharper fix cannot turn the new ones away.
+    func forgetSpot() { spot = nil }
+
+    private func dropOldSpot() {
+        if let spot, spot.timestamp.timeIntervalSinceNow < -120 { self.spot = nil }
+    }
+
+    private func takeSpot(_ fix: CLLocation) {
+        // The first answer is often a saved one from minutes ago.
+        guard fix.timestamp.timeIntervalSinceNow > -30 else { return }
+        if fix.horizontalAccuracy < 1000 { preciseGotFix = true }
+        if let old = spot, !Geo.betterFix(oldAgeSeconds: fix.timestamp.timeIntervalSince(old.timestamp),
+                                          oldAccuracy: old.horizontalAccuracy, newAccuracy: fix.horizontalAccuracy,
+                                          movedMetres: fix.distance(from: old)) { return }
+        spot = fix
     }
 
     func beginHeading() {
@@ -123,6 +179,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         authorization = manager.authorizationStatus
         if isAuthorized { manager.startUpdatingLocation() }
+        if !isAuthorized { spot = nil }
         if following { setFollowing(true) }
     }
 
@@ -132,12 +189,17 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         // another town or country days ago. Alerts are written days ahead with
         // that place's times, so wait for a fresh fix instead.
         if latest.timestamp.timeIntervalSinceNow < -600 { return }
+        if precise {
+            takeSpot(latest)
+            // The rest of the app only needs to hear about a real move, as with the normal distance filter.
+            if let location, latest.distance(from: location) < 500 { return }
+        }
         // A rough cell tower guess can land across a border (Pasir Ris read as
         // Johor). Wait for a better one, unless the user chose approximate location.
         if latest.horizontalAccuracy > 3000 && manager.accuracyAuthorization == .fullAccuracy {
             // When iOS woke the app for a big move (Follow me when I travel), this may be the only
             // signal it sends for a border crossing. Ask once for a better fix instead of losing it.
-            if following && !retryingRoughFix {
+            if following && !retryingRoughFix && !precise {
                 EventLog.record(.wakeRoughFix)
                 retryingRoughFix = true
                 manager.requestLocation()
@@ -153,7 +215,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         }
         location = latest
         // One good fix is enough for prayer times; stop to save battery.
-        if latest.horizontalAccuracy < 1000 { manager.stopUpdatingLocation() }
+        if latest.horizontalAccuracy < 1000, !precise { manager.stopUpdatingLocation() }
     }
 
     /// You stopped somewhere new. Treated like a normal fix (the usual freshness and country checks apply).

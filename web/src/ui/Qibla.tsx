@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Check, Compass as CompassIcon, Map as MapIcon, Sun, TriangleAlert } from 'lucide-preact'
 import { fix } from '../core/astro'
-import { angleDelta, compassPoint, distanceKm, KAABA, nearMetres, qiblaBearing, qiblaZone } from '../core/geo'
+import { angleDelta, compassPoint, distanceKm, HARAM_NEAR_KM, KAABA, nearMetres, NOT_LIVE_METRES, qiblaBearing, qiblaZone } from '../core/geo'
 import { useCompass } from '../services/sensors'
 import { useStore } from '../services/store'
 import { QiblaMapButton } from './QiblaMap'
@@ -22,9 +22,27 @@ export function QiblaScreen() {
   const [showDial, setShowDial] = useState(false)
   useEffect(() => { if (compass.state === 'active') s.usageAction('qiblaCompass') }, [compass.state])
   const dial = useRef<{ heading: number; last: number | null }>({ heading: 0, last: null })
-  const bearing = place ? qiblaBearing(place.coordinates) : 0
+  // Near the Kaaba a short walk changes the direction, so follow the live fix, not the saved place.
+  const nearKaaba = !s.demo && !!place && distanceKm(place.coordinates, KAABA) < 20
+  const following = nearKaaba && s.prefs.useGPS
+  useEffect(() => {
+    if (!following) return
+    let stop = () => {}
+    const onVisible = () => { stop(); stop = document.visibilityState === 'visible' ? s.watchNearKaaba() : () => {} }
+    onVisible()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { document.removeEventListener('visibilitychange', onVisible); stop() }
+  }, [following])
+  const live = following ? s.liveSpot : null
+  const spot = live?.coordinates ?? place?.coordinates ?? KAABA
+  const rawKm = distanceKm(spot, KAABA)
+  const zone = qiblaZone(rawKm, live ? live.accuracy : s.demo ? 0 : NOT_LIVE_METRES)
+  const inHaram = zone === 'haram' && !showDial
+  /** No arrow on screen, so nothing is spoken and the phone does not tap. */
+  const noArrow = inHaram || zone === 'unsure'
+  const bearing = place ? qiblaBearing(spot) : 0
   const heading = !place ? null : demoAligned ? bearing : demoHeading != null ? demoHeading : compass.heading
-  const delta = heading != null ? angleDelta(bearing, heading) : null
+  const delta = heading != null && !noArrow ? angleDelta(bearing, heading) : null
 
   // Heading accumulated without wrapping, so crossing north turns the dial a few degrees, not the long way round.
   if (heading != null) {
@@ -58,12 +76,10 @@ export function QiblaScreen() {
   const rel = bearing - (heading != null ? dial.current.heading : 0)
   const statFacing = heading != null ? `${Math.round(fix(heading, 360))}°` : '…'
   const statQibla = `${Math.round(bearing)}° ${compassPoint(bearing)}`
-  const rawKm = distanceKm(place.coordinates, KAABA)
-  const zone = qiblaZone(rawKm)
-  const km = zone === 'far' ? Math.round(rawKm).toLocaleString(appLocale()) : ''
+  const inKm = rawKm >= HARAM_NEAR_KM
+  const km = inKm ? Math.round(rawKm).toLocaleString(appLocale()) : ''
   // Close in, say metres, not "0 km" or "1 km".
-  const distText = zone === 'far' ? tr('common.km', { n: km }) : tr('qibla.metres', { n: nearMetres(rawKm).toLocaleString(appLocale()) })
-  const inHaram = zone === 'haram' && !showDial
+  const distText = inKm ? tr('common.km', { n: km }) : tr('qibla.metres', { n: nearMetres(rawKm).toLocaleString(appLocale()) })
   const toSun = () => s.setTab('falak')
   const dialProps = { H: heading != null ? dial.current.heading : 0, rel, aligned: isAligned }
   const turnWord = delta != null && !isAligned ? tr(delta > 0 ? 'qibla.turnRightWord' : 'qibla.turnLeftWord') : null
@@ -112,7 +128,7 @@ export function QiblaScreen() {
           : say('q-say-simple')}
         {compassBtn}
         <SimpleCompass {...dialProps} />
-        <div class="q-km">{zone === 'far' ? tr('qibla.kmToMakkah', { km }) : distText}</div>
+        <div class="q-km">{inKm ? tr('qibla.kmToMakkah', { km }) : distText}</div>
         {sunBtn}
       </>
     )
@@ -143,6 +159,25 @@ export function QiblaScreen() {
     )
   }
 
+  if (zone === 'unsure') {
+    // This close to the Kaaba the app cannot know the direction until it knows where you are.
+    const off = s.gpsStatus === 'denied', asking = s.spotAsk === 'asking', picked = !s.prefs.useGPS
+    body = (
+      <>
+        <h1 class="q-title">{tr('qibla.title')}</h1>
+        <div class="q-haram" role="status">
+          <div class="q-haram-kaaba" aria-hidden="true"><i /></div>
+          <div class="q-haram-title">{picked || off ? tr('qibla.pickedTitle') : tr('qibla.unsureTitle')}</div>
+          <div class="q-hint">{picked ? tr('qibla.pickedNote', { place: place.name }) : tr('qibla.unsureNote')}</div>
+          {off ? <div class="q-hint"><b>{tr('qibla.pickedBlocked')}</b></div>
+            : s.spotAsk === 'failed' && <div class="q-hint"><b>{tr('qibla.noFix')}</b></div>}
+        </div>
+        <button class="q-btn" onClick={() => s.useExactSpot()} disabled={asking}>
+          {asking ? tr('places.checking') : picked ? tr('welcome.useLocation') : tr('places.checkAgain')}
+        </button>
+      </>
+    )
+  }
   // Inside the Haram there is no arrow: face the Kaaba you can see.
   if (inHaram) {
     body = (
@@ -159,17 +194,17 @@ export function QiblaScreen() {
       </>
     )
   }
-  const lock = isAligned && s.prefs.littleSurprises && !inHaram
+  const lock = isAligned && s.prefs.littleSurprises && !noArrow
   return (
     <div class={`page qibla v12s v12q q-${look}${lock ? ' q-locked' : ''}`}>
-      {said}
+      {!noArrow && said}
       {body}
       {zone === 'near' && <div class="q-card q-near" role="note">{tr('qibla.nearNote')}</div>}
       {zone === 'haram' && showDial && <button class="q-btn" onClick={() => setShowDial(false)}>{tr('qibla.haramHide')}</button>}
       {lock && <div class="q-lock-line" aria-hidden="true">{tr('qibla.lockedLine')}</div>}
       <KaabaAskCard />
       <KaabaEntry />
-      {!inHaram && <div class="q-card steps">
+      {!noArrow && <div class="q-card steps">
         <div class="headline" style={{ marginBottom: '12px' }}>{tr('qibla.howTo')}</div>
         {askFirst && (
           <Step icon={<CompassIcon size={20} class="q-ac" />}>

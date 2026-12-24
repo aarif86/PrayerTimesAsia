@@ -6,6 +6,8 @@ import SwiftUI
 struct QiblaView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.look) private var look
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var onScreen = false
     @State private var aligned = false
     /// Inside the Haram the dial is hidden unless the person asks for it.
     @State private var showDial = false
@@ -36,13 +38,15 @@ struct QiblaView: View {
         ZStack {
             SkyNow()
             if let place {
-                let bearing = Geo.qiblaBearing(from: place.coordinates)
+                let spot = standing(place: place)
+                let bearing = Geo.qiblaBearing(from: spot.coordinates)
                 let heading = demoAligned ? bearing : location.heading
-                let delta = heading.map { Geo.angleDelta(bearing, $0) }
+                // No arrow on screen, so nothing lines up and the phone does not tap.
+                let delta = hidesArrow(spot.zone) ? nil : heading.map { Geo.angleDelta(bearing, $0) }
                 GeometryReader { geo in
                     ScrollView {
-                        page(reading(place: place, bearing: bearing, heading: heading, delta: delta),
-                             location: location, width: geo.size.width)
+                        page(reading(spot: spot, bearing: bearing, heading: heading, delta: delta),
+                             place: place, location: location, width: geo.size.width)
                     }
                     .scrollIndicators(.hidden)
                 }
@@ -63,11 +67,52 @@ struct QiblaView: View {
             }
         }
         .sensoryFeedback(.success, trigger: aligned) { _, now in now }
-        .onAppear { location.beginHeading() }
+        .onAppear {
+            location.beginHeading()
+            onScreen = true
+        }
         .task { if location.heading != nil { model.usageAction("qiblaCompass") } }
         .onChange(of: location.heading != nil) { _, has in if has { model.usageAction("qiblaCompass") } }
         .onChange(of: aligned) { _, now in if now { model.usageAction("qiblaFaced") } }
-        .onDisappear { location.endHeading() }
+        .onDisappear { location.endHeading(); location.endPrecise(); onScreen = false }
+        .task(id: wantsPrecise) {
+            guard wantsPrecise else { location.endPrecise(); return }
+            location.beginPrecise()
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(15))
+                if !Task.isCancelled { location.renewPrecise() }
+            }
+        }
+    }
+
+    // MARK: Where you stand
+
+    private struct Spot {
+        var coordinates: Coordinates
+        var zone: Geo.QiblaZone
+    }
+
+    private var nearKaaba: Bool {
+        guard !AppModel.isDemo, let place = model.activePlace else { return false }
+        return Geo.distanceKm(place.coordinates, Geo.kaaba) < 20
+    }
+
+    /// Precise fixes only while this screen is open near the Kaaba, or while the person waits for one.
+    private var wantsPrecise: Bool {
+        onScreen && scenePhase != .background && nearKaaba && (model.prefs.useGPS || model.spotAsk == .asking)
+    }
+
+    /// The live fix when location is on. The saved place only changes after a kilometre, which is
+    /// fine for prayer times but not for a direction this close to the Kaaba.
+    private func standing(place: Place) -> Spot {
+        let fix = model.prefs.useGPS && model.location.isAuthorized && nearKaaba ? model.location.spot : nil
+        let at = fix.map { Coordinates(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude) } ?? place.coordinates
+        let accuracy = fix?.horizontalAccuracy ?? (AppModel.isDemo ? 0 : Geo.notLiveMetres)
+        return Spot(coordinates: at, zone: Geo.qiblaZone(km: Geo.distanceKm(at, Geo.kaaba), accuracyMetres: accuracy))
+    }
+
+    private func hidesArrow(_ zone: Geo.QiblaZone) -> Bool {
+        zone == .unsure || (zone == .haram && !showDial)
     }
 
     // MARK: What the screen shows
@@ -83,15 +128,17 @@ struct QiblaView: View {
         var qibla: String
         var facing: String
         var km: String
+        /// Far enough to say kilometres.
+        var inKm: Bool
         var zone: Geo.QiblaZone
         /// "1,200 km", or metres when close.
         var distText: String
     }
 
-    private func reading(place: Place, bearing: Double, heading: Double?, delta: Double?) -> Reading {
+    private func reading(spot: Spot, bearing: Double, heading: Double?, delta: Double?) -> Reading {
         let isAligned = demoAligned || aligned
-        let rawKm = Geo.distanceKm(place.coordinates, Geo.kaaba)
-        let zone = Geo.qiblaZone(km: rawKm)
+        let rawKm = Geo.distanceKm(spot.coordinates, Geo.kaaba)
+        let zone = spot.zone
         let h = heading != nil ? dialHeading : 0
         let instruction: String
         if let delta {
@@ -107,16 +154,19 @@ struct QiblaView: View {
             qibla: "\(Int(bearing.rounded()))° \(Geo.compassPoint(bearing))",
             facing: heading.map { "\(Int(Astro.fix($0, 360).rounded()))°" } ?? "…",
             km: Int(rawKm.rounded()).formatted(),
+            inKm: rawKm >= Geo.haramNearKm,
             zone: zone,
-            distText: zone == .far ? W("common.km", ["n": Int(rawKm.rounded()).formatted()])
+            distText: rawKm >= Geo.haramNearKm ? W("common.km", ["n": Int(rawKm.rounded()).formatted()])
                                    : W("qibla.metres", ["n": Geo.nearMetres(km: rawKm).formatted()]))
     }
 
-    private func page(_ r: Reading, location: LocationService, width: CGFloat) -> some View {
-        let inHaram = r.zone == .haram && !showDial
+    private func page(_ r: Reading, place: Place, location: LocationService, width: CGFloat) -> some View {
+        let noArrow = hidesArrow(r.zone)
         return VStack(spacing: 0) {
-            if inHaram {
-                haramBody(width: width)
+            if r.zone == .unsure {
+                unsureBody(place: place, location: location)
+            } else if noArrow {
+                haramBody()
             } else {
                 lookBody(r, width: width)
             }
@@ -129,7 +179,7 @@ struct QiblaView: View {
                     .padding(.top, 12).padding(.horizontal, Theme.gutter)
             }
             // Little surprise: once the qibla is found, one quiet line fades in (off with the Settings switch).
-            if r.aligned && !inHaram && model.prefs.littleSurprises {
+            if r.aligned && !noArrow && model.prefs.littleSurprises {
                 Text(W("qibla.lockedLine"))
                     .font(.subheadline).foregroundStyle(Theme.accentText).multilineTextAlignment(.center)
                     .padding(.top, 12).padding(.horizontal, 24)
@@ -140,7 +190,7 @@ struct QiblaView: View {
                 KaabaEntry().padding(.top, 22)
             }
             .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
-            if !inHaram {
+            if !noArrow {
                 steps(location: location)
                     .padding(.top, 22)
                     .padding(.horizontal, look == .bands ? 24 : Theme.gutter)
@@ -152,7 +202,43 @@ struct QiblaView: View {
     }
 
     /// Inside the Haram there is no arrow: face the Kaaba you can see.
-    private func haramBody(width: CGFloat) -> some View {
+    private func haramBody() -> some View {
+        noArrowCard(button: W("qibla.haramShow"), action: { showDial = true }) {
+            Text(W("qibla.haramTitle")).font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
+            Text(W("qibla.haramFace")).font(Theme.display(19, .semibold)).foregroundStyle(look.palette.actx)
+            Text(W("qibla.haramNote")).font(.subheadline).foregroundStyle(look.palette.tx2)
+            Text(W("qibla.veryClose")).font(.caption).textCase(.uppercase).foregroundStyle(look.palette.tx2).padding(.top, 2)
+        }
+    }
+
+    /// This close to the Kaaba the app cannot know the direction until it knows where you are.
+    private func unsureBody(place: Place, location: LocationService) -> some View {
+        let picked = !model.prefs.useGPS
+        let asking = model.spotAsk == .asking
+        let button = asking ? W("places.checking") : picked ? W("welcome.useLocation") : W("places.checkAgain")
+        return noArrowCard(button: button, action: {
+            if location.isDenied {
+                if let settings = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(settings) }
+            } else {
+                model.useExactSpot()
+            }
+        }) {
+            Text(picked || location.isDenied ? W("qibla.pickedTitle") : W("qibla.unsureTitle"))
+                .font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
+            Text(picked ? W("qibla.pickedNote", ["place": place.name]) : W("qibla.unsureNote"))
+                .font(.subheadline).foregroundStyle(look.palette.tx2)
+            if location.isDenied {
+                Text(W("qibla.pickedBlocked")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
+            } else if model.spotAsk == .failed {
+                Text(W("qibla.noFix")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
+            }
+        }
+        .disabled(asking)
+    }
+
+    /// The Kaaba, a few lines and one button, in place of the dial.
+    private func noArrowCard<Lines: View>(button: String, action: @escaping () -> Void,
+                                          @ViewBuilder lines: () -> Lines) -> some View {
         VStack(spacing: 0) {
             title(Theme.screenTitle)
             VStack(spacing: 10) {
@@ -161,17 +247,14 @@ struct QiblaView: View {
                     .overlay(alignment: .top) { Rectangle().fill(Color(red: 0.79, green: 0.64, blue: 0.29)).frame(height: 9).padding(.top, 16) }
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .accessibilityHidden(true)
-                Text(W("qibla.haramTitle")).font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
-                Text(W("qibla.haramFace")).font(Theme.display(19, .semibold)).foregroundStyle(look.palette.actx)
-                Text(W("qibla.haramNote")).font(.subheadline).foregroundStyle(look.palette.tx2)
-                Text(W("qibla.veryClose")).font(.caption).textCase(.uppercase).foregroundStyle(look.palette.tx2).padding(.top, 2)
+                lines()
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .lookCard(padding: 22)
             .padding(.top, 18)
             .accessibilityElement(children: .combine)
-            haramButton(W("qibla.haramShow")) { showDial = true }.padding(.top, 12)
+            haramButton(button, action: action).padding(.top, 12)
         }
         .padding(.horizontal, Theme.gutter)
     }
@@ -245,7 +328,7 @@ struct QiblaView: View {
             simpleSayView(r)
             SimpleCompass(state: r.dial, size: qiblaDialSize(screen: width, max: 300, margin: 80))
                 .padding(.top, 16)
-            Text(r.zone == .far ? W("qibla.kmToMakkah", ["km": r.km]) : r.distText)
+            Text(r.inKm ? W("qibla.kmToMakkah", ["km": r.km]) : r.distText)
                 .font(Theme.display(simpleKm, .semibold))
                 .foregroundStyle(look.palette.tx2)
                 .multilineTextAlignment(.center)

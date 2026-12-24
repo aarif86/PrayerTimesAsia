@@ -39,14 +39,30 @@ object Geo {
     /** Out to here the arrow still shows, with a note that it is less exact. */
     const val HARAM_NEAR_KM = 2.0
 
-    enum class QiblaZone { HARAM, NEAR, FAR }
+    /** How far off a place may be when it is not a live fix: picked by hand ("Makkah" in the list is the Kaaba itself) or saved earlier. */
+    const val NOT_LIVE_METRES = 2000.0
 
-    /** How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass. */
-    fun qiblaZone(km: Double): QiblaZone = when {
-        km < HARAM_CLOSE_KM -> QiblaZone.HARAM
-        km < HARAM_NEAR_KM -> QiblaZone.NEAR
+    enum class QiblaZone { HARAM, UNSURE, NEAR, FAR }
+
+    /**
+     * How the Qibla screen treats a distance to the Kaaba: no arrow, "not sure where you are", arrow with a note,
+     * or the normal compass. When the location may be further off than the Kaaba is away, any direction is possible,
+     * so there is no arrow either. The same goes for a fix rougher than the Haram ring.
+     */
+    fun qiblaZone(km: Double, accuracyMetres: Double = 0.0): QiblaZone = when {
+        km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000 -> QiblaZone.HARAM
+        accuracyMetres >= km * 1000 -> QiblaZone.UNSURE
+        // Further out the note also shows while the fix is rough enough to turn the arrow by about 15 degrees.
+        km < HARAM_NEAR_KM || accuracyMetres > km * 250 -> QiblaZone.NEAR
         else -> QiblaZone.FAR
     }
+
+    /**
+     * Should a new fix replace the last one? A phone mixes good GPS fixes with rough Wi-Fi or cell ones.
+     * A clearly rougher fix that still agrees with a recent good one tells us nothing new.
+     */
+    fun betterFix(oldAgeSeconds: Double, oldAccuracy: Double, newAccuracy: Double, movedMetres: Double): Boolean =
+        oldAgeSeconds > 120 || newAccuracy <= max(50.0, oldAccuracy * 2) || movedMetres > oldAccuracy + newAccuracy
 
     /** Metres to show for a short distance, in steps of 10 (never 0). */
     fun nearMetres(km: Double): Int = max(10, Math.round(km * 100).toInt() * 10)

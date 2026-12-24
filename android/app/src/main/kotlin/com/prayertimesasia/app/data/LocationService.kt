@@ -15,6 +15,7 @@ import com.prayertimesasia.app.alarms.TravelReceiver
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 import com.prayertimesasia.core.AsiaRegions
 import com.prayertimesasia.core.Cities
 import com.prayertimesasia.core.Coordinates
@@ -102,6 +103,48 @@ class LocationService(private val context: Context) {
         if (System.currentTimeMillis() - location.time > 10 * 60_000L) return false
         val precise = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         return !(precise && location.hasAccuracy() && location.accuracy > 3000)
+    }
+
+    private var preciseListener: LocationListener? = null
+
+    /** Precise location is allowed, not only approximate. */
+    val hasPrecisePermission: Boolean
+        get() = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /** Location is switched on for the whole phone. */
+    val isPhoneLocationOn: Boolean
+        get() = manager?.let { LocationManagerCompat.isLocationEnabled(it) } ?: false
+
+    /**
+     * Near the Kaaba a few hundred metres matter, so while the Qibla screen is open there the GPS stays on and
+     * follows a person walking. Every fix is reported as it comes. Always paired with [stopPrecise].
+     */
+    @SuppressLint("MissingPermission")
+    fun startPrecise(onFix: (Location) -> Unit) {
+        val lm = manager ?: return
+        if (!hasPermission) return
+        stopPrecise()
+        val providers = runCatching { lm.getProviders(true) }.getOrDefault(emptyList())
+        val l = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                // Some phones hand back a saved fix first. One with no accuracy could be anywhere, so it is not used.
+                if (System.currentTimeMillis() - location.time < 30_000L && location.hasAccuracy()) onFix(location)
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
+            override fun onProviderEnabled(provider: String) {}
+            override fun onProviderDisabled(provider: String) {}
+        }
+        preciseListener = l
+        for (p in listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)) {
+            if (p in providers) runCatching { lm.requestLocationUpdates(p, 2_000L, 0f, l, Looper.getMainLooper()) }
+        }
+    }
+
+    fun stopPrecise() {
+        preciseListener?.let { l -> runCatching { manager?.removeUpdates(l) } }
+        preciseListener = null
     }
 
     fun stop() {
