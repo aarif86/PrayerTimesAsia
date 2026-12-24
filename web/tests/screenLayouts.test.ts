@@ -8,10 +8,11 @@ const slide = (n: number) => ({ title: `T${n}`, text: `Words ${n}`, img: '', ton
 
 describe('screen layouts and looks', () => {
   it('has eight layouts and five looks named like the app, and old links open as the full clock', () => {
-    expect(LAYOUTS).toHaveLength(8)
+    expect(LAYOUTS).toHaveLength(9)
     expect(LOOKS).toEqual(['dial', 'sunpath', 'bands', 'simple', 'surau'])
     expect(sanitize({ look: 'board' }).layout).toBe('full')
     expect(sanitize({ layout: 'splitN', look: 'surau' })).toMatchObject({ layout: 'splitN', look: 'surau' })
+    expect(sanitize({ layout: 'haram' })).toMatchObject({ layout: 'haram' })
     expect(sanitize({ layout: 'nonsense' }).layout).toBe('full')
   })
 
@@ -62,6 +63,8 @@ describe('turning the screen', () => {
     expect(effectiveLayout('port', false)).toBe('splitN')
     expect(effectiveLayout('portT', false)).toBe('split')
     expect(effectiveLayout('portT', true)).toBe('portT')
+    expect(effectiveLayout('haram', true)).toBe('haram')
+    expect(effectiveLayout('haram', false)).toBe('split')
     expect(effectiveLayout('big', true)).toBe('big')
     expect(effectiveLayout('mirror', false)).toBe('mirror')
   })

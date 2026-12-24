@@ -29,13 +29,14 @@ export const LEGACY_LOOKS: Readonly<Record<string, ScreenLook>> = { night: 'simp
 /**
  * How the screen is arranged. `full` is the clock and the times across the whole screen (the original designs).
  * The others share the screen between the times and a place for the masjid's slides and notices.
- * Two are for a TV turned on its side (portrait).
+ * Three are for a TV turned on its side (portrait). `haram` is a tall board in the style of the Haramain screens:
+ * big clock, both dates, each prayer in English and Arabic, Sunrise and Duha, and a green bar to the next azan.
  */
-export type ScreenLayout = 'full' | 'splitN' | 'split' | 'mirror' | 'strip' | 'big' | 'port' | 'portT'
-export const LAYOUTS: readonly ScreenLayout[] = ['full', 'splitN', 'split', 'mirror', 'strip', 'big', 'port', 'portT']
-export const PORTRAIT_LAYOUTS: readonly ScreenLayout[] = ['port', 'portT']
+export type ScreenLayout = 'full' | 'splitN' | 'split' | 'mirror' | 'strip' | 'big' | 'port' | 'portT' | 'haram'
+export const LAYOUTS: readonly ScreenLayout[] = ['full', 'splitN', 'split', 'mirror', 'strip', 'big', 'port', 'portT', 'haram']
+export const PORTRAIT_LAYOUTS: readonly ScreenLayout[] = ['port', 'portT', 'haram']
 /** Layouts with a slim notice bar. Where there is none, the notices take turns with the slides instead. */
-export const LAYOUTS_WITH_NOTICE_BAR: readonly ScreenLayout[] = ['full', 'splitN', 'mirror', 'strip', 'port', 'portT']
+export const LAYOUTS_WITH_NOTICE_BAR: readonly ScreenLayout[] = ['full', 'splitN', 'mirror', 'strip', 'port', 'portT', 'haram']
 /** Layouts with a place for slides. */
 export const LAYOUTS_WITH_SLIDES: readonly ScreenLayout[] = ['splitN', 'split', 'mirror', 'strip', 'port']
 
