@@ -21,6 +21,7 @@ import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.Kaaba
 import com.prayertimesasia.core.MasjidLink
+import com.prayertimesasia.core.Musafir
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.Rugs
