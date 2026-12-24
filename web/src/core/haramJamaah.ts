@@ -29,7 +29,7 @@ export function haramGap(p: Prayer): Gap | null {
   switch (p) {
     case 'fajr': return { low: 14, high: 20 }
     case 'dhuhr': return { low: 8, high: 13 }
-    case 'asr': return { low: 8, high: 13 }
+    case 'asr': return { low: 8, high: 15 }
     case 'maghrib': return { low: 5, high: 8 }
     case 'isha': return { low: 8, high: 13 }
     default: return null

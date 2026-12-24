@@ -65,3 +65,5 @@ Range now used in the mockup: Subuh 15 to 20, Zohor and Asar 8 to 13 (Asar not y
 Reading 23 Dec 2026, Madinah (Masjid Nabawi), Maghrib: azan 5:40 pm, iqamah 5:46 pm (gap 6 min). Maghrib range now 5 to 8.
 
 Reading 24 Dec 2026, Madinah (Masjid Nabawi), Subuh: azan 5:39 am, iqamah about 5:53 to 5:54 am (gap about 14 to 15 min). Subuh range now 14 to 20.
+
+Reading 24 Dec 2026, Madinah (Masjid Nabawi), Asar: azan 3:20 pm, iqamah about 3:34 pm from owner screenshots taken 3:34 to 3:35 pm (gap about 14 min). Asar range now 8 to 15.
