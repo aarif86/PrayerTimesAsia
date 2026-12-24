@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Check, Compass as CompassIcon, Map as MapIcon, Sun, TriangleAlert } from 'lucide-preact'
 import { fix } from '../core/astro'
-import { angleDelta, compassPoint, distanceKm, KAABA, nearMetres, qiblaBearing, qiblaZone } from '../core/geo'
+import { angleDelta, compassPoint, distanceKm, KAABA, nearMetres, NOT_LIVE_METRES, qiblaBearing, qiblaZone } from '../core/geo'
 import { useCompass } from '../services/sensors'
 import { useStore } from '../services/store'
 import { QiblaMapButton } from './QiblaMap'
@@ -22,16 +22,24 @@ export function QiblaScreen() {
   const [showDial, setShowDial] = useState(false)
   useEffect(() => { if (compass.state === 'active') s.usageAction('qiblaCompass') }, [compass.state])
   const dial = useRef<{ heading: number; last: number | null }>({ heading: 0, last: null })
-  // Near the Kaaba a short walk changes the direction, so use the newest fix, not the saved place.
-  const live = s.prefs.useGPS && !s.demo ? s.liveSpot : null
+  // Near the Kaaba a short walk changes the direction, so follow the live fix, not the saved place.
+  const nearKaaba = !s.demo && !!place && distanceKm(place.coordinates, KAABA) < 20
+  const following = nearKaaba && s.prefs.useGPS
+  useEffect(() => {
+    if (!following) return
+    let stop = () => {}
+    const onVisible = () => { stop(); stop = document.visibilityState === 'visible' ? s.watchNearKaaba() : () => {} }
+    onVisible()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { document.removeEventListener('visibilitychange', onVisible); stop() }
+  }, [following])
+  const live = following ? s.liveSpot : null
   const spot = live?.coordinates ?? place?.coordinates ?? KAABA
-  const picked = !s.demo && !(s.prefs.useGPS && s.gpsPlace)
   const rawKm = distanceKm(spot, KAABA)
-  const zone = qiblaZone(rawKm, picked, live?.accuracy)
+  const zone = qiblaZone(rawKm, live ? live.accuracy : s.demo ? 0 : NOT_LIVE_METRES)
   const inHaram = zone === 'haram' && !showDial
   /** No arrow on screen, so nothing is spoken and the phone does not tap. */
-  const noArrow = inHaram || zone === 'picked'
-  useEffect(() => s.freshSpotNearKaaba(), [])
+  const noArrow = inHaram || zone === 'unsure'
   const bearing = place ? qiblaBearing(spot) : 0
   const heading = !place ? null : demoAligned ? bearing : demoHeading != null ? demoHeading : compass.heading
   const delta = heading != null && !noArrow ? angleDelta(bearing, heading) : null
@@ -150,19 +158,21 @@ export function QiblaScreen() {
     )
   }
 
-  if (zone === 'picked') {
-    // Picked by hand this close to the Kaaba: the app cannot know the direction until it knows where you are.
+  if (zone === 'unsure') {
+    // This close to the Kaaba the app cannot know the direction until it knows where you are.
+    const off = s.gpsStatus === 'denied', asking = s.spotAsk === 'asking', picked = !s.prefs.useGPS
     body = (
       <>
         <h1 class="q-title">{tr('qibla.title')}</h1>
         <div class="q-haram" role="status">
           <div class="q-haram-kaaba" aria-hidden="true"><i /></div>
-          <div class="q-haram-title">{tr('qibla.pickedTitle')}</div>
-          <div class="q-hint">{tr('qibla.pickedNote', { place: place.name })}</div>
-          {s.gpsStatus === 'denied' && <div class="q-hint"><b>{tr('qibla.pickedBlocked')}</b></div>}
+          <div class="q-haram-title">{picked || off ? tr('qibla.pickedTitle') : tr('qibla.unsureTitle')}</div>
+          <div class="q-hint">{picked ? tr('qibla.pickedNote', { place: place.name }) : tr('qibla.unsureNote')}</div>
+          {off ? <div class="q-hint"><b>{tr('qibla.pickedBlocked')}</b></div>
+            : s.spotAsk === 'failed' && <div class="q-hint"><b>{tr('qibla.noFix')}</b></div>}
         </div>
-        <button class="q-btn" onClick={() => s.useGPS()} disabled={s.gpsStatus === 'locating'}>
-          {s.gpsStatus === 'locating' ? tr('places.checking') : tr('welcome.useLocation')}
+        <button class="q-btn" onClick={() => s.useExactSpot()} disabled={asking}>
+          {asking ? tr('places.checking') : picked ? tr('welcome.useLocation') : tr('places.checkAgain')}
         </button>
       </>
     )

@@ -45,15 +45,27 @@ export const HARAM_CLOSE_KM = 0.4
 /** Out to here the arrow still shows, with a note that it is less exact. */
 export const HARAM_NEAR_KM = 2
 
+/** How far off a place may be when it is not a live fix: picked by hand ("Makkah" in the list is the Kaaba itself) or saved earlier. */
+export const NOT_LIVE_METRES = 2000
+
 /**
- * How the Qibla screen treats a distance to the Kaaba: no arrow, arrow with a note, or the normal compass.
- * `picked` means the place was chosen by hand: "Makkah" in the city list is the Kaaba itself, so it says
- * nothing about where the person stands. A fix rougher than the Haram ring cannot say they are inside it.
+ * How the Qibla screen treats a distance to the Kaaba: no arrow, "not sure where you are", arrow with a note,
+ * or the normal compass. When the location may be further off than the Kaaba is away, any direction is possible,
+ * so there is no arrow either. The same goes for a fix rougher than the Haram ring.
  */
-export function qiblaZone(km: number, picked = false, accuracyMetres = 0): 'haram' | 'picked' | 'near' | 'far' {
-  if (km >= HARAM_NEAR_KM) return 'far'
-  if (picked) return 'picked'
-  return km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000 ? 'haram' : 'near'
+export function qiblaZone(km: number, accuracyMetres = 0): 'haram' | 'unsure' | 'near' | 'far' {
+  if (km < HARAM_CLOSE_KM && accuracyMetres <= HARAM_CLOSE_KM * 1000) return 'haram'
+  if (accuracyMetres >= km * 1000) return 'unsure'
+  return km < HARAM_NEAR_KM ? 'near' : 'far'
+}
+
+/**
+ * Should a new fix replace the last one? A phone mixes good GPS fixes with rough Wi-Fi or cell ones.
+ * A clearly rougher fix that still agrees with a recent good one tells us nothing new.
+ */
+export function betterFix(oldAgeSeconds: number, oldAccuracy: number, newAccuracy: number, movedMetres: number): boolean {
+  if (oldAgeSeconds > 120 || newAccuracy <= Math.max(50, oldAccuracy * 2)) return true
+  return movedMetres > oldAccuracy + newAccuracy
 }
 
 /** Metres to show for a short distance, in steps of 10 (never 0). */

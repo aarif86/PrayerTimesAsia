@@ -5,6 +5,7 @@ import android.location.Location
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import com.prayertimesasia.app.alarms.AlarmScheduler
 import com.prayertimesasia.app.data.Directories
 import com.prayertimesasia.app.data.LocationService
@@ -19,6 +20,7 @@ import com.prayertimesasia.core.withAllFive
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.Coordinates
+import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Kaaba
 import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Place
@@ -39,7 +41,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
@@ -106,8 +110,16 @@ class AppState(
     var fajrSetCount by mutableStateOf(0)
         private set
 
-    /** The newest fix, also when it is too close to the last one to change the place. For the Qibla near the Kaaba. In memory only. */
-    var liveSpot by mutableStateOf<Pair<com.prayertimesasia.core.Coordinates, Double>?>(null)
+    /** A live position with how rough it is in metres, and when it came (milliseconds since the phone started). */
+    data class LiveSpot(val coordinates: com.prayertimesasia.core.Coordinates, val accuracy: Double, val at: Long)
+
+    /** The newest precise fix, only kept up to date while the Qibla screen is open near the Kaaba. In memory only. */
+    var liveSpot by mutableStateOf<LiveSpot?>(null)
+        private set
+
+    enum class SpotAsk { IDLE, ASKING, REFUSED, FAILED }
+    /** The "Use my location" button on the Qibla screen: waiting for a fix, refused, or none came. */
+    var spotAsk by mutableStateOf(SpotAsk.IDLE)
         private set
 
     /** Showing the last known place while the phone checks where it is now. */
@@ -307,8 +319,6 @@ class AppState(
 
     fun onLocation(location: Location) {
         hasFreshFix = true
-        liveSpot = com.prayertimesasia.core.Coordinates(location.latitude, location.longitude) to
-            (if (location.hasAccuracy()) location.accuracy.toDouble() else 0.0)
         // Show times at once with an offline guess (the phone's time zone gives the
         // country) when we've moved, then refine with the geocoder's town name.
         val guess = this.location.offlinePlace(location)
@@ -338,6 +348,57 @@ class AppState(
             )
         }
         arrived(place)
+    }
+
+    /** The Qibla screen is open near the Kaaba: follow precise fixes until [stopPreciseSpot]. */
+    fun startPreciseSpot() {
+        if (!sideEffects) return
+        liveSpot?.let { if (android.os.SystemClock.elapsedRealtime() - it.at > 120_000) liveSpot = null }
+        if (!location.hasPermission || !location.isPhoneLocationOn) liveSpot = null
+        location.startPrecise { fix ->
+            val at = android.os.SystemClock.elapsedRealtime()
+            val here = com.prayertimesasia.core.Coordinates(fix.latitude, fix.longitude)
+            val old = liveSpot
+            if (old == null || Geo.betterFix((at - old.at) / 1000.0, old.accuracy, fix.accuracy.toDouble(),
+                    Geo.distanceKm(old.coordinates, here) * 1000)) {
+                liveSpot = LiveSpot(here, fix.accuracy.toDouble(), at)
+                // The rest of the app only needs to hear about a real move.
+                if (prefs.useGPS && fix.accuracy < 1000 && gpsPlace?.isNear(location.offlinePlace(fix)) != true) onLocation(fix)
+            }
+        }
+    }
+
+    fun stopPreciseSpot() = location.stopPrecise()
+
+    /**
+     * "Use my location" on the Qibla screen near the Kaaba. The picked place stays in use until a precise fix is
+     * here: an older saved place could be another country, and would change the prayer times and alerts.
+     * The Qibla screen keeps the precise fixes coming while this waits.
+     */
+    fun useExactSpot() {
+        if (!sideEffects || spotAsk == SpotAsk.ASKING) return
+        spotAsk = SpotAsk.ASKING
+        scope.launch {
+            // Also asked when only approximate location is allowed: near the Kaaba that is too rough.
+            if (!location.hasPrecisePermission) permissions?.location()
+            if (!location.hasPermission) { spotAsk = SpotAsk.REFUSED; return@launch }
+            val asked = android.os.SystemClock.elapsedRealtime()
+            val spot = withTimeoutOrNull(20_000) {
+                snapshotFlow { liveSpot }.first { it != null && it.at > asked - 5_000 }
+            }
+            if (spot != null && !prefs.useGPS) {
+                val fix = Location("qibla").apply {
+                    latitude = spot.coordinates.latitude
+                    longitude = spot.coordinates.longitude
+                    accuracy = spot.accuracy.toFloat()
+                    time = System.currentTimeMillis()
+                }
+                onLocation(fix)
+                update { it.copy(useGPS = true) }
+                gpsPlace?.let { arrived(it) }
+            }
+            spotAsk = if (spot == null) SpotAsk.FAILED else SpotAsk.IDLE
+        }
     }
 
     fun useGPS() {

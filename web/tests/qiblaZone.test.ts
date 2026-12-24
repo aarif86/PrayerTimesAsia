@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { nearMetres, qiblaZone } from '../src/core/geo'
+import { betterFix, nearMetres, NOT_LIVE_METRES, qiblaZone } from '../src/core/geo'
 
 describe('qibla near the Haram', () => {
   it('hides the arrow inside 400 m, notes it to 2 km, normal beyond', () => {
@@ -10,14 +10,24 @@ describe('qibla near the Haram', () => {
     expect(qiblaZone(2)).toBe('far')
     expect(qiblaZone(3000)).toBe('far')
   })
-  it('never says you are in the Haram for a place picked by hand', () => {
-    expect(qiblaZone(0, true)).toBe('picked')
-    expect(qiblaZone(1.9, true)).toBe('picked')
-    expect(qiblaZone(2, true)).toBe('far')
+  it('never says you are in the Haram for a place that is not a live fix', () => {
+    expect(qiblaZone(0, NOT_LIVE_METRES)).toBe('unsure')
+    expect(qiblaZone(1.9, NOT_LIVE_METRES)).toBe('unsure')
+    expect(qiblaZone(2.1, NOT_LIVE_METRES)).toBe('far')
   })
-  it('does not trust a rough fix to be inside the Haram', () => {
-    expect(qiblaZone(0.1, false, 65)).toBe('haram')
-    expect(qiblaZone(0.1, false, 1500)).toBe('near')
+  it('shows no arrow when the fix is rougher than the distance', () => {
+    expect(qiblaZone(0.1, 65)).toBe('haram')
+    expect(qiblaZone(0.1, 1500)).toBe('unsure')
+    expect(qiblaZone(1, 300)).toBe('near')
+    expect(qiblaZone(1, 1000)).toBe('unsure')
+    expect(qiblaZone(3, 5000)).toBe('unsure')
+  })
+  it('keeps a good recent fix when a rough one agrees with it', () => {
+    expect(betterFix(10, 10, 1500, 600)).toBe(false)
+    expect(betterFix(10, 1500, 10, 600)).toBe(true)
+    expect(betterFix(10, 10, 45, 5)).toBe(true)
+    expect(betterFix(10, 10, 1500, 1600)).toBe(true)
+    expect(betterFix(121, 10, 1500, 600)).toBe(true)
   })
   it('rounds short distances to 10 m and never says 0', () => {
     expect(nearMetres(0)).toBe(10)

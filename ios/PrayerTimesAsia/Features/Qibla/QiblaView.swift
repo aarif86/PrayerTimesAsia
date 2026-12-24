@@ -6,6 +6,8 @@ import SwiftUI
 struct QiblaView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.look) private var look
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var onScreen = false
     @State private var aligned = false
     /// Inside the Haram the dial is hidden unless the person asks for it.
     @State private var showDial = false
@@ -67,15 +69,15 @@ struct QiblaView: View {
         .sensoryFeedback(.success, trigger: aligned) { _, now in now }
         .onAppear {
             location.beginHeading()
-            // Near the Kaaba a few hundred metres matter, so ask for a fresh fix when the screen opens.
-            if !AppModel.isDemo, model.prefs.useGPS, let place, Geo.distanceKm(place.coordinates, Geo.kaaba) < 20 {
-                location.requestFresh()
-            }
+            onScreen = true
         }
         .task { if location.heading != nil { model.usageAction("qiblaCompass") } }
         .onChange(of: location.heading != nil) { _, has in if has { model.usageAction("qiblaCompass") } }
         .onChange(of: aligned) { _, now in if now { model.usageAction("qiblaFaced") } }
-        .onDisappear { location.endHeading() }
+        .onDisappear { location.endHeading(); onScreen = false }
+        .onChange(of: wantsPrecise, initial: true) { _, wants in
+            if wants { location.beginPrecise() } else { location.endPrecise() }
+        }
     }
 
     // MARK: Where you stand
@@ -85,19 +87,27 @@ struct QiblaView: View {
         var zone: Geo.QiblaZone
     }
 
-    /// The newest fix when location is on. The saved place only changes after a kilometre, which is
+    private var nearKaaba: Bool {
+        guard !AppModel.isDemo, let place = model.activePlace else { return false }
+        return Geo.distanceKm(place.coordinates, Geo.kaaba) < 20
+    }
+
+    /// Precise fixes only while this screen is open near the Kaaba, or while the person waits for one.
+    private var wantsPrecise: Bool {
+        onScreen && scenePhase != .background && nearKaaba && (model.prefs.useGPS || model.spotAsk == .asking)
+    }
+
+    /// The live fix when location is on. The saved place only changes after a kilometre, which is
     /// fine for prayer times but not for a direction this close to the Kaaba.
     private func standing(place: Place) -> Spot {
-        let demo = AppModel.isDemo
-        let fix = model.prefs.useGPS && !demo ? model.location.location : nil
+        let fix = model.prefs.useGPS && model.location.isAuthorized && nearKaaba ? model.location.spot : nil
         let at = fix.map { Coordinates(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude) } ?? place.coordinates
-        let picked = !demo && !(model.prefs.useGPS && model.gpsPlace != nil)
-        return Spot(coordinates: at, zone: Geo.qiblaZone(km: Geo.distanceKm(at, Geo.kaaba), picked: picked,
-                                                         accuracyMetres: fix?.horizontalAccuracy ?? 0))
+        let accuracy = fix?.horizontalAccuracy ?? (AppModel.isDemo ? 0 : Geo.notLiveMetres)
+        return Spot(coordinates: at, zone: Geo.qiblaZone(km: Geo.distanceKm(at, Geo.kaaba), accuracyMetres: accuracy))
     }
 
     private func hidesArrow(_ zone: Geo.QiblaZone) -> Bool {
-        zone == .picked || (zone == .haram && !showDial)
+        zone == .unsure || (zone == .haram && !showDial)
     }
 
     // MARK: What the screen shows
@@ -145,8 +155,8 @@ struct QiblaView: View {
     private func page(_ r: Reading, place: Place, location: LocationService, width: CGFloat) -> some View {
         let noArrow = hidesArrow(r.zone)
         return VStack(spacing: 0) {
-            if r.zone == .picked {
-                pickedBody(place: place, location: location)
+            if r.zone == .unsure {
+                unsureBody(place: place, location: location)
             } else if noArrow {
                 haramBody()
             } else {
@@ -193,20 +203,29 @@ struct QiblaView: View {
         }
     }
 
-    /// Picked by hand this close to the Kaaba: the app cannot know the direction until it knows where you are.
-    private func pickedBody(place: Place, location: LocationService) -> some View {
-        noArrowCard(button: W("welcome.useLocation"), action: {
-            if location.isDenied, let settings = URL(string: UIApplication.openSettingsURLString) {
-                UIApplication.shared.open(settings)
+    /// This close to the Kaaba the app cannot know the direction until it knows where you are.
+    private func unsureBody(place: Place, location: LocationService) -> some View {
+        let picked = !model.prefs.useGPS
+        let asking = model.spotAsk == .asking
+        let button = asking ? W("places.checking") : picked ? W("welcome.useLocation") : W("places.checkAgain")
+        return noArrowCard(button: button, action: {
+            if location.isDenied {
+                if let settings = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(settings) }
+            } else {
+                model.useExactSpot()
             }
-            model.useGPS()
         }) {
-            Text(W("qibla.pickedTitle")).font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
-            Text(W("qibla.pickedNote", ["place": place.name])).font(.subheadline).foregroundStyle(look.palette.tx2)
+            Text(picked || location.isDenied ? W("qibla.pickedTitle") : W("qibla.unsureTitle"))
+                .font(Theme.display(22, .bold)).foregroundStyle(look.palette.tx)
+            Text(picked ? W("qibla.pickedNote", ["place": place.name]) : W("qibla.unsureNote"))
+                .font(.subheadline).foregroundStyle(look.palette.tx2)
             if location.isDenied {
                 Text(W("qibla.pickedBlocked")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
+            } else if model.spotAsk == .failed, picked || location.spot == nil {
+                Text(W("qibla.noFix")).font(.subheadline.weight(.semibold)).foregroundStyle(look.palette.tx)
             }
         }
+        .disabled(asking)
     }
 
     /// The Kaaba, a few lines and one button, in place of the dial.

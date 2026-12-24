@@ -1146,7 +1146,10 @@
     <string name="qibla_metres" formatted="false">{n} م</string>
     <string name="qibla_pickedTitle" formatted="false">شغّل الموقع لمعرفة الاتجاه الدقيق</string>
     <string name="qibla_pickedNote" formatted="false">لقد اخترت {place} مكانًا لك، لذلك لا يعرف التطبيق أين أنت بالضبط. عند هذا القرب من الكعبة يحتاج إلى موقعك الفعلي ليشير إلى الاتجاه الصحيح.</string>
-    <string name="qibla_pickedBlocked" formatted="false">الموقع متوقف لهذا التطبيق. شغّله من الإعدادات ثم عد إلى هنا.</string>
+    <string name="qibla_pickedBlocked" formatted="false">الموقع متوقف. شغّله من الإعدادات ثم عد إلى هنا.</string>
+    <string name="qibla_unsureTitle" formatted="false">جارٍ تحديد موقعك الدقيق</string>
+    <string name="qibla_unsureNote" formatted="false">عند هذا القرب من الكعبة يجب أن يعرف التطبيق مكانك بالضبط قبل أن يعرض السهم. داخل المسجد اتبع الصفوف من حولك. للحصول على موقع أفضل اسمح بالموقع الدقيق وجرّب في مكان مكشوف.</string>
+    <string name="qibla_noFix" formatted="false">لم يرسل هاتفك الموقع. حاول مرة أخرى في مكان مكشوف.</string>
     <string name="alerts_fajrSet" formatted="false">ضُبط تنبيه {name}. نومًا هنيئًا.</string>
     <string name="today_jumuahLine" formatted="false">اليوم يوم الجمعة. بكّر إن استطعت.</string>
     <string name="today_qadrLine" formatted="false">ليلة من الليالي الوترية. التمس ليلة القدر.</string>

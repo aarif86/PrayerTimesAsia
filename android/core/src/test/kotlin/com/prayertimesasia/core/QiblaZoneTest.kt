@@ -13,15 +13,26 @@ class QiblaZoneTest {
         assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.0))
     }
 
-    @Test fun pickedPlaceIsNeverTheHaram() {
-        assertEquals(Geo.QiblaZone.PICKED, Geo.qiblaZone(0.0, picked = true))
-        assertEquals(Geo.QiblaZone.PICKED, Geo.qiblaZone(1.9, picked = true))
-        assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.0, picked = true))
+    @Test fun placeThatIsNotLiveIsNeverTheHaram() {
+        assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(0.0, Geo.NOT_LIVE_METRES))
+        assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(1.9, Geo.NOT_LIVE_METRES))
+        assertEquals(Geo.QiblaZone.FAR, Geo.qiblaZone(2.1, Geo.NOT_LIVE_METRES))
     }
 
-    @Test fun roughFixIsNotInsideTheHaram() {
-        assertEquals(Geo.QiblaZone.HARAM, Geo.qiblaZone(0.1, accuracyMetres = 65.0))
-        assertEquals(Geo.QiblaZone.NEAR, Geo.qiblaZone(0.1, accuracyMetres = 1500.0))
+    @Test fun roughFixGivesNoArrow() {
+        assertEquals(Geo.QiblaZone.HARAM, Geo.qiblaZone(0.1, 65.0))
+        assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(0.1, 1500.0))
+        assertEquals(Geo.QiblaZone.NEAR, Geo.qiblaZone(1.0, 300.0))
+        assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(1.0, 1000.0))
+        assertEquals(Geo.QiblaZone.UNSURE, Geo.qiblaZone(3.0, 5000.0))
+    }
+
+    @Test fun betterFix() {
+        assertEquals(false, Geo.betterFix(10.0, 10.0, 1500.0, 600.0))
+        assertEquals(true, Geo.betterFix(10.0, 1500.0, 10.0, 600.0))
+        assertEquals(true, Geo.betterFix(10.0, 10.0, 45.0, 5.0))
+        assertEquals(true, Geo.betterFix(10.0, 10.0, 1500.0, 1600.0))
+        assertEquals(true, Geo.betterFix(121.0, 10.0, 1500.0, 600.0))
     }
 
     @Test fun metresNeverZero() {

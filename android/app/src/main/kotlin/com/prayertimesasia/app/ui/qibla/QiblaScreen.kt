@@ -1,6 +1,9 @@
 package com.prayertimesasia.app.ui.qibla
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.prayertimesasia.app.AppState
 import com.prayertimesasia.app.R
 import com.prayertimesasia.app.Tab
@@ -98,17 +103,24 @@ private fun QiblaContent(state: AppState, place: Place) {
     val compass = remember { hasCompass(context) }
     // Inside the Haram the dial is hidden unless the person asks for it.
     var showDial by remember { mutableStateOf(false) }
-    // The newest fix when location is on. The saved place only changes after 2 km, which is fine for
+    // The live fix when location is on. The saved place only changes after 2 km, which is fine for
     // prayer times but not for a direction this close to the Kaaba.
-    val fix = if (state.prefs.useGPS && state.sideEffects) state.liveSpot else null
-    val spot = fix?.first ?: place.coordinates
-    val picked = state.sideEffects && !(state.prefs.useGPS && state.gpsPlace != null)
+    val nearKaaba = state.sideEffects && Geo.distanceKm(place.coordinates, Geo.kaaba) < 20
+    val following = nearKaaba && (state.prefs.useGPS || state.spotAsk == AppState.SpotAsk.ASKING)
+    // Read again after coming back from the phone's settings.
+    var resumes by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(following) {
+        resumes++
+        if (following) state.startPreciseSpot()
+        onPauseOrDispose { state.stopPreciseSpot() }
+    }
+    val fix = if (nearKaaba && state.prefs.useGPS) state.liveSpot else null
+    val spot = fix?.coordinates ?: place.coordinates
     val rawKm = Geo.distanceKm(spot, Geo.kaaba)
-    val zone = Geo.qiblaZone(rawKm, picked, fix?.second ?: 0.0)
+    val zone = Geo.qiblaZone(rawKm, fix?.accuracy ?: if (state.sideEffects) Geo.NOT_LIVE_METRES else 0.0)
     val inHaram = zone == Geo.QiblaZone.HARAM && !showDial
     // No arrow on screen, so nothing lines up and the phone does not tap.
-    val noArrow = inHaram || zone == Geo.QiblaZone.PICKED
-    LaunchedEffect(Unit) { if (Geo.distanceKm(place.coordinates, Geo.kaaba) < 20) state.refreshLocation() }
+    val noArrow = inHaram || zone == Geo.QiblaZone.UNSURE
     val bearing = Geo.qiblaBearing(spot)
     val fixedHeading = state.demoHeading
     val live by rememberHeading(place.coordinates, enabled = !state.demoAligned && fixedHeading == null)
@@ -186,16 +198,10 @@ private fun QiblaContent(state: AppState, place: Place) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when {
-            zone == Geo.QiblaZone.PICKED -> {
-                // Picked by hand this close to the Kaaba: the app cannot know the direction until it knows where you are.
+            zone == Geo.QiblaZone.UNSURE -> {
+                // This close to the Kaaba the app cannot know the direction until it knows where you are.
                 Title()
-                NoArrowCard(tr(R.string.welcome_useLocation), { state.useGPS() }) {
-                    Text(tr(R.string.qibla_pickedTitle), style = lookText(22.sp, FontWeight.Bold), color = look.c.tx, textAlign = TextAlign.Center)
-                    Text(tr(R.string.qibla_pickedNote, "place" to place.name), style = lookText(15.sp), color = look.c.tx2, textAlign = TextAlign.Center)
-                    if (state.prefs.useGPS && !state.location.hasPermission) {
-                        Text(tr(R.string.qibla_pickedBlocked), style = lookText(15.sp, FontWeight.SemiBold), color = look.c.tx, textAlign = TextAlign.Center)
-                    }
-                }
+                UnsureCard(state, place, resumes)
             }
             inHaram -> {
                 // No arrow here: face the Kaaba you can see.
@@ -292,6 +298,42 @@ private fun QiblaContent(state: AppState, place: Place) {
 
 /** The heading added up without wrapping (the web keeps this in a ref, not in state). */
 private class HeadingSum { var heading = 0.0; var last: Double? = null }
+
+/** No arrow until the phone says where it is. [resumes] changes when the person comes back to the app, to read the phone's settings again. */
+@Composable
+private fun UnsureCard(state: AppState, place: Place, resumes: Int) {
+    val look = LocalLook.current
+    val context = LocalContext.current
+    val picked = !state.prefs.useGPS
+    val ask = state.spotAsk
+    val allowed = remember(resumes, ask) { state.location.hasPermission }
+    val phoneOn = remember(resumes, ask) { state.location.isPhoneLocationOn }
+    val refused = ask == AppState.SpotAsk.REFUSED && !allowed
+    val button = when {
+        ask == AppState.SpotAsk.ASKING -> tr(R.string.places_checking)
+        picked || !allowed -> tr(R.string.welcome_useLocation)
+        else -> tr(R.string.places_checkAgain)
+    }
+    NoArrowCard(button, {
+        when {
+            !phoneOn -> context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            // The phone stops asking after a few refusals, so the settings are the only way left.
+            refused -> context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+            else -> state.useExactSpot()
+        }
+    }) {
+        Text(tr(if (picked || !allowed || !phoneOn) R.string.qibla_pickedTitle else R.string.qibla_unsureTitle), style = lookText(22.sp, FontWeight.Bold),
+            color = look.c.tx, textAlign = TextAlign.Center)
+        Text(if (picked) tr(R.string.qibla_pickedNote, "place" to place.name) else tr(R.string.qibla_unsureNote), style = lookText(15.sp),
+            color = look.c.tx2, textAlign = TextAlign.Center)
+        val problem = when {
+            !phoneOn || refused -> tr(R.string.qibla_pickedBlocked)
+            ask == AppState.SpotAsk.FAILED && (picked || state.liveSpot == null) -> tr(R.string.qibla_noFix)
+            else -> null
+        }
+        if (problem != null) Text(problem, style = lookText(15.sp, FontWeight.SemiBold), color = look.c.tx, textAlign = TextAlign.Center)
+    }
+}
 
 /** The Kaaba, a few lines and one button, in place of the dial. */
 @Composable
