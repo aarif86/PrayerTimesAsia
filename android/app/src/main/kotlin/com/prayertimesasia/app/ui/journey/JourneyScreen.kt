@@ -230,6 +230,7 @@ fun JourneyScreen(state: AppState, onDone: () -> Unit) {
                     }
                 }
             }
+            if (state.prefs.musafirEnabled && (status?.isTraveller == true || status is Musafir.Status.Settled)) NewJourneyCard(state)
             if (state.prefs.musafirEnabled && (status?.isTraveller == true || state.prefs.stayLonger)) StayCard(state)
             if (state.prefs.musafirEnabled && r.asrSchool != AsrSchool.HANAFI && status?.isTraveller == true) JoinCard(state)
             GlassCard {
@@ -285,6 +286,18 @@ private fun MusafirOffCard(state: AppState) {
             CapsuleButton(tr(R.string.journey_musafirOffButton), style = Txt.subheadlineSemibold, background = Palette.primary.copy(alpha = 0.12f)) {
                 state.update { it.copy(musafirEnabled = true) }
             }
+        }
+    }
+}
+
+/** A trip inside the same country (Makkah to Taif) starts a new stay count. Home does not change. */
+@Composable
+private fun NewJourneyCard(state: AppState) {
+    GlassCard {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(tr(R.string.journey_newJourney).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Palette.primary.copy(alpha = 0.7f))
+            Text(tr(R.string.journey_newJourneyHelp, "km" to state.resolver.musafirRules.thresholdKm.toInt()), style = Txt.subheadline, color = Palette.primary.copy(alpha = 0.85f))
+            CapsuleButton(tr(R.string.journey_newJourneyButton), style = Txt.subheadlineSemibold, background = Palette.primary.copy(alpha = 0.12f)) { state.startNewJourney() }
         }
     }
 }

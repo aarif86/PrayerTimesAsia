@@ -331,6 +331,8 @@ data class Preferences(
     val lastCountryCode: String? = null,
     /** Epoch milliseconds. */
     val arrivedAt: Long? = null,
+    /** Where the current stay began, so a trip of the travel distance from here (Makkah to Taif) starts a new stay count. Home never changes. */
+    val stayFrom: Coordinates? = null,
     val arrivalBannerDismissed: Boolean = true,
     /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
     val musafirChipDismissed: Boolean = false,

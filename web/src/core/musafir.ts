@@ -48,6 +48,15 @@ export function musafirGuidance(status: MusafirStatus, rules: MusafirRules, _nam
   }
 }
 
+/**
+ * A new trip inside the same country (Makkah to Taif): the stay count starts again when you are the travel distance
+ * from where this stay began AND the travel distance from home. Home itself never changes.
+ */
+export function startsNewStay(home: Coordinates | null | undefined, stayFrom: Coordinates | null | undefined, current: Coordinates, rules: MusafirRules): boolean {
+  if (!home || !stayFrom) return false
+  return distanceKm(home, current) >= rules.thresholdKm && distanceKm(stayFrom, current) >= rules.thresholdKm
+}
+
 /** One prayer's line in the traveller's plan, so nobody has to work out from a sentence which prayers are shortened and which are joined. */
 export interface PlanRow { prayer: 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha'; name: string; rakaat: string; change: string; join: string }
 

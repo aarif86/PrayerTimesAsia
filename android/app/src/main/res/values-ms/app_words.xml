@@ -2405,6 +2405,9 @@
     <string name="journey_stayShort" formatted="false">{max} hari atau kurang</string>
     <string name="journey_stayLong" formatted="false">Lebih daripada {max} hari</string>
     <string name="journey_stayHelp" formatted="false">Pilih ini jika anda tahu rancangan anda. Jika anda akan tinggal lebih lama, kelonggaran musafir tamat di sini dan anda bersolat sepenuhnya. Hari tiba dan hari bertolak tidak dikira.</string>
+    <string name="journey_newJourney" formatted="false">Perjalanan baharu dari sini</string>
+    <string name="journey_newJourneyHelp" formatted="false">Adakah anda meninggalkan tempat penginapan dan bergerak {km} km atau lebih ke tempat baharu, walaupun di negara yang sama? Mulakan kiraan semula di sini. Rumah anda kekal sama.</string>
+    <string name="journey_newJourneyButton" formatted="false">Mulakan perjalanan baharu dari sini</string>
     <string name="journey_settledChosen" formatted="false">Anda berkata anda akan tinggal lebih daripada {max} hari, jadi solatlah sepenuhnya. Anda boleh mengubahnya bila-bila masa.</string>
     <string name="journey_arrivalDayIn" formatted="false">Hari tiba di {place}</string>
     <string name="journey_dayOfIn" formatted="false">Hari {n} daripada {max} di {place}</string>

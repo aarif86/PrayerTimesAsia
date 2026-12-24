@@ -416,11 +416,25 @@ class AppState(
                 val firstEver = p.lastCountryCode == null
                 val stop = TripStop(countryCode = code, countryName = place.countryName ?: code, placeName = place.name,
                     arrived = System.currentTimeMillis())
-                p = p.copy(lastCountryCode = code, arrivedAt = System.currentTimeMillis(), musafirChipDismissed = false,
+                p = p.copy(lastCountryCode = code, arrivedAt = System.currentTimeMillis(), stayFrom = place.coordinates, musafirChipDismissed = false,
                     stayLonger = false, wasTraveller = false, arrivalBannerDismissed = firstEver, trip = (listOf(stop) + p.trip).take(30))
+            } else if (p.arrivedAt != null && place.name != "Current location") {
+                // Same country. Remember where this stay began, and start a new count after a trip of the travel distance (Makkah to Taif).
+                val from = p.stayFrom
+                if (from == null) p = p.copy(stayFrom = place.coordinates)
+                else if (Musafir.startsNewStay(p.home?.coordinates, from, place.coordinates, resolver.musafirRules)) p = restartedStay(p, place)
             }
             p
         }
+    }
+
+    private fun restartedStay(p: Preferences, place: Place): Preferences =
+        p.copy(arrivedAt = System.currentTimeMillis(), stayFrom = place.coordinates, musafirChipDismissed = false, stayLonger = false, wasTraveller = false)
+
+    /** "Start a new journey from here": the stay count starts again where you are now. Home does not change. */
+    fun startNewJourney() {
+        val place = resolver.activePlace ?: return
+        update { restartedStay(it, place) }
     }
 
     // MARK: Journey to the Kaaba (core Kaaba.kt). Stays on this phone until it is shared.
