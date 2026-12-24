@@ -118,7 +118,7 @@ class HaramCardTest {
         val on = plan(prefs)
         val fajr = Resolver(prefs, locale = Locale("en", "SG")).day(now)!!.time(Prayer.FAJR)
         assertEquals(fajr.minusSeconds(3000), on.first { it.id.endsWith("-haramfirst") }.at)
-        assertEquals(fajr.plusSeconds(600), on.first { it.id.endsWith("-haramsoon") }.at)
+        assertEquals(fajr.plusSeconds(540), on.first { it.id.endsWith("-haramsoon") }.at)
         assertTrue(plan(prefs.copy(notificationsEnabled = false)).any { it.id.endsWith("-haramsoon") })
         assertTrue(plan(prefs.copy(haramFirstCallAlert = false, haramSoonAlert = false)).none { "-haram" in it.id })
         assertTrue(plan(prefs.copy(manualPlace = DemoConfig().pasirRis)).none { "-haram" in it.id })

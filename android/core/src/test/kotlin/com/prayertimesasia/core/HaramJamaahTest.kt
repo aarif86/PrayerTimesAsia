@@ -34,7 +34,7 @@ class HaramJamaahTest {
 
     @Test fun waitingThenNearlyThenPassed() {
         val w = HaramJamaah.phase(at(5), times(), false) as HaramJamaah.Phase.Waiting
-        assertEquals(at(15), w.earliest)
+        assertEquals(at(14), w.earliest)
         assertEquals(at(20), w.latest)
         assertFalse(w.nearly)
         assertTrue((HaramJamaah.phase(at(18), times(), false) as HaramJamaah.Phase.Waiting).nearly)

@@ -17,7 +17,7 @@ describe('Haram jamaah estimate', () => {
     expect(haramSite({ latitude: 21.5433, longitude: 39.1728 })).toBeNull() // Jeddah
   })
   it('has a range for each prayer and none for sunrise', () => {
-    expect(haramGap('fajr')).toEqual({ low: 15, high: 20 })
+    expect(haramGap('fajr')).toEqual({ low: 14, high: 20 })
     expect(haramGap('maghrib')).toEqual({ low: 5, high: 8 })
     expect(haramGap('sunrise')).toBeNull()
   })
@@ -26,7 +26,7 @@ describe('Haram jamaah estimate', () => {
     expect(haramPhase(at(-90), times, false)).toBeNull()
   })
   it('waits, then nearly, then passed, then hides', () => {
-    expect(haramPhase(at(5), times, false)).toMatchObject({ kind: 'waiting', earliest: at(15), latest: at(20), nearly: false })
+    expect(haramPhase(at(5), times, false)).toMatchObject({ kind: 'waiting', earliest: at(14), latest: at(20), nearly: false })
     expect(haramPhase(at(18), times, false)).toMatchObject({ kind: 'waiting', nearly: true })
     expect(haramPhase(at(30), times, false)).toMatchObject({ kind: 'passed' })
     expect(haramPhase(at(45), times, false)).toBeNull()

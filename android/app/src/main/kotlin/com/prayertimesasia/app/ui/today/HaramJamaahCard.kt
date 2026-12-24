@@ -106,7 +106,7 @@ fun HaramJamaahCard(f: TodayFrame) {
         Column(Modifier.padding(end = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (phase) {
                 is HaramJamaah.Phase.BeforeAzan -> {
-                    val g = HaramJamaah.gap(phase.prayer) ?: HaramJamaah.Gap(15, 20)
+                    val g = HaramJamaah.gap(phase.prayer) ?: HaramJamaah.Gap(14, 20)
                     val imsak = phase.azan.minus(HaramJamaah.imsakBefore)
                     val sahur = ramadan && phase.prayer == Prayer.FAJR && now.isBefore(imsak)
                     if (sahur) Kicker(tr(R.string.haram_sahurTitle)) else if (phase.firstCall && !ramadan) Kicker(tr(R.string.haram_tahajjud))
@@ -197,7 +197,7 @@ private fun short(d: Duration): String {
 /** One look, four equal parts, one glowing dot. Ramadan Subuh starts with Sahur, Ramadan Isyak runs Azan, Iqamah, Janazah, Taraweeh. */
 @Composable
 private fun Timeline(r: com.prayertimesasia.core.Resolver, prayer: Prayer, azan: Instant, firstCall: Boolean, ramadan: Boolean, now: Instant) {
-    val g = HaramJamaah.gap(prayer) ?: HaramJamaah.Gap(15, 20)
+    val g = HaramJamaah.gap(prayer) ?: HaramJamaah.Gap(14, 20)
     val start = azan.minus(HaramJamaah.lead(prayer))
     val earliest = azan.plus(Duration.ofMinutes(g.low.toLong()))
     val latest = azan.plus(Duration.ofMinutes(g.high.toLong()))
