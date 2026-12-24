@@ -2411,6 +2411,9 @@
     <string name="journey_stayShort" formatted="false">{max} days or less</string>
     <string name="journey_stayLong" formatted="false">More than {max} days</string>
     <string name="journey_stayHelp" formatted="false">اگر آپ اپنا منصوبہ جانتے ہیں تو یہ چنیں۔ اگر آپ زیادہ رہیں گے تو سفر کی رخصت یہیں ختم ہو جاتی ہے اور آپ پوری نماز پڑھیں گے۔ آنے اور جانے کا دن شمار نہیں ہوتا۔</string>
+    <string name="journey_newJourney" formatted="false">Arrived somewhere new</string>
+    <string name="journey_newJourneyHelp" formatted="false">Did you leave where you were staying and travel {km} km or more to somewhere new, even in the same country? Start the count again here. Your home stays the same.</string>
+    <string name="journey_newJourneyButton" formatted="false">I have arrived somewhere new</string>
     <string name="journey_settledChosen" formatted="false">آپ نے کہا کہ آپ {max} دن سے زیادہ رہیں گے، اس لیے پوری نماز پڑھیں۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
     <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
     <string name="journey_dayOfIn" formatted="false">{place} میں {max} میں سے دن {n}</string>

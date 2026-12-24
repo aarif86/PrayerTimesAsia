@@ -33,6 +33,13 @@ enum Musafir {
     /// of the stay. The day you leave does not count either, so the concession still holds on
     /// day `maxStayDays + 1` (5 calendar days in all in the Shafi'i school). `stayLonger` is the
     /// traveller saying they will stay longer than that, which ends the concession at once.
+    /// A new trip inside the same country (Makkah to Taif): the stay count starts again when you are the travel distance
+    /// from where this stay began and the travel distance from home. Home itself never changes.
+    static func startsNewStay(home: Coordinates?, stayFrom: Coordinates?, current: Coordinates, rules: Rules) -> Bool {
+        guard let home, let stayFrom else { return false }
+        return Geo.distanceKm(home, current) >= rules.thresholdKm && Geo.distanceKm(stayFrom, current) >= rules.thresholdKm
+    }
+
     static func status(home: Coordinates?, current: Coordinates, daysHere: Int, rules: Rules, stayLonger: Bool = false) -> Status? {
         guard let home else { return nil }
         let km = Geo.distanceKm(home, current)

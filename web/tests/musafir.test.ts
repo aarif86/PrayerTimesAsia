@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { musafirDistanceCheck, musafirGuidance, musafirPlan, musafirStatus, type MusafirRules } from '../src/core/musafir'
+import { musafirDistanceCheck, musafirGuidance, musafirPlan, musafirStatus, startsNewStay, type MusafirRules } from '../src/core/musafir'
 
 const shafii: MusafirRules = { school: 'standard', thresholdKm: 81 }
 const hanafi: MusafirRules = { school: 'hanafi', thresholdKm: 78 }
@@ -76,5 +76,19 @@ describe('joining two prayers', () => {
     expect(joinPlan('dhuhr', 'later', true, false)).toBeNull()
     expect(joinPlan('maghrib', 'later', false, true)).toBeNull()
     expect(joinPlan('isha', 'early', false, true)).toBeNull()
+  })
+})
+
+describe('a new trip inside the same country', () => {
+  const MAKKAH = { latitude: 21.4225, longitude: 39.8262 }
+  const north2 = (c: { latitude: number; longitude: number }, km: number) => ({ latitude: c.latitude + km / 111.195, longitude: c.longitude })
+  it('restarts the stay after the travel distance from where the stay began, and from home', () => {
+    expect(startsNewStay(SG, MAKKAH, north2(MAKKAH, 90), shafii)).toBe(true)
+    expect(startsNewStay(SG, MAKKAH, north2(MAKKAH, 60), shafii)).toBe(false)
+  })
+  it('does not restart when there is no home or no start point, or when back near home', () => {
+    expect(startsNewStay(null, MAKKAH, north2(MAKKAH, 90), shafii)).toBe(false)
+    expect(startsNewStay(SG, null, north2(MAKKAH, 90), shafii)).toBe(false)
+    expect(startsNewStay(SG, MAKKAH, north(50), shafii)).toBe(false)
   })
 })

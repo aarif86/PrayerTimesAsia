@@ -50,6 +50,15 @@ object Musafir {
         return Status.Traveller(km)
     }
 
+    /**
+     * A new trip inside the same country (Makkah to Taif): the stay count starts again when you are the travel distance
+     * from where this stay began and the travel distance from home. Home itself never changes.
+     */
+    fun startsNewStay(home: Coordinates?, stayFrom: Coordinates?, current: Coordinates, rules: Rules): Boolean {
+        if (home == null || stayFrom == null) return false
+        return Geo.distanceKm(home, current) >= rules.thresholdKm && Geo.distanceKm(stayFrom, current) >= rules.thresholdKm
+    }
+
     fun guidance(status: Status, rules: Rules, naming: NamingStyle, stayLonger: Boolean = false): Pair<String, String> {
         val km = rules.thresholdKm.toInt()
         return when (status) {

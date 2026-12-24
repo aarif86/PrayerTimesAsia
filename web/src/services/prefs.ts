@@ -7,6 +7,7 @@ import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../c
 import { TARAWIH_RAKAAT } from '../core/tarawih'
 import type { MasjidLink } from '../core/masjidLink'
 import type { Place } from '../core/place'
+import type { Coordinates } from '../core/engine'
 import type { ShareNudge } from '../core/shareNudge'
 import type { FastMark } from '../core/ramadanContent'
 import { SEASON_PREVIEWS, type SeasonPreview } from '../core/season'
@@ -84,6 +85,8 @@ export interface Preferences {
   jakimZoneOverride: string | null
   lastCountryCode: string | null
   arrivedAt: number | null
+  /** Where the current stay began, so a trip of the travel distance from here (Makkah to Taif) starts a new stay count. Home never changes. */
+  stayFrom: Coordinates | null
   arrivalBannerDismissed: boolean
   /** The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival. */
   musafirChipDismissed: boolean
@@ -265,6 +268,7 @@ export const DEFAULT_PREFS: Preferences = {
   jakimZoneOverride: null,
   lastCountryCode: null,
   arrivedAt: null,
+  stayFrom: null,
   arrivalBannerDismissed: true,
   musafirChipDismissed: false,
   stayLonger: false,
@@ -353,7 +357,7 @@ export const DEFAULT_PREFS: Preferences = {
 
 const NULLABLE = new Set<keyof Preferences>(['tarawihRakaat', 
   'manualPlace', 'home', 'methodOverrideID', 'asrOverride', 'namingOverride', 'appLanguageOverride', 'jakimZoneOverride',
-  'lastCountryCode', 'arrivedAt', 'communityAuthority', 'myMasjid', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
+  'lastCountryCode', 'arrivedAt', 'stayFrom', 'communityAuthority', 'myMasjid', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
   'dhuhrAlarm', 'asrAlarm', 'maghribAlarm', 'ishaAlarm',
 ])
 
@@ -399,6 +403,7 @@ export function decodePreferences(raw: unknown): Preferences {
       // Nullable values: accept the right primitive or an object (places).
       if ((key === 'manualPlace' || key === 'home') && !isPlace(v)) continue
       if (key === 'arrivedAt' && typeof v !== 'number') continue
+      if (key === 'stayFrom' && !(typeof v === 'object' && typeof (v as Coordinates).latitude === 'number' && typeof (v as Coordinates).longitude === 'number')) continue
       if (key === 'myMasjid' && !isMasjid(v)) continue
       if (['methodOverrideID', 'jakimZoneOverride', 'lastCountryCode', 'communityAuthority'].includes(key) && typeof v !== 'string') continue
       if (key === 'tarawihRakaat' && !TARAWIH_RAKAAT.includes(v as 8 | 20)) continue

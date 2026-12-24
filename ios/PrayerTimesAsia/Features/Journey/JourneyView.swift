@@ -36,6 +36,7 @@ struct JourneyView: View {
                         flightCard
                         homeCard
                         rulesCard
+                        if model.prefs.musafirEnabled, newJourneyAvailable { newJourneyCard }
                         if model.prefs.musafirEnabled, model.musafirStatus?.isTraveller == true || model.prefs.stayLonger { stayCard }
                         if model.prefs.musafirEnabled, model.asrSchool != .hanafi, model.musafirStatus?.isTraveller == true { joinCard }
                         musafirSwitchCard
@@ -298,6 +299,24 @@ struct JourneyView: View {
                     Text(W("settings.musafirModeSub")).font(.footnote).opacity(0.75)
                 }
             }
+        }
+    }
+
+    private var newJourneyAvailable: Bool {
+        if case .settled? = model.musafirStatus { return true }
+        return model.musafirStatus?.isTraveller == true
+    }
+
+    /// A trip inside the same country (Makkah to Taif) starts a new stay count. Home does not change.
+    private var newJourneyCard: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(W("journey.newJourney").uppercased()).font(.caption.weight(.heavy)).opacity(0.7)
+                Text(W("journey.newJourneyHelp", ["km": Int(model.musafirRules.thresholdKm)])).font(.subheadline).opacity(0.85)
+                Button(W("journey.newJourneyButton")) { model.startNewJourney() }
+                    .buttonStyle(CalmSoftButtonStyle())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

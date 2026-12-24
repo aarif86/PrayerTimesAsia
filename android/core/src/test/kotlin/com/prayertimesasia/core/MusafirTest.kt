@@ -66,4 +66,14 @@ class MusafirTest {
         assertNull(Musafir.joinPlan(Prayer.MAGHRIB, JoinChoice.LATER, false, ramadan = true))
         assertNull(Musafir.joinPlan(Prayer.ISHA, JoinChoice.EARLY, false, ramadan = true))
     }
+
+    @Test fun aNewTripInsideTheSameCountryStartsANewStay() {
+        val makkah = Coordinates(21.4225, 39.8262)
+        fun nearMakkah(km: Double) = Coordinates(makkah.latitude + km / 111.195, makkah.longitude)
+        assertTrue(Musafir.startsNewStay(sg, makkah, nearMakkah(90.0), shafii))
+        assertTrue(!Musafir.startsNewStay(sg, makkah, nearMakkah(60.0), shafii))
+        assertTrue(!Musafir.startsNewStay(null, makkah, nearMakkah(90.0), shafii))
+        assertTrue(!Musafir.startsNewStay(sg, null, nearMakkah(90.0), shafii))
+        assertTrue(!Musafir.startsNewStay(sg, makkah, north(50.0), shafii))
+    }
 }

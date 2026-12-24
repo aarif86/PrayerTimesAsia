@@ -330,6 +330,8 @@ struct Preferences: Codable, Equatable, Sendable {
     // Travel-mode memory
     var lastCountryCode: String?
     var arrivedAt: Date?
+    /// Where the current stay began, so a trip of the travel distance from here (Makkah to Taif) starts a new stay count. Home never changes.
+    var stayFrom: Coordinates?
     var arrivalBannerDismissed = true
     /// The big "Musafir" line was closed for this trip; the luggage button stays with the other buttons. Reset on each new arrival.
     var musafirChipDismissed = false
@@ -622,6 +624,7 @@ struct Preferences: Codable, Equatable, Sendable {
         jakimZoneOverride = v(.jakimZoneOverride, d.jakimZoneOverride)
         lastCountryCode = v(.lastCountryCode, d.lastCountryCode)
         arrivedAt = v(.arrivedAt, d.arrivedAt)
+        stayFrom = v(.stayFrom, d.stayFrom)
         arrivalBannerDismissed = v(.arrivalBannerDismissed, d.arrivalBannerDismissed)
         musafirChipDismissed = v(.musafirChipDismissed, d.musafirChipDismissed)
         stayLonger = v(.stayLonger, d.stayLonger)
