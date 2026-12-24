@@ -2405,9 +2405,9 @@
     <string name="journey_stayShort" formatted="false">{max} days or less</string>
     <string name="journey_stayLong" formatted="false">More than {max} days</string>
     <string name="journey_stayHelp" formatted="false">পরিকল্পনা জানা থাকলে এটি বেছে নিন। বেশি দিন থাকলে সফরের ছাড় এখানেই শেষ এবং আপনি পুরো নামাজ পড়বেন। পৌঁছানোর দিন ও চলে যাওয়ার দিন গণনা হয় না।</string>
-    <string name="journey_newJourney" formatted="false">New journey from here</string>
+    <string name="journey_newJourney" formatted="false">Arrived somewhere new</string>
     <string name="journey_newJourneyHelp" formatted="false">Did you leave where you were staying and travel {km} km or more to somewhere new, even in the same country? Start the count again here. Your home stays the same.</string>
-    <string name="journey_newJourneyButton" formatted="false">Start a new journey from here</string>
+    <string name="journey_newJourneyButton" formatted="false">I have arrived somewhere new</string>
     <string name="journey_settledChosen" formatted="false">আপনি বলেছেন {max} দিনের বেশি থাকবেন, তাই পুরো নামাজ পড়ুন। যেকোনো সময় এটি বদলাতে পারেন।</string>
     <string name="journey_arrivalDayIn" formatted="false">Arrival day in {place}</string>
     <string name="journey_dayOfIn" formatted="false">{place}তে {max} দিনের মধ্যে {n}তম দিন</string>

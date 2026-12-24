@@ -2405,9 +2405,9 @@
     <string name="journey_stayShort" formatted="false">{max} hari atau kurang</string>
     <string name="journey_stayLong" formatted="false">Lebih dari {max} hari</string>
     <string name="journey_stayHelp" formatted="false">Pilih ini jika Anda tahu rencana Anda. Jika Anda akan tinggal lebih lama, keringanan musafir berakhir di sini dan Anda salat secara penuh. Hari tiba dan hari berangkat tidak dihitung.</string>
-    <string name="journey_newJourney" formatted="false">Perjalanan baru dari sini</string>
+    <string name="journey_newJourney" formatted="false">Tiba di tempat baru</string>
     <string name="journey_newJourneyHelp" formatted="false">Apakah Anda meninggalkan tempat menginap dan menempuh {km} km atau lebih ke tempat baru, meski di negara yang sama? Mulai hitungan lagi di sini. Rumah Anda tetap sama.</string>
-    <string name="journey_newJourneyButton" formatted="false">Mulai perjalanan baru dari sini</string>
+    <string name="journey_newJourneyButton" formatted="false">Saya telah tiba di tempat baru</string>
     <string name="journey_settledChosen" formatted="false">Anda bilang akan tinggal lebih dari {max} hari, jadi salatlah secara penuh. Anda dapat mengubahnya kapan saja.</string>
     <string name="journey_arrivalDayIn" formatted="false">Hari tiba di {place}</string>
     <string name="journey_dayOfIn" formatted="false">Hari {n} dari {max} di {place}</string>
