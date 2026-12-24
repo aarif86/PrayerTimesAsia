@@ -53,7 +53,8 @@ struct NiatView: View {
     }
 
     private func arabic(_ text: String) -> some View {
-        Text(text).font(.title3).multilineTextAlignment(.trailing).frame(maxWidth: .infinity, alignment: .trailing)
+        Text(text).font(.title3).multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .trailing)
             .environment(\.layoutDirection, .rightToLeft)
     }
 }

@@ -92,10 +92,13 @@ struct JanazahGuideView: View {
             badge(badgeText)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                // fixedSize: without it iOS measures tall Arabic lines short and ends a long dua in "…".
                 Text(line.ar).font(.system(size: 22)).lineSpacing(8)
-                    .frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
-                Text(line.ru).font(.body.weight(.semibold))
-                Text(meaning).font(.footnote).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.trailing)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                Text(line.ru).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                Text(meaning).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, 14)
