@@ -1870,7 +1870,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .haram-tl { margin-top: 26px; }
 .haram-rail { position: relative; height: 14px; }
 .haram-rail::before { content: ""; position: absolute; left: 7px; right: 0; top: 6px; height: 2px; border-radius: 1px; background: var(--hc-track); }
-.haram-rail .tail { position: absolute; left: 75%; right: 0; top: 6px; height: 0; border-top: 2px dashed var(--hc-track); }
+.haram-rail .tail { position: absolute; right: 0; top: 6px; height: 0; border-top: 2px dashed var(--hc-track); }
 .haram-rail .fill { position: absolute; left: 7px; top: 6px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, rgba(226, 182, 90, 0.5), var(--hc-gold-hi)); }
 .haram-rail .dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: 2px; border-radius: 50%; background: var(--hc-track); }
 .haram-rail .dot.past { background: var(--hc-gold-hi); }
@@ -1882,6 +1882,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .haram-nodes span.on { color: var(--hc-soft); font-weight: 400; }
 .haram-nodes span.on b { color: var(--hc-gold-text); font-weight: 700; }
 .haram-janazah { margin: 20px 0 0; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(226, 182, 90, 0.12); font-size: 13px; }
+.haram-source { display: block; margin-top: 4px; font-size: 11.5px; opacity: 0.85; }
 .haram-guide-link { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(226, 182, 90, 0.16); color: var(--hc-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .haram-guide-link span:last-child { color: var(--hc-gold-text); font-size: 18px; }
 .haram-fine { border-top: 0; padding-top: 0; margin: 14px 2px 0; }
