@@ -2663,6 +2663,9 @@
     <string name="janazah_m3" formatted="false">Ya Allah, ampunilah, rahmatilah, selamatkanlah dan maafkanlah. Muliakanlah tempat singgahnya dan luaskanlah kuburnya. Bersihkanlah dosa-dosanya, gantikan dengan rumah, keluarga dan pasangan yang lebih baik, masukkanlah ke dalam syurga dan lindungilah daripada azab kubur dan azab neraka.</string>
     <string name="janazah_m4" formatted="false">Ya Allah, janganlah Engkau halangi kami daripada pahalanya dan janganlah Engkau uji kami selepasnya. Ampunilah kami dan dia.</string>
     <string name="janazah_m5" formatted="false">Semoga keselamatan dan rahmat Allah ke atas kamu. Ucap ke kanan, kemudian ke kiri.</string>
+    <string name="janazah_short" formatted="false">Pendek</string>
+    <string name="janazah_full" formatted="false">Penuh</string>
+    <string name="janazah_m3short" formatted="false">Ya Allah, ampunilah, rahmatilah, selamatkanlah dan maafkanlah.</string>
     <string name="janazah_recommended" formatted="false">Disyorkan</string>
     <string name="janazah_simple" formatted="false">Ringkas</string>
     <string name="janazah_altm" formatted="false">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka. Al-Baqarah 2.201.</string>

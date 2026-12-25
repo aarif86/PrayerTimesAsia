@@ -90,10 +90,12 @@ function JanazahGuide() {
   const [g, setG] = useState<JanazahGender>('g')
   /** Step 4 has two choices: the recommended dua, or a simple one most people know. */
   const [simple, setSimple] = useState(false)
+  /** Step 3 has two choices: the short dua, or the full one. */
+  const [fullDua, setFullDua] = useState(false)
   const L = janazahLines(g)
   const full: Array<[string, AppWordKey, { ar: string; ru: string } | null, AppWordKey]> = [
     ['1', 'janazah.s1t', L.fatihah, 'janazah.m1'], ['2', 'janazah.s2t', L.selawat, 'janazah.m2'],
-    ['3', 'janazah.s3t', L.deceased, 'janazah.m3'], ['4', 'janazah.s4t', simple ? L.alt : L.all, simple ? 'janazah.altm' : 'janazah.m4'],
+    ['3', 'janazah.s3t', fullDua ? L.deceased : L.short, fullDua ? 'janazah.m3' : 'janazah.m3short'], ['4', 'janazah.s4t', simple ? L.alt : L.all, simple ? 'janazah.altm' : 'janazah.m4'],
     ['5', 'janazah.s5t', L.salam, 'janazah.m5'],
   ]
   return (
@@ -116,6 +118,12 @@ function JanazahGuide() {
               <span class="jz-num">{n}</span>
               <div>
                 <h4>{tr(t)}</h4>
+                {n === '3' ? (
+                  <div class="jz-seg" role="group">
+                    <button type="button" class={fullDua ? '' : 'on'} aria-pressed={!fullDua} onClick={() => setFullDua(false)}>{tr('janazah.short')}</button>
+                    <button type="button" class={fullDua ? 'on' : ''} aria-pressed={fullDua} onClick={() => setFullDua(true)}>{tr('janazah.full')}</button>
+                  </div>
+                ) : null}
                 {n === '4' ? (
                   <div class="jz-seg" role="group">
                     <button type="button" class={simple ? '' : 'on'} aria-pressed={!simple} onClick={() => setSimple(false)}>{tr('janazah.recommended')}</button>

@@ -32,6 +32,14 @@ enum JanazahText {
             ru: "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha, wa akrim nuzulaha wa wassi' mudkhalaha, waghsilha bil-ma'i wath-thalji wal-barad, wa naqqiha minal khataya kama naqqaytath-thawbal abyada minad-danas, wa abdilha daran khayran min dariha, wa ahlan khayran min ahliha, wa zawjan khayran min zawjiha, wa adkhilhal jannata, wa a'idhha min 'adhabil qabri wa 'adhabin nar.")
         }
     }
+    /// Short dua for the one who passed, as muslim.sg teaches it. The start of the full one.
+    static func short(_ g: Gender) -> Line {
+        switch g {
+        case .group: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ", ru: "Allahummaghfir lahum warhamhum, wa 'afihim wa'fu 'anhum.")
+        case .man: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ", ru: "Allahummaghfir lahu warhamhu, wa 'afihi wa'fu 'anhu.")
+        case .woman: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا", ru: "Allahummaghfir laha warhamha, wa 'afiha wa'fu 'anha.")
+        }
+    }
     static func all(_ g: Gender) -> Line {
         switch g {
         case .group: return Line(ar: "اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ", ru: "Allahumma la tahrimna ajrahum wa la taftinna ba'dahum, waghfir lana wa lahum.")

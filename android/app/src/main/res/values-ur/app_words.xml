@@ -2663,6 +2663,9 @@
     <string name="janazah_m3" formatted="false">O Allah, forgive, have mercy, keep safe and pardon. Honour the place and make the grave wide. Wash away the faults, give a better home, family and spouse, admit into Paradise and protect from the punishment of the grave and the Fire.</string>
     <string name="janazah_m4" formatted="false">O Allah, do not deprive us of the reward, and do not test us after. Forgive us and the one who passed.</string>
     <string name="janazah_m5" formatted="false">Peace and the mercy of Allah be on you. Said to the right, and then to the left.</string>
+    <string name="janazah_short" formatted="false">Short</string>
+    <string name="janazah_full" formatted="false">Full</string>
+    <string name="janazah_m3short" formatted="false">O Allah, forgive, have mercy, keep safe and pardon.</string>
     <string name="janazah_recommended" formatted="false">Recommended</string>
     <string name="janazah_simple" formatted="false">Simple</string>
     <string name="janazah_altm" formatted="false">Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.</string>

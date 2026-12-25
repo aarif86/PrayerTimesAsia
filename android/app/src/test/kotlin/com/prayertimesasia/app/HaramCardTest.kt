@@ -113,6 +113,16 @@ class HaramCardTest {
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step1-niat-light.png")
     }
 
+    @Test fun stepThreeOpensOnTheShortDua() {
+        val s = state(demo(at(5, 40), Appearance.LIGHT))
+        compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("wa akrim nuzulahum", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Full").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("wa akrim nuzulahum", substring = true).assertExists()
+    }
+
     @Test fun stepFourHasTwoChoicesBeforeTheSalam() {
         val s = state(demo(at(5, 40), Appearance.LIGHT))
         compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }

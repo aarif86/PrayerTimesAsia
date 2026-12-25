@@ -30,6 +30,12 @@ const DUA_DECEASED: Record<JanazahGender, JanazahLine> = {
     ru: "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha, wa akrim nuzulaha wa wassi' mudkhalaha, waghsilha bil-ma'i wath-thalji wal-barad, wa naqqiha minal khataya kama naqqaytath-thawbal abyada minad-danas, wa abdilha daran khayran min dariha, wa ahlan khayran min ahliha, wa zawjan khayran min zawjiha, wa adkhilhal jannata, wa a'idhha min 'adhabil qabri wa 'adhabin nar.",
   },
 }
+/** Short dua for the one who passed, as muslim.sg teaches it. The start of the full one. */
+const DUA_SHORT: Record<JanazahGender, JanazahLine> = {
+  g: { ar: 'اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ', ru: "Allahummaghfir lahum warhamhum, wa 'afihim wa'fu 'anhum." },
+  m: { ar: 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ', ru: "Allahummaghfir lahu warhamhu, wa 'afihi wa'fu 'anhu." },
+  f: { ar: 'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا', ru: "Allahummaghfir laha warhamha, wa 'afiha wa'fu 'anha." },
+}
 const DUA_ALL: Record<JanazahGender, JanazahLine> = {
   g: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ', ru: "Allahumma la tahrimna ajrahum wa la taftinna ba'dahum, waghfir lana wa lahum." },
   m: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ', ru: "Allahumma la tahrimna ajrahu wa la taftinna ba'dahu, waghfir lana wa lahu." },
@@ -42,5 +48,5 @@ const ALT: JanazahLine = {
 }
 
 export function janazahLines(g: JanazahGender) {
-  return { niat: NIAT[g], fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
+  return { niat: NIAT[g], fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], short: DUA_SHORT[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
 }

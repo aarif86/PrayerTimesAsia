@@ -7,6 +7,8 @@ struct JanazahGuideView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var more = false
     @State private var gender: JanazahText.Gender = .group
+    /// Step 3 has two choices: the short dua, or the full one.
+    @State private var fullDua = false
     /// Step 4 has two choices: the recommended dua, or a simple one most people know.
     @State private var simple = false
 
@@ -22,7 +24,8 @@ struct JanazahGuideView: View {
     private var fullSteps: [FullStep] {
         [FullStep(n: "1", title: W("janazah.s1t"), line: JanazahText.fatihah, meaning: W("janazah.m1")),
          FullStep(n: "2", title: W("janazah.s2t"), line: JanazahText.selawat, meaning: W("janazah.m2")),
-         FullStep(n: "3", title: W("janazah.s3t"), line: JanazahText.deceased(gender), meaning: W("janazah.m3")),
+         FullStep(n: "3", title: W("janazah.s3t"), line: fullDua ? JanazahText.deceased(gender) : JanazahText.short(gender),
+                  meaning: fullDua ? W("janazah.m3") : W("janazah.m3short")),
          FullStep(n: "4", title: W("janazah.s4t"), line: simple ? JanazahText.alt : JanazahText.all(gender),
                   meaning: simple ? W("janazah.altm") : W("janazah.m4")),
          FullStep(n: "5", title: W("janazah.s5t"), line: JanazahText.salam, meaning: W("janazah.m5"))]
@@ -106,6 +109,15 @@ struct JanazahGuideView: View {
             badge(badgeText)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                if badgeText == "3" {
+                    Picker("", selection: $fullDua) {
+                        Text(W("janazah.short")).tag(false)
+                        Text(W("janazah.full")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .padding(.vertical, 4)
+                }
                 if badgeText == "4" {
                     Picker("", selection: $simple) {
                         Text(W("janazah.recommended")).tag(false)
