@@ -11,6 +11,14 @@ enum JanazahText {
     static let selawat = Line(
         ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
         ru: "Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid.")
+    /// Said with the first takbir, as one who follows the imam. The niat itself is in the heart.
+    static func niat(_ g: Gender) -> Line {
+        switch g {
+        case .group: return Line(ar: "أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى", ru: "Usalli 'ala ha'ula'il amwati arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala.")
+        case .man: return Line(ar: "أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى", ru: "Usalli 'ala hadhal mayyiti arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala.")
+        case .woman: return Line(ar: "أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى", ru: "Usalli 'ala hadhihil mayyitati arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala.")
+        }
+    }
     static func deceased(_ g: Gender) -> Line {
         switch g {
         case .group: return Line(

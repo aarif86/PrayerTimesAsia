@@ -101,6 +101,15 @@ class HaramCardTest {
     @Test fun guide_full_dark() = guide("guide-full-dark", Appearance.DARK, true)
     @Test fun guide_full_light() = guide("guide-full-light", Appearance.LIGHT, true)
 
+    @Test fun stepOneShowsTheNiat() {
+        val s = state(demo(at(5, 40), Appearance.LIGHT))
+        compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Niat with the takbir", substring = true).assertExists()
+        compose.onNodeWithText("ha'ula'il amwati", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step1-niat-light.png")
+    }
+
     @Test fun stepFourHasTwoChoicesBeforeTheSalam() {
         val s = state(demo(at(5, 40), Appearance.LIGHT))
         compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }

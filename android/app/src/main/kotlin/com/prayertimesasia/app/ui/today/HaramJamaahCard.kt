@@ -276,9 +276,13 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(tr(t), style = Txt.footnoteSemibold, color = com.prayertimesasia.app.ui.theme.Palette.goldText)
                         if (i == 3) Choices(listOf(false to R.string.janazah_recommended, true to R.string.janazah_simple), simple) { simple = it }
-                        Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
-                        Text(line.ru, style = Txt.bodySemibold)
-                        Text(tr(m), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+                        if (i == 0) {
+                            Text(tr(R.string.niat_title), style = Txt.subheadlineSemibold)
+                            LineText(JanazahText.niat(who), tr(R.string.janazah_niatm))
+                            Text(tr(R.string.niat_heart), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+                            Text(tr(R.string.janazah_fatihah), Modifier.padding(top = 8.dp), style = Txt.subheadlineSemibold)
+                        }
+                        LineText(line, tr(m))
                     }
                 }
             }
@@ -286,6 +290,14 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
         }
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/** Arabic, rumi and meaning, one under the other. */
+@Composable
+private fun LineText(line: JanazahText.Line, meaning: String) {
+    Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
+    Text(line.ru, style = Txt.bodySemibold)
+    Text(meaning, style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
 }
 
 /** A row of equal pills, one of them on. */

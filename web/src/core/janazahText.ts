@@ -10,6 +10,12 @@ const SELAWAT: JanazahLine = {
   ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
   ru: 'Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid.',
 }
+/** Said with the first takbir, as one who follows the imam. The niat itself is in the heart. */
+const NIAT: Record<JanazahGender, JanazahLine> = {
+  g: { ar: 'أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى', ru: "Usalli 'ala ha'ula'il amwati arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala." },
+  m: { ar: 'أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى', ru: "Usalli 'ala hadhal mayyiti arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala." },
+  f: { ar: 'أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَى', ru: "Usalli 'ala hadhihil mayyitati arba'a takbiratin fardha kifayatin ma'muman lillahi ta'ala." },
+}
 const DUA_DECEASED: Record<JanazahGender, JanazahLine> = {
   g: {
     ar: 'اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ وَأَكْرِمْ نُزُلَهُمْ وَوَسِّعْ مُدْخَلَهُمْ وَاغْسِلْهُمْ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِمْ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُمْ دَارًا خَيْرًا مِنْ دَارِهِمْ وَأَهْلًا خَيْرًا مِنْ أَهْلِهِمْ وَأَزْوَاجًا خَيْرًا مِنْ أَزْوَاجِهِمْ وَأَدْخِلْهُمُ الْجَنَّةَ وَأَعِذْهُمْ مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ',
@@ -36,5 +42,5 @@ const ALT: JanazahLine = {
 }
 
 export function janazahLines(g: JanazahGender) {
-  return { fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
+  return { niat: NIAT[g], fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
 }

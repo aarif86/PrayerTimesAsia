@@ -2642,8 +2642,8 @@
     <string name="haram_guideOpen" formatted="false">Buka</string>
     <string name="janazah_title" formatted="false">Cara salat Jenazah</string>
     <string name="janazah_intro" formatted="false">Ikuti imam. Anda berdiri sepanjang salat, tanpa rukuk dan sujud. Empat takbir, lalu salam. Setelah takbir pertama, semuanya dibaca pelan.</string>
-    <string name="janazah_s1t" formatted="false">Takbir, lalu Al-Fatihah</string>
-    <string name="janazah_s1n" formatted="false">Angkat tangan dan ucapkan Allahu akbar. Baca Al-Fatihah pelan.</string>
+    <string name="janazah_s1t" formatted="false">Niat bersama takbir, lalu Al-Fatihah</string>
+    <string name="janazah_s1n" formatted="false">Berniat di dalam hati untuk salat bagi jenazah, mengikuti imam. Angkat tangan dan ucapkan Allahu akbar. Baca Al-Fatihah pelan.</string>
     <string name="janazah_s2t" formatted="false">Takbir, lalu selawat</string>
     <string name="janazah_s2n" formatted="false">Bershalawat kepada Nabi, seperti pada tahiyat akhir.</string>
     <string name="janazah_s3t" formatted="false">Takbir, lalu doa untuk jenazah</string>
@@ -2656,6 +2656,8 @@
     <string name="janazah_less" formatted="false">Tampilkan lebih sedikit</string>
     <string name="janazah_man" formatted="false">Laki-laki</string>
     <string name="janazah_woman" formatted="false">Perempuan</string>
+    <string name="janazah_fatihah" formatted="false">Al-Fatihah</string>
+    <string name="janazah_niatm" formatted="false">Saya berniat salat bagi jenazah, empat takbir, fardu kifayah, mengikuti imam, karena Allah Taala.</string>
     <string name="janazah_m1" formatted="false">Dibaca pelan. Boleh mengucapkan Amin di akhir.</string>
     <string name="janazah_m2" formatted="false">Ya Allah, limpahkanlah shalawat dan berkah kepada Muhammad dan keluarganya, sebagaimana Engkau limpahkan kepada Ibrahim dan keluarganya. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.</string>
     <string name="janazah_m3" formatted="false">Ya Allah, ampunilah, rahmatilah, selamatkanlah dan maafkanlah. Muliakanlah tempat singgahnya dan luaskanlah kuburnya. Bersihkanlah dari dosa-dosanya, gantilah dengan rumah, keluarga dan pasangan yang lebih baik, masukkanlah ke dalam surga dan lindungilah dari azab kubur dan azab neraka.</string>

@@ -122,6 +122,16 @@ function JanazahGuide() {
                     <button type="button" class={simple ? 'on' : ''} aria-pressed={simple} onClick={() => setSimple(true)}>{tr('janazah.simple')}</button>
                   </div>
                 ) : null}
+                {n === '1' ? (
+                  <>
+                    <p class="jz-sub">{tr('niat.title')}</p>
+                    <p class="jz-ar" dir="rtl" lang="ar">{L.niat.ar}</p>
+                    <p class="jz-ru">{L.niat.ru}</p>
+                    <p class="jz-mn">{tr('janazah.niatm')}</p>
+                    <p class="jz-mn">{tr('niat.heart')}</p>
+                    <p class="jz-sub">{tr('janazah.fatihah')}</p>
+                  </>
+                ) : null}
                 {line ? <p class="jz-ar" dir="rtl" lang="ar">{line.ar}</p> : null}
                 {line ? <p class="jz-ru">{line.ru}</p> : null}
                 <p class="jz-mn">{tr(m)}</p>

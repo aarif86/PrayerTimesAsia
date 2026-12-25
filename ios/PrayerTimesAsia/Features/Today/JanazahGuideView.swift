@@ -89,6 +89,18 @@ struct JanazahGuideView: View {
         }
     }
 
+    /// Arabic, rumi and meaning, one under the other.
+    @ViewBuilder
+    private func lineText(_ line: JanazahText.Line, meaning: String) -> some View {
+        // fixedSize: without it iOS measures tall Arabic lines short and ends a long dua in "…".
+        Text(line.ar).font(.system(size: 22)).lineSpacing(8)
+            .multilineTextAlignment(.trailing)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        Text(line.ru).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+        Text(meaning).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+    }
+
     private func stepBlock(badgeText: String, title: String, line: JanazahText.Line, meaning: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             badge(badgeText)
@@ -103,13 +115,13 @@ struct JanazahGuideView: View {
                     .labelsHidden()
                     .padding(.vertical, 4)
                 }
-                // fixedSize: without it iOS measures tall Arabic lines short and ends a long dua in "…".
-                Text(line.ar).font(.system(size: 22)).lineSpacing(8)
-                    .multilineTextAlignment(.trailing)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                Text(line.ru).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                Text(meaning).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                if badgeText == "1" {
+                    Text(W("niat.title")).font(.subheadline.weight(.semibold)).padding(.top, 4)
+                    lineText(JanazahText.niat(gender), meaning: W("janazah.niatm"))
+                    Text(W("niat.heart")).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(W("janazah.fatihah")).font(.subheadline.weight(.semibold)).padding(.top, 8)
+                }
+                lineText(line, meaning: meaning)
             }
         }
         .padding(.vertical, 14)
