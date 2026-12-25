@@ -25,16 +25,21 @@ BUILD = os.environ.get("BUILD", "").strip()
 # RELEASE=auto: the version goes live by itself once Apple approves it (owner's word, 14 Dec 2026).
 RELEASE_TYPE = "AFTER_APPROVAL" if os.environ.get("RELEASE", "").strip().lower() == "auto" else "MANUAL"
 
-WHATS_NEW = {  # 1.2.6
-    "en": ("Selangor follows JAKIM's nine district zones from 1 January 2027, so the times match your own district. "
-           "Ipoh, Teluk Intan, Bagan Serai, Rompin and Genting Highlands now use the JAKIM zone listed for them. "
-           "Brunei has its official times for 2027. Smaller fixes too."),
-    "ms": ("Selangor mengikut sembilan zon daerah JAKIM mulai 1 Januari 2027, jadi waktunya sepadan dengan daerah anda. "
-           "Ipoh, Teluk Intan, Bagan Serai, Rompin dan Genting Highlands kini menggunakan zon JAKIM yang disenaraikan "
-           "untuknya. Brunei mempunyai waktu rasmi bagi 2027. Serta pembetulan kecil."),
-    "id": ("Selangor mengikuti sembilan zona distrik JAKIM mulai 1 Januari 2027, jadi waktunya sesuai dengan distrik Anda. "
-           "Ipoh, Teluk Intan, Bagan Serai, Rompin, dan Genting Highlands kini memakai zona JAKIM yang tercantum "
-           "untuknya. Brunei memiliki waktu resmi untuk 2027. Serta perbaikan kecil."),
+WHATS_NEW = {  # 1.2.7
+    "en": ("New for Umrah and Haj. When you are near Masjidil Haram or Masjid Nabawi, a card shows the azan and an "
+           "estimate of when the iqamah starts. It also has a simple guide to Solat Janazah, with the niat and duas in "
+           "Arabic and rumi. The Qibla is clearer close to the Kaaba. Musafir can start a new stay when you travel "
+           "inside the same country. Always follow the masjid and your local religious authority."),
+    "ms": ("Baharu untuk umrah dan haji. Apabila anda berada dekat Masjidil Haram atau Masjid Nabawi, satu kad "
+           "menunjukkan azan dan anggaran waktu iqamah bermula. Ada juga panduan ringkas Solat Jenazah, dengan niat dan "
+           "doa dalam bahasa Arab dan rumi. Kiblat lebih jelas apabila dekat dengan Kaabah. Musafir boleh memulakan "
+           "persinggahan baharu apabila anda bergerak dalam negara yang sama. Sentiasa ikut masjid dan pihak berkuasa "
+           "agama setempat."),
+    "id": ("Baru untuk umrah dan haji. Saat Anda berada di dekat Masjidil Haram atau Masjid Nabawi, sebuah kartu "
+           "menampilkan azan dan perkiraan waktu iqamah dimulai. Ada juga panduan singkat Salat Jenazah, dengan niat dan "
+           "doa dalam bahasa Arab dan latin. Kiblat lebih jelas saat dekat dengan Kakbah. Musafir bisa memulai "
+           "persinggahan baru saat Anda bepergian di dalam negara yang sama. Selalu ikuti masjid dan otoritas agama "
+           "setempat."),
 }
 
 
