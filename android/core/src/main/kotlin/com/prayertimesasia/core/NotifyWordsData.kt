@@ -58,6 +58,7 @@ internal object NotifyWordsData {
             "haram.alertFirstBody" to "The early call may be heard now. {name} azan is at {time}.",
             "haram.alertSoonTitle" to "Jamaah soon",
             "haram.alertSoonBody" to "{name} jamaah usually starts about {from} to {to}. Time to walk to your row.",
+            "haram.alertSoonOne" to "{name} iqamah is usually about {time}. Time to walk to your row.",
         ),
         RamadanContent.Lang.MS to mapOf(
             "notify.endBody" to "Waktu {name} berterusan hingga {next} pada {time}.",
@@ -113,6 +114,7 @@ internal object NotifyWordsData {
             "haram.alertFirstBody" to "Seruan awal mungkin kedengaran sekarang. Azan {name} pada {time}.",
             "haram.alertSoonTitle" to "Jemaah tidak lama lagi",
             "haram.alertSoonBody" to "Jemaah {name} biasanya bermula kira-kira {from} hingga {to}. Masa untuk berjalan ke saf anda.",
+            "haram.alertSoonOne" to "Iqamah {name} biasanya kira-kira {time}. Masa untuk berjalan ke saf anda.",
         ),
         RamadanContent.Lang.ID to mapOf(
             "notify.endBody" to "Waktu {name} berlangsung sampai {next} pukul {time}.",
@@ -168,6 +170,7 @@ internal object NotifyWordsData {
             "haram.alertFirstBody" to "Seruan awal mungkin terdengar sekarang. Azan {name} pada {time}.",
             "haram.alertSoonTitle" to "Jamaah sebentar lagi",
             "haram.alertSoonBody" to "Jamaah {name} biasanya dimulai sekitar {from} sampai {to}. Saatnya berjalan ke saf Anda.",
+            "haram.alertSoonOne" to "Iqamah {name} biasanya sekitar {time}. Saatnya berjalan ke saf Anda.",
         ),
     )
 }
