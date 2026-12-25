@@ -1905,6 +1905,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .jz-ar { margin: 6px 0 0; font-size: 22px; line-height: 1.7; text-align: right; font-family: "Geeza Pro", "Noto Naskh Arabic", "Amiri", serif; }
 .jz-ru { margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .jz-mn { margin: 4px 0 0; font-size: 13px; color: var(--hc-soft); }
+.jz-sub { margin: 12px 0 0; font-size: 14px; font-weight: 600; }
 .jz-source { margin: 6px 0 0; font-size: 12px; color: var(--hc-soft); }
 
 .haram-x { margin-left: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; line-height: 1; color: var(--hc-soft); background: rgba(255, 255, 255, 0.12); }

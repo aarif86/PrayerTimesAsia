@@ -13,6 +13,12 @@ object JanazahText {
         "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
         "Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid.",
     )
+    /** Said with the first takbir. Wording from muslim.sg. The niat itself is in the heart. */
+    fun niat(g: Gender): Line = when (g) {
+        Gender.GROUP -> Line("أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", "Usalli 'ala ha'ula'il amwat arba'a takbiratin fardha kifayah lillahi ta'ala.")
+        Gender.MAN -> Line("أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", "Usalli 'ala hadzal mayyiti arba'a takbiratin fardha kifayah lillahi ta'ala.")
+        Gender.WOMAN -> Line("أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", "Usalli 'ala hadzihil mayyitah arba'a takbiratin fardha kifayah lillahi ta'ala.")
+    }
     fun deceased(g: Gender): Line = when (g) {
         Gender.GROUP -> Line(
             "اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ وَأَكْرِمْ نُزُلَهُمْ وَوَسِّعْ مُدْخَلَهُمْ وَاغْسِلْهُمْ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِمْ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُمْ دَارًا خَيْرًا مِنْ دَارِهِمْ وَأَهْلًا خَيْرًا مِنْ أَهْلِهِمْ وَأَزْوَاجًا خَيْرًا مِنْ أَزْوَاجِهِمْ وَأَدْخِلْهُمُ الْجَنَّةَ وَأَعِذْهُمْ مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ",
@@ -26,6 +32,12 @@ object JanazahText {
             "اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا وَأَكْرِمْ نُزُلَهَا وَوَسِّعْ مُدْخَلَهَا وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهَا مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا وَزَوْجًا خَيْرًا مِنْ زَوْجِهَا وَأَدْخِلْهَا الْجَنَّةَ وَأَعِذْهَا مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ",
             "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha, wa akrim nuzulaha wa wassi' mudkhalaha, waghsilha bil-ma'i wath-thalji wal-barad, wa naqqiha minal khataya kama naqqaytath-thawbal abyada minad-danas, wa abdilha daran khayran min dariha, wa ahlan khayran min ahliha, wa zawjan khayran min zawjiha, wa adkhilhal jannata, wa a'idhha min 'adhabil qabri wa 'adhabin nar.",
         )
+    }
+    /** Short dua for the one who passed, as muslim.sg teaches it. The start of the full one. */
+    fun short(g: Gender): Line = when (g) {
+        Gender.GROUP -> Line("اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ", "Allahummaghfir lahum warhamhum, wa 'afihim wa'fu 'anhum.")
+        Gender.MAN -> Line("اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ", "Allahummaghfir lahu warhamhu, wa 'afihi wa'fu 'anhu.")
+        Gender.WOMAN -> Line("اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا", "Allahummaghfir laha warhamha, wa 'afiha wa'fu 'anha.")
     }
     fun all(g: Gender): Line = when (g) {
         Gender.GROUP -> Line("اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ", "Allahumma la tahrimna ajrahum wa la taftinna ba'dahum, waghfir lana wa lahum.")

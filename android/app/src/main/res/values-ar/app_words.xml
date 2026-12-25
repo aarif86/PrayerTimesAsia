@@ -2642,8 +2642,8 @@
     <string name="haram_guideOpen" formatted="false">Open</string>
     <string name="janazah_title" formatted="false">How to pray Janazah</string>
     <string name="janazah_intro" formatted="false">Follow the imam. You stand the whole time, with no ruku and no sujud. Four takbirs, then the salam. After the first takbir everything is said quietly.</string>
-    <string name="janazah_s1t" formatted="false">Takbir, then Al-Fatihah</string>
-    <string name="janazah_s1n" formatted="false">Raise your hands and say Allahu akbar. Read Al-Fatihah quietly.</string>
+    <string name="janazah_s1t" formatted="false">Niat with the takbir, then Al-Fatihah</string>
+    <string name="janazah_s1n" formatted="false">Make the niat in your heart to pray for the one who passed, behind the imam. Raise your hands and say Allahu akbar. Read Al-Fatihah quietly.</string>
     <string name="janazah_s2t" formatted="false">Takbir, then selawat</string>
     <string name="janazah_s2n" formatted="false">Send blessings on the Prophet, as in the last tahiyyat.</string>
     <string name="janazah_s3t" formatted="false">Takbir, then dua for the one who passed</string>
@@ -2656,11 +2656,16 @@
     <string name="janazah_less" formatted="false">Show less</string>
     <string name="janazah_man" formatted="false">Man</string>
     <string name="janazah_woman" formatted="false">Woman</string>
+    <string name="janazah_fatihah" formatted="false">Al-Fatihah</string>
+    <string name="janazah_niatm" formatted="false">I intend to pray for the deceased, with four takbirs, a fardu kifayah, for Allah Ta\'ala.</string>
     <string name="janazah_m1" formatted="false">Said quietly. You may say Amin at the end.</string>
     <string name="janazah_m2" formatted="false">O Allah, send blessings and favour on Muhammad and his family, as You did on Ibrahim and his family. You are Praiseworthy and Glorious.</string>
     <string name="janazah_m3" formatted="false">O Allah, forgive, have mercy, keep safe and pardon. Honour the place and make the grave wide. Wash away the faults, give a better home, family and spouse, admit into Paradise and protect from the punishment of the grave and the Fire.</string>
     <string name="janazah_m4" formatted="false">O Allah, do not deprive us of the reward, and do not test us after. Forgive us and the one who passed.</string>
     <string name="janazah_m5" formatted="false">Peace and the mercy of Allah be on you. Said to the right, and then to the left.</string>
+    <string name="janazah_short" formatted="false">Short</string>
+    <string name="janazah_full" formatted="false">Full</string>
+    <string name="janazah_m3short" formatted="false">O Allah, forgive, have mercy, keep safe and pardon.</string>
     <string name="janazah_recommended" formatted="false">Recommended</string>
     <string name="janazah_simple" formatted="false">Simple</string>
     <string name="janazah_altm" formatted="false">Our Lord, give us good in this world and good in the next, and protect us from the Fire. Al-Baqarah 2.201.</string>

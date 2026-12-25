@@ -10,6 +10,12 @@ const SELAWAT: JanazahLine = {
   ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
   ru: 'Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid.',
 }
+/** Said with the first takbir. Wording from muslim.sg. The niat itself is in the heart. */
+const NIAT: Record<JanazahGender, JanazahLine> = {
+  g: { ar: 'أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى', ru: "Usalli 'ala ha'ula'il amwat arba'a takbiratin fardha kifayah lillahi ta'ala." },
+  m: { ar: 'أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى', ru: "Usalli 'ala hadzal mayyiti arba'a takbiratin fardha kifayah lillahi ta'ala." },
+  f: { ar: 'أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى', ru: "Usalli 'ala hadzihil mayyitah arba'a takbiratin fardha kifayah lillahi ta'ala." },
+}
 const DUA_DECEASED: Record<JanazahGender, JanazahLine> = {
   g: {
     ar: 'اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ وَأَكْرِمْ نُزُلَهُمْ وَوَسِّعْ مُدْخَلَهُمْ وَاغْسِلْهُمْ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِمْ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُمْ دَارًا خَيْرًا مِنْ دَارِهِمْ وَأَهْلًا خَيْرًا مِنْ أَهْلِهِمْ وَأَزْوَاجًا خَيْرًا مِنْ أَزْوَاجِهِمْ وَأَدْخِلْهُمُ الْجَنَّةَ وَأَعِذْهُمْ مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ',
@@ -24,6 +30,12 @@ const DUA_DECEASED: Record<JanazahGender, JanazahLine> = {
     ru: "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha, wa akrim nuzulaha wa wassi' mudkhalaha, waghsilha bil-ma'i wath-thalji wal-barad, wa naqqiha minal khataya kama naqqaytath-thawbal abyada minad-danas, wa abdilha daran khayran min dariha, wa ahlan khayran min ahliha, wa zawjan khayran min zawjiha, wa adkhilhal jannata, wa a'idhha min 'adhabil qabri wa 'adhabin nar.",
   },
 }
+/** Short dua for the one who passed, as muslim.sg teaches it. The start of the full one. */
+const DUA_SHORT: Record<JanazahGender, JanazahLine> = {
+  g: { ar: 'اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ', ru: "Allahummaghfir lahum warhamhum, wa 'afihim wa'fu 'anhum." },
+  m: { ar: 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ', ru: "Allahummaghfir lahu warhamhu, wa 'afihi wa'fu 'anhu." },
+  f: { ar: 'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا', ru: "Allahummaghfir laha warhamha, wa 'afiha wa'fu 'anha." },
+}
 const DUA_ALL: Record<JanazahGender, JanazahLine> = {
   g: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ', ru: "Allahumma la tahrimna ajrahum wa la taftinna ba'dahum, waghfir lana wa lahum." },
   m: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ', ru: "Allahumma la tahrimna ajrahu wa la taftinna ba'dahu, waghfir lana wa lahu." },
@@ -36,5 +48,5 @@ const ALT: JanazahLine = {
 }
 
 export function janazahLines(g: JanazahGender) {
-  return { fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
+  return { niat: NIAT[g], fatihah: FATIHAH, selawat: SELAWAT, deceased: DUA_DECEASED[g], short: DUA_SHORT[g], all: DUA_ALL[g], salam: SALAM, alt: ALT }
 }

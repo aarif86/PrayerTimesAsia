@@ -64,6 +64,7 @@ class HaramJamaahTest {
 
     @Test fun janazahTextHasAGroupVersion() {
         assertTrue(JanazahText.deceased(JanazahText.Gender.GROUP).ru.contains("lahum"))
+        assertTrue(JanazahText.niat(JanazahText.Gender.GROUP).ru.contains("amwat"))
         assertTrue(JanazahText.all(JanazahText.Gender.GROUP).ru.contains("ajrahum"))
     }
 }

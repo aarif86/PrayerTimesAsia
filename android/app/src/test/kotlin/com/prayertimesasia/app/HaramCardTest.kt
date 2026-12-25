@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -100,6 +102,26 @@ class HaramCardTest {
     @Test fun guide_short_light() = guide("guide-short-light", Appearance.LIGHT, false)
     @Test fun guide_full_dark() = guide("guide-full-dark", Appearance.DARK, true)
     @Test fun guide_full_light() = guide("guide-full-light", Appearance.LIGHT, true)
+
+    @Test fun stepOneShowsTheNiat() {
+        val s = state(demo(at(5, 40), Appearance.LIGHT))
+        compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
+        compose.waitForIdle()
+        // Once in the short version and once in the full version.
+        compose.onAllNodesWithText("Niat with the takbir", substring = true).assertCountEquals(2)
+        compose.onNodeWithText("ha'ula'il amwat", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step1-niat-light.png")
+    }
+
+    @Test fun stepThreeOpensOnTheShortDua() {
+        val s = state(demo(at(5, 40), Appearance.LIGHT))
+        compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("wa akrim nuzulahum", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Full").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("wa akrim nuzulahum", substring = true).assertExists()
+    }
 
     @Test fun stepFourHasTwoChoicesBeforeTheSalam() {
         val s = state(demo(at(5, 40), Appearance.LIGHT))

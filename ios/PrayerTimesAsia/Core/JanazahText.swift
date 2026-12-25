@@ -11,6 +11,14 @@ enum JanazahText {
     static let selawat = Line(
         ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
         ru: "Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka hamidun majid.")
+    /// Said with the first takbir. Wording from muslim.sg. The niat itself is in the heart.
+    static func niat(_ g: Gender) -> Line {
+        switch g {
+        case .group: return Line(ar: "أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", ru: "Usalli 'ala ha'ula'il amwat arba'a takbiratin fardha kifayah lillahi ta'ala.")
+        case .man: return Line(ar: "أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", ru: "Usalli 'ala hadzal mayyiti arba'a takbiratin fardha kifayah lillahi ta'ala.")
+        case .woman: return Line(ar: "أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى", ru: "Usalli 'ala hadzihil mayyitah arba'a takbiratin fardha kifayah lillahi ta'ala.")
+        }
+    }
     static func deceased(_ g: Gender) -> Line {
         switch g {
         case .group: return Line(
@@ -22,6 +30,14 @@ enum JanazahText {
         case .woman: return Line(
             ar: "اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا وَأَكْرِمْ نُزُلَهَا وَوَسِّعْ مُدْخَلَهَا وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهَا مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا وَزَوْجًا خَيْرًا مِنْ زَوْجِهَا وَأَدْخِلْهَا الْجَنَّةَ وَأَعِذْهَا مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ",
             ru: "Allahummaghfir laha warhamha wa 'afiha wa'fu 'anha, wa akrim nuzulaha wa wassi' mudkhalaha, waghsilha bil-ma'i wath-thalji wal-barad, wa naqqiha minal khataya kama naqqaytath-thawbal abyada minad-danas, wa abdilha daran khayran min dariha, wa ahlan khayran min ahliha, wa zawjan khayran min zawjiha, wa adkhilhal jannata, wa a'idhha min 'adhabil qabri wa 'adhabin nar.")
+        }
+    }
+    /// Short dua for the one who passed, as muslim.sg teaches it. The start of the full one.
+    static func short(_ g: Gender) -> Line {
+        switch g {
+        case .group: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ", ru: "Allahummaghfir lahum warhamhum, wa 'afihim wa'fu 'anhum.")
+        case .man: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ", ru: "Allahummaghfir lahu warhamhu, wa 'afihi wa'fu 'anhu.")
+        case .woman: return Line(ar: "اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا", ru: "Allahummaghfir laha warhamha, wa 'afiha wa'fu 'anha.")
         }
     }
     static func all(_ g: Gender) -> Line {

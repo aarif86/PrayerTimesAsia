@@ -246,6 +246,8 @@ private fun JanazahGuideSheet(onDismiss: () -> Unit) = AppSheet(onDismiss) { Jan
 /** The page itself, without the sheet, so the screenshot tests can draw it. */
 @Composable
 internal fun JanazahGuideContent(startOpen: Boolean = false) {
+    // Step 3 has two choices: the short dua, or the full one.
+    var fullDua by rememberSaveable { mutableStateOf(false) }
     // Step 4 has two choices: the recommended dua, or a simple one most people know.
     var simple by rememberSaveable { mutableStateOf(false) }
     var more by rememberSaveable { mutableStateOf(startOpen) }
@@ -267,7 +269,7 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
             Choices(listOf(JanazahText.Gender.GROUP to R.string.janazah_group, JanazahText.Gender.MAN to R.string.janazah_man, JanazahText.Gender.WOMAN to R.string.janazah_woman), who) { who = it }
             val steps = listOf(
                 Triple(R.string.janazah_s1t, JanazahText.FATIHAH, R.string.janazah_m1), Triple(R.string.janazah_s2t, JanazahText.SELAWAT, R.string.janazah_m2),
-                Triple(R.string.janazah_s3t, JanazahText.deceased(who), R.string.janazah_m3), Triple(R.string.janazah_s4t, if (simple) JanazahText.ALT else JanazahText.all(who), if (simple) R.string.janazah_altm else R.string.janazah_m4),
+                Triple(R.string.janazah_s3t, if (fullDua) JanazahText.deceased(who) else JanazahText.short(who), if (fullDua) R.string.janazah_m3 else R.string.janazah_m3short), Triple(R.string.janazah_s4t, if (simple) JanazahText.ALT else JanazahText.all(who), if (simple) R.string.janazah_altm else R.string.janazah_m4),
                 Triple(R.string.janazah_s5t, JanazahText.SALAM, R.string.janazah_m5),
             )
             steps.forEachIndexed { i, (t, line, m) ->
@@ -275,10 +277,15 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
                     Badge("${i + 1}")
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(tr(t), style = Txt.footnoteSemibold, color = com.prayertimesasia.app.ui.theme.Palette.goldText)
+                        if (i == 2) Choices(listOf(false to R.string.janazah_short, true to R.string.janazah_full), fullDua) { fullDua = it }
                         if (i == 3) Choices(listOf(false to R.string.janazah_recommended, true to R.string.janazah_simple), simple) { simple = it }
-                        Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
-                        Text(line.ru, style = Txt.bodySemibold)
-                        Text(tr(m), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+                        if (i == 0) {
+                            Text(tr(R.string.niat_title), style = Txt.subheadlineSemibold)
+                            LineText(JanazahText.niat(who), tr(R.string.janazah_niatm))
+                            Text(tr(R.string.niat_heart), style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
+                            Text(tr(R.string.janazah_fatihah), Modifier.padding(top = 8.dp), style = Txt.subheadlineSemibold)
+                        }
+                        LineText(line, tr(m))
                     }
                 }
             }
@@ -286,6 +293,14 @@ internal fun JanazahGuideContent(startOpen: Boolean = false) {
         }
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/** Arabic, rumi and meaning, one under the other. */
+@Composable
+private fun LineText(line: JanazahText.Line, meaning: String) {
+    Text(line.ar, fontSize = 22.sp, lineHeight = 36.sp, textAlign = TextAlign.Right, style = Txt.body.copy(textDirection = TextDirection.Rtl), modifier = Modifier.fillMaxWidth())
+    Text(line.ru, style = Txt.bodySemibold)
+    Text(meaning, style = Txt.footnote, color = com.prayertimesasia.app.ui.theme.Palette.secondary)
 }
 
 /** A row of equal pills, one of them on. */
