@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -105,7 +107,8 @@ class HaramCardTest {
         val s = state(demo(at(5, 40), Appearance.LIGHT))
         compose.setContent { SkyTheme(s) { Surface(Modifier.fillMaxSize(), color = Color(0xFFF5F5F9), contentColor = Color(0xFF111114)) { JanazahGuideContent(true) } } }
         compose.waitForIdle()
-        compose.onNodeWithText("Niat with the takbir", substring = true).assertExists()
+        // Once in the short version and once in the full version.
+        compose.onAllNodesWithText("Niat with the takbir", substring = true).assertCountEquals(2)
         compose.onNodeWithText("ha'ula'il amwati", substring = true).performScrollTo().assertIsDisplayed()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step1-niat-light.png")
     }
