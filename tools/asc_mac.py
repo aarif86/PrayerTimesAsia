@@ -179,21 +179,48 @@ def main():
                     "type": "appStoreVersionLocalizations", "id": l["id"],
                     "attributes": {"whatsNew": mac_words(text, locale.split("-")[0])}}})
                 print("OK", locale, "what's new")
+            # Shown so a refused send says what is missing.
+            for field in ("description", "keywords", "supportUrl"):
+                if not l["attributes"].get(field):
+                    print("Missing", locale, field)
+            if not text and not (l["attributes"].get("whatsNew") or "").strip():
+                print("Missing", locale, "what's new")
+
+        def new_submission():
+            made = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
+                "attributes": {"platform": "MAC_OS"},
+                "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
+            add_version(made["id"])
+            return made
+
+        def add_version(sub_id):
+            call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+                "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub_id}},
+                                  "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+
         # Reuse a Mac submission that is still open (one left from the rejected build), or start one.
         open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=MAC_OS"
                                 f"&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES")["data"]
+        left_over = False
         if open_subs:
             sub = open_subs[0]
+            left_over = sub["attributes"].get("state") == "UNRESOLVED_ISSUES"
             print("Using the open Mac submission", sub["id"], sub["attributes"].get("state"))
+            items = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items")["data"]
+            for item in items:
+                print("Item", item["id"], item["attributes"].get("state"))
+                # Apple keeps refusing the submission until the rejected item is marked as fixed.
+                if item["attributes"].get("state") == "REJECTED":
+                    try:
+                        call("PATCH", f"/v1/reviewSubmissionItems/{item['id']}", {"data": {
+                            "type": "reviewSubmissionItems", "id": item["id"], "attributes": {"resolved": True}}})
+                        print("Marked the rejected item as fixed")
+                    except RuntimeError as e:  # carry on: the submission is replaced below if Apple still refuses it
+                        print("Could not mark it as fixed:", e)
+            if not items:
+                add_version(sub["id"])
         else:
-            sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
-                "attributes": {"platform": "MAC_OS"},
-                "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
-        items = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items")["data"]
-        if not items:
-            call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
-                "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
-                                  "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+            sub = new_submission()
         # Apple needs a few minutes after a new build is attached before the version can be sent.
         for attempt in range(1, 21):
             try:
@@ -205,6 +232,19 @@ def main():
                     st = call("GET", f"/v1/appStoreVersions/{vid}")["data"]["attributes"]["appStoreState"]
                     print("Version state now:", st)
                     raise
+                if left_over and attempt == 6:
+                    # Still refused: close the submission left from the rejected build and start a clean one.
+                    call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions",
+                        "id": sub["id"], "attributes": {"canceled": True}}})
+                    for _ in range(20):
+                        old = call("GET", f"/v1/reviewSubmissions/{sub['id']}")["data"]["attributes"].get("state")
+                        if old not in ("CANCELING", "UNRESOLVED_ISSUES"):
+                            break
+                        time.sleep(15)
+                    print("Closed the old submission, state", old)
+                    sub = new_submission()
+                    left_over = False
+                    continue
                 print(f"Apple says the version isn't ready yet (try {attempt} of 20). Waiting 30 seconds.")
                 time.sleep(30)
         print(f"Sent macOS {version} to App Review.",
