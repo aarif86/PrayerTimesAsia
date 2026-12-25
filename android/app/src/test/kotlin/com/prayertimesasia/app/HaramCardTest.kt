@@ -109,7 +109,7 @@ class HaramCardTest {
         compose.waitForIdle()
         // Once in the short version and once in the full version.
         compose.onAllNodesWithText("Niat with the takbir", substring = true).assertCountEquals(2)
-        compose.onNodeWithText("ha'ula'il amwati", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ha'ula'il amwat", substring = true).performScrollTo().assertIsDisplayed()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/haram-guide-step1-niat-light.png")
     }
 
