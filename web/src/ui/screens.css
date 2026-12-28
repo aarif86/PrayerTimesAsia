@@ -658,15 +658,30 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 .guide-hello { font-size: 15px; font-weight: 600; color: #f7bd8f; margin: 18px 0 0; }
 .guide-title { font-family: 'Nunito Variable', ui-rounded, system-ui, sans-serif; font-size: 30px; font-weight: 800; line-height: 1.12; margin: 14px 0 12px; }
 .guide-card .guide-hello + .guide-title { margin-top: 6px; }
-.guide-foot { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'feats feats' 'back next'; align-items: center; gap: 16px 12px; padding: 0 20px; max-width: 520px; width: 100%; margin: 0 auto; }
-.guide-back { grid-area: back; justify-self: start; font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, 0.75); padding: 12px 6px; }
-.guide-next { grid-area: next; justify-self: end; min-width: 112px; padding: 14px 22px; border-radius: 999px; background: #fff; color: #151a45; font-size: 16px; font-weight: 700; }
-.guide-feats { grid-area: feats; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px; scroll-padding: 0 20px; }
-.guide-feats::-webkit-scrollbar { display: none; }
-.guide-feats button { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-  color: rgba(255, 255, 255, 0.62); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); transition: background 0.3s, color 0.3s; }
-.guide-feats button.seen { color: rgba(255, 255, 255, 0.85); }
-.guide-feats button.on { background: #f7bd8f; color: #151a45; border-color: #f7bd8f; }
+.guide-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 0; max-width: 520px; width: 100%; margin: 0 auto; }
+.guide-back { font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, 0.75); padding: 12px 6px; }
+.guide-next { min-width: 112px; padding: 14px 22px; border-radius: 999px; background: #fff; color: #151a45; font-size: 16px; font-weight: 700; }
+/* One bar per tour card, filled up to this one, with "2 of 4" beside it. Hidden on the last page. */
+.guide-progress { display: flex; align-items: center; gap: 10px; padding: 8px 20px 0; max-width: 520px; width: 100%; margin: 0 auto; transition: opacity 0.3s; }
+.guide-progress.gone { opacity: 0; }
+.guide-bars { flex: 1; display: flex; gap: 4px; }
+.guide-bars i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); transition: background 0.3s; }
+.guide-bars i.on { background: #f7bd8f; }
+.guide-progress span { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.7); font-variant-numeric: tabular-nums; }
+/* The last page: you are set, and the other guides to open on request. */
+.guide-more { align-items: stretch; text-align: left; overflow-y: auto; }
+.guide-more .guide-title { margin-top: 18px; }
+.guide-more-body { font-size: 15px; color: rgba(255, 255, 255, 0.75); margin: 0 0 12px; }
+.guide-more-list { display: flex; flex-direction: column; gap: 8px; }
+.guide-more-list button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); color: #fff; text-align: left; }
+.guide-more-list button > svg:first-child { color: #f7bd8f; flex: none; }
+.guide-more-list button > svg:last-child { color: #f7bd8f; flex: none; }
+.guide-more-list span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.guide-more-list b { font-size: 16px; font-weight: 600; }
+.guide-more-list small { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.guide-topic { z-index: 90; animation: none; }
+.guide-topic-card { flex: 1; max-width: 520px; width: 100%; margin: 0 auto; }
+.guide-topic-card > * { opacity: 1; transform: none; }
 
 /* The little phone: real app screens, a gold box on the button, and a finger that taps it. */
 .guide-demo { display: flex; flex-direction: column; align-items: center; flex: 1; min-height: 0; width: 100%; }
@@ -690,11 +705,10 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 @keyframes ripple { from { transform: scale(0.3); opacity: 0.95; } to { transform: scale(1.5); opacity: 0; } }
 .guide-say { font-size: 18px; font-weight: 700; line-height: 1.35; color: #fff; margin: 18px 0 0; max-width: 340px; min-height: 2.7em; animation: say 0.4s ease-out both; }
 @keyframes say { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.guide-steps { display: flex; gap: 8px; margin-top: 10px; }
-.guide-steps button { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 12.5px; font-weight: 800; color: rgba(255, 255, 255, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.3); transition: background 0.3s, color 0.3s, border-color 0.3s; }
-.guide-steps button.seen { border-color: rgba(247, 189, 143, 0.7); color: #f7bd8f; }
-.guide-steps button.on { background: #f7bd8f; border-color: #f7bd8f; color: #151a45; }
+.guide-steps { display: flex; gap: 6px; margin-top: 10px; }
+.guide-steps button { min-width: 24px; min-height: 24px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.guide-steps button i { display: block; width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); transition: width 0.3s, background 0.3s; }
+.guide-steps button.on i { width: 18px; background: #f7bd8f; }
 
 @media (prefers-reduced-motion: reduce) {
   .guide, .guide-track, .guide-card > *, .guide-say { animation: none !important; transition: none !important; }
