@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 import {
-  CalendarDays, Camera, CheckCircle2, ChevronRight, Compass, Eye, Footprints, Hourglass, Landmark, Moon, MoonStar, Ruler, ScanEye, Sparkles, Sun, SunDim, Sunrise, Sunset, TriangleAlert,
+  CalendarDays, Camera, CheckCircle2, ChevronRight, Compass, Eye, Footprints, Landmark, Moon, MoonStar, Ruler, ScanEye, Sparkles, Sun, SunDim, Sunrise, Sunset, TriangleAlert,
 } from 'lucide-preact'
 import { fix } from '../core/astro'
 import * as Falak from '../core/falak'
@@ -62,8 +62,8 @@ export function FalakExpertSheet() {
       {place && <div class="falak">
         <div class="row" style={{ gap: '8px', flexWrap: 'wrap' }}>
           <span class="chip"><SunDim size={15} />{tr('falak.grade')}</span>
-          <span class="chip"><Hourglass size={14} />{tr('falak.pendingReview')}</span>
         </div>
+        <p class="footnote secondary" style={{ margin: 0 }}>{tr('falak.learnOnly')}</p>
         <SunSafety />
         <ShadowCompassCard place={place} now={now} />
         <QiblaDayCard place={place} now={now} />
