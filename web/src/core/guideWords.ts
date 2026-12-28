@@ -1,5 +1,5 @@
 import type { Lang3 } from './ramadanContent'
-import { GUIDE_CARD_IDS, GUIDE_STEPS_DATA, GUIDE_WORDS_DATA, type GuideWordKey } from './guideWordsData'
+import { GUIDE_CARD_IDS, GUIDE_MORE_IDS, GUIDE_STEPS_DATA, GUIDE_TOUR_IDS, GUIDE_WORDS_DATA, type GuideWordKey } from './guideWordsData'
 
 /**
  * The quick guide new users see once, after choosing their location (and again
@@ -8,6 +8,9 @@ import { GUIDE_CARD_IDS, GUIDE_STEPS_DATA, GUIDE_WORDS_DATA, type GuideWordKey }
  */
 export type GuideCardId = (typeof GUIDE_CARD_IDS)[number]
 export const GUIDE_CARDS: readonly GuideCardId[] = GUIDE_CARD_IDS
+/** The short tour a new user swipes through, and the other guides listed on its last page. */
+export const GUIDE_TOUR: readonly GuideCardId[] = GUIDE_TOUR_IDS
+export const GUIDE_MORE = GUIDE_MORE_IDS
 
 /** One moment on a card's little phone: an app screen, the box the finger points at
  * (fractions of the screen), the words under it, and whether the finger taps. */
