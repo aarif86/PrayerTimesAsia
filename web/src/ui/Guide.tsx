@@ -32,21 +32,25 @@ export function Guide({ onClose }: { onClose: () => void }) {
   const t: Say = (k, a) => guideWord(lang, k, a)
   const pages = GUIDE_TOUR.length + 1
   const last = i === pages - 1
+  /** While one guide is open on top, the tour behind it is out of reach of the keyboard and screen readers. */
+  const behind = (topic ? { inert: true } : {}) as Record<string, unknown>
 
   const go = (n: number) => { setI(Math.max(0, Math.min(pages - 1, n))); setDrag(0) }
   const finish = () => { store.update((p) => { p.guideShown = true }); onClose() }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') go(i + 1)
+      if (e.key === 'Escape') { if (topic) setTopic(null); else finish() }
+      else if (topic) return
+      else if (e.key === 'ArrowRight') go(i + 1)
       else if (e.key === 'ArrowLeft') go(i - 1)
-      else if (e.key === 'Escape') { if (topic) setTopic(null); else finish() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [i, topic])
 
   const onDown = (e: PointerEvent) => {
+    swiped.current = false
     start.current = { x: e.clientX, y: e.clientY, w: (e.currentTarget as HTMLElement).clientWidth, moved: false }
   }
   const onMove = (e: PointerEvent) => {
@@ -71,7 +75,7 @@ export function Guide({ onClose }: { onClose: () => void }) {
 
   return (
     <div class="guide" role="dialog" aria-modal="true" aria-label={t('label')}>
-      <div class="guide-top">
+      <div class="guide-top" {...behind}>
         <div class="guide-langs" role="group" aria-label="Language">
           {LANGS.map((l) => (
             <button aria-pressed={lang === l.id} onClick={() => setLang(l.id)} lang={l.id}>{l.label}</button>
@@ -80,12 +84,12 @@ export function Guide({ onClose }: { onClose: () => void }) {
         {!last && <button class="guide-skip" onClick={finish}>{t('skip')}</button>}
       </div>
 
-      <div class={`guide-progress ${last ? 'gone' : ''}`} role="img" aria-label={t('of', { n: Math.min(i, GUIDE_TOUR.length - 1) + 1, t: GUIDE_TOUR.length })}>
+      <div {...behind} aria-hidden={last ? true : undefined} class={`guide-progress ${last ? 'gone' : ''}`} role="img" aria-label={t('of', { n: Math.min(i, GUIDE_TOUR.length - 1) + 1, t: GUIDE_TOUR.length })}>
         <div class="guide-bars">{GUIDE_TOUR.map((_, n) => <i class={n <= i ? 'on' : ''} />)}</div>
         <span>{t('of', { n: Math.min(i, GUIDE_TOUR.length - 1) + 1, t: GUIDE_TOUR.length })}</span>
       </div>
 
-      <div class="guide-viewport" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}>
+      <div {...behind} class="guide-viewport" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}>
         <div class={`guide-track ${drag ? 'dragging' : ''}`} style={{ transform: `translateX(calc(${-i * 100}% + ${drag}px))` }}>
           {GUIDE_TOUR.map((id, n) => (
             <section class={`guide-card ${n === i ? 'on' : ''}`} aria-hidden={n !== i} key={id} lang={lang}>
@@ -115,13 +119,13 @@ export function Guide({ onClose }: { onClose: () => void }) {
         </div>
       </div>
 
-      <div class="guide-foot">
+      <div {...behind} class="guide-foot">
         <button class="guide-back" onClick={() => go(i - 1)} style={{ visibility: i === 0 ? 'hidden' : 'visible' }}>{t('back')}</button>
         <button class="guide-next" onClick={() => (last ? finish() : go(i + 1))}>{last ? t('start') : t('next')}</button>
       </div>
       {topic && (
         <div class="guide guide-topic" role="dialog" aria-modal="true" aria-label={t(`${topic}_title`)}>
-          <div class="guide-top"><span /><button class="guide-skip" onClick={() => setTopic(null)}>{t('close')}</button></div>
+          <div class="guide-top"><span /><button class="guide-skip" ref={(el) => el?.focus()} onClick={() => setTopic(null)}>{t('close')}</button></div>
           <section class="guide-card on guide-topic-card" lang={lang}>
             <h2 class="guide-title">{t(`${topic}_title`)}</h2>
             <PhoneDemo id={topic} on t={t} swiped={swiped} />
