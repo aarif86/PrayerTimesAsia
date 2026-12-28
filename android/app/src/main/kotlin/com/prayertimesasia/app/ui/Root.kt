@@ -271,7 +271,7 @@ fun TabContent(state: AppState, open: (Overlay) -> Unit) {
                 FalakTool.LEVEL -> Overlay.Level
             })
         }
-        Tab.MASJID -> MasjidScreen(state, openAbout = { open(Overlay.About) })
+        Tab.MASJID -> MasjidScreen(state)
         Tab.SETTINGS -> SettingsScreen(state, openPlaces = { open(Overlay.Places) }, openWidgetPreview = { open(Overlay.WidgetPreview) },
             openCredits = { open(Overlay.Credits) }, openMoveOut = { open(Overlay.MoveOut) }, openMoveIn = { open(Overlay.MoveIn) },
             openGuide = { open(Overlay.Guide) },
