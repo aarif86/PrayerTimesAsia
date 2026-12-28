@@ -1021,7 +1021,7 @@ private fun NoteProblemPage(openTime: () -> Unit, openProblem: () -> Unit, openN
 @Composable
 private fun HelpPage(state: AppState, openGuide: () -> Unit) {
     val uri = LocalUriHandler.current
-    Section(null, tr(R.string.settings_helpFoot)) {
+    Section(null, tr(R.string.settings_helpFoot) + "\n\n" + tr(R.string.settings_helpOffline)) {
         LinkRow(tr(R.string.settings_showGuide), LineIcons.of("lightbulb"), onClick = openGuide)
         LinkRow(tr(R.string.settings_faq), null) { runCatching { uri.openUri(SettingsLinks.FAQ) } }
     }

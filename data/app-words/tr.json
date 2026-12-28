@@ -601,6 +601,7 @@
   "settings.showOffers": "Namaz ve Cami'de teklifleri göster",
   "settings.help": "Yardım",
   "settings.helpFoot": "Her şeyin nerede olduğunu bilmeniz için gerçek düğmelere dokunan kısa bir tur.",
+  "settings.helpOffline": "Sinyal olmasa da namaz vakitleri, kıble ve alarmlarınız çalışır. Mescit araması ve haritalar için bağlantı gerekir.",
   "settings.showGuide": "Hızlı rehberi göster",
   "settings.picksFoot": "Bereket Seçkileri sıradan bir reklam değildir. Helal Müslüman işletmeleri ve hayır işleri için elle kontrol ettiğimiz, tüm aile için güvenli küçük bir alandır. Kumar, alkol, faiz ya da edepsiz hiçbir şey yok, asla Google, Facebook ya da Instagram reklamı yok. Seçkilerin çoğu kendi hizmetlerimizdir, ücretli olanlar Sponsorlu olarak işaretlenir. Yalnızca her kartın kaç kez görülüp dokunulduğunu basitçe sayarız, kim olduğunuzu asla.",
   "settings.picksRules": "Bereket Seçkileri kurallarımız",

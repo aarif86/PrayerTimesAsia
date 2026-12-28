@@ -755,7 +755,7 @@ function PrivacyPage() {
 
 function HelpPage() {
   return (
-    <Group foot={tr('settings.helpFoot')}>
+    <Group foot={<>{tr('settings.helpFoot')}<br /><br />{tr('settings.helpOffline')}</>}>
       <button class="item" onClick={() => openSheet({ kind: 'guide' })}>
         <Lightbulb size={20} /><span class="label">{tr('settings.showGuide')}</span><ChevronRight size={16} class="secondary" />
       </button>

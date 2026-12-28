@@ -603,6 +603,7 @@
     <string name="settings_showOffers" formatted="false">نماز اور مسجد میں پیشکشیں دکھائیں</string>
     <string name="settings_help" formatted="false">مدد</string>
     <string name="settings_helpFoot" formatted="false">ایک مختصر ٹور جو اصل بٹن دباتا ہے، تاکہ آپ جانیں سب کچھ کہاں ہے۔</string>
+    <string name="settings_helpOffline" formatted="false">سگنل نہ ہو تب بھی نماز کے اوقات، قبلہ اور آپ کے الارم کام کرتے ہیں۔ مسجد کی تلاش اور نقشوں کو کنکشن چاہیے۔</string>
     <string name="settings_showGuide" formatted="false">فوری رہنما دکھائیں</string>
     <string name="settings_picksFoot" formatted="false">برکت کے انتخاب عام اشتہار نہیں۔ یہ ایک چھوٹی جگہ ہے جسے ہم حلال مسلم کاروباروں اور نیک کاموں کے لیے ہاتھ سے جانچتے ہیں، پورے خاندان کے لیے محفوظ۔ نہ جوا، نہ شراب، نہ سود، نہ کوئی بے حیائی، اور کبھی Google، Facebook یا Instagram کے اشتہار نہیں۔ زیادہ تر انتخاب ہماری اپنی خدمات ہیں، اور ادا شدہ پر اسپانسرڈ لکھا ہوتا ہے۔ ہم صرف یہ سادہ گنتی رکھتے ہیں کہ ہر کارڈ کتنی بار دیکھا اور ٹیپ کیا گیا، کبھی یہ نہیں کہ آپ کون ہیں۔</string>
     <string name="settings_picksRules" formatted="false">برکت کے انتخاب کے ہمارے اصول</string>

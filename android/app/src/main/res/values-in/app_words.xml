@@ -603,6 +603,7 @@
     <string name="settings_showOffers" formatted="false">Tampilkan penawaran di Salat dan Masjid</string>
     <string name="settings_help" formatted="false">Bantuan</string>
     <string name="settings_helpFoot" formatted="false">Tur singkat yang mengetuk tombol sungguhan, agar Anda tahu letak semuanya.</string>
+    <string name="settings_helpOffline" formatted="false">Tanpa sinyal, waktu salat, kiblat, dan alarm Anda tetap berfungsi. Pencarian masjid dan peta memerlukan koneksi.</string>
     <string name="settings_showGuide" formatted="false">Tampilkan panduan singkat</string>
     <string name="settings_picksFoot" formatted="false">Barakah Picks bukan iklan biasa. Ini satu ruang kecil yang kami periksa sendiri untuk usaha dan kegiatan Muslim yang halal, aman untuk seluruh keluarga. Tanpa judi, alkohol, riba atau hal yang tidak sopan, dan tidak pernah ada iklan Google, Facebook atau Instagram. Sebagian besar pilihan adalah layanan kami sendiri, dan yang berbayar ditandai Bersponsor. Kami hanya menyimpan hitungan sederhana seberapa sering setiap kartu dilihat dan diketuk, dan tidak pernah tahu siapa Anda.</string>
     <string name="settings_picksRules" formatted="false">Aturan kami untuk Barakah Picks</string>
