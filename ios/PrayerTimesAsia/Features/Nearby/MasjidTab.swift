@@ -20,7 +20,6 @@ struct NearbyView: View {
     @State private var expanded: String?
     @State private var openOnly = false
     @State private var allFriday = false
-    @State private var showAbout = false
     /// Where the bottom panel rests: small (just the search button), half (map and list share the screen, the start), or large.
     @AppStorage("masjidSheetStop") private var stopRaw = SheetStop.half.rawValue
     @State private var suggesting = false
@@ -110,12 +109,7 @@ struct NearbyView: View {
                         .accessibilityLabel(W("masjid.refresh"))
                         .disabled(here == nil)
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showAbout = true } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel(W("masjid.ourStory"))
-                }
             }
-            .sheet(isPresented: $showAbout) { MakersSheet(placement: "masjid") }
             .sheet(isPresented: $suggesting) {
                 SuggestRoomView(near: here, live: (nearMeAt.map { Date.now.timeIntervalSince($0) < 300 } ?? false) ? nearMe : nil)
             }
@@ -429,6 +423,11 @@ struct NearbyView: View {
                     }
                     Text(W("phone.masjid.placesFrom")).font(.footnote).foregroundStyle(p.tx2)
                     TellUsLine(kind: .broke, color: p.actx)
+                    Text(W("masjid.credit"))
+                        .font(.footnote).foregroundStyle(p.tx2)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 8)
                 }
                 .padding(.horizontal)
                 .padding(.top, 6)

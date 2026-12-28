@@ -1,7 +1,7 @@
 import { SiteHomeButton } from './SiteHome'
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { ComponentChildren } from 'preact'
-import { Accessibility, Car, CalendarDays, ChevronDown, Clock, Droplets, Flag, Footprints, House, Info, LocateFixed, Loader2, MoonStar, ParkingCircle, Plus, Star, Users } from 'lucide-preact'
+import { Accessibility, Car, CalendarDays, ChevronDown, Clock, Droplets, Flag, Footprints, House, LocateFixed, Loader2, MoonStar, ParkingCircle, Plus, Star, Users } from 'lucide-preact'
 import type { Coordinates } from '../core/engine'
 import { distanceKm } from '../core/geo'
 import { RING_LABEL_ANGLE, ringDistance, ringsFor } from '../core/mapRings'
@@ -354,7 +354,6 @@ export default function MasjidScreen() {
           <span class="spacer" />
           <h1>{tr('masjid.title')}</h1>
           <span class="spacer" />
-          <button class="round-btn info" aria-label={tr('masjid.ourStory')} onClick={() => openSheet({ kind: 'makers', placement: 'masjid' })}><Info size={20} /></button>
         </div>
       </div>
       <div class="page masjid-page">
@@ -451,6 +450,7 @@ export default function MasjidScreen() {
         {here && (
           <button class="plain-btn suggest-room-btn" onClick={() => openSheet({ kind: 'suggest-room', near: here.coordinates })}><Plus size={16} /> {tr('suggestRoom.button')}</button>
         )}
+        <p class="footnote secondary masjid-credit">{tr('masjid.credit')}</p>
       </div>
     </div>
   )

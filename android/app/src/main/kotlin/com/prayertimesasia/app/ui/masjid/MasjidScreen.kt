@@ -217,7 +217,7 @@ private fun eidName(e: EidEvent): String = if (e.name.contains("adha", ignoreCas
  * Laid out as the web app's Masjid tab in each look: a tall map, the list as a sheet over it.
  */
 @Composable
-fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpace>? = null) {
+fun MasjidScreen(state: AppState, preset: List<PrayerSpace>? = null) {
     val place = state.resolver.activePlace
     val context = LocalContext.current
     val look = LocalLook.current
@@ -351,7 +351,7 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
             } else {
                 Box(Modifier.fillMaxSize().background(c.tx.copy(alpha = 0.06f)))
             }
-            TitleBar(look, canRefresh = here != null, onRefresh = { attempt += 1; OsmTiles.retryFailed() }, openAbout = openAbout)
+            TitleBar(look, canRefresh = here != null, onRefresh = { attempt += 1; OsmTiles.retryFailed() })
         }
         // The list, as a sheet pulled up over the map.
         Column(
@@ -465,6 +465,8 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
                     SuggestButton(look) { suggesting = true }
                     TellUsLine(state, Reviews.NoteKind.BROKE, c.accentText)
                 }
+                Text(tr(R.string.masjid_credit), fontSize = 13.sp, lineHeight = 18.sp, color = c.tx2, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp))
             }
         }
     }
@@ -473,7 +475,7 @@ fun MasjidScreen(state: AppState, openAbout: () -> Unit, preset: List<PrayerSpac
 
 /** The title on the map, as on the web: words in the middle, round glass buttons each side. */
 @Composable
-private fun TitleBar(look: Look, canRefresh: Boolean, onRefresh: () -> Unit, openAbout: () -> Unit) {
+private fun TitleBar(look: Look, canRefresh: Boolean, onRefresh: () -> Unit) {
     val dark = look.dark
     val ink = if (dark) Color.White else Color(0xFF111111)
     val fill = if (dark) Color.Black.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.7f)
@@ -490,14 +492,6 @@ private fun TitleBar(look: Look, canRefresh: Boolean, onRefresh: () -> Unit, ope
         }
         Text(tr(R.string.masjid_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() })
-        val about = tr(R.string.masjid_ourStory)
-        Box(Modifier.align(Alignment.CenterEnd).size(48.dp).clip(CircleShape).clickable(onClickLabel = about, onClick = openAbout)
-            .semantics { contentDescription = about; role = Role.Button },
-            contentAlignment = Alignment.Center) {
-            Box(Modifier.size(38.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
-                Icon(LineIcons.of("info"), null, Modifier.size(20.dp), tint = ink)
-            }
-        }
     }
 }
 
