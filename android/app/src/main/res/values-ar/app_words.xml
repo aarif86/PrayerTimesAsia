@@ -603,6 +603,7 @@
     <string name="settings_showOffers" formatted="false">اعرض العروض في الصلاة والمسجد</string>
     <string name="settings_help" formatted="false">المساعدة</string>
     <string name="settings_helpFoot" formatted="false">جولة قصيرة تلمس الأزرار الحقيقية، لتعرف أين كل شيء.</string>
+    <string name="settings_helpOffline" formatted="false">من دون إشارة، تعمل أوقات الصلاة والقبلة والمنبّهات. أما البحث عن المساجد والخرائط فيحتاجان إلى اتصال.</string>
     <string name="settings_showGuide" formatted="false">اعرض الدليل السريع</string>
     <string name="settings_picksFoot" formatted="false">اختيارات البركة ليست إعلانًا عاديًا. إنها مساحة صغيرة نراجعها يدويًا لأعمال وقضايا إسلامية حلال، آمنة للعائلة كلها. لا قمار ولا خمر ولا ربا ولا شيء غير محتشم، ولا إعلانات Google أو Facebook أو Instagram أبدًا. معظم الاختيارات خدماتنا، والمدفوعة منها مُعلَّمة برعاية. نحتفظ فقط بأعداد بسيطة لمرات ظهور كل بطاقة ولمسها، ولا نعرف من أنت أبدًا.</string>
     <string name="settings_picksRules" formatted="false">قواعدنا لاختيارات البركة</string>

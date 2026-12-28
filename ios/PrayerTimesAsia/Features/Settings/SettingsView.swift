@@ -1378,7 +1378,10 @@ private struct HelpPage: View {
                     Label(W("settings.faq"), systemImage: "questionmark.bubble")
                 }
             } footer: {
-                Text(W("phone.settings.quickGuide"))
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(W("phone.settings.quickGuide"))
+                    Text(W("settings.helpOffline"))
+                }
             }
         }
         .settingsPage(W("settings.help"))
