@@ -1,4 +1,4 @@
-// The Lock Screen card for the Masjidil Haram and Masjid Nabawi jamaah timeline. iPhone and iPad only.
+// The Lock Screen card for the Masjidil Haram, Masjid Nabawi and Masjid Quba jamaah timeline. iPhone and iPad only.
 #if !targetEnvironment(macCatalyst)
 import SwiftUI
 

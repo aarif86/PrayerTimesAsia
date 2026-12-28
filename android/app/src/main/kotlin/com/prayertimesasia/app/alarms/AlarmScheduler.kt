@@ -105,25 +105,29 @@ object AlarmScheduler {
                     j.second, r.formatted(j.at), j.where)
                 out += Alert("$key-jumuah", title, body, at, Kind.JUMUAH, silent = r.isSilent(at, Prayer.DHUHR))
             }
-            // Masjidil Haram and Masjid Nabawi: the first call before Subuh and "jamaah soon". Estimates, each has its own
-            // switch and works with the prayer alerts off, as on iPhone.
-            if (!quiet && com.prayertimesasia.core.HaramJamaah.site(place.coordinates) != null) {
+            // Masjidil Haram, Masjid Nabawi and Masjid Quba: the first call before Subuh (not known at Quba) and "jamaah soon".
+            // Estimates, each has its own switch and works with the prayer alerts off, as on iPhone.
+            val haram = com.prayertimesasia.core.HaramJamaah.site(place.coordinates)
+            val quba = haram == com.prayertimesasia.core.HaramJamaah.Site.QUBA
+            if (!quiet && haram != null) {
                 for (prayer in listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)) {
                     val azan = day.time(prayer)
                     val name = r.prayerName(prayer, azan)
                     val id = "$key-${prayer.raw}"
-                    if (prayer == Prayer.FAJR && p.haramFirstCallAlert) {
+                    if (prayer == Prayer.FAJR && !quba && p.haramFirstCallAlert) {
                         val at = azan.minusSeconds(50 * 60L)
                         out += Alert("$id-haramfirst", NotifyWords.line(r.appLang, "haram.alertFirstTitle"),
                             NotifyWords.line(r.appLang, "haram.alertFirstBody", "name" to name, "time" to r.formatted(azan)),
                             at, Kind.EARLY, silent = r.isSilent(at, prayer))
                     }
-                    val gap = com.prayertimesasia.core.HaramJamaah.gap(prayer)
+                    val gap = com.prayertimesasia.core.HaramJamaah.gap(prayer, haram, r.isRamadanDay(azan))
                     if (p.haramSoonAlert && gap != null && !(prayer == Prayer.DHUHR && r.isFriday(azan))) {
                         val at = azan.plusSeconds(maxOf(gap.low - 5, 2) * 60L)
-                        out += Alert("$id-haramsoon", NotifyWords.line(r.appLang, "haram.alertSoonTitle"),
-                            NotifyWords.line(r.appLang, "haram.alertSoonBody", "name" to name,
-                                "from" to r.formatted(azan.plusSeconds(gap.low * 60L)), "to" to r.formatted(azan.plusSeconds(gap.high * 60L))),
+                        val from = r.formatted(azan.plusSeconds(gap.low * 60L))
+                        val body = if (gap.single) NotifyWords.line(r.appLang, "haram.alertSoonOne", "name" to name, "time" to from)
+                            else NotifyWords.line(r.appLang, "haram.alertSoonBody", "name" to name,
+                                "from" to from, "to" to r.formatted(azan.plusSeconds(gap.high * 60L)))
+                        out += Alert("$id-haramsoon", NotifyWords.line(r.appLang, "haram.alertSoonTitle"), body,
                             at, Kind.EARLY, silent = r.isSilent(at, prayer))
                     }
                 }

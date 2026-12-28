@@ -2619,8 +2619,6 @@
     <string name="haram_nearBody" formatted="false">Hampir waktu yang biasa. Ambil tempat anda dan rapatkan saf.</string>
     <string name="haram_passed" formatted="false">Jemaah mungkin sudah bermula</string>
     <string name="haram_passedBody" formatted="false">Waktu yang biasa sudah berlalu. Lihat skrin atau dengar imam. Anda masih boleh menyertai solat.</string>
-    <string name="haram_fridayTitle" formatted="false">Khutbah bermula pada azan</string>
-    <string name="haram_fridayBody" formatted="false">Pada hari Jumaat tiada waktu menunggu iqamah. Solat mengikuti khutbah. Duduk awal, halaman masjid penuh jauh sebelum azan.</string>
     <string name="haram_azanAt" formatted="false">Azan {time}</string>
     <string name="haram_estimate" formatted="false">Anggaran daripada laporan, bukan waktu rasmi. Skrin di dalam masjid ialah isyarat yang sebenar.</string>
     <string name="haram_janazah" formatted="false">Solat jenazah sering diadakan selepas solat. Ia diumumkan dan tiada waktu tetap, jadi kekal di tempat anda.</string>
@@ -2680,7 +2678,7 @@
     <string name="haram_setFirstNote" formatted="false">Kira-kira 50 minit sebelum Subuh. Subuh sahaja.</string>
     <string name="haram_setSoon" formatted="false">Jemaah tidak lama lagi</string>
     <string name="haram_setSoonNote" formatted="false">Kira-kira 5 minit sebelum waktu biasa bermula.</string>
-    <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di kawasan Masjidil Haram dan Masjid Nabawi. Waktunya anggaran.</string>
+    <string name="haram_setFoot" formatted="false">Notifikasi ini hanya muncul di kawasan Masjidil Haram, Masjid Nabawi dan Masjid Quba. Waktunya anggaran.</string>
     <string name="haram_sahurTitle" formatted="false">Waktu sahur</string>
     <string name="haram_sahurEnds" formatted="false">Sahur tamat dalam {time}</string>
     <string name="haram_sahurBody" formatted="false">Imsak pada {imsak}. Azan {name} menyusul pada {azan}.</string>
@@ -2702,4 +2700,22 @@
     <string name="haram_lockErr" formatted="false">Kad Skrin Kunci tidak dapat bermula. {why}</string>
     <string name="janazah_group" formatted="false">Kumpulan</string>
     <string name="haram_hide" formatted="false">Sembunyikan kad ini</string>
+    <string name="haram_titleQuba" formatted="false">Jemaah Masjid Quba</string>
+    <string name="haram_oneBefore" formatted="false">Iqamah biasanya kira-kira {n} minit selepas azan.</string>
+    <string name="haram_oneLeft" formatted="false">Kira-kira {n} minit ke iqamah</string>
+    <string name="haram_oneWait" formatted="false">Iqamah biasanya kira-kira {n} minit selepas azan. Masa untuk berjalan ke saf anda.</string>
+    <string name="haram_oneAt" formatted="false">Kira-kira {time}</string>
+    <string name="haram_alertSoonOne" formatted="false">Iqamah {name} biasanya kira-kira {time}. Masa untuk berjalan ke saf anda.</string>
+    <string name="haram_lockIqamah" formatted="false">Iqamah dalam kira-kira</string>
+    <string name="haram_qubaNote" formatted="false">Ambil wuduk di tempat penginapan anda, kemudian datang dan solat di sini. Ganjarannya seperti umrah.</string>
+    <string name="haram_qubaSource" formatted="false">Ibnu Majah 1412, dinilai hasan</string>
+    <string name="haram_estimateQuba" formatted="false">Anggaran, bukan waktu rasmi masjid ini. Ikut azan dan iqamah yang anda dengar.</string>
+    <string name="haram_fridayBefore" formatted="false">Khutbah bermula sebaik selepas azan. Duduk awal, halaman masjid penuh jauh sebelumnya.</string>
+    <string name="haram_fridayAzan" formatted="false">Azan sekarang</string>
+    <string name="haram_fridayAzanBody" formatted="false">Anda sepatutnya mendengar azan sekarang. Khutbah bermula sebaik selepasnya.</string>
+    <string name="haram_fridayKhutbah" formatted="false">Waktu khutbah</string>
+    <string name="haram_fridayKhutbahBody" formatted="false">Khutbah sepatutnya sedang berlangsung. Dengar dengan senyap. Solat {name} menyusul sebaik selepasnya.</string>
+    <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
+    <string name="haram_nodeAfterAzan" formatted="false">Selepas azan</string>
+    <string name="haram_nodeAfterKhutbah" formatted="false">Selepas khutbah</string>
 </resources>

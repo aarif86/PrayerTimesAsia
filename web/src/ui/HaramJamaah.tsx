@@ -1,13 +1,13 @@
 import { useState } from 'preact/hooks'
 import { tr, type AppWordKey } from '../core/appWords'
 import { janazahLines, type JanazahGender } from '../core/janazahText'
-import { AFTER_GRACE, haramGap, haramLead, haramPhase, haramSite, IMSAK_BEFORE, minutesLeft, TARAWEEH_STAY } from '../core/haramJamaah'
+import { AFTER_GRACE, haramFridayLine, haramGap, haramLine, haramPhase, haramPosition, haramSite, IMSAK_BEFORE, minutesLeft, type HaramLine, type HaramSite, type HaramStep } from '../core/haramJamaah'
 import { prayerName } from '../core/prayer'
 import { store } from '../services/store'
 import { short } from './common'
 
 /**
- * "Catch the jamaah": shown only while the place is the Masjidil Haram or Masjid Nabawi area.
+ * "Catch the jamaah": shown only while the place is the Masjidil Haram, Masjid Nabawi or Masjid Quba area.
  * Says how long until the usual start of jamaah after the azan. Estimates only. Muted gold on
  * deep indigo, never orange, never a dark filled button. Same card as ios HaramJamaahCard.swift.
  */
@@ -17,8 +17,30 @@ function isFridayAt(now: number, tz: string): boolean {
   return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(now) === 'Fri'
 }
 
+const QUBA_CLIP = 'url(#quba-clip)'
+/** Masjid Quba: the white ribbed dome, white minarets and stepped wall. A plain mark, checked against photos. */
+function QubaMark() {
+  return (
+    <svg class="haram-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+      <clipPath id="quba-clip"><circle cx="20" cy="20" r="18.4" /></clipPath>
+      <circle cx="20" cy="20" r="19" fill="#7F9CC4" stroke="#E2B65A" stroke-opacity="0.9" />
+      <g clip-path={QUBA_CLIP}>
+        <path fill="#fff" d="M6.4 31V14.6h-.5v-1.1h.7v-2.3L8 8l1.4 3.2v2.3h.7v1.1h-.5V31zM33.6 31V14.6h.5v-1.1h-.7v-2.3L32 8l-1.4 3.2v2.3h-.7v1.1h.5V31z" />
+        <path fill="#E9EFF8" d="M10.9 25a3.6 3.8 0 0 1 7.2 0zM21.9 25a3.6 3.8 0 0 1 7.2 0z" />
+        <path fill="#fff" d="M12.9 24.6c-.6-4.9 2.6-8.3 7.1-9.4 4.5 1.1 7.7 4.5 7.1 9.4z" />
+        <path fill="none" stroke="#B9C7DC" stroke-width="0.7" d="M20 15.6V24.5M19.3 15.9c-2.1 2-3 5-2.9 8.6M20.7 15.9c2.1 2 3 5 2.9 8.6" />
+        <rect x="19.5" y="11.6" width="1" height="4" rx="0.5" fill="#E2B65A" />
+        <path fill="#F7F3E8" d="M4 34V25.4h1.6v-1h1.6v1h1.6v-1h1.6v1H12v-1h1.6v1h1.6v-1h1.6v1h1.6v-1H20v1h1.6v-1h1.6v1h1.6v-1h1.6v1H28v-1h1.6v1h1.6v-1h1.6v1h1.6v-1H36V34z" />
+        <rect x="0" y="33.8" width="40" height="7" fill="#DCCBA0" />
+        <path fill="#8A7A55" d="M18 34v-3.6a2 2 0 0 1 4 0V34zM11.8 34v-2.4a1.3 1.3 0 0 1 2.6 0V34zM25.6 34v-2.4a1.3 1.3 0 0 1 2.6 0V34z" />
+      </g>
+    </svg>
+  )
+}
+
 /** The Ka'bah (same mark as the Qibla compass) for Makkah, the green dome for Madinah, in a gold ringed badge. */
-function HaramMark({ site }: { site: 'makkah' | 'madinah' }) {
+function HaramMark({ site }: { site: HaramSite }) {
+  if (site === 'quba') return <QubaMark />
   return (
     <svg class="haram-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
       <circle cx="20" cy="20" r="19" fill="rgba(226,182,90,0.18)" stroke="#E2B65A" stroke-opacity="0.8" />
@@ -39,36 +61,29 @@ function HaramMark({ site }: { site: 'makkah' | 'madinah' }) {
   )
 }
 
-
-/** One look, four parts: tahajjud (before Subuh) or the lead up, azan, jamaah window, Janazah. Equal quarters, one glowing dot.
- * Ramadan Subuh starts with Sahur. Ramadan Isyak runs Azan, Jamaah, Janazah, then Taraweeh. */
-function HaramTimeline({ prayer, azan, now, firstCall, ramadan, clock }: { prayer: Parameters<typeof haramGap>[0]; azan: number; now: number; firstCall: boolean; ramadan: boolean; clock: (ms: number) => string }) {
-  const g = haramGap(prayer)!
-  const earliest = azan + g.low * 60_000
-  const latest = azan + g.high * 60_000
-  const taraweeh = ramadan && prayer === 'isha'
-  const start = azan - haramLead(prayer)
-  const marks = taraweeh ? [azan, earliest, latest, latest + AFTER_GRACE, latest + TARAWEEH_STAY] : [start, azan, earliest, latest, latest + AFTER_GRACE]
-  const nodes: Array<[string, string]> = taraweeh
-    ? [[tr('haram.nodeAzanName'), clock(azan)], [tr('haram.nodeJamaahName'), tr('haram.nodeRange', { from: clock(earliest), to: clock(latest) })], [tr('haram.nodeJanazah'), tr('haram.nodeJanazahNote')], [tr('haram.nodeTaraweeh'), tr('haram.nodeAfterJanazah')]]
-    : [[ramadan && prayer === 'fajr' ? tr('haram.nodeSahur') : firstCall ? tr('haram.nodeTahajjud') : tr('haram.nodeReady'), clock(start)], [tr('haram.nodeAzanName'), clock(azan)], [tr('haram.nodeJamaahName'), tr('haram.nodeRange', { from: clock(earliest), to: clock(latest) })], [tr('haram.nodeJanazah'), tr('haram.nodeJanazahNote')]]
-  let seg = 3
-  for (let i = 0; i < 4; i++) if (now < marks[i + 1]) { seg = i; break }
-  const frac = Math.min(Math.max((now - marks[seg]) / (marks[seg + 1] - marks[seg]), 0), 1)
-  const pos = (seg + frac) * 25
+/** One look in every state: equal parts, one glowing dot. The parts come from core/haramJamaah.ts. */
+function HaramTimeline({ line, now, node }: { line: HaramLine; now: number; node: (step: HaramStep, i: number) => [string, string] }) {
+  const n = line.steps.length
+  const { seg, pos } = haramPosition(line, now)
+  const at = (x: number) => `${x * 100}%`
   return (
     <div class="haram-tl" aria-hidden="true">
       <div class="haram-rail">
-        <span class="tail" />
-        <span class="fill" style={{ width: `calc(${Math.max(pos, 1)}% - 7px)` }} />
-        {[0, 1, 2, 3].map((i) => <span class={`dot${i < seg ? ' past' : ''}`} style={{ left: `${i * 25}%` }} />)}
-        <span class="now" style={{ left: `${Math.max(pos, 1)}%` }} />
+        {line.steps[n - 1] === 'iqamah' ? null : <span class="tail" style={{ left: at((n - 1) / n) }} />}
+        <span class="fill" style={{ width: `calc(${at(Math.max(pos, 0.01))} - 7px)` }} />
+        {line.steps.map((_, i) => <span class={`dot${i < seg ? ' past' : ''}`} style={{ left: at(i / n) }} />)}
+        <span class="now" style={{ left: at(Math.max(pos, 0.01)) }} />
       </div>
-      <div class="haram-nodes">
-        {nodes.map(([n, sub], i) => <span class={seg === i ? 'on' : ''}><b>{n}</b><small>{sub}</small></span>)}
+      <div class="haram-nodes" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+        {line.steps.map((step, i) => { const [title, sub] = node(step, i); return <span class={seg === i ? 'on' : ''}><b>{title}</b><small>{sub}</small></span> })}
       </div>
     </div>
   )
+}
+
+/** Masjid Quba: the reward of praying there, in place of the Janazah line. */
+function QubaNote() {
+  return <p class="haram-janazah">{tr('haram.qubaNote')}<small class="haram-source">{tr('haram.qubaSource')}</small></p>
 }
 
 /** The Janazah line, with a button that opens the short steps. Show more gives Arabic, rumi and meaning. */
@@ -166,67 +181,98 @@ export function HaramJamaahCard({ now }: { now: number }) {
   const day = store.day(now)
   if (!day) return null
   const ramadan = store.isRamadanDay(now)
-  const phase = haramPhase(now, day.times, isFridayAt(now, store.timeZone), ramadan)
+  const phase = haramPhase(now, day.times, site, isFridayAt(now, store.timeZone), ramadan)
   if (!phase) return null
   const clock = (ms: number) => store.formatted(ms)
   const name = (p: Parameters<typeof prayerName>[0], friday = false) => prayerName(p, store.naming, friday)
 
+  const quba = site === 'quba'
+  const extra = quba ? <QubaNote /> : <JanazahLine />
+  /** The same line for every daily prayer. */
+  const timeline = (prayer: Parameters<typeof prayerName>[0], azan: number) => {
+    const line = haramLine(prayer, azan, site, ramadan)
+    const node = (step: HaramStep, i: number): [string, string] => {
+      switch (step) {
+        case 'lead': return [tr(prayer !== 'fajr' ? 'haram.nodeReady' : ramadan ? 'haram.nodeSahur' : quba ? 'haram.nodeReady' : 'haram.nodeTahajjud'), clock(line.marks[i])]
+        case 'azan': return [tr('haram.nodeAzanName'), clock(line.marks[i])]
+        case 'iqamah': return [tr('haram.nodeJamaahName'), quba ? tr('haram.oneAt', { time: clock(line.marks[i]) }) : tr('haram.nodeRange', { from: clock(line.marks[i]), to: clock(line.marks[i + 1]) })]
+        case 'taraweeh': return [tr('haram.nodeTaraweeh'), quba ? '' : tr('haram.nodeAfterJanazah')]
+        default: return [tr('haram.nodeJanazah'), tr('haram.nodeJanazahNote')]
+      }
+    }
+    return <HaramTimeline line={line} now={now} node={node} />
+  }
+
   let body
   if (phase.kind === 'before') {
-    const g = haramGap(phase.prayer)
+    const g = haramGap(phase.prayer, site, ramadan)!
     const imsak = phase.azan - IMSAK_BEFORE
     const sahur = ramadan && phase.prayer === 'fajr' && now < imsak
     body = (
       <>
         {sahur ? <div class="haram-kicker">{tr('haram.sahurTitle')}</div> : phase.firstCall && !ramadan ? <div class="haram-kicker">{tr('haram.tahajjud')}</div> : null}
         <div class="haram-big">{sahur ? tr('haram.sahurEnds', { time: short(imsak - now) }) : tr('haram.azanIn', { name: name(phase.prayer), time: short(phase.azan - now) })}</div>
-        <p class="haram-sub">{sahur ? tr('haram.sahurBody', { imsak: clock(imsak), name: name(phase.prayer), azan: clock(phase.azan) }) : phase.firstCall && !ramadan ? tr('haram.tahajjudBody') : tr('haram.beforeBody', { low: g?.low ?? 0, high: g?.high ?? 0 })}</p>
-        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.firstCall} ramadan={ramadan} clock={clock} />
-        <JanazahLine />
+        <p class="haram-sub">{sahur ? tr('haram.sahurBody', { imsak: clock(imsak), name: name(phase.prayer), azan: clock(phase.azan) }) : phase.firstCall && !ramadan ? tr('haram.tahajjudBody') : quba ? tr('haram.oneBefore', { n: g.low }) : tr('haram.beforeBody', { low: g.low, high: g.high })}</p>
+        {timeline(phase.prayer, phase.azan)}
+        {extra}
       </>
     )
   } else if (phase.kind === 'waiting') {
-    const g = haramGap(phase.prayer)!
+    const g = haramGap(phase.prayer, site, ramadan)!
     const highLeft = minutesLeft(phase.latest, now)
     const lowLeft = minutesLeft(phase.earliest, now)
     body = (
       <>
-        <div class="haram-big">{now >= phase.earliest || phase.nearly ? tr('haram.upTo', { to: highLeft }) : tr('haram.minLeft', { from: lowLeft, to: highLeft })}</div>
-        <p class="haram-sub">{phase.nearly ? tr('haram.nearBody') : tr('haram.waitBody', { low: g.low, high: g.high })}</p>
-        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} ramadan={ramadan} clock={clock} />
-        <JanazahLine />
+        <div class="haram-big">{quba ? tr('haram.oneLeft', { n: highLeft }) : now >= phase.earliest || phase.nearly ? tr('haram.upTo', { to: highLeft }) : tr('haram.minLeft', { from: lowLeft, to: highLeft })}</div>
+        <p class="haram-sub">{phase.nearly ? tr('haram.nearBody') : quba ? tr('haram.oneWait', { n: g.low }) : tr('haram.waitBody', { low: g.low, high: g.high })}</p>
+        {timeline(phase.prayer, phase.azan)}
+        {extra}
       </>
     )
   } else if (phase.kind === 'passed') {
     const tara = ramadan && phase.prayer === 'isha'
-    const janazahTime = tara && now <= phase.latest + AFTER_GRACE
+    const early = now <= phase.latest + AFTER_GRACE
+    const [title, text] = !tara || (quba && early) ? [tr('haram.passed'), tr('haram.passedBody')]
+      : early ? [tr('haram.janazahThenTaraweeh'), tr('haram.janazahThenTaraweehBody')] : [tr('haram.taraweehNow'), tr('haram.taraweehBody')]
     body = (
       <>
-        <div class="haram-big">{tara ? (janazahTime ? tr('haram.janazahThenTaraweeh') : tr('haram.taraweehNow')) : tr('haram.passed')}</div>
-        <p class="haram-sub">{tara ? (janazahTime ? tr('haram.janazahThenTaraweehBody') : tr('haram.taraweehBody')) : tr('haram.passedBody')}</p>
-        <HaramTimeline prayer={phase.prayer} azan={phase.azan} now={now} firstCall={phase.prayer === 'fajr'} ramadan={ramadan} clock={clock} />
-        <JanazahLine />
+        <div class="haram-big">{title}</div>
+        <p class="haram-sub">{text}</p>
+        {timeline(phase.prayer, phase.azan)}
+        {extra}
       </>
     )
   } else {
+    const friday = name('dhuhr', true)
+    const line = haramFridayLine(phase.azan, site)
+    const node = (step: HaramStep): [string, string] => {
+      switch (step) {
+        case 'azan': return [tr('haram.nodeAzanName'), clock(phase.azan)]
+        case 'khutbah': return [tr('haram.nodeKhutbah'), tr('haram.nodeAfterAzan')]
+        case 'jumaat': return [friday, tr('haram.nodeAfterKhutbah')]
+        default: return [tr('haram.nodeJanazah'), tr('haram.nodeJanazahNote')]
+      }
+    }
     body = (
       <>
-        <div class="haram-big">{phase.started ? tr('haram.fridayTitle') : tr('haram.azanIn', { name: name('dhuhr', true), time: short(phase.azan - now) })}</div>
-        <p class="haram-sub">{tr('haram.fridayBody')}</p>
-        <JanazahLine />
+        <div class="haram-big">{phase.part === 'before' ? tr('haram.azanIn', { name: friday, time: short(phase.azan - now) }) : phase.part === 'azan' ? tr('haram.fridayAzan') : tr('haram.fridayKhutbah')}</div>
+        <p class="haram-sub">{phase.part === 'before' ? tr('haram.fridayBefore') : phase.part === 'azan' ? tr('haram.fridayAzanBody') : tr('haram.fridayKhutbahBody', { name: friday })}</p>
+        <HaramTimeline line={line} now={now} node={node} />
+        {extra}
       </>
     )
   }
 
-  const title = tr(`haram.title${site === 'makkah' ? 'Makkah' : 'Madinah'}`)
+  const fine = tr(quba ? 'haram.estimateQuba' : 'haram.estimate')
+  const title = tr(site === 'makkah' ? 'haram.titleMakkah' : quba ? 'haram.titleQuba' : 'haram.titleMadinah')
   return (
     <section class="haram-card" aria-label={title}>
       <div class="haram-head"><HaramMark site={site} /><span>{title}</span><em class="haram-tag">{tr('haram.tag')}</em>
         <button type="button" class="haram-x" aria-label={tr('haram.hide')} onClick={() => { try { localStorage.setItem(HIDE_KEY, new Date(now).toDateString()) } catch { /* private mode */ } setHidden(true) }}>×</button>
       </div>
       {body}
-      {ramadan && store.hijriOf(now).day >= 21 && phase.kind !== 'before' && phase.kind !== 'friday' && phase.prayer === 'isha' ? <p class="haram-janazah">{tr('haram.qiyam')}</p> : null}
-      <p class="haram-fine">{tr('haram.estimate')}</p>
+      {!quba && ramadan && store.hijriOf(now).day >= 21 && phase.kind !== 'before' && phase.kind !== 'friday' && phase.prayer === 'isha' ? <p class="haram-janazah">{tr('haram.qiyam')}</p> : null}
+      <p class="haram-fine">{fine}</p>
     </section>
   )
 }

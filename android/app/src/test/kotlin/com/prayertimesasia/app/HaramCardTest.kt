@@ -42,7 +42,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.Locale
 
-/** The jamaah card for Masjidil Haram and Masjid Nabawi: pictures of each state, the X button and the two alerts. */
+/** The jamaah card for Masjidil Haram, Masjid Nabawi and Masjid Quba: pictures of each state, the X button and the two alerts. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xxhdpi")
@@ -52,6 +52,8 @@ class HaramCardTest {
 
     /** Saturday 19 December 2026 in Makkah. */
     private fun at(h: Int, m: Int): Instant = ZonedDateTime.of(2026, 12, 19, h, m, 0, 0, ZoneId.of("Asia/Riyadh")).toInstant()
+    /** Friday 25 December 2026. */
+    private fun friday(h: Int, m: Int): Instant = ZonedDateTime.of(2026, 12, 25, h, m, 0, 0, ZoneId.of("Asia/Riyadh")).toInstant()
     private fun demo(now: Instant, a: Appearance, style: TodayStyle = TodayStyle.CENTRE) =
         DemoConfig(variant = "makkah", style = style, appearance = a, now = now)
 
@@ -64,6 +66,8 @@ class HaramCardTest {
 
     private val madinah = Place(id = "demo-madinah", name = "Madinah", countryCode = "SA", countryName = "Saudi Arabia",
         timeZoneId = "Asia/Riyadh", coordinates = Coordinates(24.46727, 39.61098))
+
+    private val quba = madinah.copy(id = "demo-quba", coordinates = Coordinates(24.4392, 39.6172))
 
     private fun shoot(name: String, d: DemoConfig, place: Place? = null, title: String = "Masjidil Haram Jamaah") {
         val s = state(d)
@@ -99,6 +103,25 @@ class HaramCardTest {
     @Test fun waiting_gold() = shoot("waiting-gold-dark", demo(at(5, 36), Appearance.DARK, TodayStyle.GOLD))
     @Test fun madinah_light() = shoot("madinah-light", demo(at(17, 42), Appearance.LIGHT), madinah, "Masjid Nabawi Jamaah")
     @Test fun madinah_dark() = shoot("madinah-dark", demo(at(17, 42), Appearance.DARK), madinah, "Masjid Nabawi Jamaah")
+    @Test fun quba_before_dark() = shoot("quba-before-dark", demo(friday(17, 29), Appearance.DARK), quba, "Masjid Quba Jamaah")
+    @Test fun quba_waiting_dark() = shoot("quba-waiting-dark", demo(friday(17, 44), Appearance.DARK), quba, "Masjid Quba Jamaah")
+    @Test fun quba_waiting_light() = shoot("quba-waiting-light", demo(friday(17, 44), Appearance.LIGHT), quba, "Masjid Quba Jamaah")
+    @Test fun friday_before_light() = shoot("friday-before-light", demo(friday(12, 10), Appearance.LIGHT), madinah, "Masjid Nabawi Jamaah")
+    @Test fun friday_azan_dark() = shoot("friday-azan-dark", demo(friday(12, 23), Appearance.DARK), madinah, "Masjid Nabawi Jamaah")
+    @Test fun friday_khutbah_light() = shoot("friday-khutbah-light", demo(friday(12, 35), Appearance.LIGHT), madinah, "Masjid Nabawi Jamaah")
+    @Test fun friday_quba_dark() = shoot("friday-quba-dark", demo(friday(12, 35), Appearance.DARK), quba, "Masjid Quba Jamaah")
+
+    @Test fun qubaHasNoJanazah() {
+        val s = state(demo(friday(17, 44), Appearance.DARK))
+        s.update { it.copy(manualPlace = quba) }
+        compose.setContent { PrayerTimesRoot(s) }
+        compose.waitForIdle()
+        compose.onNodeWithText("Masjid Quba Jamaah").assertExists()
+        compose.onNodeWithText("The reward is like an Umrah", substring = true).assertExists()
+        compose.onNodeWithText("Janazah", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("How to pray Janazah").assertDoesNotExist()
+    }
+
     @Test fun guide_short_light() = guide("guide-short-light", Appearance.LIGHT, false)
     @Test fun guide_full_dark() = guide("guide-full-dark", Appearance.DARK, true)
     @Test fun guide_full_light() = guide("guide-full-light", Appearance.LIGHT, true)
@@ -156,5 +179,17 @@ class HaramCardTest {
         assertTrue(plan(prefs.copy(notificationsEnabled = false)).any { it.id.endsWith("-haramsoon") })
         assertTrue(plan(prefs.copy(haramFirstCallAlert = false, haramSoonAlert = false)).none { "-haram" in it.id })
         assertTrue(plan(prefs.copy(manualPlace = DemoConfig().pasirRis)).none { "-haram" in it.id })
+    }
+
+    @Test fun qubaAlertsHaveNoFirstCallAndOneTime() {
+        val now = at(3, 0)
+        val prefs = demo(now, Appearance.DARK).preferences().copy(manualPlace = quba)
+        val r = Resolver(prefs, locale = Locale("en", "SG"))
+        val plan = AlarmScheduler.plan(r, now)
+        assertTrue(plan.none { it.id.endsWith("-haramfirst") })
+        val soon = plan.first { it.id.endsWith("-haramsoon") }
+        val fajr = r.day(now)!!.time(Prayer.FAJR)
+        assertEquals(fajr.plusSeconds(20 * 60), soon.at)
+        assertTrue(soon.body.contains("iqamah is usually about ${r.formatted(fajr.plusSeconds(25 * 60))}"))
     }
 }

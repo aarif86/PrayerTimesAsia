@@ -145,7 +145,7 @@ enum LiveCountdown {
         let now = Date.now
         let ramadan = model.isRamadanDay(now)
         guard let site = HaramJamaah.site(at: place.coordinates), let day = model.day(containing: now),
-              let phase = HaramJamaah.phase(now: now, times: day.times, isFriday: model.isFriday(now), ramadan: ramadan) else { return nil }
+              let phase = HaramJamaah.phase(now: now, times: day.times, site: site, isFriday: model.isFriday(now), ramadan: ramadan) else { return nil }
         let prayer: Prayer, azan: Date
         var label = "", kicker: String? = nil, countTo: Date? = nil
         switch phase {
@@ -161,39 +161,23 @@ enum LiveCountdown {
             }
         case .waiting(let p, let a, let earliest, let latest, _):
             prayer = p; azan = a
-            if now < earliest { label = W("haram.lockJamaahFrom"); countTo = earliest } else { label = W("haram.lockJamaahBy"); countTo = latest }
+            if site == .quba { label = W("haram.lockIqamah"); countTo = latest }
+            else if now < earliest { label = W("haram.lockJamaahFrom"); countTo = earliest } else { label = W("haram.lockJamaahBy"); countTo = latest }
         case .passed(let p, let a, let latest):
             prayer = p; azan = a
-            let tara = ramadan && p == .isha
-            label = tara ? (now <= latest.addingTimeInterval(HaramJamaah.afterGrace) ? W("haram.janazahThenTaraweeh") : W("haram.taraweehNow")) : W("haram.passed")
+            label = W(HaramJamaah.passedKeys(p, latest: latest, now: now, at: site, ramadan: ramadan).title)
         }
-        let g = HaramJamaah.gap(prayer) ?? HaramJamaah.Gap(low: 14, high: 20)
-        let earliest = azan.addingTimeInterval(Double(g.low) * 60)
-        let latest = azan.addingTimeInterval(Double(g.high) * 60)
-        let tara = ramadan && prayer == .isha
-        let start = azan.addingTimeInterval(-HaramJamaah.lead(prayer))
-        let marks = tara ? [azan, earliest, latest, latest.addingTimeInterval(HaramJamaah.afterGrace), latest.addingTimeInterval(HaramJamaah.taraweehStay)]
-                         : [start, azan, earliest, latest, latest.addingTimeInterval(HaramJamaah.afterGrace)]
-        var seg = 3
-        for i in 0..<4 where now < marks[i + 1] { seg = i; break }
-        let range = W("haram.nodeRange", ["from": model.formatted(earliest), "to": model.formatted(latest)])
-        let names: [String]
-        let subs: [String]
-        if tara {
-            names = [W("haram.nodeAzanName"), W("haram.nodeJamaahName"), W("haram.nodeJanazah"), W("haram.nodeTaraweeh")]
-            subs = [model.formatted(azan), range, W("haram.nodeJanazahNote"), W("haram.nodeAfterJanazah")]
-        } else {
-            names = [ramadan && prayer == .fajr ? W("haram.nodeSahur") : (prayer == .fajr ? W("haram.nodeTahajjud") : W("haram.nodeReady")),
-                     W("haram.nodeAzanName"), W("haram.nodeJamaahName"), W("haram.nodeJanazah")]
-            subs = [model.formatted(start), model.formatted(azan), range, W("haram.nodeJanazahNote")]
-        }
+        let line = HaramJamaah.line(prayer, azan: azan, at: site, ramadan: ramadan)
+        let labels = line.labels(prayer, at: site, ramadan: ramadan, friday: "", clock: { model.formatted($0) })
+        let start = line.marks[0], end = line.marks[line.steps.count]
         let card = PrayerActivityAttributes.HaramCard(
-            title: W(site == .makkah ? "haram.titleMakkah" : "haram.titleMadinah"), tag: W("haram.tag"),
-            kicker: kicker, label: label, countTo: countTo, start: marks[0], end: marks[4], seg: seg, names: names, subs: subs)
+            title: W(site.titleKey), tag: W("haram.tag"),
+            kicker: kicker, label: label, countTo: countTo, start: start, end: end, seg: line.position(now).seg,
+            names: labels.map { $0.name }, subs: labels.map { $0.note })
         let state = PrayerActivityAttributes.ContentState(
             prayerName: prayer.name(model.naming), symbol: prayer.symbol, time: azan, timeText: model.formatted(azan),
-            endsAt: marks[4], snapshot: nil, updated: nil, haram: card)
-        return (state, marks[4])
+            endsAt: end, snapshot: nil, updated: nil, haram: card)
+        return (state, end)
     }
 
     static func end(_ activities: [Activity<PrayerActivityAttributes>]) {

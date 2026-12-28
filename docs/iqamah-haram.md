@@ -67,3 +67,16 @@ Reading 23 Dec 2026, Madinah (Masjid Nabawi), Maghrib: azan 5:40 pm, iqamah 5:46
 Reading 24 Dec 2026, Madinah (Masjid Nabawi), Subuh: azan 5:39 am, iqamah about 5:53 to 5:54 am (gap about 14 to 15 min). Subuh range now 14 to 20.
 
 Reading 24 Dec 2026, Madinah (Masjid Nabawi), Asar: azan 3:20 pm, iqamah about 3:34 pm from owner screenshots taken 3:34 to 3:35 pm (gap about 14 min). Asar range now 8 to 15.
+
+## Masjid Quba (added 25 Dec 2026)
+- Own card within 1 km of 24.43917, 39.61722, checked before the 4 km Masjid Nabawi circle (Quba is about 3.2 km from it).
+- No Janazah part, line or guide. Owner, 25 Dec 2026: no Janazah prayer at Quba, it is mostly taken to Masjid Nabawi.
+- One usual time for each prayer, not a range. It is the Saudi ministry wait for all mosques: Subuh 25, Maghrib 10, others 20 minutes (Saudi Gazette, 20 Jun 2021, article 607982). Ramadan Subuh and Isyak 10 minutes (Saudi Gazette, article 631009). Still called an estimate.
+- Reading 25 Dec 2026, Maghrib: azan 5:41 pm, iqamah about 5:51 pm (gap about 10 min, owner's screenshot). It fits the rule. No reading yet for the other four.
+- No first call before Subuh is known at Quba, so no tahajjud state and no first call alert there. The card starts 20 minutes before every azan.
+- The box says the reward of making wudu and then praying at Quba is like an Umrah: Ibn Majah 1412, graded hasan (also Tirmidhi 324).
+
+## Friday (changed 25 Dec 2026)
+- Owner: at the azan the card should say you should hear the azan, with the khutbah right after it.
+- Three states: before the azan, the azan (first 5 minutes), then khutbah time until 45 minutes after the azan.
+- The line runs Azan, Khutbah, Jumaat, Janazah (no Janazah at Quba). No reliable khutbah length was found, so no time is shown for it and the line never moves past the khutbah.

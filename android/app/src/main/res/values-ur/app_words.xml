@@ -2619,8 +2619,6 @@
     <string name="haram_nearBody" formatted="false">It is nearly the usual time. Take your place and close the gaps in the row.</string>
     <string name="haram_passed" formatted="false">Jamaah may have started</string>
     <string name="haram_passedBody" formatted="false">The usual time has passed. Check the screens or listen for the imam. You can still join the prayer.</string>
-    <string name="haram_fridayTitle" formatted="false">Khutbah starts at the azan</string>
-    <string name="haram_fridayBody" formatted="false">There is no wait for iqamah on Friday. The prayer follows the khutbah. Sit early, the courtyards fill up well before the azan.</string>
     <string name="haram_azanAt" formatted="false">Azan {time}</string>
     <string name="haram_estimate" formatted="false">An estimate from reports, not an official time. The screens inside the mosque are the real signal.</string>
     <string name="haram_janazah" formatted="false">A Janazah prayer often follows the prayer. It is announced and has no fixed time, so stay in your place.</string>
@@ -2680,7 +2678,7 @@
     <string name="haram_setFirstNote" formatted="false">About 50 minutes before Subuh. Subuh only.</string>
     <string name="haram_setSoon" formatted="false">Jamaah soon</string>
     <string name="haram_setSoonNote" formatted="false">About 5 minutes before the usual start.</string>
-    <string name="haram_setFoot" formatted="false">These alerts only appear in the Masjidil Haram and Masjid Nabawi areas. The times are estimates.</string>
+    <string name="haram_setFoot" formatted="false">These alerts only appear in the Masjidil Haram, Masjid Nabawi and Masjid Quba areas. The times are estimates.</string>
     <string name="haram_sahurTitle" formatted="false">Sahur time</string>
     <string name="haram_sahurEnds" formatted="false">Sahur ends in {time}</string>
     <string name="haram_sahurBody" formatted="false">Imsak is at {imsak}. {name} azan follows at {azan}.</string>
@@ -2702,4 +2700,22 @@
     <string name="haram_lockErr" formatted="false">The Lock Screen card could not start. {why}</string>
     <string name="janazah_group" formatted="false">Group</string>
     <string name="haram_hide" formatted="false">Hide this card</string>
+    <string name="haram_titleQuba" formatted="false">Masjid Quba Jamaah</string>
+    <string name="haram_oneBefore" formatted="false">Iqamah is usually about {n} minutes after the azan.</string>
+    <string name="haram_oneLeft" formatted="false">About {n} min to iqamah</string>
+    <string name="haram_oneWait" formatted="false">Iqamah is usually about {n} minutes after the azan. Time to walk to your row.</string>
+    <string name="haram_oneAt" formatted="false">About {time}</string>
+    <string name="haram_alertSoonOne" formatted="false">{name} iqamah is usually about {time}. Time to walk to your row.</string>
+    <string name="haram_lockIqamah" formatted="false">Iqamah in about</string>
+    <string name="haram_qubaNote" formatted="false">Make wudu where you stay, then come and pray here. The reward is like an Umrah.</string>
+    <string name="haram_qubaSource" formatted="false">Ibn Majah 1412, graded hasan</string>
+    <string name="haram_estimateQuba" formatted="false">An estimate, not an official time for this masjid. Follow the azan and iqamah you hear.</string>
+    <string name="haram_fridayBefore" formatted="false">The khutbah starts right after the azan. Sit early, the courtyards fill up well before.</string>
+    <string name="haram_fridayAzan" formatted="false">Azan now</string>
+    <string name="haram_fridayAzanBody" formatted="false">You should hear the azan now. The khutbah starts right after it.</string>
+    <string name="haram_fridayKhutbah" formatted="false">Khutbah time</string>
+    <string name="haram_fridayKhutbahBody" formatted="false">The khutbah should be on now. Listen quietly. The {name} prayer follows right after it.</string>
+    <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
+    <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
+    <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
 </resources>
