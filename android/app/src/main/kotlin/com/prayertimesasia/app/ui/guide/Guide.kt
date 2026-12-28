@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,7 +71,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -152,14 +157,16 @@ private fun GuideContent(state: AppState, finish: () -> Unit) {
                         val on = l == lang
                         Text(label, fontFamily = Rounded, fontWeight = FontWeight.Bold, fontSize = 13.sp,
                             color = if (on) Navy else Color.White.copy(alpha = 0.7f),
-                            modifier = Modifier.clip(CircleShape).background(if (on) Color.White.copy(alpha = 0.92f) else Color.Transparent)
+                            modifier = Modifier.minimumInteractiveComponentSize().semantics { role = Role.Button; selected = on }
+                                .clip(CircleShape).background(if (on) Color.White.copy(alpha = 0.92f) else Color.Transparent)
                                 .clickable { lang = l }.padding(horizontal = 11.dp, vertical = 6.dp))
                     }
                 }
                 Spacer(Modifier.weight(1f))
                 if (!last) {
                     Text(t("skip"), fontFamily = Rounded, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White.copy(alpha = 0.8f),
-                        modifier = Modifier.clip(CircleShape).clickable(onClick = finish).padding(horizontal = 12.dp, vertical = 8.dp))
+                        modifier = Modifier.minimumInteractiveComponentSize().semantics { role = Role.Button }
+                            .clip(CircleShape).clickable(onClick = finish).padding(horizontal = 12.dp, vertical = 8.dp))
                 }
             }
 
@@ -206,7 +213,7 @@ private fun Progress(count: Int, page: Int, last: Boolean, lang: RamadanContent.
     val label = GuideWords.word(lang, "of", mapOf("n" to "$shown", "t" to "$count"))
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 8.dp).alpha(if (last) 0f else 1f)
-            .semantics { contentDescription = label },
+            .then(if (last) Modifier.clearAndSetSemantics { } else Modifier.semantics { contentDescription = label }),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -274,6 +281,9 @@ private fun PhoneDemo(id: String, lang: RamadanContent.Lang, on: Boolean, modifi
     var press by remember { mutableStateOf(false) }
     val s = steps[k]
     val context = LocalContext.current
+    // Animations turned off in the phone's developer or accessibility settings: slow the demo down and keep the glow still, as on iPhone and web.
+    val reduce = remember { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
+    val slow = if (reduce) 1.8 else 1.0
     val pictures = remember(id) {
         steps.map { context.resources.getIdentifier("guide_step_${it.shot.lowercase()}", "drawable", context.packageName) }
     }
@@ -283,9 +293,9 @@ private fun PhoneDemo(id: String, lang: RamadanContent.Lang, on: Boolean, modifi
         if (!on) return@LaunchedEffect
         press = false
         if (s.tap) {
-            delay(1250); press = true
-            delay(1050)
-        } else delay(2700)
+            delay((1250 * slow).toLong()); press = true
+            delay((1050 * slow).toLong())
+        } else delay((2700 * slow).toLong())
         k = (k + 1) % steps.size
     }
 
@@ -304,7 +314,7 @@ private fun PhoneDemo(id: String, lang: RamadanContent.Lang, on: Boolean, modifi
                         Image(painterResource(pictures[n]), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().alpha(a))
                     }
                 }
-                Pointer(s, press, on, phoneW - 10.dp, phoneH - 10.dp)
+                Pointer(s, press, on && !reduce, phoneW - 10.dp, phoneH - 10.dp)
             }
         }
         Text(GuideWords.word(lang, s.say), fontFamily = Rounded, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp,
