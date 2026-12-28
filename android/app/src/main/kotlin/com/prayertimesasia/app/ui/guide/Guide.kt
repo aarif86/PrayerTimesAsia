@@ -13,13 +13,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,9 +33,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -90,7 +93,7 @@ private val Navy = Color(0xFF151A45)
 private val Gold = Color(0xFFF7BD8F)
 private val Ring = Color(0xFF262B5E)
 
-/** The icon on each feature's tab along the bottom. */
+/** The icon beside each guide on the last page. */
 private fun featureIcon(id: String): ImageVector = when (id) {
     "prayer" -> AppIcons.prayer
     "buttons" -> Icons.Filled.RadioButtonChecked
@@ -107,10 +110,11 @@ private fun featureIcon(id: String): ImageVector = when (id) {
 }
 
 /**
- * The quick guide: swipe cards a new user sees once, right after choosing their
- * place. Each card is a small phone playing the real app, with a finger that taps
- * the exact button. Skip at any time; Settings > Help opens it again. Same cards,
- * steps and words as the web and iPhone (data/guide-words.json).
+ * The quick guide: a short tour a new user sees once, right after choosing their
+ * place. Four cards (prayer times, alerts, Qibla, looks), each a small phone playing
+ * the real app with a finger that taps the exact button, then a last page that lists
+ * the other guides to open on request. Skip at any time; Settings > Help opens it
+ * again. Same cards, steps and words as the web and iPhone (data/guide-words.json).
  */
 @Composable
 fun GuideDialog(state: AppState, onClose: () -> Unit) {
@@ -126,13 +130,15 @@ fun GuideDialog(state: AppState, onClose: () -> Unit) {
 @Composable
 private fun GuideContent(state: AppState, finish: () -> Unit) {
     var lang by remember { mutableStateOf(state.resolver.appLang) }
-    val cards = GuideWords.cards
-    val pager = rememberPagerState { cards.size }
+    val tour = GuideWords.tour
+    val pages = tour.size + 1
+    val pager = rememberPagerState { pages }
     val scope = rememberCoroutineScope()
     val page = pager.currentPage
-    val last = page == cards.size - 1
+    val last = page == pages - 1
+    var topic by remember { mutableStateOf<String?>(null) }
     fun t(key: String, args: Map<String, String> = emptyMap()) = GuideWords.word(lang, key, args)
-    val go: (Int) -> Unit = { n -> scope.launch { pager.animateScrollToPage(n.coerceIn(0, cards.size - 1)) } }
+    val go: (Int) -> Unit = { n -> scope.launch { pager.animateScrollToPage(n.coerceIn(0, pages - 1)) } }
 
     Box(
         Modifier.fillMaxSize().background(
@@ -157,12 +163,14 @@ private fun GuideContent(state: AppState, finish: () -> Unit) {
                 }
             }
 
+            Progress(tour.size, page, last, lang)
+
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), beyondViewportPageCount = 0) { n ->
-                GuideCard(cards[n], lang, first = n == 0, on = n == page)
+                if (n < tour.size) GuideCard(tour[n], lang, first = n == 0, on = n == page)
+                else GuideMore(lang) { topic = it }
             }
 
-            Features(cards, page, lang, go)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(t("back"), fontFamily = Rounded, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White.copy(alpha = 0.75f),
                     modifier = Modifier.alpha(if (page == 0) 0f else 1f).clip(CircleShape)
                         .clickable(enabled = page > 0) { go(page - 1) }.padding(12.dp))
@@ -175,34 +183,59 @@ private fun GuideContent(state: AppState, finish: () -> Unit) {
             }
         }
     }
+    topic?.let { id ->
+        Dialog(onDismissRequest = { topic = null }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            Box(Modifier.fillMaxSize().background(Navy)) {
+                Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(vertical = 12.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Spacer(Modifier.weight(1f))
+                        Text(t("close"), fontFamily = Rounded, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White.copy(alpha = 0.85f),
+                            modifier = Modifier.clip(CircleShape).clickable { topic = null }.padding(horizontal = 12.dp, vertical = 8.dp))
+                    }
+                    GuideCard(id, lang, first = false, on = true)
+                }
+            }
+        }
+    }
 }
 
-/** One named tab per feature along the bottom, so people see what they are learning and can jump to any of it. */
+/** One bar per tour card, filled up to this one, and "2 of 4" beside it. Hidden on the last page. */
 @Composable
-private fun Features(cards: List<String>, page: Int, lang: RamadanContent.Lang, go: (Int) -> Unit) {
-    val scroll = rememberScrollState()
-    val density = LocalDensity.current
-    // Keep the lit tab in view, roughly centred.
-    LaunchedEffect(page) {
-        val approx = with(density) { 92.dp.toPx() }
-        scroll.animateScrollTo((page * approx - approx).toInt().coerceIn(0, scroll.maxValue))
-    }
+private fun Progress(count: Int, page: Int, last: Boolean, lang: RamadanContent.Lang) {
+    val shown = (minOf(page, count - 1)) + 1
+    val label = GuideWords.word(lang, "of", mapOf("n" to "$shown", "t" to "$count"))
     Row(
-        Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = 20.dp)
-            .semantics { contentDescription = GuideWords.word(lang, "of", mapOf("n" to "${page + 1}", "t" to "${cards.size}")) },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 8.dp).alpha(if (last) 0f else 1f)
+            .semantics { contentDescription = label },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        cards.forEachIndexed { n, id ->
-            val on = n == page
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            repeat(count) { n ->
+                Box(Modifier.weight(1f).height(5.dp).clip(CircleShape).background(if (n <= page) Gold else Color.White.copy(alpha = 0.16f)))
+            }
+        }
+        Text(label, fontFamily = Rounded, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
+    }
+}
+
+/** The tour's last page: you are set, and the other guides to open if you want them. */
+@Composable
+private fun GuideMore(lang: RamadanContent.Lang, open: (String) -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(GuideWords.word(lang, "done_title"), style = display(30.sp, FontWeight.ExtraBold), color = Color.White, modifier = Modifier.padding(top = 18.dp))
+        Text(GuideWords.word(lang, "done_body"), fontSize = 15.sp, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.padding(bottom = 8.dp))
+        GuideWords.more.forEach { id ->
             Row(
-                Modifier.clip(CircleShape).background(if (on) Gold else Color.White.copy(alpha = 0.07f))
-                    .border(1.dp, if (on) Gold else Color.White.copy(alpha = 0.1f), CircleShape)
-                    .clickable { go(n) }.padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+                Modifier.fillMaxWidth().defaultMinSize(minHeight = 56.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.08f))
+                    .clickable { open(id) }.padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                val tint = when { on -> Navy; n < page -> Color.White.copy(alpha = 0.85f); else -> Color.White.copy(alpha = 0.62f) }
-                Icon(featureIcon(id), null, tint = tint, modifier = Modifier.size(16.dp))
-                Text(GuideWords.word(lang, "${id}_tab"), fontFamily = Rounded, fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = tint)
+                Icon(featureIcon(id), null, tint = Gold, modifier = Modifier.size(20.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(GuideWords.word(lang, "${id}_title"), fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White)
+                    Text(GuideWords.word(lang, "${id}_short"), fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Gold)
             }
         }
     }
@@ -231,7 +264,7 @@ private fun GuideCard(id: String, lang: RamadanContent.Lang, first: Boolean, on:
 /**
  * A small phone playing the real app: a gold box lights the button, a finger
  * glides to it and taps, and the next screen shows what the tap does. It plays
- * by itself; tapping the phone or a step number moves on.
+ * by itself; tapping the phone or a step marker moves on.
  */
 @SuppressLint("DiscouragedApi")
 @Composable
@@ -277,18 +310,15 @@ private fun PhoneDemo(id: String, lang: RamadanContent.Lang, on: Boolean, modifi
         Text(GuideWords.word(lang, s.say), fontFamily = Rounded, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp,
             color = Color.White, textAlign = TextAlign.Center, minLines = 2,
             modifier = Modifier.padding(top = 16.dp).widthIn(max = 340.dp))
-        Row(Modifier.padding(top = 8.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(top = 8.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             steps.indices.forEach { n ->
                 val lit = n == k
                 Box(
-                    Modifier.size(26.dp).clip(CircleShape).background(if (lit) Gold else Color.Transparent)
-                        .border(1.5.dp, if (lit) Gold else if (n < k) Gold.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.3f), CircleShape)
-                        .clickable(enabled = on) { k = n }
+                    Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp).clickable(enabled = on) { k = n }
                         .semantics { contentDescription = GuideWords.word(lang, "step", mapOf("n" to "${n + 1}", "t" to "${steps.size}")) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("${n + 1}", fontFamily = Rounded, fontWeight = FontWeight.ExtraBold, fontSize = 12.5.sp,
-                        color = if (lit) Navy else if (n < k) Gold else Color.White.copy(alpha = 0.7f))
+                    Box(Modifier.size(if (lit) 18.dp else 7.dp, 7.dp).clip(CircleShape).background(if (lit) Gold else Color.White.copy(alpha = 0.3f)))
                 }
             }
         }
