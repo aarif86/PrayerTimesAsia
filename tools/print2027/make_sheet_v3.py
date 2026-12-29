@@ -59,7 +59,7 @@ table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:
 .main tr.g1 td.m span{background:var(--indigo)}
 .main td.d{width:7mm;color:var(--mute);font-size:3mm;font-weight:600}
 .main td.mg{font-weight:800;color:var(--navy);background:var(--goldtint)!important}
-.ram{border-radius:5mm;overflow:hidden;border:.6mm solid var(--navy)}
+.ram{border-radius:5mm;overflow:hidden;border:.6mm solid var(--navy);background:#fff}
 .ram .rh{background:var(--navy);color:#fff;padding:3mm 3.5mm;display:flex;align-items:center;gap:2.5mm;position:relative;overflow:hidden}
 .ram .rh:before{content:"";position:absolute;inset:0;background-image:KAWUNG;background-size:8mm 8mm;opacity:.16}
 .ram .rh>*{position:relative}
@@ -68,13 +68,13 @@ table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:
 .ram h2 small{display:block;font-size:2.6mm;font-weight:600;color:var(--gold);margin-top:.6mm}
 .ram th{font-size:2.5mm;font-weight:700;padding:1.3mm 0 1mm;color:var(--mute);border-bottom:.3mm solid var(--line)}
 .ram th.b{color:var(--goldtxt);font-weight:800}
-.ram td{text-align:center;font-size:3.05mm;height:5.05mm;border-bottom:.2mm solid var(--line);padding:0}
+.ram td{text-align:center;font-size:3.05mm;height:4.5mm;border-bottom:.2mm solid var(--line);padding:0}
 .ram td.n{color:#9A9FBE;font-size:2.5mm;width:6mm}
 .ram td.dt{text-align:left;padding-left:.8mm;white-space:nowrap}
 .ram td.buka{background:var(--goldtint);color:var(--navy);font-weight:900;font-size:4.4mm;width:17mm}
 .ram tr.fri td.dt{font-weight:800}
-.ram tr:last-child td{border-bottom:0}
-.ramnote{font-size:2.45mm;margin:2mm 1mm 0;text-align:center;color:var(--mute);line-height:1.3}
+
+.ramnote{font-size:2.4mm;padding:1.8mm 2mm 2.2mm;border-top:.2mm solid var(--line);text-align:center;color:var(--mute);line-height:1.3}
 .foot{position:absolute;left:8mm;right:8mm;bottom:8mm;height:34mm;display:flex;gap:5mm;align-items:center;background:var(--cream);border-radius:6mm;padding:4mm 5mm;border:.3mm solid var(--line)}
 .qr{width:26mm;height:26mm;padding:2mm;background:#fff;border-radius:3mm;border:.5mm solid var(--navy);flex:none}.qr svg{width:100%;height:100%;display:block}
 .foot h3{margin:0;font-size:5.6mm;font-weight:800;letter-spacing:-.1mm}
@@ -97,8 +97,8 @@ html = f'''<!doctype html>
 <div class="hero"><img src="logo.png" alt="Prayer Times Asia"><div><div class="kick">A free timetable from Prayer Times Asia</div><h1>Prayer times in Singapore</h1><p>Local times for the whole year, for residents and visitors.<br>Times follow the <b>MUIS Prayer Timetable 2027</b>.</p></div><div class="yr"><b>2027</b><span>1448 to 1449 AH</span></div></div>
 <div class="grid"><table class="main">{HEAD}{main_rows()}</table>
 <div><div class="ram"><div class="rh"><div class="moon">{MOON}</div><h2>Ramadan 1448<small>Break your fast at the bold time</small></h2></div>
-<table><tr><th></th><th>Date</th><th>Fajr<br>am</th><th class="b">Iftar<br>Maghrib pm</th></tr>{ram_rows()}</table></div>
-<div class="ramnote">Ramadan is expected from Mon 8 Feb and Eid on Wed 10 Mar 2027. MUIS confirms the dates.</div></div></div>
+<table><tr><th></th><th>Date</th><th>Fajr<br>am</th><th class="b">Iftar<br>Maghrib pm</th></tr>{ram_rows()}</table>
+<div class="ramnote">Ramadan is expected from Mon 8 Feb and Eid on Wed 10 Mar 2027. MUIS confirms the dates.</div></div></div></div>
 <div class="foot"><div class="qr">{QR}</div><div><h3>Get the free app</h3><p>Scan to see today's exact times and install the app.<br>For iPhone, Android and Windows. Qibla and azan. No ads.</p><span class="url">prayertimes.asia/2027</span></div>
 <div class="src"><b>About this sheet.</b> Made and shared freely by Prayer Times Asia, an independent community app. Times are copied from the MUIS Prayer Timetable 2027. This is not an official MUIS publication. Rows show the 1st, 11th and 21st of each month and a time can shift a few minutes between rows.</div></div>
 </div></body></html>'''
