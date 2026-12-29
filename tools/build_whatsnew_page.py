@@ -78,6 +78,14 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>What's new | Prayer Times Asia</title>
 <meta name="description" content="Every update to Prayer Times Asia, newest first, in plain words." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Prayer Times Asia" />
+<meta property="og:title" content="What's new | Prayer Times Asia" />
+<meta property="og:description" content="Every update to Prayer Times Asia, newest first, in plain words." />
+<meta property="og:image" content="https://prayertimes.asia/img/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0b0f2a" />
 <meta name="color-scheme" content="dark light" />
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
