@@ -106,6 +106,18 @@ enum Kaaba {
         return out
     }
 
+    /// A journey with no new stop for this long is treated as over (people forget to end it).
+    private static let staleDays = 7.0
+
+    /// Has this journey quietly finished? True when the last stop is more than a week old,
+    /// or when the person is back in the country they started in after being somewhere else.
+    static func shouldEnd(_ j: Journey?, _ here: Here, now: Double) -> Bool {
+        guard let j, j.isActive else { return false }
+        if now - j.last.at > staleDays * 86_400_000 { return true }
+        guard let home = j.stops.first?.countryCode else { return false }
+        return here.countryCode == home && j.stops.contains { $0.countryCode != nil && $0.countryCode != home }
+    }
+
     /// Should the app ask "Mark this stop?" when it opens here? Once per new country,
     /// and once on arriving in Makkah, never for the place already marked.
     static func shouldAsk(_ j: Journey?, _ here: Here) -> Bool {

@@ -565,7 +565,10 @@ class AppState(
     fun deleteKaabaJourney(id: String) = update { p -> p.copy(kaabaJourneys = p.kaabaJourneys.filter { it.id != id }) }
 
     private fun askKaabaStop(place: Place?) {
-        if (place != null && place.name != "Current location" && Kaaba.shouldAsk(kaabaJourney, Kaaba.Here.of(place))) kaabaAsk = place
+        if (place == null || place.name == "Current location") return
+        // Back home, or the journey went quiet: end it so it never asks again.
+        if (Kaaba.shouldEnd(kaabaJourney, Kaaba.Here.of(place), nowMillis)) { endKaabaJourney(); kaabaAsk = null; return }
+        if (Kaaba.shouldAsk(kaabaJourney, Kaaba.Here.of(place))) kaabaAsk = place
     }
 
     // MARK: Fair calendar (core Rugs.kt)

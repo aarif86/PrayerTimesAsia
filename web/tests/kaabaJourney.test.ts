@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { KAABA } from '../src/core/geo'
-import { hereAction, isActive, markAsked, markHere, newJourney, progress, roundedDistance, shouldAsk, summary, undoLast } from '../src/core/kaabaJourney'
+import { hereAction, isActive, markAsked, markHere, newJourney, progress, roundedDistance, shouldAsk, shouldEnd, summary, undoLast } from '../src/core/kaabaJourney'
 
 const SG = { name: 'Singapore', countryCode: 'SG', coordinates: { latitude: 1.3521, longitude: 103.8198 } }
 const DOHA = { name: 'Doha', countryCode: 'QA', coordinates: { latitude: 25.2731, longitude: 51.6081 } }
@@ -33,6 +33,21 @@ describe('Journey to the Kaaba', () => {
     expect(sum.days).toBe(2)
     expect(sum.qiblaTurned).toBeGreaterThan(100)
     expect(sum.travelledKm).toBeGreaterThan(j.stops[0].km)
+  })
+
+  it('ends itself when forgotten for a week, or when back in the start country', () => {
+    const JB = { name: 'Ulu Tiram', countryCode: 'MY', coordinates: { latitude: 1.6, longitude: 103.8 } }
+    const j = newJourney('umrah', SG, 0)
+    expect(shouldEnd(j, JB, 3 * DAY)).toBe(false)
+    expect(shouldEnd(j, JB, 8 * DAY)).toBe(true)
+    // Went abroad, then is back home: finished.
+    const trip = markHere(j, JEDDAH, DAY)
+    expect(shouldEnd(trip, JEDDAH, 2 * DAY)).toBe(false)
+    expect(shouldEnd(trip, SG, 3 * DAY)).toBe(true)
+    // Never left the start country: not ended by that rule.
+    expect(shouldEnd(j, SG, 3 * DAY)).toBe(false)
+    // Already done stays done.
+    expect(shouldEnd({ ...trip, doneAt: 5 }, SG, 9 * DAY)).toBe(false)
   })
 
   it('takes back the last stop, but never the start', () => {

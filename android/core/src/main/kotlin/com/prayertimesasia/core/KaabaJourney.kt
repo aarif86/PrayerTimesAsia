@@ -106,6 +106,20 @@ object Kaaba {
      * Should the app ask "Mark this stop?" when it opens here? Once per new country,
      * and once on arriving in Makkah, never for the place already marked.
      */
+    /** A journey with no new stop for this long is treated as over (people forget to end it). */
+    private const val STALE_DAYS = 7L
+
+    /**
+     * Has this journey quietly finished? True when the last stop is more than a week old,
+     * or when the person is back in the country they started in after being somewhere else.
+     */
+    fun shouldEnd(j: Journey?, here: Here, now: Long): Boolean {
+        if (j == null || !j.isActive) return false
+        if (now - j.last.at > STALE_DAYS * 86_400_000L) return true
+        val home = j.stops.first().countryCode ?: return false
+        return here.countryCode == home && j.stops.any { it.countryCode != null && it.countryCode != home }
+    }
+
     fun shouldAsk(j: Journey?, here: Here): Boolean {
         if (j == null || !j.isActive) return false
         val last = j.last
