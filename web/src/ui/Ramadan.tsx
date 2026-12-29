@@ -97,15 +97,14 @@ export function SeasonCard({ now }: { now: number }) {
     return (
       <div class="season-card glass ramadan">
         <button class="season-main" onClick={() => openSheet({ kind: 'ramadan' })} aria-label={moment ? t('cardAriaCount', { n: season.ramadanDay ?? '', w: moment.kind === 'imsak' ? t('imsak') : t('berbuka'), l: spokenIn(moment.time - now, t) }) : t('cardAria', { n: season.ramadanDay ?? '' })}>
-          <span class="season-day"><span class="caps">{t('ramadan')}</span><span class="mono big">{season.ramadanDay}</span></span>
           {moment ? (
             <span class="season-count">
-              <span class="caps">{moment.kind === 'imsak' ? t('imsakIn') : t('berbukaIn')}</span>
+              <span class="season-head"><span class="caps">{moment.kind === 'imsak' ? t('imsakIn') : t('berbukaIn')}</span><span class="season-day">{t('ramadan')} {season.ramadanDay}</span></span>
               <span class="mono count" role="timer">{shortCoarse(moment.time - now)}</span>
               <span class="secondary at">{moment.kind === 'imsak' ? t('finishSahurBy') : t('maghribAt')} <TimeText ms={moment.time} size={15} weight={600} /></span>
             </span>
           ) : (
-            <span class="season-count"><span class="caps">{t('tonight')}</span><span class="count small">{season.sightingTonight ? t('sightingForRaya') : t('tarawihAfterIsyak')}</span></span>
+            <span class="season-count"><span class="season-head"><span class="caps">{t('tonight')}</span><span class="season-day">{t('ramadan')} {season.ramadanDay}</span></span><span class="count small">{season.sightingTonight ? t('sightingForRaya') : t('tarawihAfterIsyak')}</span></span>
           )}
           <ChevronRight size={16} class="secondary" />
         </button>
@@ -117,7 +116,14 @@ export function SeasonCard({ now }: { now: number }) {
         )}
         {!season.sightingTonight && season.hijri.day === 30 && <p class="season-note"><Sparkles size={14} /> {t('lastFast')}</p>}
         {season.lastTen && night && night <= 30 && (
-          <p class="season-note"><Sparkles size={14} /> {season.oddNight ? t('oddNight', { n: night }) : t('lastTenNight', { n: night })}</p>
+          <>
+            <ol class="last-ten" aria-hidden="true">
+              {Array.from({ length: s.monthDays(season.hijri.year, 9).length >= 30 ? 10 : 9 }, (_, i) => 21 + i).map((n) => (
+                <li class={`${n % 2 === 1 ? 'odd' : ''} ${n < night ? 'past' : ''} ${n === night ? 'tonight' : ''}`}><i>{n}</i></li>
+              ))}
+            </ol>
+            <p class="season-note"><Sparkles size={14} /> {season.oddNight ? t('oddNight', { n: night }) : t('lastTenNight', { n: night })}</p>
+          </>
         )}
         {season.nuzulQuran && <p class="season-note"><BookOpen size={14} /> {t('nuzulQuran')}</p>}
         <div class="season-chips">
