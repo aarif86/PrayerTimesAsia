@@ -93,7 +93,7 @@ work = re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(
     for c in (part.strip() for part in m.group(1).split(','))) + '"', work)
 
 # Link preview picture: Malay and Indonesian have their own card (site/img/share-<lang>.png).
-if os.path.isfile(os.path.join(img_dir, '..', f'share-{lang}.png')):
+if os.path.isfile(os.path.join(os.path.dirname(img_dir), f'share-{lang}.png')):
     work = work.replace('https://prayertimes.asia/img/share.png', f'https://prayertimes.asia/img/share-{lang}.png')
 
 # The page lives one folder down: fix relative links (not #anchors, mailto or full URLs).
