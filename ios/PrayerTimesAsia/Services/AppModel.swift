@@ -1439,7 +1439,10 @@ final class AppModel {
     }
 
     private func askKaabaStop(_ place: Place?) {
-        guard let place, place.name != "Current location", Kaaba.shouldAsk(kaabaJourney, Kaaba.Here(place)) else { return }
+        guard let place, place.name != "Current location" else { return }
+        // Back home, or the journey went quiet: end it so it never asks again.
+        if Kaaba.shouldEnd(kaabaJourney, Kaaba.Here(place), now: Kaaba.millis(.now)) { endKaabaJourney(); kaabaAsk = nil; return }
+        guard Kaaba.shouldAsk(kaabaJourney, Kaaba.Here(place)) else { return }
         kaabaAsk = place
     }
 

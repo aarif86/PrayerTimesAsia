@@ -15,7 +15,7 @@ import { longDaysKey, twilightLastsAllNight } from '../core/longDays'
 import { musafirStatus, startsNewStay, type MusafirRules, type MusafirStatus } from '../core/musafir'
 import { officialSourceFor, officialSummary, sourceLabel, type OfficialSource } from '../core/official'
 import { isNear, newPlaceId, placeProfile, type Place } from '../core/place'
-import { isActive, markAsked, markHere, newJourney, shouldAsk, undoLast, type JourneyKind, type KaabaJourney } from '../core/kaabaJourney'
+import { isActive, markAsked, markHere, newJourney, shouldAsk, shouldEnd, undoLast, type JourneyKind, type KaabaJourney } from '../core/kaabaJourney'
 import { sunnahDayThreads, type SunnahId } from '../core/sunnah'
 import { canSetRest, cappedThreads, countRamadanDays, dayState, dayThreads, effectiveToday, nextLastSeen, RAMADAN_EARNING_ENABLED, RAMADAN_REQUIRED_DAYS, startDay, type DayState, ramadanGrant, ramadanPickLocked, type RamadanRugState } from '../core/rugs'
 import { OBLIGATORY, PRAYERS, prayerName, type AsrSchool, type NamingStyle, type Prayer } from '../core/prayer'
@@ -1125,7 +1125,10 @@ class AppStore {
   deleteKaabaJourney(id: string): void { this.saveKaaba(this.kaabaJourneys.filter((j) => j.id !== id)) }
 
   private askKaabaStop(place: Place | null): void {
-    if (place && place.name !== 'Current location' && shouldAsk(this.kaabaJourney, place)) this.kaabaAsk = place
+    if (!place || place.name === 'Current location') return
+    // Back home, or the journey went quiet: end it so it never asks again.
+    if (shouldEnd(this.kaabaJourney, place, this.now())) { this.endKaabaJourney(); this.kaabaAsk = null; return }
+    if (shouldAsk(this.kaabaJourney, place)) this.kaabaAsk = place
   }
   private forceFix = false
 

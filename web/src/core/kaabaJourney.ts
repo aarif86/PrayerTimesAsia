@@ -90,6 +90,21 @@ export function undoLast(j: KaabaJourney): KaabaJourney {
   return { ...j, doneAt: null, stops: j.stops.slice(0, -1) }
 }
 
+/** A journey with no new stop for this long is treated as over (people forget to end it). */
+const STALE_DAYS = 7
+
+/**
+ * Has this journey quietly finished? True when the last stop is more than a week old,
+ * or when the person is back in the country they started in after being somewhere else.
+ * The app then ends it and stops asking "Mark this stop?".
+ */
+export function shouldEnd(j: KaabaJourney | null | undefined, here: PlaceLike, now: number): boolean {
+  if (!isActive(j)) return false
+  if (now - lastStop(j).at > STALE_DAYS * 86_400_000) return true
+  const home = j.stops[0].countryCode
+  return !!home && here.countryCode === home && j.stops.some((s) => s.countryCode && s.countryCode !== home)
+}
+
 /**
  * Should the app ask "Mark this stop?" when it opens here? Once per new country,
  * and once on arriving in Makkah, never for the place already marked.
