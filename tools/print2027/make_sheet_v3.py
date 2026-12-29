@@ -68,10 +68,10 @@ table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:
 .ram h2 small{display:block;font-size:2.6mm;font-weight:600;color:var(--gold);margin-top:.6mm}
 .ram th{font-size:2.5mm;font-weight:700;padding:1.3mm 0 1mm;color:var(--mute);border-bottom:.3mm solid var(--line)}
 .ram th.b{color:var(--goldtxt);font-weight:800}
-.ram td{text-align:center;font-size:3.05mm;height:4.5mm;border-bottom:.2mm solid var(--line);padding:0}
+.ram td{text-align:center;font-size:3.05mm;height:4.75mm;border-bottom:.2mm solid var(--line);padding:0}
 .ram td.n{color:#9A9FBE;font-size:2.5mm;width:6mm}
 .ram td.dt{text-align:left;padding-left:.8mm;white-space:nowrap}
-.ram td.buka{background:var(--goldtint);color:var(--navy);font-weight:900;font-size:4.4mm;width:17mm}
+.ram td{line-height:1}.ram td.buka{background:var(--goldtint);color:var(--navy);font-weight:900;font-size:4.2mm;width:17mm}
 .ram tr.fri td.dt{font-weight:800}
 
 .ramnote{font-size:2.4mm;padding:1.8mm 2mm 2.2mm;border-top:.2mm solid var(--line);text-align:center;color:var(--mute);line-height:1.3}
