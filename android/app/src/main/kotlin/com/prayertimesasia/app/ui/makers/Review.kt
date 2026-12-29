@@ -303,9 +303,12 @@ fun StarBoxAsker(state: AppState, current: Instant?, next: Instant?) {
         if (!Reviews.mayAskForStars(state.prefs, now, current, next)) return@LaunchedEffect
         val activity = context.activity() ?: return@LaunchedEffect
         state.update { it.copy(starBoxAskedAt = now.toEpochMilli()) }
-        val manager = ReviewManagerFactory.create(activity)
-        manager.requestReviewFlow().addOnCompleteListener { task ->
-            if (task.isSuccessful) manager.launchReviewFlow(activity, task.result)
+        // Phones without Google Play (Huawei) have no star box; skip quietly there.
+        runCatching {
+            val manager = ReviewManagerFactory.create(activity)
+            manager.requestReviewFlow().addOnCompleteListener { task ->
+                if (task.isSuccessful) runCatching { manager.launchReviewFlow(activity, task.result) }
+            }
         }
     }
 }
