@@ -2719,4 +2719,36 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
+    <string name="phone_maker_sheetTitle" formatted="false">Keep your azan working on this {brand} phone</string>
+    <string name="phone_maker_sheetBody" formatted="false">{brand} phones close apps in the background to save battery. If Prayer Times Asia is closed, your azan alert may stay silent. Three quick settings stop that. It takes about a minute.</string>
+    <string name="phone_maker_show" formatted="false">Show me the settings</string>
+    <string name="phone_maker_later" formatted="false">Remind me later</string>
+    <string name="phone_maker_stepsTitle" formatted="false">Three settings, once</string>
+    <string name="phone_maker_stepsSub" formatted="false">Do these in order. Menu names can differ a little on older phones.</string>
+    <string name="phone_maker_bgTitle" formatted="false">Let it run in the background</string>
+    <string name="phone_maker_autoTitle" formatted="false">Let it start itself</string>
+    <string name="phone_maker_battTitle" formatted="false">No battery limits</string>
+    <string name="phone_maker_lockTitle" formatted="false">Lock it in recent apps</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">Settings, Battery, then Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">Turn on Allow background activity.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">Settings, Apps, Auto launch</string>
+    <string name="phone_maker_autoDo" formatted="false">Turn on Prayer Times Asia.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">Settings, Battery, Background power consumption</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Choose Prayer Times Asia, then Allow high background power use.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">Settings, Apps, Autostart</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">Settings, Apps, Manage apps, Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">Turn on Autostart.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">Same page, Battery saver</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">Choose No restrictions.</string>
+    <string name="phone_maker_lockPath" formatted="false">Open recent apps, pull down on the Prayer Times Asia card</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">Open recent apps, press and hold the Prayer Times Asia card</string>
+    <string name="phone_maker_lockDo" formatted="false">Tap the lock. Now Clear all will not stop it.</string>
+    <string name="phone_maker_openSettings" formatted="false">Open app settings</string>
+    <string name="phone_maker_didThis" formatted="false">I did this</string>
+    <string name="phone_maker_thanksTitle" formatted="false">Thank you</string>
+    <string name="phone_maker_thanksBody" formatted="false">Send a test alert to check your phone. Do this again after your phone updates.</string>
+    <string name="phone_maker_seeAgain" formatted="false">See the steps again</string>
+    <string name="phone_maker_checkRow" formatted="false">Keep alerts working on your {brand} phone</string>
+    <string name="phone_maker_checkRowSub" formatted="false">Phone maker settings can still close the app</string>
+    <string name="phone_maker_checkOpen" formatted="false">Open guide</string>
 </resources>

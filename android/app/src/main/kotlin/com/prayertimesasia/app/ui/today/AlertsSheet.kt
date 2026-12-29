@@ -1151,6 +1151,10 @@ private fun CheckPhonePage(state: AppState) {
             check.batteryFree,
             if (check.batteryFree) null else tr(R.string.phone_check_change) to { PhoneCheck.openBatterySettings(context) },
         )
+        PhoneMaker.detect()?.let { maker ->
+            CheckRow(tr(R.string.phone_maker_checkRow, "brand" to maker.brand), tr(R.string.phone_maker_checkRowSub), false,
+                tr(R.string.phone_maker_checkOpen) to { state.openPhoneMakerGuide() })
+        }
     }
     if (p.fridayMode == AlertMode.NOTIFY) {
         val friday = Prayer.DHUHR.name(state.resolver.naming, true)

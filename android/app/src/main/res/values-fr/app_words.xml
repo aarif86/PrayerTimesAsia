@@ -2719,4 +2719,36 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
+    <string name="phone_maker_sheetTitle" formatted="false">Gardez votre adhan actif sur ce téléphone {brand}</string>
+    <string name="phone_maker_sheetBody" formatted="false">Les téléphones {brand} ferment les applications en arrière plan pour économiser la batterie. Si Prayer Times Asia est fermée, votre alerte d\'adhan peut rester muette. Trois réglages rapides l\'évitent. Cela prend environ une minute.</string>
+    <string name="phone_maker_show" formatted="false">Montrez-moi les réglages</string>
+    <string name="phone_maker_later" formatted="false">Me le rappeler plus tard</string>
+    <string name="phone_maker_stepsTitle" formatted="false">Trois réglages, une seule fois</string>
+    <string name="phone_maker_stepsSub" formatted="false">Faites-les dans l\'ordre. Les noms des menus peuvent varier un peu sur les anciens téléphones.</string>
+    <string name="phone_maker_bgTitle" formatted="false">Laissez-la tourner en arrière plan</string>
+    <string name="phone_maker_autoTitle" formatted="false">Laissez-la démarrer seule</string>
+    <string name="phone_maker_battTitle" formatted="false">Aucune limite de batterie</string>
+    <string name="phone_maker_lockTitle" formatted="false">Verrouillez-la dans les applications récentes</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">Réglages, Batterie, puis Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">Activez Autoriser l\'activité en arrière plan.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">Réglages, Applications, Lancement automatique</string>
+    <string name="phone_maker_autoDo" formatted="false">Activez Prayer Times Asia.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">Réglages, Batterie, Consommation en arrière plan</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Choisissez Prayer Times Asia, puis autorisez une forte consommation en arrière plan.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">Réglages, Applications, Démarrage automatique</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">Réglages, Applications, Gérer les applications, Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">Activez le démarrage automatique.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">Même page, Économiseur de batterie</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">Choisissez Aucune restriction.</string>
+    <string name="phone_maker_lockPath" formatted="false">Ouvrez les applications récentes, tirez la carte Prayer Times Asia vers le bas</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">Ouvrez les applications récentes, maintenez appuyée la carte Prayer Times Asia</string>
+    <string name="phone_maker_lockDo" formatted="false">Touchez le cadenas. Tout effacer ne l\'arrêtera plus.</string>
+    <string name="phone_maker_openSettings" formatted="false">Ouvrir les réglages de l\'application</string>
+    <string name="phone_maker_didThis" formatted="false">C\'est fait</string>
+    <string name="phone_maker_thanksTitle" formatted="false">Merci</string>
+    <string name="phone_maker_thanksBody" formatted="false">Envoyez une alerte de test pour vérifier votre téléphone. Refaites-le après une mise à jour du téléphone.</string>
+    <string name="phone_maker_seeAgain" formatted="false">Revoir les étapes</string>
+    <string name="phone_maker_checkRow" formatted="false">Gardez les alertes actives sur votre téléphone {brand}</string>
+    <string name="phone_maker_checkRowSub" formatted="false">Les réglages du fabricant peuvent encore fermer l\'application</string>
+    <string name="phone_maker_checkOpen" formatted="false">Ouvrir le guide</string>
 </resources>

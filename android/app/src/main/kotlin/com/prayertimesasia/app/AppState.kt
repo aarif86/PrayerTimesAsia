@@ -26,6 +26,7 @@ import com.prayertimesasia.core.MasjidLink
 import com.prayertimesasia.core.Musafir
 import com.prayertimesasia.core.Place
 import com.prayertimesasia.core.Prayer
+import com.prayertimesasia.app.ui.today.PhoneMaker
 import com.prayertimesasia.core.Rugs
 import com.prayertimesasia.core.Sunnah
 import com.prayertimesasia.core.nextAlertChoice
@@ -101,6 +102,8 @@ class AppState(
     /** The quiet "You are now in ..." line. Lives in memory only, never saved. */
     /** The "Follow me when I travel" question (explanation box). Shown once after setup, and whenever the Settings switch is turned on. */
     var showTravelAsk by mutableStateOf(false)
+    /** The "Keep your azan working" guide for Oppo, Realme, Vivo and Xiaomi phones. Null when closed. */
+    var phoneMakerGuide by mutableStateOf<PhoneMakerAsk?>(null)
     var cityNotice by mutableStateOf<String?>(null)
         private set
     private var noticeBase: Place? = if (initialPrefs.useGPS) gpsPlace else initialPrefs.manualPlace
@@ -802,6 +805,31 @@ class AppState(
         showTravelAsk = true
     }
 
+    /**
+     * Once, on Oppo, Realme, Vivo and Xiaomi phones only, and only when an alert is on: offer the short guide that stops the phone's
+     * battery tools from silencing the azan. "Not now" asks once more after 7 days, then never. "I did this" ends it. It stays in Check my phone.
+     */
+    fun askPhoneMakerOnce(now: Long = System.currentTimeMillis()) {
+        if (!sideEffects || !prefs.hasOnboarded || phoneMakerGuide != null) return
+        val maker = PhoneMaker.detect() ?: return
+        if (Prayer.entries.none { prefs.alertMode(it) != com.prayertimesasia.core.AlertMode.OFF }) return
+        val install = context.getSharedPreferences("install", Context.MODE_PRIVATE)
+        val asks = install.getInt("makerGuideAsks", 0)
+        if (asks >= 2 || now < install.getLong("makerGuideNext", 0L)) return
+        install.edit().putInt("makerGuideAsks", asks + 1).putLong("makerGuideNext", now + 7L * 24 * 3600 * 1000).apply()
+        phoneMakerGuide = PhoneMakerAsk(maker, firstTime = true)
+    }
+
+    /** Opened by hand from Check my phone: straight to the steps. */
+    fun openPhoneMakerGuide() {
+        PhoneMaker.detect()?.let { phoneMakerGuide = PhoneMakerAsk(it, firstTime = false) }
+    }
+
+    /** "I did this": never ask by itself again. */
+    fun phoneMakerGuideDone() {
+        context.getSharedPreferences("install", Context.MODE_PRIVATE).edit().putInt("makerGuideAsks", 2).apply()
+    }
+
     /** "Reminder before prayer": asks for notification permission, then rings [minutes] before each chosen prayer. */
     fun enableReminder(minutes: Int = AlarmScheduler.DEFAULT_REMINDER_MINUTES) {
         scope.launch {
@@ -1082,3 +1110,6 @@ class AppState(
     /** Where the user lives, for which of the makers' offers is relevant: home country, else where they are now. */
     val offerCountry: String get() = prefs.home?.countryCode ?: resolver.profile.code
 }
+
+/** Which phone maker the guide is for, and whether it opens on the short question (first time) or the steps. */
+data class PhoneMakerAsk(val maker: PhoneMaker, val firstTime: Boolean)

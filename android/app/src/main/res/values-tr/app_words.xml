@@ -2719,4 +2719,36 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
+    <string name="phone_maker_sheetTitle" formatted="false">Bu {brand} telefonunda ezanınızın çalışmasını sağlayın</string>
+    <string name="phone_maker_sheetBody" formatted="false">{brand} telefonlar pil tasarrufu için arka plandaki uygulamaları kapatır. Prayer Times Asia kapalıysa ezan uyarınız sessiz kalabilir. Üç hızlı ayar bunu önler. Yaklaşık bir dakika sürer.</string>
+    <string name="phone_maker_show" formatted="false">Ayarları göster</string>
+    <string name="phone_maker_later" formatted="false">Sonra hatırlat</string>
+    <string name="phone_maker_stepsTitle" formatted="false">Üç ayar, bir kez</string>
+    <string name="phone_maker_stepsSub" formatted="false">Sırayla yapın. Eski telefonlarda menü adları biraz farklı olabilir.</string>
+    <string name="phone_maker_bgTitle" formatted="false">Arka planda çalışmasına izin verin</string>
+    <string name="phone_maker_autoTitle" formatted="false">Kendiliğinden başlamasına izin verin</string>
+    <string name="phone_maker_battTitle" formatted="false">Pil sınırı olmasın</string>
+    <string name="phone_maker_lockTitle" formatted="false">Son uygulamalarda kilitleyin</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">Ayarlar, Pil, ardından Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">Arka plan etkinliğine izin ver seçeneğini açın.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">Ayarlar, Uygulamalar, Otomatik başlatma</string>
+    <string name="phone_maker_autoDo" formatted="false">Prayer Times Asia uygulamasını açın.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">Ayarlar, Pil, Arka plan güç tüketimi</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Prayer Times Asia seçin, ardından yüksek arka plan güç kullanımına izin verin.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">Ayarlar, Uygulamalar, Otomatik başlatma</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">Ayarlar, Uygulamalar, Uygulamaları yönet, Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">Otomatik başlatmayı açın.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">Aynı sayfa, Pil tasarrufu</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">Kısıtlama yok seçeneğini seçin.</string>
+    <string name="phone_maker_lockPath" formatted="false">Son uygulamaları açın, Prayer Times Asia kartını aşağı çekin</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">Son uygulamaları açın, Prayer Times Asia kartına basılı tutun</string>
+    <string name="phone_maker_lockDo" formatted="false">Kilide dokunun. Artık Tümünü temizle bunu durdurmaz.</string>
+    <string name="phone_maker_openSettings" formatted="false">Uygulama ayarlarını aç</string>
+    <string name="phone_maker_didThis" formatted="false">Yaptım</string>
+    <string name="phone_maker_thanksTitle" formatted="false">Teşekkürler</string>
+    <string name="phone_maker_thanksBody" formatted="false">Telefonunuzu denetlemek için bir deneme uyarısı gönderin. Telefon güncellendikten sonra tekrarlayın.</string>
+    <string name="phone_maker_seeAgain" formatted="false">Adımları tekrar gör</string>
+    <string name="phone_maker_checkRow" formatted="false">{brand} telefonunuzda uyarıların çalışmasını sağlayın</string>
+    <string name="phone_maker_checkRowSub" formatted="false">Telefon üreticisinin ayarları uygulamayı yine de kapatabilir</string>
+    <string name="phone_maker_checkOpen" formatted="false">Rehberi aç</string>
 </resources>

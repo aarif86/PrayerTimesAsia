@@ -2719,4 +2719,36 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
+    <string name="phone_maker_sheetTitle" formatted="false">اجعل الأذان يعمل على هاتف {brand} هذا</string>
+    <string name="phone_maker_sheetBody" formatted="false">تغلق هواتف {brand} التطبيقات في الخلفية لتوفير البطارية. إذا أُغلق Prayer Times Asia فقد يصمت تنبيه الأذان. ثلاثة إعدادات سريعة تمنع ذلك. تستغرق نحو دقيقة.</string>
+    <string name="phone_maker_show" formatted="false">أرني الإعدادات</string>
+    <string name="phone_maker_later" formatted="false">ذكّرني لاحقًا</string>
+    <string name="phone_maker_stepsTitle" formatted="false">ثلاثة إعدادات، مرة واحدة</string>
+    <string name="phone_maker_stepsSub" formatted="false">نفّذها بالترتيب. قد تختلف أسماء القوائم قليلًا في الهواتف الأقدم.</string>
+    <string name="phone_maker_bgTitle" formatted="false">اسمح له بالعمل في الخلفية</string>
+    <string name="phone_maker_autoTitle" formatted="false">اسمح له بالبدء تلقائيًا</string>
+    <string name="phone_maker_battTitle" formatted="false">بلا قيود للبطارية</string>
+    <string name="phone_maker_lockTitle" formatted="false">اقفلها في التطبيقات الأخيرة</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">الإعدادات، البطارية، ثم Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">فعّل السماح بالنشاط في الخلفية.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">الإعدادات، التطبيقات، التشغيل التلقائي</string>
+    <string name="phone_maker_autoDo" formatted="false">فعّل Prayer Times Asia.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">الإعدادات، البطارية، استهلاك الطاقة في الخلفية</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">اختر Prayer Times Asia ثم اسمح باستهلاك عالٍ للطاقة في الخلفية.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">الإعدادات، التطبيقات، البدء التلقائي</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">الإعدادات، التطبيقات، إدارة التطبيقات، Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">فعّل البدء التلقائي.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">الصفحة نفسها، موفّر البطارية</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">اختر بلا قيود.</string>
+    <string name="phone_maker_lockPath" formatted="false">افتح التطبيقات الأخيرة واسحب بطاقة Prayer Times Asia للأسفل</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">افتح التطبيقات الأخيرة واضغط مطولًا على بطاقة Prayer Times Asia</string>
+    <string name="phone_maker_lockDo" formatted="false">اضغط على القفل. لن يوقفه زر مسح الكل بعد الآن.</string>
+    <string name="phone_maker_openSettings" formatted="false">افتح إعدادات التطبيق</string>
+    <string name="phone_maker_didThis" formatted="false">لقد فعلت ذلك</string>
+    <string name="phone_maker_thanksTitle" formatted="false">شكرًا لك</string>
+    <string name="phone_maker_thanksBody" formatted="false">أرسل تنبيهًا تجريبيًا لفحص هاتفك. كرر ذلك بعد تحديث هاتفك.</string>
+    <string name="phone_maker_seeAgain" formatted="false">اعرض الخطوات مرة أخرى</string>
+    <string name="phone_maker_checkRow" formatted="false">حافظ على عمل التنبيهات على هاتف {brand}</string>
+    <string name="phone_maker_checkRowSub" formatted="false">قد تغلق إعدادات الشركة المصنعة التطبيق</string>
+    <string name="phone_maker_checkOpen" formatted="false">افتح الدليل</string>
 </resources>
