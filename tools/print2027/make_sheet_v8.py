@@ -109,7 +109,7 @@ html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Prayer times in Singapore 2027 by Prayer Times Asia</title><style>{CSS}</style></head><body><div class="page">
 <div class="tiles"><div class="hero"><h1>Prayer times in Singapore.<br><span>All of 2027. On one page.</span></h1><div class="sub">Times follow the MUIS Prayer Timetable 2027.</div></div>
 <div class="spark"><div class="k">Expected dates, MUIS confirms</div><b>Key dates in 2027</b><table class="keys"><tr><td>Ramadan begins</td><td><i>Mon</i> 8 Feb</td></tr><tr><td>Eid al-Fitr</td><td><i>Wed</i> 10 Mar</td></tr><tr><td>Day of Arafah</td><td><i>Sun</i> 16 May</td></tr><tr><td>Eid al-Adha</td><td><i>Mon</i> 17 May</td></tr><tr><td>Islamic New Year 1449</td><td><i>Sun</i> 6 Jun</td></tr><tr><td>Prophet's Birthday</td><td><i>Sun</i> 15 Aug</td></tr></table></div></div>
-<div class="grid"><div><table class="main">{HEAD}{main_rows()}</table><div class="unit"><b>Rows show the 1st, 11th and 21st.</b> Between rows a time can move up to 10 minutes. Scan for the exact day.</div></div>
+<div class="grid"><div><table class="main">{HEAD}{main_rows()}</table><div class="unit"><b>Rows show the 1st, 11th and 21st.</b> Times move up to 10 minutes between rows.</div></div>
 <div class="ram"><div class="k">8 Feb to 9 Mar</div><h2>Ramadan 1448</h2><p>Break your fast at the bold time.</p>
 <table><tr><th>Date</th><th>Fajr</th><th>Iftar</th></tr>{ram_rows()}</table>
 <div class="ramnote">Dates are expected. MUIS confirms the start of Ramadan and Eid.</div></div></div>
