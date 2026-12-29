@@ -488,7 +488,7 @@ ${alts ? ALL_LANGS.filter((x) => alts[x]).map((x) => `<link rel="alternate" href
 <meta property="og:title" content="${esc(o.title)}" />
 <meta property="og:description" content="${esc(o.desc)}" />
 <meta property="og:url" content="${ORIGIN}/${o.path}" />
-<meta property="og:image" content="${ORIGIN}/img/${l === 'ms' || l === 'id' ? `share-${l}` : 'share'}.png" />
+<meta property="og:image" content="${ORIGIN}/img/${(['ms', 'id', 'ar', 'ur', 'bn', 'tr', 'fr'] as string[]).includes(l) ? `share-${l}` : 'share'}.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>${CSS}</style>
 ${THEME}
