@@ -48,7 +48,7 @@ body{margin:0;background:#fff;font-family:"Inter","SF Pro Display","Segoe UI",sy
 h1{margin:5.5mm 0 0;font-size:12.5mm;line-height:1.04;font-weight:700;letter-spacing:-.5mm}
 h1 em{font-style:normal;background:linear-gradient(90deg,#3A3480 0%,#7A5AA8 45%,#C9962F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:2.6mm 0 0;font-size:4.1mm;color:var(--grey);font-weight:500;letter-spacing:-.05mm}
-.tiles{display:grid;grid-template-columns:1fr 62mm;gap:4mm;margin-top:3.5mm;height:42mm}
+.tiles{display:grid;grid-template-columns:1fr 62mm;gap:4mm;margin-top:3.5mm;height:40mm}
 .hero{border-radius:6mm;padding:6mm 7mm;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,#2A2670 0%,#3A3480 30%,#7B4FA6 62%,#D08A4A 92%,#E8B85C 110%)}
 .hero:after{content:"";position:absolute;right:-18mm;top:-22mm;width:62mm;height:62mm;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.55) 0%,rgba(255,226,160,0) 68%)}
 .hero h1{white-space:nowrap;margin:0;font-size:8.8mm;line-height:1.03;font-weight:700;letter-spacing:-.4mm;color:#fff;position:relative;z-index:1}
@@ -58,7 +58,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#3A3480 0%,#7A5AA8 45%,
 .spark .k{font-size:2.6mm;font-weight:700;color:var(--gold)}
 .spark b{white-space:nowrap;font-size:4mm;font-weight:700;letter-spacing:-.15mm;line-height:1.1;margin-top:.5mm}
 .keys{width:100%;margin-top:1.6mm;border-collapse:collapse}
-.keys td{font-size:2.95mm;height:4.75mm;padding:0;border-bottom:.15mm solid #E3E3E8;line-height:1}
+.keys td{font-size:2.95mm;height:4.4mm;padding:0;border-bottom:.15mm solid #E3E3E8;line-height:1}
 .keys tr:last-child td{border-bottom:0}
 .keys td:last-child{text-align:right;font-weight:700;color:var(--indigo);white-space:nowrap}
 .keys td i{font-style:normal;font-weight:500;color:var(--soft)}
@@ -66,11 +66,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#3A3480 0%,#7A5AA8 45%,
 .spark .chart svg{position:absolute;inset:0}
 .spark .lab{position:absolute;font-size:2.3mm;font-weight:700;color:var(--ink);transform:translateX(-50%);white-space:nowrap}
 .spark .lab i{font-style:normal;font-weight:500;color:var(--soft)}
-.grid{display:grid;grid-template-columns:1fr 62mm;gap:6mm;margin-top:5mm;align-items:start}
+.grid{display:grid;grid-template-columns:1fr 62mm;gap:6mm;margin-top:8mm;align-items:start}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .main th{font-size:2.9mm;font-weight:600;color:var(--grey);text-align:right;padding:0 1.5mm 1.8mm 0;border-bottom:.25mm solid var(--ink)}
 
-.main td{text-align:right;font-size:3.5mm;height:4.5mm;padding:0 1.5mm 0 0;font-weight:400}
+.main td{text-align:right;font-size:3.5mm;height:4.45mm;padding:0 1.5mm 0 0;font-weight:400}
 .main tr.r0 td{padding-top:.5mm;height:5mm}.main tr.r2 td{padding-bottom:.5mm;height:5mm;border-bottom:.2mm solid var(--hair)}
 .main td.m{text-align:left;vertical-align:top;padding:.75mm 0 0;font-size:3.5mm;font-weight:700;width:12mm;border-bottom:.2mm solid var(--hair)}
 .main td.d{color:var(--soft);font-size:3mm;width:7mm}
