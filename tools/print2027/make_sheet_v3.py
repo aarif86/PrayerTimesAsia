@@ -99,7 +99,7 @@ html = f'''<!doctype html>
 <div><div class="ram"><div class="rh"><div class="moon">{MOON}</div><h2>Ramadan 1448<small>Break your fast at the bold time</small></h2></div>
 <table><tr><th></th><th>Date</th><th>Fajr<br>am</th><th class="b">Iftar<br>Maghrib pm</th></tr>{ram_rows()}</table></div>
 <div class="ramnote">Ramadan is expected from Mon 8 Feb and Eid on Wed 10 Mar 2027. MUIS confirms the dates.</div></div></div>
-<div class="foot"><div class="qr">{QR}</div><div><h3>Get the free app</h3><p>Scan to see today's exact times and install Prayer Times Asia.<br>For iPhone, Android and Windows. Qibla and azan. No ads.</p><span class="url">prayertimes.asia/2027</span></div>
+<div class="foot"><div class="qr">{QR}</div><div><h3>Get the free app</h3><p>Scan to see today's exact times and install the app.<br>For iPhone, Android and Windows. Qibla and azan. No ads.</p><span class="url">prayertimes.asia/2027</span></div>
 <div class="src"><b>About this sheet.</b> Made and shared freely by Prayer Times Asia, an independent community app. Times are copied from the MUIS Prayer Timetable 2027. This is not an official MUIS publication. Rows show the 1st, 11th and 21st of each month and a time can shift a few minutes between rows.</div></div>
 </div></body></html>'''
 open(f'{out}/singapore-2027-v3.html', 'w').write(html)
