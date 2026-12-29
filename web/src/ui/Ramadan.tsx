@@ -118,7 +118,7 @@ export function SeasonCard({ now }: { now: number }) {
         {season.lastTen && night && night <= 30 && (
           <>
             <ol class="last-ten" aria-hidden="true">
-              {Array.from({ length: s.monthDays(season.hijri.year, 9).length >= 30 ? 10 : 9 }, (_, i) => 21 + i).map((n) => (
+              {Array.from({ length: Math.max(s.monthDays(season.hijri.year, 9).length >= 30 ? 10 : 9, night - 20) }, (_, i) => 21 + i).map((n) => (
                 <li class={`${n % 2 === 1 ? 'odd' : ''} ${n < night ? 'past' : ''} ${n === night ? 'tonight' : ''}`}><i>{n}</i></li>
               ))}
             </ol>
