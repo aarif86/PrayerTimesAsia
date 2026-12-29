@@ -115,7 +115,7 @@ html = f'''<!doctype html>
 <div class="ram"><div class="k">8 Feb to 9 Mar</div><h2>Ramadan 1448</h2><p>Break your fast at the bold time.</p>
 <table><tr><th>Date</th><th>Fajr</th><th>Iftar</th></tr>{ram_rows()}</table>
 <div class="ramnote">Dates are expected. MUIS confirms the start of Ramadan and Eid.</div></div></div>
-<div class="foot"><div class="qr">{QR}</div><div class="cta"><h3>See today's exact times.</h3><p>Scan the code or visit <b>prayertimes.asia/2027</b></p></div><div class="fb"><img src="logo.png" alt=""><span>Prayer Times Asia<small>Free app. No ads.</small></span></div></div>
+<div class="foot"><div class="qr">{QR}</div><div class="cta"><h3>See today's exact times.</h3><p>Scan the code or visit <b>prayertimes.asia/2027</b></p></div><div class="fb"><img src="logo.png" alt=""><span>Prayer Times Asia<small>Free App. No Ads.</small></span></div></div>
 <div class="legal">Made by Prayer Times Asia, an independent app. Times are from the MUIS Prayer Timetable 2027. Not an official MUIS publication. Version 9, Dec 2026. salam@prayertimes.asia</div>
 </div></body></html>'''
 open(f'{out}/singapore-2027-v9.html', 'w').write(html)
