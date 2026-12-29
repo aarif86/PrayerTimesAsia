@@ -40,12 +40,12 @@ body{margin:0;background:#fff;font-family:"Inter","Nunito","Segoe UI",system-ui,
 .hero>*{position:relative;z-index:1}
 .hero img{width:25mm;height:25mm;border-radius:6mm;box-shadow:0 0 0 .6mm rgba(255,255,255,.18)}
 .kick{font-size:3mm;font-weight:700;letter-spacing:.5mm;text-transform:uppercase;color:var(--gold)}
-.hero h1{margin:1.2mm 0 1.4mm;font-size:9mm;line-height:1;font-weight:800;letter-spacing:-.25mm;white-space:nowrap}
+.hero h1{margin:1.2mm 0 1.4mm;font-size:8.2mm;line-height:1;font-weight:800;letter-spacing:-.25mm;white-space:nowrap}
 .hero p{margin:0;font-size:3.5mm;color:#EEF0FA;line-height:1.35}
 .hero p b{color:var(--gold)}
-.yr{margin-left:auto;text-align:right;line-height:.9}
-.yr b{display:block;font-size:17mm;font-weight:300;color:#F2EEE9;letter-spacing:.4mm;padding-bottom:1.6mm;margin-bottom:2mm;border-bottom:.4mm solid var(--gold)}
-.yr span{font-size:2.8mm;font-weight:700;letter-spacing:.5mm;color:var(--gold)}
+.yr{margin-left:auto;text-align:center;line-height:1;flex:none;padding:0 3mm 0 6mm}
+.yr b{display:block;font-size:13mm;font-weight:500;color:#F2EEE9;letter-spacing:.8mm;padding:0 1mm 2mm;margin-bottom:2.2mm;border-bottom:.4mm solid var(--gold)}
+.yr span{font-size:2.5mm;font-weight:700;letter-spacing:.35mm;color:var(--gold)}
 .grid{display:grid;grid-template-columns:1fr 64mm;gap:5mm;margin-top:4.5mm;align-items:start}
 table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
 .main th{font-size:3.1mm;font-weight:800;padding:0 0 1.6mm;text-align:center;color:var(--navy);border-bottom:.6mm solid var(--navy)}
