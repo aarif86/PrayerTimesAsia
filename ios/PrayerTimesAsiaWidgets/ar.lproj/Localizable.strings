@@ -5,6 +5,8 @@
 "The prayer time you are in now, from start to end." = "وقت الصلاة الذي أنت فيه الآن، من بدايته إلى نهايته.";
 "Day bar" = "شريط اليوم";
 "Today's five prayers on one line, with where you are now." = "صلوات اليوم الخمس في سطر واحد، مع موضعك الآن.";
+"Day strip" = "سطر اليوم";
+"The prayer, the time left, and today's six times in one row." = "الصلاة والوقت المتبقي ومواقيت اليوم الستة في سطر واحد.";
 "Next prayer" = "الصلاة التالية";
 "The next prayer and how long to wait." = "الصلاة التالية وكم تنتظر.";
 "Today's timetable" = "جدول اليوم";

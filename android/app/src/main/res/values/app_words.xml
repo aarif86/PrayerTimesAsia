@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">The prayer time you are in now, from start to end.</string>
     <string name="widget_dayBarName" formatted="false">Day bar</string>
     <string name="widget_dayBarHint" formatted="false">Today\'s five prayers on one line, with where you are now.</string>
+    <string name="widget_timeToGo" formatted="false">{time} to go</string>
+    <string name="widget_stripName" formatted="false">Day strip</string>
+    <string name="widget_stripHint" formatted="false">The prayer, the time left, and today\'s six times in one row.</string>
+    <string name="widget_look" formatted="false">Look</string>
+    <string name="widget_sameAsApp" formatted="false">Same as app</string>
+    <string name="widget_showPlace" formatted="false">Show place</string>
+    <string name="widget_showDates" formatted="false">Show dates</string>
+    <string name="widget_datesWhere" formatted="false">Day strip and the Large size show the dates.</string>
+    <string name="widget_editIphone" formatted="false">Touch and hold a widget, then Edit Widget, to pick its look and to show or hide the place and the dates.</string>
+    <string name="widget_allHint" formatted="false">These are for all your widgets. To change only one, touch and hold it and tap the settings or pencil icon.</string>
+    <string name="widget_oneHint" formatted="false">These are for this widget only.</string>
     <string name="widget_nextName" formatted="false">Next prayer</string>
     <string name="widget_nextHint" formatted="false">The next prayer and how long to wait.</string>
     <string name="widget_timetableName" formatted="false">Today\'s timetable</string>

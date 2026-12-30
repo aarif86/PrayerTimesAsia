@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">Tam vakitlere izin ver</string>
     <string name="watch_alerts_no_notify">Bildirim almak için saat ayarlarında Prayer Times Asia bildirimlerine izin verin.</string>
     <string name="watch_alerts_channel">Namaz bildirimleri</string>
+    <string name="time_left" formatted="false">{time} kaldı</string>
+    <string name="time_to_go" formatted="false">{time} sonra</string>
+    <string name="word_imsak">İmsak</string>
+    <string name="word_berbuka">İftar</string>
 </resources>

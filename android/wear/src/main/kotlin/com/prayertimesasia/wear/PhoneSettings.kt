@@ -18,13 +18,14 @@ data class PhoneSettings(
     val methodId: String? = null,
     val asr: String? = null,
     val alertKeys: Map<String, String> = emptyMap(),
+    val hijriAdjustment: Int = 0,
 ) {
     companion object {
         private const val FILE = "phone_settings"
         private const val KEY = "json"
         private val json = Json { ignoreUnknownKeys = true }
 
-        fun of(s: WatchSnapshot) = PhoneSettings(s.phonePlace, s.nudge, s.methodId, s.asr, s.alertKeys)
+        fun of(s: WatchSnapshot) = PhoneSettings(s.phonePlace, s.nudge, s.methodId, s.asr, s.alertKeys, s.hijriAdjustment)
 
         fun remember(context: Context, s: WatchSnapshot) {
             context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(KEY, json.encodeToString(of(s))).apply()

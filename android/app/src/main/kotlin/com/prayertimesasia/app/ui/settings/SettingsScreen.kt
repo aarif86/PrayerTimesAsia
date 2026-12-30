@@ -1,5 +1,7 @@
 package com.prayertimesasia.app.ui.settings
 
+import com.prayertimesasia.app.widget.WidgetUpdater
+import com.prayertimesasia.app.widget.WidgetChoices
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -140,7 +142,7 @@ import java.time.LocalDate
  * Inside Settings the form parts (Section and the rows) take the look's colours and shapes,
  * as the web's `.v12st` does. Elsewhere (the Alerts sheet) they keep their own.
  */
-private val LocalLookForm = staticCompositionLocalOf { false }
+internal val LocalLookForm = staticCompositionLocalOf { false }
 
 /** Colour Bands main page: rows straight on the page, icons in the six band colours. */
 private val LocalBandsMain = staticCompositionLocalOf { false }
@@ -834,8 +836,15 @@ private fun HomeScreenPage(state: AppState, openWidgetPreview: () -> Unit) {
     Section(tr(R.string.settings_widgets), tr(R.string.settings_widgetsFoot)) {
         LinkRow(tr(R.string.settings_seeWidgets), LineIcons.of("tablet-smartphone"), onClick = openWidgetPreview)
     }
+    // The same switches as each widget's own settings, for launchers that have no settings icon on a widget.
+    val context = LocalContext.current
+    val show = WidgetChoices.all(context)
+    Section(null, tr(R.string.widget_datesWhere) + " " + tr(R.string.widget_allHint)) {
+        SwitchRow(tr(R.string.widget_showPlace), show.place) { on -> WidgetChoices.setAll(context, place = on); WidgetUpdater.refresh(context) }
+        SwitchRow(tr(R.string.widget_showDates), show.dates) { on -> WidgetChoices.setAll(context, dates = on); WidgetUpdater.refresh(context) }
+    }
     Section(tr(R.string.phone_settings_wearTitle), tr(R.string.phone_settings_watchSends)) {
-        Text(tr(R.string.phone_settings_wearHow), style = Txt.body, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+        Text(tr(R.string.phone_settings_wearHow), style = Txt.body, color = fg(), modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
     }
 }
 

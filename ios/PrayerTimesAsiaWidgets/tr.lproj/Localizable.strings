@@ -5,6 +5,8 @@
 "The prayer time you are in now, from start to end." = "Şu an içinde bulunduğunuz namaz vakti, başından sonuna.";
 "Day bar" = "Gün çubuğu";
 "Today's five prayers on one line, with where you are now." = "Bugünün beş namazı tek satırda, şu an nerede olduğunuzla.";
+"Day strip" = "Gün şeridi";
+"The prayer, the time left, and today's six times in one row." = "Namaz, kalan süre ve bugünün altı vakti tek satırda.";
 "Next prayer" = "Sonraki namaz";
 "The next prayer and how long to wait." = "Sonraki namaz ve ne kadar bekleneceği.";
 "Today's timetable" = "Bugünün vakitleri";

@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">نماز کا وہ وقت جس میں آپ ابھی ہیں، شروع سے آخر تک۔</string>
     <string name="widget_dayBarName" formatted="false">دن کی پٹی</string>
     <string name="widget_dayBarHint" formatted="false">آج کی پانچ نمازیں ایک لکیر پر، آپ ابھی کہاں ہیں اس کے ساتھ۔</string>
+    <string name="widget_timeToGo" formatted="false">{time} میں</string>
+    <string name="widget_stripName" formatted="false">دن کی قطار</string>
+    <string name="widget_stripHint" formatted="false">نماز، باقی وقت، اور آج کے چھ اوقات ایک قطار میں۔</string>
+    <string name="widget_look" formatted="false">انداز</string>
+    <string name="widget_sameAsApp" formatted="false">ایپ جیسا</string>
+    <string name="widget_showPlace" formatted="false">جگہ دکھائیں</string>
+    <string name="widget_showDates" formatted="false">تاریخیں دکھائیں</string>
+    <string name="widget_datesWhere" formatted="false">تاریخیں دن کی قطار اور بڑے سائز میں دکھتی ہیں۔</string>
+    <string name="widget_editIphone" formatted="false">ویجیٹ کو دبا کر رکھیں، پھر ویجیٹ میں ترمیم کریں، تاکہ اس کا انداز چنیں اور جگہ اور تاریخیں دکھائیں یا چھپائیں۔</string>
+    <string name="widget_allHint" formatted="false">یہ آپ کے تمام ویجیٹس کے لیے ہے۔ صرف ایک بدلنے کے لیے اسے دبا کر رکھیں اور سیٹنگز یا پنسل کے آئیکن پر ٹیپ کریں۔</string>
+    <string name="widget_oneHint" formatted="false">یہ صرف اس ویجیٹ کے لیے ہیں۔</string>
     <string name="widget_nextName" formatted="false">اگلی نماز</string>
     <string name="widget_nextHint" formatted="false">اگلی نماز اور کتنا انتظار۔</string>
     <string name="widget_timetableName" formatted="false">آج کا نظام الاوقات</string>

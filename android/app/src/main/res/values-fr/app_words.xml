@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">Le temps de prière où vous êtes, du début à la fin.</string>
     <string name="widget_dayBarName" formatted="false">Barre du jour</string>
     <string name="widget_dayBarHint" formatted="false">Les cinq prières du jour sur une ligne, avec où vous en êtes.</string>
+    <string name="widget_timeToGo" formatted="false">dans {time}</string>
+    <string name="widget_stripName" formatted="false">Bandeau du jour</string>
+    <string name="widget_stripHint" formatted="false">La prière, le temps restant et les six horaires du jour sur une ligne.</string>
+    <string name="widget_look" formatted="false">Apparence</string>
+    <string name="widget_sameAsApp" formatted="false">Comme l\'application</string>
+    <string name="widget_showPlace" formatted="false">Afficher le lieu</string>
+    <string name="widget_showDates" formatted="false">Afficher les dates</string>
+    <string name="widget_datesWhere" formatted="false">Le Bandeau du jour et le Grand format affichent les dates.</string>
+    <string name="widget_editIphone" formatted="false">Touchez un widget de façon prolongée, puis Modifier le widget, pour choisir son apparence et afficher ou masquer le lieu et les dates.</string>
+    <string name="widget_allHint" formatted="false">Ces choix valent pour tous vos widgets. Pour n\'en changer qu\'un, touchez-le de façon prolongée puis touchez l\'icône de réglages ou de crayon.</string>
+    <string name="widget_oneHint" formatted="false">Ces choix valent pour ce widget seulement.</string>
     <string name="widget_nextName" formatted="false">Prochaine prière</string>
     <string name="widget_nextHint" formatted="false">La prochaine prière et le temps d\'attente.</string>
     <string name="widget_timetableName" formatted="false">Horaires du jour</string>

@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">Waktu salat saat ini, dari awal sampai akhir.</string>
     <string name="widget_dayBarName" formatted="false">Bar hari ini</string>
     <string name="widget_dayBarHint" formatted="false">Lima salat hari ini dalam satu garis, dengan posisi Anda saat ini.</string>
+    <string name="widget_timeToGo" formatted="false">dalam {time}</string>
+    <string name="widget_stripName" formatted="false">Strip hari ini</string>
+    <string name="widget_stripHint" formatted="false">Salat, sisa waktu, dan enam waktu hari ini dalam satu baris.</string>
+    <string name="widget_look" formatted="false">Tampilan</string>
+    <string name="widget_sameAsApp" formatted="false">Sama seperti aplikasi</string>
+    <string name="widget_showPlace" formatted="false">Tampilkan tempat</string>
+    <string name="widget_showDates" formatted="false">Tampilkan tanggal</string>
+    <string name="widget_datesWhere" formatted="false">Strip hari ini dan ukuran Besar menampilkan tanggal.</string>
+    <string name="widget_editIphone" formatted="false">Sentuh dan tahan widget, lalu Edit Widget, untuk memilih tampilannya dan menampilkan atau menyembunyikan tempat dan tanggal.</string>
+    <string name="widget_allHint" formatted="false">Ini untuk semua widget Anda. Untuk mengubah satu saja, sentuh dan tahan widget itu lalu ketuk ikon setelan atau pensil.</string>
+    <string name="widget_oneHint" formatted="false">Ini hanya untuk widget ini.</string>
     <string name="widget_nextName" formatted="false">Salat berikutnya</string>
     <string name="widget_nextHint" formatted="false">Salat berikutnya dan sisa waktunya.</string>
     <string name="widget_timetableName" formatted="false">Jadwal hari ini</string>

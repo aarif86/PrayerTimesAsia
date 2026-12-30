@@ -26,15 +26,6 @@ enum WidgetText {
         return Text(short(from, until))
     }
 
-    /// "25 Nov · 15 Jumada al-Akhirah 1448".
-    static func dateLine(_ s: WidgetSnapshot, date: Date, day: PrayerDay) -> String {
-        let f = DateFormatter()
-        f.timeZone = s.timeZone
-        f.dateFormat = "d MMM"
-        let hijri = Hijri.format(date, timeZone: s.timeZone, style: s.naming, adjustment: s.hijriAdjustment ?? 0)
-        return "\(f.string(from: date)) · \(hijri)"
-    }
-
     static func timeParts(_ s: WidgetSnapshot, _ date: Date) -> (time: String, suffix: String?) {
         let f = DateFormatter()
         f.timeZone = s.timeZone
@@ -70,7 +61,7 @@ struct WidgetList: View {
     let style: TodayStyle
     var size: CGFloat
     var compact: Bool
-    /// False on the Large timetable: no live timers there, see TimetableCard.
+    /// False where live timers must not run.
     var live: Bool = true
 
     var body: some View {
@@ -262,89 +253,5 @@ struct WidgetSimpleHero: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-    }
-}
-
-/// What a Small or Medium widget says: the prayer (or, in Ramadan, Berbuka or Imsak), when,
-/// and how long until.
-struct WidgetHeadline {
-    var title: String
-    var target: Date
-    /// The prayer whose colour Colour Bands uses.
-    var prayer: Prayer
-    /// Ramadan only: the next prayer as a small line.
-    var nextLine: String?
-    /// True when title/target replace the next prayer (Ramadan).
-    var isFast: Bool
-}
-
-/// The Small widget and the left half of the Medium widget, in each look.
-struct WidgetHeadlineFace: View {
-    let snapshot: WidgetSnapshot
-    let day: PrayerDay?
-    let date: Date
-    let style: TodayStyle
-    let head: WidgetHeadline
-    /// Medium: the left half is narrower, so things are a little smaller.
-    var medium: Bool
-
-    var body: some View {
-        let pal = WidgetPal.of(style)
-        let time = snapshot.format(head.target)
-        let override: String? = head.isFast ? head.title : nil
-        let target: Date? = head.isFast ? head.target : nil
-        switch style.look {
-        case .bands:
-            VStack(alignment: .leading, spacing: 0) {
-                Text("\(snapshot.placeName) \(snapshot.flag)").font(.system(size: 12, weight: .semibold)).opacity(0.9).lineLimit(1)
-                Spacer(minLength: 0)
-                Text(head.title).font(.system(size: medium ? 22 : 26, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
-                Text(time).font(.system(size: medium ? 26 : 30, weight: .light, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
-                WidgetText.countdown(date, head.target, window: medium ? WidgetText.roomyWindow : WidgetText.tightWindow)
-                    .font(.system(size: 14, weight: .bold).monospacedDigit()).opacity(0.98)
-            }
-            .foregroundStyle(.white)
-            .padding(14)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        case .simple:
-            VStack(spacing: 2) {
-                Text(W("widget.nextPrayer")).font(.system(size: 12, weight: .medium)).foregroundStyle(pal.fg2)
-                Text(head.title).font(.system(size: medium ? 28 : 32, weight: .bold, design: .rounded)).foregroundStyle(pal.hero)
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                WidgetText.countdown(date, head.target, window: medium ? WidgetText.roomyWindow : WidgetText.tightWindow)
-                    .font(.system(size: medium ? 18 : 21, weight: .bold, design: .rounded).monospacedDigit())
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                    .padding(.horizontal, 14).padding(.vertical, 3)
-                    .background(pal.cur, in: Capsule())
-                Text(time).font(.system(size: 14)).foregroundStyle(pal.fg2)
-            }
-            .foregroundStyle(pal.fg)
-            .multilineTextAlignment(.center)
-            .padding(12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        case .sunPath:
-            VStack(alignment: .leading, spacing: 4) {
-                Text("\(snapshot.placeName) \(snapshot.flag)").font(.system(size: 12)).foregroundStyle(pal.fg2).lineLimit(1)
-                if let day {
-                    AnyView(WidgetSunHero(snapshot: snapshot, day: day, date: date, pal: pal, big: false, title: override, target: target))
-                    Spacer(minLength: 0)
-                    SunArc(day: day, now: date, ink: pal.fg, line: Color(red: 0.85, green: 0.45, blue: 0.18))
-                        .frame(height: medium ? 34 : 42)
-                        .shadow(color: Color(red: 0.95, green: 0.6, blue: 0.25).opacity(0.7), radius: 5)
-                }
-            }
-            .foregroundStyle(pal.fg)
-            .padding(14)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        default:
-            if let day {
-                VStack {
-                    AnyView(WidgetDialFace(snapshot: snapshot, day: day, date: date, pal: pal, gold: style.look == .gold,
-                                           size: medium ? 128 : 140, title: override, target: target))
-                }
-                .padding(medium ? 6 : 8)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-        }
     }
 }

@@ -43,6 +43,9 @@ struct WidgetSnapshot: Codable, Sendable {
     var appLang: String? = nil
     /// The app's Light/Dark choice ("light", "dark" or "system"), so the widgets match the app and not only the phone.
     var appearance: String? = nil
+    /// The second Jumaat when it was chosen for today. The iPhone's widgets read it from the App Group; the
+    /// Apple Watch has its own, so it is sent along.
+    var secondJumuah: Date? = nil
 
     struct Fast: Codable, Sendable { var imsak: Date; var berbuka: Date }
     struct FastWords: Codable, Sendable { var imsak: String; var berbuka: String }
@@ -75,13 +78,24 @@ struct WidgetSnapshot: Codable, Sendable {
         days.compactMap(\.prayerDay).flatMap { $0.ordered }
     }
 
+    /// Last night's Maghrib and Isyak, taken as today's a day earlier, since the snapshot starts today. In a
+    /// northern summer Isyak can itself be after midnight, and until then it is still Maghrib.
+    private var lastNight: [(prayer: Prayer, time: Date)] {
+        guard let day = days.first?.prayerDay else { return [] }
+        return [.maghrib, .isha].map { ($0, day.time($0).addingTimeInterval(-86_400)) }
+    }
+
     func next(after now: Date) -> (prayer: Prayer, time: Date)? {
-        guard let next = timeline.first(where: { $0.time > now }) else { return nil }
+        guard let coming = timeline.first(where: { $0.time > now }) else { return nil }
+        let next = lastNight.first { $0.time > now && $0.time < coming.time } ?? coming
         return SecondJumuah.apply(next, dhuhr: day(containing: now)?.time(.dhuhr), now: now)
     }
 
+    /// The prayer time that began last. The snapshot starts today, so between midnight and Subuh that is
+    /// last night's Isyak. Without it the rings were blank until Subuh.
     func current(at now: Date) -> (prayer: Prayer, time: Date)? {
-        timeline.last { $0.time <= now }
+        if let last = timeline.last(where: { $0.time <= now }) { return last }
+        return lastNight.last { $0.time <= now }
     }
 
     func day(containing now: Date) -> PrayerDay? {
