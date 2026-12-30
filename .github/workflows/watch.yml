@@ -59,12 +59,27 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=$(find build/dd/Build/Products -maxdepth 2 -name 'PrayerTimesAsiaWatch.app' | head -1)
           xcrun simctl install "$UDID" "$APP"
-          for look in centre sunpath bands simple gold; do
+          shot() { # name, then the app's picture arguments
+            local name=$1; shift
             xcrun simctl terminate "$UDID" com.prayertimesasia.app.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.prayertimesasia.app.watchkitapp -demo -$look
-            sleep 6
-            xcrun simctl io "$UDID" screenshot "../watch-shots/W-$look.png"
+            xcrun simctl launch "$UDID" com.prayertimesasia.app.watchkitapp -demo "$@"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "../watch-shots/$name.png"
+          }
+          shot warmup -centre; sleep 6
+          for look in centre sunpath bands simple gold; do
+            shot "W-$look" -$look -at 17:36
+            shot "W-list-$look" -$look -at 17:36 -list
+            shot "W-night-$look" -$look -at 1:30
+            shot "W-ramadan-$look" -$look -at 16:35 -ramadan
+            shot "W-faces-$look" -$look -at 17:36 -faces
+            shot "W-facesnight-$look" -$look -at 1:30 -faces
+            shot "W-facesmono-$look" -$look -at 17:36 -facesmono
+            shot "W-ar-$look" -$look -at 19:40 -lang ar
           done
+          shot W-facesar-sunpath -sunpath -at 17:36 -faces -lang ar
+          shot W-last-centre -centre -at 19:07
+          rm -f ../watch-shots/warmup.png
 
       - name: Publish pictures
         if: always()
@@ -80,4 +95,4 @@ jobs:
           cp watch-shots/*.png . 2>/dev/null || exit 0
           git add *.png
           git commit -m "Watch pictures"
-          git push -f origin HEAD:refs/heads/watch-screenshots-${GITHUB_HEAD_REF:-main}
+          git push -f origin HEAD:refs/heads/watch-screenshots-$(echo "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" | tr / -)
