@@ -1389,6 +1389,9 @@ function demoPreferences(demo: Demo): Preferences {
   if (q.get('sunnah') === 'off') p.showSunnah = false
   // Screenshots skip the quick guide unless they ask for it (?guide=1).
   p.guideShown = q.get('guide') !== '1'
+  // ?guide=1 opens the quick guide straight away, without the "You are all set" card first
+  // (the website's "First time in the app" button promises the guide).
+  if (q.get('guide') === '1') p.allSetShown = true
   for (let back = 1; back <= 3; back++) {
     p.prayedLog[dayKey(now - back * 86_400_000, 'Asia/Singapore')] = [...OBLIGATORY]
   }
