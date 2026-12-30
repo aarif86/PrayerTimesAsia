@@ -135,7 +135,7 @@ data class DemoConfig(
                     timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.2966, 103.852)),
                 musafirEnabled = true, musafirChipDismissed = false, arrivedAt = t,
                 trip = listOf(
-                    TripStop(id = "t1", countryCode = here.countryCode, countryName = here.countryName, placeName = here.name, arrived = t),
+                    TripStop(id = "t1", countryCode = here.countryCode.orEmpty(), countryName = here.countryName.orEmpty(), placeName = here.name, arrived = t),
                     TripStop(id = "t2", countryCode = "SG", countryName = "Singapore", placeName = "Singapore", arrived = t - 86_400_000L * 30),
                 ),
             )
