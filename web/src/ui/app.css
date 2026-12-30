@@ -39,6 +39,9 @@
   /* Words on an accent-filled button: dark on the soft peach, white on the deep light-theme orange. */
   --on-accent: rgba(0, 0, 0, 0.82);
   --gold: rgb(255, 214, 128);
+  /* Soft gold for FILLED buttons and chips in every look, with navy words on it. Never the deep mustard. */
+  --gold-fill: #E2B65A;
+  --on-gold: #151A45;
   /* Gold for words, not just shapes: strong enough to read (WCAG AA) on this theme. */
   --gold-text: rgb(255, 214, 128);
   --green: rgb(48, 209, 88);
@@ -63,6 +66,8 @@
   --accent: rgb(178, 84, 31);
   --on-accent: #fff;
   --gold: rgb(184, 128, 10);
+  --gold-fill: #E2B65A;
+  --on-gold: #151A45;
   --gold-text: rgb(88, 57, 0);
   --green: rgb(36, 168, 70);
   --grade-d: rgba(0, 0, 0, 0.55);
@@ -382,7 +387,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .mode-row-name { flex: 1; min-width: 0; display: flex; text-align: left; padding: 0; color: inherit; }
 .mode-switch { flex: none; padding: 2px; border-radius: 10px; }
 .mode-switch button { flex: none; padding: 6px 9px; font-size: 13px; border-radius: 8px; }
-.mode-switch button.mode-alarm[aria-pressed="true"] { background: var(--gold, #E2B65A); color: #151A45; }
+.mode-switch button.mode-alarm[aria-pressed="true"] { background: var(--gold-fill, #E2B65A); color: var(--on-gold, #151A45); }
 .mode-cards { display: grid; gap: 10px; margin-bottom: 18px; }
 .mode-card { display: block; border-radius: 18px; background: var(--glass); border: 2px solid var(--stroke); color: inherit; }
 .mode-card-pick { display: block; width: 100%; text-align: left; padding: 14px 16px; color: inherit; background: none; border-radius: 16px; }
@@ -395,7 +400,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .check-card { display: block; width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 18px; color: inherit; }
 .check-card-head { display: flex; gap: 8px; align-items: center; font-size: 16px; }
 .check-card .sub { display: block; font-size: 13px; color: var(--fg2); margin-top: 4px; }
-.check-card-btn { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--gold, #E2B65A); color: #151A45; font-weight: 700; font-size: 14px; }
+.check-card-btn { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--gold-fill, #E2B65A); color: var(--on-gold, #151A45); font-weight: 700; font-size: 14px; }
 .check-card.warn .check-card-head svg { color: var(--accent); }
 .sheet-back { color: var(--accent); margin-bottom: 8px; }
 .check-row { align-items: flex-start; }

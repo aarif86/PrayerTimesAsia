@@ -795,7 +795,7 @@ private fun SurprisesPreview(state: AppState) {
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             items.indices.forEach { i ->
                 Box(Modifier.size(22.dp).clickable { index = i }.semantics { contentDescription = items[i].first }, contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(7.dp).clip(CircleShape).background(if (i == index) Palette.gold else fg().copy(alpha = 0.2f)))
+                    Box(Modifier.size(7.dp).clip(CircleShape).background(if (i == index) Palette.goldFill else fg().copy(alpha = 0.2f)))
                 }
             }
         }

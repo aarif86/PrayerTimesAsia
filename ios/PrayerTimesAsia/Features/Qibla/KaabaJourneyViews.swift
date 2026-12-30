@@ -546,7 +546,7 @@ private struct KaabaJourneyPage: View {
                 HStack(spacing: 12) {
                     ZStack {
                         if i == j.stops.count - 1 { Circle().fill(Theme.gold.opacity(0.3)).frame(width: 20, height: 20) }
-                        Circle().fill(Theme.gold).frame(width: 12, height: 12)
+                        Circle().fill(Theme.goldFill).frame(width: 12, height: 12)
                     }
                     .frame(width: 20)
                     .accessibilityHidden(true)

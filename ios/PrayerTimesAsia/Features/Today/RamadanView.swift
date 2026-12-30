@@ -785,7 +785,7 @@ private struct FastSteps: View {
             ForEach(0..<3, id: \.self) { i in
                 VStack(spacing: 4) {
                     Circle()
-                        .fill(i == step.index ? Theme.gold : i < step.index ? Theme.gold.opacity(0.6) : Color.secondary.opacity(0.3))
+                        .fill(i == step.index ? Theme.goldFill : i < step.index ? Theme.gold.opacity(0.6) : Color.secondary.opacity(0.3))
                         .frame(width: 14, height: 14)
                         .overlay { if i == step.index { Circle().stroke(Theme.gold.opacity(0.3), lineWidth: 4) } }
                     Text(names[i]).font(.footnote.weight(i == step.index ? .heavy : .regular))
