@@ -44,7 +44,7 @@ export type GpsStatus = 'idle' | 'locating' | 'denied' | 'unavailable' | 'ok'
 /** Screenshot / demo mode, from the URL: ?demo&now=2026-10-25T00:49:00%2B08:00&style=centre&appearance=dark&tab=today */
 export interface Demo {
   now: number | null
-  variant: 'home' | 'travel' | 'visitor' | 'makkah'
+  variant: 'home' | 'travel' | 'visitor' | 'makkah' | 'madinah'
   more: boolean
   aligned: boolean
   /** Screenshots only: pretend the compass points this way (?heading=118). */
@@ -1350,7 +1350,7 @@ function parseDemo(): Demo | null {
   const tab = q.get('tab') as Tab | null
   return {
     now: Number.isNaN(parsed) ? null : parsed,
-    variant: variant === 'travel' || variant === 'visitor' || variant === 'makkah' ? variant : 'home',
+    variant: variant === 'travel' || variant === 'visitor' || variant === 'makkah' || variant === 'madinah' ? variant : 'home',
     more: q.get('more') === '1',
     aligned: q.get('aligned') === '1',
     heading: q.has('heading') && Number.isFinite(Number(q.get('heading'))) ? Number(q.get('heading')) : null,
@@ -1389,6 +1389,9 @@ function demoPreferences(demo: Demo): Preferences {
   if (q.get('sunnah') === 'off') p.showSunnah = false
   // Screenshots skip the quick guide unless they ask for it (?guide=1).
   p.guideShown = q.get('guide') !== '1'
+  // ?guide=1 opens the quick guide straight away, without the "You are all set" card first
+  // (the website's "First time in the app" button promises the guide).
+  if (q.get('guide') === '1') p.allSetShown = true
   for (let back = 1; back <= 3; back++) {
     p.prayedLog[dayKey(now - back * 86_400_000, 'Asia/Singapore')] = [...OBLIGATORY]
   }
@@ -1454,6 +1457,12 @@ function demoPreferences(demo: Demo): Preferences {
     p.lastCountryCode = 'SA'
     p.musafirEnabled = true
   }
+  // ?demo=madinah: standing at Masjid Nabawi, for the website pictures.
+  if (demo.variant === 'madinah') {
+    p.manualPlace = { id: 'demo-madinah', name: 'Madinah', countryCode: 'SA', countryName: 'Saudi Arabia', timeZoneID: 'Asia/Riyadh', coordinates: { latitude: 24.46727, longitude: 39.61098 } }
+    p.lastCountryCode = 'SA'
+    p.musafirEnabled = true
+  }
   if (demo.variant === 'travel') {
     p.manualPlace = { id: 'demo-hanoi', name: 'Hoàn Kiếm', region: 'Hanoi', countryCode: 'VN', countryName: 'Vietnam', timeZoneID: 'Asia/Ho_Chi_Minh', coordinates: { latitude: 21.0285, longitude: 105.8542 } }
     p.lastCountryCode = 'VN'
@@ -1479,6 +1488,12 @@ function demoPreferences(demo: Demo): Preferences {
         p.stayLonger = false
         p.wasTraveller = false
     p.arrivalBannerDismissed = false
+    // ?home=1: show that city as the person's own place, with no welcome card (website demo).
+    if (q.get('home') === '1') {
+      p.musafirEnabled = false
+      p.musafirChipDismissed = true
+      p.arrivalBannerDismissed = true
+    }
   }
   return p
 }
