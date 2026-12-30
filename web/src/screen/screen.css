@@ -440,5 +440,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scr.scr-look-dial .scr-side .scr-grid .scr-cell.on .scr-name { color: var(--fg); }
 
 .scr .scr-side .scr-grid .scr-syuruk .scr-t, .scr .scr-side .scr-grid .scr-imsak .scr-t { font-size: calc(var(--u) * 4.2); }
+/* The iqamah time on each row is a small line under the name. Without this it picked up the big prayer-time size above, the rows grew taller than the screen and the clock rode up over the date. */
+.scr .scr-side .scr-grid .scr-cell .scr-iq .scr-t { font-size: 1.25em; font-weight: 700; justify-self: auto; }
+.scr .scr-side .scr-grid .scr-cell .scr-iq { line-height: 1.15; }
+.scr .scr-side .scr-grid:not(.no-iq) .scr-cell { padding-block: calc(var(--u) * 0.35); }
+.scr .scr-side .scr-grid:not(.no-iq) .scr-syuruk { padding-block: calc(var(--u) * 0.9); }
+/* The dial already says what is next and how long is left, so the pill under the clock is not repeated here. It used to spill down over the first row. */
+.scr-side .scr-hero:not(.scr-hero-eid) .scr-next, .scr-side .scr-hero .scr-progress { display: none; }
 
 .landscape .scr-look-dial .scr-ramadan, .landscape .scr-look-dial .scr-friday, .landscape .scr-look-surau .scr-ramadan, .landscape .scr-look-surau .scr-friday { grid-column: 1 / -1; }
