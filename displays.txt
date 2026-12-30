@@ -1,0 +1,1 @@
+virtual 2 ok=1 move=0 main=2 points=1072x670 pixels=2144x1340
