@@ -162,21 +162,21 @@ private fun DrawScope.bezelDial(look: Look, heading: Float, rel: Float, aligned:
     drawCircle(if (aligned) green else c(0x4F74C8), r * 0.91f, style = Stroke(r * 0.18f))
     rotate(-heading) {
         // N marker on the bezel
-        drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.9f, 0f))
+        drawCircle(c(0xCF6B66), 4.dp.toPx(), onRing(r * 0.9f, 0f))
     }
-    drawLine(c(0xE8903A), center, onRing(r * 0.62f, rel), 4.dp.toPx(), StrokeCap.Round)
-    drawCircle(c(0xE8903A), 6.dp.toPx(), center)
+    drawLine(look.accent, center, onRing(r * 0.62f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(look.accent, 6.dp.toPx(), center)
     kaabah(onRing(r * 0.9f, rel), 0.9f)
 }
 
 private fun DrawScope.bandsDial(heading: Float, rel: Float, aligned: Boolean, green: Color) {
     val r = size.minDimension / 2
-    val sweep = Brush.sweepGradient(listOf(c(0xDB4F5A), c(0x226E5C), c(0x82994A), c(0xDB7824), c(0xDB4F5A)))
+    val sweep = Brush.sweepGradient(listOf(calmBand("isha"), calmBand("fajr"), calmBand("sunrise"), calmBand("asr"), calmBand("isha")))
     drawCircle(sweep, r * 0.9f, style = Stroke(r * 0.2f))
     if (aligned) drawCircle(green, r * 0.76f, style = Stroke(3.dp.toPx()))
-    rotate(-heading) { drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.62f, 0f)) }
-    drawLine(c(0xDB7824), center, onRing(r * 0.55f, rel), 4.dp.toPx(), StrokeCap.Round)
-    drawCircle(c(0xDB7824), 5.dp.toPx(), center)
+    rotate(-heading) { drawCircle(c(0xCF6B66), 4.dp.toPx(), onRing(r * 0.62f, 0f)) }
+    drawLine(Color.White, center, onRing(r * 0.55f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(Color.White, 5.dp.toPx(), center)
     kaabah(onRing(r * 0.9f, rel), 0.85f)
 }
 
@@ -240,13 +240,13 @@ private fun DrawScope.sunCurve(look: Look, rel: Float) {
         val y = h * 0.52f - (sin(i / steps.toFloat() * 2 * Math.PI.toFloat() * 1.2f) * h * 0.10f)
         if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
     }
-    drawPath(path, c(0xD9803A), style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+    drawPath(path, look.accent, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
     // Where you face is the middle; the Ka'bah slides along as you turn.
     val x = (w / 2 + (rel / 180f) * (w * 0.42f)).coerceIn(w * 0.08f, w * 0.92f)
     drawLine(look.fg, Offset(x, h * 0.34f), Offset(x, h * 0.50f), 2.dp.toPx())
     kaabah(Offset(x, h * 0.30f), 1.1f)
-    drawCircle(c(0xFFE9A8).copy(alpha = .6f), 12.dp.toPx(), Offset(w / 2, h * 0.52f))
-    drawCircle(c(0xFFD66B), 6.dp.toPx(), Offset(w / 2, h * 0.52f))
+    drawCircle(look.accent.copy(alpha = .28f), 12.dp.toPx(), Offset(w / 2, h * 0.52f))
+    drawCircle(look.accent, 6.dp.toPx(), Offset(w / 2, h * 0.52f))
 }
 
 /** A small drawn icon for each choice: speaker (Azan), bell (Notification), alarm clock (Alarm), crossed bell (Off). */

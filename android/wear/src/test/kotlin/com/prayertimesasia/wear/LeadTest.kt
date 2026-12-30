@@ -12,6 +12,7 @@ class LeadTest {
         WatchSnapshot.Entry(p, name, day * 86400L + h * 3600L + m * 60L, "$h:$m")
 
     private val snap = WatchSnapshot(
+        zone = "UTC",
         entries = listOf(
             e("fajr", "Subuh", 5, 41), e("sunrise", "Syuruk", 6, 58), e("dhuhr", "Zohor", 13, 6),
             e("asr", "Asar", 16, 28), e("maghrib", "Maghrib", 19, 12), e("isha", "Isyak", 20, 22),
@@ -25,24 +26,59 @@ class LeadTest {
     @Test fun insidePrayerShowsTimeLeftToPrayIt() {
         val l = Lead.of(snap, at(18, 53))!!
         assertEquals("Asar", l.name)
-        assertTrue(l.inWindow)
-        assertEquals("Asar", l.kicker)
+        assertEquals(false, l.isNext)
         assertEquals("19m", l.count)
-        assertEquals("left to pray", l.label)
+        assertEquals("19m left", l.line)
+        assertEquals("left", l.word)
     }
 
     @Test fun betweenSyurukAndZohorTheNextPrayerLeadsNeverSunrise() {
         val l = Lead.of(snap, at(12, 9))!!
         assertEquals("Zohor", l.name)
-        assertEquals("Next prayer", l.kicker)
-        assertEquals("57m", l.count)
-        assertEquals("until Zohor", l.label)
+        assertEquals("dhuhr", l.prayer)
+        assertTrue(l.isNext)
+        assertEquals("57m to go", l.line)
     }
 
     @Test fun afterIsyakCountsToTomorrowsSubuh() {
         val l = Lead.of(snap, at(22, 0))!!
         assertEquals("Isyak", l.name)
         assertEquals("7h 42m", l.count)
+    }
+
+    /** An older phone app sends no yesterday: Isyak is still open between midnight and Subuh. */
+    @Test fun beforeSubuhIsyakIsStillOpen() {
+        val l = Lead.of(snap, at(1, 30))!!
+        assertEquals("Isyak", l.name)
+        assertEquals("4h 11m left", l.line)
+        assertEquals(6, Lead.today(snap, at(1, 30)).size)
+        assertEquals(0L, Lead.today(snap, at(1, 30)).first().t / 86400)
+    }
+
+    @Test fun wordsThatComeBeforeTheTimeStayInFront() {
+        val l = Lead.of(snap.copy(labelTimeToGo = "dalam {time}"), at(12, 9))!!
+        assertEquals("dalam 57m", l.line)
+        assertEquals("dalam", l.word)
+    }
+
+    @Test fun ramadanCountsToBerbukaByDayAndImsakAtNight() {
+        fun fast(day: Int) = WatchSnapshot.Fast(day * 86400L + 5 * 3600 + 31 * 60, day * 86400L + 19 * 3600 + 12 * 60)
+        val r = snap.copy(fasts = listOf(fast(0), fast(1)), wordImsak = "Imsak", wordBerbuka = "Berbuka")
+        val day = Lead.of(r, at(16, 37))!!
+        assertEquals("Berbuka", day.name)
+        assertEquals("maghrib", day.prayer)
+        assertEquals("2h 35m to go", day.line)
+        val night = Lead.of(r, at(22, 0))!!
+        assertEquals("Imsak", night.name)
+        assertEquals("7h 31m to go", night.line)
+        val beforeDawn = Lead.of(r, at(4, 18))!!
+        assertEquals("1h 13m", beforeDawn.count)
+        // Between Imsak and Subuh the fast has begun.
+        assertEquals("Berbuka", Lead.of(r, at(5, 35))!!.name)
+        // The last fast is over: back to the prayers.
+        assertEquals("Maghrib", Lead.of(snap.copy(fasts = listOf(fast(0))), at(19, 30))!!.name)
+        // Ramadan is days away: nothing changes yet.
+        assertEquals("Asar", Lead.of(snap.copy(fasts = listOf(fast(3))), at(17, 0))!!.name)
     }
 
     @Test fun minutesRoundUpAndNeverShowSeconds() {
