@@ -428,6 +428,8 @@ final class AppModel {
     /// Applies a `-tab <name>` launch argument once the UI is up (screenshots).
     func applyDemoTab() {
         let args = ProcessInfo.processInfo.arguments
+        // Store pictures show the official times, not the worked out ones.
+        if args.contains("-place") { refreshOfficialTimetable() }
         if let i = args.firstIndex(of: "-tab"), i + 1 < args.count, let tab = Tab(rawValue: args[i + 1]) {
             if tab == .journey { showJourney = true } else if tab == .wakeup { showWakeUp = true } else { selectedTab = tab }
         }

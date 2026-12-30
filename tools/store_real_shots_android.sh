@@ -6,6 +6,7 @@ APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n1)
 adb install -r -g "$APK"
 adb shell settings put global sysui_demo_allowed 1
 adb shell settings put system time_12_24 24
+adb shell settings put global hide_error_dialogs 1   # no "isn't responding" box over a picture
 bar() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
 bar enter
 shot() { # name, time as hhmm, moment with zone, extras
