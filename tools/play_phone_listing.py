@@ -39,5 +39,13 @@ for f in files:
 got = len(call("GET", BASE + spot).get("images", []))
 if got != len(files):
     sys.exit(f"Google has {got} pictures, expected {len(files)}. Not saved.")
-call("POST", f"{BASE}/edits/{edit}:commit")
-print("Sent. The new pictures show on Google Play once Google has checked them.")
+commit = f"{BASE}/edits/{edit}:commit"
+r = requests.post(commit, headers=H, timeout=300)
+if r.status_code == 400 and "changesNotSentForReview" in r.text:
+    # Google wants a person to press the last button for this app right now.
+    call("POST", commit, params={"changesNotSentForReview": "true"})
+    print("Saved in Play Console, NOT sent yet. Open Publishing overview and press Send changes for review.")
+elif r.status_code >= 300:
+    sys.exit(f"Google said {r.status_code}: {r.text[:600]}\nNothing was changed on the store page.")
+else:
+    print("Sent. The new pictures show on Google Play once Google has checked them.")
