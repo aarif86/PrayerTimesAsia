@@ -560,6 +560,16 @@ struct Preferences: Codable, Equatable, Sendable {
     var hadithInAlerts = true
     /// Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (Core/FunLines.swift).
     var funReminders: FunMode = .surprise
+    /// How should we remind you (30 Dec 2026). Mix on: one of the ticked picks each day. Off: just the first pick.
+    /// Picks are voices and styles (Core/FunLines.swift). Settings saved before this carry over from funReminders.
+    var reminderMixOn = true
+    var reminderPicks: [String] = FunLines.styles
+    /// Pet names go first in voice lines (never styles). Up to 3, saved with the other settings (so they sync to the person's own iCloud where that is on, and are never sent to us).
+    var petNamesOn = false
+    var petNames: [String] = []
+    var reminderMix: ReminderMix {
+        ReminderMix(mixOn: reminderMixOn, picks: reminderPicks, petOn: petNamesOn, pets: petNames)
+    }
     /// Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back.
     var hiddenHadith: [String] = []
     /// Separate days the app was opened, for the one gentle review line and Apple's star box.
@@ -725,6 +735,19 @@ struct Preferences: Codable, Equatable, Sendable {
         showHadith = v(.showHadith, d.showHadith)
         hadithInAlerts = v(.hadithInAlerts, d.hadithInAlerts)
         funReminders = v(.funReminders, d.funReminders)
+        let hasMix = ((try? c.decodeIfPresent([String].self, forKey: .reminderPicks)) ?? nil) != nil
+        if hasMix {
+            reminderMixOn = v(.reminderMixOn, d.reminderMixOn)
+            reminderPicks = v(.reminderPicks, d.reminderPicks)
+        } else {
+            let old = FunLines.mix(from: funReminders)
+            reminderMixOn = old.mixOn
+            reminderPicks = old.picks
+            funReminders = d.funReminders // the older choice is used up, so it cannot override the new one later
+        }
+        reminderPicks = FunLines.cleanPicks(reminderPicks, mixOn: reminderMixOn)
+        petNamesOn = v(.petNamesOn, d.petNamesOn)
+        petNames = FunLines.cleanPets(v(.petNames, d.petNames))
         hiddenHadith = v(.hiddenHadith, d.hiddenHadith)
         openDayCount = v(.openDayCount, d.openDayCount)
         lastOpenDay = v(.lastOpenDay, d.lastOpenDay)

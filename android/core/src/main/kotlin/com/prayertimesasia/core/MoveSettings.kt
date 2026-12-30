@@ -72,6 +72,11 @@ data class MovedSettings(
     val jumuahSession: String? = null,
     val jumuahLeaveAlarm: Boolean? = null,
     val funReminders: String? = null,
+    /** How should we remind you: the mix switch, the ticked voices and styles, and pet names. */
+    val reminderMixOn: Boolean? = null,
+    val reminderPicks: List<String>? = null,
+    val petNamesOn: Boolean? = null,
+    val petNames: List<String>? = null,
     /** The Ramadan record: how each day's fast went (FastMark raw values; an unknown one is skipped), and the days Tarawih was prayed and the juz read. */
     val fastLog: Map<String, String>? = null,
     val tarawihLog: List<String>? = null,
@@ -176,7 +181,14 @@ data class MovedSettings(
             jumuahReminderMinutes = jumuahReminderMinutes?.let(JumuahLeave::snap) ?: 0,
             jumuahSession = JumuahSession.of(jumuahSession) ?: JumuahSession.FIRST,
             jumuahLeaveAlarm = jumuahLeaveAlarm ?: false,
-            funReminders = FunMode.of(funReminders) ?: FunMode.SURPRISE,
+            funReminders = if (reminderPicks == null && reminderMixOn == null) FunMode.SURPRISE else FunMode.of(funReminders) ?: FunMode.SURPRISE,
+            // A file from before the mix page has only the older single choice.
+            reminderMixOn = if (reminderPicks == null && reminderMixOn == null) FunLines.mixFrom(FunMode.of(funReminders) ?: FunMode.SURPRISE).mixOn else reminderMixOn ?: d.reminderMixOn,
+            reminderPicks = FunLines.cleanPicks(
+                if (reminderPicks == null && reminderMixOn == null) FunLines.mixFrom(FunMode.of(funReminders) ?: FunMode.SURPRISE).picks else reminderPicks ?: d.reminderPicks,
+                if (reminderPicks == null && reminderMixOn == null) FunLines.mixFrom(FunMode.of(funReminders) ?: FunMode.SURPRISE).mixOn else reminderMixOn ?: d.reminderMixOn),
+            petNamesOn = petNamesOn ?: false,
+            petNames = FunLines.cleanPets(petNames.orEmpty()),
             fastLog = fasts,
             tarawihLog = p.tarawihLog + tarawihLog.orEmpty().filter { DAY.matches(it) },
             quranLog = p.quranLog + quranLog.orEmpty().filter { DAY.matches(it) },
@@ -344,6 +356,10 @@ data class MovedSettings(
                 jumuahSession = changed(p.jumuahSession, d.jumuahSession)?.raw,
                 jumuahLeaveAlarm = changed(p.jumuahLeaveAlarm, d.jumuahLeaveAlarm),
                 funReminders = changed(p.funReminders, d.funReminders)?.raw,
+                reminderMixOn = changed(p.reminderMixOn, d.reminderMixOn),
+                reminderPicks = changed(p.reminderPicks, d.reminderPicks),
+                petNamesOn = changed(p.petNamesOn, d.petNamesOn),
+                petNames = p.petNames.takeIf { it.isNotEmpty() },
                 fastLog = p.fastLog.takeIf { it.isNotEmpty() }?.mapValues { it.value.name.lowercase() }?.toSortedMap(),
                 tarawihLog = p.tarawihLog.takeIf { it.isNotEmpty() }?.sorted(),
                 quranLog = p.quranLog.takeIf { it.isNotEmpty() }?.sorted(),

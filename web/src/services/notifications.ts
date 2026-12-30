@@ -14,7 +14,7 @@ import { desktopNotify, isDesktopApp, syncAlerts } from './desktop'
 import { playAlarm } from './alarmSound'
 import { hadithAlertLine, type HadithId } from '../core/hadith'
 import { alertLine } from '../core/alertLines'
-import { funLine } from '../core/funLines'
+import { mixOf, reminderLine } from '../core/funLines'
 import { BLESSED_NAME } from '../core/blessed'
 import { EXTRA_TIMES, extraMode } from '../core/extraAlerts'
 import { blessedNote } from '../core/appWords'
@@ -243,8 +243,8 @@ export function upcomingAlerts(now: number, graceMs = 0): Alert[] {
         continue
       }
       if (prayer === 'maghrib' && store.isRamadanDay(time)) {
-        const fun = prefs.funReminders !== 'surprise' || !store.isRamadanConfirmed(time) ? null : funLine(prefs.funReminders, store.appLang, prayer, false, true, store.hijriOf(time).day, day.year, day.month, day.day, name)
-        out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body: fun ?? tr('notify.breakFast'), at: time, prayer, silent })
+        const body = reminderLine(mixOf(prefs), store.appLang, prayer, false, store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name, () => tr('notify.breakFast'), true)
+        out.push({ id, title: tr('notify.iftarName', { name, time: store.formatted(time) }), body, at: time, prayer, silent })
         continue
       }
       if (join === 'drop') continue
@@ -267,7 +267,7 @@ export function upcomingAlerts(now: number, graceMs = 0): Alert[] {
         }
       }
       const travel = travellerLine(prayer, time)
-      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: (funLine(prefs.funReminders, store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name) ?? alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (travel ? `\n${travel}` : ''), at: time, prayer, silent })
+      out.push({ id, title: `${name} · ${store.formatted(time)}`, body: reminderLine(mixOf(prefs), store.appLang, prayer, store.isFriday(time), store.isRamadanConfirmed(time), store.hijriOf(time).day, day.year, day.month, day.day, name, () => alertLine(store.appLang, prayer, store.isFriday(time), day.year, day.month, day.day, name)) + (travel ? `\n${travel}` : ''), at: time, prayer, silent })
     }
   }
   return [...out, ...wake].filter((a) => a.at > now - graceMs).sort((a, b) => a.at - b.at)

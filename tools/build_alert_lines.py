@@ -152,4 +152,64 @@ def fun_kt():
 (ROOT / "ios/PrayerTimesAsia/Core/FunLinesData.swift").write_text(fun_swift(), encoding="utf-8")
 (ROOT / "android/core/src/main/kotlin/com/prayertimesasia/core/FunLinesData.kt").write_text(fun_kt(), encoding="utf-8")
 print("Wrote fun reminder lines")
+
+# ---- Reminder tone lines (English): data/tone-lines.json, 60 lines per prayer per voice ----
+TONES = json.loads((ROOT / "data/tone-lines.json").read_text(encoding="utf-8"))
+VOICES = ["gentle", "encouraging", "mindful", "loving", "caring"]
+assert list(TONES) == VOICES
+for v in VOICES:
+    assert list(TONES[v]) == PRAYER_KEYS
+    for k in PRAYER_KEYS:
+        lines = TONES[v][k]
+        assert len(lines) == 60, f"tone {v}.{k} has {len(lines)} lines, launch size is 60"
+        assert len(set(lines)) == len(lines), f"tone {v}.{k} has a repeated line"
+        for l in lines:
+            assert "{p}" in l, f"missing {{p}}: {l}"
+            assert len(l.replace("{p}", "X" * LONGEST_NAME[k])) <= 70, f"tone line over 70 characters: {l}"
+            assert not re.search(r"[:;\-\u2013\u2014]", l), f"no colons, semicolons or dashes: {l}"
+            assert not BANNED.search(l), f"banned word in: {l}"
+            assert l == l.strip(), f"bad spacing: {l!r}"
+            if v != "loving":
+                assert not re.search(r"\b(I|me|my|us|we|our)\b", l, re.I), f"only Loving may say I or us: {l}"
+
+def tone_ts():
+    out = [f"// {HEADER}", "", "export const TONE_LINES = {"]
+    for v in VOICES:
+        out.append(f"  {v}: {{")
+        for k in PRAYER_KEYS:
+            out.append(f"    {k}: [")
+            out += [f"      {q(l, chr(39))}," for l in TONES[v][k]]
+            out.append("    ],")
+        out.append("  },")
+    return "\n".join(out + ["} as const"]) + "\n"
+
+def tone_swift():
+    out = [f"// {HEADER}", "", "extension FunLines {", "    static let tones: [String: [String: [String]]] = ["]
+    for v in VOICES:
+        out.append(f"        {q(v)}: [")
+        for k in PRAYER_KEYS:
+            out.append(f"            {q(k)}: [")
+            out += [f"                {q(l)}," for l in TONES[v][k]]
+            out.append("            ],")
+        out.append("        ],")
+    return "\n".join(out + ["    ]", "}"]) + "\n"
+
+def tone_kt():
+    def k(l): return q(l).replace("$", '${"$"}')
+    out = ["package com.prayertimesasia.core", "", f"// {HEADER}", "", "internal object ToneLinesData {",
+           "    val tones: Map<String, Map<String, List<String>>> = mapOf("]
+    for v in VOICES:
+        out.append(f"        {q(v)} to mapOf(")
+        for pk in PRAYER_KEYS:
+            out.append(f"            {q(pk)} to listOf(")
+            out += [f"                {k(l)}," for l in TONES[v][pk]]
+            out.append("            ),")
+        out.append("        ),")
+    return "\n".join(out + ["    )", "}"]) + "\n"
+
+(ROOT / "web/src/core/toneLinesData.ts").write_text(tone_ts(), encoding="utf-8")
+(ROOT / "ios/PrayerTimesAsia/Core/ToneLinesData.swift").write_text(tone_swift(), encoding="utf-8")
+(ROOT / "android/core/src/main/kotlin/com/prayertimesasia/core/ToneLinesData.kt").write_text(tone_kt(), encoding="utf-8")
+print("Wrote reminder tone lines")
+
 print("Wrote alert lines for", ", ".join(LANGS))
