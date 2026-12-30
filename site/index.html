@@ -418,7 +418,7 @@ a.brand{color:var(--ink)}a.brand:hover{text-decoration:none}
 [dir=rtl] .faq summary{padding:24px 0 24px 40px}[dir=rtl] .faq summary::after{right:auto;left:4px}
 [dir=rtl] .how{padding-left:0;padding-right:22px}
 [dir=rtl] .more a::after,[dir=rtl] .lnk::after,[dir=rtl] .small a::after,[dir=rtl] .lead a::after{content:" \2039"}
-@media(max-width:900px){.tryrow{grid-template-columns:1fr}.tryphone{order:-1}.lang summary>svg:first-child{display:none}.lang summary{padding:0 9px}}
+@media(max-width:900px){#features,#everyday{overflow:clip}.tryrow.rv{filter:none;transform:none}.tryrow{grid-template-columns:1fr}.trylist{order:-1;position:sticky;top:56px;z-index:12;background:var(--bg2);padding-top:10px}.tryphone{zoom:.8}.ftabs{position:sticky;top:58px;z-index:12;box-shadow:0 6px 18px rgba(11,15,42,.10)}.fpanel.feat .two{display:flex;flex-direction:column}.fpanel.feat .txt{display:contents}.fpanel.feat .fh{order:0}.fpanel.feat .pic{order:1;margin-top:20px}.fpanel.feat .lead{order:2;margin-top:22px;max-width:100%;width:100%}.fpanel.feat .after{order:3}.lang summary>svg:first-child{display:none}.lang summary{padding:0 9px}}
 @media(max-width:430px){.navin{gap:6px}.brand{gap:7px;min-width:0}.brand span{font-size:14px}.navr{gap:5px}.navr .btn{padding-left:11px;padding-right:11px;font-size:12px}}
 @media(max-width:350px){.brand span{display:none}}
 .herolines span{display:block;text-wrap:balance}
@@ -798,7 +798,7 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>{auto=false;show(i)});t.addE
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(auto)show((cur+1)%tabs.length)},3000);
 // scroll reveal
 (function(){const ft=[...document.querySelectorAll('.ftab')],fp=[...document.querySelectorAll('.fpanel')];function go(id,scroll){if(!fp.some(p=>p.id===id))return;fp.forEach(p=>p.hidden=p.id!==id);ft.forEach(b=>{const on=b.dataset.p===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on){const w=b.parentNode;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});if(scroll)document.getElementById('features').scrollIntoView()}
-ft.forEach(b=>{b.setAttribute('aria-selected',b.classList.contains('on'));b.addEventListener('click',()=>go(b.dataset.p))});function h(){const id=location.hash.slice(1);if(id)go(id,true);const el=id&&document.getElementById(id);const d=el&&el.closest('details');if(d)d.open=true}addEventListener('hashchange',h);h()})();
+ft.forEach(b=>{b.setAttribute('aria-selected',b.classList.contains('on'));b.addEventListener('click',()=>{go(b.dataset.p);if(innerWidth<=900){const t=b.parentNode;if(t.getBoundingClientRect().top>70)return;const f=document.querySelector('.fpanels');scrollTo({top:f.getBoundingClientRect().top+scrollY-124,behavior:'auto'})}})});function h(){const id=location.hash.slice(1);if(id)go(id,true);const el=id&&document.getElementById(id);const d=el&&el.closest('details');if(d)d.open=true}addEventListener('hashchange',h);h()})();
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 const io=!('IntersectionObserver' in window)?{observe(){},unobserve(){}}:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -831,12 +831,12 @@ let current=null;
 function url(app){return base+app+(lang!=='en'?'&lang='+lang:'')}
 function load(c){chips.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c?'true':'false')});
  const u=url(c.dataset.app);if(u!==current||c===chips[0]){frame.src=u;current=u}}
-chips.forEach(c=>c.addEventListener('click',()=>{load(c);if(innerWidth<900)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}));
+chips.forEach(c=>c.addEventListener('mousedown',e=>{if(innerWidth<900)e.preventDefault()}));chips.forEach(c=>c.addEventListener('click',()=>{load(c);if(innerWidth<900){const w=c.parentNode;w.scrollTo({left:c.offsetLeft-(w.clientWidth-c.offsetWidth)/2,behavior:'smooth'});const y=box.getBoundingClientRect().top+scrollY-58;requestAnimationFrame(()=>scrollTo({top:y,behavior:'auto'}))}}));
 // "Show me" on the Also inside cards: load that screen into the same phone.
 document.querySelectorAll('button.also-show').forEach(b=>b.addEventListener('click',()=>{
  chips.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});
  current=url(b.dataset.app);frame.src=current;
- box.querySelector('.tryphone').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}));
+ (innerWidth<=900?scrollTo({top:box.getBoundingClientRect().top+scrollY-58,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}):box.querySelector('.tryphone').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}))}));
 if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io2.disconnect();load(chips[0])}},{rootMargin:'400px'});io2.observe(box)}else load(chips[0])})();
 // Rate and review: write once, each review button copies the words first.
 (function(){const box=document.getElementById('review-words'),note=document.querySelector('.review-copied');if(!box)return;
