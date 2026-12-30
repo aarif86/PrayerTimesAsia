@@ -2,12 +2,10 @@ name: Real Android screens for the store pictures
 
 # Takes the real Android app screens that go inside the store pictures.
 # Times come from the official tables and the masjid list from the app's own data.
-# Unsigned demo builds, no secrets, nothing is uploaded to any store. Runs only on this branch, when this file changes.
+# Unsigned demo builds, no secrets, nothing is uploaded to any store. By hand only.
 
 on:
-  push:
-    branches: ['claude/project-thread-xn4z54']
-    paths: ['.github/workflows/store-real-shots-android.yml']
+  workflow_dispatch:
 
 concurrency:
   group: store-real-shots-android
