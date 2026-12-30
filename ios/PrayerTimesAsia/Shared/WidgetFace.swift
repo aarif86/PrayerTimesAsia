@@ -592,22 +592,22 @@ struct SunStrip: View {
 
     var body: some View {
         Canvas { ctx, size in
-            let sx = size.width / SunCurve.width, sy = size.height / SunCurve.height
+            let sx = size.width / WidgetSunCurve.width, sy = size.height / WidgetSunCurve.height
             func at(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * sx, y: p.y * sy) }
             func dot(_ p: CGPoint, _ r: CGFloat) -> Path { Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)) }
             var horizon = Path()
-            horizon.move(to: at(CGPoint(x: 0, y: SunCurve.horizon)))
-            horizon.addLine(to: at(CGPoint(x: SunCurve.width, y: SunCurve.horizon)))
+            horizon.move(to: at(CGPoint(x: 0, y: WidgetSunCurve.horizon)))
+            horizon.addLine(to: at(CGPoint(x: WidgetSunCurve.width, y: WidgetSunCurve.horizon)))
             ctx.stroke(horizon, with: .color(pal.fg2.opacity(0.35)), lineWidth: 1)
             var path = Path()
-            path.addLines(SunCurve.points.map(at))
+            path.addLines(WidgetSunCurve.points.map(at))
             ctx.stroke(path, with: .color(pal.acc), lineWidth: 2.2)
             for (i, prayer) in Prayer.allCases.enumerated() {
-                let d = dot(at(CGPoint(x: SunCurve.column(i), y: SunCurve.heights[i])), small ? 3 : 4)
+                let d = dot(at(CGPoint(x: WidgetSunCurve.column(i), y: WidgetSunCurve.heights[i])), small ? 3 : 4)
                 ctx.fill(d, with: .color(prayer.calm))
                 ctx.stroke(d, with: .color(pal.fg), lineWidth: small ? 1 : 1.2)
             }
-            let sun = at(SunCurve.sun(day: day, now: now, timeZone: timeZone))
+            let sun = at(WidgetSunCurve.sun(day: day, now: now, timeZone: timeZone))
             ctx.fill(dot(sun, small ? 10 : 13), with: .color(pal.acc.opacity(0.28)))
             ctx.fill(dot(sun, small ? 5.5 : 7), with: .color(pal.acc))
         }
@@ -618,7 +618,7 @@ struct SunStrip: View {
 }
 
 /// The shape of the Sun Path curve, on a 338 by 60 drawing. The same numbers are used on Android.
-enum SunCurve {
+enum WidgetSunCurve {
     static let width: CGFloat = 338, height: CGFloat = 60, horizon: CGFloat = 33
     static let heights: [CGFloat] = [44, 33, 3, 17, 33, 44]
     static func column(_ i: Int) -> CGFloat { 7 + 54 * (CGFloat(i) + 0.5) }
