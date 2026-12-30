@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Real Android screens for the store pictures, taken on an emulator in demo mode. See store-real-shots.yml.
+# Real Android screens for the store pictures, taken on an emulator in demo mode. See store-real-shots-android.yml.
 set -uo pipefail
 OUT=${1:-shots}; mkdir -p "$OUT"
 APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n1)

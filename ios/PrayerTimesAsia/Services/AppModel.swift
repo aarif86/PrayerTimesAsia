@@ -367,7 +367,7 @@ final class AppModel {
                 p.musafirEnabled = true
                 p.musafirChipDismissed = false
                 p.arrivedAt = .now
-                p.trip = [TripStop(countryCode: place.countryCode, countryName: place.countryName, placeName: place.name, arrived: .now),
+                p.trip = [TripStop(countryCode: place.countryCode ?? "", countryName: place.countryName ?? "", placeName: place.name, arrived: .now),
                           TripStop(countryCode: "SG", countryName: "Singapore", placeName: "Singapore",
                                    arrived: .now.addingTimeInterval(-86_400 * 30))]
             }
