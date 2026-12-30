@@ -208,7 +208,7 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
             }
             "simple" -> LeftColumn(look) {
                 Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
-                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 40.sp, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1)
+                Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, if (LocalConfiguration.current.screenWidthDp < 210) 32.sp else 40.sp, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1)
                 Text(if (lead.inWindow) lead.label else lead.count, look.fg, if (lead.inWindow) 24.sp else 34.sp, weight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 2)
             }
             else -> {
@@ -264,13 +264,15 @@ private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onC
     val rows = Lead.today(s, nowSec)
     val scroll = rememberScrollState()
     // A small watch (192dp) has less room at the sides, so the name and the time stay on one line.
-    val side = if (LocalConfiguration.current.screenWidthDp < 210) 20.dp else 34.dp
+    // It scrolls there, with room above and below so the first and last rows can reach the wide middle.
+    val small = LocalConfiguration.current.screenWidthDp < 210
+    val side = if (small) 14.dp else 34.dp
     Box(Modifier.fillMaxSize().background(WatchBlack), contentAlignment = Alignment.Center) {
         // Fits one screen at the usual text size; on a small watch or with larger text it scrolls.
         // It takes the finger only when there is something to scroll, so a quick flick still turns the page.
         Column(
             Modifier.verticalScroll(scroll, enabled = scroll.maxValue in 1 until Int.MAX_VALUE)
-                .padding(horizontal = side, vertical = 14.dp),
+                .padding(horizontal = side, vertical = if (small) 30.dp else 14.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             rows.forEach { e ->

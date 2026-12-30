@@ -86,7 +86,7 @@ fun WatchAlertsPage(look: Look) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(title, look.fg, 14.sp, Modifier.weight(1f), FontWeight.SemiBold)
+                Text(title, look.fg, 14.sp, Modifier.weight(1f), FontWeight.SemiBold, maxLines = 4)
                 Box(
                     Modifier.clip(RoundedCornerShape(12.dp))
                         .background(if (on) look.accent else look.rowHighlight)
