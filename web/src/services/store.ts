@@ -1482,6 +1482,12 @@ function demoPreferences(demo: Demo): Preferences {
         p.stayLonger = false
         p.wasTraveller = false
     p.arrivalBannerDismissed = false
+    // ?home=1: show that city as the person's own place, with no welcome card (website demo).
+    if (q.get('home') === '1') {
+      p.musafirEnabled = false
+      p.musafirChipDismissed = true
+      p.arrivalBannerDismissed = true
+    }
   }
   return p
 }
