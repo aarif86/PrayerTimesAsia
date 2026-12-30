@@ -2754,7 +2754,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let msLines: [String: String] = [
@@ -5510,7 +5510,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let idLines: [String: String] = [
@@ -8266,7 +8266,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let arLines: [String: String] = [
@@ -11022,7 +11022,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let urLines: [String: String] = [
@@ -13778,7 +13778,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let bnLines: [String: String] = [
@@ -16534,7 +16534,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let trLines: [String: String] = [
@@ -19290,7 +19290,7 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 
     static let frLines: [String: String] = [
@@ -22046,6 +22046,6 @@ extension AppWords {
         "reminder.petsCount": "{n} of 3 chosen",
         "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
         "reminder.petsRemove": "Remove",
-        "reminder.petsFoot": "Names stay on this device. Write them in any language.",
+        "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language.",
     ]
 }

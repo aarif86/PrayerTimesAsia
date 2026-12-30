@@ -501,7 +501,7 @@ data class Preferences(
     /** How should we remind you (30 Dec 2026). Mix on: one of the ticked picks each day. Off: just the first pick. Picks are voices and styles (FunLines.kt). */
     val reminderMixOn: Boolean = true,
     val reminderPicks: List<String> = FunLines.styles,
-    /** Pet names go first in voice lines (never styles). Up to 3, kept on this phone. */
+    /** Pet names go first in voice lines (never styles). Up to 3, saved with the other settings (never sent to us). */
     val petNamesOn: Boolean = false,
     val petNames: List<String> = emptyList(),
     /** Hadith closed with their X, by key. Turning Show hadith back on brings them all back. */

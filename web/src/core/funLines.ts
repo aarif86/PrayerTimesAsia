@@ -110,7 +110,7 @@ export function withPetName(pet: string, line: string, prayerName: string): stri
  */
 export function reminderLine(
   mix: ReminderMix, lang: string, prayer: AlertPrayer, friday: boolean, ramadan: boolean, hijriDay: number,
-  y: number, m: number, d: number, name: string, classic: () => string,
+  y: number, m: number, d: number, name: string, classic: () => string, iftar = false,
 ): string {
   const picks = cleanPicks(mix.picks, mix.mixOn)
   const day = dayNumber(y, m, d)
@@ -122,7 +122,9 @@ export function reminderLine(
   let styled = false
   if (lang === 'en' && idx !== undefined) {
     const slot = Math.floor(day / n)
-    if ((STYLES as readonly string[]).includes(pick)) {
+    if ((STYLES as readonly string[]).includes(pick) && iftar && !(mix.mixOn && ramadan)) {
+      // The Iftar alert keeps its own words unless the Ramadan set applies.
+    } else if ((STYLES as readonly string[]).includes(pick)) {
       styled = true
       if (mix.mixOn && key === 'dhuhr' && friday) line = FUN_LINES.friday[mod(Math.floor(day / 7), FUN_LINES.friday.length)]
       else if (mix.mixOn && ramadan) { const pool = FUN_LINES.ramadan[prayer as keyof typeof FUN_LINES.ramadan]; line = pool[mod(hijriDay - 1, pool.length)] }

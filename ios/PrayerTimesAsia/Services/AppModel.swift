@@ -2103,8 +2103,9 @@ final class AppModel {
                 }
                 if prayer == .maghrib && isRamadanDay(time) {
                     alerts.append(.init(id: id, title: W("notify.iftarName", ["name": name, "time": formatted(time)]),
-                                        body: (!FunLines.mixHasStyle(prefs.reminderMix) || !isRamadanConfirmed(time) ? nil : FunLines.line(.surprise, lang: lineLang, prayer: prayer, friday: false, ramadan: true, hijriDay: hijri(of: time).day,
-                                                            year: pd.year, month: pd.month, day: pd.day, name: name)) ?? W("notify.breakFast"), fireDate: time,
+                                        body: FunLines.reminderLine(prefs.reminderMix, lang: lineLang, prayer: prayer, friday: false, ramadan: isRamadanConfirmed(time), hijriDay: hijri(of: time).day,
+                                                                year: pd.year, month: pd.month, day: pd.day, name: name, iftar: true,
+                                                                classic: { W("notify.breakFast") }), fireDate: time,
                                         sound: prefs.azanPlays(prayer) ? .azan(voice: prefs.azanVoice, full: prefs.azanFull, fajr: false) : .standard, silent: silent, essential: true))
                     continue
                 }

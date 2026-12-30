@@ -2753,5 +2753,5 @@
     <string name="reminder_petsCount" formatted="false">{n} of 3 chosen</string>
     <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
     <string name="reminder_petsRemove" formatted="false">Remove</string>
-    <string name="reminder_petsFoot" formatted="false">Names stay on this device. Write them in any language.</string>
+    <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
 </resources>

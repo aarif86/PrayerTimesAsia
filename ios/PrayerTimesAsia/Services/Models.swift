@@ -564,7 +564,7 @@ struct Preferences: Codable, Equatable, Sendable {
     /// Picks are voices and styles (Core/FunLines.swift). Settings saved before this carry over from funReminders.
     var reminderMixOn = true
     var reminderPicks: [String] = FunLines.styles
-    /// Pet names go first in voice lines (never styles). Up to 3, kept on this device.
+    /// Pet names go first in voice lines (never styles). Up to 3, saved with the other settings (so they sync to the person's own iCloud where that is on, and are never sent to us).
     var petNamesOn = false
     var petNames: [String] = []
     var reminderMix: ReminderMix {

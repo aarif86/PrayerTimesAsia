@@ -225,7 +225,7 @@ export interface Preferences {
   /** How should we remind you (30 Dec 2026). Mix it up on: one of the ticked picks each day. Off: just the first pick. Picks are voices and styles (core/funLines.ts). */
   reminderMixOn: boolean
   reminderPicks: string[]
-  /** Pet names go first in voice lines (never styles). Up to 3, kept on this device. */
+  /** Pet names go first in voice lines (never styles). Up to 3, saved with the other settings (so they sync to the person's own iCloud where that is on, and are never sent to us). */
   petNamesOn: boolean
   petNames: string[]
   /** Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back. */

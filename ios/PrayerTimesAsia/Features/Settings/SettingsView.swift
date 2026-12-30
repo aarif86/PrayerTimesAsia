@@ -1332,7 +1332,8 @@ private struct FunSample {
     @MainActor func mixLine(_ mix: ReminderMix, _ model: AppModel, lang: RamadanContent.Lang? = nil) -> String {
         let language = lang ?? model.appLang
         if prayer == .maghrib && ramadanDay && lang == nil {
-            return (FunLines.mixHasStyle(mix) && ramadan ? fun(.surprise, language, ramadan: true, friday: false) : nil) ?? W("notify.breakFast")
+            return FunLines.reminderLine(mix, lang: language, prayer: prayer, friday: false, ramadan: ramadan, hijriDay: hijriDay,
+                                         year: year, month: month, day: day, name: name, iftar: true, classic: { W("notify.breakFast") })
         }
         return FunLines.reminderLine(mix, lang: language, prayer: prayer, friday: friday, ramadan: ramadan, hijriDay: hijriDay,
                                      year: year, month: month, day: day, name: name, classic: { plain(model) })

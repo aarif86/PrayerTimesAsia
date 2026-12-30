@@ -2751,5 +2751,5 @@
   "reminder.petsCount": "{n} of 3 chosen",
   "reminder.petsRotate": "If you pick more than one, we use a different one each time.",
   "reminder.petsRemove": "Remove",
-  "reminder.petsFoot": "Names stay on this device. Write them in any language."
+  "reminder.petsFoot": "Names are saved with your settings and never shared with us. Write them in any language."
 }

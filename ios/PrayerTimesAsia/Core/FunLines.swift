@@ -112,7 +112,7 @@ extension FunLines {
 
     /// The text of one reminder. classic() gives the older plain line.
     static func reminderLine(_ mix: ReminderMix, lang: RamadanContent.Lang, prayer: Prayer, friday: Bool, ramadan: Bool, hijriDay: Int,
-                             year: Int, month: Int, day: Int, name: String, classic: () -> String) -> String {
+                             year: Int, month: Int, day: Int, name: String, iftar: Bool = false, classic: () -> String) -> String {
         let picks = cleanPicks(mix.picks, mixOn: mix.mixOn)
         let d = AlertLines.dayNumber(year: year, month: month, day: day)
         let pick = dayPick(picks, day: d)
@@ -122,7 +122,9 @@ extension FunLines {
         var styled = false
         if lang == .en, idx != nil {
             let slot = floorDiv(d, picks.count)
-            if styles.contains(pick) {
+            if styles.contains(pick) && iftar && !(mix.mixOn && ramadan) {
+                // The Iftar alert keeps its own words unless the Ramadan set applies.
+            } else if styles.contains(pick) {
                 styled = true
                 if mix.mixOn && prayer == .dhuhr && friday {
                     line = fridayLine(d)

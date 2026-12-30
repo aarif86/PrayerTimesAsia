@@ -169,8 +169,8 @@ object AlarmScheduler {
                     }
                     if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time)) {
                         out += Alert(id, NotifyWords.line(r.appLang, "notify.iftarName", "name" to name, "time" to r.formatted(time)),
-                            (if (!FunLines.mixHasStyle(p.reminderMix) || !r.isRamadanConfirmed(time)) null else FunLines.line(FunMode.SURPRISE, r.appLang, prayer, false, true, r.hijriOf(time).day, day.year, day.month, day.day, name))
-                                ?: NotifyWords.line(r.appLang, "notify.breakFast"), time, Kind.PRAYER, sound,
+                            FunLines.reminderLine(p.reminderMix, r.appLang, prayer, false, r.isRamadanConfirmed(time), r.hijriOf(time).day, day.year, day.month, day.day, name, iftar = true,
+                                classic = { NotifyWords.line(r.appLang, "notify.breakFast") }), time, Kind.PRAYER, sound,
                             silent = r.isSilent(time, prayer))
                         continue
                     }

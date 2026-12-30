@@ -942,8 +942,8 @@ internal fun FunPage(state: AppState) {
     // The same lines the real alert uses (AlarmScheduler).
     fun sample(mix: ReminderMix, lang: RamadanContent.Lang): String {
         if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time) && lang == r.appLang) {
-            return (if (FunLines.mixHasStyle(mix) && ramadan) FunLines.line(FunMode.SURPRISE, lang, prayer, false, true, r.hijriOf(time).day, today.year, today.month, today.day, name) else null)
-                ?: com.prayertimesasia.core.NotifyWords.line(r.appLang, "notify.breakFast")
+            return FunLines.reminderLine(mix, lang, prayer, false, ramadan, r.hijriOf(time).day, today.year, today.month, today.day, name, iftar = true,
+                classic = { com.prayertimesasia.core.NotifyWords.line(r.appLang, "notify.breakFast") })
         }
         return FunLines.reminderLine(mix, lang, prayer, friday, ramadan, r.hijriOf(time).day, today.year, today.month, today.day, name, classic = { plain })
     }

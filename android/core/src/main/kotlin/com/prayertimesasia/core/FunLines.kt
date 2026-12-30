@@ -109,7 +109,7 @@ object FunLines {
 
     /** The text of one reminder. classic() gives the older plain line. */
     fun reminderLine(mix: ReminderMix, lang: RamadanContent.Lang, prayer: Prayer, friday: Boolean, ramadan: Boolean, hijriDay: Int,
-                     year: Int, month: Int, day: Int, name: String, classic: () -> String): String {
+                     year: Int, month: Int, day: Int, name: String, iftar: Boolean = false, classic: () -> String): String {
         val picks = cleanPicks(mix.picks, mix.mixOn)
         val d = AlertLines.dayNumber(year, month, day)
         val pick = dayPick(picks, d)
@@ -119,7 +119,9 @@ object FunLines {
         var styled = false
         if (lang == RamadanContent.Lang.EN && idx != null) {
             val slot = Math.floorDiv(d, picks.size)
-            if (pick in styles) {
+            if (pick in styles && iftar && !(mix.mixOn && ramadan)) {
+                // The Iftar alert keeps its own words unless the Ramadan set applies.
+            } else if (pick in styles) {
                 styled = true
                 line = when {
                     mix.mixOn && prayer == Prayer.DHUHR && friday -> FunLinesData.friday.let { it[Math.floorMod(Math.floorDiv(d, 7), it.size)] }
