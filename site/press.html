@@ -34,6 +34,11 @@
   .fact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
   .fact b { display: block; color: var(--text); }
   .fact span { color: var(--muted); font-size: 0.93rem; }
+  .founders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .founder { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .founder img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--gold); }
+  .founder b { color: var(--gold); }
+  .founder p { margin: 4px 0 0; font-size: 0.95rem; }
   .story { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
   .story p { color: var(--text); margin: 0 0 12px; }
   .story p:last-child { margin: 0; }
@@ -90,12 +95,12 @@
   <p class="lead">Prayer Times Asia is a free prayer app built fisabilillah by Ustaz Aarif Raziff and his wife Ustazah Nasibah Hamzah in Singapore, with no ads and no subscriptions, that follows your local religious authority first.</p>
 
   <div class="facts">
-    <div class="fact"><b>Founder</b><span>Ustaz Aarif Raziff, Al&#8209;Azhar graduate, recognised by the Islamic Religious Council of Singapore (MUIS) under its Asatizah Recognition Scheme</span></div>
+    <div class="fact"><b>Founders</b><span>Ustaz Aarif Raziff and Ustazah Nasibah Hamzah. Both studied at Al&#8209;Azhar University in Cairo and are recognised by the Islamic Religious Council of Singapore (MUIS) under its Asatizah Recognition Scheme</span></div>
     <div class="fact"><b>Made in</b><span>Built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a> (Nasar Pte Ltd)</span></div>
     <div class="fact"><b>Price</b><span>Free. No ads, no subscriptions, no in&#8209;app purchases</span></div>
     <div class="fact"><b>Countries</b><span>Worldwide, with the local religious authority first. <a href="sources.html">See every source</a></span></div>
     <div class="fact"><b>Official timetables</b><span>MUIS in Singapore, JAKIM in Malaysia, Kemenag in Indonesia</span></div>
-    <div class="fact"><b>Available</b><span>Web app, Android on Google Play and iPhone on the App Store today. Apple Watch, Wear OS, Mac, Windows and TV next, built from the same app</span></div>
+    <div class="fact"><b>Available</b><span>Web app, iPhone, Android, Mac and Windows today, plus a screen for mosques and surau. Apple Watch and Wear OS next, built from the same app</span></div>
   </div>
 
   <h2>The story</h2>
@@ -105,9 +110,16 @@
     <p>It is built fisabilillah, in the hope that it becomes sadaqah jariah. Their company, <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a> (Nasar Pte Ltd), pays the running costs, and the app will stay free, with no ads and its code open for anyone to check.</p>
   </div>
 
+  <h2>The founders</h2>
+  <div class="founders">
+    <div class="founder"><img src="img/ustaz-aarif.webp" alt="Ustaz Aarif Raziff" width="72" height="72" loading="lazy" /><div><b>Ustaz Aarif Raziff, co&#8209;founder</b><p>Studied Islamic law (fiqh) at Al&#8209;Azhar University in Cairo. Recognised as a religious teacher by MUIS. More at <a href="https://aarif.sg/" target="_blank" rel="noopener">aarif.sg</a>.</p></div></div>
+    <div class="founder"><img src="img/ustazah-nasibah.webp" alt="Ustazah Nasibah Hamzah" width="72" height="72" loading="lazy" /><div><b>Ustazah Nasibah Hamzah, co&#8209;founder</b><p>Studied Tafsir and Quranic Sciences at Al&#8209;Azhar University in Cairo. Recognised as a religious teacher by MUIS. Director of Nasar Pte Ltd. Her support and honest feedback shape every part of the app.</p></div></div>
+  </div>
+
   <h2>Photos and logo</h2>
   <div class="downloads">
     <a class="dl" href="press/ustaz-aarif-raziff.jpg" download><img src="press/ustaz-aarif-raziff.jpg" alt="Ustaz Aarif Raziff" loading="lazy" />Ustaz Aarif Raziff<small>Photo, JPG, 1200 px</small></a>
+    <a class="dl" href="img/ustazah-nasibah.webp" download><img src="img/ustazah-nasibah.webp" alt="Ustazah Nasibah Hamzah" loading="lazy" />Ustazah Nasibah Hamzah<small>Photo, JPG</small></a>
     <a class="dl" href="press/prayer-times-asia-icon.png" download><img src="press/prayer-times-asia-icon.png" alt="Prayer Times Asia app icon" loading="lazy" />App icon<small>Logo, PNG, 1024 px</small></a>
     <a class="dl" href="press/today.webp" download><img src="press/today.webp" alt="The Prayer screen of the app, in the Centre Dial look" loading="lazy" style="object-fit: contain; background: #111632" />The Prayer screen<small>Screenshot, WebP</small></a>
   </div>
