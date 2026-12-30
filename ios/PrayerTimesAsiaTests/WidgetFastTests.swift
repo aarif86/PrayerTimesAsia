@@ -141,10 +141,10 @@ final class WidgetNowTests: XCTestCase {
 
     func testTheSunStaysOnItsCurve() {
         let day = snapshot().day(containing: at(30, 12))!
-        XCTAssertEqual(SunCurve.sun(day: day, now: at(30, 13, 9), timeZone: tz).x, SunCurve.column(2), accuracy: 0.5)
+        XCTAssertEqual(WidgetSunCurve.sun(day: day, now: at(30, 13, 9), timeZone: tz).x, WidgetSunCurve.column(2), accuracy: 0.5)
         for hour in 0..<24 {
-            let p = SunCurve.sun(day: day, now: at(30, hour), timeZone: tz)
-            XCTAssertTrue((0...SunCurve.width).contains(p.x) && (0...SunCurve.height).contains(p.y), "hour \(hour)")
+            let p = WidgetSunCurve.sun(day: day, now: at(30, hour), timeZone: tz)
+            XCTAssertTrue((0...WidgetSunCurve.width).contains(p.x) && (0...WidgetSunCurve.height).contains(p.y), "hour \(hour)")
         }
     }
 }
