@@ -446,6 +446,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scr .scr-side .scr-grid:not(.no-iq) .scr-cell { padding-block: calc(var(--u) * 0.35); }
 .scr .scr-side .scr-grid:not(.no-iq) .scr-syuruk { padding-block: calc(var(--u) * 0.9); }
 /* The dial already says what is next and how long is left, so the pill under the clock is not repeated here. It used to spill down over the first row. */
-.scr-side .scr-hero .scr-next, .scr-side .scr-hero .scr-progress { display: none; }
+.scr-side .scr-hero:not(.scr-hero-eid) .scr-next, .scr-side .scr-hero .scr-progress { display: none; }
 
 .landscape .scr-look-dial .scr-ramadan, .landscape .scr-look-dial .scr-friday, .landscape .scr-look-surau .scr-ramadan, .landscape .scr-look-surau .scr-friday { grid-column: 1 / -1; }
