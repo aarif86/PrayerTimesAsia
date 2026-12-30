@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">وقت الصلاة الذي أنت فيه الآن، من بدايته إلى نهايته.</string>
     <string name="widget_dayBarName" formatted="false">شريط اليوم</string>
     <string name="widget_dayBarHint" formatted="false">صلوات اليوم الخمس في سطر واحد، مع موضعك الآن.</string>
+    <string name="widget_timeToGo" formatted="false">بعد {time}</string>
+    <string name="widget_stripName" formatted="false">سطر اليوم</string>
+    <string name="widget_stripHint" formatted="false">الصلاة والوقت المتبقي ومواقيت اليوم الستة في سطر واحد.</string>
+    <string name="widget_look" formatted="false">المظهر</string>
+    <string name="widget_sameAsApp" formatted="false">مثل التطبيق</string>
+    <string name="widget_showPlace" formatted="false">إظهار المكان</string>
+    <string name="widget_showDates" formatted="false">إظهار التاريخ</string>
+    <string name="widget_datesWhere" formatted="false">يظهر التاريخ في سطر اليوم وفي الحجم الكبير.</string>
+    <string name="widget_editIphone" formatted="false">المس الأداة مع الاستمرار ثم اختر تعديل الأداة لاختيار مظهرها وإظهار المكان والتاريخ أو إخفائهما.</string>
+    <string name="widget_allHint" formatted="false">هذه لجميع أدواتك. لتغيير واحدة فقط، المسها مع الاستمرار ثم اضغط رمز الإعدادات أو القلم.</string>
+    <string name="widget_oneHint" formatted="false">هذه لهذه الأداة فقط.</string>
     <string name="widget_nextName" formatted="false">الصلاة التالية</string>
     <string name="widget_nextHint" formatted="false">الصلاة التالية وكم تنتظر.</string>
     <string name="widget_timetableName" formatted="false">جدول اليوم</string>

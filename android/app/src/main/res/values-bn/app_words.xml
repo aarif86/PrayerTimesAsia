@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">যে নামাজের সময়ে আপনি এখন আছেন, শুরু থেকে শেষ।</string>
     <string name="widget_dayBarName" formatted="false">দিনের বার</string>
     <string name="widget_dayBarHint" formatted="false">আজকের পাঁচ নামাজ এক লাইনে, এখন আপনি কোথায় তা সহ।</string>
+    <string name="widget_timeToGo" formatted="false">{time} পরে</string>
+    <string name="widget_stripName" formatted="false">দিনের সারি</string>
+    <string name="widget_stripHint" formatted="false">নামাজ, বাকি সময় এবং আজকের ছয়টি সময় এক সারিতে।</string>
+    <string name="widget_look" formatted="false">রূপ</string>
+    <string name="widget_sameAsApp" formatted="false">অ্যাপের মতো</string>
+    <string name="widget_showPlace" formatted="false">স্থান দেখান</string>
+    <string name="widget_showDates" formatted="false">তারিখ দেখান</string>
+    <string name="widget_datesWhere" formatted="false">দিনের সারি এবং বড় আকারে তারিখ দেখা যায়।</string>
+    <string name="widget_editIphone" formatted="false">উইজেট চেপে ধরে রাখুন, তারপর উইজেট সম্পাদনা করুন, এর রূপ বেছে নিতে এবং স্থান ও তারিখ দেখাতে বা লুকাতে।</string>
+    <string name="widget_allHint" formatted="false">এগুলো আপনার সব উইজেটের জন্য। শুধু একটি বদলাতে সেটি চেপে ধরে রাখুন এবং সেটিংস বা পেন্সিল আইকনে ট্যাপ করুন।</string>
+    <string name="widget_oneHint" formatted="false">এগুলো শুধু এই উইজেটের জন্য।</string>
     <string name="widget_nextName" formatted="false">পরের নামাজ</string>
     <string name="widget_nextHint" formatted="false">পরের নামাজ আর কতক্ষণ অপেক্ষা।</string>
     <string name="widget_timetableName" formatted="false">আজকের সময়সূচি</string>
