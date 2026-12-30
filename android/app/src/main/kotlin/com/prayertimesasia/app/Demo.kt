@@ -42,6 +42,12 @@ data class DemoConfig(
     val season: com.prayertimesasia.core.SeasonPreview = com.prayertimesasia.core.SeasonPreview.OFF,
     /** --es kaaba start|doha|jeddah|haram|done: a made-up Umrah from Singapore on the Journey to the Kaaba (as the web's &kaaba=). */
     val kaaba: String? = null,
+    /** --es place london|makkah|jakarta|kl|singapore|istanbul (store pictures): a famous city, a clean screen and a 24 hour clock. */
+    val place: String? = null,
+    /** --ez traveller true (with place): home is Singapore and the traveller line shows. */
+    val traveller: Boolean = false,
+    /** --ez weave true (with place): 24 days ticked, the Heritage rug on the loom and the tracker open. */
+    val weave: Boolean = false,
 ) {
     val pasirRis = Place(id = "demo-pasir-ris", name = "Pasir Ris", countryCode = "SG", countryName = "Singapore",
         timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.3721, 103.9474))
@@ -98,6 +104,53 @@ data class DemoConfig(
                 )
             }
         }
+        return storePlace()?.let { forStore(p, it, nowForStreak) } ?: p
+    }
+
+    private fun storePlace(): Place? = when (place) {
+        "london" -> Place(id = "demo-london", name = "London", countryCode = "GB", countryName = "United Kingdom",
+            timeZoneId = "Europe/London", coordinates = Coordinates(51.5074, -0.1278))
+        "makkah" -> Place(id = "demo-makkah", name = "Makkah", countryCode = "SA", countryName = "Saudi Arabia",
+            timeZoneId = "Asia/Riyadh", coordinates = Geo.kaaba)
+        "jakarta" -> Place(id = "demo-jakarta", name = "Jakarta", countryCode = "ID", countryName = "Indonesia",
+            timeZoneId = "Asia/Jakarta", coordinates = Coordinates(-6.1754, 106.8272))
+        "kl" -> Place(id = "demo-kl", name = "Kuala Lumpur", countryCode = "MY", countryName = "Malaysia",
+            timeZoneId = "Asia/Kuala_Lumpur", coordinates = Coordinates(3.139, 101.6869))
+        "singapore" -> Place(id = "demo-sg", name = "Singapore", countryCode = "SG", countryName = "Singapore",
+            timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.2966, 103.852))
+        "istanbul" -> Place(id = "demo-istanbul", name = "Istanbul", countryCode = "TR", countryName = "Türkiye",
+            timeZoneId = "Europe/Istanbul", coordinates = Coordinates(41.0082, 28.9784))
+        else -> null
+    }
+
+    private fun forStore(base: Preferences, here: Place, at: Instant): Preferences {
+        var p = base.copy(
+            manualPlace = here, lastCountryCode = here.countryCode, use24Hour = true, showHadith = false, showOffers = false,
+            nowLineTipSeen = true, tickTipSeen = true, alertsPromptDismissed = true, arrivalBannerDismissed = true,
+        )
+        if (traveller) {
+            val t = at.toEpochMilli()
+            p = p.copy(
+                home = Place(id = "demo-sg", name = "Singapore", countryCode = "SG", countryName = "Singapore",
+                    timeZoneId = "Asia/Singapore", coordinates = Coordinates(1.2966, 103.852)),
+                musafirEnabled = true, musafirChipDismissed = false, arrivedAt = t,
+                trip = listOf(
+                    TripStop(id = "t1", countryCode = here.countryCode, countryName = here.countryName, placeName = here.name, arrived = t),
+                    TripStop(id = "t2", countryCode = "SG", countryName = "Singapore", placeName = "Singapore", arrived = t - 86_400_000L * 30),
+                ),
+            )
+        }
+        if (weave) {
+            val today = at.atZone(ZoneId.of("Asia/Singapore")).toLocalDate()
+            p = p.copy(
+                prayedLog = (0..23).associate { back ->
+                    today.minusDays(back.toLong()).toString() to
+                        if (back == 0) setOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB) else Prayer.obligatory.toSet()
+                },
+                trackerStart = "2026-08-20", rugArchived = 415,
+                rugChosen = listOf("id/batik", "my/royal-nusantara", "id/islamic", "sg/heritage"),
+            )
+        }
         return p
     }
 
@@ -139,6 +192,9 @@ data class DemoConfig(
                     listOf(it.name, it.name.replace("_", ""))
                 } ?: com.prayertimesasia.core.SeasonPreview.OFF,
                 kaaba = intent.getStringExtra("kaaba"),
+                place = intent.getStringExtra("place"),
+                traveller = intent.getBooleanExtra("traveller", false),
+                weave = intent.getBooleanExtra("weave", false),
             )
         }
     }

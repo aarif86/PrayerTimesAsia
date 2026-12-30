@@ -1,0 +1,163 @@
+name: Real app screens for the store pictures
+
+# Takes the real iPhone, Mac and Android app screens that go inside the store pictures.
+# Unsigned demo builds, no secrets, nothing is uploaded to any store. Runs only on this branch.
+
+on:
+  push:
+    branches: ['claude/project-thread-xn4z54']
+    paths: ['.github/workflows/store-real-shots.yml']
+
+concurrency:
+  group: store-real-shots
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # only to publish the picture branches
+
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - run: brew install xcodegen && xcodegen generate
+      - name: Build for Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 60
+      - name: Pictures
+        run: |
+          set -uo pipefail
+          APP=$(find build/dd/Build/Products -name 'PrayerTimesAsia.app' -path '*iphonesimulator*' | head -n1)
+          mkdir -p shots
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | .value[] | select(.isAvailable and (.name | test("iPhone.*Pro Max")))][-1].udid')
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          sudo systemsetup -setusingnetworktime off || true
+          ID=com.prayertimesasia.app
+          shot() { # name, UTC time, time in the status bar, launch arguments
+            local name=$1 utc=$2 bar=$3; shift 3
+            xcrun simctl terminate "$UDID" $ID 2>/dev/null || true
+            sudo date -u "1230${utc}2026" >/dev/null
+            xcrun simctl status_bar "$UDID" override --time "$bar" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+            xcrun simctl launch "$UDID" $ID "$@"
+            sleep 14
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+          }
+          shot warm     0430 12:30 -demo -place singapore -light -simple -tab nearby
+          shot masjid   0430 12:30 -demo -place singapore -light -simple -tab nearby
+          shot goldl    0710 15:10 -demo -place kl -light -gold -tab today
+          shot goldd    0710 15:10 -demo -place kl -gold -tab today
+          shot kl       1117 19:17 -demo -place kl -light -tab today
+          shot bands    1200 19:00 -demo -place jakarta -bands -tab today
+          shot qibla    1210 20:10 -demo -place singapore -gold -tab qibla -aligned
+          shot rug      1240 20:40 -demo -place singapore -light -gold -weave -tracker-sheet -tab today
+          shot london   1520 15:20 -demo -place london -light -sunpath -tab today
+          shot makkah   1520 18:20 -demo -place makkah -tab today
+          shot jakarta  1520 22:20 -demo -place jakarta -gold -tab today
+          shot trip     1530 18:30 -demo -place istanbul -traveller -tab today
+          shot journey  1530 18:30 -demo -place istanbul -traveller -tab journey
+          sudo sntp -sS time.apple.com || true
+          ls -l shots
+      - name: Publish
+        run: |
+          cd shots && git init -q -b shots-real-iphone && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Real iPhone screens"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" shots-real-iphone
+
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - run: brew install xcodegen displayplacer && xcodegen generate --spec project-mac.yml
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' -derivedDataPath build/mac CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 60
+      - name: Pictures
+        run: |
+          set -uo pipefail
+          APP=$(find build/mac/Build/Products -name 'PrayerTimesAsia.app' -path '*maccatalyst*' | head -n1)
+          codesign --force --deep --sign - "$APP"
+          mkdir -p shots
+          displayplacer list | tee shots/displays.txt || true
+          DID=$(displayplacer list | awk '/Persistent screen id/{print $4; exit}')
+          for m in "res:1440x900 scaling:on" "res:1280x800 scaling:on" "res:1920x1200 scaling:off" "res:1920x1080 scaling:off"; do
+            displayplacer "id:$DID $m" && { echo "MODE $m" | tee -a shots/displays.txt; break; }
+          done
+          defaults write com.apple.dock autohide -bool true; killall Dock || true
+          defaults write com.apple.menuextra.clock Show24Hour -bool true || true
+          sudo systemsetup -setusingnetworktime off || true
+          shot() { # name, UTC time, time zone of the Mac clock, launch arguments
+            local name=$1 utc=$2 tz=$3; shift 3
+            pkill -x PrayerTimesAsia || true
+            sudo systemsetup -settimezone "$tz" >/dev/null 2>&1 || true
+            sudo date -u "1230${utc}2026" >/dev/null
+            sleep 1
+            open -n "$APP" --args "$@"
+            sleep 13
+            osascript -e 'tell application "System Events" to tell process "PrayerTimesAsia" to set position of window 1 to {0, 0}' -e 'tell application "System Events" to tell process "PrayerTimesAsia" to set size of window 1 to {1320, 870}' || true
+            sleep 3
+            screencapture -x "shots/$name.png"
+          }
+          shot warm    0430 Asia/Singapore    -demo -place singapore -light -simple -tab nearby
+          shot masjid  0430 Asia/Singapore    -demo -place singapore -light -simple -tab nearby
+          shot goldl   0710 Asia/Kuala_Lumpur -demo -place kl -light -gold -tab today
+          shot goldd   0710 Asia/Kuala_Lumpur -demo -place kl -gold -tab today
+          shot sunsg   0710 Asia/Singapore    -demo -place singapore -light -sunpath -tab today
+          shot kl      1117 Asia/Kuala_Lumpur -demo -place kl -light -tab today
+          shot bands   1200 Asia/Jakarta      -demo -place jakarta -bands -tab today
+          shot rug     1240 Asia/Singapore    -demo -place singapore -light -gold -weave -tracker-sheet -tab today
+          shot london  1520 Europe/London     -demo -place london -light -sunpath -tab today
+          shot makkah  1520 Asia/Riyadh       -demo -place makkah -tab today
+          shot jakarta 1520 Asia/Jakarta      -demo -place jakarta -bands -tab today
+          shot trip    1530 Europe/Istanbul   -demo -place istanbul -traveller -tab today
+          sudo sntp -sS time.apple.com || true
+          ls -l shots
+      - name: Publish
+        run: |
+          cd shots && git init -q -b shots-real-mac && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Real Mac screens"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" shots-real-mac
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Build
+        working-directory: android
+        run: ./gradlew :app:assembleDebug
+      - name: Pictures
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          force-avd-creation: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash tools/store_real_shots_android.sh shots
+      - name: Publish
+        run: |
+          cd shots && git init -q -b shots-real-android && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Real Android screens"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" shots-real-android

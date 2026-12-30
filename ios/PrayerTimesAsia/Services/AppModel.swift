@@ -348,7 +348,58 @@ final class AppModel {
                       TripStop(countryCode: "SG", countryName: "Singapore", placeName: "Pasir Ris",
                                arrived: .now.addingTimeInterval(-86_400 * 30))]
         }
+        // `-place <key>` (store pictures): a famous city, a clean screen (no tips, cards or hadith) and a 24 hour clock.
+        if let i = args.firstIndex(of: "-place"), i + 1 < args.count, let place = storePlace(args[i + 1]) {
+            p.manualPlace = place
+            p.lastCountryCode = place.countryCode
+            p.use24Hour = true
+            p.showHadith = false
+            p.showOffers = false
+            p.showNowPill = false
+            p.nowLineTipSeen = true
+            p.tickTipSeen = true
+            p.alertsPromptDismissed = true
+            p.arrivalBannerDismissed = true
+            p.travelAsked = true
+            if args.contains("-traveller") {
+                p.home = Place(name: "Singapore", region: nil, countryCode: "SG", countryName: "Singapore",
+                               timeZoneID: "Asia/Singapore", coordinates: Coordinates(latitude: 1.2966, longitude: 103.852))
+                p.musafirEnabled = true
+                p.musafirChipDismissed = false
+                p.arrivedAt = .now
+                p.trip = [TripStop(countryCode: place.countryCode, countryName: place.countryName, placeName: place.name, arrived: .now),
+                          TripStop(countryCode: "SG", countryName: "Singapore", placeName: "Singapore",
+                                   arrived: .now.addingTimeInterval(-86_400 * 30))]
+            }
+            // `-weave`: 24 days ticked and the Heritage rug on the loom.
+            if args.contains("-weave") {
+                p.prayedLog = [:]
+                for back in 0..<24 {
+                    let c = cal.dateComponents([.year, .month, .day], from: Date.now.addingTimeInterval(Double(-back) * 86_400))
+                    p.prayedLog[String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)] =
+                        back == 0 ? [.fajr, .dhuhr, .asr, .maghrib] : Set(Prayer.obligatory)
+                }
+                p.trackerStart = "2026-08-20"
+                p.rugArchived = 415
+                p.rugChosen = ["id/batik", "my/royal-nusantara", "id/islamic", "sg/heritage"]
+                p.shareBaselined = true
+            }
+        }
         return p
+    }
+
+    /// The cities used in the store pictures, by a short key.
+    private static func storePlace(_ key: String) -> Place? {
+        let all: [String: (String, String, String, String, Double, Double)] = [
+            "london": ("London", "GB", "United Kingdom", "Europe/London", 51.5074, -0.1278),
+            "makkah": ("Makkah", "SA", "Saudi Arabia", "Asia/Riyadh", 21.4225, 39.8262),
+            "jakarta": ("Jakarta", "ID", "Indonesia", "Asia/Jakarta", -6.1754, 106.8272),
+            "kl": ("Kuala Lumpur", "MY", "Malaysia", "Asia/Kuala_Lumpur", 3.139, 101.6869),
+            "singapore": ("Singapore", "SG", "Singapore", "Asia/Singapore", 1.2966, 103.852),
+            "istanbul": ("Istanbul", "TR", "Türkiye", "Europe/Istanbul", 41.0082, 28.9784),
+        ]
+        return all[key].map { Place(name: $0.0, region: nil, countryCode: $0.1, countryName: $0.2,
+                                    timeZoneID: $0.3, coordinates: Coordinates(latitude: $0.4, longitude: $0.5)) }
     }
 
     /// The sky right now, shared by every tab; moved on once a minute by `tickSky()`.

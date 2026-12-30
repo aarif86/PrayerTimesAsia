@@ -32,6 +32,7 @@ object Demo {
         state.selectedTab = demo.tab
         state.demoAligned = demo.aligned
         state.demoMode = true
+        if (demo.weave) state.showTracker = true
         state.demoShowsStores = demo.reviewStores
     }
 }
