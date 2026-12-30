@@ -98,8 +98,9 @@ struct WatchSunPath: View {
         let noon = rise.addingTimeInterval(set.timeIntervalSince(rise) / 2)
         func height(_ d: Date) -> Double { cos(d.timeIntervalSince(noon) / 86_400 * 2 * .pi) }
         let level = height(rise)
-        let sun: CGFloat = dots ? 6 : 4.5
-        let pad = sun + 2
+        let sun: CGFloat = dots ? 6 : size.height < 30 ? 3.2 : 4.5
+        // Room for the sun, and for its glow on the main page.
+        let pad = sun + (dots ? 5 : 1)
         // The curve fills its box: the top at noon, the bottom at midnight.
         let amp = (size.height - pad * 2) / 2
         func y(_ d: Date) -> CGFloat { pad + amp * CGFloat(1 - height(d)) }
@@ -132,7 +133,7 @@ struct WatchSunPath: View {
             for (text, at) in [(labels.rise, x(rise) + inside), (labels.set, x(set) - inside)] {
                 let spot = CGPoint(x: at, y: horizon + (short ? -9 : 10))
                 // Not under the sun itself, just after Maghrib and just before Syuruk.
-                guard hypot(p.x - spot.x, p.y - spot.y) > 24 else { continue }
+                guard abs(p.x - spot.x) > 26 || abs(p.y - spot.y) > 17 else { continue }
                 ctx.draw(Text(text).font(.system(size: 11, weight: .medium)).foregroundColor(ink.opacity(0.8)), at: spot)
             }
         }

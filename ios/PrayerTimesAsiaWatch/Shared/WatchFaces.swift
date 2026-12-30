@@ -51,12 +51,12 @@ struct WatchFaceView: View {
         switch look {
         case .sunPath:
             VStack(spacing: 0) {
-                roundText(z, width: 0.8)
+                roundText(z, width: 0.78)
                 WatchSunPath(day: day, now: date, timeZone: snapshot.timeZone, ink: .white, line: WatchFaceView.sun, dots: false)
-                    .frame(width: z * 0.72, height: z * 0.36)
+                    .frame(width: z * 0.8, height: z * 0.44)
                     .widgetAccentable()
             }
-            .padding(.top, z * 0.06)
+            .padding(.top, z * 0.04)
         case .bands:
             Circle().fill(lead.prayer.calmBand.opacity(fullColour ? 1 : 0.35))
             roundText(z, width: 0.84)
@@ -64,10 +64,10 @@ struct WatchFaceView: View {
             roundText(z, width: 0.96, grow: 1.15)
         case .gold:
             WatchRing(day: day, now: date, timeZone: snapshot.timeZone, gold: WatchFaceView.gold).widgetAccentable()
-            roundText(z, width: 0.8)
+            roundText(z, width: 0.74)
         default:
             WatchRing(day: day, now: date, timeZone: snapshot.timeZone, lit: lit, thickness: 0.1).widgetAccentable()
-            roundText(z, width: 0.74)
+            roundText(z, width: 0.66)
         }
     }
 
