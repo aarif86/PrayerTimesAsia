@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">Autoriser les heures exactes</string>
     <string name="watch_alerts_no_notify">Autorisez les notifications de Prayer Times Asia dans les réglages de la montre pour recevoir les alertes.</string>
     <string name="watch_alerts_channel">Alertes de prière</string>
+    <string name="time_left" formatted="false">{time} restant</string>
+    <string name="time_to_go" formatted="false">dans {time}</string>
+    <string name="word_imsak">Imsak</string>
+    <string name="word_berbuka">Iftar</string>
 </resources>

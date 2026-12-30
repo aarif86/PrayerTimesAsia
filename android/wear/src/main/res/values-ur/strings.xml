@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">درست اوقات کی اجازت دیں</string>
     <string name="watch_alerts_no_notify">اطلاعات پانے کے لیے گھڑی کی ترتیبات میں Prayer Times Asia کی اطلاعات کی اجازت دیں۔</string>
     <string name="watch_alerts_channel">نماز کی اطلاعات</string>
+    <string name="time_left" formatted="false">{time} باقی</string>
+    <string name="time_to_go" formatted="false">{time} میں</string>
+    <string name="word_imsak">امساک</string>
+    <string name="word_berbuka">افطار</string>
 </resources>

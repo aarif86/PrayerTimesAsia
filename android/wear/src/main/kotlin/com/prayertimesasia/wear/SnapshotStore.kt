@@ -18,7 +18,15 @@ object SnapshotStore {
     }
 
     fun load(context: Context): WatchSnapshot? =
-        WatchSnapshot.parse(context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null))
+        WatchSnapshot.parse(context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY, null))?.let {
+            // Words the copy does not carry (the watch's own times, or an older phone app) in the watch's language.
+            it.copy(
+                labelTimeLeft = it.labelTimeLeft ?: context.getString(R.string.time_left),
+                labelTimeToGo = it.labelTimeToGo ?: context.getString(R.string.time_to_go),
+                wordImsak = it.wordImsak ?: context.getString(R.string.word_imsak),
+                wordBerbuka = it.wordBerbuka ?: context.getString(R.string.word_berbuka),
+            )
+        }
 
     fun listen(context: Context, onChange: (WatchSnapshot?) -> Unit): () -> Unit {
         val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)

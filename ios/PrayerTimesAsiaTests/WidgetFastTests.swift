@@ -117,6 +117,20 @@ final class WidgetNowTests: XCTestCase {
         XCTAssertTrue(Prayer.allCases.allSatisfy { !w!.isPast($0, day: day, at: now) })
     }
 
+    /// A northern summer: Isyak is at 1:05 AM, so at 12:20 AM the open prayer is still Maghrib.
+    func testBeforeALateIsyakMaghribIsStillOpen() {
+        var s = snapshot()
+        s.days = s.days.map { d in
+            var d = d
+            d.times["maghrib"] = d.times["fajr"]!.addingTimeInterval(57_600)
+            d.times["isha"] = d.times["fajr"]!.addingTimeInterval(69_720)
+            return d
+        }
+        let w = WidgetNow(s, at: at(30, 0, 20))
+        XCTAssertEqual(w?.prayer, .maghrib)
+        XCTAssertEqual(w?.until, at(30, 1, 5))
+    }
+
     func testRamadanLightsWhatItCountsTo() {
         let s = snapshot(fasts: [.init(imsak: at(30, 5, 33), berbuka: at(30, 19, 10)), .init(imsak: at(31, 5, 33), berbuka: at(31, 19, 10))])
         XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.prayer, .maghrib)

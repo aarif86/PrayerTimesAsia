@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -56,7 +57,12 @@ android {
 
     buildFeatures { compose = true }
 
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") }
+        }
+    }
 }
 
 kotlin {
@@ -82,4 +88,15 @@ dependencies {
     implementation(libs.guava)
     implementation(libs.androidx.fragment.ktx) // newer fragment than the old one other libraries pull in (Play SDK notice)
     testImplementation(libs.junit)
+    // Pictures of the watch pages and the Tile, no emulator (FaceShotsTest).
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
+    debugImplementation(libs.wear.tiles.renderer) // draws the Tile in FaceShotsTest; its resources must be in the debug app
+    debugImplementation(libs.compose.ui.test.manifest)
 }

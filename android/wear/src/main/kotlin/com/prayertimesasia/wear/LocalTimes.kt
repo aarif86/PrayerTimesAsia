@@ -7,6 +7,7 @@ import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
 import com.prayertimesasia.core.AsrSchool
+import com.prayertimesasia.core.BundledCalendar
 import com.prayertimesasia.core.Cities
 import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.Geo
@@ -79,12 +80,19 @@ object LocalTimes {
             useGPS = false, manualPlace = place, use24Hour = use24Hour,
             prayerNudge = settings.nudge,
             methodOverrideId = settings.methodId,
+            hijriAdjustment = settings.hijriAdjustment,
             asrOverride = AsrSchool.entries.firstOrNull { it.raw == settings.asr },
         )
-        val r = Resolver(prefs, systemZone = place.zone)
+        // The calendars published by each authority, inside the app, so Ramadan starts and ends on their dates.
+        val calendar = BundledCalendar.dataset
+        val r = Resolver(prefs, systemZone = place.zone, announcements = calendar.announcements, monthStarts = calendar.monthStarts)
         val entries = ArrayList<WatchSnapshot.Entry>()
+        val fasts = ArrayList<WatchSnapshot.Fast>()
         for (offset in DAYS) {
             val day = r.day(now, offset) ?: continue
+            if (r.isRamadanDay(day.time(Prayer.DHUHR))) {
+                fasts += WatchSnapshot.Fast(r.imsak(day).epochSecond, day.time(Prayer.MAGHRIB).epochSecond)
+            }
             for (p in Prayer.all) {
                 val t = day.times[p] ?: continue
                 entries += WatchSnapshot.Entry(p = p.raw, name = r.prayerName(p, t), t = t.epochSecond, time = r.formatted(t))
@@ -97,6 +105,7 @@ object LocalTimes {
         val s = WatchSnapshot(
             place = place.name,
             entries = entries.distinctBy { it.p to it.t },
+            fasts = fasts, zone = place.timeZoneId,
             lat = c.latitude, lon = c.longitude,
             qibla = bearing, qiblaPoint = Geo.compassPoint(bearing), qiblaKm = "$km km",
             fromWatch = true,

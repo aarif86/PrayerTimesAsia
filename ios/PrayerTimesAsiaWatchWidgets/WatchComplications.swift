@@ -22,17 +22,12 @@ struct ComplicationProvider: TimelineProvider {
         completion(ComplicationEntry(date: .now, snapshot: WidgetSnapshot.load() ?? .watchSample()))
     }
 
-    /// An entry now and one at each prayer for the next day. The countdown ticks on its
-    /// own between entries; the ring's dot moves on at each entry.
     func getTimeline(in context: Context, completion: @escaping (Timeline<ComplicationEntry>) -> Void) {
         let snapshot = WidgetSnapshot.load()
-        var dates = Set<Date>([.now])
-        for step in 1...24 { dates.insert(Date.now.addingTimeInterval(Double(step) * 1800)) }
-        for item in snapshot?.timeline ?? [] where item.time > .now && item.time < Date.now.addingTimeInterval(86_400) {
-            dates.insert(item.time)
-        }
-        let entries = dates.sorted().map { ComplicationEntry(date: $0, snapshot: snapshot) }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        let dates = snapshot.map { WatchTimeline.dates($0, from: .now) } ?? [.now]
+        // Asks again long before the minutes run out, about once an hour.
+        completion(Timeline(entries: dates.map { ComplicationEntry(date: $0, snapshot: snapshot) },
+                            policy: .after(Date.now.addingTimeInterval(3600))))
     }
 }
 
@@ -43,60 +38,31 @@ struct NextPrayerComplication: Widget {
             ComplicationView(entry: entry)
         }
         .configurationDisplayName("Next prayer")
-        .description("The sundial ring with the next prayer and how long to wait.")
+        .description("The prayer now or next, and how long is left.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }
 
 struct ComplicationView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var mode
+    @Environment(\.showsWidgetContainerBackground) private var hasCard
     let entry: ComplicationEntry
 
     var body: some View {
         content
-            .containerBackground(for: .widget) { Color.clear }
+            .containerBackground(for: .widget) {
+                family == .accessoryRectangular ? WatchFaceView.card(entry.snapshot, at: entry.date) : Color.clear
+            }
+            // The app's own language sets the direction, not the watch's.
+            .environment(\.layoutDirection, AppLanguage.shared.lang.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 
     @ViewBuilder
     private var content: some View {
         if let s = entry.snapshot, let day = s.day(containing: entry.date), let lead = WatchLead(s, at: entry.date) {
-            switch family {
-            case .accessoryCircular:
-                SundialRing(day: day, nextFajr: s.nextFajr(after: day), timeZone: s.timeZone, now: entry.date,
-                            thickness: 0.11, glyphs: false) {
-                    VStack(spacing: 0) {
-                        Text(lead.shortName)
-                            .font(.system(size: 9, weight: .medium))
-                            .minimumScaleFactor(0.6)
-                            .lineLimit(1)
-                        Text(lead.target, style: .timer)
-                            .font(.system(size: 13, weight: .bold))
-                            .monospacedDigit()
-                            .minimumScaleFactor(0.4)
-                            .lineLimit(1)
-                    }
-                }
-            case .accessoryRectangular:
-                HStack(spacing: 8) {
-                    SundialRing(day: day, nextFajr: s.nextFajr(after: day), timeZone: s.timeZone, now: entry.date,
-                                thickness: 0.12, glyphs: false) { EmptyView() }
-                        .frame(width: 40, height: 40)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(lead.name).font(.headline).lineLimit(1)
-                        Text(lead.target, style: .timer)
-                            .font(.system(size: 16, weight: .bold))
-                            .monospacedDigit()
-                        Text(lead.targetText).font(.caption2).foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                }
-            case .accessoryCorner:
-                Text(lead.target, style: .timer)
-                    .monospacedDigit()
-                    .widgetLabel { Text(lead.name) }
-            default:
-                Text(lead.name + " ") + Text(lead.target, style: .timer)
-            }
+            WatchFaceView(snapshot: s, day: day, lead: lead, date: entry.date, family: family,
+                          fullColour: mode == .fullColor, hasCard: hasCard)
         } else {
             Text("—")
         }

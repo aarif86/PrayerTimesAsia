@@ -260,4 +260,37 @@ class WidgetTest {
         assertEquals(null, s.resolver.activePlace)
         assertEquals("Pasir Ris", s.widgetResolver().activePlace?.name)
     }
+
+    // The watch had no countdown between midnight and Subuh: the phone sent days 0 to 6 only, so no
+    // time was at or before "now" and the watch could not tell that Isyak was still open.
+    @Test fun watchSnapshotReachesBackToYesterdayForTheHoursBeforeSubuh() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), Preferences(useGPS = true, home = DemoConfig().pasirRis),
+            sideEffects = false, localeOverride = Locale("en", "AU"))
+        val now = Instant.parse("2026-12-14T18:30:00Z") // 2:30 AM in Singapore, before Subuh
+        val json = com.prayertimesasia.app.widget.WatchSender.snapshotJson(
+            s.widgetResolver(), now, com.prayertimesasia.app.widget.WatchSender.Words("Next", "left", "until {name}", "h", "m"),
+        )!!
+        val times = kotlinx.serialization.json.Json.parseToJsonElement(json).let { it as kotlinx.serialization.json.JsonObject }
+            .getValue("entries").let { it as kotlinx.serialization.json.JsonArray }
+            .map { ((it as kotlinx.serialization.json.JsonObject).getValue("t") as kotlinx.serialization.json.JsonPrimitive).content.toLong() }
+        assertTrue("a time at or before now, so the watch knows Isyak is open", times.any { it <= now.epochSecond })
+        assertTrue("a time after now", times.any { it > now.epochSecond })
+        assertTrue("no fasts outside Ramadan", "\"fasts\":[]" in json)
+        assertTrue("\"zone\":\"Asia/Singapore\"" in json)
+    }
+
+    @Test fun watchSnapshotCarriesTheFastsAndTheirWordsInRamadan() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), Preferences(useGPS = true, home = DemoConfig().pasirRis),
+            sideEffects = false, localeOverride = Locale("en", "AU"))
+        // 7 February 2027, the day before MUIS's 1 Ramadan 1448.
+        val json = com.prayertimesasia.app.widget.WatchSender.snapshotJson(
+            s.widgetResolver(), Instant.parse("2027-02-07T04:00:00Z"),
+            com.prayertimesasia.app.widget.WatchSender.Words("Next", "left", "until {name}", "h", "m", rtl = true),
+        )!!
+        assertEquals("8 to 13 February", 6, Regex("\"berbuka\":").findAll(json).count())
+        assertTrue("\"wordBerbuka\":\"Iftar\"" in json)
+        assertTrue("\"rtl\":true" in json)
+    }
 }

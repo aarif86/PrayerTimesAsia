@@ -59,7 +59,8 @@ enum WidgetBridge {
             fasts: fasts,
             fastWords: .init(imsak: words(.imsak), berbuka: words(.berbuka)),
             appLang: AppLanguageChoice.code(model.appWordsLang),
-            appearance: model.prefs.appearance.rawValue)
+            appearance: model.prefs.appearance.rawValue,
+            secondJumuah: SecondJumuah.at())
         return snapshot
     }
 }
