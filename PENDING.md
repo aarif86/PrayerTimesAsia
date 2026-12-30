@@ -55,7 +55,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 ## Done
 
 - [x] Apple developer account moved to Nasar Pte Ltd (Apple's emails now name NASAR PTE. LTD.).
-- [x] iPhone app on the App Store (1.0 on 26 November 2026), Mac app on the Mac App Store, Android phone and Wear OS on Google Play, Windows app on the Microsoft Store (4 December). Windows releases now run from GitHub (Actions, Release to Microsoft Store).
+- [x] iPhone app on the App Store (1.0 on 26 November 2026), Mac app on the Mac App Store, Android phone on Google Play (the Wear OS watch app waits for Google's review, sent again 30 December after a black background and scroll bar fix), Windows app on the Microsoft Store (4 December). Windows releases now run from GitHub (Actions, Release to Microsoft Store).
 - [x] Old pull requests read and closed: store listings (#118), masjid screen extras (#115), Malay and Indonesian app (#132, #133), one place for alerts and alarms (#136), Mac app (#137). The Android update message (#56) was closed without merging.
 - [x] prayertimes.sg and the designer said yes to the design style with credit (21 Nov 2026). Keep "shared with the blessing of its maker" off unless they say it.
 - [x] Google Play listing fixed to mention the watch complication, 12 December.

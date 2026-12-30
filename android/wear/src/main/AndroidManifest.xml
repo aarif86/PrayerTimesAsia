@@ -14,9 +14,9 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/WatchTheme">
 
         <uses-library android:name="com.google.android.wearable" android:required="true" />
         <!-- Works on its own: it works out the times itself, and takes the phone's times when paired. -->

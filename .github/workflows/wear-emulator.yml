@@ -1,7 +1,8 @@
 name: Wear OS emulator check
 
 # Starts a round Wear OS emulator, installs the watch app, feeds it a pretend copy from the phone
-# for each of the five looks, flips through every page, taps, takes pictures and fails on any crash.
+# for each of the five looks, flips through every page, taps, takes pictures and fails on any crash,
+# on a page that is not on a black background, on the large and the small round watch.
 # Pictures go to the run's artifacts. Needs no secrets. Not a store release.
 on:
   pull_request:
@@ -16,6 +17,11 @@ jobs:
   emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # The large round watch and the smallest round watch Google asks apps to fit.
+        profile: [wearos_large_round, wearos_small_round]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -27,6 +33,8 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Picture checker
+        run: pip install pillow
       - name: Build the watch app
         working-directory: android
         run: ./gradlew :wear:assembleDebug
@@ -36,7 +44,7 @@ jobs:
           api-level: 33
           target: android-wear
           arch: x86_64
-          profile: wearos_large_round
+          profile: ${{ matrix.profile }}
           force-avd-creation: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
@@ -45,7 +53,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wear-emulator-pictures
+          name: wear-emulator-pictures-${{ matrix.profile }}
           path: |
             wear-shots/*.png
             wear-shots/*.xml

@@ -36,5 +36,14 @@ for folder in sorted(glob.glob("design/store/wear/*/")):
                               headers={**H, "Content-Type": "image/png"}, data=fh, timeout=300)
         print("upload", os.path.basename(f), r.status_code, r.text[:200])
         if r.status_code >= 300: sys.exit(1)
-call("POST", f"{BASE}/edits/{edit}:commit")
-print("Committed. The store listing change now goes through Play's review.")
+# After Play has rejected an update it will not take changes straight into review: it asks for
+# them to be saved first, and the owner then presses "Send changes for review" in Play Console.
+r = requests.post(f"{BASE}/edits/{edit}:commit", headers=H, timeout=120)
+print("commit", r.status_code)
+if r.status_code < 300:
+    print("Committed. The store listing change now goes through Play's review.")
+elif "changesNotSentForReview" in r.text:
+    call("POST", f"{BASE}/edits/{edit}:commit?changesNotSentForReview=true")
+    print("Saved, not yet sent. Press Send changes for review in Play Console, Publishing overview.")
+else:
+    print(r.text[:600]); sys.exit(1)

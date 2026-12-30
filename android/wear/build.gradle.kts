@@ -20,7 +20,7 @@ android {
         // Phone and watch bundles share one Play listing, so their version numbers must differ.
         // The Play release workflow passes a separate, much higher number for the watch.
         versionCode = providers.environmentVariable("WEAR_VERSION_CODE").orNull?.toIntOrNull() ?: 1
-        versionName = "1.2.1"
+        versionName = "1.2.2"
     }
 
     // The same shared debug key as the phone app, so test builds of both install together.
@@ -72,6 +72,8 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
     implementation("androidx.compose.foundation:foundation")
+    implementation(libs.androidx.lifecycle.runtime.compose) // the minute count starts again when the screen comes back
+    implementation(libs.wear.compose.material) // the Wear OS scroll bar (Google Play Wear quality rule)
     implementation(libs.play.services.wearable)
     implementation(libs.wear.complications.source)
     implementation(libs.wear.tiles)
