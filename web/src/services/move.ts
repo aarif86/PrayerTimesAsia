@@ -1,4 +1,5 @@
 import { newPlaceId, type Place } from '../core/place'
+import { FUN_MODES, mixFromFun, type FunMode } from '../core/funLines'
 import { PRAYERS, type Prayer } from '../core/prayer'
 import type { FastMark } from '../core/ramadanContent'
 import { SUNNAH } from '../core/sunnah'
@@ -77,6 +78,11 @@ export interface MovedSettings {
   jumuahSession?: string
   jumuahLeaveAlarm?: boolean
   funReminders?: string
+  /** How should we remind you: the mix switch, the ticked voices and styles, and pet names. */
+  reminderMixOn?: boolean
+  reminderPicks?: string[]
+  petNamesOn?: boolean
+  petNames?: string[]
   /** The Subuh wake-up alarm and the earlier sahur alarm. */
   wakeUp?: string
   sahurAlarm?: string
@@ -105,7 +111,7 @@ const SIMPLE_KEYS = [
   'showOffers', 'showLocalNames', 'trackerEnabled', 'trackerPausedSince', 'wakeUp', 'sahurAlarm',
   'dhuhrAlarm', 'asrAlarm', 'maghribAlarm', 'ishaAlarm', 'alarmSound',
   'windowNudge', 'quietHours', 'quietFrom', 'quietTo', 'buzzOnly', 'largeText', 'jumuahReminderMinutes',
-  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm', 'funReminders', 'showSunnah', 'showNowPill',
+  'tarawihRakaat', 'jumuahSession', 'jumuahLeaveAlarm', 'funReminders', 'reminderMixOn', 'reminderPicks', 'petNamesOn', 'petNames', 'showSunnah', 'showNowPill',
 ] as const satisfies readonly (keyof Preferences & keyof MovedSettings)[]
 
 const SUNNAH_IDS: readonly string[] = SUNNAH.map((g) => g.id)
@@ -142,7 +148,7 @@ function place(m: MovedPlace): Place {
 export function movedFrom(p: Preferences): MovedSettings {
   const out: MovedSettings = { v: MOVE_VERSION }
   const o = out as unknown as Record<string, unknown>
-  for (const k of SIMPLE_KEYS) if (p[k] !== DEFAULT_PREFS[k] && p[k] != null) o[k] = p[k]
+  for (const k of SIMPLE_KEYS) if (JSON.stringify(p[k]) !== JSON.stringify(DEFAULT_PREFS[k]) && p[k] != null) o[k] = p[k]
   // The phone apps do not have Calm Gold yet: send Centre Dial so their decode never meets an unknown look.
   if (out.todayStyle === 'gold') out.todayStyle = 'centre'
   if (p.home) out.home = movedPlace(p.home)
@@ -174,6 +180,12 @@ export function movedFrom(p: Preferences): MovedSettings {
 export function applyMoved(p: Preferences, m: MovedSettings): Preferences {
   const raw: Record<string, unknown> = structuredClone(p) as unknown as Record<string, unknown>
   for (const k of SIMPLE_KEYS) raw[k] = k in m ? (m as unknown as Record<string, unknown>)[k] : DEFAULT_PREFS[k]
+  // A file from before the mix page has only the older single choice.
+  if (!('reminderPicks' in m) && !('reminderMixOn' in m)) {
+    const old = mixFromFun((FUN_MODES as readonly string[]).includes(m.funReminders ?? '') ? (m.funReminders as FunMode) : 'surprise')
+    raw.reminderMixOn = old.mixOn
+    raw.reminderPicks = old.picks
+  }
   const okPlace = (x: unknown): x is MovedPlace => {
     const q = x as MovedPlace
     return !!q && typeof q === 'object' && typeof q.name === 'string' && typeof q.timeZoneID === 'string' && typeof q.lat === 'number' && typeof q.lon === 'number'

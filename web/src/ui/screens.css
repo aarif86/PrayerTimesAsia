@@ -1948,3 +1948,15 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .haram-x { margin-left: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; line-height: 1; color: var(--hc-soft); background: rgba(255, 255, 255, 0.12); }
 :root[data-theme="light"] .haram-x { background: rgba(21, 26, 69, 0.1); }
 .masjid-credit { margin: 18px 0 8px; text-align: center; }
+
+.fun-tabs { display: flex; gap: 6px; margin: 0 16px 8px; padding: 3px; border-radius: 12px; background: var(--fill2); }
+.fun-tab { flex: 1; min-height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--fg2); font: inherit; font-weight: 600; }
+.fun-tab[aria-selected="true"] { background: #E2B65A; color: #151A45; }
+.fun-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 16px; }
+.fun-chip { min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--stroke); background: var(--fill2); color: var(--fg); font: inherit; }
+.fun-chip[aria-pressed="true"] { background: #E2B65A; border-color: #E2B65A; color: #151A45; font-weight: 600; }
+.fun-chip:disabled { opacity: 0.45; }
+.fun-input { flex: 1; min-width: 0; min-height: 40px; border-radius: 10px; border: 1px solid var(--stroke); background: var(--fill2); color: var(--fg); font: inherit; padding: 0 10px; }
+.fun-add { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #E2B65A; color: #151A45; font: inherit; font-weight: 600; }
+.fun-add:disabled { opacity: 0.45; }
+.fun-remove { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--fg2); font: inherit; }
