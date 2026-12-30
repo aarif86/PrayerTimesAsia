@@ -1,4 +1,7 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="200dp" android:height="200dp" android:viewportWidth="200" android:viewportHeight="200">
-    <path android:fillColor="#184D7B" android:pathData="M100,0 A100,100 0 1,0 100,200 A100,100 0 1,0 100,0 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M60,92 L140,92 L140,112 L60,112 Z" />
+    <!-- Black, as the tile itself is: two quiet lines of words round the big count. -->
+    <path android:fillColor="#000000" android:pathData="M100,0 A100,100 0 1,0 100,200 A100,100 0 1,0 100,0 Z" />
+    <path android:fillColor="#C9D6E2" android:pathData="M70,66 L130,66 L130,74 L70,74 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M56,88 L144,88 L144,114 L56,114 Z" />
+    <path android:fillColor="#F7BD8F" android:pathData="M64,128 L136,128 L136,136 L64,136 Z" />
 </vector>

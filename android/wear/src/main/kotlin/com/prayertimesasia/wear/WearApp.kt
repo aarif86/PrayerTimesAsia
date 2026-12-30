@@ -11,12 +11,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -42,12 +46,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.wear.compose.material.PositionIndicator
+import androidx.wear.compose.material.PositionIndicatorState
+import androidx.wear.compose.material.PositionIndicatorVisibility
 import kotlinx.coroutines.delay
 
-/** The colours of the five looks, from the Apple Watch (WatchLook.swift) and the phone. */
+/**
+ * The colours of the five looks. Wear OS asks for a black background on every screen and tile
+ * (Google Play Wear quality rule), so each look keeps its own accent colour on black.
+ */
 class Look(
-    val top: Color,
-    val bottom: Color,
     val fg: Color,
     val fg2: Color,
     val accent: Color,
@@ -58,12 +69,15 @@ class Look(
 private fun c(hex: Long, a: Float = 1f) = Color(0xFF000000 or hex).copy(alpha = a)
 
 fun lookOf(style: String): Look = when (style) {
-    "sunpath" -> Look(c(0xAFCEE9), c(0xE5EFEE), c(0x151A45), c(0x4A5080), c(0xB2541F), c(0x151A45, .12f))
-    "bands" -> Look(c(0x232326), c(0x1B1B1D), c(0xF4F2EE), c(0xC7C7CC), c(0xF2A65A), Color.White.copy(alpha = .14f), bands = true)
-    "simple" -> Look(Color.White, c(0xF1F0FA), c(0x0E1236), c(0x2E345E), c(0x4B3CBF), c(0x4B3CBF, .12f))
-    "gold" -> Look(c(0x0B0F2A), c(0x151A45), c(0xEEF0FA), c(0xA9B2D6), c(0xD4B25A), c(0xD4B25A, .18f))
-    else -> Look(c(0x184D7B), c(0x3F6479), Color.White, Color.White.copy(alpha = .75f), c(0xF7BD8F), Color.White.copy(alpha = .18f))
+    "sunpath" -> Look(c(0xF4F2EE), c(0xC9CDDC), c(0xF0B37A), c(0xF0B37A, .22f))
+    "bands" -> Look(c(0xF4F2EE), c(0xC7C7CC), c(0xF2A65A), c(0xF2A65A, .22f), bands = true)
+    "simple" -> Look(Color.White, c(0xD0D2E4), c(0xB3A8FF), c(0xB3A8FF, .24f))
+    "gold" -> Look(c(0xEEF0FA), c(0xA9B2D6), c(0xD4B25A), c(0xD4B25A, .22f))
+    else -> Look(Color.White, c(0xC9D6E2), c(0xF7BD8F), c(0x6FA8D6, .30f))
 }
+
+/** Every watch screen and the tile sit on black. Text on an accent-coloured chip is black too. */
+val WatchBlack = Color.Black
 
 /** Colour Bands paints the page in the prayer's own band colour, as on the phone. */
 fun bandColour(prayer: String): Color = when (prayer) {
@@ -79,12 +93,17 @@ fun bandColour(prayer: String): Color = when (prayer) {
 fun WearApp(context: Context) {
     var snapshot by remember { mutableStateOf(SnapshotStore.load(context)) }
     DisposableEffect(Unit) { onDispose(SnapshotStore.listen(context) { snapshot = it }) }
-    // Minutes only: wake up at the start of each minute.
+    // Minutes only: wake up at the start of each minute. Starts again each time the watch screen
+    // comes back, so the count is right at once after the watch has been asleep.
     var nowSec by remember { mutableLongStateOf(System.currentTimeMillis() / 1000) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            nowSec = System.currentTimeMillis() / 1000
-            delay((60 - nowSec % 60) * 1000 + 50)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            snapshot = SnapshotStore.load(context)
+            while (true) {
+                nowSec = System.currentTimeMillis() / 1000
+                delay((60 - nowSec % 60) * 1000 + 50)
+            }
         }
     }
     val s = snapshot
@@ -102,14 +121,41 @@ fun WearApp(context: Context) {
         add("watchAlerts")
     }
     val pagerState = rememberPagerState { pages.size }
-    VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-        when (pages.getOrNull(page)) {
-            "ring" -> RingPage(s, lead, look, nowSec)
-            "list" -> ListPage(s, lead, look, nowSec) { LocalTimes.forget(context) }
-            "qibla" -> QiblaPage(s, look)
-            "watchAlerts" -> WatchAlertsPage(look)
-            else -> AlertsPage(s, look)
+    Box(Modifier.fillMaxSize().background(WatchBlack)) {
+        VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+            when (pages.getOrNull(page)) {
+                "ring" -> RingPage(s, lead, look, nowSec)
+                "list" -> ListPage(s, lead, look, nowSec) { LocalTimes.forget(context) }
+                "qibla" -> QiblaPage(s, look)
+                "watchAlerts" -> WatchAlertsPage(look)
+                else -> AlertsPage(s, look)
+            }
         }
+        // The scroll bar for the pages themselves: shows while you swipe from page to page.
+        PositionIndicator(
+            state = remember(pagerState) { PagerIndicatorState(pagerState) },
+            indicatorHeight = 50.dp, indicatorWidth = 4.dp, paddingHorizontal = 5.dp,
+        )
+    }
+}
+
+/** Where you are among the pages, for the Wear OS scroll bar. */
+internal class PagerIndicatorState(private val pager: PagerState) : PositionIndicatorState {
+    override val positionFraction: Float
+        get() = fraction(pager.currentPage, pager.currentPageOffsetFraction, pager.pageCount)
+
+    override fun sizeFraction(scrollableContainerSizePx: Float): Float = 1f / pager.pageCount.coerceAtLeast(1)
+
+    override fun visibility(scrollableContainerSizePx: Float): PositionIndicatorVisibility = when {
+        pager.pageCount <= 1 -> PositionIndicatorVisibility.Hide
+        pager.isScrollInProgress -> PositionIndicatorVisibility.Show
+        else -> PositionIndicatorVisibility.AutoHide
+    }
+
+    companion object {
+        /** 0 on the first page, 1 on the last. Pure, so it is testable. */
+        fun fraction(page: Int, offset: Float, count: Int): Float =
+            if (count <= 1) 0f else ((page + offset) / (count - 1)).coerceIn(0f, 1f)
     }
 }
 
@@ -124,11 +170,9 @@ internal fun Text(
 
 @Composable
 private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
-    val bg = if (look.bands) Brush.verticalGradient(listOf(bandColour(lead.prayer), bandColour(lead.prayer)))
-    else Brush.verticalGradient(listOf(look.top, look.bottom))
     val spoken = "${lead.kicker}, ${lead.count}, ${lead.label}"
     Box(
-        Modifier.fillMaxSize().background(bg).semantics(mergeDescendants = true) { contentDescription = spoken },
+        Modifier.fillMaxSize().background(WatchBlack).semantics(mergeDescendants = true) { contentDescription = spoken },
         contentAlignment = Alignment.Center,
     ) {
         when (s.style) {
@@ -144,10 +188,21 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
                 Text(lead.count + " " + lead.label, look.accent, 14.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
                 SunPath(Lead.today(s, nowSec), nowSec, look, Modifier.fillMaxWidth().height(70.dp))
             }
-            "bands" -> LeftColumn(look) {
-                Text(lead.name, Color.White, 30.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text(lead.count, Color.White, 36.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text(lead.label, Color.White.copy(alpha = .9f), 13.sp, weight = FontWeight.Medium, textAlign = TextAlign.Center)
+            "bands" -> {
+                // The prayer's own band colour is a ring round the edge that fills as the time runs.
+                val band = bandColour(lead.prayer)
+                Canvas(Modifier.fillMaxSize().padding(8.dp)) {
+                    val stroke = 10.dp.toPx()
+                    val inset = stroke / 2
+                    val size = Size(this.size.width - stroke, this.size.height - stroke)
+                    drawArc(band.copy(alpha = .38f), 0f, 360f, false, Offset(inset, inset), size, style = Stroke(stroke))
+                    drawArc(band, -90f, 360f * lead.progress, false, Offset(inset, inset), size, style = Stroke(stroke, cap = StrokeCap.Round))
+                }
+                LeftColumn(look) {
+                    Text(lead.name, look.fg, 28.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(lead.count, look.fg, 34.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(lead.label, look.fg2, 13.sp, weight = FontWeight.Medium, textAlign = TextAlign.Center)
+                }
             }
             "simple" -> LeftColumn(look) {
                 Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
@@ -196,7 +251,7 @@ private fun prayerDot(prayer: String): Color = when (prayer) {
 @Composable
 private fun LeftColumn(look: Look, content: @Composable () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 30.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 34.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) { content() }
@@ -205,11 +260,13 @@ private fun LeftColumn(look: Look, content: @Composable () -> Unit) {
 @Composable
 private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onChangePlace: () -> Unit) {
     val rows = Lead.today(s, nowSec)
-    Box(
-        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(Modifier.padding(horizontal = 34.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    val scroll = rememberScrollState()
+    Box(Modifier.fillMaxSize().background(WatchBlack), contentAlignment = Alignment.Center) {
+        // Fits one screen at the usual text size; with larger text set on the watch it scrolls.
+        Column(
+            Modifier.verticalScroll(scroll).padding(horizontal = 34.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             rows.forEach { e ->
                 val isLead = e.p == lead.prayer
                 Row(
@@ -229,16 +286,19 @@ private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onC
             if (s.fromWatch) {
                 // Times worked out on the watch: tap the place to pick another.
                 val change = stringResource(R.string.change_place)
-                Text(
-                    s.place + " · " + change, look.fg2, 11.sp,
-                    Modifier.fillMaxWidth().padding(top = 4.dp)
+                Box(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(24.dp))
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = change, onClick = onChangePlace),
-                    textAlign = TextAlign.Center,
-                )
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(s.place + " · " + change, look.fg2, 12.sp, textAlign = TextAlign.Center)
+                }
             } else {
-                Text(s.place, look.fg2, 11.sp, Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
+                Text(s.place, look.fg2, 12.sp, Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
             }
         }
+        PositionIndicator(scrollState = scroll)
     }
 }
 

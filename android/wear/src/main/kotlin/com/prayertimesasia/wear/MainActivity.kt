@@ -19,9 +19,14 @@ class MainActivity : ComponentActivity() {
                 items.release()
             }
         }
-        // No phone, or its times ran out: top up the watch's own times.
+        setContent { WearApp(this) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // No phone, or its times ran out: top up the watch's own times. On every return to the
+        // app, not only the first open, so an app left open for days never runs out of times.
         LocalTimes.refresh(this)
         WatchAlerts.reschedule(this)
-        setContent { WearApp(this) }
     }
 }

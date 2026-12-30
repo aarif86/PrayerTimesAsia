@@ -2,6 +2,7 @@ package com.prayertimesasia.wear
 
 import android.content.Context
 import androidx.compose.ui.graphics.toArgb
+import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.ColorBuilders.argb
 import androidx.wear.protolayout.DimensionBuilders.expand
 import androidx.wear.protolayout.DimensionBuilders.sp
@@ -23,7 +24,6 @@ class NextPrayerTile : TileService() {
         val s = SnapshotStore.load(this)
         val lead = s?.let { Lead.of(it, System.currentTimeMillis() / 1000) }
         val look = lookOf(s?.style ?: "centre")
-        val bg = if (look.bands && lead != null) bandColour(lead.prayer) else look.top
         fun text(t: String, size: Float, color: Int, bold: Boolean) = LayoutElementBuilders.Text.Builder()
             .setText(t).setMaxLines(2)
             .setFontStyle(
@@ -37,7 +37,7 @@ class NextPrayerTile : TileService() {
         } else {
             column.addContent(text(lead.kicker, 14f, look.fg2.toArgb(), false))
             column.addContent(text(lead.count, 40f, look.fg.toArgb(), true))
-            column.addContent(text(lead.label, 14f, look.fg2.toArgb(), false))
+            column.addContent(text(lead.label, 14f, look.accent.toArgb(), false))
         }
         val root = LayoutElementBuilders.Box.Builder()
             .setWidth(expand()).setHeight(expand())
@@ -45,7 +45,18 @@ class NextPrayerTile : TileService() {
             .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
             .setModifiers(
                 ModifiersBuilders.Modifiers.Builder()
-                    .setBackground(ModifiersBuilders.Background.Builder().setColor(argb(bg.toArgb())).build()).build(),
+                    // Wear OS asks for a black background on tiles.
+                    .setBackground(ModifiersBuilders.Background.Builder().setColor(argb(WatchBlack.toArgb())).build())
+                    // Tap the tile to open the app.
+                    .setClickable(
+                        ModifiersBuilders.Clickable.Builder().setId("open")
+                            .setOnClick(
+                                ActionBuilders.LaunchAction.Builder().setAndroidActivity(
+                                    ActionBuilders.AndroidActivity.Builder()
+                                        .setPackageName(packageName).setClassName(MainActivity::class.java.name).build(),
+                                ).build(),
+                            ).build(),
+                    ).build(),
             )
             .addContent(column.build())
             .build()
