@@ -128,28 +128,27 @@ struct SeasonCard: View {
         let moment = model.fastingMoment(now)
         return VStack(alignment: .leading, spacing: 10) {
             Button { showPage = true } label: {
-                rowOrColumn(typeSize.isAccessibilitySize, spacing: 14).callAsFunction {
-                    VStack(spacing: 0) {
-                        Text(t(.ramadan).uppercased()).font(.caption2.weight(.heavy)).foregroundStyle(goldText)
-                        Text("\(s.ramadanDay ?? 0)").font(Theme.display(28, .bold)).monospacedDigit()
+                // Apple style: small label, a soft gold day pill, then one big countdown.
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 8) {
+                        Text((moment == nil ? t(.tonight) : moment!.kind == .imsak ? t(.imsakIn) : t(.berbukaIn)).uppercased())
+                            .font(.caption2.weight(.heavy)).foregroundStyle(goldText)
+                        Spacer(minLength: 8)
+                        Text("\(t(.ramadan)) \(s.ramadanDay ?? 0)").font(.footnote.weight(.semibold)).foregroundStyle(goldText)
+                            .padding(.horizontal, 11).padding(.vertical, 4)
+                            .background(gold.opacity(0.22), in: Capsule())
                     }
-                    .frame(minWidth: 58).padding(.vertical, 4)
-                    .background(gold.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
-                    VStack(alignment: .leading, spacing: 1) {
-                        if let moment {
-                            Text((moment.kind == .imsak ? t(.imsakIn) : t(.berbukaIn)).uppercased()).font(.caption2.weight(.heavy))
-                            Text(TodayView.shortCoarse(moment.time.timeIntervalSince(now))).font(Theme.display(30, .bold)).monospacedDigit()
-                                .foregroundStyle(goldText).contentTransition(.numericText(countsDown: true))
-                                .accessibilityLabel(t.spoken(moment.time.timeIntervalSince(now)))
-                            Text("\(moment.kind == .imsak ? t(.finishSahurBy) : t(.maghribAt)) \(model.formatted(moment.time))").font(.footnote).foregroundStyle(.secondary)
-                        } else {
-                            Text(t(.tonight).uppercased()).font(.caption2.weight(.heavy))
-                            Text(s.sightingTonight != nil ? t(.sightingForRaya) : t(.tarawihAfterIsyak)).font(.headline)
-                        }
+                    if let moment {
+                        Text(TodayView.shortCoarse(moment.time.timeIntervalSince(now))).font(Theme.display(44, .bold)).monospacedDigit()
+                            .foregroundStyle(goldText).contentTransition(.numericText(countsDown: true))
+                            .minimumScaleFactor(0.6).lineLimit(1)
+                            .accessibilityLabel(t.spoken(moment.time.timeIntervalSince(now)))
+                        Text("\(moment.kind == .imsak ? t(.finishSahurBy) : t(.maghribAt)) \(model.formatted(moment.time))").font(.footnote).foregroundStyle(.secondary)
+                    } else {
+                        Text(s.sightingTonight != nil ? t(.sightingForRaya) : t(.tarawihAfterIsyak)).font(.headline).padding(.top, 2)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.plain)
             .accessibilityHint(t(.opensRamadanPage))
@@ -171,6 +170,20 @@ struct SeasonCard: View {
                 note("sparkles", t(.lastFast))
             }
             if s.lastTen, let night = s.nightTonight {
+                // Nights 21 to 29 (30 only in a 30 day month). Odd nights have a gold ring, tonight is filled gold.
+                let count = max(model.monthDays(hijriYear: s.hijri.year, month: 9).count >= 30 ? 10 : 9, night - 20)
+                HStack(spacing: 0) {
+                    ForEach(21..<(21 + count), id: \.self) { n in
+                        let tonight = n == night, odd = n % 2 == 1
+                        Text("\(n)").font(.caption2.weight(.heavy)).monospacedDigit()
+                            .foregroundStyle(tonight ? Color(red: 0.16, green: 0.125, blue: 0.03) : odd ? goldText : Color.primary.opacity(0.7))
+                            .frame(width: 28, height: 28)
+                            .background(Circle().fill(tonight ? gold : Color.primary.opacity(n < night ? 0.04 : 0.07)))
+                            .overlay(Circle().strokeBorder(gold, lineWidth: odd && !tonight ? 1.5 : 0))
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .accessibilityHidden(true)
                 note("sparkles", s.oddNight ? t(.oddNight, ["n": night]) : t(.lastTenNight, ["n": night]))
             }
             if s.nuzulQuran { note("book", t(.nuzulQuran)) }
@@ -193,9 +206,16 @@ struct SeasonCard: View {
                 }
             }
         }
-        .padding(14)
-        .background(background)
+        .padding(16)
+        .background(softBackground)
         .overlay(alignment: .topTrailing) { previewTag }
+    }
+
+    /// The Ramadan card: a soft surface with no dark block.
+    private var softBackground: some View {
+        RoundedRectangle(cornerRadius: 24, style: .continuous)
+            .fill(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.08) : UIColor(white: 1, alpha: 0.86) }))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.primary.opacity(0.08)))
     }
 
     private func note(_ icon: String, _ text: String) -> some View {
@@ -209,13 +229,26 @@ struct SeasonChip: View {
     let icon: String
     let on: Bool
     var tint: Color = .green
+    /// The Prayer card look: a gentle gold tint, no dark fill, and the tick only once it is done.
+    var soft = false
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: icon).font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 12).padding(.vertical, 7)
-                .background(on ? tint.opacity(0.85) : Color.primary.opacity(0.09), in: Capsule())
-                .foregroundStyle(on ? .white : .primary)
+            Group {
+                if soft {
+                    HStack(spacing: 6) {
+                        if on { Image(systemName: "checkmark") }
+                        Text(title)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(goldText)
+                } else {
+                    Label(title, systemImage: icon).font(.subheadline.weight(.semibold))
+                        .foregroundStyle(on ? .white : .primary)
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(soft ? (on ? gold.opacity(0.30) : goldText.opacity(0.11)) : (on ? tint.opacity(0.85) : Color.primary.opacity(0.09)), in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -224,7 +257,7 @@ struct SeasonChip: View {
 
 private extension SeasonCard {
     func chip(_ title: String, icon: String, on: Bool, action: @escaping () -> Void) -> some View {
-        SeasonChip(title: title, icon: icon, on: on, action: action)
+        SeasonChip(title: title, icon: icon, on: on, soft: true, action: action)
     }
 }
 
@@ -752,7 +785,7 @@ private struct FastSteps: View {
             ForEach(0..<3, id: \.self) { i in
                 VStack(spacing: 4) {
                     Circle()
-                        .fill(i == step.index ? Theme.gold : i < step.index ? Theme.gold.opacity(0.6) : Color.secondary.opacity(0.3))
+                        .fill(i == step.index ? Theme.goldFill : i < step.index ? Theme.gold.opacity(0.6) : Color.secondary.opacity(0.3))
                         .frame(width: 14, height: 14)
                         .overlay { if i == step.index { Circle().stroke(Theme.gold.opacity(0.3), lineWidth: 4) } }
                     Text(names[i]).font(.footnote.weight(i == step.index ? .heavy : .regular))

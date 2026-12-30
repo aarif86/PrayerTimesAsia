@@ -43,7 +43,7 @@ sealed class OfficialSource {
     val label: String
         get() = when (this) {
             Muis -> "MUIS official timetable"
-            is Jakim -> "JAKIM e-Solat · zone $zone"
+            is Jakim -> if (Official.isMuftiZone(zone)) "Jabatan Mufti Sarawak · Zon ${zone.drop(3).toInt()}" else "JAKIM e-Solat · zone $zone"
             is Kemenag -> "Kemenag · $regency"
             London -> "London Unified Prayer Timetable"
             is Brunei -> "Ministry of Religious Affairs, Brunei · zone $zone"
@@ -54,7 +54,7 @@ sealed class OfficialSource {
     val authority: String
         get() = when (this) {
             Muis -> "MUIS"
-            is Jakim -> "JAKIM"
+            is Jakim -> if (Official.isMuftiZone(zone)) "Mufti Sarawak" else "JAKIM"
             is Kemenag -> "Kemenag"
             London -> "London Unified"
             is Brunei -> "KHEU"
@@ -71,7 +71,9 @@ sealed class OfficialSource {
     val page: Page
         get() = when (this) {
             Muis -> Page("https://www.muis.gov.sg/resources/islamic-calendar/", "MUIS", "muis.gov.sg")
-            is Jakim -> Page("https://www.e-solat.gov.my/index.php?siteId=24&pageId=24", "JAKIM e-Solat", "e-solat.gov.my", zone = zone)
+            is Jakim ->
+                if (Official.isMuftiZone(zone)) Page("https://muftinegeri.sarawak.gov.my/web/home/index/", "Jabatan Mufti Sarawak", "muftinegeri.sarawak.gov.my", zone = "Zon ${zone.drop(3).toInt()}")
+                else Page("https://www.e-solat.gov.my/index.php?siteId=24&pageId=24", "JAKIM e-Solat", "e-solat.gov.my", zone = zone)
             is Kemenag -> Page("https://bimasislam.kemenag.go.id/", "Bimas Islam", "bimasislam.kemenag.go.id", area = regency)
             London -> Page("https://www.londonprayertimes.com/", "London Prayer Times", "londonprayertimes.com")
             is Brunei -> Page("https://www.mufti.gov.bn/", "Brunei State Mufti", "mufti.gov.bn")
@@ -83,7 +85,7 @@ sealed class OfficialSource {
         get() {
             val name = when (this) {
                 Muis -> "sg-muis"
-                is Jakim -> "my-${zone.lowercase()}"
+                is Jakim -> if (Official.isMuftiZone(zone)) return null else "my-${zone.lowercase()}"
                 is Kemenag, London, is Brunei, is Fianz -> return null
             }
             return "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/$name.ics"
@@ -146,6 +148,20 @@ object Official {
     }
 
     /**
+     * Sarawak's twelve zones from 1 January 2027 (Jabatan Mufti Sarawak, Zon 1 to Zon 12), as our codes
+     * SWM01 to SWM12. e-Solat still lists the old nine, so these come from the app's own published copy
+     * (tools/publish_sarawak.py), in the same format as gb-london.json. See docs/sarawak-2027.md.
+     */
+    fun isMuftiZone(zone: String): Boolean = Regex("^SWM\\d{2}$").matches(zone)
+    fun muftiFeed(zone: String) = "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/my-${zone.lowercase()}.json"
+
+    /** The mufti zones, and the e-Solat zone each was in until 31 Dec 2026 (Zon 1 is Bario and Ba'kelalan, Zon 2 Merapok). */
+    private val SARAWAK_BEFORE_2027 = mapOf(
+        "SWM01" to "SWK02", "SWM02" to "SWK01", "SWM03" to "SWK01", "SWM04" to "SWK03", "SWM05" to "SWK02", "SWM06" to "SWK03",
+        "SWM07" to "SWK04", "SWM08" to "SWK04", "SWM09" to "SWK05", "SWM10" to "SWK06", "SWM11" to "SWK07", "SWM12" to "SWK08",
+    )
+
+    /**
      * Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
      * JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
      */
@@ -156,14 +172,19 @@ object Official {
     private val REUSED = setOf("SGR01", "SGR02", "SGR03")
 
     /** The code e-Solat uses in [year] for one of the app's zones (JakimZones uses the 2027 codes). */
-    fun jakimZoneInYear(zone: String, year: Int): String = if (year < 2027) SELANGOR_BEFORE_2027[zone] ?: zone else zone
+    fun jakimZoneInYear(zone: String, year: Int): String = if (year < 2027) SELANGOR_BEFORE_2027[zone] ?: SARAWAK_BEFORE_2027[zone] ?: zone else zone
 
     /** What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then is never read as the new district. */
     fun jakimPin(zone: String): String = if (zone in REUSED) "$zone-2027" else zone
 
-    /** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. */
+    /**
+     * The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the
+     * nearest of its districts. A plain SWK01 to SWK09 is an old Sarawak zone: the nearest mufti zone that was in it.
+     */
     fun jakimPinZone(pin: String, c: Coordinates): String =
         if (pin in REUSED) nearestJakimZoneAndDistance(c) { SELANGOR_BEFORE_2027[it] == pin }?.first ?: pin
+        else if (pin == "SWK09") "SWM02" // Kampung Patarikan
+        else if (Regex("^SWK0[1-9]$").matches(pin)) nearestJakimZoneAndDistance(c) { SARAWAK_BEFORE_2027[it] == pin }?.first ?: pin
         else pin.removeSuffix("-2027")
 
     /** Central Singapore, and how far from an authority's area its own table is still used when you choose it. */

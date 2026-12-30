@@ -49,8 +49,15 @@ describe('Move my settings', () => {
     const p = structuredClone(DEFAULT_PREFS)
     p.funReminders = 'rhyme'
     expect(movedFrom(p).funReminders).toBe('rhyme')
-    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).funReminders).toBe('rhyme')
+    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).reminderPicks).toEqual(['rhyme'])
     expect(movedFrom(DEFAULT_PREFS).funReminders).toBeUndefined()
+    // The new mix and pet names travel too, and a file from before them keeps the older choice.
+    const q = structuredClone(DEFAULT_PREFS)
+    q.reminderMixOn = false; q.reminderPicks = ['loving']; q.petNamesOn = true; q.petNames = ['Aarif']
+    const back = applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(q))
+    expect([back.reminderMixOn, back.reminderPicks, back.petNamesOn, back.petNames]).toEqual([false, ['loving'], true, ['Aarif']])
+    const old = applyMoved(structuredClone(DEFAULT_PREFS), { funReminders: 'plain' } as never)
+    expect([old.reminderMixOn, old.reminderPicks]).toEqual([false, ['classic']])
   })
 
   it('a fresh install moves as an empty code', () => {

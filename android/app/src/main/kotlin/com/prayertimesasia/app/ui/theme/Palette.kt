@@ -45,6 +45,9 @@ object Palette {
     val goldText: Color @Composable @ReadOnlyComposable
         get() = if (LocalSkyScheme.current.dark) goldDark else Color(0xFF583900)
 
+    /** Soft Kiswah Gold for anything FILLED (dots, tags), the same in light and dark. Never the deep mustard. */
+    val goldFill: Color = Color(0xFFE2B65A)
+
     /** The peach for words (labels, countdowns): deeper on light skies so it reads. */
     val accentText: Color @Composable @ReadOnlyComposable
         get() = if (LocalSkyScheme.current.dark) sunArcDark else rgb(0.70, 0.33, 0.12)

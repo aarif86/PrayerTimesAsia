@@ -1,7 +1,11 @@
 package com.prayertimesasia.wear
 
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import androidx.compose.ui.graphics.toArgb
+import androidx.wear.watchface.complications.data.ColorRamp
 import androidx.wear.watchface.complications.data.ComplicationData
 import androidx.wear.watchface.complications.data.ComplicationText
 import androidx.wear.watchface.complications.data.ComplicationType
@@ -19,47 +23,52 @@ import java.time.Instant
 import java.util.concurrent.TimeUnit
 
 /**
- * The next prayer on the watch face. As a ring (RANGED) the ring fills from the start of this
- * prayer's stretch and is full when the next one starts; the words are "Zohor in 57m" or, while a
- * prayer time is open, "19m left to pray". The minutes count down by themselves, the ring moves
+ * The prayer on the watch face: its name with the time left, or the time to go. As a ring (RANGED) the
+ * ring fills from the start of this stretch and is full when the count ends, in the prayer's calm colour
+ * where the watch face takes colours from an app. The minutes count down by themselves, the ring moves
  * every few minutes and whenever the phone sends new times.
  */
 class NextPrayerComplication : SuspendingComplicationDataSourceService() {
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? {
-        val soon = Instant.now().plusSeconds(57 * 60)
-        val text = countdown("Zohor in ^1", soon)
-        val desc = PlainComplicationText.Builder("Zohor in 57 minutes").build()
-        return when (type) {
-            ComplicationType.RANGED_VALUE ->
-                RangedValueComplicationData.Builder(84f, 0f, 100f, desc).setText(text).setTitle(plain("Next prayer")).build()
-            ComplicationType.SHORT_TEXT ->
-                ShortTextComplicationData.Builder(countdown("^1", soon), desc).setTitle(plain("Zohor")).build()
-            ComplicationType.LONG_TEXT ->
-                LongTextComplicationData.Builder(text, desc).setTitle(plain("Next prayer")).build()
-            else -> null
-        }
+        val lead = Lead("asr", "Asr", false, "1h 34m", getString(R.string.time_left), .53f, Instant.now().plusSeconds(94 * 60).epochSecond)
+        return data(type, lead, lookOf("centre"))
     }
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
         LocalTimes.refresh(this)
         val s = SnapshotStore.load(this) ?: return null
         val lead = Lead.of(s, System.currentTimeMillis() / 1000) ?: return null
+        return data(request.complicationType, lead, lookOf(s.style))
+    }
+
+    private fun data(type: ComplicationType, lead: Lead, look: Look): ComplicationData? {
         val target = Instant.ofEpochSecond(lead.targetSec)
-        val sentence = if (lead.inWindow) "^1 ${s.labelLeft}" else s.wordNameIn.replace("{name}", lead.nextPrayerName).replace("{time}", "^1")
-        val spoken = plain("${lead.kicker}, ${lead.count}, ${lead.label}")
-        val title = plain(lead.kicker)
-        return when (request.complicationType) {
+        val spoken = plain("${lead.name}, ${lead.line}")
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        return when (type) {
             ComplicationType.RANGED_VALUE ->
                 RangedValueComplicationData.Builder(lead.progress * 100f, 0f, 100f, spoken)
-                    .setText(countdown(sentence, target)).setTitle(title).build()
+                    .setText(countdown("^1", target)).setTitle(plain(lead.name))
+                    .setColorRamp(ColorRamp(ramp(lead, look), interpolated = true))
+                    .setTapAction(open).build()
             ComplicationType.SHORT_TEXT ->
-                ShortTextComplicationData.Builder(countdown("^1", target), spoken).setTitle(plain(lead.name.take(7))).build()
+                ShortTextComplicationData.Builder(countdown("^1", target), spoken).setTitle(plain(short(lead.name))).setTapAction(open).build()
             ComplicationType.LONG_TEXT ->
-                LongTextComplicationData.Builder(countdown(sentence, target), spoken).setTitle(title).build()
+                LongTextComplicationData.Builder(countdown(lead.words.replace("{time}", "^1"), target), spoken)
+                    .setTitle(plain(lead.name)).setTapAction(open).build()
             else -> null
         }
     }
+
+    /** The ring's colour, by look. */
+    private fun ramp(lead: Lead, look: Look): IntArray {
+        val c = if (look.bands) calmBand(lead.prayer) else if (look.accent == lookOf("gold").accent || look.accent == lookOf("simple").accent) look.accent else calm(lead.prayer)
+        return intArrayOf(c.toArgb(), c.toArgb())
+    }
+
+    /** Short text has room for 7 letters. */
+    private fun short(name: String) = if (name.length > 7) name.take(6) + "." else name
 
     private fun plain(t: String) = PlainComplicationText.Builder(t).build()
 

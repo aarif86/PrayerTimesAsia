@@ -64,6 +64,14 @@ page = f'''<!doctype html>
 <meta name="color-scheme" content="dark light" />
 <title>Where our times come from | Prayer Times Asia</title>
 <meta name="description" content="Every country in Prayer Times Asia, whose prayer times it follows and the method it uses. Your local religious authority first." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Prayer Times Asia" />
+<meta property="og:title" content="Where our times come from | Prayer Times Asia" />
+<meta property="og:description" content="Every country in Prayer Times Asia, whose prayer times it follows and the method it uses. Your local religious authority first." />
+<meta property="og:image" content="https://prayertimes.asia/img/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" />
 <style>
   @font-face {{ font-family: "Twemoji Country Flags"; src: url("fonts/TwemojiCountryFlags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF; font-display: swap; }}

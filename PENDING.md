@@ -22,6 +22,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 
 ### Checks by people
 
+- [ ] **Sarawak twelve zones, 1 January 2027** - Jabatan Mufti Sarawak uses twelve zones while e-Solat still lists nine. The apps now read the mufti's times from our own feeds copy (see [docs/sarawak-2027.md](docs/sarawak-2027.md)), copied from Ragib's simplesolat-data with credit. Left: merge so the feeds workflow publishes `my-swm01.json` to `my-swm12.json`, release the phone apps, and compare one phone in Bario, Miri and Kuching with the mufti's timetable in January.
 - [ ] **Selangor nine districts, 1 January 2027** - JAKIM published the nine codes in December 2026 and the apps now use them (see [docs/selangor-2027.md](docs/selangor-2027.md)). Left: release the phone apps with it, and compare one phone in Shah Alam, Klang and Sabak Bernam with the masjid's timetable in January.
 - [ ] **Hadith grades** - a scholar glances at the grades added in #491 (Tirmidhi 747 hasan, Tirmidhi 807 sahih, Abu Dawud 393 hasan sahih, Abu Dawud 400 sahih).
 - [ ] **Falak committee review** - send [docs/falak-review.md](docs/falak-review.md) to the MUIS Falak Committee. Their notes go on the board.
@@ -55,7 +56,7 @@ and where it's heading is in [docs/website/roadmap.md](docs/website/roadmap.md).
 ## Done
 
 - [x] Apple developer account moved to Nasar Pte Ltd (Apple's emails now name NASAR PTE. LTD.).
-- [x] iPhone app on the App Store (1.0 on 26 November 2026), Mac app on the Mac App Store, Android phone and Wear OS on Google Play, Windows app on the Microsoft Store (4 December). Windows releases now run from GitHub (Actions, Release to Microsoft Store).
+- [x] iPhone app on the App Store (1.0 on 26 November 2026), Mac app on the Mac App Store, Android phone on Google Play (the Wear OS watch app waits for Google's review, sent again 30 December after a black background and scroll bar fix), Windows app on the Microsoft Store (4 December). Windows releases now run from GitHub (Actions, Release to Microsoft Store).
 - [x] Old pull requests read and closed: store listings (#118), masjid screen extras (#115), Malay and Indonesian app (#132, #133), one place for alerts and alarms (#136), Mac app (#137). The Android update message (#56) was closed without merging.
 - [x] prayertimes.sg and the designer said yes to the design style with credit (21 Nov 2026). Keep "shared with the blessing of its maker" off unless they say it.
 - [x] Google Play listing fixed to mention the watch complication, 12 December.

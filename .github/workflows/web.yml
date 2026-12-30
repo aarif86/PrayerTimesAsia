@@ -162,6 +162,9 @@ jobs:
           test -f _site/journey-planner.js
           grep -q journey-planner _site/sitemap.xml
           ! grep -q "__TELEMETRYDECK_APP_ID__" _site/index.html _site/ms/index.html _site/id/index.html _site/ar/index.html _site/ur/index.html _site/bn/index.html _site/tr/index.html _site/fr/index.html
+          # Every public page has a picture for link previews (WhatsApp, Threads, Telegram). Left out: the error page, Google's check file, the shop and the private stats page.
+          bare=$(grep -rL --include='*.html' 'property="og:image"' _site | grep -vE '^_site/(404\.html|google[0-9a-f]+\.html|shop/|app/screen/stats/)' || true)
+          if [ -n "$bare" ]; then echo "::error::no link preview picture on: $bare"; exit 1; fi
           # Every image and page the promo page links to is there.
           for f in $(grep -oE '(src|href)="[^"#:]+"' _site/index.html | sed -E 's/^[a-z]+="//; s/"$//' | sort -u); do
             f="${f%%\?*}"

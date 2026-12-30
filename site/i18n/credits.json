@@ -26,6 +26,12 @@
         "https://www.e-solat.gov.my"
       ],
       [
+        "Sarawak Mufti Department",
+        "Sarawak times from 1 January 2027 come from the twelve prayer time zones of Jabatan Mufti Negeri Sarawak.",
+        "muftinegeri.sarawak.gov.my",
+        "https://muftinegeri.sarawak.gov.my/"
+      ],
+      [
         "Kemenag, Indonesia",
         "Indonesian times follow the schedules of Kementerian Agama (Bimas Islam), shared through the myquran.com community service.",
         "api.myquran.com",
@@ -81,6 +87,12 @@
         "Faruq Rasid's open prayertimes database reads the ministry's printed timetable and checks it, shared under the GPL 3.0 licence. We thank him for it.",
         "github.com/ruqqq/prayertimes-database",
         "https://github.com/ruqqq/prayertimes-database"
+      ],
+      [
+        "Sarawak timetable",
+        "Ragib, who makes the simplesolat app, told us about Sarawak's twelve zones and shared the times in his open simplesolat-data, under the MIT licence. He is happy for others to use it too. We thank him for it.",
+        "github.com/ragibkl/simplesolat-data",
+        "https://github.com/ragibkl/simplesolat-data"
       ],
       [
         "Maps and places",
@@ -154,6 +166,12 @@
         "https://www.e-solat.gov.my"
       ],
       [
+        "Jabatan Mufti Negeri Sarawak",
+        "Waktu solat Sarawak mulai 1 Januari 2027 datang daripada dua belas zon waktu solat Jabatan Mufti Negeri Sarawak.",
+        "muftinegeri.sarawak.gov.my",
+        "https://muftinegeri.sarawak.gov.my/"
+      ],
+      [
         "Kemenag, Indonesia",
         "Waktu Indonesia mengikut jadual Kementerian Agama (Bimas Islam), yang dikongsi melalui perkhidmatan komuniti myquran.com.",
         "api.myquran.com",
@@ -209,6 +227,12 @@
         "Pangkalan data waktu solat terbuka oleh Faruq Rasid membaca dan menyemak jadual bercetak kementerian itu, dikongsi di bawah lesen GPL 3.0. Kami berterima kasih kepadanya.",
         "github.com/ruqqq/prayertimes-database",
         "https://github.com/ruqqq/prayertimes-database"
+      ],
+      [
+        "Waktu solat Sarawak",
+        "Ragib, pembuat aplikasi simplesolat, memberitahu kami tentang dua belas zon Sarawak dan berkongsi waktunya dalam simplesolat-data miliknya yang terbuka, di bawah lesen MIT. Beliau juga membenarkan orang lain menggunakannya. Kami ucapkan terima kasih.",
+        "github.com/ragibkl/simplesolat-data",
+        "https://github.com/ragibkl/simplesolat-data"
       ],
       [
         "Peta dan tempat",
@@ -282,6 +306,12 @@
         "https://www.e-solat.gov.my"
       ],
       [
+        "Jabatan Mufti Negeri Sarawak",
+        "Waktu salat Sarawak mulai 1 Januari 2027 berasal dari dua belas zona waktu salat Jabatan Mufti Negeri Sarawak.",
+        "muftinegeri.sarawak.gov.my",
+        "https://muftinegeri.sarawak.gov.my/"
+      ],
+      [
         "Kemenag, Indonesia",
         "Waktu Indonesia mengikuti jadwal Kementerian Agama (Bimas Islam), yang dibagikan lewat layanan komunitas myquran.com.",
         "api.myquran.com",
@@ -337,6 +367,12 @@
         "Basis data waktu salat terbuka milik Faruq Rasid membaca dan memeriksa jadwal cetak kementerian tersebut, dibagikan dengan lisensi GPL 3.0. Kami berterima kasih kepadanya.",
         "github.com/ruqqq/prayertimes-database",
         "https://github.com/ruqqq/prayertimes-database"
+      ],
+      [
+        "Waktu salat Sarawak",
+        "Ragib, pembuat aplikasi simplesolat, memberi tahu kami tentang dua belas zona Sarawak dan membagikan waktunya di simplesolat-data miliknya yang terbuka, dengan lisensi MIT. Ia juga mengizinkan orang lain memakainya. Kami berterima kasih.",
+        "github.com/ragibkl/simplesolat-data",
+        "https://github.com/ragibkl/simplesolat-data"
       ],
       [
         "Peta dan tempat",

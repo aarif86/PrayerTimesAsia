@@ -21,6 +21,7 @@ playServicesWearable = "19.0.0"
 watchfaceComplications = "1.2.1"
 wearTiles = "1.5.0"
 wearPhoneInteractions = "1.1.0"
+wearCompose = "1.4.1"
 protolayout = "1.3.0"
 guava = "33.3.1-android"
 
@@ -50,7 +51,9 @@ zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
 wear-complications-source = { module = "androidx.wear.watchface:watchface-complications-data-source-ktx", version.ref = "watchfaceComplications" }
 wear-tiles = { module = "androidx.wear.tiles:tiles", version.ref = "wearTiles" }
+wear-tiles-renderer = { module = "androidx.wear.tiles:tiles-renderer", version.ref = "wearTiles" }
 wear-phone-interactions = { module = "androidx.wear:wear-phone-interactions", version.ref = "wearPhoneInteractions" }
+wear-compose-material = { module = "androidx.wear.compose:compose-material", version.ref = "wearCompose" }
 wear-protolayout = { module = "androidx.wear.protolayout:protolayout", version.ref = "protolayout" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit = { module = "junit:junit", version.ref = "junit" }

@@ -7,6 +7,7 @@ name: Calendar feeds
 # and bn-brn01/02/03.json, Brunei's Ministry of Religious Affairs timetable
 # (tools/fetch_brunei.py, via ruqqq/prayertimes-database), and nz-<city>.json,
 # New Zealand's FIANZ timetables (tools/publish_fianz.py, from data/fianz/),
+# and my-swm01..12.json, Sarawak's twelve zones from 2027 (tools/publish_sarawak.py, from data/sarawak/),
 # and sg-muis.json, MUIS years not yet on data.gov.sg (tools/publish_muis.py).
 # Weekly, so a corrected or newly published table reaches calendars quickly.
 
@@ -15,7 +16,7 @@ on:
     - cron: "17 2 * * 1"
   push:
     branches: [main]
-    paths: ['tools/gen_ics.py', 'tools/fetch_london.py', 'tools/fetch_brunei.py', 'tools/publish_fianz.py', 'data/fianz/**', 'tools/publish_muis.py', 'data/muis/**', 'config/official-sources.json', '.github/workflows/feeds.yml']
+    paths: ['tools/gen_ics.py', 'tools/fetch_london.py', 'tools/fetch_brunei.py', 'tools/publish_fianz.py', 'data/fianz/**', 'tools/publish_sarawak.py', 'data/sarawak/**', 'tools/publish_muis.py', 'data/muis/**', 'config/official-sources.json', '.github/workflows/feeds.yml']
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,10 @@ jobs:
         # FIANZ's own city timetables, kept in data/fianz/ (the site needs a
         # browser to read, so a new year is added by hand).
         run: python3 tools/publish_fianz.py feeds
+      - name: Sarawak, Jabatan Mufti twelve zones
+        # The mufti's zones from 1 January 2027, kept in data/sarawak/ (copied from
+        # simplesolat-data). JAKIM's e-Solat still lists the old nine.
+        run: python3 tools/publish_sarawak.py feeds
       - name: Singapore, MUIS years not yet on data.gov.sg
         # MUIS's own PDF timetable, copied into data/muis/ (checked against the
         # MUIS method; a day that doesn't fit is left out).

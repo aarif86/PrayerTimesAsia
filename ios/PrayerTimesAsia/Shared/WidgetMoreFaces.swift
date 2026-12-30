@@ -3,7 +3,7 @@ import SwiftUI
 /// Small helpers the newer widgets share: Now and Next, Current Prayer, Day bar and the
 /// Hijri Calendar. Each face follows the look chosen on the Prayer screen, in Light and Dark,
 /// the same as the other widgets. Faces are wrapped in AnyView by their widgets for the
-/// reason given in TimetableCard.swift.
+/// reason given in WidgetFace.swift.
 enum WidgetMore {
     /// When the prayer that starts at `start` ends: the next time in the snapshot.
     /// Subuh ends at Syuruk, Isyak at tomorrow's Subuh.
@@ -27,7 +27,7 @@ enum WidgetMore {
     /// the other looks use the Prayer screen's backdrop.
     static func background(_ s: WidgetSnapshot?, date: Date, style: TodayStyle, prayer: Prayer?) -> AnyView {
         if style.look == .bands, let prayer { return AnyView(BandsPalette.color(prayer)) }
-        return TimetableCard.background(s, at: date, style: style)
+        return AnyView(WidgetBackdrop(snapshot: s, date: date, style: style))
     }
 
     /// The prayer's colour for dots and bars: one gold in Calm Gold.

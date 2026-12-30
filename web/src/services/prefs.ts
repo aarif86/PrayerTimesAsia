@@ -1,7 +1,7 @@
 import type { JoinChoice } from '../core/musafir'
 import { JOIN_CHOICES } from '../core/musafir'
 import { unifyAlerts } from '../core/alertMode'
-import { FUN_MODES, type FunMode } from '../core/funLines'
+import { FUN_MODES, STYLES, cleanPets, cleanPicks, mixFromFun, type FunMode } from '../core/funLines'
 import type { ExtraAlerts } from '../core/extraAlerts'
 import { JUMUAH_LEAVE_CHOICES, snapLeaveMinutes, type JumuahSession } from '../core/jumuahLeave'
 import { TARAWIH_RAKAAT } from '../core/tarawih'
@@ -222,6 +222,12 @@ export interface Preferences {
   hadithInAlerts: boolean
   /** Fun reminder lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme. */
   funReminders: FunMode
+  /** How should we remind you (30 Dec 2026). Mix it up on: one of the ticked picks each day. Off: just the first pick. Picks are voices and styles (core/funLines.ts). */
+  reminderMixOn: boolean
+  reminderPicks: string[]
+  /** Pet names go first in voice lines (never styles). Up to 3, saved with the other settings (so they sync to the person's own iCloud where that is on, and are never sent to us). */
+  petNamesOn: boolean
+  petNames: string[]
   /** Hadith closed with their ✕, by id. Turning Show hadith back on brings them all back. */
   hiddenHadith: string[]
   /** Separate days the app was opened, for the one gentle "note to the makers" card. */
@@ -346,6 +352,10 @@ export const DEFAULT_PREFS: Preferences = {
   showHadith: true,
   hadithInAlerts: true,
   funReminders: 'surprise',
+  reminderMixOn: true,
+  reminderPicks: [...STYLES],
+  petNamesOn: false,
+  petNames: [],
   hiddenHadith: [],
   openDayCount: 0,
   lastOpenDay: '',
@@ -428,6 +438,15 @@ export function decodePreferences(raw: unknown): Preferences {
   out.jumuahReminderMinutes = snapLeaveMinutes(out.jumuahReminderMinutes)
   if (out.jumuahSession !== 'second') out.jumuahSession = 'first'
   if (!FUN_MODES.includes(out.funReminders)) out.funReminders = 'surprise'
+  // Settings saved before the mix page carry over from the single older choice.
+  if (!('reminderPicks' in r) && !('reminderMixOn' in r)) {
+    const m = mixFromFun(out.funReminders)
+    out.reminderMixOn = m.mixOn
+    out.reminderPicks = m.picks
+    out.funReminders = DEFAULT_PREFS.funReminders // the older choice is used up, so it cannot override the new one later
+  }
+  out.reminderPicks = cleanPicks(out.reminderPicks, out.reminderMixOn)
+  out.petNames = cleanPets(out.petNames)
   if (!JOIN_CHOICES.includes(out.joinChoice)) out.joinChoice = 'none'
   // Isyak is open until Subuh: it has no "before it ends" alarm.
   if (out.ishaAlarm === 'endMinus30') out.ishaAlarm = null

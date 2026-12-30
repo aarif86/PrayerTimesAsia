@@ -10,6 +10,8 @@ import com.prayertimesasia.core.AlertChoice
 import com.prayertimesasia.core.Geo
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.alertChoice
+import com.prayertimesasia.core.RamadanWordKey
+import com.prayertimesasia.core.RamadanWords
 import com.prayertimesasia.core.Resolver
 import com.prayertimesasia.core.Place
 import kotlinx.serialization.json.Json
@@ -20,7 +22,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.time.Instant
 
 /**
- * Sends the next 7 days of times, already merged with the official tables, to a paired
+ * Sends yesterday and the next 7 days of times, already merged with the official tables, to a paired
  * Wear OS watch, as the iPhone does for the Apple Watch. The watch needs no location or
  * network of its own. The words are sent too, so the watch speaks the phone's language.
  * The format is read by wear/.../WatchSnapshot.kt, keep the two in step.
@@ -34,8 +36,17 @@ object WatchSender {
     fun snapshotJson(r: Resolver, now: Instant, words: Words): String? {
         val place = r.activePlace ?: return null
         val entries = ArrayList<JsonObject>()
-        for (offset in 0..6) {
+        val fasts = ArrayList<JsonObject>()
+        for (offset in -1..6) {
             val day = r.day(now, offset) ?: continue
+            if (r.isRamadanDay(day.time(Prayer.DHUHR))) {
+                fasts += JsonObject(
+                    mapOf(
+                        "imsak" to JsonPrimitive(r.imsak(day).epochSecond),
+                        "berbuka" to JsonPrimitive(day.time(Prayer.MAGHRIB).epochSecond),
+                    ),
+                )
+            }
             for (p in Prayer.all) {
                 val t = day.times[p] ?: continue
                 entries += JsonObject(
@@ -62,6 +73,7 @@ object WatchSender {
                 },
             )
         }
+        val fastWords = RamadanWords.In(r.appLang)
         val alertKeys = Prayer.all.associate { p ->
             p.raw to JsonPrimitive(
                 when (r.prefs.alertChoice(p, words.azanAvailable)) {
@@ -93,6 +105,14 @@ object WatchSender {
                 "labelNext" to JsonPrimitive(words.next),
                 "labelLeft" to JsonPrimitive(words.left),
                 "labelUntil" to JsonPrimitive(words.until),
+                "labelTimeLeft" to JsonPrimitive(words.timeLeft),
+                "labelTimeToGo" to JsonPrimitive(words.timeToGo),
+                "fasts" to JsonArray(fasts),
+                "wordImsak" to JsonPrimitive(fastWords(RamadanWordKey.imsak)),
+                "wordBerbuka" to JsonPrimitive(fastWords(RamadanWordKey.berbuka)),
+                "zone" to JsonPrimitive(place.timeZoneId),
+                "hijriAdjustment" to JsonPrimitive(r.prefs.hijriAdjustment),
+                "rtl" to JsonPrimitive(words.rtl),
                 "unitH" to JsonPrimitive(words.h),
                 "unitM" to JsonPrimitive(words.m),
                 "entries" to JsonArray(entries),
@@ -112,6 +132,9 @@ object WatchSender {
         val azan: String = "Azan", val notification: String = "Notification", val alarm: String = "Alarm", val off: String = "Off",
         val nameIn: String = "{name} in {time}",
         val azanAvailable: Boolean = true,
+        val timeLeft: String = "{time} left", val timeToGo: String = "{time} to go",
+        /** The app's language runs right to left. */
+        val rtl: Boolean = false,
         /** "7,282 km" for a whole number of kilometres. */
         val km: (Int) -> String = { "$it km" },
     )
@@ -136,7 +159,10 @@ object WatchSender {
             alarm = context.getString(R.string.alerts_modeAlarm),
             off = context.getString(R.string.alerts_modeOff),
             nameIn = context.getString(R.string.today_nextIn),
+            timeLeft = context.getString(R.string.widget_timeLeft),
+            timeToGo = context.getString(R.string.widget_timeToGo),
             azanAvailable = com.prayertimesasia.app.alarms.Azan.isAvailable(context),
+            rtl = context.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL,
             km = { n -> AppWords.fill(context.getString(R.string.common_km), arrayOf("n" to java.text.NumberFormat.getIntegerInstance(java.util.Locale.US).format(n))) },
         )
         val json = snapshotJson(r, Instant.now(), words) ?: return

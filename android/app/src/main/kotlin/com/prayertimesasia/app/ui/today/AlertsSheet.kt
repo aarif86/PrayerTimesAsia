@@ -155,7 +155,7 @@ fun WakeUpSheetContent(state: AppState) {
         "t_azan" -> SubPage(tr(R.string.alerts_doorAzan), go, null) { AzanSection(state, go) }
         "t_alarms" -> SubPage(tr(R.string.alerts_doorAlarms), go, null) { NextAlarmSection(state); AlarmSoundSection(state); WakeHadith() }
         "t_reminders" -> SubPage(tr(R.string.alerts_doorReminders), go, null) { RemindersPage(state, go) }
-        "fun" -> SubPage(tr(R.string.settings_funReminders), go, "t_reminders") { FunPage(state) }
+        "fun" -> SubPage(tr(R.string.reminder_title), go, "t_reminders") { FunPage(state) }
         "t_ramadan" -> SubPage(tr(R.string.alerts_doorRamadan), go, null) { ExtrasSection(state) }
         "t_quiet" -> SubPage(tr(R.string.settings_quietHours), go, null) { QuietSection(state) }
         "all" -> SubPage(tr(R.string.all_row), go, "t_alerts") { AllFivePage(state) }
@@ -416,7 +416,7 @@ private fun RemindersPage(state: AppState, go: (String?) -> Unit) {
     NudgeSection(state, open == "nudge") { flip("nudge") }
     AwayReminderSection(state, open == "away") { flip("away") }
     Section(null) {
-        com.prayertimesasia.app.ui.settings.ValueRow(tr(R.string.settings_funReminders), funLabel(state.prefs.funReminders), { go("fun") }, chevron = true)
+        com.prayertimesasia.app.ui.settings.ValueRow(tr(R.string.reminder_title), com.prayertimesasia.app.ui.settings.reminderSummary(state.prefs), { go("fun") }, chevron = true)
     }
 }
 

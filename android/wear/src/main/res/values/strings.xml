@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">Allow exact times</string>
     <string name="watch_alerts_no_notify">Allow notifications for Prayer Times Asia in your watch settings to get alerts.</string>
     <string name="watch_alerts_channel">Prayer alerts</string>
+    <string name="time_left" formatted="false">{time} left</string>
+    <string name="time_to_go" formatted="false">{time} to go</string>
+    <string name="word_imsak">Imsak</string>
+    <string name="word_berbuka">Iftar</string>
 </resources>

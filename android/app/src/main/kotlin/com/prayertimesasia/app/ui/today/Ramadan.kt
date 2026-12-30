@@ -131,21 +131,24 @@ private fun spokenCountdown(from: Instant, to: Instant, t: RamadanWords.In): Str
 private fun authorityName(r: Resolver): String? = r.communityAuthority?.let(CalendarSanad::authorityName)
 
 @Composable
-private fun SeasonChip(label: String, icon: ImageVector, on: Boolean, tint: Color = Palette.success, onClick: () -> Unit) {
+private fun SeasonChip(label: String, icon: ImageVector, on: Boolean, tint: Color = Palette.success, soft: Boolean = false, onClick: () -> Unit) {
     Row(
-        Modifier.clip(CircleShape).background(if (on) tint.copy(alpha = 0.85f) else Palette.primary.copy(alpha = 0.09f))
+        Modifier.clip(CircleShape).background(
+            if (soft) (if (on) Palette.gold.copy(alpha = 0.30f) else Palette.goldText.copy(alpha = 0.11f))
+            else if (on) tint.copy(alpha = 0.85f) else Palette.primary.copy(alpha = 0.09f))
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(icon, null, Modifier.size(16.dp), tint = if (on) Color.White else Palette.primary)
-        Text(label, style = Txt.subheadlineSemibold, color = if (on) Color.White else Palette.primary, maxLines = 1)
+        // On the Prayer card (soft): a gentle tint with no dark fill, and the tick only once it is done.
+        if (!soft || on) Icon(if (soft) Icons.Filled.Check else icon, null, Modifier.size(16.dp), tint = if (soft) Palette.goldText else if (on) Color.White else Palette.primary)
+        Text(label, style = Txt.subheadlineSemibold, color = if (soft) Palette.goldText else if (on) Color.White else Palette.primary, maxLines = 1)
     }
 }
 
 @Composable
 private fun PreviewTag(t: RamadanWords.In) {
     Text(t(RamadanWordKey.preview), style = Txt.caption2Heavy, color = Color.Black,
-        modifier = Modifier.clip(CircleShape).background(Palette.gold).padding(horizontal = 7.dp, vertical = 2.dp))
+        modifier = Modifier.clip(CircleShape).background(Palette.goldFill).padding(horizontal = 7.dp, vertical = 2.dp))
 }
 
 // MARK: The card on the Prayer screen
@@ -165,27 +168,25 @@ fun SeasonCard(state: AppState, now: Instant) {
             Season.Phase.RAMADAN -> {
                 val key = today.toString()
                 val mark = r.fastMark(key, state.now)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Column(Modifier.clip(RoundedCornerShape(14.dp)).background(Palette.gold.copy(alpha = 0.18f)).padding(horizontal = 10.dp, vertical = 4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(t(RamadanWordKey.ramadan).uppercase(), style = Txt.caption2Heavy, color = Palette.goldText)
-                        Text("${s.ramadanDay ?: 0}", style = Txt.largeTitle, color = Palette.primary)
+                Column(Modifier.fillMaxWidth()) {
+                    val m = r.fastingMoment(now)
+                    val imsak = m?.first == Resolver.FastingKind.IMSAK
+                    // Apple style: small label, a soft gold day pill, then one big countdown.
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text((if (m == null) t(RamadanWordKey.tonight) else if (imsak) t(RamadanWordKey.imsakIn) else t(RamadanWordKey.berbukaIn)).uppercase(),
+                            style = Txt.caption2Heavy, color = Palette.goldText)
+                        Text("${t(RamadanWordKey.ramadan)} ${s.ramadanDay ?: 0}", style = Txt.footnote.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = Palette.goldText,
+                            modifier = Modifier.clip(CircleShape).background(Palette.gold.copy(alpha = 0.22f)).padding(horizontal = 11.dp, vertical = 4.dp))
                     }
-                    Column(Modifier.weight(1f)) {
-                        val m = r.fastingMoment(now)
-                        if (m != null) {
-                            val imsak = m.first == Resolver.FastingKind.IMSAK
-                            Text((if (imsak) t(RamadanWordKey.imsakIn) else t(RamadanWordKey.berbukaIn)).uppercase(), style = Txt.caption2Heavy, color = Palette.primary)
-                            val spoken = spokenCountdown(now, m.second, t)
-                            Text(countdown(now, m.second), style = Txt.title2.copy(fontSize = 28.sp), color = Palette.goldText,
-                                modifier = Modifier.semantics { contentDescription = spoken })
-                            Text("${if (imsak) t(RamadanWordKey.finishSahurBy) else t(RamadanWordKey.maghribAt)} ${r.formatted(m.second)}", style = Txt.footnote, color = Palette.secondary)
-                        } else {
-                            Text(t(RamadanWordKey.tonight).uppercase(), style = Txt.caption2Heavy, color = Palette.primary)
-                            Text(if (s.sightingTonight != null) t(RamadanWordKey.sightingForRaya) else t(RamadanWordKey.tarawihAfterIsyak), style = Txt.headline, color = Palette.primary)
-                        }
+                    if (m != null) {
+                        val spoken = spokenCountdown(now, m.second, t)
+                        Text(countdown(now, m.second), style = Txt.title2.copy(fontSize = 44.sp), color = Palette.goldText,
+                            modifier = Modifier.padding(top = 4.dp).semantics { contentDescription = spoken })
+                        Text("${if (imsak) t(RamadanWordKey.finishSahurBy) else t(RamadanWordKey.maghribAt)} ${r.formatted(m.second)}", style = Txt.footnote, color = Palette.secondary)
+                    } else {
+                        Text(if (s.sightingTonight != null) t(RamadanWordKey.sightingForRaya) else t(RamadanWordKey.tarawihAfterIsyak), style = Txt.headline, color = Palette.primary,
+                            modifier = Modifier.padding(top = 4.dp))
                     }
-                    Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = Palette.secondary)
                 }
                 r.fastingStep(now)?.let { step ->
                     val names = listOf(t(RamadanWordKey.stepSahur), t(RamadanWordKey.stepFasting), t(RamadanWordKey.stepIftar))
@@ -199,20 +200,34 @@ fun SeasonCard(state: AppState, now: Instant) {
                 } else if (s.hijri.day == 30) Note(t(RamadanWordKey.lastFast))
                 val night = s.nightTonight
                 if (s.lastTen && night != null) {
+                    // Nights 21 to 29 (30 only in a 30 day month). Odd nights have a gold ring, tonight is filled gold.
+                    val count = maxOf(if (r.monthDays(s.hijri.year, 9).size >= 30) 10 else 9, night - 20)
+                    Row(Modifier.fillMaxWidth().padding(top = 10.dp).clearAndSetSemantics { }, horizontalArrangement = Arrangement.SpaceBetween) {
+                        for (n in 21 until 21 + count) {
+                            val tonight = n == night
+                            val odd = n % 2 == 1
+                            Box(Modifier.size(28.dp).clip(CircleShape)
+                                .background(if (tonight) Palette.gold else Palette.primary.copy(alpha = if (n < night) 0.04f else 0.07f))
+                                .then(if (odd && !tonight) Modifier.border(1.5.dp, Palette.gold, CircleShape) else Modifier),
+                                contentAlignment = Alignment.Center) {
+                                Text("$n", style = Txt.caption2Heavy, color = if (tonight) Color(0xFF2A2008) else if (odd) Palette.goldText else Palette.primary.copy(alpha = 0.7f), maxLines = 1)
+                            }
+                        }
+                    }
                     Note(if (s.oddNight) t(RamadanWordKey.oddNight, "n" to night) else t(RamadanWordKey.lastTenNight, "n" to night))
                 }
                 if (s.nuzulQuran) Note(t(RamadanWordKey.nuzulQuran))
                 FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SeasonChip(if (mark == null || mark == FastMark.FASTED) t(RamadanWordKey.fastingToday) else t.mark(mark),
-                        if (mark == FastMark.FASTED) Icons.Filled.Check else Icons.Filled.Restaurant, mark == FastMark.FASTED) {
+                        if (mark == FastMark.FASTED) Icons.Filled.Check else Icons.Filled.Restaurant, mark == FastMark.FASTED, soft = true) {
                         state.setFast(key, if (mark == FastMark.FASTED) null else FastMark.FASTED)
                     }
                     val tarawih = key in state.prefs.tarawihLog
-                    SeasonChip(t(RamadanWordKey.tarawih), if (tarawih) Icons.Filled.Check else Icons.Filled.NightsStay, tarawih) { state.toggleTarawih(key) }
+                    SeasonChip(t(RamadanWordKey.tarawih), if (tarawih) Icons.Filled.Check else Icons.Filled.NightsStay, tarawih, soft = true) { state.toggleTarawih(key) }
                     val juz = s.ramadanDay
                     if (state.prefs.khatamPlan && juz != null) {
                         val read = key in state.prefs.quranLog
-                        SeasonChip(t(RamadanWordKey.juz, "n" to juz), if (read) Icons.Filled.Check else Icons.Filled.AutoAwesome, read) { state.toggleJuz(key) }
+                        SeasonChip(t(RamadanWordKey.juz, "n" to juz), if (read) Icons.Filled.Check else Icons.Filled.AutoAwesome, read, soft = true) { state.toggleJuz(key) }
                     }
                 }
             }
@@ -674,7 +689,7 @@ private fun FastSteps(at: Int, names: List<String>, spoken: String) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f).height(2.dp).background(if (i == 0) Color.Transparent else if (i <= at) line else pale))
                     Box(Modifier.size(if (i == at) 18.dp else 14.dp).clip(CircleShape)
-                        .background(if (i == at) Palette.gold else if (i < at) line else pale))
+                        .background(if (i == at) Palette.goldFill else if (i < at) line else pale))
                     Box(Modifier.weight(1f).height(2.dp).background(if (i == names.lastIndex) Color.Transparent else if (i < at) line else pale))
                 }
                 Text(name, style = if (i == at) Txt.footnoteSemibold else Txt.footnote, color = Palette.primary, modifier = Modifier.padding(top = 4.dp))

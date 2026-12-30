@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">Waktu solat sekarang, dari mula hingga tamat.</string>
     <string name="widget_dayBarName" formatted="false">Bar hari ini</string>
     <string name="widget_dayBarHint" formatted="false">Lima solat hari ini pada satu garisan, dengan kedudukan anda kini.</string>
+    <string name="widget_timeToGo" formatted="false">dalam {time}</string>
+    <string name="widget_stripName" formatted="false">Jalur hari ini</string>
+    <string name="widget_stripHint" formatted="false">Solat, masa yang tinggal dan enam waktu hari ini dalam satu baris.</string>
+    <string name="widget_look" formatted="false">Rupa</string>
+    <string name="widget_sameAsApp" formatted="false">Sama seperti aplikasi</string>
+    <string name="widget_showPlace" formatted="false">Tunjuk tempat</string>
+    <string name="widget_showDates" formatted="false">Tunjuk tarikh</string>
+    <string name="widget_datesWhere" formatted="false">Jalur hari ini dan saiz Besar menunjukkan tarikh.</string>
+    <string name="widget_editIphone" formatted="false">Sentuh dan tahan widget, kemudian Edit Widget, untuk memilih rupanya dan menunjukkan atau menyembunyikan tempat dan tarikh.</string>
+    <string name="widget_allHint" formatted="false">Ini untuk semua widget anda. Untuk menukar satu sahaja, sentuh dan tahan widget itu dan ketik ikon tetapan atau pensel.</string>
+    <string name="widget_oneHint" formatted="false">Ini untuk widget ini sahaja.</string>
     <string name="widget_nextName" formatted="false">Solat seterusnya</string>
     <string name="widget_nextHint" formatted="false">Solat seterusnya dan baki masa.</string>
     <string name="widget_timetableName" formatted="false">Jadual hari ini</string>
@@ -2719,6 +2730,30 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">Selepas azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">Selepas khutbah</string>
+    <string name="reminder_title" formatted="false">How should we remind you?</string>
+    <string name="reminder_mix" formatted="false">Mix it up every day</string>
+    <string name="reminder_mixOnSub" formatted="false">Tick the ones you like. Each day uses one of them, never the same two days running.</string>
+    <string name="reminder_mixOffSub" formatted="false">Pick one. We use it every day.</string>
+    <string name="reminder_tabVoices" formatted="false">Voices</string>
+    <string name="reminder_tabStyles" formatted="false">Styles</string>
+    <string name="reminder_voice_classic" formatted="false">Classic</string>
+    <string name="reminder_voice_gentle" formatted="false">Gentle</string>
+    <string name="reminder_voice_encouraging" formatted="false">Encouraging</string>
+    <string name="reminder_voice_mindful" formatted="false">Mindful</string>
+    <string name="reminder_voice_loving" formatted="false">Loving</string>
+    <string name="reminder_voice_caring" formatted="false">Caring</string>
+    <string name="reminder_pets" formatted="false">Use pet names</string>
+    <string name="reminder_petsSub" formatted="false">Added in front of voice lines. Styles never use them.</string>
+    <string name="reminder_choosePets" formatted="false">Choose names</string>
+    <string name="reminder_petsNone" formatted="false">No names chosen yet</string>
+    <string name="reminder_petsPresets" formatted="false">Pick from the list</string>
+    <string name="reminder_petsOwn" formatted="false">Add your own</string>
+    <string name="reminder_petsPlaceholder" formatted="false">Type a word or name</string>
+    <string name="reminder_petsAdd" formatted="false">Add</string>
+    <string name="reminder_petsCount" formatted="false">{n} of 3 chosen</string>
+    <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
+    <string name="reminder_petsRemove" formatted="false">Remove</string>
+    <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
     <string name="phone_maker_sheetTitle" formatted="false">Pastikan azan anda berfungsi pada telefon {brand} ini</string>
     <string name="phone_maker_sheetBody" formatted="false">Telefon {brand} menutup aplikasi di latar belakang untuk menjimatkan bateri. Jika Prayer Times Asia ditutup, makluman azan anda mungkin tidak berbunyi. Tiga tetapan pantas boleh mengelakkannya. Ia mengambil masa kira-kira seminit.</string>
     <string name="phone_maker_show" formatted="false">Tunjukkan tetapan</string>

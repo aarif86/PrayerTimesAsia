@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.wear.compose.material.PositionIndicator
 import com.google.android.gms.wearable.Wearable
 import kotlin.math.abs
 import kotlin.math.cos
@@ -113,7 +115,7 @@ fun QiblaPage(s: WatchSnapshot, look: Look) {
     val rel = (s.qibla - (heading ?: 0.0)).toFloat()
     val bigHeading = (heading ?: 0.0).toFloat()
     Box(
-        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom)))
+        Modifier.fillMaxSize().background(WatchBlack)
             .semantics(mergeDescendants = true) { contentDescription = "${s.wordQibla}, $line" },
         contentAlignment = Alignment.Center,
     ) {
@@ -131,8 +133,8 @@ fun QiblaPage(s: WatchSnapshot, look: Look) {
             }
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(line, if (s.style == "simple") look.accent else look.fg, if (s.style == "simple") 22.sp else 15.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
-            Text(sub, look.fg2, 10.sp, textAlign = TextAlign.Center)
+            Text(line, if (s.style == "simple") look.accent else look.fg, if (s.style == "simple") 18.sp else 15.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(sub, look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 1)
         }
         if (s.style == "sunpath" || s.style == "simple") {
             Text(s.wordQibla, look.fg, 15.sp, Modifier.align(Alignment.TopCenter).padding(top = 22.dp), FontWeight.Bold)
@@ -142,7 +144,10 @@ fun QiblaPage(s: WatchSnapshot, look: Look) {
 
 private fun DrawScope.kaabah(at: Offset, scale: Float = 1f) {
     val w = 18.dp.toPx() * scale
-    drawRoundRect(c(0x141414), Offset(at.x - w / 2, at.y - w / 2), Size(w, w), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx()))
+    val corner = androidx.compose.ui.geometry.CornerRadius(3.dp.toPx())
+    drawRoundRect(c(0x141414), Offset(at.x - w / 2, at.y - w / 2), Size(w, w), corner)
+    // A gold edge, so the Ka'bah shows on the black background.
+    drawRoundRect(c(0xD4B25A), Offset(at.x - w / 2, at.y - w / 2), Size(w, w), corner, style = Stroke(1.5.dp.toPx()))
     drawRect(c(0xD4B25A), Offset(at.x - w / 2, at.y - w / 6), Size(w, w / 6))
 }
 
@@ -154,36 +159,35 @@ private fun DrawScope.onRing(radius: Float, angleDeg: Float): Offset {
 /** Centre Dial: the navy bezel turns with the watch, the Ka'bah rides the ring. */
 private fun DrawScope.bezelDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
     val r = size.minDimension / 2
-    drawCircle(if (aligned) green else c(0x2A3A80), r, style = Stroke(r * 0.18f))
-    drawCircle(Color.White, r * 0.82f * 0.9f)
+    drawCircle(if (aligned) green else c(0x4F74C8), r * 0.91f, style = Stroke(r * 0.18f))
     rotate(-heading) {
         // N marker on the bezel
-        drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.9f, 0f))
+        drawCircle(c(0xCF6B66), 4.dp.toPx(), onRing(r * 0.9f, 0f))
     }
-    drawLine(c(0xE8903A), center, onRing(r * 0.62f, rel), 4.dp.toPx(), StrokeCap.Round)
-    drawCircle(c(0xE8903A), 6.dp.toPx(), center)
+    drawLine(look.accent, center, onRing(r * 0.62f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(look.accent, 6.dp.toPx(), center)
     kaabah(onRing(r * 0.9f, rel), 0.9f)
 }
 
 private fun DrawScope.bandsDial(heading: Float, rel: Float, aligned: Boolean, green: Color) {
     val r = size.minDimension / 2
-    val sweep = Brush.sweepGradient(listOf(c(0xDB4F5A), c(0x226E5C), c(0x82994A), c(0xDB7824), c(0xDB4F5A)))
+    val sweep = Brush.sweepGradient(listOf(calmBand("isha"), calmBand("fajr"), calmBand("sunrise"), calmBand("asr"), calmBand("isha")))
     drawCircle(sweep, r * 0.9f, style = Stroke(r * 0.2f))
-    drawCircle(if (aligned) c(0xE3F4EA) else Color.White, r * 0.78f)
-    rotate(-heading) { drawCircle(c(0xE0663F), 4.dp.toPx(), onRing(r * 0.62f, 0f)) }
-    drawLine(c(0xDB7824), center, onRing(r * 0.55f, rel), 4.dp.toPx(), StrokeCap.Round)
-    drawCircle(c(0xDB7824), 5.dp.toPx(), center)
+    if (aligned) drawCircle(green, r * 0.76f, style = Stroke(3.dp.toPx()))
+    rotate(-heading) { drawCircle(c(0xCF6B66), 4.dp.toPx(), onRing(r * 0.62f, 0f)) }
+    drawLine(Color.White, center, onRing(r * 0.55f, rel), 4.dp.toPx(), StrokeCap.Round)
+    drawCircle(Color.White, 5.dp.toPx(), center)
     kaabah(onRing(r * 0.9f, rel), 0.85f)
 }
 
 private fun DrawScope.simpleDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
-    val r = size.minDimension * 0.27f
-    val cy = Offset(center.x, center.y - size.minDimension * 0.04f)
-    drawCircle(if (aligned) green.copy(alpha = .18f) else c(0xE4E2F4), r, cy)
-    drawCircle(c(0xB8B5DB), r, cy, style = Stroke(2.dp.toPx()))
+    // Small enough to sit clear of the word Qibla above it and the turn words under it.
+    val r = size.minDimension * 0.21f
+    val cy = Offset(center.x, center.y - size.minDimension * 0.06f)
+    drawCircle(if (aligned) green else c(0xB8B5DB), r, cy, style = Stroke(2.dp.toPx()))
     // N sits on the circle where north is, so the dial still tells you which way is which.
     val nRad = Math.toRadians((-heading).toDouble())
-    drawCircle(c(0x4B3CBF), 3.dp.toPx(), Offset(cy.x + r * 0.86f * sin(nRad).toFloat(), cy.y - r * 0.86f * cos(nRad).toFloat()))
+    drawCircle(look.accent, 3.dp.toPx(), Offset(cy.x + r * 0.86f * sin(nRad).toFloat(), cy.y - r * 0.86f * cos(nRad).toFloat()))
     // A clean arrow: a shaft and a triangular head, pointing at the qibla.
     val col = if (aligned) green else look.accent
     rotate(rel, cy) {
@@ -222,7 +226,7 @@ private fun DrawScope.goldDial(look: Look, heading: Float, rel: Float, aligned: 
     drawCircle(gold, 5.dp.toPx(), center)
     val k = onRing(r - 2.dp.toPx(), rel)
     drawRoundRect(gold, Offset(k.x - 10.dp.toPx(), k.y - 10.dp.toPx()), Size(20.dp.toPx(), 20.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(5.dp.toPx()))
-    drawRoundRect(look.top, Offset(k.x - 4.dp.toPx(), k.y - 4.dp.toPx()), Size(8.dp.toPx(), 8.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+    drawRoundRect(WatchBlack, Offset(k.x - 4.dp.toPx(), k.y - 4.dp.toPx()), Size(8.dp.toPx(), 8.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
 }
 
 /** Sun Path: you are the sun on the curve; the Ka'bah stands where the qibla is. */
@@ -236,13 +240,13 @@ private fun DrawScope.sunCurve(look: Look, rel: Float) {
         val y = h * 0.52f - (sin(i / steps.toFloat() * 2 * Math.PI.toFloat() * 1.2f) * h * 0.10f)
         if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
     }
-    drawPath(path, c(0xD9803A), style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+    drawPath(path, look.accent, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
     // Where you face is the middle; the Ka'bah slides along as you turn.
     val x = (w / 2 + (rel / 180f) * (w * 0.42f)).coerceIn(w * 0.08f, w * 0.92f)
     drawLine(look.fg, Offset(x, h * 0.34f), Offset(x, h * 0.50f), 2.dp.toPx())
     kaabah(Offset(x, h * 0.30f), 1.1f)
-    drawCircle(c(0xFFE9A8).copy(alpha = .6f), 12.dp.toPx(), Offset(w / 2, h * 0.52f))
-    drawCircle(c(0xFFD66B), 6.dp.toPx(), Offset(w / 2, h * 0.52f))
+    drawCircle(look.accent.copy(alpha = .28f), 12.dp.toPx(), Offset(w / 2, h * 0.52f))
+    drawCircle(look.accent, 6.dp.toPx(), Offset(w / 2, h * 0.52f))
 }
 
 /** A small drawn icon for each choice: speaker (Azan), bell (Notification), alarm clock (Alarm), crossed bell (Off). */
@@ -301,7 +305,7 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
         }
     }
     Box(
-        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom))),
+        Modifier.fillMaxSize().background(WatchBlack),
         contentAlignment = Alignment.Center,
     ) {
         androidx.compose.foundation.lazy.LazyColumn(
@@ -319,17 +323,17 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
                 val key = s.alertKeys[p] ?: "off"
                 val on = key != "off"
                 Row(
-                    Modifier.fillMaxWidth()
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(18.dp))
                         .background(if (big) look.rowHighlight else look.rowHighlight.copy(alpha = look.rowHighlight.alpha * 0.55f))
-                        .clickable {
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button) {
                             Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
                                 nodes.forEach { Wearable.getMessageClient(context).sendMessage(it.id, "/cycle-alert", p.toByteArray()) }
                             }
                         }
-                        .padding(horizontal = 8.dp, vertical = if (big) 9.dp else 6.dp)
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
                         .semantics(mergeDescendants = true) { contentDescription = "$name, $word" },
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
@@ -337,12 +341,16 @@ fun AlertsPage(s: WatchSnapshot, look: Look) {
                             .background(if (on) look.accent else look.rowHighlight),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Canvas(Modifier.size(if (big) 18.dp else 15.dp)) { choiceIcon(key, if (on) look.top else look.fg2) }
+                        Canvas(Modifier.size(if (big) 18.dp else 15.dp)) { choiceIcon(key, if (on) WatchBlack else look.fg2) }
                     }
-                    Text(name, if (big) look.fg else look.fg2, if (big) 15.sp else 13.sp, Modifier.weight(1f), if (big) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
-                    Text(word, if (big) look.accent else look.fg2, if (big) 11.sp else 10.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                    // The choice sits under the name, so long words ("Notification") never squeeze the name.
+                    Column(Modifier.weight(1f)) {
+                        Text(name, if (big) look.fg else look.fg2, if (big) 15.sp else 14.sp, weight = if (big) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+                        Text(word, if (big) look.accent else look.fg2, 12.sp, weight = FontWeight.SemiBold, maxLines = 1)
+                    }
                 }
             }
         }
+        PositionIndicator(lazyListState = listState)
     }
 }

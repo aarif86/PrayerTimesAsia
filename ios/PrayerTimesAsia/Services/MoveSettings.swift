@@ -73,6 +73,11 @@ struct MovedSettings: Codable, Equatable {
     var jumuahSession: String?
     var jumuahLeaveAlarm: Bool?
     var funReminders: String?
+    /// How should we remind you: the mix switch, the ticked voices and styles, and pet names.
+    var reminderMixOn: Bool?
+    var reminderPicks: [String]?
+    var petNamesOn: Bool?
+    var petNames: [String]?
     /// The Ramadan record: how each day's fast went, and the days Tarawih was prayed and the juz read.
     var fastLog: [String: FastMark]?
     var tarawihLog: [String]?
@@ -147,6 +152,10 @@ struct MovedSettings: Codable, Equatable {
         jumuahSession = field(.jumuahSession)
         jumuahLeaveAlarm = field(.jumuahLeaveAlarm)
         funReminders = field(.funReminders)
+        reminderMixOn = field(.reminderMixOn)
+        reminderPicks = field(.reminderPicks)
+        petNamesOn = field(.petNamesOn)
+        petNames = field(.petNames)
         if let log: [String: Lenient<FastMark>] = field(.fastLog) {
             fastLog = log.compactMapValues { $0.value }
         }
@@ -231,6 +240,10 @@ extension MovedSettings {
         jumuahSession = changed(p.jumuahSession, d.jumuahSession)?.rawValue
         jumuahLeaveAlarm = changed(p.jumuahLeaveAlarm, d.jumuahLeaveAlarm)
         funReminders = changed(p.funReminders, d.funReminders)?.rawValue
+        reminderMixOn = changed(p.reminderMixOn, d.reminderMixOn)
+        reminderPicks = changed(p.reminderPicks, d.reminderPicks)
+        petNamesOn = changed(p.petNamesOn, d.petNamesOn)
+        petNames = p.petNames.isEmpty ? nil : p.petNames
         fastLog = p.fastLog.isEmpty ? nil : p.fastLog
         tarawihLog = p.tarawihLog.isEmpty ? nil : p.tarawihLog.sorted()
         quranLog = p.quranLog.isEmpty ? nil : p.quranLog.sorted()
@@ -298,6 +311,18 @@ extension MovedSettings {
         out.jumuahSession = jumuahSession.flatMap(JumuahSession.init(rawValue:)) ?? .first
         out.jumuahLeaveAlarm = jumuahLeaveAlarm ?? false
         out.funReminders = funReminders.flatMap(FunMode.init(rawValue:)) ?? .surprise
+        // A file from before the mix page has only the older single choice.
+        if reminderPicks == nil && reminderMixOn == nil {
+            let old = FunLines.mix(from: out.funReminders)
+            out.reminderMixOn = old.mixOn
+            out.reminderPicks = old.picks
+            out.funReminders = d.funReminders
+        } else {
+            out.reminderMixOn = reminderMixOn ?? d.reminderMixOn
+            out.reminderPicks = FunLines.cleanPicks(reminderPicks ?? d.reminderPicks, mixOn: out.reminderMixOn)
+        }
+        out.petNamesOn = petNamesOn ?? false
+        out.petNames = FunLines.cleanPets(petNames ?? [])
         for (day, mark) in fastLog ?? [:] where Self.isDay(day) { out.fastLog[day] = mark }
         out.tarawihLog.formUnion((tarawihLog ?? []).filter(Self.isDay))
         out.quranLog.formUnion((quranLog ?? []).filter(Self.isDay))

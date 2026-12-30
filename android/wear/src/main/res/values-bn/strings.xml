@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">সঠিক সময়ের অনুমতি দিন</string>
     <string name="watch_alerts_no_notify">বিজ্ঞপ্তি পেতে ঘড়ির সেটিংসে Prayer Times Asia-র বিজ্ঞপ্তির অনুমতি দিন।</string>
     <string name="watch_alerts_channel">নামাজের বিজ্ঞপ্তি</string>
+    <string name="time_left" formatted="false">{time} বাকি</string>
+    <string name="time_to_go" formatted="false">{time} পরে</string>
+    <string name="word_imsak">ইমসাক</string>
+    <string name="word_berbuka">ইফতার</string>
 </resources>

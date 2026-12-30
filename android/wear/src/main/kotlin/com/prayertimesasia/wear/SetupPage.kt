@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.wear.compose.material.PositionIndicator
 
 /**
  * Shown until the watch has times. The watch can set itself up with no phone: from its own
@@ -45,6 +46,7 @@ internal fun SetupPage(context: Context) {
     var failed by remember { mutableStateOf(false) }
     val nearWord = stringResource(R.string.setup_near)
     val cities = remember { LocalTimes.cityChoices() }
+    val listState = rememberLazyListState()
 
     fun findMe() {
         finding = true
@@ -58,9 +60,10 @@ internal fun SetupPage(context: Context) {
         if (granted) findMe() else failed = true
     }
 
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom)))) {
+    Box(Modifier.fillMaxSize().background(WatchBlack)) {
         LazyColumn(
             Modifier.fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(horizontal = 26.dp, vertical = 30.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -77,7 +80,7 @@ internal fun SetupPage(context: Context) {
                 }
             }
             if (failed) item {
-                Text(stringResource(R.string.setup_no_location), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 3)
+                Text(stringResource(R.string.setup_no_location), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 8)
             }
             item {
                 Text(stringResource(R.string.setup_pick_city), look.fg2, 12.sp, Modifier.padding(top = 6.dp), textAlign = TextAlign.Center)
@@ -87,22 +90,23 @@ internal fun SetupPage(context: Context) {
                 Chip("${city.name}, $country", look) { LocalTimes.use(context, city.place()) }
             }
             item {
-                Text(stringResource(R.string.setup_phone_note), look.fg2, 11.sp, Modifier.padding(top = 8.dp), textAlign = TextAlign.Center, maxLines = 4)
+                Text(stringResource(R.string.setup_phone_note), look.fg2, 12.sp, Modifier.padding(top = 8.dp), textAlign = TextAlign.Center, maxLines = 10)
             }
         }
+        PositionIndicator(lazyListState = listState)
     }
 }
 
 @Composable
 internal fun Chip(label: String, look: Look, primary: Boolean = false, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(22.dp))
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(if (primary) look.accent else look.rowHighlight)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, if (primary) look.top else look.fg, 14.sp, weight = if (primary) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
+        Text(label, if (primary) WatchBlack else look.fg, 14.sp, weight = if (primary) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
     }
 }

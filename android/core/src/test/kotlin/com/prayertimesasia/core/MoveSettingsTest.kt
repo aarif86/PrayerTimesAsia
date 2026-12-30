@@ -55,7 +55,7 @@ class MoveSettingsTest {
     @Test fun funRemindersChoiceMoves() {
         val code = MovedSettings.from(Preferences(funReminders = FunMode.RHYME))
         assertEquals("rhyme", code.funReminders)
-        assertEquals(FunMode.RHYME, code.appliedTo(Preferences()).funReminders)
+        assertEquals(listOf("rhyme"), code.appliedTo(Preferences()).reminderPicks)
         // The default is not sent, so a code without it gives Surprise me.
         assertNull(MovedSettings.from(Preferences()).funReminders)
         assertEquals(FunMode.SURPRISE, MovedSettings().appliedTo(Preferences()).funReminders)

@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">وقت الصلاة الذي أنت فيه الآن، من بدايته إلى نهايته.</string>
     <string name="widget_dayBarName" formatted="false">شريط اليوم</string>
     <string name="widget_dayBarHint" formatted="false">صلوات اليوم الخمس في سطر واحد، مع موضعك الآن.</string>
+    <string name="widget_timeToGo" formatted="false">بعد {time}</string>
+    <string name="widget_stripName" formatted="false">سطر اليوم</string>
+    <string name="widget_stripHint" formatted="false">الصلاة والوقت المتبقي ومواقيت اليوم الستة في سطر واحد.</string>
+    <string name="widget_look" formatted="false">المظهر</string>
+    <string name="widget_sameAsApp" formatted="false">مثل التطبيق</string>
+    <string name="widget_showPlace" formatted="false">إظهار المكان</string>
+    <string name="widget_showDates" formatted="false">إظهار التاريخ</string>
+    <string name="widget_datesWhere" formatted="false">يظهر التاريخ في سطر اليوم وفي الحجم الكبير.</string>
+    <string name="widget_editIphone" formatted="false">المس الأداة مع الاستمرار ثم اختر تعديل الأداة لاختيار مظهرها وإظهار المكان والتاريخ أو إخفائهما.</string>
+    <string name="widget_allHint" formatted="false">هذه لجميع أدواتك. لتغيير واحدة فقط، المسها مع الاستمرار ثم اضغط رمز الإعدادات أو القلم.</string>
+    <string name="widget_oneHint" formatted="false">هذه لهذه الأداة فقط.</string>
     <string name="widget_nextName" formatted="false">الصلاة التالية</string>
     <string name="widget_nextHint" formatted="false">الصلاة التالية وكم تنتظر.</string>
     <string name="widget_timetableName" formatted="false">جدول اليوم</string>
@@ -2719,6 +2730,30 @@
     <string name="haram_nodeKhutbah" formatted="false">Khutbah</string>
     <string name="haram_nodeAfterAzan" formatted="false">After the azan</string>
     <string name="haram_nodeAfterKhutbah" formatted="false">After the khutbah</string>
+    <string name="reminder_title" formatted="false">How should we remind you?</string>
+    <string name="reminder_mix" formatted="false">Mix it up every day</string>
+    <string name="reminder_mixOnSub" formatted="false">Tick the ones you like. Each day uses one of them, never the same two days running.</string>
+    <string name="reminder_mixOffSub" formatted="false">Pick one. We use it every day.</string>
+    <string name="reminder_tabVoices" formatted="false">Voices</string>
+    <string name="reminder_tabStyles" formatted="false">Styles</string>
+    <string name="reminder_voice_classic" formatted="false">Classic</string>
+    <string name="reminder_voice_gentle" formatted="false">Gentle</string>
+    <string name="reminder_voice_encouraging" formatted="false">Encouraging</string>
+    <string name="reminder_voice_mindful" formatted="false">Mindful</string>
+    <string name="reminder_voice_loving" formatted="false">Loving</string>
+    <string name="reminder_voice_caring" formatted="false">Caring</string>
+    <string name="reminder_pets" formatted="false">Use pet names</string>
+    <string name="reminder_petsSub" formatted="false">Added in front of voice lines. Styles never use them.</string>
+    <string name="reminder_choosePets" formatted="false">Choose names</string>
+    <string name="reminder_petsNone" formatted="false">No names chosen yet</string>
+    <string name="reminder_petsPresets" formatted="false">Pick from the list</string>
+    <string name="reminder_petsOwn" formatted="false">Add your own</string>
+    <string name="reminder_petsPlaceholder" formatted="false">Type a word or name</string>
+    <string name="reminder_petsAdd" formatted="false">Add</string>
+    <string name="reminder_petsCount" formatted="false">{n} of 3 chosen</string>
+    <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
+    <string name="reminder_petsRemove" formatted="false">Remove</string>
+    <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
     <string name="phone_maker_sheetTitle" formatted="false">اجعل الأذان يعمل على هاتف {brand} هذا</string>
     <string name="phone_maker_sheetBody" formatted="false">تغلق هواتف {brand} التطبيقات في الخلفية لتوفير البطارية. إذا أُغلق Prayer Times Asia فقد يصمت تنبيه الأذان. ثلاثة إعدادات سريعة تمنع ذلك. تستغرق نحو دقيقة.</string>
     <string name="phone_maker_show" formatted="false">أرني الإعدادات</string>

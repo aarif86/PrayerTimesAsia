@@ -5,6 +5,8 @@
 "The prayer time you are in now, from start to end." = "Le temps de prière où vous êtes, du début à la fin.";
 "Day bar" = "Barre du jour";
 "Today's five prayers on one line, with where you are now." = "Les cinq prières du jour sur une ligne, avec où vous en êtes.";
+"Day strip" = "Bandeau du jour";
+"The prayer, the time left, and today's six times in one row." = "La prière, le temps restant et les six horaires du jour sur une ligne.";
 "Next prayer" = "Prochaine prière";
 "The next prayer and how long to wait." = "La prochaine prière et le temps d'attente.";
 "Today's timetable" = "Horaires du jour";

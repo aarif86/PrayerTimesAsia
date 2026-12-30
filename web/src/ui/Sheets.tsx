@@ -584,6 +584,8 @@ const CREDITS: [string, string, string | null][] = [
   ['Kemenag - Indonesia', 'Kementerian Agama (Bimas Islam) schedules via the myquran.com community API.', 'https://api.myquran.com'],
   ['KHEU - Brunei', 'Official prayer times by zone from the Ministry of Religious Affairs, Brunei (Kementerian Hal Ehwal Ugama), from its printed Taqwim.', 'https://www.mora.gov.bn'],
   ['Brunei timetable', 'The ministry\'s Taqwim, read and checked by Faruq Rasid\'s open prayertimes-database (GPL 3.0), with thanks.', 'https://github.com/ruqqq/prayertimes-database'],
+  ['Jabatan Mufti Sarawak', 'Official prayer times for Sarawak\'s twelve zones from 1 January 2027, from Jabatan Mufti Negeri Sarawak.', 'https://muftinegeri.sarawak.gov.my/'],
+  ['Sarawak timetable', 'Ragib, who makes simplesolat, told us about the twelve zones and shared the times in his open simplesolat-data (MIT licence), free for anyone to use. With thanks.', 'https://github.com/ragibkl/simplesolat-data'],
   ['FIANZ - New Zealand', 'Prayer timetables for 20 cities from the Federation of Islamic Associations of New Zealand. The app uses the city nearest to you.', 'https://fianz.com/prayer-times/'],
   ['Grande Mosquée de Paris - France', "The mosque's own method, checked against its published Paris timetable, is the default in France.", 'https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris'],
   ['Muslim Judicial Council - South Africa', "South African times match the Council's published Cape Town times.", 'https://mjc.org.za/salaah-times/'],

@@ -74,6 +74,14 @@ def page(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{e(L["title"])}</title>
 <meta name="description" content="{e(L["description"])}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Prayer Times Asia" />
+<meta property="og:title" content="{e(L["title"])}" />
+<meta property="og:description" content="{e(L["description"])}" />
+<meta property="og:image" content="https://prayertimes.asia/img/share{"" if lang == "en" else "-" + lang if lang in ("ms", "id") else ""}.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0b0f2a" />
 <meta name="color-scheme" content="dark light" />
 <link rel="icon" type="image/png" sizes="32x32" href="{prefix}img/favicon-32.png" />

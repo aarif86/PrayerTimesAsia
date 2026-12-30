@@ -1,5 +1,6 @@
 package com.prayertimesasia.app.ui
 
+import androidx.compose.foundation.verticalScroll
 import com.prayertimesasia.app.ui.makers.NoteContent
 import com.prayertimesasia.app.ui.makers.ReviewContent
 import android.app.Activity
@@ -98,8 +99,12 @@ import com.prayertimesasia.app.ui.today.CalendarSheetContent
 import com.prayertimesasia.app.ui.today.PlacesSheetContent
 import com.prayertimesasia.app.ui.today.SanadSheetContent
 import com.prayertimesasia.app.ui.today.TodayScreen
-import com.prayertimesasia.app.widget.TimetableCardPreview
-import com.prayertimesasia.app.widget.WidgetModel
+import com.prayertimesasia.app.ui.settings.LocalLookForm
+import com.prayertimesasia.app.ui.settings.Section
+import com.prayertimesasia.app.ui.settings.SwitchRow
+import com.prayertimesasia.app.widget.MainWidgetPreview
+import com.prayertimesasia.app.widget.WidgetChoices
+import com.prayertimesasia.app.widget.WidgetSize
 import com.prayertimesasia.core.Reviews
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.PrayerDay
@@ -374,12 +379,14 @@ fun TabBar(state: AppState, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun WidgetPreviewContent(state: AppState) {
+internal fun WidgetPreviewContent(state: AppState) {
+    val context = LocalContext.current
     var look by remember { mutableStateOf(state.resolver.prefs.todayStyle.look) }
+    var show by remember { mutableStateOf(WidgetChoices.all(context)) }
     val dark = LocalSkyScheme.current.dark
-    Column(Modifier.fillMaxWidth().padding(Dims.gutter), horizontalAlignment = Alignment.CenterHorizontally,
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(Dims.gutter), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(tr(R.string.widget_big), style = Txt.headline, color = Palette.primary)
+        Text(tr(R.string.widget_galleryTitle), style = Txt.headline, color = Palette.primary)
         // The five looks by their full names, so none is cut short.
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TodayStyle.looks.forEach { l ->
@@ -388,9 +395,23 @@ private fun WidgetPreviewContent(state: AppState) {
                         .selectable(selected = l == look, onClick = { look = l }).padding(horizontal = 14.dp, vertical = 8.dp))
             }
         }
-        WidgetModel.from(state.resolver, state.now, look, dark)?.let { TimetableCardPreview(it) }
-        Text("Touch and hold your home screen, tap Widgets and find Prayer Times Asia. Choose \"Next prayer\" (small, wide or large) or \"Today's timetable\". They follow your Prayer screen look.",
-            style = Txt.footnote, color = Palette.secondary)
+        // Tries the switches on these pictures only; Settings changes the widgets themselves.
+        CompositionLocalProvider(LocalLookForm provides true) {
+            Section(null) {
+                SwitchRow(tr(R.string.widget_showPlace), show.place) { on -> show = show.copy(place = on) }
+                SwitchRow(tr(R.string.widget_showDates), show.dates) { on -> show = show.copy(dates = on) }
+            }
+        }
+        listOf(
+            tr(R.string.widget_stripName) to WidgetSize.STRIP, tr(R.string.widget_sizeSmall) to WidgetSize.SMALL,
+            tr(R.string.widget_sizeMedium) to WidgetSize.MEDIUM, tr(R.string.widget_sizeLarge) to WidgetSize.LARGE,
+        ).forEach { (name, face) ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(name, style = Txt.footnote, color = Palette.secondary)
+                MainWidgetPreview(face, show.copy(look = look), dark)
+            }
+        }
+        Text(tr(R.string.widget_addAndroid), style = Txt.footnote, color = Palette.secondary)
     }
 }
 
@@ -403,6 +424,8 @@ private fun CreditsContent() {
         Triple("Kemenag - Indonesia", "Kementerian Agama (Bimas Islam) schedules via the myquran.com community API.", "https://api.myquran.com"),
         Triple("KHEU - Brunei", "Official prayer times by zone from the Ministry of Religious Affairs, Brunei (Kementerian Hal Ehwal Ugama), from its printed Taqwim.", "https://www.mora.gov.bn"),
         Triple("Brunei timetable", "The ministry's Taqwim, read and checked by Faruq Rasid's open prayertimes-database (GPL 3.0), with thanks.", "https://github.com/ruqqq/prayertimes-database"),
+        Triple("Jabatan Mufti Sarawak", "Official prayer times for Sarawak's twelve zones from 1 January 2027, from Jabatan Mufti Negeri Sarawak.", "https://muftinegeri.sarawak.gov.my/"),
+        Triple("Sarawak timetable", "Ragib, who makes simplesolat, told us about the twelve zones and shared the times in his open simplesolat-data (MIT licence), free for anyone to use. With thanks.", "https://github.com/ragibkl/simplesolat-data"),
         Triple("FIANZ - New Zealand", "Prayer timetables for 20 cities from the Federation of Islamic Associations of New Zealand. The app uses the city nearest to you.", "https://fianz.com/prayer-times/"),
         Triple("Grande Mosquée de Paris - France", "The mosque's own method, checked against its published Paris timetable, is the default in France.", "https://www.grandemosqueedeparis.fr/horaire-des-prieres-paris"),
         Triple("Muslim Judicial Council - South Africa", "South African times match the Council's published Cape Town times.", "https://mjc.org.za/salaah-times/"),

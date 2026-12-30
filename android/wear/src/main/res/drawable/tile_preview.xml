@@ -1,4 +1,14 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="200dp" android:height="200dp" android:viewportWidth="200" android:viewportHeight="200">
-    <path android:fillColor="#184D7B" android:pathData="M100,0 A100,100 0 1,0 100,200 A100,100 0 1,0 100,0 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M60,92 L140,92 L140,112 L60,112 Z" />
+    <!-- The Centre Dial tile: the day in its six colours, with quiet lines for the words. -->
+    <path android:fillColor="#000000" android:pathData="M100,0 A100,100 0 1,0 100,200 A100,100 0 1,0 100,0 Z" />
+    <path android:strokeColor="#809BE0" android:strokeWidth="14" android:pathData="M12.2,105.1 A88,88 0 0,1 15.2,76.3" />
+    <path android:strokeColor="#ECC778" android:strokeWidth="14" android:pathData="M16.0,73.7 A88,88 0 0,1 124.8,15.6" />
+    <path android:strokeColor="#DBA960" android:strokeWidth="14" android:pathData="M127.4,16.4 A88,88 0 0,1 181.2,66.1" />
+    <path android:strokeColor="#CD8F66" android:strokeWidth="14" android:pathData="M182.2,68.7 A88,88 0 0,1 184.3,125.1" />
+    <path android:strokeColor="#CF6B66" android:strokeWidth="14" android:pathData="M183.5,127.8 A88,88 0 0,1 172.0,150.6" />
+    <path android:strokeColor="#7568CC" android:strokeWidth="14" android:pathData="M170.4,152.8 A88,88 0 0,1 12.4,107.9" />
+    <path android:fillColor="#FFFFFF" android:pathData="M178.9,86.2 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M78,64 h44 v8 h-44 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M56,84 h88 v24 h-88 Z" />
+    <path android:fillColor="#C7C7CC" android:pathData="M87,120 h26 v6 h-26 Z" />
 </vector>

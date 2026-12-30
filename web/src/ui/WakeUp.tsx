@@ -25,7 +25,7 @@ import { openSheet, Sheet, Switch, ToggleItem } from './common'
 import { appLocale, tr, type AppWordKey } from '../core/appWords'
 import { Hadith } from './Hadith'
 import { phoneAppOffer } from './pwa'
-import { FunRemindersPage, funLabel } from './FunReminders'
+import { FunRemindersPage, reminderSummary } from './FunReminders'
 
 /** The alarm clock on the Prayer screen: a plain circle, and a lit circle when an alarm is set (the time is in its name for screen readers). */
 export function WakeChip({ now, open }: { now: number; open: () => void }) {
@@ -1174,8 +1174,8 @@ function EarlyPage({ back, openFun }: { back: () => void; openFun: () => void })
       <section>
         <div class="group">
           <button class="item" onClick={openFun}>
-            <span class="label">{tr('settings.funReminders')}</span>
-            <span class="secondary">{funLabel(p.funReminders)}</span>
+            <span class="label">{tr('reminder.title')}</span>
+            <span class="secondary">{reminderSummary(p)}</span>
             <ChevronRight size={18} />
           </button>
         </div>
@@ -1187,7 +1187,7 @@ function EarlyPage({ back, openFun }: { back: () => void; openFun: () => void })
 /** Fun reminders, opened from Reminders. */
 function FunPage({ back }: { back: () => void }) {
   return (
-    <Sheet title={tr('settings.funReminders')} full>
+    <Sheet title={tr('reminder.title')} full>
       <BackBar back={back} label={tr('alerts.doorReminders')} />
       <FunRemindersPage />
     </Sheet>

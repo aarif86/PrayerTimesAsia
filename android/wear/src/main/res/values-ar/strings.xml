@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">السماح بالأوقات الدقيقة</string>
     <string name="watch_alerts_no_notify">اسمح بإشعارات Prayer Times Asia في إعدادات ساعتك لتصلك التنبيهات.</string>
     <string name="watch_alerts_channel">تنبيهات الصلاة</string>
+    <string name="time_left" formatted="false">بقي {time}</string>
+    <string name="time_to_go" formatted="false">بعد {time}</string>
+    <string name="word_imsak">الإمساك</string>
+    <string name="word_berbuka">الإفطار</string>
 </resources>

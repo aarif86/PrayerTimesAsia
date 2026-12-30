@@ -890,7 +890,7 @@ private struct SurprisesPreview: View {
             HStack(spacing: 8) {
                 ForEach(items.indices, id: \.self) { i in
                     Button { withAnimation { index = i } } label: {
-                        Circle().fill(i == index ? Theme.gold : Color.primary.opacity(0.2)).frame(width: 7, height: 7)
+                        Circle().fill(i == index ? Theme.goldFill : Color.primary.opacity(0.2)).frame(width: 7, height: 7)
                             .frame(width: 22, height: 22)
                     }
                     .buttonStyle(.borderless)
@@ -1095,47 +1095,187 @@ func funModeName(_ mode: FunMode) -> String {
     }
 }
 
+/// The name of a voice or a style, as the page shows it.
+func reminderPickName(_ key: String) -> String {
+    switch key {
+    case "classic": return W("reminder.voice.classic")
+    case "gentle": return W("reminder.voice.gentle")
+    case "encouraging": return W("reminder.voice.encouraging")
+    case "mindful": return W("reminder.voice.mindful")
+    case "loving": return W("reminder.voice.loving")
+    case "caring": return W("reminder.voice.caring")
+    default: return FunMode(rawValue: key).map(funModeName) ?? key
+    }
+}
+
+/// What the Reminders row says: the one pick, or Mix it up every day.
+func reminderSummaryName(_ p: Preferences) -> String {
+    let picks = FunLines.cleanPicks(p.reminderPicks, mixOn: p.reminderMixOn)
+    return p.reminderMixOn && picks.count > 1 ? W("reminder.mix") : reminderPickName(picks[0])
+}
+
+/// How should we remind you? A live preview, Mix it up every day, voices and styles, and pet names.
 struct FunRemindersPage: View {
     @Environment(AppModel.self) private var model
+    @State private var showStyles = false
 
     var body: some View {
         @Bindable var model = model
         let sample = FunSample(model)
+        let picks = FunLines.cleanPicks(model.prefs.reminderPicks, mixOn: model.prefs.reminderMixOn)
         Form {
             Section {
-                FunBanner(name: sample.name, line: sample.alertLine(model.prefs.funReminders, model))
+                FunBanner(name: sample.name, line: sample.mixLine(model.prefs.reminderMix, model))
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
             } header: {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(W("settings.funLead"))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .textCase(nil)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(W("settings.funNext"))
+                Text(W("settings.funNext"))
+            }
+            Section {
+                Toggle(isOn: Binding(get: { model.prefs.reminderMixOn },
+                                     set: { on in
+                                         model.prefs.reminderMixOn = on
+                                         model.prefs.reminderPicks = FunLines.cleanPicks(model.prefs.reminderPicks, mixOn: on)
+                                     })) {
+                    Text(W("reminder.mix"))
+                    Text(model.prefs.reminderMixOn ? W("reminder.mixOnSub") : W("reminder.mixOffSub"))
                 }
             }
             Section {
-                Picker(W("settings.funReminders"), selection: $model.prefs.funReminders) {
-                    ForEach(FunMode.allCases) { mode in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(funModeName(mode))
-                            Text(sample.rowLine(mode, model))
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .tag(mode)
-                    }
+                Picker("", selection: $showStyles) {
+                    Text(W("reminder.tabVoices")).tag(false)
+                    Text(W("reminder.tabStyles")).tag(true)
                 }
-                .pickerStyle(.inline)
+                .pickerStyle(.segmented)
                 .labelsHidden()
+                ForEach(showStyles ? FunLines.styles : FunLines.voices, id: \.self) { key in
+                    Button {
+                        toggle(key, picks: picks)
+                    } label: {
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(reminderPickName(key)).foregroundStyle(.primary)
+                                Text(sample.mixLine(ReminderMix(mixOn: false, picks: [key]), model, lang: .en))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 8)
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(Theme.calm)
+                                .opacity(picks.contains(key) ? 1 : 0)
+                        }
+                    }
+                    .accessibilityAddTraits(picks.contains(key) ? .isSelected : [])
+                }
             } footer: {
                 Text(W("settings.funFoot"))
             }
+            Section {
+                Toggle(isOn: $model.prefs.petNamesOn) {
+                    Text(W("reminder.pets"))
+                    Text(model.prefs.petNames.isEmpty ? W("reminder.petsSub") : model.prefs.petNames.joined(separator: ", "))
+                }
+                NavigationLink { PetNamesPage() } label: { Text(W("reminder.choosePets")) }
+            }
         }
-        .settingsPage(W("settings.funReminders"))
+        .settingsPage(W("reminder.title"))
+    }
+
+    private func toggle(_ key: String, picks: [String]) {
+        if !model.prefs.reminderMixOn { model.prefs.reminderPicks = [key]; return }
+        if picks.contains(key) {
+            if picks.count > 1 { model.prefs.reminderPicks = picks.filter { $0 != key } }
+        } else {
+            model.prefs.reminderPicks = picks + [key]
+        }
+    }
+}
+
+/// The names page: a live preview, a list to pick from, your own words in any language, up to 3.
+private struct PetNamesPage: View {
+    @Environment(AppModel.self) private var model
+    @State private var text = ""
+    private static let presets = ["Habibi", "Sayang", "Dear", "Mon cœur", "Canım", "Priyo", "Jaan"]
+
+    private var pets: [String] { FunLines.cleanPets(model.prefs.petNames) }
+    private var full: Bool { pets.count >= FunLines.maxPetNames }
+
+    var body: some View {
+        let sample = FunSample(model)
+        let mix = ReminderMix(mixOn: model.prefs.reminderMixOn, picks: model.prefs.reminderPicks, petOn: !pets.isEmpty, pets: pets)
+        let custom = pets.filter { n in !Self.presets.contains { $0.lowercased() == n.lowercased() } }
+        Form {
+            Section {
+                FunBanner(name: sample.name, line: sample.mixLine(mix, model))
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            } header: {
+                Text(W("settings.funNext"))
+            }
+            Section {
+                ForEach(Self.presets, id: \.self) { n in
+                    let on = pets.contains { $0.lowercased() == n.lowercased() }
+                    Button { toggle(n) } label: {
+                        HStack {
+                            Text(n).foregroundStyle(.primary)
+                            Spacer()
+                            Image(systemName: "checkmark").foregroundStyle(Theme.calm).opacity(on ? 1 : 0)
+                        }
+                    }
+                    .disabled(!on && full)
+                }
+            } header: {
+                Text(W("reminder.petsPresets"))
+            }
+            Section {
+                ForEach(custom, id: \.self) { n in
+                    HStack {
+                        Text(n)
+                        Spacer()
+                        Button(W("reminder.petsRemove")) { toggle(n) }
+                            .buttonStyle(.borderless)
+                    }
+                }
+                HStack {
+                    TextField(W("reminder.petsPlaceholder"), text: $text)
+                        .submitLabel(.done)
+                        .onSubmit(add)
+                        .onChange(of: text) { _, new in
+                            if new.count > FunLines.maxPetLength { text = String(new.prefix(FunLines.maxPetLength)) }
+                        }
+                    Button(W("reminder.petsAdd"), action: add)
+                        .buttonStyle(.borderless)
+                        .disabled(full || text.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+                .disabled(full)
+            } header: {
+                Text(W("reminder.petsOwn"))
+            } footer: {
+                Text("\(W("reminder.petsCount", ["n": String(pets.count)])) \(W("reminder.petsRotate")) \(W("reminder.petsFoot"))")
+            }
+        }
+        .settingsPage(W("reminder.choosePets"))
+    }
+
+    private func set(_ next: [String]) {
+        model.prefs.petNames = FunLines.cleanPets(next)
+        if !model.prefs.petNames.isEmpty { model.prefs.petNamesOn = true }
+    }
+
+    private func toggle(_ n: String) {
+        if pets.contains(where: { $0.lowercased() == n.lowercased() }) {
+            set(pets.filter { $0.lowercased() != n.lowercased() })
+        } else if !full {
+            set(pets + [n])
+        }
+    }
+
+    private func add() {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty, !full else { return }
+        set(pets + [t])
+        text = ""
     }
 }
 
@@ -1186,6 +1326,17 @@ private struct FunSample {
             return (mode != .surprise || !ramadan ? nil : fun(mode, model.appLang, ramadan: true, friday: false)) ?? W("notify.breakFast")
         }
         return fun(mode, model.appLang, ramadan: ramadan, friday: friday) ?? plain(model)
+    }
+
+    /// The body of the next alert for this mix, built the way the real alert builds it.
+    @MainActor func mixLine(_ mix: ReminderMix, _ model: AppModel, lang: RamadanContent.Lang? = nil) -> String {
+        let language = lang ?? model.appLang
+        if prayer == .maghrib && ramadanDay && lang == nil {
+            return FunLines.reminderLine(mix, lang: language, prayer: prayer, friday: false, ramadan: ramadan, hijriDay: hijriDay,
+                                         year: year, month: month, day: day, name: name, iftar: true, classic: { W("notify.breakFast") })
+        }
+        return FunLines.reminderLine(mix, lang: language, prayer: prayer, friday: friday, ramadan: ramadan, hijriDay: hijriDay,
+                                     year: year, month: month, day: day, name: name, classic: { plain(model) })
     }
 
     /// One sample line under each style. The theme lines are English only for now, so they show in English

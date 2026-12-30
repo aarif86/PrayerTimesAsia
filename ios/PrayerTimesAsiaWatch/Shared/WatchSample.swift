@@ -3,7 +3,7 @@ import Foundation
 extension WidgetSnapshot {
     /// Singapore, calculated live. Shown in the Simulator with `-demo`, and in the
     /// complication gallery before the phone has sent anything.
-    static func watchSample(style: TodayStyle? = nil) -> WidgetSnapshot {
+    static func watchSample(style: TodayStyle? = nil, ramadan: Bool = false) -> WidgetSnapshot {
         let tz = TimeZone(identifier: "Asia/Singapore")!
         var days: [Day] = []
         for offset in 0..<2 {
@@ -16,6 +16,10 @@ extension WidgetSnapshot {
         var sample = WidgetSnapshot(placeName: "Singapore", flag: "🇸🇬", timeZoneID: tz.identifier, naming: .malay,
                                     use24Hour: false, sourceLabel: "MUIS", days: days, updated: .now)
         sample.style = style
+        if ramadan {
+            sample.fasts = days.compactMap(\.prayerDay).map { Fast(imsak: $0.time(.fajr).addingTimeInterval(-600), berbuka: $0.time(.maghrib)) }
+            sample.fastWords = FastWords(imsak: "Imsak", berbuka: "Iftar")
+        }
         return sample
     }
 }

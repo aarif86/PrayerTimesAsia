@@ -8,15 +8,12 @@ import com.prayertimesasia.core.RamadanWords
 import com.prayertimesasia.core.Resolver
 import com.prayertimesasia.core.TodayStyle
 import java.time.Instant
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /** What a widget shows, worked out once from the app's resolver (official tables included). */
 data class WidgetModel(
     val placeName: String,
     val flag: String,
     val hijri: String,
-    val dateLine: String,
     val sourceLabel: String,
     val day: PrayerDay,
     val now: Instant,
@@ -51,17 +48,6 @@ data class WidgetModel(
     /** "Berbuka" at 7:05 PM, in the prayer names' language. */
     data class FastMoment(val kind: Resolver.FastingKind, val at: Instant, val label: String, val time: String)
 
-    /**
-     * Which row carries the live countdown: the next prayer's ("in "), or once the
-     * next is tomorrow's Subuh, the one we are in ("Subuh in ").
-     */
-    fun countdownRow(): Pair<Prayer, String>? {
-        val next = this.next ?: return null
-        if (kotlin.math.abs(day.time(next.first).epochSecond - next.second.epochSecond) < 60) return next.first to "in "
-        val cur = current?.first ?: return null
-        return cur to "$nextName in "
-    }
-
     companion object {
         fun from(r: Resolver, now: Instant, style: TodayStyle = r.prefs.todayStyle, dark: Boolean = true): WidgetModel? {
             val place = r.activePlace ?: return null
@@ -71,7 +57,6 @@ data class WidgetModel(
                 placeName = place.name,
                 flag = if (place.isInAsia) place.profile.flag else "",
                 hijri = r.hijri(now),
-                dateLine = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH).format(day.date),
                 sourceLabel = day.officialSource ?: "${r.method.shortName} · calculated",
                 day = day, now = now, current = r.current(now), next = next, style = if (style == TodayStyle.LIST || style == TodayStyle.DIAL) TodayStyle.CENTRE else style,
                 names = Prayer.all.associateWith { r.prayerName(it, day.time(it)) },

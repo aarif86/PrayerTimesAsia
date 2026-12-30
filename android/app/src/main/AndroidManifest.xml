@@ -101,6 +101,29 @@
         </receiver>
 
         <receiver
+            android:name=".widget.DayStripWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_stripName">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/day_strip_widget_info" />
+        </receiver>
+
+        <!-- One widget's own look, place and dates (the launcher's settings or pencil icon). -->
+        <activity
+            android:name=".widget.WidgetChoicesActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <receiver
             android:name=".widget.TimetableWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_timetableName">

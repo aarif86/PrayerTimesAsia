@@ -6,6 +6,8 @@ struct WidgetPreviewView: View {
     @Environment(AppModel.self) private var model
     @State private var style: TodayStyle?
     @State private var scheme: Scheme = .auto
+    /// Only for looking here; each real widget keeps its own choice in Edit Widget.
+    @State private var show = WidgetShow()
 
     enum Scheme: String, CaseIterable, Identifiable {
         case auto, light, dark
@@ -28,6 +30,13 @@ struct WidgetPreviewView: View {
                     ForEach(Scheme.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                .padding(.horizontal, 20)
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle(W("widget.showPlace"), isOn: $show.place)
+                    Toggle(W("widget.showDates"), isOn: $show.dates)
+                    Text(W("widget.editIphone")).font(.footnote).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 .padding(.horizontal, 20)
                 if let snapshot = adjusted(look: look) {
                     TimelineView(.everyMinute) { context in
@@ -85,15 +94,17 @@ struct WidgetPreviewView: View {
             section(W("widget.sectionHome")) {
                 item(W("widget.nextName"), W("widget.nextHint")) {
                     VStack(alignment: .leading, spacing: 12) {
-                        label(W("widget.sizeSmall")); next(s, date, look, medium: false)
-                        label(W("widget.sizeMedium")); next(s, date, look, medium: true)
+                        label(W("widget.sizeSmall")); main(s, date, look, .small, w: 158, h: 158)
+                        label(W("widget.sizeMedium")); main(s, date, look, .medium, w: 338, h: 158)
                     }
+                }
+                item(W("widget.stripName"), W("widget.stripHint")) {
+                    label(W("widget.sizeMedium"))
+                    main(s, date, look, .strip, w: 338, h: 158)
                 }
                 item(W("widget.timetableName"), W("widget.timetableHint")) {
                     label(W("widget.sizeLarge"))
-                    framed(s, w: 338, h: 354, bg: TimetableCard.background(s, at: date, style: look)) {
-                        TimetableCard(snapshot: s, date: date, style: look)
-                    }
+                    main(s, date, look, .large, w: 338, h: 354)
                 }
                 item(W("widget.nowNextName"), W("widget.nowNextHint")) {
                     label(W("widget.sizeSmall"))
@@ -171,14 +182,10 @@ struct WidgetPreviewView: View {
             .widgetScheme(s)
     }
 
-    @ViewBuilder
-    private func next(_ s: WidgetSnapshot, _ date: Date, _ look: TodayStyle, medium: Bool) -> some View {
-        if let n = s.next(after: date) {
-            let head = NextPrayerCard.headline(s, next: n, date: date)
-            framed(s, w: medium ? 338 : 158, h: 158,
-                   bg: NextPrayerCard.background(s, date: date, style: look, head: head, medium: medium)) {
-                NextPrayerCard(snapshot: s, date: date, style: look, head: head, medium: medium)
-            }
+    /// Next prayer, Day strip or Today's timetable, with the switches at the top of this page.
+    private func main(_ s: WidgetSnapshot, _ date: Date, _ look: TodayStyle, _ size: WidgetSize, w: CGFloat, h: CGFloat) -> some View {
+        framed(s, w: w, h: h, bg: WidgetFace.background(s, date: date, style: look, size: size)) {
+            WidgetFace(snapshot: s, date: date, style: look, size: size, show: show)
         }
     }
 

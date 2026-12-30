@@ -45,6 +45,7 @@ struct TodayView: View {
             // Demo screenshots: Show more only when asked, never carried over from a previous run.
             let args = ProcessInfo.processInfo.arguments
             if args.contains(where: { $0.hasPrefix("-demo") }) { showMore = args.contains("-more") }
+            if args.contains("-tracker-sheet") { showTracker = true }
         }
     }
 

@@ -19,4 +19,8 @@
     <string name="watch_alerts_exact">Benarkan waktu tepat</string>
     <string name="watch_alerts_no_notify">Benarkan pemberitahuan untuk Prayer Times Asia dalam tetapan jam tangan anda untuk menerima makluman.</string>
     <string name="watch_alerts_channel">Makluman solat</string>
+    <string name="time_left" formatted="false">{time} lagi</string>
+    <string name="time_to_go" formatted="false">dalam {time}</string>
+    <string name="word_imsak">Imsak</string>
+    <string name="word_berbuka">Berbuka</string>
 </resources>
