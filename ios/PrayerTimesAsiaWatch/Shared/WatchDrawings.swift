@@ -125,10 +125,12 @@ struct WatchSunPath: View {
         }
         let p = CGPoint(x: x(now), y: y(now))
         if let labels {
-            // Just inside the crossings and under the horizon, clear of the curve.
-            let inside: CGFloat = direction == .rightToLeft ? -17 : 17
+            // Clear of the curve: just inside the crossings and under the horizon, or on a short winter day,
+            // with no room for both there, just outside and above it.
+            let short = abs(x(set) - x(rise)) < 66
+            let inside: CGFloat = (direction == .rightToLeft ? -17 : 17) * (short ? -1.1 : 1)
             for (text, at) in [(labels.rise, x(rise) + inside), (labels.set, x(set) - inside)] {
-                let spot = CGPoint(x: at, y: horizon + 10)
+                let spot = CGPoint(x: at, y: horizon + (short ? -9 : 10))
                 // Not under the sun itself, just after Maghrib and just before Syuruk.
                 guard hypot(p.x - spot.x, p.y - spot.y) > 24 else { continue }
                 ctx.draw(Text(text).font(.system(size: 11, weight: .medium)).foregroundColor(ink.opacity(0.8)), at: spot)

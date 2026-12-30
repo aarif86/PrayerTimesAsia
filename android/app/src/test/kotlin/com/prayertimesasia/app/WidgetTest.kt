@@ -276,5 +276,21 @@ class WidgetTest {
             .map { ((it as kotlinx.serialization.json.JsonObject).getValue("t") as kotlinx.serialization.json.JsonPrimitive).content.toLong() }
         assertTrue("a time at or before now, so the watch knows Isyak is open", times.any { it <= now.epochSecond })
         assertTrue("a time after now", times.any { it > now.epochSecond })
+        assertTrue("no fasts outside Ramadan", "\"fasts\":[]" in json)
+        assertTrue("\"zone\":\"Asia/Singapore\"" in json)
+    }
+
+    @Test fun watchSnapshotCarriesTheFastsAndTheirWordsInRamadan() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val s = AppState(ctx, null, OfficialRepository(ctx), Directories(ctx), Preferences(useGPS = true, home = DemoConfig().pasirRis),
+            sideEffects = false, localeOverride = Locale("en", "AU"))
+        // 7 February 2027, the day before MUIS's 1 Ramadan 1448.
+        val json = com.prayertimesasia.app.widget.WatchSender.snapshotJson(
+            s.widgetResolver(), Instant.parse("2027-02-07T04:00:00Z"),
+            com.prayertimesasia.app.widget.WatchSender.Words("Next", "left", "until {name}", "h", "m", rtl = true),
+        )!!
+        assertEquals("8 to 13 February", 6, Regex("\"berbuka\":").findAll(json).count())
+        assertTrue("\"wordBerbuka\":\"Iftar\"" in json)
+        assertTrue("\"rtl\":true" in json)
     }
 }

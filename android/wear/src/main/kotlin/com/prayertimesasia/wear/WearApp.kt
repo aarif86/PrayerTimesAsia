@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -103,6 +104,14 @@ fun WearApp(context: Context) {
         SetupPage(context)
         return
     }
+    // The words are in the phone app's language, so the drawing runs its way too.
+    CompositionLocalProvider(LocalLayoutDirection provides if (s.runsRightToLeft(context)) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+        WearPages(context, s, lead, nowSec)
+    }
+}
+
+@Composable
+private fun WearPages(context: Context, s: WatchSnapshot, lead: Lead, nowSec: Long) {
     val look = lookOf(s.style)
     // The alerts page changes the phone's alerts, so it shows only with times from the phone.
     val pages = buildList {

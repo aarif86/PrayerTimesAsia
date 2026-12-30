@@ -7,6 +7,7 @@ import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
 import com.prayertimesasia.core.AsrSchool
+import com.prayertimesasia.core.BundledCalendar
 import com.prayertimesasia.core.Cities
 import com.prayertimesasia.core.Coordinates
 import com.prayertimesasia.core.Geo
@@ -82,7 +83,9 @@ object LocalTimes {
             hijriAdjustment = settings.hijriAdjustment,
             asrOverride = AsrSchool.entries.firstOrNull { it.raw == settings.asr },
         )
-        val r = Resolver(prefs, systemZone = place.zone)
+        // The calendars published by each authority, inside the app, so Ramadan starts and ends on their dates.
+        val calendar = BundledCalendar.dataset
+        val r = Resolver(prefs, systemZone = place.zone, announcements = calendar.announcements, monthStarts = calendar.monthStarts)
         val entries = ArrayList<WatchSnapshot.Entry>()
         val fasts = ArrayList<WatchSnapshot.Fast>()
         for (offset in DAYS) {

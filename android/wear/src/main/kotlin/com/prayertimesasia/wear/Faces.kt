@@ -161,15 +161,16 @@ object Faces {
      */
     private fun sun(c: Canvas, day: List<WatchSnapshot.Entry>, s: WatchSnapshot, look: Look, nowSec: Long, mirror: Boolean) {
         val left = 34f; val wide = BASE - left * 2
-        val horizon = 149f; val amp = 38f
+        val top = 111f; val amp = 38f
         val zero = midnight(day, s).toDouble()
         val rise = day[1].t.toDouble(); val set = day[4].t.toDouble()
         val noon = (rise + set) / 2
         fun height(t: Double) = Math.cos((t - noon) / 86_400 * 2 * Math.PI)
         val level = height(rise)
         fun x(t: Double) = (left + ((t - zero) / 86_400).coerceIn(0.0, 1.0).toFloat() * wide).let { if (mirror) BASE - it else it }
-        // Long summer days lift the whole curve; it is kept inside its own box.
-        fun y(t: Double) = horizon - ((height(t) - level) * amp).toFloat().coerceIn(-amp, amp * 1.15f)
+        // The curve keeps its box, noon at the top. The horizon moves instead: lower on a long summer day.
+        fun y(t: Double) = top + ((1 - height(t)) * amp).toFloat()
+        val horizon = top + ((1 - level) * amp).toFloat()
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeWidth = 1.2f }
         p.color = look.fg2.copy(alpha = .4f).toArgb()
         c.drawLine(left, horizon, BASE - left, horizon, p)
@@ -185,13 +186,16 @@ object Faces {
             c.drawCircle(x(t), y(t), 4.2f, fill)
             c.drawCircle(x(t), y(t), 4.2f, p)
         }
-        // The two crossings' times, just inside them and under the horizon, clear of the curve.
+        // The two crossings' times, clear of the curve: just inside and under the horizon, or on a short
+        // winter day, with no room for both there, just outside and above it.
         fill.color = look.fg2.toArgb(); fill.textSize = 13f; fill.typeface = Typeface.DEFAULT; fill.textAlign = Paint.Align.CENTER
-        val inside = if (mirror) -18f else 18f
+        val short = Math.abs(x(set) - x(rise)) < 78f
+        val inside = (if (mirror) -18f else 18f) * (if (short) -1.1f else 1f)
+        val base = horizon + if (short) -7f else 17f
         val now = nowSec.toDouble()
         for ((e, at) in listOf(day[1] to x(rise) + inside, day[4] to x(set) - inside)) {
             // Not under the sun itself, just after Maghrib and just before Syuruk.
-            if (Math.hypot((x(now) - at).toDouble(), (y(now) - (horizon + 12f)).toDouble()) > 28) c.drawText(clock(e.time), at, horizon + 17f, fill)
+            if (Math.hypot((x(now) - at).toDouble(), (y(now) - (base - 5f)).toDouble()) > 28) c.drawText(clock(e.time), at, base, fill)
         }
         fill.color = look.accent.copy(alpha = .28f).toArgb()
         c.drawCircle(x(now), y(now), 12f, fill)

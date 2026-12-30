@@ -112,6 +112,7 @@ object WatchSender {
                 "wordBerbuka" to JsonPrimitive(fastWords(RamadanWordKey.berbuka)),
                 "zone" to JsonPrimitive(place.timeZoneId),
                 "hijriAdjustment" to JsonPrimitive(r.prefs.hijriAdjustment),
+                "rtl" to JsonPrimitive(words.rtl),
                 "unitH" to JsonPrimitive(words.h),
                 "unitM" to JsonPrimitive(words.m),
                 "entries" to JsonArray(entries),
@@ -132,6 +133,8 @@ object WatchSender {
         val nameIn: String = "{name} in {time}",
         val azanAvailable: Boolean = true,
         val timeLeft: String = "{time} left", val timeToGo: String = "{time} to go",
+        /** The app's language runs right to left. */
+        val rtl: Boolean = false,
         /** "7,282 km" for a whole number of kilometres. */
         val km: (Int) -> String = { "$it km" },
     )
@@ -159,6 +162,7 @@ object WatchSender {
             timeLeft = context.getString(R.string.widget_timeLeft),
             timeToGo = context.getString(R.string.widget_timeToGo),
             azanAvailable = com.prayertimesasia.app.alarms.Azan.isAvailable(context),
+            rtl = context.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL,
             km = { n -> AppWords.fill(context.getString(R.string.common_km), arrayOf("n" to java.text.NumberFormat.getIntegerInstance(java.util.Locale.US).format(n))) },
         )
         val json = snapshotJson(r, Instant.now(), words) ?: return

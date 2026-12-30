@@ -92,7 +92,20 @@ class FaceShotsTest {
         }
     }
 
-    @Test fun largeWatch() = cases("large")
+    @Test fun largeWatch() {
+        cases("large")
+        // London in midsummer, 16 and a half hours of sun, and London in December.
+        fun day(vararg t: Pair<Int, Int>) = snap("sunpath").copy(entries = (0..2).flatMap { d ->
+            t.mapIndexed { i, (h, m) -> e(listOf("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")[i], "Zuhr", h, m, d) } })
+        main("large-summer", day(2 to 45, 4 to 45, 13 to 5, 17 to 25, 21 to 20, 22 to 50), at(14, 0))
+        main("large-winter", day(6 to 5, 8 to 4, 12 to 0, 13 to 40, 15 to 53, 17 to 40), at(13, 0))
+    }
+
+    /** The words come from the phone, so the phone app's language sets the direction, not the watch's. */
+    @Test fun directionFollowsThePhoneApp() {
+        assertTrue(snap("bands").copy(rtl = true).runsRightToLeft(ctx))
+        assertEquals(false, snap("bands").runsRightToLeft(ctx))
+    }
 
     @Config(sdk = [34], qualifiers = "w192dp-h400dp-round-xhdpi")
     @Test fun smallWatch() = cases("small")

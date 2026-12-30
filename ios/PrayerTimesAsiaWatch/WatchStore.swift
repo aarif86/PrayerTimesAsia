@@ -56,6 +56,7 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
               let data = context["snapshot"] as? Data,
               let received = try? JSONDecoder().decode(WidgetSnapshot.self, from: data) else { return }
         received.save()
+        SecondJumuah.set(second: received.secondJumuah, day: "")
         let loaded = WidgetSnapshot.load() ?? received
         DispatchQueue.main.async {
             self.snapshot = loaded

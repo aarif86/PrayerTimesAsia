@@ -2,7 +2,6 @@ package com.prayertimesasia.wear
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.view.View
 import androidx.compose.ui.graphics.toArgb
 import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.ColorBuilders.argb
@@ -30,8 +29,8 @@ class NextPrayerTile : TileService() {
         val s = SnapshotStore.load(this)
         return Futures.immediateFuture(
             TileBuilders.Tile.Builder()
-                // The picture moves on with the time, so each minute asks for a new one.
-                .setResourcesVersion("${s?.style}-${now / 60}")
+                // The picture moves on with the time, so each minute asks for a new one, and so does a new copy from the phone.
+                .setResourcesVersion("${s?.hashCode()}-${now / 60}")
                 // Minutes only: ask for a fresh tile every minute.
                 .setFreshnessIntervalMillis(60_000)
                 .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(layout(this, s, now, requestParams.deviceConfiguration)))
@@ -56,7 +55,7 @@ class NextPrayerTile : TileService() {
             val lead = s?.let { Lead.of(it, now) } ?: return out.build()
             val density = device.screenDensity.takeIf { it > 0f } ?: context.resources.displayMetrics.density
             val px = (side(device) * density).toInt()
-            val rtl = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            val rtl = s.runsRightToLeft(context)
             val bytes = ByteArrayOutputStream().also {
                 Faces.bitmap(px, s, lead, lookOf(s.style), now, rtl).compress(Bitmap.CompressFormat.PNG, 100, it)
             }.toByteArray()
