@@ -288,8 +288,9 @@ private struct WidgetSmallFace: View {
                 Text(p.now.name).font(p.font(27, .bold)).lineLimit(1).minimumScaleFactor(0.6)
                 p.countLine(p.font(15))
                     .padding(.bottom, 14 * k)
+                // Medium shows the six bands beside this, so only Small has the strip.
                 HStack(spacing: 0) {
-                    ForEach(Prayer.allCases) { BandsPalette.calm($0) }
+                    ForEach(Prayer.allCases) { bandsFill ? BandsPalette.calm($0) : Color.clear }
                 }
                 .frame(height: 8 * k)
                 .padding(.leading, -16 * k).padding(.trailing, -8 * k)
