@@ -1,6 +1,7 @@
 name: Real Android screens for the store pictures
 
 # Takes the real Android app screens that go inside the store pictures.
+# Times come from the official tables and the masjid list from the app's own data.
 # Unsigned demo builds, no secrets, nothing is uploaded to any store. Runs only on this branch.
 
 on:

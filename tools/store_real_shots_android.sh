@@ -5,6 +5,7 @@ OUT=${1:-shots}; mkdir -p "$OUT"
 APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n1)
 adb install -r -g "$APK"
 adb shell settings put global sysui_demo_allowed 1
+adb shell settings put system time_12_24 24
 bar() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
 bar enter
 shot() { # name, time as hhmm, moment with zone, extras
@@ -13,7 +14,7 @@ shot() { # name, time as hhmm, moment with zone, extras
   bar network -e wifi show -e level 4 -e fully true; bar network -e mobile show -e level 4 -e datatype none; bar notifications -e visible false
   adb shell am force-stop com.prayertimesasia.app
   adb shell am start -W -n com.prayertimesasia.app/.MainActivity --ez demo true --es now "$now" "$@"
-  sleep 14
+  sleep 20
   adb exec-out screencap -p > "$OUT/$name.png"
 }
 D=2026-12-30T
