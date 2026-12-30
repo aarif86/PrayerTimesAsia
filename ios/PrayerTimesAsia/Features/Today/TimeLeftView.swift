@@ -232,7 +232,7 @@ struct NowLineChip: View {
 
     var body: some View {
         HStack(spacing: 7) {
-            Circle().fill(Theme.gold).frame(width: 8, height: 8)
+            Circle().fill(Theme.goldFill).frame(width: 8, height: 8)
             Text(line).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(.vertical, 6).padding(.horizontal, 13)

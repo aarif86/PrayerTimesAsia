@@ -210,7 +210,7 @@
 .steps { width: 100%; }
 .step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .step-icon { width: 22px; flex: none; display: flex; justify-content: center; padding-top: 1px; }
-.num-badge { width: 19px; height: 19px; border-radius: 50%; background: var(--gold); color: rgba(0, 0, 0, 0.82); font-size: 12px; font-weight: 800;
+.num-badge { width: 19px; height: 19px; border-radius: 50%; background: var(--gold-fill, #E2B65A); color: rgba(0, 0, 0, 0.82); font-size: 12px; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center; }
 .map-box { border-radius: 18px; overflow: hidden; background: var(--fill); }
 
@@ -780,7 +780,7 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 .falak .story p { margin: 0; font-size: 15px; }
 .story .story-word { font-size: 13px; color: var(--accent); margin-top: 4px; }
 .story .hadith-line { margin-top: 8px; }
-.authority-card { border-radius: 22px; padding: 18px; text-align: center; background: var(--gold); color: #1a1407; }
+.authority-card { border-radius: 22px; padding: 18px; text-align: center; background: var(--gold-fill, #E2B65A); color: var(--on-gold, #151A45); }
 .authority-card p { margin: 4px 0 0; font-size: 14px; opacity: 0.85; }
 .steps-hero { text-align: center; padding: 4px 0 22px; }
 .steps-n { font-size: 76px; font-weight: 200; letter-spacing: -2px; line-height: 1; margin: 8px 0 4px; }
@@ -1613,7 +1613,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .fast-steps li.done i { background: color-mix(in srgb, var(--gold) 60%, transparent); }
 .fast-steps li.done + li::before, .fast-steps li.on::before { background: color-mix(in srgb, var(--gold) 60%, transparent); }
 .fast-steps li.on { opacity: 1; font-weight: 800; }
-.fast-steps li.on i { background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
+.fast-steps li.on i { background: var(--gold-fill, #E2B65A); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); }
 
 /* The next prayer on the other tabs, in its own row above the page. A calm light chip, no dark fill. */
 .now-line { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px auto 0; max-width: calc(100% - 96px); }
@@ -1623,7 +1623,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .now-pill b { font-weight: 700; }
 /* The chip stays small; an invisible edge makes the tap area at least 44px tall. */
 .now-line .now-pill::after { content: ''; position: absolute; inset: -8px -4px; }
-.now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-fill, #E2B65A); flex: none; }
 .now-tip { margin: 0; font-size: 12px; line-height: 1.35; color: var(--fg2); text-align: center; }
 .now-menu-scrim { position: fixed; inset: 0; z-index: 30; }
 .now-menu { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 31; min-width: 220px; max-width: 280px; padding: 6px;
@@ -1669,7 +1669,7 @@ html[data-large-text] .pname { font-size: 20px; }
 .look-preview-dots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
 .look-preview-dots button { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: none; }
 .look-preview-dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 20%, transparent); }
-.look-preview-dots button[aria-current="true"] i { background: var(--gold); }
+.look-preview-dots button[aria-current="true"] i { background: var(--gold-fill, #E2B65A); }
 
 /* Fun reminders: what it changes, the next alert drawn like a notification, and a real line under each style. */
 .fun-lead { margin: 4px 16px 0; font-size: 15px; line-height: 1.4; color: var(--fg2); }
@@ -1775,7 +1775,7 @@ html[data-large-text] .tick-tip { font-size: 16px; }
 .kg-been { stroke: var(--gold); stroke-width: 3.5; stroke-linecap: round; }
 .kg-togo { stroke: rgba(255, 255, 255, 0.6); stroke-width: 2.2; stroke-dasharray: 5 6; stroke-linecap: round; }
 .kg-dot { fill: #fff; stroke: var(--gold); stroke-width: 2.5; }
-.kg-dot.next { fill: var(--gold); }
+.kg-dot.next { fill: var(--gold-fill, #E2B65A); }
 .kg-city { fill: #fff; font-weight: 700; paint-order: stroke; stroke: rgba(10, 14, 40, 0.6); stroke-width: 3px; }
 .kg-country { fill: rgba(255, 255, 255, 0.45); font-weight: 600; letter-spacing: 0.08em; }
 :root[data-theme="light"] .kg-sea0 { stop-color: #dfe7f7; }

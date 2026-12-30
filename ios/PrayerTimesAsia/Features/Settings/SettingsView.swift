@@ -890,7 +890,7 @@ private struct SurprisesPreview: View {
             HStack(spacing: 8) {
                 ForEach(items.indices, id: \.self) { i in
                     Button { withAnimation { index = i } } label: {
-                        Circle().fill(i == index ? Theme.gold : Color.primary.opacity(0.2)).frame(width: 7, height: 7)
+                        Circle().fill(i == index ? Theme.goldFill : Color.primary.opacity(0.2)).frame(width: 7, height: 7)
                             .frame(width: 22, height: 22)
                     }
                     .buttonStyle(.borderless)

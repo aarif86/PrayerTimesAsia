@@ -145,7 +145,7 @@ private fun SeasonChip(label: String, icon: ImageVector, on: Boolean, tint: Colo
 @Composable
 private fun PreviewTag(t: RamadanWords.In) {
     Text(t(RamadanWordKey.preview), style = Txt.caption2Heavy, color = Color.Black,
-        modifier = Modifier.clip(CircleShape).background(Palette.gold).padding(horizontal = 7.dp, vertical = 2.dp))
+        modifier = Modifier.clip(CircleShape).background(Palette.goldFill).padding(horizontal = 7.dp, vertical = 2.dp))
 }
 
 // MARK: The card on the Prayer screen
@@ -674,7 +674,7 @@ private fun FastSteps(at: Int, names: List<String>, spoken: String) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f).height(2.dp).background(if (i == 0) Color.Transparent else if (i <= at) line else pale))
                     Box(Modifier.size(if (i == at) 18.dp else 14.dp).clip(CircleShape)
-                        .background(if (i == at) Palette.gold else if (i < at) line else pale))
+                        .background(if (i == at) Palette.goldFill else if (i < at) line else pale))
                     Box(Modifier.weight(1f).height(2.dp).background(if (i == names.lastIndex) Color.Transparent else if (i < at) line else pale))
                 }
                 Text(name, style = if (i == at) Txt.footnoteSemibold else Txt.footnote, color = Palette.primary, modifier = Modifier.padding(top = 4.dp))
