@@ -44,7 +44,7 @@ class OfficialTest {
         assertEquals("WLY01", Official.nearestJakimZone(Coordinates(3.1478, 101.6953))) // KLCC area
         assertEquals("JHR02", Official.nearestJakimZone(Coordinates(1.4927, 103.7414))) // Johor Bahru
         assertEquals("PNG01", Official.nearestJakimZone(Coordinates(5.4141, 100.3288))) // George Town
-        assertEquals("SWK08", Official.nearestJakimZone(Coordinates(1.5535, 110.3593))) // Kuching
+        assertEquals("SWM12", Official.nearestJakimZone(Coordinates(1.5535, 110.3593))) // Kuching
         assertEquals("SBH07", Official.nearestJakimZone(Coordinates(5.9804, 116.0735))) // Kota Kinabalu
     }
 
@@ -65,6 +65,32 @@ class OfficialTest {
         assertEquals("SGR06", zone(3.7667, 100.9833, 2027, "SGR02"))
         assertEquals("SGR02", zone(3.0733, 101.5185, 2027, "SGR02-2027"))
         assertEquals("SGR01", zone(3.0733, 101.5185, 2026, "SGR02-2027"))
+    }
+
+    /** Sarawak has twelve mufti zones from 1 January 2027 (our codes SWM01 to SWM12); e-Solat still lists the old nine. */
+    @Test fun sarawakZonesByYear() {
+        fun zone(lat: Double, lng: Double, year: Int, pin: String? = null): String? {
+            val p = Place(name = "T", countryCode = "MY", countryName = "Malaysia", timeZoneId = "Asia/Kuala_Lumpur", coordinates = Coordinates(lat, lng))
+            return (Official.source(p, CalculationMethod.JAKIM, pin, year) as? OfficialSource.Jakim)?.zone
+        }
+        assertEquals("SWK02", zone(3.7339, 115.4789, 2026)) // Bario
+        assertEquals("SWM01", zone(3.7339, 115.4789, 2027))
+        assertEquals("SWK03", zone(2.6833, 113.7667, 2026)) // Belaga
+        assertEquals("SWM04", zone(2.6833, 113.7667, 2027))
+        assertEquals("SWM05", zone(4.3995, 113.9914, 2027)) // Miri
+        assertEquals("SWM07", zone(2.0167, 112.9333, 2027)) // Kapit
+        assertEquals("SWM12", zone(1.5535, 110.3593, 2027)) // Kuching
+        assertEquals("SWK08", zone(1.5535, 110.3593, 2026))
+        // An old pin keeps its meaning: the mufti zone of that zone nearest to you.
+        assertEquals("SWM08", zone(2.2873, 111.8305, 2027, "SWK04")) // Sibu, not Kapit
+        assertEquals("SWM07", zone(2.0167, 112.9333, 2027, "SWK04"))
+        assertEquals("SWM11", zone(1.5535, 110.3593, 2027, "SWM11"))
+        assertEquals("SWK07", zone(1.5535, 110.3593, 2026, "SWM11"))
+        val s = OfficialSource.Jakim("SWM05")
+        assertEquals("Mufti Sarawak", s.authority)
+        assertEquals("Jabatan Mufti Sarawak · Zon 5", s.label)
+        assertEquals("https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/my-swm05.json", Official.muftiFeed("SWM05"))
+        assertNull(s.calendarFeed)
     }
 
     @Test fun townsFollowESolatsOwnList() {

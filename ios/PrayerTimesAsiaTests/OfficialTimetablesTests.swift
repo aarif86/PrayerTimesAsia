@@ -38,7 +38,7 @@ final class OfficialTimetablesTests: XCTestCase {
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 3.1478, longitude: 101.6953)), "WLY01") // KLCC area
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 1.4927, longitude: 103.7414)), "JHR02") // Johor Bahru
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 5.4141, longitude: 100.3288)), "PNG01") // George Town
-        XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 1.5535, longitude: 110.3593)), "SWK08") // Kuching
+        XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 1.5535, longitude: 110.3593)), "SWM12") // Kuching
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 5.9804, longitude: 116.0735)), "SBH07") // Kota Kinabalu
     }
 
@@ -58,6 +58,33 @@ final class OfficialTimetablesTests: XCTestCase {
         XCTAssertEqual(zone(3.7667, 100.9833, 2027, pin: "SGR02"), .jakim(zone: "SGR06"))
         XCTAssertEqual(zone(3.0733, 101.5185, 2027, pin: "SGR02-2027"), .jakim(zone: "SGR02"))
         XCTAssertEqual(OfficialTimetables.nearestJakimZone(to: Coordinates(latitude: 4.5975, longitude: 101.0901)), "PRK02") // Ipoh
+    }
+
+    /// Sarawak has twelve mufti zones from 1 January 2027 (our codes SWM01 to SWM12); e-Solat still lists the old nine.
+    func testSarawakZonesByYear() {
+        func zone(_ lat: Double, _ lng: Double, _ year: Int, pin: String? = nil) -> OfficialTimetables.Source? {
+            let p = Place(name: "T", countryCode: "MY", countryName: "Malaysia", timeZoneID: "Asia/Kuala_Lumpur",
+                          coordinates: Coordinates(latitude: lat, longitude: lng))
+            return OfficialTimetables.source(for: p, method: .jakim, zoneOverride: pin, year: year)
+        }
+        XCTAssertEqual(zone(3.7339, 115.4789, 2026), .jakim(zone: "SWK02")) // Bario
+        XCTAssertEqual(zone(3.7339, 115.4789, 2027), .jakim(zone: "SWM01"))
+        XCTAssertEqual(zone(2.6833, 113.7667, 2026), .jakim(zone: "SWK03")) // Belaga
+        XCTAssertEqual(zone(2.6833, 113.7667, 2027), .jakim(zone: "SWM04"))
+        XCTAssertEqual(zone(4.3995, 113.9914, 2027), .jakim(zone: "SWM05")) // Miri
+        XCTAssertEqual(zone(2.0167, 112.9333, 2027), .jakim(zone: "SWM07")) // Kapit
+        XCTAssertEqual(zone(1.5535, 110.3593, 2027), .jakim(zone: "SWM12")) // Kuching
+        XCTAssertEqual(zone(1.5535, 110.3593, 2026), .jakim(zone: "SWK08"))
+        // An old pin keeps its meaning: the mufti zone of that zone nearest to you.
+        XCTAssertEqual(zone(2.2873, 111.8305, 2027, pin: "SWK04"), .jakim(zone: "SWM08")) // Sibu, not Kapit
+        XCTAssertEqual(zone(2.0167, 112.9333, 2027, pin: "SWK04"), .jakim(zone: "SWM07"))
+        XCTAssertEqual(zone(1.5535, 110.3593, 2027, pin: "SWM11"), .jakim(zone: "SWM11"))
+        XCTAssertEqual(zone(1.5535, 110.3593, 2026, pin: "SWM11"), .jakim(zone: "SWK07"))
+        let s = OfficialTimetables.Source.jakim(zone: "SWM05")
+        XCTAssertEqual(s.authority, "Mufti Sarawak")
+        XCTAssertEqual(s.label, "Jabatan Mufti Sarawak · Zon 5")
+        XCTAssertEqual(OfficialTimetables.muftiFeed(zone: "SWM05").absoluteString, "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/my-swm05.json")
+        XCTAssertNil(s.calendarFeed)
     }
 
     func testSourceOnlyForTheAuthoritysOwnMethod() {

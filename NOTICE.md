@@ -36,6 +36,12 @@ workflow from [ruqqq/prayertimes-database](https://github.com/ruqqq/prayertimes-
 which is under the GNU GPL 3.0, and published on the `feeds` branch with that source named.
 A year it doesn't have yet is read from [ragibkl/simplesolat-data](https://github.com/ragibkl/simplesolat-data) (MIT).
 
+Sarawak's twelve prayer time zones (Jabatan Mufti Negeri Sarawak, from 1 January 2027) are copied into
+[`data/sarawak/`](data/sarawak/) from [ragibkl/simplesolat-data](https://github.com/ragibkl/simplesolat-data) (MIT licence,
+by Ragib of simplesolat, who told us about the change and said anyone may use his data and his API at api.simplesolat.com
+with no credit needed). The weekly feeds workflow publishes them on the `feeds` branch with the mufti named as the authority.
+The apps read our own copy and never call his API. Thank you, Ragib.
+
 JAKIM's zones by town were checked against [ragibkl/simplesolat-data](https://github.com/ragibkl/simplesolat-data)
 (MIT licence, district map from OpenStreetMap contributors under the ODbL), by the maker of simplesolat, who also
 told us about JAKIM's Selangor zones for 2027.

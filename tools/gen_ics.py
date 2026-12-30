@@ -160,7 +160,10 @@ def main():
     except Exception as e:  # noqa: BLE001
         failures.append(f'sg-muis: {e}')
 
-    zones = sorted({p[0] for p in json.load(open(os.path.join(HERE, 'jakim_reference_points.json')))})
+    # Sarawak's twelve mufti zones (SWM) are not on e-Solat: tools/publish_sarawak.py publishes them. The
+    # old nine (SWK) stay here, for calendars already subscribed and for the apps' fallback.
+    zones = sorted({p[0] for p in json.load(open(os.path.join(HERE, 'jakim_reference_points.json'))) if not p[0].startswith('SWM')}
+                   | {f'SWK0{i}' for i in range(1, 10)})
     for zone in zones:
         try:
             write(f'my-{zone.lower()}', f'Prayer times · Malaysia {zone} (JAKIM)', f'JAKIM e-Solat zone {zone}', jakim_days(zone), 8)

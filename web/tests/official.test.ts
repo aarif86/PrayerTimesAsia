@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { compute } from '../src/core/engine'
 import { METHODS } from '../src/core/methods'
 import {
-  jakimDate, looksLikePrayerSpace, matchKemenagCity, jakimPin, jakimPinZone, nearestJakimZone, officialSourceFor,
+  isMuftiZone, jakimDate, jakimZoneInYear, looksLikePrayerSpace, muftiFeed, sourceAuthority, sourceLabel, matchKemenagCity, jakimPin, jakimPinZone, nearestJakimZone, officialSourceFor,
   parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
 } from '../src/core/official'
 import type { Place } from '../src/core/place'
@@ -73,7 +73,7 @@ describe('Official timetables', () => {
     expect(nearestJakimZone({ latitude: 3.1478, longitude: 101.6953 })).toBe('WLY01')
     expect(nearestJakimZone({ latitude: 1.4927, longitude: 103.7414 })).toBe('JHR02')
     expect(nearestJakimZone({ latitude: 5.4141, longitude: 100.3288 })).toBe('PNG01')
-    expect(nearestJakimZone({ latitude: 1.5535, longitude: 110.3593 })).toBe('SWK08')
+    expect(nearestJakimZone({ latitude: 1.5535, longitude: 110.3593 })).toBe('SWM12')
     expect(nearestJakimZone({ latitude: 5.9804, longitude: 116.0735 })).toBe('SBH07')
   })
 
@@ -210,6 +210,54 @@ describe('Selangor from 1 January 2027 (nine districts, three codes reused)', ()
     expect(zone(shahAlam, 2026, 'SGR02-2027')).toBe('SGR01') // Gombak was in the old SGR01
     expect(zone(shahAlam, 2027, 'SGR02-2027')).toBe('SGR02')
     expect(zone(shahAlam, 2026, 'SGR08')).toBe('SGR03')
+  })
+})
+
+describe('Sarawak from 1 January 2027 (twelve mufti zones, SWM01 to SWM12)', () => {
+  const my = (latitude: number, longitude: number): Place => ({
+    id: 't', name: 'T', countryCode: 'MY', countryName: 'Malaysia', timeZoneID: 'Asia/Kuala_Lumpur', coordinates: { latitude, longitude },
+  })
+  const zone = (p: Place, year: number, pin: string | null = null) => {
+    const s = officialSourceFor(p, METHODS.jakim, pin, year)
+    return s?.kind === 'jakim' ? s.zone : null
+  }
+  // place, e-Solat zone until 31 Dec 2026, mufti zone from 1 Jan 2027
+  const towns: [string, number, number, string, string][] = [
+    ['Bario', 3.7339, 115.4789, 'SWK02', 'SWM01'], ['Merapok', 4.93, 115.572, 'SWK01', 'SWM02'], ['Limbang', 4.7541, 115.0, 'SWK01', 'SWM03'],
+    ['Belaga', 2.6837, 113.7737, 'SWK03', 'SWM04'], ['Miri', 4.3995, 113.9914, 'SWK02', 'SWM05'], ['Bintulu', 3.1739, 113.0419, 'SWK03', 'SWM06'],
+    ['Kapit', 2.0167, 112.9333, 'SWK04', 'SWM07'], ['Sibu', 2.2873, 111.8305, 'SWK04', 'SWM08'], ['Sarikei', 2.1269, 111.5185, 'SWK05', 'SWM09'],
+    ['Sri Aman', 1.2376, 111.4621, 'SWK06', 'SWM10'], ['Serian', 1.1678, 110.5667, 'SWK07', 'SWM11'], ['Kuching', 1.5535, 110.3593, 'SWK08', 'SWM12'],
+    ['Kuala Lumpur', 3.139, 101.6869, 'WLY01', 'WLY01'],
+  ]
+  it('asks e-Solat for the old zone in 2026 and the mufti zone in 2027', () => {
+    for (const [name, lat, lng, before, after] of towns) {
+      expect(zone(my(lat, lng), 2026), `${name} 2026`).toBe(before)
+      expect(zone(my(lat, lng), 2027), `${name} 2027`).toBe(after)
+    }
+  })
+  it('keeps what an old pin meant: the mufti zone of that zone nearest to you', () => {
+    expect(zone(my(2.2873, 111.8305), 2027, 'SWK04')).toBe('SWM08') // Sibu, not Kapit
+    expect(zone(my(2.0167, 112.9333), 2027, 'SWK04')).toBe('SWM07') // Kapit
+    expect(zone(my(1.5535, 110.3593), 2027, 'SWK08')).toBe('SWM12')
+    expect(zone(my(1.5535, 110.3593), 2027, 'SWM11')).toBe('SWM11') // a pick from the new list
+    expect(zone(my(1.5535, 110.3593), 2026, 'SWM11')).toBe('SWK07')
+  })
+  it('names the mufti, and reads its zones from our own feed', () => {
+    const s = { kind: 'jakim' as const, zone: 'SWM05' }
+    expect(isMuftiZone('SWM05')).toBe(true)
+    expect(isMuftiZone('SWK05')).toBe(false)
+    expect(sourceAuthority(s)).toBe('Mufti Sarawak')
+    expect(sourceLabel(s)).toBe('Jabatan Mufti Sarawak · Zon 5')
+    expect(muftiFeed('SWM05')).toBe('https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/my-swm05.json')
+    expect(jakimZoneInYear('SWM05', 2026)).toBe('SWK02')
+  })
+  it('has the same data the feed publishes (12 zones, whole 2027, in order)', () => {
+    const doc = JSON.parse(readFileSync(new URL('../../data/sarawak/2027.json', import.meta.url), 'utf8')) as { zones: Record<string, Record<string, string[]>> }
+    expect(Object.keys(doc.zones)).toHaveLength(12)
+    for (const [z, days] of Object.entries(doc.zones)) {
+      expect(Object.keys(days), z).toHaveLength(365)
+      for (const [d, row] of Object.entries(days)) expect([...row].sort(), `${z} ${d}`).toEqual(row)
+    }
   })
 })
 
