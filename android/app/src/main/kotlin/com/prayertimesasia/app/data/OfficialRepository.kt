@@ -81,7 +81,11 @@ class OfficialRepository(context: Context) {
                     if (fromDataset != null && fromDataset.size > 25) fromDataset
                     else Official.parseLondon(Http.get(Official.MUIS_FEED)).filterKeys { it.startsWith("$year-") }
                 }
-                is OfficialSource.Jakim -> {
+                is OfficialSource.Jakim -> if (Official.isMuftiZone(source.zone)) {
+                    // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not used
+                    // as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
+                    Official.parseLondon(Http.get(Official.muftiFeed(source.zone))).filterKeys { it.startsWith("$year-") }
+                } else {
                     val thisYear = Official.parseJakim(Http.get(Official.jakimUrl(source.zone)), year)
                     if (thisYear.size > 25) thisYear
                     else Official.parseJakim(Http.postForm(Official.jakimRangeUrl(source.zone),

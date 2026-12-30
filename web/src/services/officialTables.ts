@@ -1,5 +1,5 @@
 import {
-  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, LONDON_FEED, MUIS_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
+  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, isMuftiZone, muftiFeed, LONDON_FEED, MUIS_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
   type OfficialSource, type Table,
 } from '../core/official'
 import type { Prayer } from '../core/prayer'
@@ -120,7 +120,20 @@ export async function ensureTable(source: OfficialSource, year: number, tz: stri
         }
       }
     }
-    if (source.kind === 'jakim') {
+    if (source.kind === 'jakim' && isMuftiZone(source.zone)) {
+      // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not used
+      // as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
+      const r = await fetchOK(muftiFeed(source.zone), 20000)
+      if (r) {
+        let got = false
+        try {
+          for (const [y, table] of splitByYear(parseLondon(await r.json()))) {
+            if (Object.keys(table).length > 25 && !tableFor(source, y)) { store(source, y, table, 'feed'); if (y === year) got = true }
+          }
+        } catch { /* try again later */ }
+        if (got) return true
+      }
+    } else if (source.kind === 'jakim') {
       const r = await fetchOK(`https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=${source.zone}`, 15000)
       if (r) {
         try {

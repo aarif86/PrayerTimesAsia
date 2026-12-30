@@ -26,7 +26,7 @@ final class OfficialTimetables {
         var label: String {
             switch self {
             case .muis: "MUIS official timetable"
-            case .jakim(let zone): "JAKIM e-Solat · zone \(zone)"
+            case .jakim(let zone): OfficialTimetables.isMuftiZone(zone) ? "Jabatan Mufti Sarawak · Zon \(Int(zone.dropFirst(3)) ?? 0)" : "JAKIM e-Solat · zone \(zone)"
             case .kemenag(let regency): "Kemenag · \(regency)"
             case .london: "London Unified Prayer Timetable"
             case .brunei(let zone): "Ministry of Religious Affairs, Brunei · zone \(zone)"
@@ -38,7 +38,7 @@ final class OfficialTimetables {
         var authority: String {
             switch self {
             case .muis: "MUIS"
-            case .jakim: "JAKIM"
+            case .jakim(let zone): OfficialTimetables.isMuftiZone(zone) ? "Mufti Sarawak" : "JAKIM"
             case .kemenag: "Kemenag"
             case .london: "London Unified"
             case .brunei: "KHEU"
@@ -69,7 +69,9 @@ final class OfficialTimetables {
             case .muis:
                 Page(url: URL(string: "https://www.muis.gov.sg/resources/islamic-calendar/")!, name: "MUIS", site: "muis.gov.sg")
             case .jakim(let zone):
-                Page(url: URL(string: "https://www.e-solat.gov.my/index.php?siteId=24&pageId=24")!, name: "JAKIM e-Solat", site: "e-solat.gov.my", zone: zone)
+                OfficialTimetables.isMuftiZone(zone)
+                    ? Page(url: URL(string: "https://muftinegeri.sarawak.gov.my/web/home/index/")!, name: "Jabatan Mufti Sarawak", site: "muftinegeri.sarawak.gov.my", zone: "Zon \(Int(zone.dropFirst(3)) ?? 0)")
+                    : Page(url: URL(string: "https://www.e-solat.gov.my/index.php?siteId=24&pageId=24")!, name: "JAKIM e-Solat", site: "e-solat.gov.my", zone: zone)
             case .kemenag(let regency):
                 Page(url: URL(string: "https://bimasislam.kemenag.go.id/")!, name: "Bimas Islam", site: "bimasislam.kemenag.go.id", area: regency)
             case .london:
@@ -87,7 +89,9 @@ final class OfficialTimetables {
             let name: String
             switch self {
             case .muis: name = "sg-muis"
-            case .jakim(let zone): name = "my-\(zone.lowercased())"
+            case .jakim(let zone):
+                if OfficialTimetables.isMuftiZone(zone) { return nil }
+                name = "my-\(zone.lowercased())"
             case .kemenag, .london, .brunei, .fianz: return nil
             }
             return URL(string: "webcal://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/\(name).ics")
@@ -223,6 +227,22 @@ final class OfficialTimetables {
         nearestJakimZoneAndDistance(to: c)?.0 ?? "WLY01"
     }
 
+    /// Sarawak's twelve zones from 1 January 2027 (Jabatan Mufti Sarawak, Zon 1 to Zon 12), as our codes
+    /// SWM01 to SWM12. e-Solat still lists the old nine, so these come from the app's own published copy
+    /// (tools/publish_sarawak.py), in the same format as gb-london.json. See docs/sarawak-2027.md.
+    nonisolated static func isMuftiZone(_ zone: String) -> Bool {
+        zone.count == 5 && zone.hasPrefix("SWM") && zone.dropFirst(3).allSatisfy(\.isNumber)
+    }
+    static func muftiFeed(zone: String) -> URL {
+        URL(string: "https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/my-\(zone.lowercased()).json")!
+    }
+
+    /// The mufti zones, and the e-Solat zone each was in until 31 Dec 2026 (Zon 1 is Bario and Ba'kelalan, Zon 2 Merapok).
+    private static let sarawakBefore2027: [String: String] = [
+        "SWM01": "SWK02", "SWM02": "SWK01", "SWM03": "SWK01", "SWM04": "SWK03", "SWM05": "SWK02", "SWM06": "SWK03",
+        "SWM07": "SWK04", "SWM08": "SWK04", "SWM09": "SWK05", "SWM10": "SWK06", "SWM11": "SWK07", "SWM12": "SWK08",
+    ]
+
     /// Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
     /// JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
     private static let selangorBefore2027: [String: String] = [
@@ -233,7 +253,7 @@ final class OfficialTimetables {
 
     /// The code e-Solat uses in `year` for one of the app's zones (JakimZones uses the 2027 codes).
     static func jakimZone(_ zone: String, in year: Int) -> String {
-        year < 2027 ? selangorBefore2027[zone] ?? zone : zone
+        year < 2027 ? selangorBefore2027[zone] ?? sarawakBefore2027[zone] ?? zone : zone
     }
 
     /// What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then
@@ -243,10 +263,15 @@ final class OfficialTimetables {
     }
 
     /// The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old,
-    /// larger zones: the nearest of its districts.
+    /// larger zones: the nearest of its districts. A plain SWK01 to SWK09 is an old Sarawak
+    /// zone: the nearest mufti zone that was in it.
     static func jakimPinZone(_ pin: String, near c: Coordinates) -> String {
         if reusedZones.contains(pin) {
             return nearestJakimZoneAndDistance(to: c, only: { selangorBefore2027[$0] == pin })?.0 ?? pin
+        }
+        if pin == "SWK09" { return "SWM02" } // Kampung Patarikan
+        if pin.count == 5, pin.hasPrefix("SWK0"), pin.last.map({ $0 != "0" && $0.isNumber }) == true {
+            return nearestJakimZoneAndDistance(to: c, only: { sarawakBefore2027[$0] == pin })?.0 ?? pin
         }
         return pin.hasSuffix("-2027") ? String(pin.dropLast(5)) : pin
     }
@@ -305,6 +330,10 @@ final class OfficialTimetables {
                 } else {
                     table = try Self.parseLondon(try await Self.get(Self.muisFeed)).filter { $0.key.hasPrefix("\(year)-") }
                 }
+            case .jakim(let zone) where Self.isMuftiZone(zone):
+                // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not
+                // used as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
+                table = try Self.parseLondon(try await Self.get(Self.muftiFeed(zone: zone))).filter { $0.key.hasPrefix("\(year)-") }
             case .jakim(let zone):
                 table = try await Self.fetchJAKIM(zone: zone, year: year)
             case .kemenag(let regency):

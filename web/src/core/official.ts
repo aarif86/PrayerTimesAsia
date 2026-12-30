@@ -28,7 +28,7 @@ export type Table = Record<string, Partial<Record<Prayer, string>>>
 export function sourceLabel(s: OfficialSource): string {
   switch (s.kind) {
     case 'muis': return 'MUIS official timetable'
-    case 'jakim': return `JAKIM e-Solat · zone ${s.zone}`
+    case 'jakim': return isMuftiZone(s.zone) ? `Jabatan Mufti Sarawak · Zon ${Number(s.zone.slice(3))}` : `JAKIM e-Solat · zone ${s.zone}`
     case 'kemenag': return `Kemenag · ${s.regency}`
     case 'london': return 'London Unified Prayer Timetable'
     case 'brunei': return `Ministry of Religious Affairs, Brunei · zone ${s.zone}`
@@ -37,7 +37,7 @@ export function sourceLabel(s: OfficialSource): string {
 }
 
 export function sourceAuthority(s: OfficialSource): string {
-  return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? 'JAKIM' : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : s.kind === 'fianz' ? 'FIANZ' : 'Kemenag'
+  return s.kind === 'muis' ? 'MUIS' : s.kind === 'jakim' ? (isMuftiZone(s.zone) ? 'Mufti Sarawak' : 'JAKIM') : s.kind === 'london' ? 'London Unified' : s.kind === 'brunei' ? 'KHEU' : s.kind === 'fianz' ? 'FIANZ' : 'Kemenag'
 }
 
 /** The authority's own public timetable page, checked by hand Dec 2026.
@@ -48,7 +48,10 @@ export interface OfficialPage { url: string; name: string; site: string; zone?: 
 export function officialPage(s: OfficialSource): OfficialPage {
   switch (s.kind) {
     case 'muis': return { url: 'https://www.muis.gov.sg/resources/islamic-calendar/', name: 'MUIS', site: 'muis.gov.sg' }
-    case 'jakim': return { url: 'https://www.e-solat.gov.my/index.php?siteId=24&pageId=24', name: 'JAKIM e-Solat', site: 'e-solat.gov.my', zone: s.zone }
+    case 'jakim':
+      return isMuftiZone(s.zone)
+        ? { url: 'https://muftinegeri.sarawak.gov.my/web/home/index/', name: 'Jabatan Mufti Sarawak', site: 'muftinegeri.sarawak.gov.my', zone: `Zon ${Number(s.zone.slice(3))}` }
+        : { url: 'https://www.e-solat.gov.my/index.php?siteId=24&pageId=24', name: 'JAKIM e-Solat', site: 'e-solat.gov.my', zone: s.zone }
     case 'kemenag': return { url: 'https://bimasislam.kemenag.go.id/', name: 'Bimas Islam', site: 'bimasislam.kemenag.go.id', area: s.regency }
     case 'london': return { url: 'https://www.londonprayertimes.com/', name: 'London Prayer Times', site: 'londonprayertimes.com' }
     case 'brunei': return { url: 'https://www.mufti.gov.bn/', name: 'Brunei State Mufti', site: 'mufti.gov.bn' }
@@ -85,11 +88,19 @@ export function authorityPage(countryCode: string | null | undefined): Authority
 
 export const FEEDS_BASE = 'https://raw.githubusercontent.com/aarif86/PrayerTimesAsia/feeds/'
 
+/**
+ * Sarawak's twelve zones from 1 January 2027 (Jabatan Mufti Sarawak, Zon 1 to Zon 12), as our codes
+ * SWM01 to SWM12. e-Solat still lists the old nine, so these come from the app's own published copy
+ * (tools/publish_sarawak.py), in the same format as gb-london.json. See docs/sarawak-2027.md.
+ */
+export const isMuftiZone = (zone: string): boolean => /^SWM\d{2}$/.test(zone)
+export const muftiFeed = (zone: string): string => `${FEEDS_BASE}my-${zone.toLowerCase()}.json`
+
 /** The app's own .ics feed for this source, built from the official table. */
 export function feedName(s: OfficialSource): string | null {
   switch (s.kind) {
     case 'muis': return 'sg-muis'
-    case 'jakim': return `my-${s.zone.toLowerCase()}`
+    case 'jakim': return isMuftiZone(s.zone) ? null : `my-${s.zone.toLowerCase()}`
     case 'kemenag': return null
     case 'london': return null
     case 'brunei': return null
@@ -206,9 +217,15 @@ const SELANGOR_BEFORE_2027: Record<string, string> = {
   SGR06: 'SGR02', SGR07: 'SGR02', SGR08: 'SGR03', SGR09: 'SGR03',
 }
 
+/** Sarawak's twelve mufti zones, and the e-Solat zone each was in until 31 Dec 2026 (Zon 1 is Bario and Ba'kelalan, Zon 2 Merapok). */
+const SARAWAK_BEFORE_2027: Record<string, string> = {
+  SWM01: 'SWK02', SWM02: 'SWK01', SWM03: 'SWK01', SWM04: 'SWK03', SWM05: 'SWK02', SWM06: 'SWK03',
+  SWM07: 'SWK04', SWM08: 'SWK04', SWM09: 'SWK05', SWM10: 'SWK06', SWM11: 'SWK07', SWM12: 'SWK08',
+}
+
 /** The code e-Solat uses in `year` for one of the app's zones (JakimZones uses the 2027 codes). */
 export function jakimZoneInYear(zone: string, year: number): string {
-  return year < 2027 ? SELANGOR_BEFORE_2027[zone] ?? zone : zone
+  return year < 2027 ? SELANGOR_BEFORE_2027[zone] ?? SARAWAK_BEFORE_2027[zone] ?? zone : zone
 }
 
 /** What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then is never read as the new district. */
@@ -216,9 +233,11 @@ export function jakimPin(zone: string): string {
   return /^SGR0[1-3]$/.test(zone) ? `${zone}-2027` : zone
 }
 
-/** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. */
+/** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. A plain SWK01 to SWK09 is an old Sarawak zone: the nearest mufti zone that was in it. */
 export function jakimPinZone(pin: string, c: Coordinates): string {
   if (/^SGR0[1-3]$/.test(pin)) return nearestJakimZoneAndDistance(c, (z) => SELANGOR_BEFORE_2027[z] === pin)?.zone ?? pin
+  if (pin === 'SWK09') return 'SWM02' // Kampung Patarikan
+  if (/^SWK0[1-9]$/.test(pin)) return nearestJakimZoneAndDistance(c, (z) => SARAWAK_BEFORE_2027[z] === pin)?.zone ?? pin
   return pin.replace(/-2027$/, '')
 }
 
