@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
@@ -149,7 +150,8 @@ internal class PagerIndicatorState(private val pager: PagerState) : PositionIndi
     override fun visibility(scrollableContainerSizePx: Float): PositionIndicatorVisibility = when {
         pager.pageCount <= 1 -> PositionIndicatorVisibility.Hide
         pager.isScrollInProgress -> PositionIndicatorVisibility.Show
-        else -> PositionIndicatorVisibility.AutoHide
+        // At rest a page shows only its own scroll bar, never two side by side.
+        else -> PositionIndicatorVisibility.Hide
     }
 
     companion object {
@@ -207,7 +209,7 @@ private fun RingPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long) {
             "simple" -> LeftColumn(look) {
                 Text(if (lead.inWindow) lead.name else s.labelNext, look.fg2, 16.sp, weight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1)
                 Text(if (lead.inWindow) lead.count else lead.nextName, look.accent, 40.sp, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1)
-                Text(if (lead.inWindow) lead.label else lead.count, look.fg, 34.sp, weight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 1)
+                Text(if (lead.inWindow) lead.label else lead.count, look.fg, if (lead.inWindow) 24.sp else 34.sp, weight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 2)
             }
             else -> {
                 val gold = s.style == "gold"
@@ -261,10 +263,14 @@ private fun LeftColumn(look: Look, content: @Composable () -> Unit) {
 private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onChangePlace: () -> Unit) {
     val rows = Lead.today(s, nowSec)
     val scroll = rememberScrollState()
+    // A small watch (192dp) has less room at the sides, so the name and the time stay on one line.
+    val side = if (LocalConfiguration.current.screenWidthDp < 210) 20.dp else 34.dp
     Box(Modifier.fillMaxSize().background(WatchBlack), contentAlignment = Alignment.Center) {
-        // Fits one screen at the usual text size; with larger text set on the watch it scrolls.
+        // Fits one screen at the usual text size; on a small watch or with larger text it scrolls.
+        // It takes the finger only when there is something to scroll, so a quick flick still turns the page.
         Column(
-            Modifier.verticalScroll(scroll).padding(horizontal = 34.dp, vertical = 14.dp),
+            Modifier.verticalScroll(scroll, enabled = scroll.maxValue in 1 until Int.MAX_VALUE)
+                .padding(horizontal = side, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             rows.forEach { e ->
@@ -273,14 +279,13 @@ private fun ListPage(s: WatchSnapshot, lead: Lead, look: Look, nowSec: Long, onC
                     Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (isLead) look.rowHighlight else Color.Transparent)
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
                         .semantics(mergeDescendants = true) { contentDescription = "${e.name} ${e.time}" },
-                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     val col = if (isLead) look.accent else look.fg
                     val w = if (isLead) FontWeight.Bold else FontWeight.Normal
-                    Text(e.name, col, 15.sp, weight = w)
-                    Text(e.time, col, 15.sp, weight = w)
+                    Text(e.name, col, 15.sp, Modifier.weight(1f), weight = w, maxLines = 1)
+                    Text(e.time, col, 15.sp, Modifier.padding(start = 6.dp), weight = w, maxLines = 1)
                 }
             }
             if (s.fromWatch) {

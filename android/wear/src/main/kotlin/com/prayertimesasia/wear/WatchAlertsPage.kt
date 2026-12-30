@@ -63,7 +63,7 @@ fun WatchAlertsPage(look: Look) {
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = 26.dp, vertical = 40.dp),
+            Modifier.fillMaxWidth().verticalScroll(scroll, enabled = scroll.maxValue in 1 until Int.MAX_VALUE).padding(horizontal = 26.dp, vertical = 40.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

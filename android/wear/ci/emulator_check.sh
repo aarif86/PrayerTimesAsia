@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs inside the Wear OS emulator. Puts the debug watch app on it, feeds it a pretend phone copy
-# for each of the five looks, flips through every page, takes pictures and fails on any crash,
-# on any page that is not on a black background, and when a swipe does not show the scroll bar.
+# for each of the five looks, flips through every page, takes pictures and fails on any crash
+# and on any page that is not on a black background. A picture is taken during each swipe, to
+# see the scroll bar by eye.
 # Then once more with the watch's text set large, to see nothing is cut off.
 set -u
 OUT="${1:-wear-shots}"; mkdir -p "$OUT"
@@ -95,9 +96,9 @@ if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in" ; then echo "CRASH on the se
 # Once more with the watch's text set large (Settings > Accessibility > Font size), pictures to look at.
 adb shell settings put system font_scale 1.3
 if put_look centre && open_app bigtext; then
-  for page in 1 2 3 4 5; do
-    adb exec-out screencap -p > "$OUT/bigtext-page$page.png"
-    if [ $page = 2 ] || [ $page = 4 ]; then for i in 1 2 3; do up; sleep 1; done; fi
+  # With large text some pages scroll before they turn, so just keep swiping and taking pictures.
+  for shot in 1 2 3 4 5 6 7 8 9 10; do
+    adb exec-out screencap -p > "$OUT/bigtext-shot$shot.png"
     up; sleep 2
   done
   if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in" ; then echo "CRASH with large text"; fail=1; fi

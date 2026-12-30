@@ -133,7 +133,7 @@ fun QiblaPage(s: WatchSnapshot, look: Look) {
             }
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(line, if (s.style == "simple") look.accent else look.fg, if (s.style == "simple") 22.sp else 15.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(line, if (s.style == "simple") look.accent else look.fg, if (s.style == "simple") 18.sp else 15.sp, weight = FontWeight.Bold, textAlign = TextAlign.Center)
             Text(sub, look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 1)
         }
         if (s.style == "sunpath" || s.style == "simple") {
@@ -181,8 +181,9 @@ private fun DrawScope.bandsDial(heading: Float, rel: Float, aligned: Boolean, gr
 }
 
 private fun DrawScope.simpleDial(look: Look, heading: Float, rel: Float, aligned: Boolean, green: Color) {
-    val r = size.minDimension * 0.27f
-    val cy = Offset(center.x, center.y - size.minDimension * 0.04f)
+    // Small enough to sit clear of the word Qibla above it and the turn words under it.
+    val r = size.minDimension * 0.21f
+    val cy = Offset(center.x, center.y - size.minDimension * 0.06f)
     drawCircle(if (aligned) green else c(0xB8B5DB), r, cy, style = Stroke(2.dp.toPx()))
     // N sits on the circle where north is, so the dial still tells you which way is which.
     val nRad = Math.toRadians((-heading).toDouble())
