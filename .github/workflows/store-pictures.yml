@@ -1,0 +1,46 @@
+name: Store page pictures
+
+# By hand only. Changes the pictures on a store page, never the app itself.
+#   google          put design/store/play/en/phone-*.png on the English Google Play page
+#   windows-status  only look at the Microsoft Store page
+#   windows         put design/store/windows/en/windows-*.png on the English Microsoft Store page
+# iPhone and Mac pictures go up with the next app version (App Store listing, App Store Connect Mac page).
+
+on:
+  workflow_dispatch:
+    inputs:
+      where:
+        description: Which store
+        type: choice
+        options: [google, windows-status, windows]
+        default: windows-status
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-pictures-${{ inputs.where }}
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    environment: release-approval   # waits for the owner's tap in GitHub before any key is used
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth requests
+      - name: Google Play
+        if: inputs.where == 'google'
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: python3 tools/play_phone_listing.py
+      - name: Microsoft Store
+        if: startsWith(inputs.where, 'windows')
+        env:
+          MODE: ${{ inputs.where == 'windows' && 'send' || 'status' }}
+          AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+          AZURE_AD_APPLICATION_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+        run: python3 tools/windows_listing.py
