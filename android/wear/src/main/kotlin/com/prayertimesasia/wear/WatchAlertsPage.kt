@@ -95,9 +95,9 @@ fun WatchAlertsPage(look: Look) {
                     Text(state, if (on) WatchBlack else look.fg2, 12.sp, weight = FontWeight.Bold, maxLines = 1)
                 }
             }
-            Text(stringResource(R.string.watch_alerts_note), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 6)
+            Text(stringResource(R.string.watch_alerts_note), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 14)
             if (on && !canNotify) {
-                Text(stringResource(R.string.watch_alerts_no_notify), look.accent, 12.sp, textAlign = TextAlign.Center, maxLines = 4)
+                Text(stringResource(R.string.watch_alerts_no_notify), look.accent, 12.sp, textAlign = TextAlign.Center, maxLines = 10)
             }
             if (on && !WatchAlerts.canExact(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val label = stringResource(R.string.watch_alerts_exact)

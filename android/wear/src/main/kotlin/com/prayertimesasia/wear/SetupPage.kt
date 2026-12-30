@@ -80,7 +80,7 @@ internal fun SetupPage(context: Context) {
                 }
             }
             if (failed) item {
-                Text(stringResource(R.string.setup_no_location), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 3)
+                Text(stringResource(R.string.setup_no_location), look.fg2, 12.sp, textAlign = TextAlign.Center, maxLines = 8)
             }
             item {
                 Text(stringResource(R.string.setup_pick_city), look.fg2, 12.sp, Modifier.padding(top = 6.dp), textAlign = TextAlign.Center)
@@ -90,7 +90,7 @@ internal fun SetupPage(context: Context) {
                 Chip("${city.name}, $country", look) { LocalTimes.use(context, city.place()) }
             }
             item {
-                Text(stringResource(R.string.setup_phone_note), look.fg2, 12.sp, Modifier.padding(top = 8.dp), textAlign = TextAlign.Center, maxLines = 4)
+                Text(stringResource(R.string.setup_phone_note), look.fg2, 12.sp, Modifier.padding(top = 8.dp), textAlign = TextAlign.Center, maxLines = 10)
             }
         }
         PositionIndicator(lazyListState = listState)
