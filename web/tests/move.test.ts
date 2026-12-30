@@ -49,7 +49,7 @@ describe('Move my settings', () => {
     const p = structuredClone(DEFAULT_PREFS)
     p.funReminders = 'rhyme'
     expect(movedFrom(p).funReminders).toBe('rhyme')
-    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).funReminders).toBe('rhyme')
+    expect(applyMoved(structuredClone(DEFAULT_PREFS), movedFrom(p)).reminderPicks).toEqual(['rhyme'])
     expect(movedFrom(DEFAULT_PREFS).funReminders).toBeUndefined()
     // The new mix and pet names travel too, and a file from before them keeps the older choice.
     const q = structuredClone(DEFAULT_PREFS)

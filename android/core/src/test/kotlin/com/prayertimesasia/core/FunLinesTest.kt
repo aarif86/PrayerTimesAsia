@@ -91,7 +91,7 @@ class FunLinesTest {
     @Test
     fun onByDefaultAndOldSettingsKeepIt() {
         assertEquals(FunMode.SURPRISE, Preferences.decode("{}").funReminders)
-        assertEquals(FunMode.RHYME, Preferences.decode("""{"funReminders":"rhyme"}""").funReminders)
+        assertEquals(listOf("rhyme"), Preferences.decode("""{"funReminders":"rhyme"}""").reminderPicks)
     }
 
     // ---- Mix and match: voices, styles and pet names ----

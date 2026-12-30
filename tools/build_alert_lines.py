@@ -170,7 +170,7 @@ for v in VOICES:
             assert not BANNED.search(l), f"banned word in: {l}"
             assert l == l.strip(), f"bad spacing: {l!r}"
             if v != "loving":
-                assert not re.search(r"\b(I|me|my|us|we|our)\b", l), f"only Loving may say I or us: {l}"
+                assert not re.search(r"\b(I|me|my|us|we|our)\b", l, re.I), f"only Loving may say I or us: {l}"
 
 def tone_ts():
     out = [f"// {HEADER}", "", "export const TONE_LINES = {"]

@@ -443,6 +443,7 @@ export function decodePreferences(raw: unknown): Preferences {
     const m = mixFromFun(out.funReminders)
     out.reminderMixOn = m.mixOn
     out.reminderPicks = m.picks
+    out.funReminders = DEFAULT_PREFS.funReminders // the older choice is used up, so it cannot override the new one later
   }
   out.reminderPicks = cleanPicks(out.reminderPicks, out.reminderMixOn)
   out.petNames = cleanPets(out.petNames)

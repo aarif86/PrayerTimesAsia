@@ -543,9 +543,9 @@ data class Preferences(
         get() = wakeUp != null || sahurAlarm != null || PrayerAlarmTiming.prayers.any { alarm(it) != null } ||
             (jumuahLeaveAlarm && jumuahReminderMinutes > 0)
 
-    /** An alarm at the very start of this prayer rings instead of its alert. */
     val reminderMix: ReminderMix get() = ReminderMix(reminderMixOn, reminderPicks, petNamesOn, petNames)
 
+    /** An alarm at the very start of this prayer rings instead of its alert. */
     fun alarmAtStart(prayer: Prayer): Boolean =
         if (prayer == Prayer.FAJR) wakeUp == WakeUpTiming.AT_FAJR else alarm(prayer) == PrayerAlarmTiming.AT_START
 
@@ -563,7 +563,7 @@ data class Preferences(
             val has = runCatching { (CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).let { it.containsKey("reminderPicks") || it.containsKey("reminderMixOn") } }.getOrDefault(true)
             if (has) return this
             val m = FunLines.mixFrom(funReminders)
-            return copy(reminderMixOn = m.mixOn, reminderPicks = m.picks)
+            return copy(reminderMixOn = m.mixOn, reminderPicks = m.picks, funReminders = FunMode.SURPRISE)
         }
 
         /** One time: saved settings from before the move that are still on Asim go to Al-Aqsa. A pick made later sticks. */

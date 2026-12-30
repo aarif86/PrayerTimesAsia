@@ -316,6 +316,7 @@ extension MovedSettings {
             let old = FunLines.mix(from: out.funReminders)
             out.reminderMixOn = old.mixOn
             out.reminderPicks = old.picks
+            out.funReminders = d.funReminders
         } else {
             out.reminderMixOn = reminderMixOn ?? d.reminderMixOn
             out.reminderPicks = FunLines.cleanPicks(reminderPicks ?? d.reminderPicks, mixOn: out.reminderMixOn)

@@ -743,6 +743,7 @@ struct Preferences: Codable, Equatable, Sendable {
             let old = FunLines.mix(from: funReminders)
             reminderMixOn = old.mixOn
             reminderPicks = old.picks
+            funReminders = d.funReminders // the older choice is used up, so it cannot override the new one later
         }
         reminderPicks = FunLines.cleanPicks(reminderPicks, mixOn: reminderMixOn)
         petNamesOn = v(.petNamesOn, d.petNamesOn)

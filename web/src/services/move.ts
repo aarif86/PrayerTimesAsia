@@ -185,6 +185,7 @@ export function applyMoved(p: Preferences, m: MovedSettings): Preferences {
     const old = mixFromFun((FUN_MODES as readonly string[]).includes(m.funReminders ?? '') ? (m.funReminders as FunMode) : 'surprise')
     raw.reminderMixOn = old.mixOn
     raw.reminderPicks = old.picks
+    raw.funReminders = DEFAULT_PREFS.funReminders
   }
   const okPlace = (x: unknown): x is MovedPlace => {
     const q = x as MovedPlace

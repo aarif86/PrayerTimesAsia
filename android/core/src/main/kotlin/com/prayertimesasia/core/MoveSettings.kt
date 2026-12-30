@@ -181,7 +181,7 @@ data class MovedSettings(
             jumuahReminderMinutes = jumuahReminderMinutes?.let(JumuahLeave::snap) ?: 0,
             jumuahSession = JumuahSession.of(jumuahSession) ?: JumuahSession.FIRST,
             jumuahLeaveAlarm = jumuahLeaveAlarm ?: false,
-            funReminders = FunMode.of(funReminders) ?: FunMode.SURPRISE,
+            funReminders = if (reminderPicks == null && reminderMixOn == null) FunMode.SURPRISE else FunMode.of(funReminders) ?: FunMode.SURPRISE,
             // A file from before the mix page has only the older single choice.
             reminderMixOn = if (reminderPicks == null && reminderMixOn == null) FunLines.mixFrom(FunMode.of(funReminders) ?: FunMode.SURPRISE).mixOn else reminderMixOn ?: d.reminderMixOn,
             reminderPicks = FunLines.cleanPicks(
