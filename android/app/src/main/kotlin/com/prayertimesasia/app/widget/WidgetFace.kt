@@ -317,8 +317,9 @@ private fun Face.SmallFace(fill: Boolean) {
                     T(now.name, 27, FontWeight.Bold, ink, 134)
                     CountLine(15, ink)
                 }
+                // Medium shows the six bands beside this, so only Small has the strip.
                 Row(GlanceModifier.fillMaxWidth().height(d(8))) {
-                    Prayer.all.forEach { Box(GlanceModifier.defaultWeight().fillMaxHeight().background(it.calmBand)) {} }
+                    if (fill) Prayer.all.forEach { Box(GlanceModifier.defaultWeight().fillMaxHeight().background(it.calmBand)) {} }
                 }
             }
         }
