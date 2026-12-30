@@ -405,6 +405,14 @@ a.brand{color:var(--ink)}a.brand:hover{text-decoration:none}
 @media(max-width:430px){.navin{gap:6px}.brand{gap:7px;min-width:0}.brand span{font-size:14px}.navr{gap:5px}.navr .btn{padding-left:11px;padding-right:11px;font-size:12px}}
 @media(max-width:350px){.brand span{display:none}}
 .herolines span{display:block;text-wrap:balance}
+.to-top{position:fixed;inset-inline-end:22px;bottom:22px;z-index:30;width:52px;height:52px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--gold);background:rgba(255,255,255,.94);box-shadow:0 8px 26px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+[data-theme=dark] .to-top{background:linear-gradient(180deg,#f0d28a,#dcb35c);color:#1d1d1f;box-shadow:0 8px 26px rgba(0,0,0,.5)}[data-theme=dark] .to-top .track{stroke:rgba(0,0,0,.12)}[data-theme=dark] .to-top .fill{stroke:#7a5410}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.to-top .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.to-top .track{fill:none;stroke:var(--line);stroke-width:3}
+.to-top .fill{fill:none;stroke:#dcb35c;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.to-top .arrow{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.to-top{inset-inline-end:16px;bottom:16px;width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
   <script>
     // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.
@@ -816,6 +824,13 @@ let L='simple',M='dark';const tv=document.getElementById('tvimg');
 function tvset(){tv.src=tv.getAttribute('src').replace(/tv-[a-z]+-[a-z]+\.webp$/,'tv-'+L+'-'+M+'.webp')}
 document.querySelectorAll('#tvlook button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;document.querySelectorAll('#tvlook button').forEach(x=>x.classList.toggle('on',x===b));tvset()}));
 document.querySelectorAll('#tvmode button').forEach(b=>b.addEventListener('click',()=>{M=b.dataset.m;document.querySelectorAll('#tvmode button').forEach(x=>x.classList.toggle('on',x===b));tvset()}));
+</script>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"/><circle class="fill" cx="28" cy="28" r="25" pathLength="100"/></svg><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button>
+<script>
+(function(){var t=document.querySelector('.to-top');if(!t)return;var f=t.querySelector('.fill'),tick=false;
+t.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});var b=document.querySelector('a.brand');if(b)b.focus({preventScroll:true})});
+function fr(){tick=false;var y=scrollY,m=document.documentElement.scrollHeight-innerHeight;t.classList.toggle('show',y>600);f.style.strokeDashoffset=String(100-(m>0?y/m:0)*100)}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(fr)}},{passive:true});fr()})();
 </script>
 </body>
 </html>
