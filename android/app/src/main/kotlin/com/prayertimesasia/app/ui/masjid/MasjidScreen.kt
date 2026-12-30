@@ -242,7 +242,7 @@ fun MasjidScreen(state: AppState, preset: List<PrayerSpace>? = null) {
     val scope = rememberCoroutineScope()
     LaunchedEffect(here, attempt) {
         val c0 = here ?: return@LaunchedEffect
-        if (preset != null || !state.sideEffects) return@LaunchedEffect
+        if (preset != null || !(state.sideEffects || state.demoLive)) return@LaunchedEffect
         // Refresh or Try again pressed (not just a move).
         val forced = attempt != handled
         handled = attempt

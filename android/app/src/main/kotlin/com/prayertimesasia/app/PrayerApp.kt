@@ -28,10 +28,14 @@ class PrayerApp : Application() {
 
 object Demo {
     fun seed(state: AppState, demo: DemoConfig) {
-        DemoConfig.seedOfficial(state)
+        if (demo.place != null) {
+            state.demoLive = true
+            state.refreshOfficialTimetable()
+        } else DemoConfig.seedOfficial(state)
         state.selectedTab = demo.tab
         state.demoAligned = demo.aligned
         state.demoMode = true
+        if (demo.weave) state.showTracker = true
         state.demoShowsStores = demo.reviewStores
     }
 }

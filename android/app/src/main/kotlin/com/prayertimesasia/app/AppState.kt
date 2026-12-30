@@ -175,6 +175,8 @@ class AppState(
     var demoHeading: Double? = null
     /** Screenshots: a Ramadan preview without the testers' PREVIEW tag (store pictures). */
     var demoMode = false
+    /** Store pictures (`--es place`): demo mode that still reads the official table and the masjid list. */
+    var demoLive = false
     /** Screenshots: show the Google Play review button before the app is live. */
     var demoShowsStores = false
 
@@ -1003,7 +1005,7 @@ class AppState(
 
     /** Downloads this year's official table for where you are (and next year's in December). */
     fun refreshOfficialTimetable() {
-        if (!sideEffects) return
+        if (!sideEffects && !demoLive) return
         val r = resolver
         if (r.officialSource == null) return
         val today = LocalDate.now(r.zone)
