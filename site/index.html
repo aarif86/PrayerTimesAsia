@@ -350,6 +350,18 @@ details.fold>summary{font-size:19px;font-weight:500}
 footer{background:var(--bg2);border-top:0;font-size:12px;line-height:1.6}
 footer .social a{border:0;background:var(--bg)}
 .js .rv:not(.in){transform:translateY(20px) scale(.985)}
+/* motion: hero entrance, staggered reveals, scroll linked scale and drift */
+@media(prefers-reduced-motion:no-preference){
+.js .hero .eyebrow,.js .hero h1,.js .hero .herolines span,.js .hero .cta,.js .hero .trust,.js .hero .dtabs,.js .hero .stage{animation:heroin 1s cubic-bezier(.16,1,.3,1) both}
+.js .hero h1{animation-delay:.08s}.js .hero .herolines span:nth-child(1){animation-delay:.2s}.js .hero .herolines span:nth-child(2){animation-delay:.28s}.js .hero .herolines span:nth-child(3){animation-delay:.36s}
+.js .hero .cta{animation-delay:.46s}.js .hero .trust{animation-delay:.54s}.js .hero .dtabs{animation-delay:.62s}.js .hero .stage{animation-delay:.7s;animation-duration:1.3s}
+@keyframes heroin{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.js .rv{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv:not(.in){filter:blur(6px)}
+.js h2.rv:not(.in),.js .big.rv:not(.in){transform:translateY(34px) scale(.97)}
+.js [data-sc]{scale:var(--sc,1);will-change:scale}
+.js [data-dr]{translate:0 var(--dr,0px);will-change:translate}
+}
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;margin-top:56px;text-align:start}
 .tile{border-radius:28px;background:var(--bg);padding:28px;display:flex;align-items:flex-end}
@@ -767,6 +779,17 @@ ft.forEach(b=>{b.setAttribute('aria-selected',b.classList.contains('on'));b.addE
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 const io=!('IntersectionObserver' in window)?{observe(){},unobserve(){}}:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// motion: stagger groups, scroll linked scale and drift
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var seen=new Map();document.querySelectorAll('.rv').forEach(function(el){if(el.closest('.car,.scroller'))return;var par=el.parentNode,i=seen.get(par)||0;seen.set(par,i+1);if(i)el.style.setProperty('--d',Math.min(i*.07,.42)+'s')});
+var sc=[],dr=[];
+[['.hero .stage',.9],['.tv',.86],['.bento',.94]].forEach(function(a){document.querySelectorAll(a[0]).forEach(function(el){el.setAttribute('data-sc','');sc.push([el,a[1]])})});
+document.querySelectorAll('.two .pic .phone,.papers').forEach(function(el){if(el.closest('.car,.scroller'))return;el.setAttribute('data-dr','');dr.push(el)});
+var tick=false;function run(){tick=false;var vh=innerHeight;
+sc.forEach(function(a){var r=a[0].getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.75)));p=1-Math.pow(1-p,3);a[0].style.setProperty('--sc',(a[1]+(1-a[1])*p).toFixed(4))});
+dr.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var c=(r.top+r.height/2-vh/2)/vh;el.style.setProperty('--dr',(Math.max(-1,Math.min(1,c))*28).toFixed(1)+'px')})}
+function on(){if(!tick){tick=true;requestAnimationFrame(run)}}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);run()})();
 // right store button first on a phone, founders open on a wide screen
 (function(){const b=document.getElementById('mainbtn'),a=document.getElementById('altbtn'),u=navigator.userAgent;let s=null;
 if(/iPhone|iPad|iPod/.test(u))s=[document.getElementById('lbl-ios').textContent,'https://apps.apple.com/app/id6825604927'];else if(/Android/.test(u))s=[document.getElementById('lbl-and').textContent,'https://play.google.com/store/apps/details?id=com.prayertimesasia.app'];
