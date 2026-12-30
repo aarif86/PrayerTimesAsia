@@ -122,6 +122,8 @@ import com.prayertimesasia.core.CalculationMethod
 import com.prayertimesasia.core.CommunityCard
 import com.prayertimesasia.core.FunMode
 import com.prayertimesasia.core.FunLines
+import com.prayertimesasia.core.Preferences
+import com.prayertimesasia.core.ReminderMix
 import com.prayertimesasia.core.AlertLines
 import com.prayertimesasia.core.RamadanContent
 import com.prayertimesasia.core.JakimZones
@@ -195,7 +197,7 @@ fun SettingsScreen(
                 "ramadan" -> SettingsPage(tr(R.string.settings_ramadan), settingsWord, { page = null }) { RamadanPage(state) }
                 "tracker" -> SettingsPage(tr(R.string.settings_trackerOn), settingsWord, { page = null }) { TrackerPage(state) }
                 "hadith" -> SettingsPage(tr(R.string.settings_hadith), settingsWord, { page = null }) { HadithPage(state) }
-                "fun" -> SettingsPage(tr(R.string.settings_funReminders), settingsWord, { page = null }) { FunPage(state) }
+                "fun" -> SettingsPage(tr(R.string.reminder_title), settingsWord, { page = null }) { FunPage(state) }
                 "move" -> SettingsPage(tr(R.string.settings_movePhone), settingsWord, { page = null }) { MovePage(openMoveOut, openMoveIn) }
                 "privacy" -> SettingsPage(tr(R.string.settings_privacyStored), settingsWord, { page = null }) { PrivacyPage(state) { page = "helpfixStored" } }
                 "help" -> SettingsPage(tr(R.string.settings_helpQuestions), settingsWord, { page = null }) { HelpPage(state, openGuide) }
@@ -883,21 +885,41 @@ internal fun funLabel(mode: FunMode): String = tr(when (mode) {
     FunMode.ARABIC -> R.string.settings_funArabic
 })
 
+/** The name of a voice or a style, as the page shows it. */
+@Composable
+internal fun reminderPickName(key: String): String = when (key) {
+    "classic" -> tr(R.string.reminder_voice_classic)
+    "gentle" -> tr(R.string.reminder_voice_gentle)
+    "encouraging" -> tr(R.string.reminder_voice_encouraging)
+    "mindful" -> tr(R.string.reminder_voice_mindful)
+    "loving" -> tr(R.string.reminder_voice_loving)
+    "caring" -> tr(R.string.reminder_voice_caring)
+    else -> funLabel(FunMode.of(key) ?: FunMode.RHYME)
+}
+
+/** What the Reminders row says: the one pick, or Mix it up every day. */
+@Composable
+internal fun reminderSummary(p: Preferences): String {
+    val picks = FunLines.cleanPicks(p.reminderPicks, p.reminderMixOn)
+    return if (p.reminderMixOn && picks.size > 1) tr(R.string.reminder_mix) else reminderPickName(picks[0])
+}
+
+private val PET_PRESETS = listOf("Habibi", "Sayang", "Dear", "Mon cœur", "Canım", "Priyo", "Jaan")
+
 /**
- * Fun reminders: a plain line on what they change, the next alert drawn as it will arrive, and
- * every style with a real line of its own for that same prayer. Tap a style to pick it.
+ * How should we remind you? A live preview, Mix it up every day, voices and styles, and pet names.
+ * The names page opens inside this page, so Alerts and Settings both reach it.
  */
 @Composable
 internal fun FunPage(state: AppState) {
     val p = state.prefs
     val r = state.resolver
     val today = r.day(state.now)
-    Text(tr(R.string.settings_funLead), fontSize = subText(), color = fg2(),
-        modifier = Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 14.dp))
+    var showStyles by rememberSaveable { mutableStateOf(false) }
+    var names by rememberSaveable { mutableStateOf(false) }
     if (today == null) {
         Section(null, tr(R.string.settings_funFoot)) {
-            PickerRow(tr(R.string.settings_funReminders), funLabel(p.funReminders),
-                FunMode.entries.map { m -> funLabel(m) to m }, p.funReminders) { m -> state.update { it.copy(funReminders = m) } }
+            SwitchRow(tr(R.string.reminder_mix), p.reminderMixOn) { on -> state.update { it.copy(reminderMixOn = on, reminderPicks = FunLines.cleanPicks(it.reminderPicks, on)) } }
         }
         return
     }
@@ -906,23 +928,117 @@ internal fun FunPage(state: AppState) {
     val time = today.time(prayer)
     val name = r.prayerName(prayer, time)
     val friday = r.isFriday(time)
-    // The same lines the real alert uses (AlarmScheduler): the fun line, or the plain one.
-    fun funLine(mode: FunMode, lang: RamadanContent.Lang): String? = FunLines.line(mode, lang, prayer, friday,
-        r.isRamadanConfirmed(time), r.hijriOf(time).day, today.year, today.month, today.day, name)
+    val ramadan = r.isRamadanConfirmed(time)
     val plain = AlertLines.line(r.appLang, prayer, friday, today.year, today.month, today.day, name)
-    Section(tr(R.string.settings_funNext)) {
-        FunBanner(name, funLine(p.funReminders, r.appLang) ?: plain)
+    // The same lines the real alert uses (AlarmScheduler).
+    fun sample(mix: ReminderMix, lang: RamadanContent.Lang): String {
+        if (prayer == Prayer.MAGHRIB && r.isRamadanDay(time) && lang == r.appLang) {
+            return (if (FunLines.mixHasStyle(mix) && ramadan) FunLines.line(FunMode.SURPRISE, lang, prayer, false, true, r.hijriOf(time).day, today.year, today.month, today.day, name) else null)
+                ?: com.prayertimesasia.core.NotifyWords.line(r.appLang, "notify.breakFast")
+        }
+        return FunLines.reminderLine(mix, lang, prayer, friday, ramadan, r.hijriOf(time).day, today.year, today.month, today.day, name, classic = { plain })
     }
-    val surprise = tr(R.string.settings_funSurpriseSample)
-    Section(null, tr(R.string.settings_funFoot)) {
-        FunMode.entries.forEach { m ->
-            // The fun lines are English only by design, so each theme shows its English line (the footer says so).
-            val sample = when (m) {
-                FunMode.SURPRISE -> surprise
-                FunMode.PLAIN -> plain
-                else -> funLine(m, RamadanContent.Lang.EN) ?: plain
+    if (names) {
+        PetNamesPage(state, { names = false }, { mix -> sample(mix, r.appLang) })
+        return
+    }
+    val picks = FunLines.cleanPicks(p.reminderPicks, p.reminderMixOn)
+    fun toggle(key: String) {
+        state.update {
+            val now = FunLines.cleanPicks(it.reminderPicks, it.reminderMixOn)
+            val next = when {
+                !it.reminderMixOn -> listOf(key)
+                key in now -> if (now.size > 1) now - key else now
+                else -> now + key
             }
-            FunStyleRow(funLabel(m), sample, p.funReminders == m) { state.update { it.copy(funReminders = m) } }
+            it.copy(reminderPicks = next)
+        }
+    }
+    Section(tr(R.string.settings_funNext)) {
+        FunBanner(name, sample(p.reminderMix, r.appLang))
+    }
+    Section(null) {
+        SwitchRow(tr(R.string.reminder_mix), p.reminderMixOn,
+            if (p.reminderMixOn) tr(R.string.reminder_mixOnSub) else tr(R.string.reminder_mixOffSub)) { on ->
+            state.update { it.copy(reminderMixOn = on, reminderPicks = FunLines.cleanPicks(it.reminderPicks, on)) }
+        }
+    }
+    Section(null, tr(R.string.settings_funFoot)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(false to R.string.reminder_tabVoices, true to R.string.reminder_tabStyles).forEach { (styles, word) ->
+                val on = showStyles == styles
+                Text(tr(word), fontSize = rowText(), fontWeight = FontWeight.SemiBold, color = if (on) Color(0xFF151A45) else fg(),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp))
+                        .background(if (on) Color(0xFFE2B65A) else fg().copy(alpha = 0.06f))
+                        .semantics { role = Role.Tab; selected = on }
+                        .clickable { showStyles = styles }.padding(vertical = 10.dp))
+            }
+        }
+        (if (showStyles) FunLines.styles else FunLines.voices).forEach { key ->
+            // Each row shows its own English line (the footer says why).
+            FunStyleRow(reminderPickName(key), sample(ReminderMix(false, listOf(key)), RamadanContent.Lang.EN), key in picks) { toggle(key) }
+        }
+    }
+    Section(null) {
+        SwitchRow(tr(R.string.reminder_pets), p.petNamesOn,
+            if (p.petNames.isEmpty()) tr(R.string.reminder_petsSub) else p.petNames.joinToString(", ")) { on -> state.update { it.copy(petNamesOn = on) } }
+        LinkRow(tr(R.string.reminder_choosePets), null) { names = true }
+    }
+}
+
+/** The names page: a live preview, a list to pick from, your own words in any language, up to 3. */
+@Composable
+private fun PetNamesPage(state: AppState, back: () -> Unit, sample: (ReminderMix) -> String) {
+    val p = state.prefs
+    val pets = FunLines.cleanPets(p.petNames)
+    val full = pets.size >= FunLines.MAX_PET_NAMES
+    var text by rememberSaveable { mutableStateOf("") }
+    fun set(next: List<String>) = state.update {
+        val clean = FunLines.cleanPets(next)
+        it.copy(petNames = clean, petNamesOn = if (clean.isNotEmpty()) true else it.petNamesOn)
+    }
+    fun toggle(n: String) {
+        if (pets.any { it.lowercase() == n.lowercase() }) set(pets.filter { it.lowercase() != n.lowercase() })
+        else if (!full) set(pets + n)
+    }
+    fun add() {
+        val t = text.trim()
+        if (t.isNotEmpty() && !full) { set(pets + t); text = "" }
+    }
+    val name = state.resolver.day(state.now)?.let { today ->
+        val prayer = Prayer.obligatory.firstOrNull { today.time(it) > state.now } ?: Prayer.ASR
+        state.resolver.prayerName(prayer, today.time(prayer))
+    } ?: ""
+    Section(null) { LinkRow(tr(R.string.reminder_title), null, onClick = back) }
+    Section(tr(R.string.settings_funNext)) {
+        FunBanner(name, sample(ReminderMix(p.reminderMixOn, p.reminderPicks, pets.isNotEmpty(), pets)))
+    }
+    Section(tr(R.string.reminder_petsPresets)) {
+        PET_PRESETS.forEach { n ->
+            val on = pets.any { it.lowercase() == n.lowercase() }
+            FunStyleRow(n, "", on) { if (on || !full) toggle(n) }
+        }
+    }
+    Section(tr(R.string.reminder_petsOwn), tr(R.string.reminder_petsCount, "n" to pets.size) + " " + tr(R.string.reminder_petsRotate) + " " + tr(R.string.reminder_petsFoot)) {
+        pets.filter { n -> PET_PRESETS.none { it.lowercase() == n.lowercase() } }.forEach { n ->
+            RowShell({ toggle(n) }) {
+                Text(n, fontSize = rowText(), color = fg(), modifier = Modifier.weight(1f))
+                Text(tr(R.string.reminder_petsRemove), fontSize = subText(), color = fg2())
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = Dims.gutter, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.OutlinedTextField(
+                value = text, onValueChange = { if (it.codePointCount(0, it.length) <= FunLines.MAX_PET_LENGTH) text = it },
+                singleLine = true, enabled = !full,
+                placeholder = { Text(tr(R.string.reminder_petsPlaceholder)) },
+                modifier = Modifier.weight(1f),
+            )
+            Text(tr(R.string.reminder_petsAdd), fontSize = rowText(), fontWeight = FontWeight.SemiBold, color = Color(0xFF151A45),
+                modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .background(if (full || text.isBlank()) Color(0xFFE2B65A).copy(alpha = 0.45f) else Color(0xFFE2B65A))
+                    .clickable(enabled = !full && text.isNotBlank(), onClick = ::add).padding(horizontal = 16.dp, vertical = 12.dp))
         }
     }
 }
@@ -950,7 +1066,7 @@ private fun FunStyleRow(label: String, sample: String, picked: Boolean, onClick:
     RowShell(onClick, modifier = Modifier.semantics(mergeDescendants = true) { role = Role.RadioButton; selected = picked }) {
         Column(Modifier.weight(1f)) {
             Text(label, fontSize = rowText(), color = fg())
-            Text(sample, fontSize = subText(), color = fg2(), modifier = Modifier.padding(top = 2.dp))
+            if (sample.isNotEmpty()) Text(sample, fontSize = subText(), color = fg2(), modifier = Modifier.padding(top = 2.dp))
         }
         Icon(LineIcons.of("check"), null, Modifier.size(20.dp), tint = if (picked) accent else Color.Transparent)
     }

@@ -894,7 +894,7 @@ private struct FunRemindersRow: View {
     var body: some View {
         Section {
             NavigationLink { FunRemindersPage() } label: {
-                LabeledContent(W("settings.funReminders"), value: funModeName(model.prefs.funReminders))
+                LabeledContent(W("reminder.title"), value: reminderSummaryName(model.prefs))
             }
             .accessibilityIdentifier("alerts-fun-reminders-row")
         } header: {

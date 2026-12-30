@@ -93,4 +93,67 @@ class FunLinesTest {
         assertEquals(FunMode.SURPRISE, Preferences.decode("{}").funReminders)
         assertEquals(FunMode.RHYME, Preferences.decode("""{"funReminders":"rhyme"}""").funReminders)
     }
+
+    // ---- Mix and match: voices, styles and pet names ----
+
+    private fun mixLine(mix: ReminderMix, p: Prayer, offset: Int, lang: RamadanContent.Lang = RamadanContent.Lang.EN, fri: Boolean = false): String {
+        val d = civil(offset)
+        return FunLines.reminderLine(mix, lang, p, fri, false, 1, d.year, d.monthValue, d.dayOfMonth, "Zohor", classic = { "classic Zohor" })
+    }
+
+    @Test
+    fun everyVoiceHasSixtyLinesPerPrayer() {
+        for (v in FunLines.voices.filter { it != "classic" }) for (p in prayers) assertEquals("$v ${p.raw}", 60, ToneLinesData.tones[v]?.get(p.raw)?.size)
+    }
+
+    @Test
+    fun mixNeverRepeatsThePickTwoDaysRunning() {
+        val picks = listOf("gentle", "mindful", "loving")
+        for (n in 0 until 3000) assertNotEquals(FunLines.dayPick(picks, n), FunLines.dayPick(picks, n + 1))
+    }
+
+    @Test
+    fun olderChoiceCarriesOver() {
+        assertEquals(ReminderMix(), FunLines.mixFrom(FunMode.PLAIN))
+        assertEquals(listOf("rhyme"), FunLines.mixFrom(FunMode.RHYME).picks)
+        assertEquals(listOf("rhyme", "bulletin", "sun", "barakah", "arabic"), FunLines.mixFrom(FunMode.SURPRISE).picks)
+        val old = Preferences.decode("""{"funReminders":"plain"}""")
+        assertEquals(listOf("classic"), old.reminderPicks)
+        assertEquals(false, old.reminderMixOn)
+    }
+
+    @Test
+    fun cleaningPicksAndNames() {
+        assertEquals(listOf("gentle", "loving"), FunLines.cleanPicks(listOf("nope", "gentle", "gentle", "loving"), true))
+        assertEquals(listOf("gentle"), FunLines.cleanPicks(listOf("gentle", "loving"), false))
+        assertEquals(listOf("classic"), FunLines.cleanPicks(emptyList(), true))
+        assertEquals(listOf("Aarif", "My Heart", "x".repeat(20)), FunLines.cleanPets(listOf(" Aarif ", "aarif", "My Heart", "x".repeat(40), "Dear")))
+    }
+
+    @Test
+    fun classicAndOtherLanguagesFallBack() {
+        assertEquals("classic Zohor", mixLine(ReminderMix(picks = listOf("classic")), Prayer.DHUHR, 3))
+        assertEquals("classic Zohor", mixLine(ReminderMix(picks = listOf("gentle")), Prayer.DHUHR, 3, RamadanContent.Lang.MS))
+    }
+
+    @Test
+    fun petNameGoesFirstAndStylesNeverGetOne() {
+        assertTrue(mixLine(ReminderMix(picks = listOf("gentle"), petOn = true, pets = listOf("Aarif")), Prayer.FAJR, 4).startsWith("Aarif, "))
+        assertTrue(!mixLine(ReminderMix(picks = listOf("rhyme"), petOn = true, pets = listOf("Aarif")), Prayer.FAJR, 4).startsWith("Aarif"))
+        assertEquals("Habibi, classic Zohor", mixLine(ReminderMix(picks = listOf("classic"), petOn = true, pets = listOf("Habibi")), Prayer.DHUHR, 4))
+        assertEquals("Dear, Zohor is here.", FunLines.withPetName("Dear", "Zohor is here.", "Zohor"))
+        assertEquals("Dear, I hope you are well.", FunLines.withPetName("Dear", "I hope you are well.", "Zohor"))
+        assertEquals("Dear, take a calm breath. Zohor is in.", FunLines.withPetName("Dear", "Take a calm breath. Zohor is in.", "Zohor"))
+    }
+
+    @Test
+    fun mixMovesWithMySettings() {
+        val p = Preferences(reminderMixOn = false, reminderPicks = listOf("loving"), petNamesOn = true, petNames = listOf("Aarif"))
+        val back = MovedSettings.from(p).appliedTo(Preferences())
+        assertEquals(false, back.reminderMixOn)
+        assertEquals(listOf("loving"), back.reminderPicks)
+        assertEquals(true, back.petNamesOn)
+        assertEquals(listOf("Aarif"), back.petNames)
+        assertNull(MovedSettings.from(Preferences()).reminderPicks)
+    }
 }

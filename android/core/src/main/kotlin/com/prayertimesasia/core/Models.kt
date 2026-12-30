@@ -498,6 +498,12 @@ data class Preferences(
     val hadithInAlerts: Boolean = true,
     /** Fun lines under prayer alerts (English only): Surprise me, Plain classic or one favourite theme (FunLines.kt). */
     val funReminders: FunMode = FunMode.SURPRISE,
+    /** How should we remind you (30 Dec 2026). Mix on: one of the ticked picks each day. Off: just the first pick. Picks are voices and styles (FunLines.kt). */
+    val reminderMixOn: Boolean = true,
+    val reminderPicks: List<String> = FunLines.styles,
+    /** Pet names go first in voice lines (never styles). Up to 3, kept on this phone. */
+    val petNamesOn: Boolean = false,
+    val petNames: List<String> = emptyList(),
     /** Hadith closed with their X, by key. Turning Show hadith back on brings them all back. */
     val hiddenHadith: List<String> = emptyList(),
     /** Separate days the app was opened, for the one gentle review line and Google's star box. */
@@ -538,17 +544,27 @@ data class Preferences(
             (jumuahLeaveAlarm && jumuahReminderMinutes > 0)
 
     /** An alarm at the very start of this prayer rings instead of its alert. */
+    val reminderMix: ReminderMix get() = ReminderMix(reminderMixOn, reminderPicks, petNamesOn, petNames)
+
     fun alarmAtStart(prayer: Prayer): Boolean =
         if (prayer == Prayer.FAJR) wakeUp == WakeUpTiming.AT_FAJR else alarm(prayer) == PrayerAlarmTiming.AT_START
 
     companion object {
         fun decode(text: String?): Preferences =
-            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it).moveAsimToAqsa(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
+            (text?.let { runCatching { CoreJson.decodeFromString(serializer(), it).keepOldAlertChoice(it).moveAsimToAqsa(it).carryOldReminderChoice(it) }.getOrNull() } ?: Preferences()).sane().unifyAlerts()
 
         /** Saved settings without the alerts choice come from before it defaulted to on: keep them Off. */
         private fun Preferences.keepOldAlertChoice(text: String): Preferences =
             if (runCatching { (CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).containsKey("notificationsEnabled") }.getOrDefault(true)) this
             else copy(notificationsEnabled = false)
+
+        /** Settings saved before the mix page carry over from the single older choice. */
+        private fun Preferences.carryOldReminderChoice(text: String): Preferences {
+            val has = runCatching { (CoreJson.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject).let { it.containsKey("reminderPicks") || it.containsKey("reminderMixOn") } }.getOrDefault(true)
+            if (has) return this
+            val m = FunLines.mixFrom(funReminders)
+            return copy(reminderMixOn = m.mixOn, reminderPicks = m.picks)
+        }
 
         /** One time: saved settings from before the move that are still on Asim go to Al-Aqsa. A pick made later sticks. */
         private fun Preferences.moveAsimToAqsa(text: String): Preferences =
@@ -557,6 +573,8 @@ data class Preferences(
 
         /** Times of day must be real ones and the Jumaat reminder one of the choices. */
         private fun Preferences.sane(): Preferences = copy(
+            reminderPicks = FunLines.cleanPicks(reminderPicks, reminderMixOn),
+            petNames = FunLines.cleanPets(petNames),
             todayStyle = todayStyle.look,
             quietFrom = quietFrom.takeIf { it in 0 until 1440 } ?: 23 * 60,
             quietTo = quietTo.takeIf { it in 0 until 1440 } ?: 6 * 60,

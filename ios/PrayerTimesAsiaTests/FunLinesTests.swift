@@ -93,4 +93,67 @@ final class FunLinesTests: XCTestCase {
         let old = try JSONDecoder().decode(Preferences.self, from: Data("{}".utf8))
         XCTAssertEqual(old.funReminders, .surprise)
     }
+
+    // MARK: mix and match (voices, styles, pet names)
+
+    private func mixLine(_ mix: ReminderMix, _ p: Prayer, _ offset: Int, lang: RamadanContent.Lang = .en, friday: Bool = false) -> String {
+        let (y, m, d) = civil(offset)
+        return FunLines.reminderLine(mix, lang: lang, prayer: p, friday: friday, ramadan: false, hijriDay: 1, year: y, month: m, day: d, name: "Zohor", classic: { "classic Zohor" })
+    }
+
+    func testEveryVoiceHasSixtyLinesPerPrayer() {
+        for v in FunLines.voices where v != "classic" {
+            for p in prayers { XCTAssertEqual(FunLines.tones[v]?[p.rawValue]?.count, 60, "\(v) \(p)") }
+        }
+    }
+
+    func testMixNeverRepeatsThePickTwoDaysRunning() {
+        let picks = ["gentle", "mindful", "loving"]
+        for n in 0..<3000 { XCTAssertNotEqual(FunLines.dayPick(picks, day: n), FunLines.dayPick(picks, day: n + 1)) }
+    }
+
+    func testOlderChoiceCarriesOver() {
+        XCTAssertEqual(FunLines.mix(from: .plain), ReminderMix())
+        XCTAssertEqual(FunLines.mix(from: .rhyme).picks, ["rhyme"])
+        XCTAssertTrue(FunLines.mix(from: .surprise).mixOn)
+        XCTAssertEqual(FunLines.mix(from: .surprise).picks, ["rhyme", "bulletin", "sun", "barakah", "arabic"])
+        let old = try? JSONDecoder().decode(Preferences.self, from: Data("{\"funReminders\":\"plain\"}".utf8))
+        XCTAssertEqual(old?.reminderPicks, ["classic"])
+        XCTAssertEqual(old?.reminderMixOn, false)
+    }
+
+    func testCleaningPicksAndNames() {
+        XCTAssertEqual(FunLines.cleanPicks(["nope", "gentle", "gentle", "loving"], mixOn: true), ["gentle", "loving"])
+        XCTAssertEqual(FunLines.cleanPicks(["gentle", "loving"], mixOn: false), ["gentle"])
+        XCTAssertEqual(FunLines.cleanPicks([], mixOn: true), ["classic"])
+        XCTAssertEqual(FunLines.cleanPets([" Aarif ", "aarif", "My Heart", String(repeating: "x", count: 40), "Dear"]),
+                       ["Aarif", "My Heart", String(repeating: "x", count: 20)])
+    }
+
+    func testClassicAndOtherLanguagesFallBack() {
+        XCTAssertEqual(mixLine(ReminderMix(picks: ["classic"]), .dhuhr, 3), "classic Zohor")
+        XCTAssertEqual(mixLine(ReminderMix(picks: ["gentle"]), .dhuhr, 3, lang: .ms), "classic Zohor")
+    }
+
+    func testPetNameGoesFirstAndStylesNeverGetOne() {
+        let voice = ReminderMix(picks: ["gentle"], petOn: true, pets: ["Aarif"])
+        XCTAssertTrue(mixLine(voice, .fajr, 4).hasPrefix("Aarif, "))
+        let style = ReminderMix(picks: ["rhyme"], petOn: true, pets: ["Aarif"])
+        XCTAssertFalse(mixLine(style, .fajr, 4).hasPrefix("Aarif"))
+        XCTAssertEqual(mixLine(ReminderMix(picks: ["classic"], petOn: true, pets: ["Habibi"]), .dhuhr, 4), "Habibi, classic Zohor")
+        XCTAssertEqual(FunLines.withPetName("Dear", "Zohor is here.", prayerName: "Zohor"), "Dear, Zohor is here.")
+        XCTAssertEqual(FunLines.withPetName("Dear", "I hope you are well.", prayerName: "Zohor"), "Dear, I hope you are well.")
+        XCTAssertEqual(FunLines.withPetName("Dear", "Take a calm breath. Zohor is in.", prayerName: "Zohor"), "Dear, take a calm breath. Zohor is in.")
+    }
+
+    func testMixMovesWithMySettings() {
+        var p = Preferences()
+        p.reminderMixOn = false; p.reminderPicks = ["loving"]; p.petNamesOn = true; p.petNames = ["Aarif"]
+        let back = MovedSettings(p).applied(to: Preferences())
+        XCTAssertEqual(back.reminderMixOn, false)
+        XCTAssertEqual(back.reminderPicks, ["loving"])
+        XCTAssertEqual(back.petNamesOn, true)
+        XCTAssertEqual(back.petNames, ["Aarif"])
+        XCTAssertEqual(MovedSettings(Preferences()).reminderPicks, nil)
+    }
 }
