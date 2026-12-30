@@ -218,7 +218,9 @@ class UsageCounter(context: Context) {
         /** How many widgets are on the Home Screen. */
         fun widgetCount(context: Context): Int = runCatching {
             val manager = AppWidgetManager.getInstance(context)
-            listOf("com.prayertimesasia.app.widget.NextPrayerWidgetReceiver", "com.prayertimesasia.app.widget.TimetableWidgetReceiver")
+            // Every widget in the manifest, the same as the iPhone counts every one it has.
+            listOf("NextPrayer", "DayStrip", "Timetable", "NowNext", "CurrentPrayer", "DayBar", "HijriCalendar")
+                .map { "com.prayertimesasia.app.widget.${it}WidgetReceiver" }
                 .sumOf { manager.getAppWidgetIds(ComponentName(context.packageName, it)).size }
         }.getOrDefault(0)
 
