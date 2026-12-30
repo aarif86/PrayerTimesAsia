@@ -1,5 +1,5 @@
 import {
-  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, isMuftiZone, jakimZoneBefore2027, muftiFeed, LONDON_FEED, MUIS_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
+  bruneiFeed, cacheKey, fianzFeed, FEEDS_BASE, feedName, isMuftiZone, muftiFeed, LONDON_FEED, MUIS_FEED, parseLondon, matchKemenagCity, parseFeedICS, parseJAKIM, parseKemenag, parseMUIS,
   type OfficialSource, type Table,
 } from '../core/official'
 import type { Prayer } from '../core/prayer'
@@ -121,24 +121,18 @@ export async function ensureTable(source: OfficialSource, year: number, tz: stri
       }
     }
     if (source.kind === 'jakim' && isMuftiZone(source.zone)) {
-      // Sarawak's twelve zones: the app's own copy of the mufti's timetable. If it cannot be read,
-      // e-Solat's old zone for the place (its calendar feed) is closer, within a few minutes, than the calculation.
+      // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not used
+      // as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
       const r = await fetchOK(muftiFeed(source.zone), 20000)
-      let got = false
       if (r) {
+        let got = false
         try {
           for (const [y, table] of splitByYear(parseLondon(await r.json()))) {
             if (Object.keys(table).length > 25 && !tableFor(source, y)) { store(source, y, table, 'feed'); if (y === year) got = true }
           }
-        } catch { /* fall back to e-Solat's old zone */ }
+        } catch { /* try again later */ }
+        if (got) return true
       }
-      if (got) return true
-      const years = await fromFeed({ kind: 'jakim', zone: jakimZoneBefore2027(source.zone) }, tz)
-      let fell = false
-      for (const [y, table] of years ?? []) {
-        if (Object.keys(table).length > 25 && !tableFor(source, y)) { store(source, y, table, 'feed'); if (y === year) fell = true }
-      }
-      if (fell) return true
     } else if (source.kind === 'jakim') {
       const r = await fetchOK(`https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=${source.zone}`, 15000)
       if (r) {

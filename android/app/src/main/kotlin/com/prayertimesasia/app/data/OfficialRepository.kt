@@ -82,12 +82,9 @@ class OfficialRepository(context: Context) {
                     else Official.parseLondon(Http.get(Official.MUIS_FEED)).filterKeys { it.startsWith("$year-") }
                 }
                 is OfficialSource.Jakim -> if (Official.isMuftiZone(source.zone)) {
-                    // Sarawak's twelve zones: the app's own copy of the mufti's timetable. If it cannot be read,
-                    // e-Solat's old zone for the place is closer, within a few minutes, than the calculation.
-                    runCatching { Official.parseLondon(Http.get(Official.muftiFeed(source.zone))).filterKeys { it.startsWith("$year-") } }
-                        .getOrNull()?.takeIf { it.size > 25 }
-                        ?: Official.parseJakim(Http.postForm(Official.jakimRangeUrl(Official.jakimZoneBefore2027(source.zone)),
-                            mapOf("datestart" to "$year-01-01", "dateend" to "$year-12-31")), year)
+                    // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not used
+                    // as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
+                    Official.parseLondon(Http.get(Official.muftiFeed(source.zone))).filterKeys { it.startsWith("$year-") }
                 } else {
                     val thisYear = Official.parseJakim(Http.get(Official.jakimUrl(source.zone)), year)
                     if (thisYear.size > 25) thisYear

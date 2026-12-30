@@ -84,6 +84,7 @@ class OfficialTest {
         // An old pin keeps its meaning: the mufti zone of that zone nearest to you.
         assertEquals("SWM08", zone(2.2873, 111.8305, 2027, "SWK04")) // Sibu, not Kapit
         assertEquals("SWM07", zone(2.0167, 112.9333, 2027, "SWK04"))
+        assertEquals("SWM02", zone(4.93, 115.572, 2027, "SWK09")) // Kampung Patarikan
         assertEquals("SWM11", zone(1.5535, 110.3593, 2027, "SWM11"))
         assertEquals("SWK07", zone(1.5535, 110.3593, 2026, "SWM11"))
         val s = OfficialSource.Jakim("SWM05")

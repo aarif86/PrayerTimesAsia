@@ -33,8 +33,8 @@ The last column is the e-Solat zone the apps ask for on a day in 2026, so 31 Dec
 
 - `data/sarawak/2027.json` holds the twelve tables, copied from simplesolat-data (MIT licence) on 30 Dec 2026.
 - `tools/publish_sarawak.py` (run by the feeds workflow) publishes `my-swm01.json` to `my-swm12.json` on the `feeds` branch, the same format as `gb-london.json`. The apps never call Ragib's API, so nothing leaves the phone except a plain file download.
-- If the feed cannot be read, iPhone and Android ask e-Solat for the old zone, and the web app reads that zone's calendar feed. Those times are within a few minutes. If that fails too the app calculates.
-- A zone someone pinned before this change (plain SWK01 to SWK09) keeps its meaning: from 2027 it is the mufti zone of that old zone nearest to them. A pick from the new list is saved as SWM01 and so on.
+- If the feed cannot be read, the app calculates until it can (it tries again within half an hour). It does not use e-Solat's old zone as a stand in, because that table would be saved for the whole year.
+- A zone someone pinned before this change (plain SWK01 to SWK09) keeps its meaning: from 2027 it is the mufti zone of that old zone nearest to them (SWK09, Kampung Patarikan, becomes SWM02). A pick from the new list is saved as SWM01 and so on.
 - Calendar feeds for the old SWK codes keep being built from e-Solat. There is no calendar feed for SWM codes.
 
 ## What the data shows (compared 30 Dec 2026)

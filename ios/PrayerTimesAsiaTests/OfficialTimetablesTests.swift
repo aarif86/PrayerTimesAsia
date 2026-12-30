@@ -78,6 +78,7 @@ final class OfficialTimetablesTests: XCTestCase {
         // An old pin keeps its meaning: the mufti zone of that zone nearest to you.
         XCTAssertEqual(zone(2.2873, 111.8305, 2027, pin: "SWK04"), .jakim(zone: "SWM08")) // Sibu, not Kapit
         XCTAssertEqual(zone(2.0167, 112.9333, 2027, pin: "SWK04"), .jakim(zone: "SWM07"))
+        XCTAssertEqual(zone(4.93, 115.572, 2027, pin: "SWK09"), .jakim(zone: "SWM02")) // Kampung Patarikan
         XCTAssertEqual(zone(1.5535, 110.3593, 2027, pin: "SWM11"), .jakim(zone: "SWM11"))
         XCTAssertEqual(zone(1.5535, 110.3593, 2026, pin: "SWM11"), .jakim(zone: "SWK07"))
         let s = OfficialTimetables.Source.jakim(zone: "SWM05")

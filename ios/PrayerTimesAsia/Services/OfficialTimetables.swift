@@ -243,9 +243,6 @@ final class OfficialTimetables {
         "SWM07": "SWK04", "SWM08": "SWK04", "SWM09": "SWK05", "SWM10": "SWK06", "SWM11": "SWK07", "SWM12": "SWK08",
     ]
 
-    /// The old e-Solat zone for a mufti zone: where the app goes if the mufti's copy cannot be read.
-    static func jakimZoneBefore2027(_ zone: String) -> String { sarawakBefore2027[zone] ?? zone }
-
     /// Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
     /// JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
     private static let selangorBefore2027: [String: String] = [
@@ -272,6 +269,7 @@ final class OfficialTimetables {
         if reusedZones.contains(pin) {
             return nearestJakimZoneAndDistance(to: c, only: { selangorBefore2027[$0] == pin })?.0 ?? pin
         }
+        if pin == "SWK09" { return "SWM02" } // Kampung Patarikan
         if pin.count == 5, pin.hasPrefix("SWK0"), pin.last.map({ $0 != "0" && $0.isNumber }) == true {
             return nearestJakimZoneAndDistance(to: c, only: { sarawakBefore2027[$0] == pin })?.0 ?? pin
         }
@@ -333,13 +331,9 @@ final class OfficialTimetables {
                     table = try Self.parseLondon(try await Self.get(Self.muisFeed)).filter { $0.key.hasPrefix("\(year)-") }
                 }
             case .jakim(let zone) where Self.isMuftiZone(zone):
-                // Sarawak's twelve zones: the app's own copy of the mufti's timetable. If it cannot be
-                // read, e-Solat's old zone for the place is closer, within a few minutes, than the calculation.
-                if let fromFeed = try? Self.parseLondon(try await Self.get(Self.muftiFeed(zone: zone))).filter({ $0.key.hasPrefix("\(year)-") }), fromFeed.count > 25 {
-                    table = fromFeed
-                } else {
-                    table = try await Self.fetchJAKIM(zone: Self.jakimZoneBefore2027(zone), year: year)
-                }
+                // Sarawak's twelve zones: the app's own copy of the mufti's timetable. e-Solat's old zone is not
+                // used as a stand in, since it would be saved for the whole year. Until the copy is read, the calculation shows.
+                table = try Self.parseLondon(try await Self.get(Self.muftiFeed(zone: zone))).filter { $0.key.hasPrefix("\(year)-") }
             case .jakim(let zone):
                 table = try await Self.fetchJAKIM(zone: zone, year: year)
             case .kemenag(let regency):

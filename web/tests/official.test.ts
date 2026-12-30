@@ -239,6 +239,7 @@ describe('Sarawak from 1 January 2027 (twelve mufti zones, SWM01 to SWM12)', () 
     expect(zone(my(2.2873, 111.8305), 2027, 'SWK04')).toBe('SWM08') // Sibu, not Kapit
     expect(zone(my(2.0167, 112.9333), 2027, 'SWK04')).toBe('SWM07') // Kapit
     expect(zone(my(1.5535, 110.3593), 2027, 'SWK08')).toBe('SWM12')
+    expect(zone(my(4.93, 115.572), 2027, 'SWK09')).toBe('SWM02') // Kampung Patarikan
     expect(zone(my(1.5535, 110.3593), 2027, 'SWM11')).toBe('SWM11') // a pick from the new list
     expect(zone(my(1.5535, 110.3593), 2026, 'SWM11')).toBe('SWK07')
   })

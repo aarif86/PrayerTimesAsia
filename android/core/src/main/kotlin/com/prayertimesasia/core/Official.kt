@@ -161,9 +161,6 @@ object Official {
         "SWM07" to "SWK04", "SWM08" to "SWK04", "SWM09" to "SWK05", "SWM10" to "SWK06", "SWM11" to "SWK07", "SWM12" to "SWK08",
     )
 
-    /** The old e-Solat zone for a mufti zone: where the app goes if the mufti's copy cannot be read. */
-    fun jakimZoneBefore2027(zone: String): String = SARAWAK_BEFORE_2027[zone] ?: zone
-
     /**
      * Selangor's nine district zones, and the larger zone each was in until 31 Dec 2026.
      * JAKIM reused SGR01 to SGR03, so the same code is another area from 1 January 2027.
@@ -186,6 +183,7 @@ object Official {
      */
     fun jakimPinZone(pin: String, c: Coordinates): String =
         if (pin in REUSED) nearestJakimZoneAndDistance(c) { SELANGOR_BEFORE_2027[it] == pin }?.first ?: pin
+        else if (pin == "SWK09") "SWM02" // Kampung Patarikan
         else if (Regex("^SWK0[1-9]$").matches(pin)) nearestJakimZoneAndDistance(c) { SARAWAK_BEFORE_2027[it] == pin }?.first ?: pin
         else pin.removeSuffix("-2027")
 

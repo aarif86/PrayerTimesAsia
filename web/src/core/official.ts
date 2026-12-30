@@ -228,9 +228,6 @@ export function jakimZoneInYear(zone: string, year: number): string {
   return year < 2027 ? SELANGOR_BEFORE_2027[zone] ?? SARAWAK_BEFORE_2027[zone] ?? zone : zone
 }
 
-/** The old e-Solat zone for a mufti zone: where the app goes if the mufti's copy cannot be read. */
-export const jakimZoneBefore2027 = (zone: string): string => SARAWAK_BEFORE_2027[zone] ?? zone
-
 /** What the zone list saves: SGR01 to SGR03 carry "-2027", so a pin made before then is never read as the new district. */
 export function jakimPin(zone: string): string {
   return /^SGR0[1-3]$/.test(zone) ? `${zone}-2027` : zone
@@ -239,6 +236,7 @@ export function jakimPin(zone: string): string {
 /** The zone (2027 codes) a saved pin means. A plain SGR01 to SGR03 is one of the old, larger zones: the nearest of its districts. A plain SWK01 to SWK09 is an old Sarawak zone: the nearest mufti zone that was in it. */
 export function jakimPinZone(pin: string, c: Coordinates): string {
   if (/^SGR0[1-3]$/.test(pin)) return nearestJakimZoneAndDistance(c, (z) => SELANGOR_BEFORE_2027[z] === pin)?.zone ?? pin
+  if (pin === 'SWK09') return 'SWM02' // Kampung Patarikan
   if (/^SWK0[1-9]$/.test(pin)) return nearestJakimZoneAndDistance(c, (z) => SARAWAK_BEFORE_2027[z] === pin)?.zone ?? pin
   return pin.replace(/-2027$/, '')
 }
