@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * What the phone sends (app/.../widget/WatchSender.kt): the next 7 days of times, the look,
+ * What the phone sends (app/.../widget/WatchSender.kt): yesterday and the next 7 days of times, the look,
  * and the phone's own words, so the watch needs no location, network or word list.
  */
 @Serializable

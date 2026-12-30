@@ -20,7 +20,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.time.Instant
 
 /**
- * Sends the next 7 days of times, already merged with the official tables, to a paired
+ * Sends yesterday and the next 7 days of times, already merged with the official tables, to a paired
  * Wear OS watch, as the iPhone does for the Apple Watch. The watch needs no location or
  * network of its own. The words are sent too, so the watch speaks the phone's language.
  * The format is read by wear/.../WatchSnapshot.kt, keep the two in step.
@@ -34,7 +34,7 @@ object WatchSender {
     fun snapshotJson(r: Resolver, now: Instant, words: Words): String? {
         val place = r.activePlace ?: return null
         val entries = ArrayList<JsonObject>()
-        for (offset in 0..6) {
+        for (offset in -1..6) {
             val day = r.day(now, offset) ?: continue
             for (p in Prayer.all) {
                 val t = day.times[p] ?: continue
