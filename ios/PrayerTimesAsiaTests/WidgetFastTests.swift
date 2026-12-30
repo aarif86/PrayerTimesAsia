@@ -68,3 +68,69 @@ final class WidgetFastTests: XCTestCase {
         XCTAssertNil(back.fasts)
     }
 }
+
+/// What the main widgets say: the prayer, its countdown and which row is lit and dimmed.
+final class WidgetNowTests: XCTestCase {
+    private let tz = TimeZone(identifier: "Asia/Singapore")!
+
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = tz
+        return cal.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func snapshot(fasts: [WidgetSnapshot.Fast]? = nil) -> WidgetSnapshot {
+        let days = [30, 31].map { d in
+            WidgetSnapshot.Day(year: 2026, month: 12, day: d, times: [
+                "fajr": at(d, 5, 43), "sunrise": at(d, 7, 6), "dhuhr": at(d, 13, 9),
+                "asr": at(d, 16, 33), "maghrib": at(d, 19, 10), "isha": at(d, 20, 24)])
+        }
+        return WidgetSnapshot(placeName: "Singapore", flag: "", timeZoneID: tz.identifier, naming: .malay, use24Hour: false,
+                              sourceLabel: "MUIS", days: days, updated: .now, fasts: fasts,
+                              fastWords: .init(imsak: "Imsak", berbuka: "Berbuka"))
+    }
+
+    func testAnOpenPrayerCountsWhatIsLeft() {
+        let s = snapshot(), now = at(30, 17, 36)
+        let w = WidgetNow(s, at: now)
+        XCTAssertEqual(w?.prayer, .asr)
+        XCTAssertEqual(w?.until, at(30, 19, 10))
+        XCTAssertEqual(w?.isNext, false)
+        let day = s.day(containing: now)!
+        XCTAssertEqual(Prayer.allCases.filter { w!.isPast($0, day: day, at: now) }, [.fajr, .sunrise, .dhuhr])
+    }
+
+    func testAfterSyurukTheNextPrayerLeads() {
+        let w = WidgetNow(snapshot(), at: at(30, 10, 53))
+        XCTAssertEqual(w?.prayer, .dhuhr)
+        XCTAssertEqual(w?.isNext, true)
+    }
+
+    /// The bug: the snapshot starts today, so after midnight nothing had begun and the rings were blank.
+    func testAfterMidnightIsyakIsStillOpenAndNothingIsDimmed() {
+        let s = snapshot(), now = at(30, 1, 0)
+        let w = WidgetNow(s, at: now)
+        XCTAssertEqual(w?.prayer, .isha)
+        XCTAssertEqual(w?.until, at(30, 5, 43))
+        XCTAssertEqual(w?.isNext, false)
+        let day = s.day(containing: now)!
+        XCTAssertTrue(Prayer.allCases.allSatisfy { !w!.isPast($0, day: day, at: now) })
+    }
+
+    func testRamadanLightsWhatItCountsTo() {
+        let s = snapshot(fasts: [.init(imsak: at(30, 5, 33), berbuka: at(30, 19, 10)), .init(imsak: at(31, 5, 33), berbuka: at(31, 19, 10))])
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.prayer, .maghrib)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.name, "Berbuka")
+        XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.prayer, .fajr)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.until, at(31, 5, 33))
+    }
+
+    func testTheSunStaysOnItsCurve() {
+        let day = snapshot().day(containing: at(30, 12))!
+        XCTAssertEqual(WidgetSunCurve.sun(day: day, now: at(30, 13, 9), timeZone: tz).x, WidgetSunCurve.column(2), accuracy: 0.5)
+        for hour in 0..<24 {
+            let p = WidgetSunCurve.sun(day: day, now: at(30, hour), timeZone: tz)
+            XCTAssertTrue((0...WidgetSunCurve.width).contains(p.x) && (0...WidgetSunCurve.height).contains(p.y), "hour \(hour)")
+        }
+    }
+}

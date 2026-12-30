@@ -20,14 +20,27 @@ import com.prayertimesasia.app.data.Directories
 import com.prayertimesasia.app.data.OfficialRepository
 import com.prayertimesasia.app.widget.NextPrayerContent
 import com.prayertimesasia.app.widget.TimetableContent
+import com.prayertimesasia.app.widget.DayStripContent
+import com.prayertimesasia.app.widget.WidgetChoices
+import com.prayertimesasia.app.widget.WidgetFace
+import com.prayertimesasia.app.widget.WidgetModel
+import com.prayertimesasia.app.widget.WidgetNow
+import com.prayertimesasia.app.widget.WidgetShow
+import com.prayertimesasia.app.widget.WidgetSize
 import com.prayertimesasia.app.widget.widgetTestState
 import com.prayertimesasia.core.Appearance
+import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.Preferences
+import com.prayertimesasia.core.SeasonPreview
 import com.prayertimesasia.core.TodayStyle
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import com.prayertimesasia.app.widget.DayStripWidget
+import com.prayertimesasia.app.widget.NextPrayerWidget
+import com.prayertimesasia.app.widget.TimetableWidget
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -45,7 +58,6 @@ import java.util.Locale
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xxhdpi")
 class WidgetTest {
     private val night = DemoConfig.night
-    private val morning = DemoConfig.morning
 
     @After fun clear() { widgetTestState = null }
 
@@ -74,7 +86,7 @@ class WidgetTest {
         val rv = runBlocking { widget.runComposition(ctx, AppWidgetId(1), options).first() }
         val d = ctx.resources.displayMetrics.density
         val pad = (16 * d).toInt()
-        val host = FrameLayout(ctx).apply { setBackgroundColor(Color.rgb(0x1F, 0x8A, 0x8F)); setPadding(pad, pad, pad, pad) }
+        val host = FrameLayout(ctx).apply { layoutDirection = ctx.resources.configuration.layoutDirection; setBackgroundColor(Color.rgb(0x1F, 0x8A, 0x8F)); setPadding(pad, pad, pad, pad) }
         val view = rv.apply(ctx, host)
         showCountdowns(view)
         host.addView(view)
@@ -82,7 +94,13 @@ class WidgetTest {
             View.MeasureSpec.makeMeasureSpec((h * d).toInt() + 2 * pad, View.MeasureSpec.EXACTLY))
         host.layout(0, 0, host.measuredWidth, host.measuredHeight)
         val bmp = android.graphics.Bitmap.createBitmap(host.measuredWidth, host.measuredHeight, android.graphics.Bitmap.Config.ARGB_8888)
-        host.draw(android.graphics.Canvas(bmp))
+        // The phone rounds a widget's corners itself; a plain drawing does not, so cut them here.
+        val canvas = android.graphics.Canvas(bmp)
+        canvas.drawColor(Color.rgb(0x1F, 0x8A, 0x8F))
+        canvas.clipPath(android.graphics.Path().apply {
+            addRoundRect(pad.toFloat(), pad.toFloat(), pad + w * d, pad + h * d, 24 * d, 24 * d, android.graphics.Path.Direction.CW)
+        })
+        host.draw(canvas)
         val file = java.io.File("build/outputs/roborazzi/w-$name.png").also { it.parentFile?.mkdirs() }
         file.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -99,35 +117,137 @@ class WidgetTest {
     private fun d(style: TodayStyle, now: java.time.Instant, appearance: Appearance = Appearance.DARK) =
         DemoConfig("home", style, appearance, Tab.PRAYER, now)
 
-    // Next prayer: small, wide and large (the large one is the whole day in the app's look).
-    @Test fun next_small_night() = shoot("next-small-night", d(TodayStyle.CENTRE, night), 110, 110) { NextPrayerContent(it) }
-    @Test fun next_small_day() = shoot("next-small-day", d(TodayStyle.CENTRE, morning), 110, 110) { NextPrayerContent(it) }
-    @Test fun next_wide_night() = shoot("next-wide-night", d(TodayStyle.CENTRE, night), 250, 110) { NextPrayerContent(it) }
-    @Test fun next_wide_day() = shoot("next-wide-day", d(TodayStyle.CENTRE, morning), 250, 110) { NextPrayerContent(it) }
-    @Test fun next_large_bands_night() = shoot("next-large-bands-night", d(TodayStyle.BANDS, night), 250, 300) { NextPrayerContent(it) }
-    @Test fun next_large_bands_day() = shoot("next-large-bands-day", d(TodayStyle.BANDS, morning), 250, 300) { NextPrayerContent(it) }
-    @Test fun next_large_dial_night() = shoot("next-large-gold-night", d(TodayStyle.GOLD, night), 250, 300) { NextPrayerContent(it) }
-    @Test fun next_wide_bands_night() = shoot("next-wide-bands-night", d(TodayStyle.BANDS, night), 250, 110) { NextPrayerContent(it) }
-    @Test fun next_small_bands_day() = shoot("next-small-bands-day", d(TodayStyle.BANDS, morning), 110, 110) { NextPrayerContent(it) }
-    @Test fun next_large_list_day() = shoot("next-large-list-day", d(TodayStyle.CENTRE, morning), 250, 300) { NextPrayerContent(it) }
+    private val afternoon = Instant.parse("2026-12-30T09:36:00Z") // 5:36 pm in Singapore, Asar open
+
+    /** One widget in the five looks, by day in light and by night in dark. */
+    private fun looks(name: String, w: Int, h: Int, show: WidgetShow = WidgetShow(), content: @Composable (Context) -> Unit) {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        WidgetChoices.setAll(ctx, show.place, show.dates)
+        TodayStyle.looks.forEach { st ->
+            val n = st.name.lowercase()
+            shoot("$name-$n-day", d(st, afternoon, Appearance.LIGHT), w, h, content)
+            shoot("$name-$n-night", d(st, night), w, h, content)
+        }
+        WidgetChoices.setAll(ctx, place = true, dates = true)
+    }
+
+    @Test fun next_small() = looks("small", 158, 158) { NextPrayerContent(it) }
+    @Test fun next_small_no_place() = looks("small-clean", 158, 158, WidgetShow(place = false)) { NextPrayerContent(it) }
+    @Test fun next_small_tiny() = looks("small-tiny", 110, 110) { NextPrayerContent(it) }
+    @Test fun next_medium() = looks("medium", 338, 158) { NextPrayerContent(it) }
+    @Test fun next_medium_no_place() = looks("medium-clean", 338, 158, WidgetShow(place = false)) { NextPrayerContent(it) }
+    @Test fun next_medium_tiny() = looks("medium-tiny", 250, 110) { NextPrayerContent(it) }
+    @Test fun next_large() = looks("large", 338, 354) { NextPrayerContent(it) }
+    @Test fun next_large_no_dates() = looks("large-clean", 338, 354, WidgetShow(dates = false)) { NextPrayerContent(it) }
+    @Test fun strip() = looks("strip", 338, 158) { DayStripContent(it) }
+    @Test fun strip_no_dates() = looks("strip-nodates", 338, 158, WidgetShow(dates = false)) { DayStripContent(it) }
+    @Test fun strip_clean() = looks("strip-clean", 338, 158, WidgetShow(place = false, dates = false)) { DayStripContent(it) }
+    @Test fun strip_tiny() = looks("strip-tiny", 250, 110) { DayStripContent(it) }
+    @Test fun timetable_normal() = looks("timetable-normal", 280, 280) { TimetableContent(it) }
+    @Test fun timetable_narrow() = looks("timetable-narrow", 180, 180) { TimetableContent(it) }
+
+    // Arabic: the times run from the right, and the sun with them.
+    @Test @Config(qualifiers = "ar-ldrtl-w393dp-h852dp-xxhdpi")
+    fun strip_arabic() = looks("strip-arabic", 338, 158) { DayStripContent(it) }
+
+    // A long place name, and a long wait.
+    @Test fun long_place() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        TodayStyle.looks.forEach { st ->
+            for (dates in listOf(true, false)) {
+                WidgetChoices.setAll(ctx, dates = dates)
+                val m = WidgetModel.from(state(d(st, night)).resolver, night, st)!!.copy(placeName = "Bandar Seri Iskandar, Perak Tengah")
+                shoot("long-${st.name.lowercase()}-${if (dates) "day" else "night"}", d(st, night), 338, 158) {
+                    WidgetFace(it, m, WidgetSize.STRIP, androidx.glance.LocalSize.current, WidgetShow(st, dates = dates))
+                }
+            }
+        }
+        WidgetChoices.setAll(ctx, place = true, dates = true)
+    }
+
+    // Ramadan counts to Berbuka by day; after midnight Isyak is still open.
+    @Test fun ramadan_and_midnight() {
+        TodayStyle.looks.forEach { st ->
+            val n = st.name.lowercase()
+            shoot("ramadan-$n", d(st, afternoon).copy(season = SeasonPreview.RAMADAN), 338, 158) { DayStripContent(it) }
+            shoot("midnight-$n", d(st, Instant.parse("2026-12-29T17:00:00Z")), 338, 158) { DayStripContent(it) }
+        }
+    }
 
     // The pictures the launcher's widget picker shows (copied into res/drawable-nodpi).
     @Test fun picker_previews() {
         shoot("preview-next", d(TodayStyle.CENTRE, night), 160, 160) { NextPrayerContent(it) }
-        shoot("preview-timetable", d(TodayStyle.BANDS, night), 300, 300) { TimetableContent(it) }
+        shoot("preview-day-strip", d(TodayStyle.CENTRE, night), 338, 158) { DayStripContent(it) }
+        shoot("preview-timetable", d(TodayStyle.BANDS, night), 320, 320) { TimetableContent(it) }
     }
 
-    // Today's timetable in all five looks, night and day, at a normal, a tall and a short size.
-    private fun looks(size: String, w: Int, h: Int) {
-        listOf(TodayStyle.CENTRE to "centre", TodayStyle.SUN_PATH to "sunpath", TodayStyle.BANDS to "bands",
-            TodayStyle.SIMPLE to "simple", TodayStyle.GOLD to "gold").forEach { (st, n) ->
-            shoot("timetable-$n-$size-night", d(st, night), w, h) { TimetableContent(it) }
-            shoot("timetable-$n-$size-day", d(st, morning, Appearance.LIGHT), w, h) { TimetableContent(it) }
+    // Android refuses a widget whose pictures take more than one and a half screens of memory, all its sizes together.
+    @OptIn(ExperimentalGlanceApi::class)
+    @Test fun allSizesTogetherStayWellUnderTheMemoryLimit() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val screen = ctx.resources.displayMetrics
+        val limit = 1.5 * screen.widthPixels * screen.heightPixels * 4
+        TodayStyle.looks.forEach { st ->
+            widgetTestState = state(d(st, night))
+            listOf(NextPrayerWidget(), DayStripWidget(), TimetableWidget()).forEach { widget ->
+                val rv = runBlocking { widget.runComposition(ctx, AppWidgetId(1), Bundle()).first() }
+                val used = android.widget.RemoteViews::class.java.getMethod("estimateMemoryUsage").invoke(rv) as Int
+                println("MEMORY ${st.name} ${widget.javaClass.simpleName} ${used / 1024} KB of ${(limit / 1024).toInt()} KB")
+                assertTrue("${st.name} ${widget.javaClass.simpleName} $used", used < limit * 0.6)
+            }
         }
     }
-    @Test fun timetable_normal() = looks("normal", 280, 280)
-    @Test fun timetable_tall() = looks("tall", 280, 360)
-    @Test fun timetable_short() = looks("short", 280, 190)
+
+    // What the widgets say: the same cases as the iPhone's WidgetNowTests.
+    private fun model(now: String, season: SeasonPreview = SeasonPreview.OFF): WidgetModel {
+        val at = Instant.parse(now)
+        return WidgetModel.from(state(d(TodayStyle.CENTRE, at).copy(season = season)).resolver, at)!!
+    }
+
+    @Test fun anOpenPrayerCountsWhatIsLeft() {
+        val m = model("2026-12-30T09:36:00Z")
+        val w = WidgetNow.of(m)!!
+        assertEquals(Prayer.ASR, w.prayer)
+        assertEquals(m.day.time(Prayer.MAGHRIB), w.until)
+        assertEquals(false, w.isNext)
+        assertEquals(listOf(Prayer.FAJR, Prayer.SUNRISE, Prayer.DHUHR), Prayer.all.filter { w.isPast(it, m) })
+    }
+
+    @Test fun afterSyurukTheNextPrayerLeads() {
+        val w = WidgetNow.of(model("2026-12-30T02:53:00Z"))!!
+        assertEquals(Prayer.DHUHR, w.prayer)
+        assertEquals(true, w.isNext)
+    }
+
+    @Test fun afterMidnightIsyakIsStillOpenAndNothingIsDimmed() {
+        val m = model("2026-12-29T17:00:00Z")
+        val w = WidgetNow.of(m)!!
+        assertEquals(Prayer.ISHA, w.prayer)
+        assertEquals(m.day.time(Prayer.FAJR), w.until)
+        assertEquals(false, w.isNext)
+        assertEquals(emptyList<Prayer>(), Prayer.all.filter { w.isPast(it, m) })
+    }
+
+    @Test fun ramadanLightsWhatItCountsTo() {
+        val day = model("2026-12-30T06:00:00Z", SeasonPreview.RAMADAN)
+        assertEquals(Prayer.MAGHRIB, WidgetNow.of(day)!!.prayer)
+        assertEquals(day.fast!!.label, WidgetNow.of(day)!!.name)
+        val late = model("2026-12-30T13:00:00Z", SeasonPreview.RAMADAN)
+        assertEquals(Prayer.FAJR, WidgetNow.of(late)!!.prayer)
+        assertEquals(late.fast!!.at, WidgetNow.of(late)!!.until)
+    }
+
+    @Test fun aWidgetKeepsItsOwnChoicesUntilSettingsChangesThemAll() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        WidgetChoices.setAll(ctx, place = true, dates = true)
+        WidgetChoices.set(ctx, 7, WidgetShow(TodayStyle.GOLD, place = false, dates = false))
+        assertEquals(WidgetShow(TodayStyle.GOLD, place = false, dates = false), WidgetChoices.of(ctx, 7))
+        assertEquals(WidgetShow(), WidgetChoices.of(ctx, 8))
+        WidgetChoices.setAll(ctx, dates = true)
+        assertEquals(WidgetShow(TodayStyle.GOLD, place = false, dates = true), WidgetChoices.of(ctx, 7))
+        WidgetChoices.forget(ctx, intArrayOf(7))
+        assertEquals(WidgetShow(), WidgetChoices.of(ctx, 7))
+    }
 
     // The cause of "Open Prayer Times Asia to set your location" on a resize: a freshly started
     // process has no live GPS place, so the widget must fall back to home instead of giving up.

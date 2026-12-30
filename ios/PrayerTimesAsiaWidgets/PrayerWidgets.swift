@@ -5,6 +5,7 @@ import WidgetKit
 struct PrayerTimesAsiaWidgets: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
+        DayStripWidget()
         NowNextWidget()
         CurrentPrayerWidget()
         DayBarWidget()
@@ -69,6 +70,12 @@ extension WidgetSnapshot {
                 if t > now { dates.insert(t) }
             }
         }
+        // The new day's times and dates, right at midnight.
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = snapshot?.timeZone ?? .current
+        if let midnight = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)), midnight < now.addingTimeInterval(43_200) {
+            dates.insert(midnight)
+        }
         // Singapore: the second Jumaat the person chose, so the countdown moves on right at it.
         if let second = SecondJumuah.at(now: now) { dates.insert(second) }
         // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
@@ -100,62 +107,6 @@ extension WidgetSnapshot {
         preview.style = saved?.style
         preview.appearance = saved?.appearance
         return preview
-    }
-}
-
-// MARK: Home Screen widget
-
-struct NextPrayerWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "NextPrayer", provider: PrayerProvider()) { entry in
-            NextPrayerView(entry: entry)
-        }
-        .configurationDisplayName("Next prayer")
-        .description("The next prayer and how long to wait.")
-        // Large too, so "Large" shows when someone touches and holds this widget to
-        // resize it (it opens the full timetable, in the Prayer screen's look).
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
-        .contentMarginsDisabled()
-    }
-}
-
-struct NextPrayerView: View {
-    @Environment(\.widgetFamily) private var family
-    let entry: PrayerEntry
-
-    var body: some View {
-        if family == .systemLarge {
-            // The big size is the whole day, the same card as "Today's timetable" in the app's own look.
-            let style = WidgetStyleChoice.app.resolved(entry.snapshot)
-            AnyView(TimetableCard(snapshot: entry.snapshot, date: entry.date, style: style))
-                .widgetScheme(entry.snapshot)
-                .containerBackground(for: .widget) {
-                    TimetableCard.background(entry.snapshot, at: entry.date, style: style).widgetScheme(entry.snapshot)
-                }
-        } else {
-            smallOrMedium
-        }
-    }
-
-    private var smallOrMedium: some View {
-        Group {
-            if let s = entry.snapshot, let next = s.next(after: entry.date) {
-                let style = WidgetStyleChoice.app.resolved(s)
-                let head = NextPrayerCard.headline(s, next: next, date: entry.date)
-                AnyView(NextPrayerCard(snapshot: s, date: entry.date, style: style, head: head, medium: family == .systemMedium))
-                    .widgetScheme(s)
-                    .containerBackground(for: .widget) {
-                        NextPrayerCard.background(s, date: entry.date, style: style, head: head, medium: family == .systemMedium)
-                            .widgetScheme(s)
-                    }
-            } else {
-                Text(W("widget.setLocation"))
-                    .font(.caption)
-                    .foregroundStyle(.white)
-                    .padding()
-                    .containerBackground(for: .widget) { SkyColors.preDawn.top.color }
-            }
-        }
     }
 }
 

@@ -1,5 +1,8 @@
 package com.prayertimesasia.app
 
+import com.prayertimesasia.app.ui.WidgetPreviewContent
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithText
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,8 +27,11 @@ import com.prayertimesasia.app.ui.masjid.NearbyCache
 import com.prayertimesasia.app.ui.masjid.OsmTiles
 import com.prayertimesasia.app.ui.settings.SettingsScreen
 import com.prayertimesasia.app.ui.theme.LivingSkyBackground
-import com.prayertimesasia.app.widget.TimetableCardPreview
-import com.prayertimesasia.app.widget.WidgetModel
+import com.prayertimesasia.app.widget.MainWidgetPreview
+import com.prayertimesasia.app.widget.WidgetChoicesContent
+import com.prayertimesasia.app.widget.WidgetShow
+import com.prayertimesasia.app.widget.WidgetSize
+import com.prayertimesasia.app.widget.widgetTestState
 import com.prayertimesasia.core.Appearance
 import com.prayertimesasia.core.withAlertChoice
 import com.prayertimesasia.core.Coordinates
@@ -242,15 +248,48 @@ class ScreenshotTest {
     // The big widget in its styles, as the app previews it.
     private fun widget(name: String, style: TodayStyle, appearance: Appearance = Appearance.DARK) {
         val s = state(d(style, appearance))
+        widgetTestState = s
         compose.setContent {
             SkyTheme(s) {
                 Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFF5B6E86)), contentAlignment = Alignment.Center) {
-                    WidgetModel.from(s.resolver, s.now, style, appearance == Appearance.DARK)?.let { TimetableCardPreview(it) }
+                    MainWidgetPreview(WidgetSize.LARGE, WidgetShow(style), appearance == Appearance.DARK)
                 }
             }
         }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/$name.png")
+        widgetTestState = null
+    }
+
+    // One widget's own settings, as the launcher opens them.
+    private fun choices(name: String, appearance: Appearance) {
+        val s = state(d(TodayStyle.CENTRE, appearance))
+        widgetTestState = s
+        compose.setContent { SkyTheme(s) { WidgetChoicesContent(s, 1, WidgetSize.STRIP) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/$name.png")
+        widgetTestState = null
+    }
+    @Test fun widget_choices() = choices("12i-widget-choices", Appearance.DARK)
+    @Test fun widget_choices_light() = choices("12j-widget-choices-light", Appearance.LIGHT)
+
+    // See the widgets, and the two switches in Settings.
+    @Test fun widget_gallery() {
+        val s = state(d(TodayStyle.CENTRE))
+        widgetTestState = s
+        compose.setContent { SkyTheme(s) { Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFF15182E))) { WidgetPreviewContent(s) } } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/12k-widget-gallery.png")
+        widgetTestState = null
+    }
+    @Test fun widget_settings() {
+        val s = state(d(TodayStyle.CENTRE))
+        compose.setContent {
+            SkyTheme(s) { Box(Modifier.fillMaxSize()) { LivingSkyBackground(s.skyNow); SettingsScreen(s, {}, {}, {}, rememberLazyListState(initialFirstVisibleItemIndex = 5)) } }
+        }
+        compose.onNodeWithText(ApplicationProvider.getApplicationContext<Context>().getString(R.string.phone_settings_devicesRowWear)).performClick()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/12l-widget-settings.png")
     }
 
     @Test fun widget_list() = widget("12-widget-list", TodayStyle.CENTRE)

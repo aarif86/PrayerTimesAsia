@@ -80,8 +80,12 @@ struct WidgetSnapshot: Codable, Sendable {
         return SecondJumuah.apply(next, dhuhr: day(containing: now)?.time(.dhuhr), now: now)
     }
 
+    /// The prayer time that began last. The snapshot starts today, so between midnight and Subuh that is
+    /// last night's Isyak, taken as today's a day earlier. Without it the rings were blank until Subuh.
     func current(at now: Date) -> (prayer: Prayer, time: Date)? {
-        timeline.last { $0.time <= now }
+        if let last = timeline.last(where: { $0.time <= now }) { return last }
+        guard let isha = days.first?.prayerDay?.time(.isha).addingTimeInterval(-86_400), isha <= now else { return nil }
+        return (.isha, isha)
     }
 
     func day(containing now: Date) -> PrayerDay? {

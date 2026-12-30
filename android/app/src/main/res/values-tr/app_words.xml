@@ -782,6 +782,17 @@
     <string name="widget_currentHint" formatted="false">Şu an içinde bulunduğunuz namaz vakti, başından sonuna.</string>
     <string name="widget_dayBarName" formatted="false">Gün çubuğu</string>
     <string name="widget_dayBarHint" formatted="false">Bugünün beş namazı tek satırda, şu an nerede olduğunuzla.</string>
+    <string name="widget_timeToGo" formatted="false">{time} sonra</string>
+    <string name="widget_stripName" formatted="false">Gün şeridi</string>
+    <string name="widget_stripHint" formatted="false">Namaz, kalan süre ve bugünün altı vakti tek satırda.</string>
+    <string name="widget_look" formatted="false">Görünüm</string>
+    <string name="widget_sameAsApp" formatted="false">Uygulamayla aynı</string>
+    <string name="widget_showPlace" formatted="false">Yeri göster</string>
+    <string name="widget_showDates" formatted="false">Tarihleri göster</string>
+    <string name="widget_datesWhere" formatted="false">Tarihler Gün şeridinde ve Büyük boyutta görünür.</string>
+    <string name="widget_editIphone" formatted="false">Görünümünü seçmek, yeri ve tarihleri göstermek veya gizlemek için bir araç takımına dokunup basılı tutun, sonra Araç Takımını Düzenle deyin.</string>
+    <string name="widget_allHint" formatted="false">Bunlar tüm araçlarınız içindir. Yalnızca birini değiştirmek için ona dokunup basılı tutun ve ayarlar ya da kalem simgesine dokunun.</string>
+    <string name="widget_oneHint" formatted="false">Bunlar yalnızca bu araç içindir.</string>
     <string name="widget_nextName" formatted="false">Sonraki namaz</string>
     <string name="widget_nextHint" formatted="false">Sonraki namaz ve ne kadar bekleneceği.</string>
     <string name="widget_timetableName" formatted="false">Bugünün vakitleri</string>
