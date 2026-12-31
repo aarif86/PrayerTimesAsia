@@ -1,0 +1,4 @@
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME WidgetCheck-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.prayertimesasia.WidgetCheck.xctrunner --macro-expansion TESTPRODUCTNAME WidgetCheck --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.prayertimesasia.WidgetCheck --copy-value UIDeviceFamily /Users/runner/work/PrayerTimesAsia/PrayerTimesAsia/ios/build/check/Build/Products/Debug-iphonesimulator/WidgetCheck-Runner.app/PlugIns/WidgetCheck.xctest/Info.plist --outdir /Users/runner/work/PrayerTimesAsia/PrayerTimesAsia/ios/build/check/Build/Products/Debug-iphonesimulator/WidgetCheck-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+Test Case '-[WidgetCheck.WidgetHomeScreenTests testWidgetsLoad]' started.
+Test Case '-[WidgetCheck.WidgetHomeScreenTests testWidgetsLoad]' passed (482.562 seconds).
+** TEST SUCCEEDED **
