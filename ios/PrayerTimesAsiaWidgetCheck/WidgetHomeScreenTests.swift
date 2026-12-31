@@ -24,7 +24,8 @@ final class WidgetHomeScreenTests: XCTestCase {
         home.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
     }
 
-    private func add(_ widget: String) -> Bool {
+    /// `size`: 0, 1, 2 for the widget's small, medium and large pages in the gallery.
+    private func add(_ widget: String, size: Int = 0) -> Bool {
         // Empty places on the Home Screen, tried in turn.
         for (page, y) in [(0, 0.72), (0, 0.6), (1, 0.72), (1, 0.6), (0, 0.5)] where !button("Edit").exists {
             XCUIDevice.shared.press(.home)
@@ -41,10 +42,18 @@ final class WidgetHomeScreenTests: XCTestCase {
         guard search.waitForExistence(timeout: 15) else { give(up: "No search field"); return false }
         search.tap()
         search.typeText("Prayer Times")
-        sleep(3)
-        snap("search")
+        // A new simulator needs a while before it knows a new app's widgets.
         let hits = home.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] 'Prayer Times Asia'"))
-        guard let hit = hits.allElementsBoundByIndex.last(where: { $0.isHittable }) else { give(up: "App not in gallery"); return false }
+        var found: XCUIElement?
+        for _ in 0..<12 {
+            sleep(3)
+            found = hits.allElementsBoundByIndex.last(where: { $0.isHittable && $0.frame.minY > 150 })
+            if found != nil { break }
+            sleep(6)
+            search.typeText(XCUIKeyboardKey.delete.rawValue)
+            search.typeText("s")
+        }
+        guard let hit = found else { give(up: "App not in gallery"); return false }
         hit.tap()
         sleep(3)
         for _ in 0..<16 {
@@ -53,12 +62,13 @@ final class WidgetHomeScreenTests: XCTestCase {
             home.swipeLeft()
             usleep(700_000)
         }
-        sleep(2)
-        snap("gallery-\(widget)")
+        for _ in 0..<size { home.swipeLeft(); usleep(700_000) }
+        sleep(1)
+        snap("gallery-\(widget)-\(size)")
         guard button("Add Widget").waitForExistence(timeout: 5) else { give(up: "No Add Widget in gallery"); return false }
         button("Add Widget").tap()
         sleep(1)
-        snap("added-\(widget)")
+        snap("added-\(widget)-\(size)")
         return true
     }
 
@@ -73,11 +83,18 @@ final class WidgetHomeScreenTests: XCTestCase {
         sleep(2)
         snap("home")
         guard add("Day strip") else { return }
-        for wait in [4, 10, 20, 30] { sleep(UInt32(wait)); snap("strip-after-\(wait)s-more") }
-        guard add("Day bar") else { return }
-        sleep(10)
+        for wait in [4, 10, 20] { sleep(UInt32(wait)); snap("strip-after-\(wait)s-more") }
+        for (widget, size) in [("Day bar", 0), ("Next prayer", 0), ("Next prayer", 1), ("Next prayer", 2),
+                               ("Today's timetable", 0), ("Hijri calendar", 0)] {
+            guard add(widget, size: size) else { return }
+            sleep(8)
+            snap("loaded-\(widget)-\(size)")
+        }
         if button("Done").exists { button("Done").tap() }
-        sleep(10)
-        snap("both")
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        for page in 0..<4 { snap("page-\(page)"); home.swipeLeft(); sleep(2) }
     }
 }

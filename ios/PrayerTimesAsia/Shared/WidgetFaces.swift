@@ -27,14 +27,8 @@ enum WidgetText {
     }
 
     static func timeParts(_ s: WidgetSnapshot, _ date: Date) -> (time: String, suffix: String?) {
-        let f = DateFormatter()
-        f.timeZone = s.timeZone
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = s.use24Hour ? "HH:mm" : "h:mm"
-        let time = f.string(from: date)
-        guard !s.use24Hour else { return (time, nil) }
-        f.dateFormat = "a"
-        return (time, f.string(from: date))
+        let time = WidgetDates.text(date, s.use24Hour ? "HH:mm" : "h:mm", s.timeZone)
+        return (time, s.use24Hour ? nil : WidgetDates.text(date, "a", s.timeZone))
     }
 
     /// The prayer that carries the live "in 1:23:45": the next prayer's, or once the

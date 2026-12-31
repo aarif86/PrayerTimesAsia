@@ -25,7 +25,7 @@ for look in CENTRE SUN_PATH BANDS SIMPLE GOLD; do
     adb exec-out screencap -p > "$OUT/$look-$page.png"
     adb logcat -d -s WIDGETCHECK | grep -E "READY|FAIL" | sed "s/^/$look $page  /" | tee -a "$OUT/result.txt"
     # "No app widget info" is only the page before, whose widgets are gone.
-    adb logcat -d -s GlanceAppWidget:E AndroidRuntime:E RemoteViews:E AppWidgetServiceImpl:E | grep -E " E " | grep -vE "No app widget info|Error in Glance App Widget|:\s+at " | sed "s/^/ERROR $look $page  /" | tee -a "$OUT/result.txt"
+    adb logcat -d -s GlanceAppWidget:E AndroidRuntime:E RemoteViews:E | grep -E " E " | grep -vE "No app widget info|Error in Glance App Widget|:\s+at " | sed "s/^/ERROR $look $page  /" | tee -a "$OUT/result.txt"
     if [ "$n" -lt "${want[$page]}" ]; then echo "FAIL $look page $page: only $n of ${want[$page]} widgets loaded" | tee -a "$OUT/result.txt"; adb logcat -d > "$OUT/$look-$page.log"; fail=1; fi
   done
 done

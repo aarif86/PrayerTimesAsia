@@ -136,13 +136,7 @@ struct WidgetFace: View {
         }
 
         /// "30 Dec 2026", always the Gregorian year.
-        var gregorian: String {
-            let f = DateFormatter()
-            f.calendar = Calendar(identifier: .gregorian)
-            f.timeZone = s.timeZone
-            f.dateFormat = "d MMM yyyy"
-            return f.string(from: date)
-        }
+        var gregorian: String { WidgetDates.text(date, "d MMM yyyy", s.timeZone, locale: nil) }
         var hijri: String { Hijri.format(date, timeZone: s.timeZone, style: s.naming, adjustment: s.hijriAdjustment ?? 0) }
     }
 }
