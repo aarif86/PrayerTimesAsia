@@ -32,63 +32,24 @@ struct PrayerEntry: TimelineEntry {
 }
 
 struct PrayerProvider: TimelineProvider {
+    /// No countdown on it, so a picture an hour is enough.
+    var hourly = false
+
     func placeholder(in context: Context) -> PrayerEntry { PrayerEntry(date: .now, snapshot: .preview) }
 
     func getSnapshot(in context: Context, completion: @escaping (PrayerEntry) -> Void) {
         completion(PrayerEntry(date: .now, snapshot: WidgetSnapshot.load() ?? .preview))
     }
 
-    /// An entry every 15 minutes (the sky colour drifts) plus one exactly at each
-    /// prayer, for 12 hours, then WidgetKit asks again. Countdowns tick on their
-    /// own between entries. Kept short so the widget stays well inside its
-    /// small memory allowance.
+    /// A short list of pictures (WidgetTimes), then WidgetKit asks again. Countdowns tick on their own between them.
     func getTimeline(in context: Context, completion: @escaping (Timeline<PrayerEntry>) -> Void) {
         let snapshot = WidgetSnapshot.load()
-        let entries = WidgetSnapshot.entryDates(snapshot).map { PrayerEntry(date: $0, snapshot: snapshot) }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        let plan = WidgetTimes.plan(snapshot, hourly: hourly)
+        completion(Timeline(entries: plan.dates.map { PrayerEntry(date: $0, snapshot: snapshot) }, policy: .after(plan.reload)))
     }
 }
 
 extension WidgetSnapshot {
-    /// Now, every 5 minutes for 3 hours, then every 15 minutes up to 12 hours, and each prayer in
-    /// between. The last hour before a prayer ticks by itself (a live timer), so it needs no
-    /// per-minute entries. Fewer entries matter: iPhone draws every entry up front, and 230 big
-    /// cards used 16 s of CPU and left the widget blank (10 Dec 2026 report, build 1029).
-    static func entryDates(_ snapshot: WidgetSnapshot?, from now: Date = .now) -> [Date] {
-        var dates = Set<Date>([now])
-        let minuteStart = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60)
-        for i in 0..<36 { dates.insert(minuteStart.addingTimeInterval(Double(i) * 300)) }
-        for i in 1...36 { dates.insert(minuteStart.addingTimeInterval(10_800 + Double(i) * 900)) }
-        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
-            dates.insert(item.time)
-        }
-        // The big widget draws its countdown as plain text (live timers made it go blank), so in the
-        // last hour before each prayer it gets a fresh entry every minute to stay exact.
-        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
-            for m in 1...60 {
-                let t = item.time.addingTimeInterval(-Double(m) * 60)
-                if t > now { dates.insert(t) }
-            }
-        }
-        // The new day's times and dates, right at midnight.
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = snapshot?.timeZone ?? .current
-        if let midnight = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)), midnight < now.addingTimeInterval(43_200) {
-            dates.insert(midnight)
-        }
-        // Singapore: the second Jumaat the person chose, so the countdown moves on right at it.
-        if let second = SecondJumuah.at(now: now) { dates.insert(second) }
-        // 5 minutes and 1 minute before each prayer change, so the live seconds start on time.
-        for item in snapshot?.timeline ?? [] where item.time > now && item.time < now.addingTimeInterval(43_200) {
-            for lead in [300.0, 60.0] where item.time.addingTimeInterval(-lead) > now { dates.insert(item.time.addingTimeInterval(-lead)) }
-        }
-        // In Ramadan, Imsak too, so the countdown turns to Berbuka right on time.
-        for fast in snapshot?.fasts ?? [] where fast.imsak > now && fast.imsak < now.addingTimeInterval(43_200) {
-            dates.insert(fast.imsak)
-        }
-        return dates.sorted()
-    }
-
     /// Placeholder for the widget gallery: Singapore, calculated live.
     static var preview: WidgetSnapshot {
         let tz = TimeZone(identifier: "Asia/Singapore")!

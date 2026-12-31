@@ -209,6 +209,8 @@ object AlarmScheduler {
         r.next(now)?.let { (_, t) -> out += Alert("refresh", "", "", t, Kind.REFRESH) }
         // In Ramadan the widget also switches at Imsak and Berbuka, which are not prayer times.
         r.fastingMoment(now)?.let { (_, t) -> out += Alert("refresh-fast", "", "", t, Kind.REFRESH) }
+        // The new day's times and dates, right at midnight.
+        out += Alert("refresh-day", "", "", now.atZone(r.zone).toLocalDate().plusDays(1).atStartOfDay(r.zone).toInstant(), Kind.REFRESH)
         // The "time is running out" nudge for one prayer can land at the very minute of the "Asar in 30 min"
         // heads-up for the next. Keep the nudge, which carries the tick-it message, and drop the duplicate.
         val nudgeTimes = out.filter { it.kind == Kind.NUDGE }.map { it.at }
@@ -318,7 +320,10 @@ object AlarmScheduler {
             val t = a.at.toEpochMilli()
             try {
                 when {
-                    a.kind == Kind.REFRESH -> am.set(AlarmManager.RTC, t, pi)
+                    // Right on time, or the widgets' countdown runs past zero: set() may come an hour late.
+                    // It never wakes a sleeping phone, and Android runs it as soon as the screen is on.
+                    a.kind == Kind.REFRESH && exact -> am.setExact(AlarmManager.RTC, t, pi)
+                    a.kind == Kind.REFRESH -> am.setWindow(AlarmManager.RTC, t, 600_000, pi)
                     // A wake-up is a real alarm: the clock icon shows in the status bar and
                     // battery saving never holds it back. setAlarmClock needs no exact-alarm
                     // permission, so it is used even when that permission is off.

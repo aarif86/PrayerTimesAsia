@@ -74,7 +74,7 @@ struct PrayerTimesAsiaApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { EventLog.record(.appOpened); model.appBecameActive(); model.tickSky() }
-                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model); scheduleTopUp() }
+                    if phase == .active { model.usageVisible(true) } else if phase == .background { model.usageVisible(false); WidgetBridge.publish(model, onlyIfChanged: true); scheduleTopUp() }
                 }
                 .onChange(of: model.selectedTab) { _, tab in
                     model.usageScreen(tab)

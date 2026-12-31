@@ -1,0 +1,22 @@
+# A small project of its own, so changing the test does not build the whole app again (widget_check.sh).
+name: WidgetCheck
+options:
+  bundleIdPrefix: com.prayertimesasia
+targets:
+  WidgetCheck:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PrayerTimesAsiaWidgetCheck
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+schemes:
+  WidgetCheck:
+    build:
+      targets:
+        WidgetCheck: [test]
+    test:
+      targets: [WidgetCheck]

@@ -8,15 +8,34 @@ import WidgetKit
 @MainActor
 enum WidgetBridge {
     /// Writes the next 7 days for the widgets and asks WidgetKit to reload.
-    static func publish(_ model: AppModel) {
+    /// `onlyIfChanged` is for leaving the app: it asks only when what the widgets show is new.
+    static func publish(_ model: AppModel, onlyIfChanged: Bool = false) {
         guard let snapshot = snapshot(model) else { return }
         snapshot.save()
         #if targetEnvironment(macCatalyst)
         MacMenuBar.update(snapshot)
         #endif
         WatchSync.shared.send(snapshot)
-        WidgetCenter.shared.reloadAllTimelines()
+        reload(snapshot, onlyIfChanged: onlyIfChanged)
         LiveCountdown.refresh(model, snapshot: snapshot)
+    }
+
+    private static var shown: (content: Data, second: Date?, at: Date)?
+
+    /// Leaving the app used to redraw every widget each time, which kept iPhone busy just as a new one was being
+    /// added. Now it does so only when something changed, or after 15 minutes.
+    private static func reload(_ snapshot: WidgetSnapshot, onlyIfChanged: Bool, now: Date = .now) {
+        var same = snapshot
+        same.updated = .distantPast
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        let content = try? encoder.encode(same)
+        // The second Jumaat is kept outside the snapshot.
+        let second = SecondJumuah.at(now: now)
+        if onlyIfChanged, let content, let shown, shown.content == content, shown.second == second,
+           now.timeIntervalSince(shown.at) < 900 { return }
+        shown = content.map { ($0, second, now) }
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// The widgets count the Hijri date from Umm al-Qura plus a number of days. The app counts it from
