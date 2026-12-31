@@ -91,7 +91,9 @@ struct ChosenProvider<Choices: WidgetChoices>: AppIntentTimelineProvider {
 
     func timeline(for configuration: Choices, in context: Context) async -> Timeline<ChosenEntry> {
         let snapshot = WidgetSnapshot.load()
-        return Timeline(entries: WidgetSnapshot.entryDates(snapshot).map { entry($0, snapshot, configuration) }, policy: .atEnd)
+        // Large draws its countdown as plain text, so it alone needs a picture every minute near a prayer.
+        let plan = WidgetTimes.plan(snapshot, everyMinute: context.family == .systemLarge)
+        return Timeline(entries: plan.dates.map { entry($0, snapshot, configuration) }, policy: .after(plan.reload))
     }
 
     private func entry(_ date: Date, _ snapshot: WidgetSnapshot?, _ c: Choices) -> ChosenEntry {

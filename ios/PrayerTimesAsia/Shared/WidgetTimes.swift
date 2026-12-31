@@ -1,0 +1,61 @@
+import Foundation
+
+/// When a widget's picture changes. iPhone draws every one of these up front before it shows a new widget, so
+/// a long list means grey bars: 230 big cards once took 16 s of CPU, and on 31 Dec 2026 Day strip stood grey
+/// for up to a minute with about 300. Keep the list short, and ask again every few hours instead.
+enum WidgetTimes {
+    private static let hour: TimeInterval = 3600
+
+    /// The pictures for the next 12 hours, and when to ask for the next list. The first hours are the exact ones;
+    /// the rest are only there in case iPhone is late asking again.
+    ///
+    /// In the last hour before a prayer the countdown ticks by itself, so a picture every 15 minutes is enough
+    /// (the ring's dot moves on). `everyMinute` is for the Large widgets, whose countdown is plain text.
+    static func plan(_ snapshot: WidgetSnapshot?, from now: Date = .now, everyMinute: Bool = false) -> (dates: [Date], reload: Date) {
+        let end = now.addingTimeInterval(12 * hour)
+        // Every moment a countdown can run to.
+        var changes = (snapshot?.timeline ?? []).map(\.time) + (snapshot?.fasts ?? []).flatMap { [$0.imsak, $0.berbuka] }
+        if let second = SecondJumuah.at(now: now) { changes.append(second) }
+        changes = changes.filter { $0 > now && $0 < end.addingTimeInterval(hour) }
+
+        var dates = Set<Date>([now])
+        // Right at each change, and an hour before it, when the countdown starts to tick.
+        for change in changes { dates.formUnion([change, change.addingTimeInterval(-hour)].filter { $0 > now && $0 < end }) }
+        // The new day's times and dates, right at midnight.
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = snapshot?.timeZone ?? .current
+        if let midnight = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)), midnight < end { dates.insert(midnight) }
+
+        // Whether the countdown on show ticks by itself. In Ramadan one widget may count to Berbuka and another
+        // to the next prayer, so both must be inside their last hour.
+        func ticks(_ t: Date) -> Bool {
+            guard !everyMinute, let next = snapshot?.next(after: t)?.time, next.timeIntervalSince(t) <= hour else { return false }
+            guard let fast = snapshot?.fastMoment(at: t)?.time else { return true }
+            return fast.timeIntervalSince(t) <= hour
+        }
+        let start = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60)
+        var t = start
+        while t < end {
+            dates.insert(t)
+            let age = t.timeIntervalSince(now)
+            let step = t.addingTimeInterval(age >= 6 * hour ? 1800 : age >= 3 * hour || ticks(t) ? 900 : 300)
+            // Never step over a change: the new countdown starts its own steps from there.
+            t = changes.filter { $0 > t && $0 < step }.min() ?? step
+        }
+
+        var reload = now.addingTimeInterval(3 * hour)
+        if everyMinute {
+            // The first half hour of minutes that fall in a last hour, then a new list.
+            var minute = start, count = 0
+            while minute < reload, count < 30 {
+                if changes.contains(where: { $0 > minute && $0.timeIntervalSince(minute) <= hour }) {
+                    dates.insert(minute)
+                    count += 1
+                }
+                minute += 60
+            }
+            if count == 30 { reload = minute }
+        }
+        return (dates.sorted(), reload)
+    }
+}

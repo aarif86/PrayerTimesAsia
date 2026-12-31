@@ -148,3 +148,68 @@ final class WidgetNowTests: XCTestCase {
         }
     }
 }
+
+/// How many pictures a widget asks iPhone to draw. Too many and a new widget stands grey for up to a minute.
+final class WidgetTimesTests: XCTestCase {
+    private let tz = TimeZone(identifier: "Asia/Singapore")!
+
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = tz
+        return cal.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func snapshot(fasts: Bool = false) -> WidgetSnapshot {
+        let days = [29, 30, 31].map { d in
+            WidgetSnapshot.Day(year: 2026, month: 12, day: d, times: [
+                "fajr": at(d, 5, 43), "sunrise": at(d, 7, 6), "dhuhr": at(d, 13, 9),
+                "asr": at(d, 16, 33), "maghrib": at(d, 19, 10), "isha": at(d, 20, 24)])
+        }
+        return WidgetSnapshot(placeName: "Singapore", flag: "", timeZoneID: tz.identifier, naming: .malay, use24Hour: false,
+                              sourceLabel: "MUIS", days: days, updated: .now,
+                              fasts: fasts ? [29, 30, 31].map { .init(imsak: at($0, 5, 33), berbuka: at($0, 19, 10)) } : nil,
+                              fastWords: .init(imsak: "Imsak", berbuka: "Berbuka"))
+    }
+
+    /// Start times through a whole day, 37 minutes apart so they fall on all kinds of minutes.
+    private var starts: [Date] { (0..<39).map { at(29, 0).addingTimeInterval(Double($0) * 2220 + 20) } }
+
+    func testTheListStaysShortAllDay() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for now in starts {
+                XCTAssertTrue(WidgetTimes.plan(s, from: now).dates.count <= 75)
+                XCTAssertTrue(WidgetTimes.plan(s, from: now, everyMinute: true).dates.count <= 100)
+            }
+        }
+    }
+
+    /// Until the next list is due, no countdown on show is ever more than five minutes behind, and Large never
+    /// more than one minute in the last hour. Looks just before each new picture, when the old one is oldest.
+    func testTheCountdownStaysTrue() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for now in starts {
+                for large in [false, true] {
+                    let plan = WidgetTimes.plan(s, from: now, everyMinute: large)
+                    XCTAssertTrue(plan.reload > now && plan.reload <= now.addingTimeInterval(3 * 3600))
+                    for (drawn, after) in zip(plan.dates, plan.dates.dropFirst()) where drawn < plan.reload {
+                        let until = WidgetNow(s, at: drawn)!.until, last = min(after, plan.reload)
+                        // Never a prayer that is already over.
+                        XCTAssertTrue(until >= last)
+                        let ticking = !large && until.timeIntervalSince(drawn) <= 3600
+                        let lastHour = until.timeIntervalSince(drawn) <= 3600
+                        if !ticking { XCTAssertTrue(last.timeIntervalSince(drawn) <= (lastHour ? 60 : 300)) }
+                    }
+                }
+            }
+        }
+    }
+
+    func testAPictureRightAtEachPrayerAndAtMidnight() {
+        let dates = WidgetTimes.plan(snapshot(), from: at(29, 15, 2)).dates
+        for moment in [at(29, 15, 33), at(29, 16, 33), at(29, 18, 10), at(29, 19, 10), at(29, 20, 24), at(30, 0)] {
+            XCTAssertTrue(dates.contains(moment))
+        }
+    }
+}
