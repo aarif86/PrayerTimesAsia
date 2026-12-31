@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">Le mois hégirien avec le Ramadan et l\'Aïd marqués. Les dates sont prévues, suivez votre autorité religieuse locale.</string>
     <string name="widget_lockName" formatted="false">Prochaine prière sur l\'écran verrouillé</string>
     <string name="widget_lockHint" formatted="false">La prochaine prière sur votre écran verrouillé.</string>
+    <string name="widget_endsAt" formatted="false">{name} finit à {time}</string>
+    <string name="widget_lockGridName" formatted="false">Six horaires sur l\'écran verrouillé</string>
+    <string name="widget_lockGridHint" formatted="false">Les six horaires du jour, avec une marque sur le prochain.</string>
+    <string name="widget_lockBarName" formatted="false">Prochaine prière, avec un trait devant</string>
+    <string name="widget_lockHijriName" formatted="false">Prochaine prière et date hégirienne</string>
     <string name="widget_then" formatted="false">ENSUITE</string>
     <string name="widget_untilTime" formatted="false">jusqu\'à {time}</string>
     <string name="widget_range" formatted="false">de {from} à {to}</string>

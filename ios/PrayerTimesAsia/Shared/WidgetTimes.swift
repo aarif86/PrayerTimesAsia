@@ -16,7 +16,7 @@ enum WidgetTimes {
                      hourly: Bool = false) -> (dates: [Date], reload: Date) {
         let end = now.addingTimeInterval(12 * hour)
         // Every moment a countdown can run to.
-        var changes = (snapshot?.timeline ?? []).map(\.time) + (snapshot?.fasts ?? []).flatMap { [$0.imsak, $0.berbuka] }
+        var changes = ((snapshot?.lastNight ?? []) + (snapshot?.timeline ?? [])).map(\.time) + (snapshot?.fasts ?? []).flatMap { [$0.imsak, $0.berbuka] }
         if let second = SecondJumuah.at(now: now) { changes.append(second) }
         changes = changes.filter { $0 > now && $0 < end.addingTimeInterval(hour) }
 
@@ -62,5 +62,19 @@ enum WidgetTimes {
             if count == 30 { reload = minute }
         }
         return (dates.sorted(), reload)
+    }
+
+    /// The pictures for the Lock Screen: a minute apart in a last hour, because the countdown there reads "17 min",
+    /// and one more when "Time for Asar" is over. `ticks` marks a picture that has to stand longer than a minute,
+    /// so it uses the live timer in a last hour instead of words that would fall behind.
+    static func lock(_ snapshot: WidgetSnapshot?, from now: Date = .now) -> (pictures: [(date: Date, ticks: Bool)], reload: Date) {
+        let base = Self.plan(snapshot, from: now, everyMinute: true)
+        let begins = ((snapshot?.lastNight ?? []) + (snapshot?.timeline ?? [])).filter { $0.prayer != .sunrise }.map(\.time)
+        let over = (begins + [SecondJumuah.chosen].compactMap { $0 }).map { $0.addingTimeInterval(LockMoment.startedFor) }
+        let dates = Set(base.dates + over.filter { $0 > now && $0 < now.addingTimeInterval(12 * hour) }).sorted()
+        let pictures = dates.indices.map { i in
+            (date: dates[i], ticks: i + 1 == dates.count || dates[i + 1].timeIntervalSince(dates[i]) > 61)
+        }
+        return (pictures, base.reload)
     }
 }

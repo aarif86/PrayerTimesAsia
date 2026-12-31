@@ -37,7 +37,8 @@ text = "\n".join(lines)
 # The widget picker (the gallery iOS shows) is drawn by the system in the phone's language, not the
 # App words choice, so the English text in the widgets is looked up in each language's .lproj folder.
 PICKER = ["nowNextName", "nowNextHint", "currentName", "currentHint", "dayBarName", "dayBarHint", "stripName", "stripHint", "nextName", "nextHint",
-          "timetableName", "timetableHint", "hijriName", "hijriHint", "lockName", "lockHint"]
+          "timetableName", "timetableHint", "hijriName", "hijriHint", "lockName", "lockHint",
+          "lockGridName", "lockGridHint", "lockBarName", "lockHijriName"]
 # Lines whose picker text in the widgets carries extra English (the timetable also says how to pick a look).
 EXTRA = {"timetableHint": " Touch and hold, then Edit Widget, to pick a look."}
 WIDGETS = ROOT / "ios/PrayerTimesAsiaWidgets"

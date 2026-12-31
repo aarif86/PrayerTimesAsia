@@ -227,3 +227,132 @@ final class WidgetTimesTests: XCTestCase {
         }
     }
 }
+
+/// The Lock Screen: what the line above the clock says through the day, and how often it is drawn.
+final class LockScreenTests: XCTestCase {
+    private let tz = TimeZone(identifier: "Asia/Singapore")!
+
+    /// Friday 1 and Saturday 2 January 2027, the real MUIS times.
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = tz
+        return cal.date(from: DateComponents(year: 2027, month: 1, day: day, hour: hour, minute: minute))!
+    }
+
+    private func snapshot(fasts: Bool = false) -> WidgetSnapshot {
+        let days = [1, 2, 3].map { d in
+            WidgetSnapshot.Day(year: 2027, month: 1, day: d, times: [
+                "fajr": at(d, 5, 44), "sunrise": at(d, 7, 8), "dhuhr": at(d, 13, 10),
+                "asr": at(d, 16, 34), "maghrib": at(d, 19, 10), "isha": at(d, 20, 25)])
+        }
+        return WidgetSnapshot(placeName: "Singapore", flag: "", timeZoneID: tz.identifier, naming: .malay, use24Hour: false,
+                              sourceLabel: "MUIS", days: days, updated: .now,
+                              fasts: fasts ? [1, 2, 3].map { .init(imsak: at($0, 5, 34), berbuka: at($0, 19, 10)) } : nil,
+                              fastWords: .init(imsak: "Imsak", berbuka: "Berbuka"))
+    }
+
+    func testTheLineFollowsTheDay() {
+        let s = snapshot()
+        let day: [(Date, LockMoment)] = [
+            (at(1, 1), .next(name: "Subuh", at: at(1, 5, 44))),
+            (at(1, 5, 44), .started(name: "Subuh")),
+            (at(1, 5, 53), .started(name: "Subuh")),
+            (at(1, 5, 54), .ends(name: "Subuh", at: at(1, 7, 8))),
+            (at(1, 6, 28), .ends(name: "Subuh", at: at(1, 7, 8))),
+            // Syuruk starts no prayer, and Friday says Jumaat.
+            (at(1, 7, 8), .next(name: "Jumaat", at: at(1, 13, 10))),
+            (at(1, 13, 10), .started(name: "Jumaat")),
+            (at(1, 14, 30), .next(name: "Asar", at: at(1, 16, 34))),
+            (at(1, 16, 36), .started(name: "Asar")),
+            (at(1, 21, 45), .next(name: "Subuh", at: at(2, 5, 44))),
+            (at(2, 12), .next(name: "Zohor", at: at(2, 13, 10))),
+        ]
+        for (now, says) in day { XCTAssertEqual(LockMoment.at(now, s), says) }
+    }
+
+    func testRamadanCountsToBerbukaAndImsak() {
+        let s = snapshot(fasts: true)
+        XCTAssertEqual(LockMoment.at(at(1, 3), s), .next(name: "Imsak", at: at(1, 5, 34)))
+        XCTAssertEqual(LockMoment.at(at(1, 6, 28), s), .ends(name: "Subuh", at: at(1, 7, 8)))
+        XCTAssertEqual(LockMoment.at(at(1, 17), s), .next(name: "Berbuka", at: at(1, 19, 10)))
+        XCTAssertEqual(LockMoment.at(at(1, 19, 12), s), .started(name: "Maghrib"))
+        XCTAssertEqual(LockMoment.at(at(1, 21), s), .next(name: "Imsak", at: at(2, 5, 34)))
+        // Subuh in the minutes after Imsak, and Isyak after Maghrib, keep their turn.
+        XCTAssertEqual(LockMoment.at(at(1, 5, 40), s), .next(name: "Subuh", at: at(1, 5, 44)))
+        XCTAssertEqual(LockMoment.at(at(1, 19, 30), s), .next(name: "Isyak", at: at(1, 20, 25)))
+        // The day before Ramadan is an ordinary day until the night.
+        var eve = s
+        eve.fasts = [.init(imsak: at(2, 5, 34), berbuka: at(2, 19, 10))]
+        XCTAssertEqual(LockMoment.at(at(1, 14, 30), eve), .next(name: "Asar", at: at(1, 16, 34)))
+        XCTAssertEqual(LockMoment.at(at(1, 22), eve), .next(name: "Imsak", at: at(2, 5, 34)))
+        // The night before that, today's Subuh comes first, not tomorrow's Imsak.
+        XCTAssertEqual(LockMoment.at(at(1, 1), eve), .next(name: "Subuh", at: at(1, 5, 44)))
+    }
+
+    func testTheSecondJumaat() {
+        SecondJumuah.set(second: at(1, 14), day: "2027-01-01")
+        defer { SecondJumuah.set(second: nil, day: "") }
+        let s = snapshot()
+        XCTAssertEqual(LockMoment.at(at(1, 13, 12), s), .next(name: "Jumaat", at: at(1, 14)))
+        XCTAssertEqual(LockNext(s, at: at(1, 13, 12))?.from, at(1, 7, 8))
+        XCTAssertEqual(LockMoment.at(at(1, 14, 5), s), .started(name: "Jumaat"))
+        XCTAssertEqual(LockMoment.at(at(1, 14, 10), s), .next(name: "Asar", at: at(1, 16, 34)))
+        XCTAssertTrue(WidgetTimes.lock(s, from: at(1, 14, 3)).pictures.contains { $0.date == at(1, 14, 10) })
+    }
+
+    /// A northern summer: Isyak is at 12:20 AM.
+    func testIsyakAfterMidnight() {
+        var s = snapshot()
+        s.days = s.days.map { d in
+            var d = d
+            d.times["isha"] = d.times["fajr"]!.addingTimeInterval(66_960)
+            return d
+        }
+        XCTAssertEqual(LockNext.grid(s, at: at(1, 22))?.day.day, 1)
+        XCTAssertEqual(LockMoment.at(at(1, 0, 10), s), .next(name: "Isyak", at: at(1, 0, 20)))
+        let dates = WidgetTimes.lock(s, from: at(1, 0, 3)).pictures.map(\.date)
+        XCTAssertTrue(dates.contains(at(1, 0, 20)) && dates.contains(at(1, 0, 30)))
+    }
+
+    func testArabicNamesKeepTheirPlace() {
+        var s = snapshot()
+        s.naming = .arabicScript
+        XCTAssertEqual(LockLine.dot.words(s, at: at(1, 14, 30))?.text, "· \u{2068}العصر\u{2069} 4:34")
+    }
+
+    func testTheRingFillsAndNeverRunsOver() {
+        for s in [snapshot(), snapshot(fasts: true)] {
+            for minute in stride(from: 0, to: 1440, by: 7) {
+                let now = at(1, 0, minute), next = LockNext(s, at: now)!
+                XCTAssertTrue(next.from <= now && next.time > now, "minute \(minute)")
+                XCTAssertTrue((0...1).contains(next.done(at: now)))
+            }
+        }
+        // Asar, 17 minutes away, after 3 hours 24 minutes of waiting.
+        XCTAssertEqual(LockNext(snapshot(), at: at(1, 16, 17))!.done(at: at(1, 16, 17)), 187.0 / 204, accuracy: 0.001)
+    }
+
+    func testAfterIsyakTheGridShowsTomorrow() {
+        XCTAssertEqual(LockNext.grid(snapshot(), at: at(1, 16))?.day.day, 1)
+        XCTAssertEqual(LockNext.grid(snapshot(), at: at(1, 21))?.day.day, 2)
+        XCTAssertEqual(LockNext.grid(snapshot(), at: at(1, 21))?.next.prayer, .fajr)
+    }
+
+    /// No picture may say something that stopped being true: not a moment that is over, nor minutes that moved on.
+    func testEveryPictureStaysTrueUntilTheNext() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for start in 0..<39 {
+                let now = at(1, 0).addingTimeInterval(Double(start) * 2220 + 20)
+                let plan = WidgetTimes.lock(s, from: now)
+                XCTAssertTrue(plan.pictures.count <= 120)
+                for (drawn, after) in zip(plan.pictures, plan.pictures.dropFirst()) {
+                    let last = after.date.addingTimeInterval(-1)
+                    XCTAssertEqual(LockMoment.at(drawn.date, s), LockMoment.at(last, s))
+                    let left = LockNext(s, at: drawn.date)!.time.timeIntervalSince(drawn.date)
+                    if left <= 3600, !drawn.ticks { XCTAssertTrue(after.date.timeIntervalSince(drawn.date) <= 61) }
+                }
+            }
+        }
+    }
+}
