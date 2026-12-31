@@ -171,6 +171,7 @@ object WatchSender {
         lastSent = json
         val request = PutDataMapRequest.create(PATH).apply { dataMap.putString("json", json) }
             .asPutDataRequest().setUrgent()
-        Wearable.getDataClient(context).putDataItem(request)
+        // Phones without Google Play services (Huawei) have no watch link; do nothing there.
+        runCatching { Wearable.getDataClient(context).putDataItem(request) }
     }
 }
