@@ -180,6 +180,7 @@ final class WidgetTimesTests: XCTestCase {
             for now in starts {
                 XCTAssertTrue(WidgetTimes.plan(s, from: now).dates.count <= 75)
                 XCTAssertTrue(WidgetTimes.plan(s, from: now, everyMinute: true).dates.count <= 100)
+                XCTAssertTrue(WidgetTimes.plan(s, from: now, hourly: true).dates.count <= 35)
             }
         }
     }

@@ -105,7 +105,7 @@ struct DayBarView: View {
 /// The Hijri month with Ramadan and Eid marked.
 struct HijriCalendarWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "HijriCalendar", provider: PrayerProvider()) { entry in
+        StaticConfiguration(kind: "HijriCalendar", provider: PrayerProvider(hourly: true)) { entry in
             HijriCalendarView(entry: entry)
         }
         .configurationDisplayName("Hijri calendar")

@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        which: [before, after]
+        which: [tests]
     # Rented Macs expired 6 Dec 2026 and iPhone builds moved to Xcode Cloud. GitHub's Mac is paid,
     # so this job runs only when started by hand (Actions > Run workflow).
     if: github.event_name == 'workflow_dispatch'
@@ -85,35 +85,9 @@ jobs:
           xcode-version: latest-stable
 
       - run: brew install xcodegen
-      - name: The version he has now
-        if: matrix.which == 'before'
-        run: |
-          git fetch -q --depth 1 origin main
-          rm -rf PrayerTimesAsia PrayerTimesAsiaWidgets
-          git checkout -q FETCH_HEAD -- PrayerTimesAsia PrayerTimesAsiaWidgets project.yml
-      - uses: actions/cache/restore@v4
-        id: app
-        with:
-          path: ios/built
-          key: wapp-${{ hashFiles('ios/PrayerTimesAsia/**', 'ios/PrayerTimesAsiaWidgets/**', 'ios/project.yml') }}
-      - name: Build the app
-        if: steps.app.outputs.cache-hit != 'true'
+      - name: Unit tests
         run: |
           xcodegen generate
-          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            -derivedDataPath build/dd CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM= COMPILER_INDEX_STORE_ENABLE=NO > /tmp/build.log 2>&1 || {
-              grep -E "error:|BUILD FAILED" /tmp/build.log | sort -u | head -n 60; exit 1; }
-          mkdir -p built; cp -R "$(find build/dd/Build/Products -maxdepth 2 -name PrayerTimesAsia.app | head -1)" built/
-      - uses: actions/cache/save@v4
-        if: steps.app.outputs.cache-hit != 'true'
-        with:
-          path: ios/built
-          key: wapp-${{ hashFiles('ios/PrayerTimesAsia/**', 'ios/PrayerTimesAsiaWidgets/**', 'ios/project.yml') }}
-      - name: Widgets on an iPhone
-        run: bash ci/widget_check.sh ../watch-shots built/PrayerTimesAsia.app
-      - name: Publish pictures
-        if: always()
-        continue-on-error: true
-        run: |
-          cd ../watch-shots && git init -q -b out && git config user.name a && git config user.email a@users.noreply.github.com
-          git add . && git commit -qm shots && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" out:refs/heads/watch-screenshots-ios-${{ matrix.which }}
+          U=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key|test("iOS")) | .value[] | select(.name|test("iPhone"))][0].udid')
+          xcodebuild test -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination "id=$U" -derivedDataPath build/dd CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM= COMPILER_INDEX_STORE_ENABLE=NO > /tmp/t.log 2>&1; R=$?
+          grep -E "error:|Executed|TEST (SUCC|FAIL)|failed" /tmp/t.log | sort -u | head -60; exit $R
