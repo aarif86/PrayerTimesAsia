@@ -36,13 +36,16 @@ enum WidgetTimes {
             return fast.timeIntervalSince(t) <= hour
         }
         let start = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60)
+        let stops = everyMinute ? changes + changes.map { $0.addingTimeInterval(-hour) } : changes
         var t = start
         while t < end {
             dates.insert(t)
             let age = t.timeIntervalSince(now)
-            let step = t.addingTimeInterval(hourly ? hour : age >= 6 * hour ? 1800 : age >= 3 * hour || ticks(t) ? 900 : 300)
-            // Never step over a change: the new countdown starts its own steps from there.
-            t = changes.filter { $0 > t && $0 < step }.min() ?? step
+            // Large has no ticking countdown to fall back on when iPhone is late asking again.
+            let plainLastHour = everyMinute && changes.contains { $0 > t && $0.timeIntervalSince(t) <= hour }
+            let step = t.addingTimeInterval(hourly ? hour : age >= 3 * hour && plainLastHour ? 600 : age >= 6 * hour ? 1800 : age >= 3 * hour || ticks(t) ? 900 : 300)
+            // Never step over a change (or, for Large, the start of a last hour): new steps begin there.
+            t = stops.filter { $0 > t && $0 < step }.min() ?? step
         }
 
         var reload = now.addingTimeInterval(3 * hour)

@@ -36,6 +36,10 @@ object WidgetDraw {
     /** Widgets already in the queue. A new widget is asked for two or three times at once; one drawing is enough. */
     private val waiting: MutableSet<Int> = ConcurrentHashMap.newKeySet()
 
+    /** Drawn at least once since the app started. */
+    private val done: MutableSet<Int> = ConcurrentHashMap.newKeySet()
+    internal fun drawn(id: Int) = id in done
+
     suspend fun draw(from: Context, widget: GlanceAppWidget, id: Int) {
         val context = from.applicationContext
         val manager = AppWidgetManager.getInstance(context) ?: return
@@ -53,7 +57,13 @@ object WidgetDraw {
             waiting.remove(id)
         }
         // The other way round is still better than nothing.
-        if (!drawn) runCatching { widget.update(context, glanceId) }
+        if (drawn) done += id else later(context, widget, listOf(id))
+    }
+
+    /** Glance's own way: a background job. */
+    internal suspend fun later(from: Context, widget: GlanceAppWidget, ids: List<Int>) {
+        val context = from.applicationContext
+        for (id in ids) runCatching { widget.update(context, GlanceAppWidgetManager(context).getGlanceIdBy(id)) }
     }
 
     @OptIn(ExperimentalGlanceApi::class)
@@ -80,18 +90,22 @@ object WidgetDraw {
 abstract class WidgetReceiver : GlanceAppWidgetReceiver() {
     @SuppressLint("MissingSuperCall") // Glance's own would start the background job, see WidgetDraw.
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) =
-        now { for (id in appWidgetIds) WidgetDraw.draw(context, glanceAppWidget, id) }
+        now(context, appWidgetIds)
 
     @SuppressLint("MissingSuperCall")
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle) =
-        now { WidgetDraw.draw(context, glanceAppWidget, appWidgetId) }
+        now(context, intArrayOf(appWidgetId))
 
-    /** Keeps the app awake while it draws, but never so long that Android calls it stuck (10 seconds). */
-    private fun now(draw: suspend () -> Unit) {
+    /**
+     * Keeps the app awake while it draws, but never so long that Android calls it stuck (10 seconds, with the
+     * app's own start). On a very slow phone, what is still in the queue then also gets Glance's background job,
+     * in case Android closes the app before its turn.
+     */
+    private fun now(context: Context, ids: IntArray) {
         val pending = goAsync()
-        val work = WidgetDraw.scope.launch { draw() }
+        val work = WidgetDraw.scope.launch { for (id in ids) WidgetDraw.draw(context, glanceAppWidget, id) }
         WidgetDraw.scope.launch {
-            withTimeoutOrNull(8_000) { work.join() }
+            if (withTimeoutOrNull(5_000) { work.join() } == null) WidgetDraw.later(context, glanceAppWidget, ids.filter { !WidgetDraw.drawn(it) })
             runCatching { pending?.finish() }
         }
     }

@@ -248,7 +248,7 @@ private fun refresh(context: Context, pending: BroadcastReceiver.PendingResult) 
             MoonWatch.resume(context)
             app.state.applyFollowing()
             // Android calls a receiver stuck after 10 seconds; the drawing itself goes on.
-            withTimeoutOrNull(8_000) { WidgetUpdater.refresh(context).join() }
+            withTimeoutOrNull(5_000) { WidgetUpdater.refresh(context).join() }
         } finally {
             pending.finish()
         }

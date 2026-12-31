@@ -179,7 +179,7 @@ final class WidgetTimesTests: XCTestCase {
             let s = snapshot(fasts: fasts)
             for now in starts {
                 XCTAssertTrue(WidgetTimes.plan(s, from: now).dates.count <= 75)
-                XCTAssertTrue(WidgetTimes.plan(s, from: now, everyMinute: true).dates.count <= 100)
+                XCTAssertTrue(WidgetTimes.plan(s, from: now, everyMinute: true).dates.count <= 110)
                 XCTAssertTrue(WidgetTimes.plan(s, from: now, hourly: true).dates.count <= 35)
             }
         }
@@ -202,6 +202,19 @@ final class WidgetTimesTests: XCTestCase {
                         let lastHour = until.timeIntervalSince(drawn) <= 3600
                         if !ticking { XCTAssertTrue(last.timeIntervalSince(drawn) <= (lastHour ? 60 : 300)) }
                     }
+                }
+            }
+        }
+    }
+
+    /// When iPhone is late asking for a new list, Large is still at most ten minutes behind in a last hour.
+    func testLargeStaysCloseWhenTheNextListIsLate() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for now in starts {
+                let dates = WidgetTimes.plan(s, from: now, everyMinute: true).dates
+                for (drawn, after) in zip(dates, dates.dropFirst()) where WidgetNow(s, at: drawn)!.until.timeIntervalSince(drawn) <= 3600 {
+                    XCTAssertTrue(after.timeIntervalSince(drawn) <= 600)
                 }
             }
         }
