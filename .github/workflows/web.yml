@@ -151,6 +151,10 @@ jobs:
           test -f _site/about.html
           test -f _site/sitemap.xml
           test -f _site/robots.txt
+          test -f _site/llms.txt
+          grep -q prayer-times/singapore/ _site/llms.txt
+          test -f _site/prayer-times/singapore/times.json
+          jq -e '.days | length == 30' _site/prayer-times/kuala-lumpur/times.json
           test -f _site/prayer-times/singapore/index.html
           test -f _site/prayer-times/kuala-lumpur/index.html
           test -f _site/prayer-times/jakarta/index.html
