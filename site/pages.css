@@ -123,16 +123,13 @@ main>section:nth-of-type(even) .rules li{background:var(--bg)}
 
 /* forms */
 .sheet{max-width:760px;margin:48px auto 0;padding:14px 14px 12px;border-radius:28px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 50px -24px rgba(11,15,42,.25)}
-[data-theme=dark] .sheet{background:#0b0f2a;box-shadow:none}
+/* same dark as the forms inside GHL (docs/branded-email-and-forms.md) */
+[data-theme=dark] .sheet{background:#1d1d1f;box-shadow:none}
 .sheet iframe{display:block;width:100%;min-height:var(--h,900px);border:0;border-radius:18px;background:transparent;color-scheme:light}
 [data-theme=dark] .sheet iframe{color-scheme:dark}
-/* The join and leave forms have choices that cannot be read in their own dark colours, so they stay light. */
-[data-theme=dark] .sheet.day{background:none;border:0;padding:0}
-[data-theme=dark] .sheet.day iframe{color-scheme:light;background:#fff;border-radius:24px}
 .sheet .fallback{color:var(--mute);text-align:center;margin:12px 0 8px;font-size:15px}
 .sheet+.sheet{margin-top:18px}
 .sheet.box{padding:24px}
-[data-theme=dark] .sheet.box{background:#1d1d1f}
 .tickrow{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .tickrow input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#d3a94f}
 .sheet details{margin-top:14px}

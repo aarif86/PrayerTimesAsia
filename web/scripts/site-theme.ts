@@ -23,6 +23,7 @@ export const CSS = `
   .cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.cta .btn{margin:0}
   .btn.o{background:none;color:var(--gold);border:1px solid var(--gold)}
   .btn.sm{padding:8px 14px;min-height:40px;font-size:.9rem;margin:0}
+  .pair{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
   @media(max-width:520px){.tr .btn.sm{display:none}}
   :lang(th),:lang(my),:lang(km),:lang(si),:lang(hi),:lang(ne){letter-spacing:0!important;text-transform:none}
   h1{font-size:clamp(38px,7vw,68px);font-weight:700;margin:36px 0 14px;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
