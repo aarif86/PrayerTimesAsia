@@ -314,7 +314,7 @@ internal fun DayBarContent(context: Context) {
 // MARK: Hijri Calendar
 
 class HijriCalendarWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(DpSize(250.dp, 250.dp), DpSize(250.dp, 330.dp)))
+    override val sizeMode = SizeMode.Responsive(setOf(DpSize(250.dp, 250.dp), DpSize(250.dp, 280.dp), DpSize(250.dp, 310.dp), DpSize(250.dp, 345.dp), DpSize(250.dp, 385.dp)))
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent { HijriCalendarContent(context) }
     }
@@ -340,6 +340,8 @@ internal fun HijriCalendarContent(context: Context) {
     val size = LocalSize.current
     val rows = (grid.lead + grid.cells.size + (if (grid.eidAfter != null) 1 else 0) + 6) / 7
     val cellH = ((size.height.value - 124f) / rows - 3f).coerceIn(20f, 46f)
+    // Both dates of a day need this much; with less room, only the Hijri one, whole.
+    val both = cellH >= 30f
     val monthName = m.hijriMonths.getOrNull(grid.month - 1) ?: ""
     Column(
         backdrop(m, null).padding(horizontal = 14.dp, vertical = 14.dp),
@@ -359,37 +361,40 @@ internal fun HijriCalendarContent(context: Context) {
         Spacer(GlanceModifier.height(3.dp))
         val slots: List<Int?> = List(grid.lead) { null } + grid.cells.indices.map { it }
         val total = slots.size + (if (grid.eidAfter != null) 1 else 0)
-        (0 until rows).forEach { r ->
-            Row(GlanceModifier.fillMaxWidth().padding(bottom = 3.dp)) {
-                (0 until 7).forEach { c ->
-                    val i = r * 7 + c
-                    val cellMod = GlanceModifier.defaultWeight().height(cellH.dp).padding(horizontal = 1.dp)
-                    when {
-                        i < slots.size && slots[i] != null -> {
-                            val cell = grid.cells[slots[i]!!]
-                            val filled = cell.isToday || cell.mark == HijriGrid.Mark.EID
-                            val text = if (filled) onAccent else pal.fg
-                            val fill = if (cell.isToday) accent else if (cell.mark == HijriGrid.Mark.EID) eid else Color.Transparent
-                            val mod = cellMod.cornerRadius(8.dp).background(
-                                if (!filled && cell.mark == HijriGrid.Mark.LAST_TEN) pal.fg2.copy(alpha = 0.16f) else fill,
-                            )
-                            Box(mod, contentAlignment = Alignment.Center) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        "${cell.day}" + if (cell.mark == HijriGrid.Mark.NUZUL) " •" else "",
-                                        style = st(if (simple) 16 else 14, if (cell.isToday) FontWeight.Bold else FontWeight.Medium, text), maxLines = 1,
-                                    )
-                                    Text("${cell.gregorianDay}", style = st(8, FontWeight.Normal, text.copy(alpha = 0.7f)), maxLines = 1)
+        // In a column of its own: a widget column keeps only its first 10 parts, which cut off the last line.
+        Column(GlanceModifier.fillMaxWidth()) {
+            (0 until rows).forEach { r ->
+                Row(GlanceModifier.fillMaxWidth().padding(bottom = 3.dp)) {
+                    (0 until 7).forEach { c ->
+                        val i = r * 7 + c
+                        val cellMod = GlanceModifier.defaultWeight().height(cellH.dp).padding(horizontal = 1.dp)
+                        when {
+                            i < slots.size && slots[i] != null -> {
+                                val cell = grid.cells[slots[i]!!]
+                                val filled = cell.isToday || cell.mark == HijriGrid.Mark.EID
+                                val text = if (filled) onAccent else pal.fg
+                                val fill = if (cell.isToday) accent else if (cell.mark == HijriGrid.Mark.EID) eid else Color.Transparent
+                                val mod = cellMod.cornerRadius(8.dp).background(
+                                    if (!filled && cell.mark == HijriGrid.Mark.LAST_TEN) pal.fg2.copy(alpha = 0.16f) else fill,
+                                )
+                                Box(mod, contentAlignment = Alignment.Center) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(
+                                            "${cell.day}" + if (cell.mark == HijriGrid.Mark.NUZUL) " •" else "",
+                                            style = st(if (simple) 16 else 14, if (cell.isToday) FontWeight.Bold else FontWeight.Medium, text), maxLines = 1,
+                                        )
+                                        if (both) Text("${cell.gregorianDay}", style = st(8, FontWeight.Normal, text.copy(alpha = 0.7f)), maxLines = 1)
+                                    }
                                 }
                             }
-                        }
-                        grid.eidAfter != null && i == slots.size && i < total -> Box(cellMod.cornerRadius(8.dp).background(eid), contentAlignment = Alignment.Center) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(context.word(R.string.widget_eid), style = st(10, FontWeight.Bold, Color.White), maxLines = 1)
-                                Text("${grid.eidAfter}", style = st(8, FontWeight.Normal, Color.White.copy(alpha = 0.8f)), maxLines = 1)
+                            grid.eidAfter != null && i == slots.size && i < total -> Box(cellMod.cornerRadius(8.dp).background(eid), contentAlignment = Alignment.Center) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(context.word(R.string.widget_eid), style = st(10, FontWeight.Bold, Color.White), maxLines = 1)
+                                    if (both) Text("${grid.eidAfter}", style = st(8, FontWeight.Normal, Color.White.copy(alpha = 0.8f)), maxLines = 1)
+                                }
                             }
+                            else -> Box(cellMod) {}
                         }
-                        else -> Box(cellMod) {}
                     }
                 }
             }

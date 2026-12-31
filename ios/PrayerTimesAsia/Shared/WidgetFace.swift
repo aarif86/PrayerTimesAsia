@@ -555,9 +555,14 @@ struct SunStrip: View {
     let timeZone: TimeZone
     let pal: WidgetPal
     var small: Bool
+    /// Free room above the drawing: at noon the sun stands at the very top and must not be cut.
+    private let head: CGFloat = 14
 
     var body: some View {
-        Canvas { ctx, size in
+        Canvas { ctx, full in
+            var ctx = ctx
+            ctx.translateBy(x: 0, y: head)
+            let size = CGSize(width: full.width, height: full.height - head)
             let sx = size.width / WidgetSunCurve.width, sy = size.height / WidgetSunCurve.height
             func at(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * sx, y: p.y * sy) }
             func dot(_ p: CGPoint, _ r: CGFloat) -> Path { Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)) }
@@ -577,6 +582,7 @@ struct SunStrip: View {
             ctx.fill(dot(sun, small ? 10 : 13), with: .color(pal.acc.opacity(0.28)))
             ctx.fill(dot(sun, small ? 5.5 : 7), with: .color(pal.acc))
         }
+        .padding(.top, -head)
         // The columns turn around in Arabic and Urdu, so the curve does too.
         .flipsForRightToLeftLayoutDirection(true)
         .accessibilityHidden(true)
