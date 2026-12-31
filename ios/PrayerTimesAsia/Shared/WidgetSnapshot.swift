@@ -30,6 +30,9 @@ struct WidgetSnapshot: Codable, Sendable {
     var updated: Date
     /// The user's Hijri ±days, so the big widget's date matches the app.
     var hijriAdjustment: Int? = nil
+    /// The Hijri calendar as the app counts it for the chosen authority, up to the end of the next Ramadan.
+    /// One number of days cannot say it: MUIS starts Rejab a day after Umm al-Qura and Ramadan on the same day.
+    var hijriRuns: [HijriRun]? = nil
     /// The Prayer screen style chosen in the app; the big widget follows it
     /// unless the widget is set to a style of its own.
     var style: TodayStyle? = nil
@@ -46,6 +49,12 @@ struct WidgetSnapshot: Codable, Sendable {
     /// The second Jumaat when it was chosen for today. The iPhone's widgets read it from the App Group; the
     /// Apple Watch has its own, so it is sent along.
     var secondJumuah: Date? = nil
+
+    /// Days that follow each other in one Hijri month: `from` is the first one, counted in days since 1970.
+    struct HijriRun: Codable, Equatable, Sendable {
+        var from: Int, count: Int
+        var day: Int, month: Int, year: Int
+    }
 
     struct Fast: Codable, Sendable { var imsak: Date; var berbuka: Date }
     struct FastWords: Codable, Sendable { var imsak: String; var berbuka: String }
@@ -72,6 +81,22 @@ struct WidgetSnapshot: Codable, Sendable {
     }
 
     var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
+
+    /// The Hijri date on `date`, the same as the app says. A snapshot saved by an older version, or a day past
+    /// the end of the list, falls back to Umm al-Qura and the number of days.
+    func hijri(on date: Date) -> Hijri.HijriDate {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        let c = cal.dateComponents([.year, .month, .day], from: date)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        if let start = cal.date(from: c) {
+            let n = Int((start.timeIntervalSince1970 / 86_400).rounded())
+            if let run = hijriRuns?.last(where: { $0.from <= n }), n < run.from + run.count {
+                return .init(day: run.day + n - run.from, month: run.month, year: run.year)
+            }
+        }
+        return Hijri.date(date, timeZone: timeZone, adjustment: hijriAdjustment ?? 0)
+    }
 
     /// Every time in the snapshot, in order.
     var timeline: [(prayer: Prayer, time: Date)] {
