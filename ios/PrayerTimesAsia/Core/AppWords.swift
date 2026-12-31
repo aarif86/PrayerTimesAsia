@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 // Every word on the app screens. The text is the shared list in data/app-words,
-// written into AppWordsData.swift by tools/build_ios_words.py, so the iPhone,
+// packed into the app by tools/build_ios_words.py (AppWordsStore.swift), so the iPhone,
 // Android and web apps say the same thing. Prayer names are not here, they
 // follow the prayer names setting.
 

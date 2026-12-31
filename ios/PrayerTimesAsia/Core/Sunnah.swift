@@ -21,7 +21,7 @@ enum Sunnah {
         let prayer: Prayer
         let isBefore: Bool
         let rakaat: Int
-        /// Key of the one line that says what it is (Core/AppWordsData.swift).
+        /// Key of the one line that says what it is (data/app-words).
         var descriptionKey: String {
             switch id {
             case .fajrBefore: "sunnah.fajrBefore"
