@@ -332,7 +332,7 @@ struct WidgetHijriFace: View {
         let simple = style.look == .simple
         VStack(alignment: simple ? .center : .leading, spacing: 4) {
             Text(W("widget.hijriExpected")).font(.system(size: 12)).foregroundStyle(pal.fg2)
-            Text("\(monthName) \(grid.year)").font(.system(size: simple ? 30 : 24, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+            Text(verbatim: "\(monthName) \(grid.year)").font(.system(size: simple ? 30 : 24, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
             AnyView(weekdays(pal: pal))
             AnyView(days(grid, pal: pal, accent: accent, eid: eidColor, onAccent: onAccent, simple: simple))
             AnyView(legend(grid, pal: pal, accent: accent, eid: eidColor))
