@@ -196,6 +196,9 @@ private fun RootContent(state: AppState) {
     LaunchedEffect(state.prefs.hasOnboarded) {
         if (state.prefs.hasOnboarded && state.fixedNow == null) { delay(8000); state.askTravelOnce() }
     }
+    LaunchedEffect(state.prefs.hasOnboarded) {
+        if (state.prefs.hasOnboarded && state.fixedNow == null) { delay(20000); if (!state.showTravelAsk) state.askPhoneMakerOnce() }
+    }
     if (state.showTravelAsk) androidx.compose.material3.AlertDialog(
         onDismissRequest = { state.showTravelAsk = false },
         title = { Text(tr(R.string.travel_followTitle)) },
@@ -242,6 +245,11 @@ private fun RootContent(state: AppState) {
             }
             state.sunnahCard?.let { (prayer, time) ->
                 AppSheet({ state.sunnahCard = null }) { com.prayertimesasia.app.ui.today.SunnahSheetContent(state, prayer, time) }
+            }
+            state.phoneMakerGuide?.let { ask ->
+                AppSheet({ state.phoneMakerGuide = null }) {
+                    com.prayertimesasia.app.ui.today.PhoneMakerGuideContent(state, ask.maker, ask.firstTime) { state.phoneMakerGuide = null }
+                }
             }
             if (state.showWakeUp) {
                 AppSheet({ state.showWakeUp = false }) { WakeUpSheetContent(state) }

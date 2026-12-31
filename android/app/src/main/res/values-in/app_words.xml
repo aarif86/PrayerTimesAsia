@@ -2754,4 +2754,36 @@
     <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
     <string name="reminder_petsRemove" formatted="false">Remove</string>
     <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
+    <string name="phone_maker_sheetTitle" formatted="false">Pastikan azan Anda tetap berbunyi di ponsel {brand} ini</string>
+    <string name="phone_maker_sheetBody" formatted="false">Ponsel {brand} menutup aplikasi di latar belakang untuk menghemat baterai. Jika Prayer Times Asia tertutup, pengingat azan Anda mungkin tidak berbunyi. Tiga pengaturan singkat bisa mencegahnya. Hanya sekitar satu menit.</string>
+    <string name="phone_maker_show" formatted="false">Tunjukkan pengaturannya</string>
+    <string name="phone_maker_later" formatted="false">Ingatkan saya nanti</string>
+    <string name="phone_maker_stepsTitle" formatted="false">Tiga pengaturan, cukup sekali</string>
+    <string name="phone_maker_stepsSub" formatted="false">Lakukan berurutan. Nama menu bisa sedikit berbeda di ponsel yang lebih lama.</string>
+    <string name="phone_maker_bgTitle" formatted="false">Izinkan berjalan di latar belakang</string>
+    <string name="phone_maker_autoTitle" formatted="false">Izinkan mulai sendiri</string>
+    <string name="phone_maker_battTitle" formatted="false">Tanpa batasan baterai</string>
+    <string name="phone_maker_lockTitle" formatted="false">Kunci di aplikasi terbaru</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">Pengaturan, Baterai, lalu Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">Nyalakan Izinkan aktivitas latar belakang.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">Pengaturan, Aplikasi, Peluncuran otomatis</string>
+    <string name="phone_maker_autoDo" formatted="false">Nyalakan Prayer Times Asia.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">Pengaturan, Baterai, Konsumsi daya latar belakang</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Pilih Prayer Times Asia, lalu Izinkan penggunaan daya latar belakang yang tinggi.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">Pengaturan, Aplikasi, Mulai otomatis</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">Pengaturan, Aplikasi, Kelola aplikasi, Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">Nyalakan Mulai otomatis.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">Halaman yang sama, Penghemat baterai</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">Pilih Tanpa pembatasan.</string>
+    <string name="phone_maker_lockPath" formatted="false">Buka aplikasi terbaru, tarik ke bawah kartu Prayer Times Asia</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">Buka aplikasi terbaru, tekan dan tahan kartu Prayer Times Asia</string>
+    <string name="phone_maker_lockDo" formatted="false">Ketuk ikon kunci. Sekarang Hapus semua tidak akan menghentikannya.</string>
+    <string name="phone_maker_openSettings" formatted="false">Buka pengaturan aplikasi</string>
+    <string name="phone_maker_didThis" formatted="false">Sudah saya lakukan</string>
+    <string name="phone_maker_thanksTitle" formatted="false">Terima kasih</string>
+    <string name="phone_maker_thanksBody" formatted="false">Kirim pengingat uji untuk memeriksa ponsel Anda. Ulangi setelah ponsel diperbarui.</string>
+    <string name="phone_maker_seeAgain" formatted="false">Lihat langkah lagi</string>
+    <string name="phone_maker_checkRow" formatted="false">Pastikan pengingat berfungsi di ponsel {brand} Anda</string>
+    <string name="phone_maker_checkRowSub" formatted="false">Pengaturan pabrikan ponsel masih bisa menutup aplikasi</string>
+    <string name="phone_maker_checkOpen" formatted="false">Buka panduan</string>
 </resources>

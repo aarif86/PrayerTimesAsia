@@ -2754,4 +2754,36 @@
     <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
     <string name="reminder_petsRemove" formatted="false">Remove</string>
     <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
+    <string name="phone_maker_sheetTitle" formatted="false">Pastikan azan anda berfungsi pada telefon {brand} ini</string>
+    <string name="phone_maker_sheetBody" formatted="false">Telefon {brand} menutup aplikasi di latar belakang untuk menjimatkan bateri. Jika Prayer Times Asia ditutup, makluman azan anda mungkin tidak berbunyi. Tiga tetapan pantas boleh mengelakkannya. Ia mengambil masa kira-kira seminit.</string>
+    <string name="phone_maker_show" formatted="false">Tunjukkan tetapan</string>
+    <string name="phone_maker_later" formatted="false">Ingatkan saya nanti</string>
+    <string name="phone_maker_stepsTitle" formatted="false">Tiga tetapan, sekali sahaja</string>
+    <string name="phone_maker_stepsSub" formatted="false">Lakukan mengikut turutan. Nama menu mungkin sedikit berbeza pada telefon yang lebih lama.</string>
+    <string name="phone_maker_bgTitle" formatted="false">Benarkan ia berjalan di latar belakang</string>
+    <string name="phone_maker_autoTitle" formatted="false">Benarkan ia bermula sendiri</string>
+    <string name="phone_maker_battTitle" formatted="false">Tanpa had bateri</string>
+    <string name="phone_maker_lockTitle" formatted="false">Kunci dalam aplikasi terkini</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">Tetapan, Bateri, kemudian Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">Hidupkan Benarkan aktiviti latar belakang.</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">Tetapan, Aplikasi, Pelancaran automatik</string>
+    <string name="phone_maker_autoDo" formatted="false">Hidupkan Prayer Times Asia.</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">Tetapan, Bateri, Penggunaan kuasa latar belakang</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Pilih Prayer Times Asia, kemudian Benarkan penggunaan kuasa latar belakang yang tinggi.</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">Tetapan, Aplikasi, Mula automatik</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">Tetapan, Aplikasi, Urus aplikasi, Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">Hidupkan Mula automatik.</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">Halaman yang sama, Penjimat bateri</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">Pilih Tiada sekatan.</string>
+    <string name="phone_maker_lockPath" formatted="false">Buka aplikasi terkini, tarik ke bawah kad Prayer Times Asia</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">Buka aplikasi terkini, tekan dan tahan kad Prayer Times Asia</string>
+    <string name="phone_maker_lockDo" formatted="false">Ketik ikon kunci. Kini Kosongkan semua tidak akan menghentikannya.</string>
+    <string name="phone_maker_openSettings" formatted="false">Buka tetapan aplikasi</string>
+    <string name="phone_maker_didThis" formatted="false">Saya sudah melakukannya</string>
+    <string name="phone_maker_thanksTitle" formatted="false">Terima kasih</string>
+    <string name="phone_maker_thanksBody" formatted="false">Hantar makluman ujian untuk menyemak telefon anda. Ulangi selepas telefon anda dikemas kini.</string>
+    <string name="phone_maker_seeAgain" formatted="false">Lihat langkah sekali lagi</string>
+    <string name="phone_maker_checkRow" formatted="false">Pastikan makluman berfungsi pada telefon {brand} anda</string>
+    <string name="phone_maker_checkRowSub" formatted="false">Tetapan pembuat telefon masih boleh menutup aplikasi</string>
+    <string name="phone_maker_checkOpen" formatted="false">Buka panduan</string>
 </resources>

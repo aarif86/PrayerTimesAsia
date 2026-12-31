@@ -2754,4 +2754,36 @@
     <string name="reminder_petsRotate" formatted="false">If you pick more than one, we use a different one each time.</string>
     <string name="reminder_petsRemove" formatted="false">Remove</string>
     <string name="reminder_petsFoot" formatted="false">Names are saved with your settings and never shared with us. Write them in any language.</string>
+    <string name="phone_maker_sheetTitle" formatted="false">اس {brand} فون پر اذان کو چلتا رکھیں</string>
+    <string name="phone_maker_sheetBody" formatted="false">{brand} فون بیٹری بچانے کے لیے پس منظر کی ایپس بند کر دیتے ہیں۔ اگر Prayer Times Asia بند ہو تو اذان کا الرٹ خاموش رہ سکتا ہے۔ تین آسان سیٹنگز اسے روکتی ہیں۔ تقریباً ایک منٹ لگتا ہے۔</string>
+    <string name="phone_maker_show" formatted="false">مجھے سیٹنگز دکھائیں</string>
+    <string name="phone_maker_later" formatted="false">مجھے بعد میں یاد دلائیں</string>
+    <string name="phone_maker_stepsTitle" formatted="false">تین سیٹنگز، صرف ایک بار</string>
+    <string name="phone_maker_stepsSub" formatted="false">انہیں ترتیب سے کریں۔ پرانے فونز پر مینو کے نام تھوڑے مختلف ہو سکتے ہیں۔</string>
+    <string name="phone_maker_bgTitle" formatted="false">اسے پس منظر میں چلنے دیں</string>
+    <string name="phone_maker_autoTitle" formatted="false">اسے خود شروع ہونے دیں</string>
+    <string name="phone_maker_battTitle" formatted="false">بیٹری کی کوئی پابندی نہیں</string>
+    <string name="phone_maker_lockTitle" formatted="false">اسے حالیہ ایپس میں لاک کریں</string>
+    <string name="phone_maker_oppoBgPath" formatted="false">سیٹنگز، بیٹری، پھر Prayer Times Asia</string>
+    <string name="phone_maker_oppoBgDo" formatted="false">پس منظر کی سرگرمی کی اجازت آن کریں۔</string>
+    <string name="phone_maker_oppoAutoPath" formatted="false">سیٹنگز، ایپس، آٹو لانچ</string>
+    <string name="phone_maker_autoDo" formatted="false">Prayer Times Asia کو آن کریں۔</string>
+    <string name="phone_maker_vivoBgPath" formatted="false">سیٹنگز، بیٹری، پس منظر میں بجلی کا استعمال</string>
+    <string name="phone_maker_vivoBgDo" formatted="false">Prayer Times Asia چنیں، پھر پس منظر میں زیادہ بجلی کے استعمال کی اجازت دیں۔</string>
+    <string name="phone_maker_vivoAutoPath" formatted="false">سیٹنگز، ایپس، آٹو اسٹارٹ</string>
+    <string name="phone_maker_xiaomiAutoPath" formatted="false">سیٹنگز، ایپس، ایپس کا انتظام، Prayer Times Asia</string>
+    <string name="phone_maker_xiaomiAutoDo" formatted="false">آٹو اسٹارٹ آن کریں۔</string>
+    <string name="phone_maker_xiaomiBattPath" formatted="false">اسی صفحے پر، بیٹری سیور</string>
+    <string name="phone_maker_xiaomiBattDo" formatted="false">کوئی پابندی نہیں کا انتخاب کریں۔</string>
+    <string name="phone_maker_lockPath" formatted="false">حالیہ ایپس کھولیں، Prayer Times Asia کے کارڈ کو نیچے کھینچیں</string>
+    <string name="phone_maker_lockPathXiaomi" formatted="false">حالیہ ایپس کھولیں، Prayer Times Asia کے کارڈ کو دبائے رکھیں</string>
+    <string name="phone_maker_lockDo" formatted="false">تالے پر ٹیپ کریں۔ اب سب صاف کریں اسے نہیں روکے گا۔</string>
+    <string name="phone_maker_openSettings" formatted="false">ایپ کی سیٹنگز کھولیں</string>
+    <string name="phone_maker_didThis" formatted="false">میں نے یہ کر لیا</string>
+    <string name="phone_maker_thanksTitle" formatted="false">شکریہ</string>
+    <string name="phone_maker_thanksBody" formatted="false">اپنا فون جانچنے کے لیے ٹیسٹ الرٹ بھیجیں۔ فون اپڈیٹ ہونے کے بعد دوبارہ کریں۔</string>
+    <string name="phone_maker_seeAgain" formatted="false">مراحل دوبارہ دیکھیں</string>
+    <string name="phone_maker_checkRow" formatted="false">اپنے {brand} فون پر الرٹس چلتے رکھیں</string>
+    <string name="phone_maker_checkRowSub" formatted="false">فون بنانے والے کی سیٹنگز اب بھی ایپ بند کر سکتی ہیں</string>
+    <string name="phone_maker_checkOpen" formatted="false">گائیڈ کھولیں</string>
 </resources>
