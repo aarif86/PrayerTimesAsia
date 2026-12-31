@@ -475,7 +475,7 @@ function shell(o: { title: string; desc: string; path: string; depth: number; bo
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0b0f2a" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="color-scheme" content="dark light" />
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}" />

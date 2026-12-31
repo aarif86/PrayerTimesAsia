@@ -267,4 +267,4 @@ footer .social svg{width:19px;height:19px}
 }
 @media(max-width:430px){.navin{gap:6px}.brand{gap:7px;min-width:0;font-size:14px}.navr{gap:5px}.navr .btn{padding-left:11px;padding-right:11px;font-size:12px}}
 @media(max-width:350px){.brand span{display:none}}
-@media print{body>nav,.to-top,.cta,footer .social{display:none!important}.js .rv{opacity:1;transform:none}main>section{padding:20px 0}}
+@media print{:root,[data-theme=dark]{--bg:#fff;--bg2:#fff;--ink:#1d1d1f;--mute:#444;--gold:#8a6212;--line:rgba(0,0,0,.2);color-scheme:light}body>nav,.to-top,.cta,footer .social{display:none!important}.js .rv{opacity:1;transform:none}main>section{padding:20px 0}}
