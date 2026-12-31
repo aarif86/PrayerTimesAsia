@@ -74,7 +74,7 @@ struct CurrentPrayerView: View {
 struct DayBarWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "DayBar", provider: PrayerProvider()) { entry in
-            DayBarView(entry: entry)
+            if #available(iOS 18.0, macCatalyst 18.0, *) { ProbeFace(date: entry.date) } else { DayBarView(entry: entry) }
         }
         .configurationDisplayName("Day bar")
         .description("Today's five prayers on one line, with where you are now.")
@@ -131,5 +131,38 @@ struct HijriCalendarView: View {
         .containerBackground(for: .widget) {
             WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil).widgetScheme(entry.snapshot)
         }
+    }
+}
+
+// TEMPORARY PROBE
+@available(iOS 18.0, macCatalyst 18.0, *)
+struct ProbeFace: View {
+    let date: Date
+    private func line(_ id: String, _ until: Date, _ lang: String) -> some View {
+        HStack { Text(id); Text(.dateRange(endingAt: until.addingTimeInterval(59)), format: .components(style: .narrow, fields: [.hour, .minute]).locale(Locale(identifier: lang))) }
+    }
+    var body: some View {
+        let u = date.addingTimeInterval(5660)
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(timerInterval: date...u, countsDown: true)
+                line("en", u, "en")
+                line("ms", u, "ms")
+                line("id", u, "id")
+                line("ar", u, "ar@numbers=latn")
+                line("fr", u, "fr")
+                line("tr", u, "tr")
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                line("ur", u, "ur")
+                line("bn", u, "bn")
+                line("15min", date.addingTimeInterval(900), "en")
+                line("2h", date.addingTimeInterval(7250), "en")
+                line("ends", date.addingTimeInterval(100), "en")
+                Text(timerInterval: date...date.addingTimeInterval(100), countsDown: true)
+            }
+        }
+        .font(.system(size: 13)).foregroundStyle(.black).padding(10)
+        .containerBackground(.white, for: .widget)
     }
 }
