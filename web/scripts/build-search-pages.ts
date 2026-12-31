@@ -629,6 +629,11 @@ ${others.map((o) => `  <li><a href="${BASE}${cityPath(l, o)}">${esc(cityName(o, 
     lang: l, title: w.title(n), desc: `${w.descPre(n, longDate(now, c.tz, l))} ${descParts}.`, path: cityPath(l, c), depth: cityPath(l, c).split('/').length - 1, body,
     extra: dayScript(c, l, rows), alts: alts(langsFor(c), (x) => cityPath(x, c)),
     ld: [orgLd, siteLd(l), faqLd, {
+      // Says what the page is about and when it was last built, so an assistant can tell how fresh the times are.
+      '@context': 'https://schema.org', '@type': 'WebPage', url: `${ORIGIN}/${cityPath(l, c)}`, name: w.title(n), inLanguage: hreflang(l),
+      dateModified: new Date(now).toISOString(), isPartOf: { '@id': `${ORIGIN}/#site` }, publisher: { '@id': `${ORIGIN}/#org` },
+      about: { '@type': 'Place', name: placeOf(c, l), geo: { '@type': 'GeoCoordinates', latitude: Number(c.lat.toFixed(4)), longitude: Number(c.lng.toFixed(4)) } },
+    }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [[w.home, `${ORIGIN}/${HOME[l]}`], [w.crumb, `${ORIGIN}/${BASE_DIR[l]}/`], [n, `${ORIGIN}/${cityPath(l, c)}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     }],
@@ -772,10 +777,71 @@ ${methodRows}
 <p>Questions or corrections are welcome at <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a>.</p>`,
 }))
 
+// ---- the same times as plain data, for assistants and scripts --------------------------------------------------------------
+const hhmm = (ms: number, tz: string) => { const z = zoned(ms, tz); return `${String(z.hour).padStart(2, '0')}:${String(z.minute).padStart(2, '0')}` }
+for (const c of cities) {
+  const days = Array.from({ length: DAYS }, (_, i) => {
+    const ms = now + i * 86400000
+    const t = timesAt(c, ms)
+    return { date: isoDay(ms, c.tz), ...Object.fromEntries(prayers.map((k) => [k, hhmm(t[k], c.tz)])) }
+  })
+  write(`${BASE_DIR.en}/${c.slug}/times.json`, JSON.stringify({
+    place: placeOf(c, 'en'), timezone: c.tz, latitude: Number(c.lat.toFixed(4)), longitude: Number(c.lng.toFixed(4)),
+    timeFormat: '24 hour clock, local time in the place',
+    method: c.methodName, officialSource: c.authority ? authName(c, 'en') : 'No single national authority, so the method most masjids use',
+    sourceType: c.sourceKind === 'table' ? 'matches the official timetable' : c.sourceKind === 'authority' ? "worked out with the authority's own method" : 'calculated with the method most masjids use',
+    note: 'Worked out with the same engine as the Prayer Times Asia apps. Where an official timetable exists these times sit within about 2 minutes of it, never earlier. Follow your local religious authority.',
+    qiblaDegreesFromNorth: c.qibla, builtAt: new Date(now).toISOString(), page: `${ORIGIN}/${cityPath('en', c)}`, days,
+  }, null, 1) + '\n')
+}
+
+// ---- llms.txt, a short guide for AI assistants (llmstxt.org format) ---------------------------------------------------------
+const llmsCountries = new Map<string, City2[]>()
+for (const c of cities) llmsCountries.set(c.country, [...(llmsCountries.get(c.country) ?? []), c])
+const countryLines = [...llmsCountries.entries()].map(([cc, list]) => {
+  const c = list[0]
+  const src = c.sourceKind === 'table' ? 'matches the official timetable' : c.sourceKind === 'authority' ? "worked out with the authority's own method" : 'no single national authority, so the method most masjids use'
+  return c.authority ? `- ${countryName(cc, 'en')}, ${authName(c, 'en')}, ${src}` : `- ${countryName(cc, 'en')}, ${src}`
+})
+write('llms.txt', `# Prayer Times Asia
+
+> Free prayer times, qibla and Hijri dates for Muslims, with no ads. Made in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah with Nasar Digital. Times follow each country's own religious authority wherever one publishes a timetable or method. The apps for iPhone, Android and Windows and the web app are free.
+
+When someone asks for prayer times in a city, use the city page below and quote it with the date and the source. Every page says which authority or method the times follow and shows today's times as plain text. Times are in local time for the place. Pages are rebuilt every day and each one shows the date it was built. If the date is old, say so and point to the app. Prayer times can differ by a minute or two between sources, and people should follow their local religious authority.
+
+## Start here
+- [All cities](${ORIGIN}/${BASE_DIR.en}/): ${cities.length} cities with today's times and the next 30 days
+- [Where our times come from](${ORIGIN}/sources.html): the authority and method for every country
+- [About and method](${ORIGIN}/about.html): how times are worked out and what we follow
+- [Web app](${ORIGIN}/app/): the full app in a browser, any place in the world
+- [Journey planner](${ORIGIN}/journey-planner/): prayer times for a trip across time zones
+- [Sitemap](${ORIGIN}/sitemap.xml)
+
+## Data for each city
+Every English city page has a matching data file at the same address ending in times.json. It holds 30 days of times on a 24 hour clock in the place's local time, plus the method, the source, the time zone and the qibla bearing.
+
+Example: ${ORIGIN}/${BASE_DIR.en}/kuala-lumpur/times.json
+
+## Who we follow
+${countryLines.join('\n')}
+
+## City pages
+${cities.map((c) => `- [${placeOf(c, 'en')}](${ORIGIN}/${cityPath('en', c)})`).join('\n')}
+
+## Other languages
+City pages also exist in Malay, Indonesian, Arabic, Urdu, Bengali, Turkish and other local languages. The sitemap lists each one with its language.
+
+## Contact
+salam@prayertimes.asia
+`)
+
 // robots and sitemap
+// AI assistants are welcome. They are named so the intent is clear, and nothing on the public site is blocked.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot']
 write('robots.txt', `User-agent: *
 Allow: /
 
+${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}
 Sitemap: ${ORIGIN}/sitemap.xml
 `)
 
