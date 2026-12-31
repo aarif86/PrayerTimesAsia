@@ -17,15 +17,18 @@ enum AlertTopUp {
             let box = TaskBox(task)
             task.expirationHandler = { box.finish(false) }
             Task { @MainActor in
+                // A move whose town name never came (weak signal at a border): ask again now.
+                await model.retryPlaceName()
                 model.scheduleNotifications(then: { box.finish(true) })
             }
         }
     }
 
-    /// Ask iOS to wake the app again no sooner than about 6 hours from now.
-    static func schedule() {
+    /// Ask iOS to wake the app again no sooner than about 6 hours from now, or in 15 minutes when the name of the
+    /// town is still missing.
+    static func schedule(soon: Bool = false) {
         let request = BGAppRefreshTaskRequest(identifier: id)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 6 * 3600)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: soon ? 15 * 60 : 6 * 3600)
         try? BGTaskScheduler.shared.submit(request)
     }
 

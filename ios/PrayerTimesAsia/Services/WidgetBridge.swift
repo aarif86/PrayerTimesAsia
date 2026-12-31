@@ -84,7 +84,7 @@ enum WidgetBridge {
         let words = RamadanWords.In(model.appLang)
         let today = model.day(containing: .now)
         let snapshot = WidgetSnapshot(
-            placeName: place.name,
+            placeName: place.name == "Current location" ? NearbyCities.townName(for: place) ?? place.name : place.name,
             flag: place.isInAsia ? place.profile.flag : "",
             timeZoneID: place.timeZoneID,
             naming: model.naming,

@@ -48,7 +48,7 @@ struct PrayerTimesAsiaApp: App {
 
     private func scheduleTopUp() {
         #if !targetEnvironment(macCatalyst)
-        AlertTopUp.schedule()
+        AlertTopUp.schedule(soon: model.placeNameMissing)
         #endif
     }
 
