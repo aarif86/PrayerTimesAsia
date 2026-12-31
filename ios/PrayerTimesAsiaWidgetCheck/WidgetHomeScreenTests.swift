@@ -1,7 +1,7 @@
 import XCTest
 
 /// Puts the widgets on the simulator's Home Screen and takes pictures of them as they load. Pictures go to
-/// /tmp/widget-shots on the Mac. Run by hand; see .github/workflows/watch.yml.
+/// /tmp/widget-shots on the Mac. Run by ios/ci/widget_check.sh.
 final class WidgetHomeScreenTests: XCTestCase {
     private let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var step = 0
@@ -25,10 +25,15 @@ final class WidgetHomeScreenTests: XCTestCase {
     }
 
     private func add(_ widget: String) -> Bool {
-        if !button("Edit").exists {
-            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 2.5)
+        // Empty places on the Home Screen, tried in turn.
+        for (page, y) in [(0, 0.72), (0, 0.6), (1, 0.72), (1, 0.6), (0, 0.5)] where !button("Edit").exists {
+            XCUIDevice.shared.press(.home)
+            sleep(1)
+            if page == 1 { XCUIDevice.shared.press(.home); sleep(1) }
+            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: y)).press(forDuration: 2.5)
+            sleep(1)
         }
-        guard button("Edit").waitForExistence(timeout: 8) else { give(up: "No Edit button"); return false }
+        guard button("Edit").waitForExistence(timeout: 4) else { give(up: "No Edit button"); return false }
         button("Edit").tap()
         guard button("Add Widget").waitForExistence(timeout: 8) else { give(up: "No Add Widget"); return false }
         button("Add Widget").tap()
@@ -44,7 +49,7 @@ final class WidgetHomeScreenTests: XCTestCase {
         sleep(3)
         for _ in 0..<16 {
             let title = home.staticTexts[widget].firstMatch
-            if title.exists, title.isHittable { break }
+            if title.exists, title.isHittable, title.frame.midX > 60, title.frame.midX < home.frame.width - 60 { break }
             home.swipeLeft()
             usleep(700_000)
         }
@@ -59,14 +64,12 @@ final class WidgetHomeScreenTests: XCTestCase {
 
     func testWidgetsLoad() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        let app = XCUIApplication(bundleIdentifier: "com.prayertimesasia.app")
         app.launchArguments = ["-still", "-demo", "-words-en"]
         app.launch()
         sleep(6)
         snap("app")
         XCUIDevice.shared.press(.home)
-        sleep(2)
-        home.swipeLeft()
         sleep(2)
         snap("home")
         guard add("Day strip") else { return }
