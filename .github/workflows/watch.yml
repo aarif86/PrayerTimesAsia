@@ -38,51 +38,37 @@ jobs:
 
       - run: brew install xcodegen && xcodegen generate
 
-      - name: Build the Watch app for the Watch Simulator
+      - name: Widgets on an iPhone simulator, before and after
         run: |
-          set -o pipefail
-          xcodebuild build \
-            -project PrayerTimesAsia.xcodeproj \
-            -scheme PrayerTimesAsiaWatch \
-            -destination 'generic/platform=watchOS Simulator' \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            -derivedDataPath build/dd \
-            CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 || {
-              grep -E "error:|^\*\* |The following build commands failed" /tmp/build.log | sort -u | head -n 60; exit 1; }
-          tail -n 3 /tmp/build.log
-
-      - name: Pictures on a Watch Simulator (skipped if none is installed)
-        continue-on-error: true
-        run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p ../watch-shots
-          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | .value[] | select(.isAvailable == true and (.name | test("Apple Watch")))][0].udid // empty')
-          if [ -z "$UDID" ]; then echo "No Watch Simulator available, skipping pictures"; exit 0; fi
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          APP=$(find build/dd/Build/Products -maxdepth 2 -name 'PrayerTimesAsiaWatch.app' | head -1)
-          xcrun simctl install "$UDID" "$APP"
-          shot() { # name, then the app's picture arguments
-            local name=$1; shift
-            xcrun simctl terminate "$UDID" com.prayertimesasia.app.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.prayertimesasia.app.watchkitapp -demo "$@"
-            sleep 4
-            xcrun simctl io "$UDID" screenshot "../watch-shots/$name.png"
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone .*Pro$"))] | last | .udid')
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
+          one() { # name
+            xcodebuild build-for-testing -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination "id=$UDID" \
+              -derivedDataPath build/dd CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM= > /tmp/build.log 2>&1 || {
+                grep -E "error:|BUILD FAILED" /tmp/build.log | sort -u | head -n 60 | tee ../watch-shots/$1-build.txt; return 1; }
+            rm -rf /tmp/widget-shots
+            START=$(date "+%Y-%m-%d %H:%M:%S")
+            xcodebuild test-without-building -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination "id=$UDID" \
+              -derivedDataPath build/dd -only-testing:PrayerTimesAsiaUITests/WidgetHomeScreenTests $2 > /tmp/test.log 2>&1
+            grep -E "error:|Test Case|Executed|TEST" /tmp/test.log | tail -40 > ../watch-shots/$1-test.txt
+            for f in /tmp/widget-shots/*; do [ -f "$f" ] && cp "$f" "../watch-shots/$1-$(basename "$f")"; done
+            xcrun simctl spawn "$UDID" log show --start "$START" --info --debug --style compact \
+              --predicate 'process == "chronod" OR process == "PrayerTimesAsiaWidgets"' > /tmp/all.log 2>&1
+            grep -iE "DayStrip|DayBar|archiv|budget|PrayerTimesAsiaWidgets" /tmp/all.log | grep -iE "prayer|archiv|limit|exceed|error|fail|kill|timeline" | cut -c1-600 | tail -n 2500 > ../watch-shots/$1-log.txt
+            wc -l /tmp/all.log
           }
-          shot warmup -centre; sleep 6
-          for look in centre sunpath bands simple gold; do
-            shot "W-$look" -$look -at 17:36
-            shot "W-list-$look" -$look -at 17:36 -list
-            shot "W-night-$look" -$look -at 1:30
-            shot "W-ramadan-$look" -$look -at 16:35 -ramadan
-            shot "W-faces-$look" -$look -at 17:36 -faces
-            shot "W-facesnight-$look" -$look -at 1:30 -faces
-            shot "W-facesmono-$look" -$look -at 17:36 -facesmono
-            shot "W-ar-$look" -$look -at 19:40 -lang ar
-          done
-          shot W-facesar-sunpath -sunpath -at 17:36 -faces -lang ar
-          shot W-last-centre -centre -at 19:07
-          rm -f ../watch-shots/warmup.png
+          git fetch -q --depth 1 origin main
+          cp -R PrayerTimesAsia PrayerTimesAsiaWidgets /tmp/ 
+          git checkout -q FETCH_HEAD -- PrayerTimesAsia PrayerTimesAsiaWidgets
+          mv PrayerTimesAsia/Shared/WidgetTimes.swift /tmp/WidgetTimes.keep
+          echo "enum WidgetTimes {}" > PrayerTimesAsia/Shared/WidgetTimes.swift
+          mv PrayerTimesAsiaTests/WidgetFastTests.swift /tmp/WidgetFastTests.keep; echo "import XCTest" > PrayerTimesAsiaTests/WidgetFastTests.swift
+          one before ""
+          xcrun simctl uninstall "$UDID" com.prayertimesasia.app
+          git checkout -q HEAD -- PrayerTimesAsia PrayerTimesAsiaWidgets PrayerTimesAsiaTests
+          one after "-only-testing:PrayerTimesAsiaTests/WidgetTimesTests -only-testing:PrayerTimesAsiaTests/WidgetNowTests"
 
       - name: Publish pictures
         if: always()
@@ -95,7 +81,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout --orphan watch-screenshots-tmp
           git rm -rf . >/dev/null 2>&1 || true
-          cp watch-shots/*.png . 2>/dev/null || exit 0
-          git add *.png
+          cp watch-shots/* .
+          git add *.png *.txt
           git commit -m "Watch pictures"
           git push -f origin HEAD:refs/heads/watch-screenshots-$(echo "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" | tr / -)
