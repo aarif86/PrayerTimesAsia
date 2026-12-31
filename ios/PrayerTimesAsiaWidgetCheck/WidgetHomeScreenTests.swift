@@ -84,7 +84,8 @@ final class WidgetHomeScreenTests: XCTestCase {
         snap("home")
         guard add("Day strip") else { return }
         for wait in [4, 10, 20] { sleep(UInt32(wait)); snap("strip-after-\(wait)s-more") }
-        for (widget, size) in [("Day bar", 0), ("Next prayer", 1), ("Next prayer", 2)] {
+        for (widget, size) in [("Day bar", 0), ("Next prayer", 0), ("Next prayer", 1), ("Next prayer", 2),
+                               ("Today's timetable", 0), ("Hijri calendar", 0)] {
             guard add(widget, size: size) else { return }
             sleep(8)
             snap("loaded-\(widget)-\(size)")
@@ -94,7 +95,6 @@ final class WidgetHomeScreenTests: XCTestCase {
         sleep(3)
         XCUIDevice.shared.press(.home)
         sleep(2)
-        for _ in 0..<3 { home.swipeRight(); sleep(1) }
-        for round in 0..<4 { for page in 0..<4 { snap("r\(round)-page-\(page)"); home.swipeLeft(); sleep(1) }; for _ in 0..<5 { home.swipeRight(); sleep(1) }; sleep(25) }
+        for page in 0..<4 { snap("page-\(page)"); home.swipeLeft(); sleep(2) }
     }
 }
