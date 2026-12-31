@@ -299,7 +299,7 @@ private fun Face.SmallFace(fill: Boolean) {
     when (look) {
         TodayStyle.SUN_PATH -> {
             Box(GlanceModifier.fillMaxSize().padding(bottom = d(4)), contentAlignment = Alignment.BottomCenter) {
-                Image(ImageProvider(sunStripBitmap(m, pal, px(158), px(52), small = true, unit = px(100) / 100f, mirror = rightToLeft)), null, GlanceModifier.fillMaxWidth().height(d(52)), ContentScale.FillBounds)
+                Image(ImageProvider(sunStripBitmap(m, pal, px(158), px(52), small = true, unit = px(100) / 100f, mirror = rightToLeft)), null, GlanceModifier.fillMaxWidth().height(d(52 + SunCurve.HEAD)), ContentScale.FillBounds)
             }
             Column(GlanceModifier.padding(start = d(16), top = d(29))) {
                 T(now.name, 27, FontWeight.Bold, ink, 134)
@@ -337,8 +337,8 @@ private fun Face.SmallFace(fill: Boolean) {
 @Composable
 private fun Face.Top() {
     val middle = ring && !show.dates
-    if (look == TodayStyle.SUN_PATH) Box(GlanceModifier.fillMaxSize().padding(top = d(52))) {
-        Image(ImageProvider(sunStripBitmap(m, pal, px(338), px(60), small = false, unit = px(100) / 100f, mirror = rightToLeft)), null, GlanceModifier.fillMaxWidth().height(d(60)), ContentScale.FillBounds)
+    if (look == TodayStyle.SUN_PATH) Box(GlanceModifier.fillMaxSize().padding(top = d(52 - SunCurve.HEAD))) {
+        Image(ImageProvider(sunStripBitmap(m, pal, px(338), px(60), small = false, unit = px(100) / 100f, mirror = rightToLeft)), null, GlanceModifier.fillMaxWidth().height(d(60 + SunCurve.HEAD)), ContentScale.FillBounds)
     }
     Box(GlanceModifier.fillMaxSize(), contentAlignment = if (middle) Alignment.TopCenter else Alignment.TopEnd) {
         when (look) {
@@ -517,6 +517,8 @@ internal object SunCurve {
     const val WIDTH = 338f
     const val HEIGHT = 60f
     const val HORIZON = 33f
+    /** Free room above the drawing: at noon the sun stands at the very top and must not be cut. */
+    const val HEAD = 12
     val heights = listOf(44f, 33f, 3f, 17f, 33f, 44f)
     fun column(i: Int) = 7 + 54 * (i + 0.5f)
 
@@ -552,10 +554,12 @@ internal object SunCurve {
     }
 }
 
-/** Sun Path's curve: each prayer's dot sits above its own column in the row of times, and the sun moves from one to the next. [unit] is one point of the drawing, in pixels. */
+/** Sun Path's curve: each prayer's dot sits above its own column in the row of times, and the sun moves from one to the next. [unit] is one point of the drawing, in pixels. The picture is [h] plus the room above it. */
 internal fun sunStripBitmap(m: WidgetModel, pal: WPal, w: Int, h: Int, small: Boolean, unit: Float, mirror: Boolean = false): Bitmap {
-    val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val head = (SunCurve.HEAD * unit).toInt()
+    val bmp = Bitmap.createBitmap(w, h + head, Bitmap.Config.ARGB_8888)
     val c = Canvas(bmp)
+    c.translate(0f, head.toFloat())
     if (mirror) c.scale(-1f, 1f, w / 2f, 0f)
     val sx = w / SunCurve.WIDTH; val sy = h / SunCurve.HEIGHT
     val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = unit; color = pal.fg2.copy(alpha = pal.fg2.alpha * 0.35f).toArgb() }
@@ -570,8 +574,8 @@ internal fun sunStripBitmap(m: WidgetModel, pal: WPal, w: Int, h: Int, small: Bo
         val x = SunCurve.column(i) * sx; val y = SunCurve.heights[i] * sy
         val r = (if (small) 3f else 4f) * unit
         fill.color = p.calm.toArgb()
-        c.drawCircle(x, y.coerceAtLeast(r + unit), r, fill)
-        c.drawCircle(x, y.coerceAtLeast(r + unit), r, line)
+        c.drawCircle(x, y, r, fill)
+        c.drawCircle(x, y, r, line)
     }
     val (ux, uy) = SunCurve.sun(m)
     val r = (if (small) 5.5f else 7f) * unit

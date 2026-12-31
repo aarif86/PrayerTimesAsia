@@ -998,7 +998,7 @@ class AppState(
     fun rescheduleAlerts() {
         if (!sideEffects) return
         AlarmScheduler.reschedule(context, resolver)
-        scope.launch { WidgetUpdater.updateAll(context) }
+        WidgetUpdater.refresh(context)
     }
 
     // MARK: Lifecycle

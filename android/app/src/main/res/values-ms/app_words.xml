@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">Bulan Hijrah dengan Ramadan dan Hari Raya ditandakan. Tarikh adalah jangkaan, jadi ikut pihak berkuasa agama tempatan.</string>
     <string name="widget_lockName" formatted="false">Solat seterusnya pada Skrin Kunci</string>
     <string name="widget_lockHint" formatted="false">Solat seterusnya pada Skrin Kunci anda.</string>
+    <string name="widget_endsAt" formatted="false">{name} tamat {time}</string>
+    <string name="widget_lockGridName" formatted="false">Enam waktu pada Skrin Kunci</string>
+    <string name="widget_lockGridHint" formatted="false">Enam waktu hari ini, dengan tanda pada waktu seterusnya.</string>
+    <string name="widget_lockBarName" formatted="false">Solat seterusnya, dengan garis di depan</string>
+    <string name="widget_lockHijriName" formatted="false">Solat seterusnya dan tarikh Hijrah</string>
     <string name="widget_then" formatted="false">KEMUDIAN</string>
     <string name="widget_untilTime" formatted="false">hingga {time}</string>
     <string name="widget_range" formatted="false">{from} hingga {to}</string>

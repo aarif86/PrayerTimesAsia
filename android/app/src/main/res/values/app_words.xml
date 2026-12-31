@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">The Hijri month with Ramadan and Eid marked. Dates are expected, so follow your local religious authority.</string>
     <string name="widget_lockName" formatted="false">Next prayer on Lock Screen</string>
     <string name="widget_lockHint" formatted="false">The next prayer on your Lock Screen.</string>
+    <string name="widget_endsAt" formatted="false">{name} ends {time}</string>
+    <string name="widget_lockGridName" formatted="false">Six times on Lock Screen</string>
+    <string name="widget_lockGridHint" formatted="false">Today\'s six times, with a mark on the next one.</string>
+    <string name="widget_lockBarName" formatted="false">Next prayer, with a line in front</string>
+    <string name="widget_lockHijriName" formatted="false">Next prayer and Hijri date</string>
     <string name="widget_then" formatted="false">THEN</string>
     <string name="widget_untilTime" formatted="false">until {time}</string>
     <string name="widget_range" formatted="false">{from} to {to}</string>

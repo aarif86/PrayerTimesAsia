@@ -25,6 +25,7 @@ import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 object Notifications {
     const val PRAYER = "prayer"
@@ -246,7 +247,8 @@ private fun refresh(context: Context, pending: BroadcastReceiver.PendingResult) 
             AlarmScheduler.reschedule(context, app.state.resolver)
             MoonWatch.resume(context)
             app.state.applyFollowing()
-            WidgetUpdater.updateAll(context)
+            // Android calls a receiver stuck after 10 seconds; the drawing itself goes on.
+            withTimeoutOrNull(5_000) { WidgetUpdater.refresh(context).join() }
         } finally {
             pending.finish()
         }

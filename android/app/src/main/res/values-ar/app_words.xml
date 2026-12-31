@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">الشهر الهجري مع تعليم رمضان والعيد. التواريخ متوقعة، فاتبع الجهة الدينية المحلية لديك.</string>
     <string name="widget_lockName" formatted="false">الصلاة التالية على شاشة القفل</string>
     <string name="widget_lockHint" formatted="false">الصلاة التالية على شاشة القفل.</string>
+    <string name="widget_endsAt" formatted="false">ينتهي {name} {time}</string>
+    <string name="widget_lockGridName" formatted="false">الأوقات الستة على شاشة القفل</string>
+    <string name="widget_lockGridHint" formatted="false">أوقات اليوم الستة مع علامة على الوقت التالي.</string>
+    <string name="widget_lockBarName" formatted="false">الصلاة التالية مع خط في البداية</string>
+    <string name="widget_lockHijriName" formatted="false">الصلاة التالية والتاريخ الهجري</string>
     <string name="widget_then" formatted="false">ثم</string>
     <string name="widget_untilTime" formatted="false">حتى {time}</string>
     <string name="widget_range" formatted="false">من {from} إلى {to}</string>

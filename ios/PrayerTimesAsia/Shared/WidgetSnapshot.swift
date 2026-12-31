@@ -80,7 +80,7 @@ struct WidgetSnapshot: Codable, Sendable {
 
     /// Last night's Maghrib and Isyak, taken as today's a day earlier, since the snapshot starts today. In a
     /// northern summer Isyak can itself be after midnight, and until then it is still Maghrib.
-    private var lastNight: [(prayer: Prayer, time: Date)] {
+    var lastNight: [(prayer: Prayer, time: Date)] {
         guard let day = days.first?.prayerDay else { return [] }
         return [.maghrib, .isha].map { ($0, day.time($0).addingTimeInterval(-86_400)) }
     }
@@ -106,11 +106,7 @@ struct WidgetSnapshot: Codable, Sendable {
     }
 
     func format(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.timeZone = timeZone
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = use24Hour ? "HH:mm" : "h:mm a"
-        return f.string(from: date)
+        WidgetDates.text(date, use24Hour ? "HH:mm" : "h:mm a", timeZone)
     }
 
     func isFriday(_ date: Date) -> Bool {
@@ -134,5 +130,24 @@ struct WidgetSnapshot: Codable, Sendable {
 
     func name(_ prayer: Prayer, at date: Date) -> String {
         prayer.name(naming, isFriday: isFriday(date))
+    }
+}
+
+/// Dates and times as words. Making a DateFormatter is slow and a widget draws dozens of pictures at once, so
+/// each kind is made once and kept.
+enum WidgetDates {
+    private static let kept = NSCache<NSString, DateFormatter>()
+
+    /// `locale` nil: the phone's own words ("30 Des 2026").
+    static func text(_ date: Date, _ format: String, _ timeZone: TimeZone, locale: String? = "en_US_POSIX") -> String {
+        let key = "\(format)|\(timeZone.identifier)|\(locale ?? Locale.current.identifier)" as NSString
+        if let f = kept.object(forKey: key) { return f.string(from: date) }
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = timeZone
+        if let locale { f.locale = Locale(identifier: locale) }
+        f.dateFormat = format
+        kept.setObject(f, forKey: key)
+        return f.string(from: date)
     }
 }
