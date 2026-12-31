@@ -20,7 +20,6 @@ extension Prayer {
 /// are a little deeper so white writing reads well (same as the web, owner OK 2026-11-19).
 enum BandsPalette {
     static let header = Color(white: 0.17)
-    static let dateBar = Color(white: 0.24)
     static func color(_ prayer: Prayer) -> Color {
         switch prayer {
         case .fajr: Color(red: 0.13, green: 0.43, blue: 0.36)

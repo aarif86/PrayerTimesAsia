@@ -144,10 +144,3 @@ extension FunLines {
         return withPetName(pets[mod(d * 5 + idx, pets.count)], text, prayerName: name)
     }
 }
-
-extension FunLines {
-    /// Does the mix include at least one style (rhyme, bulletin, sun, barakah, arabic)?
-    static func mixHasStyle(_ mix: ReminderMix) -> Bool {
-        mix.mixOn && cleanPicks(mix.picks, mixOn: true).contains { styles.contains($0) }
-    }
-}

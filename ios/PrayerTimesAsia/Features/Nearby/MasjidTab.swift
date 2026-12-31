@@ -1160,25 +1160,6 @@ private struct SunCurve: View {
     }
 }
 
-/// A small navy bar with a ring pattern, the Centre Dial strip.
-private struct KawungDots: View {
-    private static let gold = Color(hex: 0xE2B65A)
-
-    var body: some View {
-        Canvas { ctx, size in
-            ctx.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 5), with: .color(Color(hex: 0x262B5E)))
-            var x: CGFloat = 0
-            while x < size.width + 22 {
-                let ring = CGRect(x: x - 10, y: size.height / 2 - 10, width: 20, height: 20)
-                ctx.stroke(Path(ellipseIn: ring), with: .color(Self.gold.opacity(0.16)), lineWidth: 1)
-                x += 22
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(Self.gold.opacity(0.4), lineWidth: 1))
-    }
-}
-
 /// Walk and Drive, or All, Masjid and Prayer room, in the look's colours.
 private struct LookSegmented<Value: Hashable>: View {
     let p: LookPalette

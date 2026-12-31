@@ -775,7 +775,6 @@ final class AppModel {
         (prefs.madeUpLog[key] ?? []).intersection(Prayer.obligatory).count
     }
 
-
     // MARK: Fair calendar (Core/Rugs.swift)
 
     /// Today for the tracker: the phone's clock, but never earlier than a day already seen, so setting the clock back
@@ -848,13 +847,6 @@ final class AppModel {
 
     func madeUpTodayCount(_ key: String) -> Int { prefs.madeUpToday[key] ?? 0 }
 
-    /// Room left in today's rug, so the button can say whether another thread will weave.
-    var todayHasRoom: Bool {
-        let key = trackerToday
-        let d = trackerDay(key)
-        return !d.excused && d.prayed + madeUpTodayCount(key) < Rugs.threadsPerDay
-    }
-
     // MARK: Prayer rugs (Core/Rugs.swift, same rules as the web)
 
     /// The country rugs follow: home if it is set, otherwise where the app is now.
@@ -895,7 +887,6 @@ final class AppModel {
         for (k, v) in perDay { total += Rugs.cappedThreads(v, day: k, from: prefs.fairFrom) }
         return total
     }
-
 
     // MARK: My rugs: choosing what comes next
 
@@ -1316,11 +1307,6 @@ final class AppModel {
         guard let before, before.name != "Current location" else { return }
         if before.name == place.name, Geo.distanceKm(before.coordinates, place.coordinates) < 10 { return }
         cityNotice = place.name
-    }
-
-    /// Does the local authority publish today's Hijri date? Then there is nothing to correct by hand.
-    func hijriIsPublished(_ date: Date) -> Bool {
-        Season.publishedHijri(civil(date), starts: hijriCalendar.dataset.monthStarts, authority: communityAuthority) != nil
     }
 
     func choose(manual place: Place) {

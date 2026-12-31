@@ -549,7 +549,6 @@ struct Preferences: Codable, Equatable, Sendable {
     var tourTipClosedDay = ""
     /// Fridays: a reminder this many minutes before Jumaat (0 = off).
     var jumuahReminderMinutes = 0
-    static let jumuahReminderChoices = JumuahLeave.choices
     /// Singapore only: leave for the first Jumaat (at Zohor) or the second one some masjids hold from 2 PM.
     var jumuahSession: JumuahSession = .first
     /// The leave reminder rings like the prayer alarms (through Silent mode and Focus) instead of a quiet notification.

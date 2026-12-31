@@ -7,11 +7,8 @@ enum Brand {
     static let nightNavy = Color(red: 0x15 / 255, green: 0x1A / 255, blue: 0x45 / 255)
     static let duskIndigo = Color(red: 0x3A / 255, green: 0x34 / 255, blue: 0x80 / 255)
     static let compassRing = Color(red: 0x26 / 255, green: 0x2B / 255, blue: 0x5E / 255)
-    static let stitchCream = Color(red: 0xF2 / 255, green: 0xEE / 255, blue: 0xE9 / 255)
     static let stitchThread = Color(red: 0xF2 / 255, green: 0xE6 / 255, blue: 0xCF / 255)
     static let moonText = Color(red: 0xEE / 255, green: 0xF0 / 255, blue: 0xFA / 255)
-    /// The N on the navy ring: the icon's coral, a touch lighter so it reads at text size (5.5:1).
-    static let northOnRing = Color(red: 0xF2 / 255, green: 0x8B / 255, blue: 0x78 / 255)
     /// Width of the navy compass ring on the Qibla dial. N E S W and the Ka'bah sit on it.
     static let bezel: CGFloat = 58
 }
@@ -41,38 +38,6 @@ struct KawungPattern: View {
             }
         }
         .allowsHitTesting(false)
-    }
-}
-
-/// A ring between two radii, centred in its frame.
-struct RingBand: Shape {
-    let outer: CGFloat
-    let inner: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        p.addEllipse(in: CGRect(x: rect.midX - outer, y: rect.midY - outer, width: 2 * outer, height: 2 * outer))
-        p.addEllipse(in: CGRect(x: rect.midX - inner, y: rect.midY - inner, width: 2 * inner, height: 2 * inner))
-        return p
-    }
-}
-
-/// The icon's compass ring for the Qibla dial: cream edge, navy band, kawung at 20%, stitches on both edges.
-struct CompassBezel: View {
-    let size: CGFloat
-
-    var body: some View {
-        let outer = size / 2 - 3, inner = size / 2 - Brand.bezel
-        let stitch = StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [4, 3.2])
-        ZStack {
-            Circle().stroke(Brand.stitchCream, lineWidth: 3).frame(width: 2 * outer + 3, height: 2 * outer + 3)
-            RingBand(outer: outer, inner: inner).fill(Brand.compassRing, style: FillStyle(eoFill: true))
-            KawungPattern().opacity(0.2).clipShape(RingBand(outer: outer, inner: inner), style: FillStyle(eoFill: true))
-            Circle().stroke(Brand.stitchThread.opacity(0.5), style: stitch).frame(width: 2 * (outer - 5), height: 2 * (outer - 5))
-            Circle().stroke(Brand.stitchThread.opacity(0.5), style: stitch).frame(width: 2 * (inner + 5), height: 2 * (inner + 5))
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
     }
 }
 
@@ -116,4 +81,3 @@ struct AppCard: View {
         .accessibilityHint(W("settings.sources"))
     }
 }
-
