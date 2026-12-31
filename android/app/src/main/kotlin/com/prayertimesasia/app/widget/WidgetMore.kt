@@ -19,7 +19,6 @@ import androidx.glance.LocalSize
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
@@ -116,7 +115,7 @@ class NowNextWidget : GlanceAppWidget() {
     }
 }
 
-class NowNextWidgetReceiver : GlanceAppWidgetReceiver() {
+class NowNextWidgetReceiver : WidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = NowNextWidget()
 }
 
@@ -186,7 +185,7 @@ class CurrentPrayerWidget : GlanceAppWidget() {
     }
 }
 
-class CurrentPrayerWidgetReceiver : GlanceAppWidgetReceiver() {
+class CurrentPrayerWidgetReceiver : WidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = CurrentPrayerWidget()
 }
 
@@ -230,7 +229,7 @@ class DayBarWidget : GlanceAppWidget() {
     }
 }
 
-class DayBarWidgetReceiver : GlanceAppWidgetReceiver() {
+class DayBarWidgetReceiver : WidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = DayBarWidget()
 }
 
@@ -320,7 +319,7 @@ class HijriCalendarWidget : GlanceAppWidget() {
     }
 }
 
-class HijriCalendarWidgetReceiver : GlanceAppWidgetReceiver() {
+class HijriCalendarWidgetReceiver : WidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = HijriCalendarWidget()
 }
 
