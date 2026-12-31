@@ -150,6 +150,10 @@ struct WidgetSnapshot: Codable, Sendable {
         cal.timeZone = timeZone
         let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: fast.imsak)).day ?? 99
         guard days <= 1 else { return nil }
+        // Before the first fast the prayers keep their turn until only Subuh is left, as on the Lock Screen.
+        // Counting to Imsak all through the day before hid Zohor, Asar, Maghrib and Isyak.
+        let begun = fasts?.first.map { $0.berbuka <= now } ?? false
+        if !begun, let next = next(after: now), fast.imsak >= next.time { return nil }
         return (.imsak, fast.imsak, words.imsak, Prayer.fajr.symbol)
     }
 

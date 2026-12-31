@@ -48,7 +48,9 @@ data class Lead(
                 if (nowSec >= fast.imsak) return lead("maghrib", s.wordBerbuka ?: "Iftar", true, fast.imsak, fast.berbuka)
                 // Imsak only when it is today's or tomorrow's, as on the phone.
                 val days = ChronoUnit.DAYS.between(date(nowSec, s.zoneId), date(fast.imsak, s.zoneId))
-                if (days <= 1) {
+                // Before the first fast the prayers keep their turn until only Subuh is left.
+                val begun = s.fasts.any { it.berbuka <= nowSec }
+                if (days <= 1 && (begun || fast.imsak < next.t)) {
                     // The night's stretch starts at Maghrib.
                     val from = all.lastOrNull { it.p == "maghrib" && it.t <= nowSec }?.t ?: current.t
                     return lead("fajr", s.wordImsak ?: "Imsak", true, from, fast.imsak)

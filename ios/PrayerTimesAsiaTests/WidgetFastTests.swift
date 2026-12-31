@@ -139,6 +139,17 @@ final class WidgetNowTests: XCTestCase {
         XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.until, at(31, 5, 33))
     }
 
+    /// The day before Ramadan: the prayers as always, and Imsak only once Isyak has begun.
+    func testTheDayBeforeRamadanKeepsItsPrayers() {
+        let s = snapshot(fasts: [.init(imsak: at(31, 5, 33), berbuka: at(31, 19, 10))])
+        XCTAssertEqual(WidgetNow(s, at: at(30, 2))?.until, at(30, 5, 43))   // that morning's Subuh, not tomorrow's Imsak
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.prayer, .dhuhr)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.until, at(30, 16, 33))
+        XCTAssertEqual(WidgetNow(s, at: at(30, 19, 30))?.prayer, .maghrib)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.name, "Imsak")
+        XCTAssertEqual(WidgetNow(s, at: at(31, 2))?.until, at(31, 5, 33))
+    }
+
     func testTheSunStaysOnItsCurve() {
         let day = snapshot().day(containing: at(30, 12))!
         XCTAssertEqual(WidgetSunCurve.sun(day: day, now: at(30, 13, 9), timeZone: tz).x, WidgetSunCurve.column(2), accuracy: 0.5)
