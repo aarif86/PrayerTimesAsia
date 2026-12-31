@@ -10,8 +10,14 @@ final class NearbyTownTests: XCTestCase {
 
     func testTheNearestTownInTheSameCountry() {
         XCTAssertEqual(NearbyCities.townName(for: here(1.49, 103.67, "MY")), "Johor Bahru")
-        // Just over the Causeway, Woodlands is about as near, but it is another country.
-        XCTAssertEqual(NearbyCities.townName(for: here(1.462, 103.765, "MY")), "Johor Bahru")
+    }
+
+    func testNoTownFromTheWrongSideOfABorder() {
+        // At the Causeway, Woodlands is about as near as Johor Bahru.
+        XCTAssertNil(NearbyCities.townName(for: here(1.4636, 103.7649, "MY")))
+        // In Skudai with the phone's clock still on Singapore.
+        XCTAssertNil(NearbyCities.townName(for: here(1.534, 103.659, "SG")))
+        XCTAssertNil(NearbyCities.townName(for: here(1.4636, 103.7649, "SG")))
     }
 
     func testNoTownWhenNoneIsNearOrTheCountryIsUnknown() {

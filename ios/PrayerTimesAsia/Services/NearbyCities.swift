@@ -4,13 +4,16 @@ import Foundation
 /// Works offline. The time zone is taken from where the phone is, which is right for a city this close.
 enum NearbyCities {
     /// The town to show while the name of this exact spot is not known yet (no signal after a border, or iPhone
-    /// stopped the app first): the nearest built-in one in the same country. Nil when none is close.
+    /// stopped the app first): the nearest built-in one in the same country. Nil when none is close,
+    /// or when a town across the border is about as near.
     static func townName(for here: Place) -> String? {
         guard let code = here.countryCode else { return nil }
-        return NearbyCitiesData.rows.filter { $0.2 == code }
-            .map { (name: $0.0, km: Geo.distanceKm(here.coordinates, Coordinates(latitude: $0.3, longitude: $0.4))) }
-            .filter { $0.km <= 25 }
-            .min { $0.km < $1.km }?.name
+        let towns = NearbyCitiesData.rows
+            .map { (name: $0.0, home: $0.2 == code, km: Geo.distanceKm(here.coordinates, Coordinates(latitude: $0.3, longitude: $0.4))) }
+        guard let own = towns.filter(\.home).min(by: { $0.km < $1.km }), own.km <= 25 else { return nil }
+        // The country is only a guess from the phone's clock, so right at a border no town is better than a wrong one.
+        guard !towns.contains(where: { !$0.home && $0.km < own.km * 1.25 }) else { return nil }
+        return own.name
     }
 
     static func nearest(to here: Place, count: Int = 3) -> [(place: Place, km: Double)] {

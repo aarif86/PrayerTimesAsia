@@ -1289,8 +1289,9 @@ final class AppModel {
     var placeNameMissing: Bool { prefs.useGPS && gpsPlace?.name == "Current location" }
 
     /// The last move was saved without its town's name. Looks it up once more, for the background refresh.
+    /// Not held back by an older lookup: iPhone may have stopped the app in the middle of it.
     func retryPlaceName() async {
-        guard !Self.isDemo, prefs.useGPS, let spot = gpsPlace, spot.name == "Current location", !isResolvingPlace else { return }
+        guard !Self.isDemo, prefs.useGPS, let spot = gpsPlace, spot.name == "Current location" else { return }
         let here = CLLocation(latitude: spot.coordinates.latitude, longitude: spot.coordinates.longitude)
         guard let mark = try? await CLGeocoder().reverseGeocodeLocation(here).first,
               gpsPlace?.name == "Current location", gpsPlace?.coordinates == spot.coordinates else { return }
