@@ -277,6 +277,45 @@ final class LockScreenTests: XCTestCase {
         XCTAssertEqual(LockMoment.at(at(1, 17), s), .next(name: "Berbuka", at: at(1, 19, 10)))
         XCTAssertEqual(LockMoment.at(at(1, 19, 12), s), .started(name: "Maghrib"))
         XCTAssertEqual(LockMoment.at(at(1, 21), s), .next(name: "Imsak", at: at(2, 5, 34)))
+        // Subuh in the minutes after Imsak, and Isyak after Maghrib, keep their turn.
+        XCTAssertEqual(LockMoment.at(at(1, 5, 40), s), .next(name: "Subuh", at: at(1, 5, 44)))
+        XCTAssertEqual(LockMoment.at(at(1, 19, 30), s), .next(name: "Isyak", at: at(1, 20, 25)))
+        // The day before Ramadan is an ordinary day until the night.
+        var eve = s
+        eve.fasts = [.init(imsak: at(2, 5, 34), berbuka: at(2, 19, 10))]
+        XCTAssertEqual(LockMoment.at(at(1, 14, 30), eve), .next(name: "Asar", at: at(1, 16, 34)))
+        XCTAssertEqual(LockMoment.at(at(1, 22), eve), .next(name: "Imsak", at: at(2, 5, 34)))
+    }
+
+    func testTheSecondJumaat() {
+        SecondJumuah.set(second: at(1, 14), day: "2027-01-01")
+        defer { SecondJumuah.set(second: nil, day: "") }
+        let s = snapshot()
+        XCTAssertEqual(LockMoment.at(at(1, 13, 12), s), .next(name: "Jumaat", at: at(1, 14)))
+        XCTAssertEqual(LockNext(s, at: at(1, 13, 12))?.from, at(1, 7, 8))
+        XCTAssertEqual(LockMoment.at(at(1, 14, 5), s), .started(name: "Jumaat"))
+        XCTAssertEqual(LockMoment.at(at(1, 14, 10), s), .next(name: "Asar", at: at(1, 16, 34)))
+        XCTAssertTrue(WidgetTimes.lock(s, from: at(1, 14, 3)).pictures.contains { $0.date == at(1, 14, 10) })
+    }
+
+    /// A northern summer: Isyak is at 12:20 AM.
+    func testIsyakAfterMidnight() {
+        var s = snapshot()
+        s.days = s.days.map { d in
+            var d = d
+            d.times["isha"] = d.times["fajr"]!.addingTimeInterval(66_960)
+            return d
+        }
+        XCTAssertEqual(LockNext.grid(s, at: at(1, 22))?.day.day, 1)
+        XCTAssertEqual(LockMoment.at(at(1, 0, 10), s), .next(name: "Isyak", at: at(1, 0, 20)))
+        let dates = WidgetTimes.lock(s, from: at(1, 0, 3)).pictures.map(\.date)
+        XCTAssertTrue(dates.contains(at(1, 0, 20)) && dates.contains(at(1, 0, 30)))
+    }
+
+    func testArabicNamesKeepTheirPlace() {
+        var s = snapshot()
+        s.naming = .arabicScript
+        XCTAssertEqual(LockLine.dot.words(s, at: at(1, 14, 30))?.text, "· \u{2068}العصر\u{2069} 4:34")
     }
 
     func testTheRingFillsAndNeverRunsOver() {

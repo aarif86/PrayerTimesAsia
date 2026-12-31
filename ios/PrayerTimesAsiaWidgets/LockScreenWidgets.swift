@@ -19,6 +19,9 @@ struct LockEntry: TimelineEntry {
 }
 
 struct LockProvider: TimelineProvider {
+    /// False where there is no countdown: a picture an hour and at each prayer is enough.
+    var counts = true
+
     func placeholder(in context: Context) -> LockEntry { LockEntry(date: .now, snapshot: .preview) }
 
     func getSnapshot(in context: Context, completion: @escaping (LockEntry) -> Void) {
@@ -27,6 +30,10 @@ struct LockProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<LockEntry>) -> Void) {
         let snapshot = WidgetSnapshot.load()
+        guard counts else {
+            let plan = WidgetTimes.plan(snapshot, hourly: true)
+            return completion(Timeline(entries: plan.dates.map { LockEntry(date: $0, snapshot: snapshot) }, policy: .after(plan.reload)))
+        }
         let plan = WidgetTimes.lock(snapshot)
         completion(Timeline(entries: plan.pictures.map { LockEntry(date: $0.date, snapshot: snapshot, ticks: $0.ticks) },
                             policy: .after(plan.reload)))
@@ -56,7 +63,7 @@ struct LockBarLineWidget: Widget {
 /// The next prayer and the Hijri date.
 struct LockHijriLineWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LockScreenHijriLine", provider: LockProvider()) { LockScreenView(entry: $0, line: .hijri) }
+        StaticConfiguration(kind: "LockScreenHijriLine", provider: LockProvider(counts: false)) { LockScreenView(entry: $0, line: .hijri) }
             .configurationDisplayName("Next prayer and Hijri date")
             .description("The next prayer on your Lock Screen.")
             .supportedFamilies([.accessoryInline])
@@ -66,7 +73,7 @@ struct LockHijriLineWidget: Widget {
 /// All six times.
 struct LockGridWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LockScreenGrid", provider: LockProvider()) { LockScreenView(entry: $0, line: nil) }
+        StaticConfiguration(kind: "LockScreenGrid", provider: LockProvider(counts: false)) { LockScreenView(entry: $0, line: nil) }
             .configurationDisplayName("Six times on Lock Screen")
             .description("Today's six times, with a mark on the next one.")
             .supportedFamilies([.accessoryRectangular])

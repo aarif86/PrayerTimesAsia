@@ -80,7 +80,7 @@ struct WidgetSnapshot: Codable, Sendable {
 
     /// Last night's Maghrib and Isyak, taken as today's a day earlier, since the snapshot starts today. In a
     /// northern summer Isyak can itself be after midnight, and until then it is still Maghrib.
-    private var lastNight: [(prayer: Prayer, time: Date)] {
+    var lastNight: [(prayer: Prayer, time: Date)] {
         guard let day = days.first?.prayerDay else { return [] }
         return [.maghrib, .isha].map { ($0, day.time($0).addingTimeInterval(-86_400)) }
     }
