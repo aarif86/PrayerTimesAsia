@@ -12,8 +12,11 @@ enum WidgetTimes {
     /// In the last hour before a prayer the countdown ticks by itself, so a picture every 15 minutes is enough
     /// (the ring's dot moves on). `everyMinute` is for the Large widgets, whose countdown is plain text.
     /// `hourly` is for the Hijri calendar, which has no countdown: only its backdrop and its day change.
-    static func plan(_ snapshot: WidgetSnapshot?, from now: Date = .now, everyMinute: Bool = false,
-                     hourly: Bool = false) -> (dates: [Date], reload: Date) {
+    /// `countsItself`: iPhone's clock counts the minutes (WidgetText.countsItself), so a picture is only needed when the
+    /// prayer changes and to move the dot on the ring.
+    static func plan(_ snapshot: WidgetSnapshot?, from now: Date = .now, everyMinute asked: Bool = false,
+                     hourly: Bool = false, countsItself: Bool = false) -> (dates: [Date], reload: Date) {
+        let everyMinute = asked && !countsItself
         let end = now.addingTimeInterval(12 * hour)
         // Every moment a countdown can run to.
         var changes = (snapshot?.timeline ?? []).map(\.time) + (snapshot?.fasts ?? []).flatMap { [$0.imsak, $0.berbuka] }
@@ -43,7 +46,7 @@ enum WidgetTimes {
             let age = t.timeIntervalSince(now)
             // Large has no ticking countdown to fall back on when iPhone is late asking again.
             let plainLastHour = everyMinute && changes.contains { $0 > t && $0.timeIntervalSince(t) <= hour }
-            let step = t.addingTimeInterval(hourly ? hour : age >= 3 * hour && plainLastHour ? 600 : age >= 6 * hour ? 1800 : age >= 3 * hour || ticks(t) ? 900 : 300)
+            let step = t.addingTimeInterval(hourly ? hour : countsItself ? (age >= 3 * hour ? 1800 : 900) : age >= 3 * hour && plainLastHour ? 600 : age >= 6 * hour ? 1800 : age >= 3 * hour || ticks(t) ? 900 : 300)
             // Never step over a change (or, for Large, the start of a last hour): new steps begin there.
             t = stops.filter { $0 > t && $0 < step }.min() ?? step
         }

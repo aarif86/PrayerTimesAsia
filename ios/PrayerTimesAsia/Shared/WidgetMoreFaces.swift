@@ -282,11 +282,15 @@ struct HijriMonthGrid: Equatable {
     let daysToRamadan: Int?
 
     init(date: Date, timeZone: TimeZone, adjustment: Int = 0) {
+        self.init(date: date, timeZone: timeZone) { Hijri.date($0, timeZone: timeZone, adjustment: adjustment) }
+    }
+
+    init(date: Date, timeZone: TimeZone, hijriOn: (Date) -> Hijri.HijriDate) {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = timeZone
-        let h = Hijri.date(date, timeZone: timeZone, adjustment: adjustment)
+        let h = hijriOn(date)
         func at(_ offset: Int) -> Date { cal.date(byAdding: .day, value: offset, to: date) ?? date }
-        func hijri(_ offset: Int) -> Hijri.HijriDate { Hijri.date(at(offset), timeZone: timeZone, adjustment: adjustment) }
+        func hijri(_ offset: Int) -> Hijri.HijriDate { hijriOn(at(offset)) }
 
         var length = h.day
         while length < 30, hijri(length + 1 - h.day).month == h.month { length += 1 }
@@ -324,7 +328,7 @@ struct WidgetHijriFace: View {
 
     var body: some View {
         let pal = WidgetPal.of(style)
-        let grid = HijriMonthGrid(date: date, timeZone: snapshot.timeZone, adjustment: snapshot.hijriAdjustment ?? 0)
+        let grid = HijriMonthGrid(date: date, timeZone: snapshot.timeZone, hijriOn: snapshot.hijri(on:))
         let monthName = snapshot.naming.hijriMonths[max(0, min(11, grid.month - 1))]
         let accent: Color = style.look == .bands ? BandsPalette.color(.asr) : (style.look == .gold ? pal.acc : Prayer.asr.tint)
         let eidColor: Color = style.look == .bands ? BandsPalette.color(.fajr) : accent

@@ -63,12 +63,12 @@ struct PrayerLockCard: View {
                     }
                     .foregroundStyle(pal.fg)
                     .padding(.horizontal, 14).padding(.vertical, 6)
-                    WidgetList(snapshot: s, day: day, date: date, style: .bands, size: 11, compact: true)
+                    WidgetList(snapshot: s, day: day, date: date, style: .bands, size: 11, compact: true, counts: false)
                         .frame(height: 108)
                 }
             case .simple:
                 VStack(spacing: 6) {
-                    WidgetSimpleHero(snapshot: s, date: date, pal: pal, nameSize: 40, countSize: 20)
+                    WidgetSimpleHero(snapshot: s, date: date, pal: pal, nameSize: 40, countSize: 20, counts: false)
                     footer(s, pal: pal)
                 }
                 .padding(14)
@@ -78,7 +78,7 @@ struct PrayerLockCard: View {
                         Text("\(s.placeName) \(s.flag)").font(.system(size: 12, weight: .semibold)).foregroundStyle(pal.fg2)
                         Spacer()
                     }
-                    WidgetSunHero(snapshot: s, day: day, date: date, pal: pal, big: false)
+                    WidgetSunHero(snapshot: s, day: day, date: date, pal: pal, big: false, counts: false)
                     SunArc(day: day, now: date, ink: pal.fg, line: Color(red: 0.85, green: 0.45, blue: 0.18))
                         .frame(height: 34)
                     footer(s, pal: pal)
@@ -86,7 +86,7 @@ struct PrayerLockCard: View {
                 .padding(14)
             default:
                 HStack(spacing: 14) {
-                    WidgetDialFace(snapshot: s, day: day, date: date, pal: pal, gold: style.look == .gold, size: 112)
+                    WidgetDialFace(snapshot: s, day: day, date: date, pal: pal, gold: style.look == .gold, size: 112, counts: false)
                     VStack(alignment: .leading, spacing: 6) {
                         Text("\(s.placeName) \(s.flag)").font(.system(size: 12, weight: .semibold)).foregroundStyle(pal.fg2)
                         if let lead {

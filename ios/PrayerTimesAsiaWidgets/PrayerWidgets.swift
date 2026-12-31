@@ -44,7 +44,7 @@ struct PrayerProvider: TimelineProvider {
     /// A short list of pictures (WidgetTimes), then WidgetKit asks again. Countdowns tick on their own between them.
     func getTimeline(in context: Context, completion: @escaping (Timeline<PrayerEntry>) -> Void) {
         let snapshot = WidgetSnapshot.load()
-        let plan = WidgetTimes.plan(snapshot, hourly: hourly)
+        let plan = WidgetTimes.plan(snapshot, hourly: hourly, countsItself: WidgetText.countsItself)
         completion(Timeline(entries: plan.dates.map { PrayerEntry(date: $0, snapshot: snapshot) }, policy: .after(plan.reload)))
     }
 }

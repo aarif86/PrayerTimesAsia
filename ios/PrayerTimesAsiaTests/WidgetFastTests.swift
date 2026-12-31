@@ -139,6 +139,17 @@ final class WidgetNowTests: XCTestCase {
         XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.until, at(31, 5, 33))
     }
 
+    /// The day before Ramadan: the prayers as always, and Imsak only once Isyak has begun.
+    func testTheDayBeforeRamadanKeepsItsPrayers() {
+        let s = snapshot(fasts: [.init(imsak: at(31, 5, 33), berbuka: at(31, 19, 10))])
+        XCTAssertEqual(WidgetNow(s, at: at(30, 2))?.until, at(30, 5, 43))   // that morning's Subuh, not tomorrow's Imsak
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.prayer, .dhuhr)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 14))?.until, at(30, 16, 33))
+        XCTAssertEqual(WidgetNow(s, at: at(30, 19, 30))?.prayer, .maghrib)
+        XCTAssertEqual(WidgetNow(s, at: at(30, 21))?.name, "Imsak")
+        XCTAssertEqual(WidgetNow(s, at: at(31, 2))?.until, at(31, 5, 33))
+    }
+
     func testTheSunStaysOnItsCurve() {
         let day = snapshot().day(containing: at(30, 12))!
         XCTAssertEqual(WidgetSunCurve.sun(day: day, now: at(30, 13, 9), timeZone: tz).x, WidgetSunCurve.column(2), accuracy: 0.5)
@@ -181,6 +192,37 @@ final class WidgetTimesTests: XCTestCase {
                 XCTAssertTrue(WidgetTimes.plan(s, from: now).dates.count <= 75)
                 XCTAssertTrue(WidgetTimes.plan(s, from: now, everyMinute: true).dates.count <= 110)
                 XCTAssertTrue(WidgetTimes.plan(s, from: now, hourly: true).dates.count <= 35)
+            }
+        }
+    }
+
+    /// iPhone counts the minutes by itself: fewer pictures, and still one right at each change.
+    /// iPhone writes the counting text in the phone's language, so it is only used when the app speaks the same one.
+    func testIPhoneCountsOnlyInTheAppsLanguage() {
+        func same(_ app: String, _ phone: String) -> Bool {
+            WidgetText.sameWords(app: Locale(identifier: app), phone: Locale(identifier: phone))
+        }
+        XCTAssertTrue(same("en_SG", "en-GB"))
+        XCTAssertTrue(same("ms_MY", "ms-MY"))
+        XCTAssertFalse(same("ms_MY", "en-SG"))
+        XCTAssertFalse(same("en_SG", "ms-MY"))
+        XCTAssertFalse(same("ur", "ur-PK"))
+        XCTAssertFalse(same("ar@numbers=latn", "ar-SA"))
+    }
+
+    func testFewerPicturesWhenIPhoneCounts() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for now in starts {
+                for large in [false, true] {
+                    let plan = WidgetTimes.plan(s, from: now, everyMinute: large, countsItself: true)
+                    XCTAssertTrue(plan.dates.count <= 50)
+                    for (drawn, after) in zip(plan.dates, plan.dates.dropFirst()) {
+                        // The count never runs past its prayer.
+                        XCTAssertTrue(WidgetNow(s, at: drawn)!.until >= after)
+                        if drawn < plan.reload { XCTAssertTrue(after.timeIntervalSince(drawn) <= 900) }
+                    }
+                }
             }
         }
     }

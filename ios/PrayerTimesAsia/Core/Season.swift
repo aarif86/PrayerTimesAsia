@@ -162,6 +162,27 @@ enum Season {
         return base
     }
 
+    /// The calendar from yesterday to the end of the next Ramadan, packed for the widgets: a new run starts
+    /// whenever a day does not simply follow the one before.
+    static func hijriRuns(from today: CivilDay, hijri: (CivilDay) -> Hijri.HijriDate) -> [WidgetSnapshot.HijriRun] {
+        let first = today.dayNumber - 1
+        var runs: [WidgetSnapshot.HijriRun] = []
+        var sawRamadan = false
+        for n in first..<(first + 430) {
+            let h = hijri(CivilDay(dayNumber: n))
+            if let last = runs.last, h.month == last.month, h.year == last.year, h.day == last.day + last.count {
+                runs[runs.count - 1].count += 1
+                continue
+            }
+            // A Ramadan that begins after today is the one being counted to. Stop when it is over, but always
+            // reach past the week of times the widgets hold and the month they show.
+            if sawRamadan, h.month != 9, n > first + 60 { break }
+            if h.month == 9, h.day == 1, n > first + 8 { sawRamadan = true }
+            runs.append(.init(from: n, count: 1, day: h.day, month: h.month, year: h.year))
+        }
+        return runs
+    }
+
     /// The Gregorian day of an Umm al-Qura date.
     static func gregorian(hijriYear: Int, month: Int, day: Int) -> CivilDay? {
         guard let c = CalendarSanad.expected(.ramadan, hijriYear: hijriYear) else { return nil }
