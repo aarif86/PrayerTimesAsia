@@ -13,7 +13,8 @@ struct LockNext {
     init?(_ s: WidgetSnapshot, at now: Date) {
         guard let next = s.next(after: now) else { return nil }
         let open = s.current(at: now)
-        if let fast = s.fastMoment(at: now), (fast.kind == .imsak) == (next.prayer == .fajr) {
+        // Imsak only when it comes first: two nights before Ramadan there is still a Subuh in between.
+        if let fast = s.fastMoment(at: now), fast.kind == .imsak ? fast.time < next.time : next.prayer != .fajr {
             (name, time) = (fast.label, fast.time)
             from = (fast.kind == .berbuka ? s.fasts?.first { $0.berbuka > now }?.imsak : open?.time) ?? now
         } else {
