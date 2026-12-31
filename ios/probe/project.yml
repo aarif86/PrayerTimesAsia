@@ -1,0 +1,28 @@
+name: Probe
+options: {bundleIdPrefix: com.prayertimesasia}
+settings: {base: {SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0", CURRENT_PROJECT_VERSION: "1"}}
+targets:
+  ProbeApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources: [App]
+    info: {path: App/Info.plist, properties: {CFBundleDisplayName: Prayer Times Asia, UILaunchScreen: {}}}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.probe}}
+    dependencies: [{target: ProbeExt}]
+  ProbeExt:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources: [Ext]
+    info: {path: Ext/Info.plist, properties: {CFBundleDisplayName: Prayer Times Asia, NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}}}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.prayertimesasia.probe.ext}}
+  Check:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources: [Check]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES}}
+schemes:
+  ProbeApp: {build: {targets: {ProbeApp: all}}}
+  Check: {build: {targets: {Check: [test]}}, test: {targets: [Check]}}

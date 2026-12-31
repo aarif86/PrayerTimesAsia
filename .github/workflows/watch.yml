@@ -36,66 +36,8 @@ jobs:
         with:
           xcode-version: latest-stable
 
-      - run: brew install xcodegen && xcodegen generate
-
-      - name: Build the Watch app for the Watch Simulator
-        run: |
-          set -o pipefail
-          xcodebuild build \
-            -project PrayerTimesAsia.xcodeproj \
-            -scheme PrayerTimesAsiaWatch \
-            -destination 'generic/platform=watchOS Simulator' \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            -derivedDataPath build/dd \
-            CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 || {
-              grep -E "error:|^\*\* |The following build commands failed" /tmp/build.log | sort -u | head -n 60; exit 1; }
-          tail -n 3 /tmp/build.log
-
-      - name: Pictures on a Watch Simulator (skipped if none is installed)
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          mkdir -p ../watch-shots
-          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | .value[] | select(.isAvailable == true and (.name | test("Apple Watch")))][0].udid // empty')
-          if [ -z "$UDID" ]; then echo "No Watch Simulator available, skipping pictures"; exit 0; fi
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          APP=$(find build/dd/Build/Products -maxdepth 2 -name 'PrayerTimesAsiaWatch.app' | head -1)
-          xcrun simctl install "$UDID" "$APP"
-          shot() { # name, then the app's picture arguments
-            local name=$1; shift
-            xcrun simctl terminate "$UDID" com.prayertimesasia.app.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.prayertimesasia.app.watchkitapp -demo "$@"
-            sleep 4
-            xcrun simctl io "$UDID" screenshot "../watch-shots/$name.png"
-          }
-          shot warmup -centre; sleep 6
-          for look in centre sunpath bands simple gold; do
-            shot "W-$look" -$look -at 17:36
-            shot "W-list-$look" -$look -at 17:36 -list
-            shot "W-night-$look" -$look -at 1:30
-            shot "W-ramadan-$look" -$look -at 16:35 -ramadan
-            shot "W-faces-$look" -$look -at 17:36 -faces
-            shot "W-facesnight-$look" -$look -at 1:30 -faces
-            shot "W-facesmono-$look" -$look -at 17:36 -facesmono
-            shot "W-ar-$look" -$look -at 19:40 -lang ar
-          done
-          shot W-facesar-sunpath -sunpath -at 17:36 -faces -lang ar
-          shot W-last-centre -centre -at 19:07
-          rm -f ../watch-shots/warmup.png
-
-      - name: Publish pictures
+      - run: brew install xcodegen
+      - run: bash probe/run.sh
+      - uses: actions/upload-artifact@v4
         if: always()
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          ls ../watch-shots 2>/dev/null || exit 0
-          cd ..
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git checkout --orphan watch-screenshots-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          cp watch-shots/*.png . 2>/dev/null || exit 0
-          git add *.png
-          git commit -m "Watch pictures"
-          git push -f origin HEAD:refs/heads/watch-screenshots-$(echo "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" | tr / -)
+        with: {name: probe, path: watch-shots}
