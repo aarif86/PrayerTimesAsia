@@ -7,6 +7,7 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import androidx.glance.ExperimentalGlanceApi
+import androidx.glance.GlanceId
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -18,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Draws the widgets at once, here, instead of asking Android to do it later as a background job (what Glance
@@ -31,24 +33,37 @@ object WidgetDraw {
     /** One at a time: two drawings of the same widget would stop each other. */
     private val turn = Mutex()
 
-    @OptIn(ExperimentalGlanceApi::class)
-    suspend fun draw(from: Context, widget: GlanceAppWidget, id: Int, options: Bundle? = null) {
+    /** Widgets already in the queue. A new widget is asked for two or three times at once; one drawing is enough. */
+    private val waiting: MutableSet<Int> = ConcurrentHashMap.newKeySet()
+
+    suspend fun draw(from: Context, widget: GlanceAppWidget, id: Int) {
         val context = from.applicationContext
         val manager = AppWidgetManager.getInstance(context) ?: return
         // Removed in the meantime.
         if (manager.getAppWidgetInfo(id) == null) return
         val glanceId = runCatching { GlanceAppWidgetManager(context).getGlanceIdBy(id) }.getOrNull() ?: return
-        val drawn = turn.withLock {
-            runCatching {
-                withTimeoutOrNull(MOST_MILLIS) {
-                    manager.updateAppWidget(id, widget.compose(context, glanceId, options ?: manager.getAppWidgetOptions(id)))
-                    true
-                }
-            }.onFailure { Log.w("WidgetDraw", "Widget $id could not be drawn at once", it) }.getOrNull()
+        if (!waiting.add(id)) return turn.withLock { }
+        val drawn = try {
+            turn.withLock {
+                // From here on something may change that this drawing misses, so the next one may queue again.
+                waiting.remove(id)
+                atOnce(context, manager, widget, glanceId, id)
+            }
+        } finally {
+            waiting.remove(id)
         }
         // The other way round is still better than nothing.
-        if (drawn != true) runCatching { widget.update(context, glanceId) }
+        if (!drawn) runCatching { widget.update(context, glanceId) }
     }
+
+    @OptIn(ExperimentalGlanceApi::class)
+    private suspend fun atOnce(context: Context, manager: AppWidgetManager, widget: GlanceAppWidget, glanceId: GlanceId, id: Int): Boolean =
+        runCatching {
+            withTimeoutOrNull(MOST_MILLIS) {
+                manager.updateAppWidget(id, widget.compose(context, glanceId, manager.getAppWidgetOptions(id)))
+                true
+            }
+        }.onFailure { Log.w("WidgetDraw", "Widget $id could not be drawn at once", it) }.getOrNull() == true
 
     /** Every widget of one kind that is on a Home Screen. */
     suspend fun drawAll(context: Context, receiver: Class<out WidgetReceiver>) {
@@ -69,7 +84,7 @@ abstract class WidgetReceiver : GlanceAppWidgetReceiver() {
 
     @SuppressLint("MissingSuperCall")
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle) =
-        now { WidgetDraw.draw(context, glanceAppWidget, appWidgetId, newOptions) }
+        now { WidgetDraw.draw(context, glanceAppWidget, appWidgetId) }
 
     /** Keeps the app awake while it draws, but never so long that Android calls it stuck (10 seconds). */
     private fun now(draw: suspend () -> Unit) {
