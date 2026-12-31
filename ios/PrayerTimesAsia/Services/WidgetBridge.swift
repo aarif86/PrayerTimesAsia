@@ -49,6 +49,25 @@ enum WidgetBridge {
         return model.prefs.hijriAdjustment
     }
 
+    /// The authority's calendar for the widgets, kept until something it depends on changes.
+    private static func hijriRuns(_ model: AppModel) -> [WidgetSnapshot.HijriRun] {
+        let today = model.civil(.now)
+        let data = model.hijriCalendar.dataset
+        var hasher = Hasher()
+        hasher.combine(today)
+        hasher.combine(model.communityAuthority)
+        hasher.combine(model.prefs.hijriAdjustment)
+        hasher.combine(model.prefs.seasonPreview)
+        hasher.combine(data.announcements)
+        hasher.combine(data.monthStarts)
+        let key = hasher.finalize()
+        if let cached = runsCache, cached.key == key { return cached.runs }
+        let runs = Season.hijriRuns(from: today) { model.hijri(of: $0) }
+        runsCache = (key, runs)
+        return runs
+    }
+    private static var runsCache: (key: Int, runs: [WidgetSnapshot.HijriRun])?
+
     /// What the widgets show, built from the app's resolver.
     static func snapshot(_ model: AppModel) -> WidgetSnapshot? {
         guard let place = model.activePlace else { return nil }
@@ -65,7 +84,7 @@ enum WidgetBridge {
         let words = RamadanWords.In(model.appLang)
         let today = model.day(containing: .now)
         let snapshot = WidgetSnapshot(
-            placeName: place.name,
+            placeName: place.name == "Current location" ? NearbyCities.townName(for: place) ?? place.name : place.name,
             flag: place.isInAsia ? place.profile.flag : "",
             timeZoneID: place.timeZoneID,
             naming: model.naming,
@@ -74,6 +93,7 @@ enum WidgetBridge {
             days: days,
             updated: .now,
             hijriAdjustment: effectiveHijriAdjustment(model, place: place),
+            hijriRuns: hijriRuns(model),
             style: model.prefs.todayStyle,
             fasts: fasts,
             fastWords: .init(imsak: words(.imsak), berbuka: words(.berbuka)),
@@ -129,6 +149,7 @@ enum LiveCountdown {
         var slim = full
         slim.days = Array(full.days.prefix(2))
         slim.fasts = nil
+        slim.hijriRuns = nil   // the card shows no Hijri date, and a Live Activity has little room
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys   // same bytes each time, so an unchanged card is not re-sent
         guard let data = try? encoder.encode(slim) else { return }

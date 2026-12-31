@@ -237,6 +237,20 @@ class WidgetTest {
         assertEquals(late.fast!!.at, WidgetNow.of(late)!!.until)
     }
 
+    /** The day before Ramadan (7 Feb 2027 for MUIS): the prayers as always, and Imsak only once Isyak has begun. */
+    @Test fun theDayBeforeRamadanKeepsItsPrayers() {
+        val night = model("2027-02-06T18:00:00Z")   // 2:00 am on the 7th
+        assertEquals(night.day.time(Prayer.FAJR), WidgetNow.of(night)!!.until)
+        val noon = model("2027-02-07T06:00:00Z")
+        assertEquals(Prayer.DHUHR, WidgetNow.of(noon)!!.prayer)
+        assertEquals(noon.day.time(Prayer.ASR), WidgetNow.of(noon)!!.until)
+        assertEquals(Prayer.MAGHRIB, WidgetNow.of(model("2027-02-07T11:40:00Z"))!!.prayer)
+        val late = model("2027-02-07T13:30:00Z")
+        assertEquals(Prayer.FAJR, WidgetNow.of(late)!!.prayer)
+        assertEquals(late.fast!!.at, WidgetNow.of(late)!!.until)
+        assertEquals(Prayer.MAGHRIB, WidgetNow.of(model("2027-02-08T06:00:00Z"))!!.prayer)
+    }
+
     @Test fun aWidgetKeepsItsOwnChoicesUntilSettingsChangesThemAll() {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         WidgetChoices.setAll(ctx, place = true, dates = true)
