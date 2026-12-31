@@ -73,14 +73,37 @@ describe('app language choice', async () => {
   })
 
   it('reads Arabic and Urdu right to left, and keeps longer content in English for the new languages', () => {
-    expect(APP_LANGS.filter(isRightToLeft)).toEqual(['ar', 'ur'])
+    expect(APP_LANGS.filter(isRightToLeft)).toEqual(['jawi', 'ar', 'ur'])
     expect(contentLang('ms')).toBe('ms')
     expect(contentLang('id')).toBe('id')
+    expect(contentLang('jawi')).toBe('ms')
     for (const l of ['ar', 'ur', 'bn', 'tr', 'fr'] as const) expect(contentLang(l)).toBe('en')
   })
 
   it('fills holes in the new languages', () => {
     expect(appWord('fr', 'phone.today.nextIn', { name: 'Asr', left: '5 min' })).toBe('Prochaine Asr, dans 5 min.')
     expect(appWord('ar', 'menu.days', { n: 1 })).toBe('1 يوم')
+  })
+})
+
+describe('Jawi (draft, some lines only)', () => {
+  it('uses Jawi lines where drafted and Malay for the rest', async () => {
+    const { appWord, loadAppWords, appLangFromLocales } = await import('../src/core/appWords')
+    expect(appWord('jawi', 'settings.title')).toBe('Tetapan')
+    await loadAppWords('jawi')
+    expect(appWord('jawi', 'settings.title')).toBe('تتڤن')
+    expect(appWord('jawi', 'settings.privacyFull')).toBe(appWord('ms', 'settings.privacyFull'))
+    expect(appLangFromLocales(['ms-Arab-MY', 'en'])).toBe('jawi')
+    expect(appLangFromLocales(['ms-MY'])).toBe('ms')
+  })
+  it('keeps the same {holes} as English and has no colons or dashes', async () => {
+    const jawi = (await import('../../data/app-words-jawi/jawi.json')).default as Record<string, string>
+    const en = (await import('../../data/app-words/en.json')).default as Record<string, string>
+    const holes = (t: string) => (t.match(/\{[a-z]+\}/g) ?? []).sort()
+    for (const [k, v] of Object.entries(jawi)) {
+      expect(en[k], k).toBeDefined()
+      expect(holes(v), k).toEqual(holes(en[k]))
+      expect(/[:;\u2013\u2014]/.test(v), k).toBe(false)
+    }
   })
 })
