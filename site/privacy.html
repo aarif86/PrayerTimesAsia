@@ -13,153 +13,121 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0b0f2a" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
-  <style>
-    :root { --night: #0b0f2a; --text: #eef0fa; --muted: #a9b2d6; --gold: #f2c063; --line: rgba(255, 255, 255, 0.10);
-      --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 var(--font); }
-    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
-    h2 { font-size: 1.2rem; margin: 32px 0 6px; color: var(--gold); }
-    p, li { color: var(--muted); }
-    strong { color: var(--text); }
-    a { color: var(--gold); }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--text); font-weight: 600; }
-    td { color: var(--muted); }
-    .back { display: inline-block; margin-bottom: 24px; }
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-    :root { color-scheme: dark; --card: rgba(255, 255, 255, 0.05); }
-    :root[data-theme="light"] { --night: #F2EEE9; --card: #ffffff; --line: rgba(21, 26, 69, 0.13); --text: #151A45; --muted: #4c5380; --gold: #8a5a00; color-scheme: light; }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
-    .bar .back { margin-bottom: 0; }
-    /* Light and dark button (sun and moon). */
-    .mode { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--gold); cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: border-color .2s, transform .2s; }
-    .mode[hidden] { display: none; }
-    .mode:hover { border-color: var(--gold); transform: rotate(12deg); }
-    .mode svg { width: 20px; height: 20px; }
-    .mode .sun { display: none; }
-    [data-theme="light"] .mode .sun { display: block; }
-    [data-theme="light"] .mode .moon-icon { display: none; }
-  </style>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="pages.css" />
   <script>
-    // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('pta-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.
+  (function () {
+    var r = document.documentElement, t = null;
+    try { t = localStorage.getItem('pta-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    r.setAttribute('data-theme', t);
+    r.classList.add('js');
+  })();
+</script>
 </head>
 <body>
-<main>
-  <div class="bar"><a class="back" href="./">← Prayer Times Asia</a><button class="mode" type="button" hidden aria-label="Switch between light and dark"><svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.7.7 0 0 0-.9-.8A9.9 9.9 0 1 0 21.3 15.1a.7.7 0 0 0-.8-.9z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></div>
-  <h1>Privacy</h1>
-  <p>Updated 29 November 2026. This covers the website, the web app, the masjid screen, and the iPhone and Android apps.</p>
+<nav aria-label="Sections">
+ <div class="navin"><a class="brand" href="./"><img src="img/icon-96.webp" alt="" width="26" height="26"><span>Prayer Times Asia</span></a>
+ <div class="links"><a href="./#story">Our story</a><a href="./#features">Features</a><a href="./#countries">Countries</a><a href="./#masjid">For Masjids</a><a href="./#faq">Questions</a></div>
+ <div class="navr"><button class="ic mode" type="button" aria-label="Switch between light and dark"><svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.7.7 0 0 0-.9-.8A9.9 9.9 0 1 0 21.3 15.1a.7.7 0 0 0-.8-.9z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><a class="btn p sm" href="app/" target="_blank" rel="noopener">Open the app</a></div></div>
+</nav>
 
-  <h2>The short version</h2>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Privacy</h1>
+      <p class="lead">Updated 29 November 2026. This covers the website, the web app, the masjid screen, and the iPhone and Android apps.</p>
+      <div class="toc"><a href="#the-short-version">The short version</a><a href="#at-a-glance">At a glance</a><a href="#barakah-picks">Barakah Picks</a><a href="#what-stays-on-your-device">What stays on your device</a><a href="#anonymous-usage-counts">Anonymous usage counts</a><a href="#short-links-for-masjid-screens">Short links for masjid screens</a><a href="#pairing-a-masjid-tv-with-a-phone">Pairing a masjid TV with a phone</a><a href="#masjid-screens-on-right-now">Masjid screens on right now</a><a href="#turning-the-counts-off">Turning the counts off</a><a href="#things-you-choose-to-send">Things you choose to send</a><a href="#questions">Questions</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow doc">
+
+  <h2 id="the-short-version">The short version</h2>
   <p>No ads, no accounts, and no tracking across other apps or sites. Your exact location stays on your device. To understand how many people use Prayer Times Asia and where, the apps send a few <strong>anonymous counts</strong>, and you can turn them off.</p>
 
-  <h2>At a glance</h2>
-  <table>
-    <tr><th></th><th>The apps</th><th>This website</th></tr>
-    <tr><td><strong>Ads</strong></td><td>None</td><td>None</td></tr>
-    <tr><td><strong>Accounts</strong></td><td>None</td><td>None</td></tr>
-    <tr><td><strong>Counts</strong></td><td>Anonymous counts through TelemetryDeck, which you can turn off in Settings</td><td>Anonymous page and button counts through TelemetryDeck, no cookies, and never for browsers that send Global Privacy Control</td></tr>
-    <tr><td><strong>Other analytics</strong></td><td>None</td><td>None. We do not use Google Analytics.</td></tr>
-    <tr><td><strong>Your exact location</strong></td><td>Stays on your device</td><td>Never asked for on city pages</td></tr>
-    <tr><td><strong>What you type</strong></td><td>Only if you choose to send it</td><td>Forms such as Join go to our contact system so we can reply, and you can ask us to remove them</td></tr>
-  </table>
+  <h2 id="at-a-glance">At a glance</h2>
+  <div class="tbl"><table>
+    <tr class="hd"><th></th><th>The apps</th><th>This website</th></tr>
+    <tr><td class="first"><strong>Ads</strong></td><td data-label="The apps">None</td><td data-label="This website">None</td></tr>
+    <tr><td class="first"><strong>Accounts</strong></td><td data-label="The apps">None</td><td data-label="This website">None</td></tr>
+    <tr><td class="first"><strong>Counts</strong></td><td data-label="The apps">Anonymous counts through TelemetryDeck, which you can turn off in Settings</td><td data-label="This website">Anonymous page and button counts through TelemetryDeck, no cookies, and never for browsers that send Global Privacy Control</td></tr>
+    <tr><td class="first"><strong>Other analytics</strong></td><td data-label="The apps">None</td><td data-label="This website">None. We do not use Google Analytics.</td></tr>
+    <tr><td class="first"><strong>Your exact location</strong></td><td data-label="The apps">Stays on your device</td><td data-label="This website">Never asked for on city pages</td></tr>
+    <tr><td class="first"><strong>What you type</strong></td><td data-label="The apps">Only if you choose to send it</td><td data-label="This website">Forms such as Join go to our contact system so we can reply, and you can ask us to remove them</td></tr>
+  </table></div>
 
-  <h2>Barakah Picks</h2>
+  <h2 id="barakah-picks">Barakah Picks</h2>
   <p>Under Show more on the Prayer screen there may be one small Barakah Picks card, for our own services or a halal Muslim business or cause we checked by hand (paid ones are marked Sponsored). It is a plain link built into the app, with no code or tracker from anyone else. If anonymous counts are on, the app also counts, once a day, that a card was shown, and counts each tap. That count carries the card's name, where in the app it was, and the same anonymous details as the counts below, never who you are. We share only totals with the business, such as how many times their card was seen and tapped in each country. If you tap, the website opens with a tag saying the visit came from Prayer Times Asia, and nothing about you. You can turn the cards off in Settings, and turning off anonymous counts stops these counts too.</p>
 
-  <h2>What stays on your device</h2>
+  <h2 id="what-stays-on-your-device">What stays on your device</h2>
   <p>Your location, saved places, settings, alerts and prayer tracker are kept on your phone or in your browser. On Apple devices your prayer tracker also syncs through your own iCloud account, so it follows you to your other Apple devices. We never see it and we cannot read it, and you can delete it at any time. If you turn on Follow me when I travel (off unless you choose it), your phone tells the app about big moves, even when the app is closed, so your prayer times, alarms and widgets move with you. On iPhone you choose Always for location, and on Android you choose Allow all the time. Your exact location is used only on your phone, is never sent to us, and no trail of places is kept. Only the city and country may be counted anonymously, as below. Turn the switch off at any time to stop it. Prayer times are worked out on the device, or taken from the official timetable it downloads (the request names only the year and the zone, never your exact spot).</p>
 
-  <h2>Anonymous usage counts</h2>
-  <p>When the app opens (at most once an hour), once a day with a short total for the day before, and when a masjid screen is running (a few times a day), it sends a short note to <a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a>, a privacy-first analytics service based in the EU. The note contains:</p>
-  <table>
-    <tr><th>Sent</th><th>Why</th></tr>
-    <tr><td>A random number made on your device</td><td>To count people, not visits. It is not linked to your name, phone number, email or Apple or Google account, and TelemetryDeck scrambles it again before storing it.</td></tr>
-    <tr><td>The city and country of the place you use for prayer times</td><td>To know where to add official timetables. Never your coordinates or street.</td></tr>
-    <tr><td>App version, iPhone, Android or web, system version, language</td><td>To know what to support and test.</td></tr>
-    <tr><td>Once a day, with that note: which look, light or dark, and language you chose, how many prayers have an alert, which azan voice and length, whether you use your own azan, how many alarms are set, and whether bigger text, the prayer tracker, My masjid and widgets are on. Also whether you used the Qibla compass, faced the Qibla, or opened a Falak tool (shadow camera, level, or AR view)</td><td>To know which choices help people pray on time, so we build and improve the right things. These are only short words and yes or no, never anything you typed, your files or your name. We never see the file you pick as your own azan, only that you use one.</td></tr>
-    <tr><td>Once a day, with that note: whether you tapped the links to join the Timekeepers, help verify times, send a note to the makers, or rate and review</td><td>To know whether people find these ways to help, and fix the ones they miss. Only yes or no, never what you wrote.</td></tr>
-    <tr><td>On the website only: which button was pressed (such as App Store, Google Play, Open the web app, Join), the page, and where a visit came from when a link says so (such as from the iPhone app), plus that a form on the page was sent</td><td>To know which parts of the website bring people to the app and the Timekeepers. A random number kept only in that browser tab, no cookies, nothing you type in a form.</td></tr>
-    <tr><td>On the masjid screen setup page only: which step was reached (opened, link made, sent to the TV, code did not work)</td><td>To find where setting up a masjid screen is too hard. The masjid's name is not included, and it stops when the committee unticks counting.</td></tr>
-    <tr><td>Masjid screens only: the masjid's name and the screen's look, and one note when a TV is paired with a phone</td><td>To know which masjids use the screen, so we can help if something goes wrong.</td></tr>
-    <tr><td>Once a day, for the day before: how many minutes the app was on screen, how many times it was opened, and which parts were used (Prayer, Qibla, Falak, Masjid, Settings)</td><td>To know how the app helps people day to day, and which parts to improve. It is one short note a day with totals only, never what you did at what time.</td></tr>
-    <tr><td>For Barakah Picks, which card was shown or tapped, and where in the app</td><td>To tell the businesses and causes on Barakah Picks how many people saw and tapped their card, as totals only.</td></tr>
-  </table>
+  <h2 id="anonymous-usage-counts">Anonymous usage counts</h2>
+  <p>When the app opens (at most once an hour), once a day with a short total for the day before, and when a masjid screen is running (a few times a day), it sends a short note to <a href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener">TelemetryDeck</a>, a privacy-first analytics service based in the EU. The note contains:</p>
+  <div class="tbl"><table>
+    <tr class="hd"><th>Sent</th><th>Why</th></tr>
+    <tr><td data-label="Sent">A random number made on your device</td><td data-label="Why">To count people, not visits. It is not linked to your name, phone number, email or Apple or Google account, and TelemetryDeck scrambles it again before storing it.</td></tr>
+    <tr><td data-label="Sent">The city and country of the place you use for prayer times</td><td data-label="Why">To know where to add official timetables. Never your coordinates or street.</td></tr>
+    <tr><td data-label="Sent">App version, iPhone, Android or web, system version, language</td><td data-label="Why">To know what to support and test.</td></tr>
+    <tr><td data-label="Sent">Once a day, with that note: which look, light or dark, and language you chose, how many prayers have an alert, which azan voice and length, whether you use your own azan, how many alarms are set, and whether bigger text, the prayer tracker, My masjid and widgets are on. Also whether you used the Qibla compass, faced the Qibla, or opened a Falak tool (shadow camera, level, or AR view)</td><td data-label="Why">To know which choices help people pray on time, so we build and improve the right things. These are only short words and yes or no, never anything you typed, your files or your name. We never see the file you pick as your own azan, only that you use one.</td></tr>
+    <tr><td data-label="Sent">Once a day, with that note: whether you tapped the links to join the Timekeepers, help verify times, send a note to the makers, or rate and review</td><td data-label="Why">To know whether people find these ways to help, and fix the ones they miss. Only yes or no, never what you wrote.</td></tr>
+    <tr><td data-label="Sent">On the website only: which button was pressed (such as App Store, Google Play, Open the web app, Join), the page, and where a visit came from when a link says so (such as from the iPhone app), plus that a form on the page was sent</td><td data-label="Why">To know which parts of the website bring people to the app and the Timekeepers. A random number kept only in that browser tab, no cookies, nothing you type in a form.</td></tr>
+    <tr><td data-label="Sent">On the masjid screen setup page only: which step was reached (opened, link made, sent to the TV, code did not work)</td><td data-label="Why">To find where setting up a masjid screen is too hard. The masjid's name is not included, and it stops when the committee unticks counting.</td></tr>
+    <tr><td data-label="Sent">Masjid screens only: the masjid's name and the screen's look, and one note when a TV is paired with a phone</td><td data-label="Why">To know which masjids use the screen, so we can help if something goes wrong.</td></tr>
+    <tr><td data-label="Sent">Once a day, for the day before: how many minutes the app was on screen, how many times it was opened, and which parts were used (Prayer, Qibla, Falak, Masjid, Settings)</td><td data-label="Why">To know how the app helps people day to day, and which parts to improve. It is one short note a day with totals only, never what you did at what time.</td></tr>
+    <tr><td data-label="Sent">For Barakah Picks, which card was shown or tapped, and where in the app</td><td data-label="Why">To tell the businesses and causes on Barakah Picks how many people saw and tapped their card, as totals only.</td></tr>
+  </table></div>
   <p>TelemetryDeck does not keep IP addresses and sets no cookies. On this website it counts page visits the same way, on every page except the forms that pass details in their link (a visitor's number changes every day).</p>
 
-  <h2>Short links for masjid screens</h2>
+  <h2 id="short-links-for-masjid-screens">Short links for masjid screens</h2>
   <p>When a masjid committee asks for the link to its TV screen, we keep the screen's settings on our own server under a short code of nine letters and numbers, so the link stays short. The settings are what the committee chose on the setup page, such as the masjid name, the place, the look and the notices. Nobody can browse or list them. Only someone who has the link can open them, so please share the link only with people you trust. There is no account, and the setting for counting the screen is separate. If you would like your masjid's link removed, email salam@prayertimes.asia.</p>
 
-  <h2>Pairing a masjid TV with a phone</h2>
+  <h2 id="pairing-a-masjid-tv-with-a-phone">Pairing a masjid TV with a phone</h2>
   <p>On prayertimes.asia/tv a TV asks our server for a code of six letters and numbers. The committee types or scans it on their phone, and the phone sends the screen's settings, such as the masjid name, the place, the look and the notices. Our server keeps those settings under that code, so the TV can pick them up and so later changes from the same phone reach the TV. The code works for 15 minutes before it is claimed. After that only the TV and the phone that paired hold the secret keys. We keep a scrambled copy of the phone's key, never the key itself, and nothing about who you are. There is no account. To have a pairing removed, email salam@prayertimes.asia.</p>
 
-  <h2>Masjid screens on right now</h2>
+  <h2 id="masjid-screens-on-right-now">Masjid screens on right now</h2>
   <p>A masjid screen also sends a short note to our own server every 15 minutes, so we can show how many masjid screens are on right now and how that changes over time. The note holds a random code made on that TV, the country, the screen's look and its language. It has no masjid name, no city and nothing about anyone watching. Our server keeps that code with the time it was last heard from, and the number of screens on every 15 minutes. It does not store the IP address. When a new screen is added, it keeps a scrambled code made from the network address and the day, only to stop anyone adding fake screens. The server answers with the correct time, so the screen can tell the committee when the TV clock is wrong.</p>
 
-  <h2>Turning the counts off</h2>
+  <h2 id="turning-the-counts-off">Turning the counts off</h2>
   <ul>
     <li><strong>iPhone, Android and web app:</strong> Settings → Privacy → Share anonymous usage counts.</li>
     <li><strong>Masjid screen:</strong> on the setup page, open More settings, untick "Count this screen as on", then open the new link on the TV. This stops both notes. The screen still asks our server for the time, so it can show the right time, and sends nothing about itself.</li>
     <li><strong>Browsers with Global Privacy Control</strong> are never counted.</li>
   </ul>
 
-  <h2>Things you choose to send</h2>
+  <h2 id="things-you-choose-to-send">Things you choose to send</h2>
   <p>If you use "Help verify times", the masjid timetable photo and what you type are sent so we can check them. If you email us, we see your email. If you join the Timekeepers, the details you type in the form are kept in our contact system so we can write to you about Timekeepers work. Email us at any time to have them removed. When you send a note from the app, you may switch on device details (off unless you do), and the app shows you every line before it goes: the app version, your phone or browser type, language, look, screen size, whether alerts are allowed, the country (the city only if you switch that on), how alerts and times are set up, and one short line about the last time the app closed unexpectedly or hit an error. That line is kept only on your device until you choose to send it. In Settings under Help us fix things, the iPhone and Android apps also keep a short list of the last 50 plain events, such as "App opened" or "Alert tapped", for 7 days, on your device only. It holds no place, no coordinates and no names. You can read it, send it with a problem report only if you tap Send, save a copy of what is stored, or clear everything. Never your name, exact location or advertising ID. Nearby masjid search on iPhone goes through Apple Maps; on Android and the web it sends only the map area to OpenStreetMap services.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <p>Prayer Times Asia is built fisabilillah in Singapore by Ustaz Aarif Raziff and Ustazah Nasibah Hamzah, with <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a> (Nasar Pte Ltd). Email <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a>.</p>
+    </div>
+  </section>
 </main>
-<script>
-  // Light and dark button: remembers the choice on this device for every page of the website.
-  (function () {
-    var root = document.documentElement, btn = document.querySelector('.mode'), meta = document.querySelector('meta[name="theme-color"]');
-    function paint() {
-      var light = root.getAttribute('data-theme') === 'light';
-      if (meta) meta.setAttribute('content', light ? '#F2EEE9' : '#0b0f2a');
-      if (btn) btn.setAttribute('aria-pressed', light ? 'true' : 'false');
-    }
-    if (btn) {
-      btn.hidden = false;
-      btn.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('pta-theme', next); } catch (e) {}
-        paint();
-      });
-    }
-    paint();
-  })();
-</script>
-<button class="totop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
-<style>
-  .totop { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: #1a1f45; color: #f2c063; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 6px 20px rgba(0,0,0,.35); z-index: 50; }
-  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
-  .totop:hover { border-color: #f2c063; }
-  .totop:focus-visible { outline: 3px solid #f2c063; outline-offset: 3px; }
-  [data-theme="light"] .totop { background: #ffffff; color: #8a5a00; border-color: rgba(21,26,69,.18); box-shadow: 0 6px 20px rgba(21,26,69,.18); }
-  [data-theme="light"] .totop:hover { border-color: #8a5a00; }
-  @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
-</style>
-<script>
-  // Back to top button: appears after scrolling down a screen or so.
-  (function () {
-    var tb = document.querySelector('.totop');
-    window.addEventListener('scroll', function () { tb.classList.toggle('show', window.scrollY > 500); }, { passive: true });
-    tb.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  })();
-</script>
+
+<footer><div class="wrap">
+ <b style="color:var(--ink)">Prayer Times Asia</b>
+ <p>Built fisabilillah in Singapore by <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a>.<br>Made for our family. Free for yours, for the sake of Allah. <a href="why.html" target="_blank" rel="noopener">Read why</a></p>
+ <div class="fl"><a href="app/" target="_blank" rel="noopener">Web app</a><a href="why.html" target="_blank" rel="noopener">Why it is free</a><a href="data-promise.html" target="_blank" rel="noopener">Our data promise</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="join.html" target="_blank" rel="noopener">Timekeepers</a><a href="press.html" target="_blank" rel="noopener">Press</a><a href="credits.html" target="_blank" rel="noopener">Credits</a><a href="ramadan.html" target="_blank" rel="noopener">Ramadan</a><a href="whatsnew.html" target="_blank" rel="noopener">What's new</a><a href="new-look.html" target="_blank" rel="noopener">Design a new look</a><a href="note.html?note_is_about=Something%20is%20not%20working" target="_blank" rel="noopener">Report a problem</a></div>
+ <p><b style="color:var(--ink)">Follow us</b></p>
+ <div class="social">
+        <a href="https://www.instagram.com/prayertimesasia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61597134915436" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a href="https://www.threads.com/@prayertimesasia" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+        <a href="https://www.tiktok.com/@prayertimesasia" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="https://www.youtube.com/@PrayerTimesAsia" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://wa.me/message/TZGPNQR3MDUVF1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      </div>
+ <p><a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a></p>
+ <p>Need an app or website? <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital builds them</a></p>
+ <p>Nasar Pte Ltd, UEN 202534841E, Singapore.<br>We use the prayer times that religious authorities publish. We are not affiliated with or endorsed by them.</p>
+</div></footer>
+
+<script src="pages.js"></script>
 </body>
 </html>
