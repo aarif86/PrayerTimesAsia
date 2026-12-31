@@ -42,7 +42,13 @@ struct PrayerTimesAsiaApp: App {
         bar.inlineLayoutAppearance = item
         bar.compactInlineLayoutAppearance = item
         UITabBar.appearance().standardAppearance = bar
-        UITabBar.appearance().scrollEdgeAppearance = bar
+        // Before iOS 26 the bar is see-through until something scrolls under it, so the sky shows.
+        let edge = UITabBarAppearance(barAppearance: bar)
+        if #unavailable(iOS 26.0) { edge.configureWithTransparentBackground() }
+        edge.stackedLayoutAppearance = item
+        edge.inlineLayoutAppearance = item
+        edge.compactInlineLayoutAppearance = item
+        UITabBar.appearance().scrollEdgeAppearance = edge
         #endif
     }
 
@@ -178,12 +184,12 @@ struct RootView: View {
                     .modifier(MacKeepReading())
                     // Plain one-colour symbol. The app-wide grey foreground levels above made this
                     // symbol draw in layers, which showed as black lines inside the dark selected pill.
-                    .tabItem { Label { Text(W("tab.settings")) } icon: { Image(systemName: "slider.horizontal.3").symbolRenderingMode(.monochrome).foregroundStyle(.tint) } }
+                    .tabItem { Label { Text(W("tab.settings")) } icon: { Image(systemName: "slider.horizontal.3").symbolRenderingMode(.monochrome) } }
                     .tag(AppModel.Tab.settings)
             }
             .modifier(MacSidebar())
             .modifier(CalmSwitches())
-            // The web app's tab bar: outline icons, the look's accent on the open tab.
+            // The look's accent for links and controls. The open tab's own colour is set in styleTabBar().
             // On a Mac the tint also fills the chosen row in the side bar, where white on white cannot be read.
             .tint(Device.isMac ? Theme.accentText : model.prefs.todayStyle.palette.accent)
             .onAppear { model.applyDemoTab() }
