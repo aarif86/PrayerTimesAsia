@@ -34,6 +34,23 @@ struct CalmButtonStyle: ButtonStyle {
     }
 }
 
+/// Prominent button in soft Kiswah Gold with Night Navy words, the same in Light and Dark and in every look.
+/// Use this instead of `.borderedProminent` so a button never takes the deep mustard accent of Calm Gold in Light.
+struct SoftGoldButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(Color(red: 0.082, green: 0.063, blue: 0))
+            .padding(.horizontal, 18).padding(.vertical, 12)
+            .background(Capsule().fill(Theme.goldFill))
+            .opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
+    }
+}
+extension ButtonStyle where Self == SoftGoldButtonStyle {
+    static var softGold: SoftGoldButtonStyle { SoftGoldButtonStyle() }
+}
+
 /// The quieter button: a soft calm wash with calm words.
 struct CalmSoftButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled

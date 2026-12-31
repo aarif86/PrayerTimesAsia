@@ -433,8 +433,7 @@ private struct KaabaMainButton: View {
             }
             .frame(maxWidth: .infinity, minHeight: 30)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.softGold)
         .disabled(!enabled)
     }
 }

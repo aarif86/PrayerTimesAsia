@@ -244,7 +244,7 @@ struct ShareRugSheet: View {
                 Button { showSystemShare = true } label: {
                     Label(W("shareCard.share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent).controlSize(.large)
+                .buttonStyle(.softGold)
                 .disabled(image == nil)
             }
             .padding(16)

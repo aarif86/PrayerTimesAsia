@@ -369,7 +369,7 @@ struct TrackerOffCard: View {
                 Button { model.prefs.trackerEnabled = true } label: {
                     Text(W("common.turnOn")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.softGold)
                 Button { dismiss() } label: {
                     Text(W("common.notNow")).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }

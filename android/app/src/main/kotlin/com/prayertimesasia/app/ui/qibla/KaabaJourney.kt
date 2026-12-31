@@ -439,11 +439,11 @@ private fun Foot(text: String) = Text(text, style = Txt.caption, color = Palette
 private fun MainButton(text: String, enabled: Boolean = true, icon: ImageVector? = null, onClick: () -> Unit) {
     val look = LocalLook.current
     val shape = RoundedCornerShape(14.dp)
-    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(top = 6.dp).alpha(if (enabled) 1f else 0.45f).clip(shape).background(look.appAccent, shape)
+    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(top = 6.dp).alpha(if (enabled) 1f else 0.45f).clip(shape).background(look.appFill, shape)
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-        if (icon != null) Icon(icon, null, Modifier.size(18.dp), tint = look.onAppAccent)
-        Text(text, style = Txt.headline, color = look.onAppAccent, textAlign = TextAlign.Center)
+        if (icon != null) Icon(icon, null, Modifier.size(18.dp), tint = look.onAppFill)
+        Text(text, style = Txt.headline, color = look.onAppFill, textAlign = TextAlign.Center)
     }
 }
 
@@ -487,9 +487,9 @@ fun KaabaStartSheet(state: AppState) {
         Row(Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(12.dp)).background(Palette.primary.copy(alpha = 0.06f)).padding(3.dp)) {
             Kaaba.Kind.entries.forEach { k ->
                 val on = k == kind
-                Box(Modifier.weight(1f).heightIn(min = 40.dp).clip(RoundedCornerShape(9.dp)).background(if (on) look.appAccent else Color.Transparent)
+                Box(Modifier.weight(1f).heightIn(min = 40.dp).clip(RoundedCornerShape(9.dp)).background(if (on) look.appFill else Color.Transparent)
                     .clickable(role = Role.RadioButton) { kind = k }.padding(horizontal = 6.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                    Text(context.kindWord(k), style = Txt.subheadlineSemibold, color = if (on) look.onAppAccent else Palette.primary, textAlign = TextAlign.Center)
+                    Text(context.kindWord(k), style = Txt.subheadlineSemibold, color = if (on) look.onAppFill else Palette.primary, textAlign = TextAlign.Center)
                 }
             }
         }

@@ -1773,7 +1773,7 @@ private struct SourceAwayNote: View {
                         Button { withAnimation(.snappy) { model.followWhereIAm() } } label: {
                             Text(W("travel.sourceFollow")).font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.softGold)
                         .padding(.top, 6)
                     }
                     Spacer(minLength: 0)
@@ -1915,7 +1915,7 @@ private struct NoPlaceView: View {
                 Text(W("today.whereExplain"))
                     .multilineTextAlignment(.center).opacity(0.85)
                 Button(W("today.chooseCity")) { showPlaces = true }
-                    .buttonStyle(.borderedProminent).tint(Color.primary.opacity(0.25))
+                    .buttonStyle(.softGold)
             }
             .padding(32)
             .foregroundStyle(.primary)
