@@ -36,6 +36,10 @@ Every form lives in GHL. No mailto links for anything people send us.
 
 Emails that are not form replies (welcome, done, reminders) follow the same template with a different heading and body.
 
+## Form colours, light and dark (31 Dec 2026)
+
+All seven forms carry the same colour block at the very end of their Custom CSS in GHL (form builder, styles panel, Advanced, Custom CSS). A copy is in `docs/forms/ghl-form-colours.css`. Soft gold button, no bright orange, white in light and `#1d1d1f` in dark. The form box on the site (`.sheet` in `site/pages.css`) uses the same dark colour, so change both together. A new form needs the same block at the end, and press Save twice, because the first save can miss the last lines.
+
 ## Forms added for help and verify asks (22 Nov)
 
 | Page | Form | Form id | Tag | Workflow |

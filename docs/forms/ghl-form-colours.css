@@ -1,0 +1,97 @@
+
+/* PTA colours, 31 Dec 2026. Same colours as the website, light and dark. Keep this block LAST. */
+:root {
+  --f-bg: #fff; --f-ink: #1d1d1f; --f-mute: #66666b; --f-gold: #8a6212; --f-line: rgba(0,0,0,.18);
+  --f-field: #fff; --f-choice: #f5f5f7; --f-menu: #fff; --f-on: rgba(224,185,100,.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --f-bg: #1d1d1f; --f-ink: #f5f5f7; --f-mute: #a1a1a6; --f-gold: #e8c779; --f-line: rgba(255,255,255,.2);
+    --f-field: #2a2a2c; --f-choice: #2a2a2c; --f-menu: #2a2a2c; --f-on: rgba(232,199,121,.18);
+  }
+}
+html, body { background: var(--f-bg) !important; }
+#_builder-form#_builder-form#_builder-form { color: var(--f-ink) !important; }
+#_builder-form#_builder-form#_builder-form .heading-element h1,
+#_builder-form#_builder-form#_builder-form .heading-element h1 * {
+  background: none !important; color: var(--f-ink) !important; -webkit-text-fill-color: var(--f-ink) !important;
+}
+#_builder-form#_builder-form#_builder-form .heading-element p,
+#_builder-form#_builder-form#_builder-form .heading-element p *,
+#_builder-form#_builder-form#_builder-form .short-label { color: var(--f-mute) !important; }
+#_builder-form#_builder-form#_builder-form a { color: var(--f-gold) !important; }
+#_builder-form#_builder-form#_builder-form label,
+#_builder-form#_builder-form#_builder-form label *,
+#_builder-form#_builder-form#_builder-form .standard-radio-container label,
+#_builder-form#_builder-form#_builder-form .option-radio label,
+#_builder-form#_builder-form#_builder-form .standard-checkbox-container label {
+  color: var(--f-ink) !important; -webkit-text-fill-color: var(--f-ink) !important;
+}
+#_builder-form#_builder-form#_builder-form .form-control,
+#_builder-form#_builder-form#_builder-form input.countryphone,
+#_builder-form#_builder-form#_builder-form .multiselect__tags,
+#_builder-form#_builder-form#_builder-form textarea {
+  background: var(--f-field) !important; border-color: var(--f-line) !important; color: var(--f-ink) !important;
+}
+#_builder-form#_builder-form#_builder-form .multiselect,
+#_builder-form#_builder-form#_builder-form .multiselect__input,
+#_builder-form#_builder-form#_builder-form .multiselect__single { background: transparent !important; color: var(--f-ink) !important; }
+#_builder-form#_builder-form#_builder-form ::placeholder,
+#_builder-form#_builder-form#_builder-form .multiselect__placeholder,
+#_builder-form#_builder-form#_builder-form .input-icon,
+#_builder-form#_builder-form#_builder-form .iti__dial-code { color: var(--f-mute) !important; }
+#_builder-form#_builder-form#_builder-form .iti__arrow { border-top-color: var(--f-mute) !important; }
+#_builder-form#_builder-form#_builder-form .multiselect__content-wrapper,
+#_builder-form#_builder-form#_builder-form .iti__country-list {
+  background: var(--f-menu) !important; color: var(--f-ink) !important; border-color: var(--f-line) !important;
+}
+#_builder-form#_builder-form#_builder-form .multiselect__option { color: var(--f-ink) !important; }
+#_builder-form#_builder-form#_builder-form .multiselect__option--highlight,
+#_builder-form#_builder-form#_builder-form .multiselect__option--selected { background: #e8c779 !important; color: #1b1505 !important; }
+#_builder-form#_builder-form#_builder-form .form-control:focus,
+#_builder-form#_builder-form#_builder-form input.countryphone:focus,
+#_builder-form#_builder-form#_builder-form textarea:focus,
+#_builder-form#_builder-form#_builder-form .multiselect--active .multiselect__tags {
+  border-color: var(--f-gold) !important; box-shadow: 0 0 0 4px rgba(224,185,100,.28) !important;
+}
+#_builder-form#_builder-form#_builder-form .standard-radio-container,
+#_builder-form#_builder-form#_builder-form .standard-checkbox-container {
+  background: var(--f-choice) !important; border-color: var(--f-line) !important;
+}
+#_builder-form#_builder-form#_builder-form .standard-radio-container:has(input:checked),
+#_builder-form#_builder-form#_builder-form .standard-checkbox-container:has(input:checked) {
+  background: var(--f-on) !important; border-color: var(--f-gold) !important;
+}
+#_builder-form#_builder-form#_builder-form input[type=radio],
+#_builder-form#_builder-form#_builder-form input[type=checkbox] { background-color: #fff !important; border: 1px solid #8e8e93 !important; }
+#_builder-form#_builder-form#_builder-form input[type=radio]:checked { border: 6px solid #a87a1c !important; }
+#_builder-form#_builder-form#_builder-form input[type=radio]:checked::after { display: none !important; }
+#_builder-form#_builder-form#_builder-form input[type=checkbox]:checked { background-color: #a87a1c !important; border-color: #a87a1c !important; }
+#_builder-form#_builder-form#_builder-form .custom-file-upload,
+#_builder-form#_builder-form#_builder-form .file-input {
+  background: var(--f-field) !important; border-color: var(--f-line) !important; color: var(--f-ink) !important;
+}
+#_builder-form#_builder-form#_builder-form .upload-copy,
+#_builder-form#_builder-form#_builder-form .upload-copy *,
+#_builder-form#_builder-form#_builder-form .file-placeholder,
+html body .fields-container .file-upload-supported-file {
+  color: var(--f-mute) !important; -webkit-text-fill-color: var(--f-mute) !important;
+}
+#_builder-form#_builder-form#_builder-form .upload-icon, #_builder-form#_builder-form#_builder-form .upload-icon * { color: #1d1d1f !important; }
+#_builder-form#_builder-form#_builder-form .slide-no-1 .fields-container::before { color: var(--f-ink) !important; }
+#_builder-form#_builder-form#_builder-form .slide-no-1 .form-field-wrapper:first-child::before { color: var(--f-mute) !important; }
+#_builder-form#_builder-form#_builder-form .form-builder--btn-submit button.button-element,
+.ghl-footer.ghl-footer .ghl-btn:last-child {
+  background: linear-gradient(180deg, #f2d892, #e0b964) !important; box-shadow: none !important;
+}
+#_builder-form#_builder-form#_builder-form .form-builder--btn-submit button.button-element,
+#_builder-form#_builder-form#_builder-form .form-builder--btn-submit button.button-element *,
+.ghl-footer.ghl-footer .ghl-btn:last-child, .ghl-footer.ghl-footer .ghl-btn:last-child * {
+  color: #1b1505 !important; -webkit-text-fill-color: #1b1505 !important;
+}
+.ghl-footer.ghl-footer .ghl-btn:not(:last-child) { color: var(--f-ink) !important; border-color: var(--f-line) !important; }
+.submission-dialog-popup.submission-dialog-popup { background: var(--f-menu) !important; border-color: #d9a43c !important; }
+.submission-dialog-popup.submission-dialog-popup * { color: var(--f-ink) !important; }
+
+/* page counter and arrow, surveys only */
+.ghl-footer.ghl-footer .ghl-footer-buttons,.ghl-footer.ghl-footer .ghl-mobile-step-text{color:var(--f-mute) !important}.ghl-footer.ghl-footer .ghl-btn svg{stroke:currentColor !important}
