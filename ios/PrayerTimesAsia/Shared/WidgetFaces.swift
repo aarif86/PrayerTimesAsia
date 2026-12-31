@@ -36,9 +36,18 @@ enum WidgetText {
     /// to five minutes behind). Before iOS 18 it can only count with running seconds. Urdu and Bengali keep our own
     /// short words, because iPhone writes theirs out in full and they do not fit. Turkish does too: iPhone's short
     /// forms differ from ours and can look like seconds.
+    ///
+    /// iPhone writes the count in the phone's own language and digits, whatever we ask for (seen on a simulator).
+    /// When the app is set to another language it would mix two, so then our own words stay.
     static var countsItself: Bool {
         guard #available(iOS 18.0, macCatalyst 18.0, *) else { return false }
-        return !["ur", "bn", "tr"].contains(AppWords.formatLocale.language.languageCode?.identifier ?? "")
+        return sameWords(app: AppWords.formatLocale, phone: Locale(identifier: Locale.preferredLanguages.first ?? "en"))
+    }
+
+    static func sameWords(app: Locale, phone: Locale) -> Bool {
+        let code = app.language.languageCode?.identifier ?? "en"
+        return code == phone.language.languageCode?.identifier && app.numberingSystem == phone.numberingSystem
+            && !["ur", "bn", "tr"].contains(code)
     }
 
     static func timeParts(_ s: WidgetSnapshot, _ date: Date) -> (time: String, suffix: String?) {

@@ -197,6 +197,19 @@ final class WidgetTimesTests: XCTestCase {
     }
 
     /// iPhone counts the minutes by itself: fewer pictures, and still one right at each change.
+    /// iPhone writes the counting text in the phone's language, so it is only used when the app speaks the same one.
+    func testIPhoneCountsOnlyInTheAppsLanguage() {
+        func same(_ app: String, _ phone: String) -> Bool {
+            WidgetText.sameWords(app: Locale(identifier: app), phone: Locale(identifier: phone))
+        }
+        XCTAssertTrue(same("en_SG", "en-GB"))
+        XCTAssertTrue(same("ms_MY", "ms-MY"))
+        XCTAssertFalse(same("ms_MY", "en-SG"))
+        XCTAssertFalse(same("en_SG", "ms-MY"))
+        XCTAssertFalse(same("ur", "ur-PK"))
+        XCTAssertFalse(same("ar@numbers=latn", "ar-SA"))
+    }
+
     func testFewerPicturesWhenIPhoneCounts() {
         for fasts in [false, true] {
             let s = snapshot(fasts: fasts)
