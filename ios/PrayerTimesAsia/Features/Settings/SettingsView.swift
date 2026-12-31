@@ -1338,16 +1338,6 @@ private struct FunSample {
         return FunLines.reminderLine(mix, lang: language, prayer: prayer, friday: friday, ramadan: ramadan, hijriDay: hijriDay,
                                      year: year, month: month, day: day, name: name, classic: { plain(model) })
     }
-
-    /// One sample line under each style. The theme lines are English only for now, so they show in English
-    /// whatever the app language (the footer says so).
-    @MainActor func rowLine(_ mode: FunMode, _ model: AppModel) -> String {
-        switch mode {
-        case .surprise: return W("settings.funSurpriseSample")
-        case .plain: return plain(model)
-        default: return fun(mode, .en, ramadan: ramadan, friday: friday) ?? plain(model)
-        }
-    }
 }
 
 /// The next alert, drawn like a notification on the Lock Screen: the app's icon, the prayer, the line.
@@ -1664,7 +1654,6 @@ extension Bundle {
     }
 }
 
-
 /// A swipe strip of the five looks (the top of each Prayer screen) with Auto, Light and Dark above it.
 struct LookPictureStrip: View {
     @Environment(AppModel.self) private var model
@@ -1734,7 +1723,6 @@ struct LookPictureStrip: View {
         .padding(.horizontal, 16).padding(.vertical, 8)
     }
 }
-
 
 // MARK: - Search
 

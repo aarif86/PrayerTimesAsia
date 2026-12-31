@@ -109,7 +109,7 @@ targets:
       - path: PrayerTimesAsia/Core/Hijri.swift
       - path: PrayerTimesAsia/Core/Sources.swift
       - path: PrayerTimesAsia/Core/AppWords.swift
-      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: ExtensionWords
       - path: PrayerTimesAsia/Core/RamadanContent.swift
       - path: PrayerTimesAsia/Core/Geo.swift
       - path: PrayerTimesAsia/Design/LivingSky.swift
@@ -153,7 +153,7 @@ targets:
       - path: PrayerTimesAsia/Core/Hijri.swift
       - path: PrayerTimesAsia/Core/Sources.swift
       - path: PrayerTimesAsia/Core/AppWords.swift
-      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: ExtensionWords
       - path: PrayerTimesAsia/Core/RamadanContent.swift
       - path: PrayerTimesAsia/Core/Geo.swift
     info:
@@ -199,7 +199,7 @@ targets:
       - path: PrayerTimesAsia/Core/Hijri.swift
       - path: PrayerTimesAsia/Core/Sources.swift
       - path: PrayerTimesAsia/Core/AppWords.swift
-      - path: PrayerTimesAsia/Core/AppWordsData.swift
+      - path: ExtensionWords
       - path: PrayerTimesAsia/Core/RamadanContent.swift
       - path: PrayerTimesAsia/Core/Geo.swift
     info:
@@ -231,6 +231,9 @@ targets:
       - path: PrayerTimesAsiaTests
     dependencies:
       - target: PrayerTimesAsia
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 
   # Apple's accessibility audit on the main screens (AccessibilityAuditTests.swift).
   PrayerTimesAsiaUITests:

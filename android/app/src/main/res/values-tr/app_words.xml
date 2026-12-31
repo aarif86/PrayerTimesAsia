@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">Ramazan ve bayramın işaretlendiği Hicri ay. Tarihler tahminidir, yerel dini kurumunuza uyun.</string>
     <string name="widget_lockName" formatted="false">Kilit ekranında sonraki namaz</string>
     <string name="widget_lockHint" formatted="false">Kilit ekranınızda sonraki namaz.</string>
+    <string name="widget_endsAt" formatted="false">{name} bitişi {time}</string>
+    <string name="widget_lockGridName" formatted="false">Kilit Ekranında altı vakit</string>
+    <string name="widget_lockGridHint" formatted="false">Bugünün altı vakti, sıradaki vakit işaretli.</string>
+    <string name="widget_lockBarName" formatted="false">Sıradaki namaz, başında çizgiyle</string>
+    <string name="widget_lockHijriName" formatted="false">Sıradaki namaz ve Hicri tarih</string>
     <string name="widget_then" formatted="false">SONRA</string>
     <string name="widget_untilTime" formatted="false">{time} vaktine kadar</string>
     <string name="widget_range" formatted="false">{from} ile {to} arası</string>

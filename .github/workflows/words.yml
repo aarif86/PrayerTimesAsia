@@ -1,0 +1,28 @@
+name: iPhone words
+
+# The widgets and the watch carry only the lines they show (ios/ExtensionWords/AppWordsLite.swift).
+# A new line used in their code must be added to that short list, or it shows blank. This check
+# fails until tools/build_ios_words.py has been run again. Linux: cheap.
+
+on:
+  pull_request:
+    paths: ['ios/**', 'data/app-words/**', 'tools/build_ios_words.py', '.github/workflows/words.yml']
+  push:
+    branches: [main]
+    paths: ['ios/**', 'data/app-words/**', 'tools/build_ios_words.py', '.github/workflows/words.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the shared app words in data/app-words
+        run: python3 tools/check_app_words.py
+      - name: iPhone word files and the short list for widgets and watch are up to date
+        run: python3 tools/build_ios_words.py --check
+      - name: iPhone screens read their words from the word list
+        run: python3 tools/check_ios_words_wired.py

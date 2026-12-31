@@ -30,6 +30,9 @@ struct WidgetSnapshot: Codable, Sendable {
     var updated: Date
     /// The user's Hijri ±days, so the big widget's date matches the app.
     var hijriAdjustment: Int? = nil
+    /// The Hijri calendar as the app counts it for the chosen authority, up to the end of the next Ramadan.
+    /// One number of days cannot say it: MUIS starts Rejab a day after Umm al-Qura and Ramadan on the same day.
+    var hijriRuns: [HijriRun]? = nil
     /// The Prayer screen style chosen in the app; the big widget follows it
     /// unless the widget is set to a style of its own.
     var style: TodayStyle? = nil
@@ -46,6 +49,12 @@ struct WidgetSnapshot: Codable, Sendable {
     /// The second Jumaat when it was chosen for today. The iPhone's widgets read it from the App Group; the
     /// Apple Watch has its own, so it is sent along.
     var secondJumuah: Date? = nil
+
+    /// Days that follow each other in one Hijri month: `from` is the first one, counted in days since 1970.
+    struct HijriRun: Codable, Equatable, Sendable {
+        var from: Int, count: Int
+        var day: Int, month: Int, year: Int
+    }
 
     struct Fast: Codable, Sendable { var imsak: Date; var berbuka: Date }
     struct FastWords: Codable, Sendable { var imsak: String; var berbuka: String }
@@ -73,6 +82,22 @@ struct WidgetSnapshot: Codable, Sendable {
 
     var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
 
+    /// The Hijri date on `date`, the same as the app says. A snapshot saved by an older version, or a day past
+    /// the end of the list, falls back to Umm al-Qura and the number of days.
+    func hijri(on date: Date) -> Hijri.HijriDate {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        let c = cal.dateComponents([.year, .month, .day], from: date)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        if let start = cal.date(from: c) {
+            let n = Int((start.timeIntervalSince1970 / 86_400).rounded())
+            if let run = hijriRuns?.last(where: { $0.from <= n }), n < run.from + run.count {
+                return .init(day: run.day + n - run.from, month: run.month, year: run.year)
+            }
+        }
+        return Hijri.date(date, timeZone: timeZone, adjustment: hijriAdjustment ?? 0)
+    }
+
     /// Every time in the snapshot, in order.
     var timeline: [(prayer: Prayer, time: Date)] {
         days.compactMap(\.prayerDay).flatMap { $0.ordered }
@@ -80,7 +105,7 @@ struct WidgetSnapshot: Codable, Sendable {
 
     /// Last night's Maghrib and Isyak, taken as today's a day earlier, since the snapshot starts today. In a
     /// northern summer Isyak can itself be after midnight, and until then it is still Maghrib.
-    private var lastNight: [(prayer: Prayer, time: Date)] {
+    var lastNight: [(prayer: Prayer, time: Date)] {
         guard let day = days.first?.prayerDay else { return [] }
         return [.maghrib, .isha].map { ($0, day.time($0).addingTimeInterval(-86_400)) }
     }
@@ -106,11 +131,7 @@ struct WidgetSnapshot: Codable, Sendable {
     }
 
     func format(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.timeZone = timeZone
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = use24Hour ? "HH:mm" : "h:mm a"
-        return f.string(from: date)
+        WidgetDates.text(date, use24Hour ? "HH:mm" : "h:mm a", timeZone)
     }
 
     func isFriday(_ date: Date) -> Bool {
@@ -129,10 +150,33 @@ struct WidgetSnapshot: Codable, Sendable {
         cal.timeZone = timeZone
         let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: fast.imsak)).day ?? 99
         guard days <= 1 else { return nil }
+        // Before the first fast the prayers keep their turn until only Subuh is left, as on the Lock Screen.
+        // Counting to Imsak all through the day before hid Zohor, Asar, Maghrib and Isyak.
+        let begun = fasts?.first.map { $0.berbuka <= now } ?? false
+        if !begun, let next = next(after: now), fast.imsak >= next.time { return nil }
         return (.imsak, fast.imsak, words.imsak, Prayer.fajr.symbol)
     }
 
     func name(_ prayer: Prayer, at date: Date) -> String {
         prayer.name(naming, isFriday: isFriday(date))
+    }
+}
+
+/// Dates and times as words. Making a DateFormatter is slow and a widget draws dozens of pictures at once, so
+/// each kind is made once and kept.
+enum WidgetDates {
+    private static let kept = NSCache<NSString, DateFormatter>()
+
+    /// `locale` nil: the phone's own words ("30 Des 2026").
+    static func text(_ date: Date, _ format: String, _ timeZone: TimeZone, locale: String? = "en_US_POSIX") -> String {
+        let key = "\(format)|\(timeZone.identifier)|\(locale ?? Locale.current.identifier)" as NSString
+        if let f = kept.object(forKey: key) { return f.string(from: date) }
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = timeZone
+        if let locale { f.locale = Locale(identifier: locale) }
+        f.dateFormat = format
+        kept.setObject(f, forKey: key)
+        return f.string(from: date)
     }
 }

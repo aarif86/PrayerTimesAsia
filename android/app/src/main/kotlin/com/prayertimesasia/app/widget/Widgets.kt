@@ -24,12 +24,10 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
-import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -49,31 +47,36 @@ import com.prayertimesasia.app.R
 import com.prayertimesasia.app.ui.theme.SkyColors
 import com.prayertimesasia.core.Prayer
 import com.prayertimesasia.core.TodayStyle
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.Instant
+import java.util.concurrent.atomic.AtomicBoolean
 
 object WidgetUpdater {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val turn = Mutex()
+    private val waiting = AtomicBoolean()
 
-    /** Draws them all again after a widget choice, also when the screen that asked is closed at once. */
-    fun refresh(context: Context) {
+    /** Draws them all again, and finishes also when the screen that asked is closed at once. */
+    fun refresh(context: Context): Job {
         val app = context.applicationContext
-        scope.launch { updateAll(app) }
+        return WidgetDraw.scope.launch {
+            // Someone already waiting for a turn will draw the newest state, so a third has nothing to add.
+            if (!waiting.compareAndSet(false, true)) return@launch turn.withLock { }
+            turn.withLock {
+                waiting.set(false)
+                for (receiver in ALL) runCatching { WidgetDraw.drawAll(app, receiver) }
+                runCatching { WatchSender.send(app) }
+            }
+        }
     }
 
-    suspend fun updateAll(context: Context) {
-        runCatching { NextPrayerWidget().updateAll(context) }
-        runCatching { DayStripWidget().updateAll(context) }
-        runCatching { TimetableWidget().updateAll(context) }
-        runCatching { NowNextWidget().updateAll(context) }
-        runCatching { CurrentPrayerWidget().updateAll(context) }
-        runCatching { DayBarWidget().updateAll(context) }
-        runCatching { HijriCalendarWidget().updateAll(context) }
-        runCatching { WatchSender.send(context) }
-    }
+    private val ALL = listOf(
+        NextPrayerWidgetReceiver::class.java, DayStripWidgetReceiver::class.java, TimetableWidgetReceiver::class.java,
+        NowNextWidgetReceiver::class.java, CurrentPrayerWidgetReceiver::class.java, DayBarWidgetReceiver::class.java,
+        HijriCalendarWidgetReceiver::class.java,
+    )
 }
 
 internal fun st(size: Int, weight: FontWeight = FontWeight.Normal, color: Color = Color.White) =
@@ -159,7 +162,7 @@ abstract class MainWidget(sizes: Set<DpSize>) : GlanceAppWidget() {
 }
 
 /** Forgets a removed widget's choices. */
-abstract class MainWidgetReceiver : GlanceAppWidgetReceiver() {
+abstract class MainWidgetReceiver : WidgetReceiver() {
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         super.onDeleted(context, appWidgetIds)
         WidgetChoices.forget(context, appWidgetIds)

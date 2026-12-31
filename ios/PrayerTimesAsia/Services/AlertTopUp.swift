@@ -8,24 +8,48 @@ import Foundation
 /// "Keep your prayer alerts going" reminder a day before alerts run out stays as the safety net.
 enum AlertTopUp {
     static let id = "com.prayertimesasia.app.alerttopup"
+    private static let triesKey = "placeNameTries"
 
     /// Call once, early at launch (before the app finishes starting).
     @MainActor static func register(_ model: AppModel) {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: id, using: nil) { task in
             // Ask for the next one first, so a failure below never ends the chain.
-            schedule()
+            book(after: 6 * 3600)
             let box = TaskBox(task)
             task.expirationHandler = { box.finish(false) }
             Task { @MainActor in
-                model.scheduleNotifications(then: { box.finish(true) })
+                // The alerts first: nothing below may hold them up.
+                model.scheduleNotifications(then: {
+                    Task { @MainActor in
+                        guard model.placeNameMissing else { box.finish(true); return }
+                        // A move whose town name never came (weak signal at a border): ask again now, and in
+                        // 15 minutes if that fails too. After four tries, wait for the usual 6 hours.
+                        let tries = UserDefaults.standard.integer(forKey: triesKey)
+                        if tries < 4 {
+                            book(after: 15 * 60)
+                            UserDefaults.standard.set(tries + 1, forKey: triesKey)
+                        }
+                        await model.retryPlaceName()
+                        guard !model.placeNameMissing else { box.finish(true); return }
+                        schedule()
+                        // The alerts name the place.
+                        model.scheduleNotifications(then: { box.finish(true) })
+                    }
+                })
             }
         }
     }
 
-    /// Ask iOS to wake the app again no sooner than about 6 hours from now.
-    static func schedule() {
+    /// Ask iOS to wake the app again no sooner than about 6 hours from now, or in 15 minutes when the name of the
+    /// town is still missing.
+    static func schedule(soon: Bool = false) {
+        UserDefaults.standard.removeObject(forKey: triesKey)
+        book(after: soon ? 15 * 60 : 6 * 3600)
+    }
+
+    private static func book(after seconds: TimeInterval) {
         let request = BGAppRefreshTaskRequest(identifier: id)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 6 * 3600)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: seconds)
         try? BGTaskScheduler.shared.submit(request)
     }
 

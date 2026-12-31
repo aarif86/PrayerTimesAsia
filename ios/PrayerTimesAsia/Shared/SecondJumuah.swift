@@ -11,7 +11,13 @@ enum SecondJumuah {
 
     /// The second Jumaat's start while it is still ahead (and chosen today), else nil.
     static func at(now: Date = .now) -> Date? {
-        guard let t = defaults?.double(forKey: atKey), t > now.timeIntervalSince1970, t - now.timeIntervalSince1970 < 86_400 else { return nil }
+        guard let t = chosen, t > now, t.timeIntervalSince(now) < 86_400 else { return nil }
+        return t
+    }
+
+    /// The second Jumaat last chosen, also once it has begun.
+    static var chosen: Date? {
+        guard let t = defaults?.double(forKey: atKey), t > 0 else { return nil }
         return Date(timeIntervalSince1970: t)
     }
 

@@ -136,6 +136,10 @@ final class AppModel {
 
     private func endBackgroundMoveTask() {
         guard backgroundMoveTask != .invalid else { return }
+        // Whether the lookup failed or iPhone stops us first, try again in a while.
+        #if !targetEnvironment(macCatalyst)
+        if placeNameMissing { AlertTopUp.schedule(soon: true) }
+        #endif
         UIApplication.shared.endBackgroundTask(backgroundMoveTask)
         backgroundMoveTask = .invalid
     }
@@ -775,7 +779,6 @@ final class AppModel {
         (prefs.madeUpLog[key] ?? []).intersection(Prayer.obligatory).count
     }
 
-
     // MARK: Fair calendar (Core/Rugs.swift)
 
     /// Today for the tracker: the phone's clock, but never earlier than a day already seen, so setting the clock back
@@ -848,13 +851,6 @@ final class AppModel {
 
     func madeUpTodayCount(_ key: String) -> Int { prefs.madeUpToday[key] ?? 0 }
 
-    /// Room left in today's rug, so the button can say whether another thread will weave.
-    var todayHasRoom: Bool {
-        let key = trackerToday
-        let d = trackerDay(key)
-        return !d.excused && d.prayed + madeUpTodayCount(key) < Rugs.threadsPerDay
-    }
-
     // MARK: Prayer rugs (Core/Rugs.swift, same rules as the web)
 
     /// The country rugs follow: home if it is set, otherwise where the app is now.
@@ -895,7 +891,6 @@ final class AppModel {
         for (k, v) in perDay { total += Rugs.cappedThreads(v, day: k, from: prefs.fairFrom) }
         return total
     }
-
 
     // MARK: My rugs: choosing what comes next
 
@@ -1275,19 +1270,35 @@ final class AppModel {
                     }
                     return
                 }
-                let code = mark.isoCountryCode
-                let place = Place(
-                    name: mark.subLocality ?? mark.locality ?? mark.administrativeArea ?? mark.country ?? "Current location",
-                    region: mark.subLocality != nil ? mark.locality : mark.administrativeArea,
-                    countryCode: code,
-                    countryName: AsiaRegions.profile(for: code)?.name ?? mark.country,
-                    timeZoneID: (mark.timeZone ?? tz).identifier,
-                    coordinates: coords,
-                    district: mark.subAdministrativeArea)
+                let place = Self.place(mark, at: coords)
                 self.adopt(gps: place)
                 self.finishBackgroundMove(at: place)
             }
         }
+    }
+
+    var placeNameMissing: Bool { prefs.useGPS && gpsPlace?.name == "Current location" }
+
+    /// The last move was saved without its town's name. Looks it up once more, for the background refresh.
+    /// Not held back by an older lookup: iPhone may have stopped the app in the middle of it.
+    func retryPlaceName() async {
+        guard !Self.isDemo, prefs.useGPS, let spot = gpsPlace, spot.name == "Current location" else { return }
+        let here = CLLocation(latitude: spot.coordinates.latitude, longitude: spot.coordinates.longitude)
+        guard let mark = try? await CLGeocoder().reverseGeocodeLocation(here).first,
+              gpsPlace?.name == "Current location", gpsPlace?.coordinates == spot.coordinates else { return }
+        adopt(gps: Self.place(mark, at: spot.coordinates))
+    }
+
+    private static func place(_ mark: CLPlacemark, at coords: Coordinates) -> Place {
+        let code = mark.isoCountryCode
+        return Place(
+            name: mark.subLocality ?? mark.locality ?? mark.administrativeArea ?? mark.country ?? "Current location",
+            region: mark.subLocality != nil ? mark.locality : mark.administrativeArea,
+            countryCode: code,
+            countryName: AsiaRegions.profile(for: code)?.name ?? mark.country,
+            timeZoneID: (mark.timeZone ?? .current).identifier,
+            coordinates: coords,
+            district: mark.subAdministrativeArea)
     }
 
     private func adopt(gps place: Place) {
@@ -1316,11 +1327,6 @@ final class AppModel {
         guard let before, before.name != "Current location" else { return }
         if before.name == place.name, Geo.distanceKm(before.coordinates, place.coordinates) < 10 { return }
         cityNotice = place.name
-    }
-
-    /// Does the local authority publish today's Hijri date? Then there is nothing to correct by hand.
-    func hijriIsPublished(_ date: Date) -> Bool {
-        Season.publishedHijri(civil(date), starts: hijriCalendar.dataset.monthStarts, authority: communityAuthority) != nil
     }
 
     func choose(manual place: Place) {

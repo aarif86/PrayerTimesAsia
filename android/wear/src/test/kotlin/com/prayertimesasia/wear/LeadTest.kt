@@ -77,6 +77,12 @@ class LeadTest {
         assertEquals("Berbuka", Lead.of(r, at(5, 35))!!.name)
         // The last fast is over: back to the prayers.
         assertEquals("Maghrib", Lead.of(snap.copy(fasts = listOf(fast(0))), at(19, 30))!!.name)
+        // The day before Ramadan: the prayers as always, and Imsak only once Isyak has begun.
+        val eve = r.copy(fasts = listOf(fast(1)))
+        assertEquals("3h 41m", Lead.of(eve, at(2, 0))!!.count)
+        assertEquals("Zohor", Lead.of(eve, at(14, 0))!!.name)
+        assertEquals("Maghrib", Lead.of(eve, at(19, 30))!!.name)
+        assertEquals("Imsak", Lead.of(eve, at(21, 0))!!.name)
         // Ramadan is days away: nothing changes yet.
         assertEquals("Asar", Lead.of(snap.copy(fasts = listOf(fast(3))), at(17, 0))!!.name)
     }

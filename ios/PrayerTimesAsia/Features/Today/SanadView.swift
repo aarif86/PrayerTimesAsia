@@ -22,64 +22,6 @@ extension SourceGrade {
     }
 }
 
-/// "Every time has a source. We show it." - the badge above the prayer list.
-struct SourceBadge: View {
-    @Environment(AppModel.self) private var model
-    let day: PrayerDay
-    /// "A · MUIS ⓘ" for the Prayer screen header.
-    var compact = false
-    @State private var showSanad = false
-
-    var body: some View {
-        Button { showSanad = true } label: {
-            if compact { compactLabel } else { fullLabel }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(W("phone.source.gradeLabel", ["grade": day.grade.rawValue, "a": model.timeKind(day).title, "b": sourceName]))
-        .accessibilityHint(W("phone.source.showsWhere"))
-        .sheet(isPresented: $showSanad) { SanadSheet(day: day) }
-    }
-
-    private var compactLabel: some View {
-        HStack(spacing: 6) {
-            Text(day.grade.rawValue)
-                .font(.caption2.weight(.heavy))
-                .frame(width: 18, height: 18)
-                .background(day.grade.tint.opacity(0.9), in: Circle())
-                .foregroundStyle(.black.opacity(0.8))
-            Text(shortSource).font(.caption.weight(.semibold)).lineLimit(1)
-            Image(systemName: "info.circle").font(.caption2).opacity(0.7)
-        }
-        .padding(.horizontal, 9).padding(.vertical, 5)
-        .background(Color.primary.opacity(0.1), in: Capsule())
-    }
-
-    private var shortSource: String {
-        model.sourceLine(day)
-    }
-
-    private var fullLabel: some View {
-            HStack(spacing: 8) {
-                Text(day.grade.rawValue)
-                    .font(.caption.weight(.heavy))
-                    .frame(width: 20, height: 20)
-                    .background(day.grade.tint.opacity(0.9), in: Circle())
-                    .foregroundStyle(.black.opacity(0.8))
-                Text("\(model.timeKind(day).title) · \(sourceName)")
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                Image(systemName: "info.circle").font(.footnote)
-            }
-            .padding(.horizontal, 12).padding(.vertical, 9)
-            .background(Color.primary.opacity(0.12), in: Capsule())
-    }
-
-    private var sourceName: String {
-        day.officialSource ?? W("phone.source.methodName", ["name": model.method.shortName])
-    }
-}
-
 struct SanadSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss

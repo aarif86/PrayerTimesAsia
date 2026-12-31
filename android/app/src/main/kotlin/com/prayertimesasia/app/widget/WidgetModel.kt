@@ -70,7 +70,9 @@ data class WidgetModel(
                 hijriMonths = r.naming.hijriMonths,
                 format = { t -> r.formatted(t) },
                 surprises = r.prefs.littleSurprises,
-                fast = r.fastingMoment(now)?.let { (kind, at) ->
+                // Before the first fast the prayers keep their turn until only Subuh is left, the same on the iPhone.
+                // Counting to Imsak all through the day before hid Zohor, Asar, Maghrib and Isyak.
+                fast = r.fastingMoment(now)?.takeIf { (_, at) -> r.isRamadanDay(now) || next == null || at < next.second }?.let { (kind, at) ->
                     val t = RamadanWords.In(r.appLang)
                     FastMoment(kind, at, t(if (kind == Resolver.FastingKind.IMSAK) RamadanWordKey.imsak else RamadanWordKey.berbuka), r.formatted(at))
                 },
