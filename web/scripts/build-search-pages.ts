@@ -596,7 +596,7 @@ ${srcBadge(c, l)}
 <div class="card">
   <p><b>${esc(w.printH)}</b></p>
   <p>${esc(w.printLead(n))}</p>
-  <a class="btn sm" href="${BASE}${printPath(l, c)}">${esc(w.btnMonthly)}</a> <a class="btn sm o" href="${BASE}${printPath(l, c)}#ramadan">${esc(w.btnRamadan)}</a>
+  <div class="pair"><a class="btn sm" href="${BASE}${printPath(l, c)}">${esc(w.btnMonthly)}</a><a class="btn sm o" href="${BASE}${printPath(l, c)}#ramadan">${esc(w.btnRamadan)}</a></div>
 </div>
 
 <h2>${esc(w.faqH(n))}</h2>
