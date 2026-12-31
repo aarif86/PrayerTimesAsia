@@ -691,7 +691,7 @@ private fun PrayerRowV12(
             val src = day(f).alternateSource
             if (other != null && src != null) Text("$src ${r.formatted(other)}", fontFamily = Body, fontSize = 13.sp, color = col.fg2)
         }
-        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, col.accent, col.onAccent)
+        if (sunnahShown(state)) SunnahLine(state, prayer, time, col.fg, col.accent, col.onAccent, fill = if (look.gold) look.appFill else col.accent, onFill = if (look.gold) look.onAppFill else col.onAccent)
         }
         TimeV12(r.timeParts(time), cappedSp(if (simple) 23f else 20f, if (simple) 1.0f else 1.2f), cappedSp(if (simple) 15f else 13f, if (simple) 1.0f else 1.2f), FontWeight.SemiBold,
             if (passed) col.fg2 else col.fg, col.fg2, Modifier.clearAndSetSemantics {})

@@ -57,6 +57,12 @@ data class Look(val style: TodayStyle, val dark: Boolean, val c: LookColors) {
             else -> if (dark) Color.Black.copy(alpha = 0.82f) else Color.White
         }
 
+    /** FILLED buttons, chips and badges: soft gold in Calm Gold (never the deep mustard), else the app accent. */
+    val appFill: Color get() = if (gold) Color(0xFFE2B65A) else appAccent
+
+    /** Words on [appFill]: navy on soft gold. */
+    val onAppFill: Color get() = if (gold) Color(0xFF151100) else onAppAccent
+
     /** The web's --fg2 outside a look page (tab bar words and icons). */
     val fg2: Color get() = if (dark) Color(235, 235, 245).copy(alpha = 0.82f) else Color(40, 40, 46).copy(alpha = 0.78f)
 

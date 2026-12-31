@@ -845,6 +845,11 @@ html[data-large-text] .today.style-simple { zoom: 0.9167; }
 :root[data-theme="light"] .gold-backdrop { background: #faf6ec; }
 :root[data-look="gold"], :root[data-look="gold"][data-theme="dark"] { --accent: #d4b25a; --on-accent: #0f1b3d; }
 :root[data-look="gold"][data-theme="light"] { --accent: #8a6a14; --on-accent: #fff; }
+/* Calm Gold in Light: the deep mustard stays for words and thin lines only. Every FILLED button, chip, badge and switch uses soft gold with navy words (owner rule: no dark filled buttons). */
+:root[data-look="gold"][data-theme="light"] :is(.primary-btn, .pill-btn, .hcal-day.picked, .test-ask .pill-btn.quiet.on, .test-card .pill-btn.quiet.on, .rug-lockbadge, .near-me-btn, .compass-on, .mode-switch button[aria-pressed="true"], .feedback-kinds .chip.on, .log-choice.first) { background: var(--gold-fill); color: var(--on-gold); }
+:root[data-look="gold"][data-theme="light"] .feedback-kinds .chip.on { border-color: var(--gold-fill); }
+:root[data-look="gold"][data-theme="light"] .switch[aria-checked="true"], :root[data-look="gold"][data-theme="light"] .rug-bar i { background: var(--gold-fill); }
+:root[data-look="gold"][data-theme="light"] .mode-switch button.mode-alarm[aria-pressed="true"] { background: var(--gold-fill); color: var(--on-gold); }
 .style-gold .prayer-row { --tint: var(--accent) !important; --tint-soft: color-mix(in srgb, var(--accent) 14%, transparent) !important; --tint-line: color-mix(in srgb, var(--accent) 45%, transparent) !important; }
 .style-gold .prayer-list { background: transparent; box-shadow: none; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 

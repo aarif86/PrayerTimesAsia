@@ -404,7 +404,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .check-card.warn .check-card-head svg { color: var(--accent); }
 .sheet-back { color: var(--accent); margin-bottom: 8px; }
 .check-row { align-items: flex-start; }
-.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: #fff; background: #8A6410; }
+.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 2px; color: var(--on-gold, #151A45); background: var(--gold-fill, #E2B65A); }
 .check-dot.ok { background: #2E8B6A; }
 .check-fix { margin-top: 8px; font-size: 14px; padding: 7px 12px; }
 .bell.bell-alarm { color: var(--gold, #E2B65A); }
