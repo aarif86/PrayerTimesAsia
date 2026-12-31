@@ -1,0 +1,55 @@
+CENTRE 0  12-31 06:17:42.559  2877  2877 I WIDGETCHECK: READY NextPrayer-170x170 after 4850 ms: Dhuhr | [2:16:18] | left | Singapore
+CENTRE 0  12-31 06:17:43.577  2877  2877 I WIDGETCHECK: READY NextPrayer-360x170 after 5602 ms: Dhuhr | [2:16:16] | left | Singapore | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10 | Asr | 4:34
+CENTRE 0  12-31 06:17:44.526  2877  2877 I WIDGETCHECK: READY DayStrip-360x170 after 6633 ms: Dhuhr | [2:16:15] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | 5:44 | Fajr | 7:07 | Sunrise | 1:10 | Dhuhr
+CENTRE 0  12-31 06:17:45.825  2877  2877 I WIDGETCHECK: READY CurrentPrayer-170x170 after 8036 ms: NOW | Dhuhr | 1:10 PM to 4:34 PM | [2:16:14] |  left
+CENTRE 0  12-31 06:17:47.282  2877  2877 I WIDGETCHECK: READY DayBar-360x150 after 9093 ms: Today | Asr  | in  | [2:16:12] | Fajr | 5:44 | Dhuhr | 1:10 | Asr | 4:34 | Maghrib | 7:10
+CENTRE 1  12-31 06:18:00.951  3444  3444 I WIDGETCHECK: READY NextPrayer-360x370 after 2956 ms: Dhuhr | [2:15:59] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+CENTRE 1  12-31 06:18:02.827  3444  3444 I WIDGETCHECK: READY HijriCalendar-360x340 after 4796 ms: Expected dates | Rajab 1448 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 1 | 11 | 2
+CENTRE 2  12-31 06:18:12.473  3890  3890 I WIDGETCHECK: READY Timetable-360x370 after 2349 ms: Dhuhr | [2:15:47] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+CENTRE 2  12-31 06:18:14.174  3890  3890 I WIDGETCHECK: READY NowNext-360x170 after 4010 ms: NOW | Dhuhr | until 4:34 PM | NEXT | Asr | in  | [2:15:45]
+SUN_PATH 0  12-31 06:18:22.872  4049  4049 I WIDGETCHECK: READY NextPrayer-170x170 after 2060 ms: Dhuhr | [2:15:37] |  left | Singapore
+SUN_PATH 0  12-31 06:18:24.542  4049  4049 I WIDGETCHECK: READY NextPrayer-360x170 after 3658 ms: Dhuhr | [2:15:35] |  left | Singapore | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10 | Asr | 4:34
+SUN_PATH 0  12-31 06:18:25.858  4049  4049 I WIDGETCHECK: READY DayStrip-360x170 after 4985 ms: Dhuhr | [2:15:34] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | 5:44 | Fajr | 7:07 | Sunrise | 1:10 | Dhuhr
+SUN_PATH 0  12-31 06:18:26.158  4049  4049 I WIDGETCHECK: READY CurrentPrayer-170x170 after 5308 ms: NOW | Dhuhr | 1:10 PM to 4:34 PM | [2:15:33] |  left
+SUN_PATH 0  12-31 06:18:26.615  4049  4049 I WIDGETCHECK: READY DayBar-360x150 after 5721 ms: Today | Asr  | in  | [2:15:33] | Fajr | 5:44 | Dhuhr | 1:10 | Asr | 4:34 | Maghrib | 7:10
+SUN_PATH 1  12-31 06:18:36.795  4238  4238 I WIDGETCHECK: READY NextPrayer-360x370 after 2108 ms: Dhuhr | [2:15:23] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+SUN_PATH 1  12-31 06:18:40.419  4238  4238 I WIDGETCHECK: READY HijriCalendar-360x340 after 5682 ms: Expected dates | Rajab 1448 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 1 | 11 | 2
+SUN_PATH 2  12-31 06:18:54.368  4418  4418 I WIDGETCHECK: READY Timetable-360x370 after 4121 ms: Dhuhr | [2:15:06] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+SUN_PATH 2  12-31 06:18:55.619  4418  4418 I WIDGETCHECK: READY NowNext-360x170 after 5343 ms: NOW | Dhuhr | until 4:34 PM | NEXT | Asr | in  | [2:15:04]
+BANDS 0  12-31 06:19:05.009  4658  4658 I WIDGETCHECK: READY NextPrayer-170x170 after 1758 ms: Dhuhr | [2:14:55] |  left | Singapore
+BANDS 0  12-31 06:19:06.539  4658  4658 I WIDGETCHECK: READY NextPrayer-360x170 after 3244 ms: Dhuhr | [2:14:53] |  left | Singapore | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10 | Asr | 4:34
+BANDS 0  12-31 06:19:07.705  4658  4658 I WIDGETCHECK: READY DayStrip-360x170 after 4416 ms: Dhuhr | [2:14:52] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+BANDS 0  12-31 06:19:08.142  4658  4658 I WIDGETCHECK: READY CurrentPrayer-170x170 after 4859 ms: NOW | Dhuhr | 1:10 PM to 4:34 PM | [2:14:51] |  left
+BANDS 0  12-31 06:19:08.750  4658  4658 I WIDGETCHECK: READY DayBar-360x150 after 5449 ms: Today | Asr  | in  | [2:14:51] | Fajr | 5:44 | Dhuhr | 1:10 | Asr | 4:34 | Maghrib | 7:10
+BANDS 1  12-31 06:19:15.723  4755  4755 I WIDGETCHECK: READY NextPrayer-360x370 after 1411 ms: Dhuhr | [2:14:44] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+BANDS 1  12-31 06:19:16.971  4755  4755 I WIDGETCHECK: READY HijriCalendar-360x340 after 2645 ms: Expected dates | Rajab 1448 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 1 | 11 | 2
+BANDS 2  12-31 06:19:24.293  4826  4826 I WIDGETCHECK: READY Timetable-360x370 after 1239 ms: Dhuhr | [2:14:35] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+BANDS 2  12-31 06:19:25.181  4826  4826 I WIDGETCHECK: READY NowNext-360x170 after 2118 ms: NOW | Dhuhr | until 4:34 PM | NEXT | Asr | in  | [2:14:34]
+SIMPLE 0  12-31 06:19:31.767  4894  4894 I WIDGETCHECK: READY NextPrayer-170x170 after 1302 ms: Dhuhr | [2:14:28] |  left | Singapore
+SIMPLE 0  12-31 06:19:32.733  4894  4894 I WIDGETCHECK: READY NextPrayer-360x170 after 2247 ms: Dhuhr | [2:14:27] |  left | Singapore | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10 | Asr | 4:34
+SIMPLE 0  12-31 06:19:33.598  4894  4894 I WIDGETCHECK: READY DayStrip-360x170 after 3116 ms: Dhuhr | [2:14:26] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | 5:44 | Fajr | 7:07 | Sunrise | 1:10 | Dhuhr
+SIMPLE 0  12-31 06:19:33.996  4894  4894 I WIDGETCHECK: READY CurrentPrayer-170x170 after 3520 ms: NOW | Dhuhr | 1:10 PM to 4:34 PM | [2:14:26] |  left
+SIMPLE 0  12-31 06:19:34.468  4894  4894 I WIDGETCHECK: READY DayBar-360x150 after 3979 ms: Today | Asr  | in  | [2:14:25] | Fajr | 5:44 | Dhuhr | 1:10 | Asr | 4:34 | Maghrib | 7:10
+SIMPLE 1  12-31 06:19:41.769  4968  4968 I WIDGETCHECK: READY NextPrayer-360x370 after 1364 ms: Dhuhr | [2:14:18] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+SIMPLE 1  12-31 06:19:43.044  4968  4968 I WIDGETCHECK: READY HijriCalendar-360x340 after 2614 ms: Expected dates | Rajab 1448 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 1 | 11 | 2
+SIMPLE 2  12-31 06:19:50.203  5077  5077 I WIDGETCHECK: READY Timetable-360x370 after 1187 ms: Dhuhr | [2:14:09] |  left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+SIMPLE 2  12-31 06:19:51.098  5077  5077 I WIDGETCHECK: READY NowNext-360x170 after 2072 ms: NOW | Dhuhr | until 4:34 PM | NEXT | Asr | in  | [2:14:08]
+GOLD 0  12-31 06:19:57.619  5146  5146 I WIDGETCHECK: READY NextPrayer-170x170 after 1255 ms: Dhuhr | [2:14:02] | left | Singapore
+GOLD 0  12-31 06:19:58.733  5146  5146 I WIDGETCHECK: READY NextPrayer-360x170 after 2352 ms: Dhuhr | [2:14:01] | left | Singapore | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10 | Asr | 4:34
+GOLD 0  12-31 06:19:59.598  5146  5146 I WIDGETCHECK: READY DayStrip-360x170 after 3220 ms: Dhuhr | [2:14:00] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | 5:44 | Fajr | 7:07 | Sunrise | 1:10 | Dhuhr
+GOLD 0  12-31 06:19:59.796  5146  5146 I WIDGETCHECK: READY CurrentPrayer-170x170 after 3423 ms: NOW | Dhuhr | 1:10 PM to 4:34 PM | [2:14:00] |  left
+GOLD 0  12-31 06:20:00.287  5146  5146 I WIDGETCHECK: READY DayBar-360x150 after 3902 ms: Today | Asr  | in  | [2:13:59] | Fajr | 5:44 | Dhuhr | 1:10 | Asr | 4:34 | Maghrib | 7:10
+GOLD 1  12-31 06:20:07.471  5222  5222 I WIDGETCHECK: READY NextPrayer-360x370 after 1584 ms: Dhuhr | [2:13:52] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+GOLD 1  12-31 06:20:08.723  5222  5222 I WIDGETCHECK: READY HijriCalendar-360x340 after 2825 ms: Expected dates | Rajab 1448 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 1 | 11 | 2
+GOLD 2  12-31 06:20:15.607  5297  5297 I WIDGETCHECK: READY Timetable-360x370 after 1240 ms: Dhuhr | [2:13:44] | left | Singapore | 31 Dec 2026 | 21 Rajab 1448 | Fajr | 5:44 | Sunrise | 7:07 | Dhuhr | 1:10
+GOLD 2  12-31 06:20:16.583  5297  5297 I WIDGETCHECK: READY NowNext-360x170 after 2205 ms: NOW | Dhuhr | until 4:34 PM | NEXT | Asr | in  | [2:13:43]
+STOPPED JOBS 1: 5 of 5 widgets after about 4 s
+STOPPED JOBS 2: 5 of 5 widgets after about 6 s
+STOPPED JOBS 3: 5 of 5 widgets after about 6 s
+STOPPED JOBS 4: 5 of 5 widgets after about 4 s
+STOPPED JOBS 5: 5 of 5 widgets after about 6 s
+STOPPED JOBS 6: 5 of 5 widgets after about 6 s
+STOPPED JOBS 7: 5 of 5 widgets after about 6 s
+STOPPED JOBS 8: 5 of 5 widgets after about 6 s
+STOPPED JOBS 9: 5 of 5 widgets after about 6 s
+STOPPED JOBS 10: 5 of 5 widgets after about 6 s
