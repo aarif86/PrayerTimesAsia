@@ -74,7 +74,7 @@ struct CurrentPrayerView: View {
 struct DayBarWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "DayBar", provider: PrayerProvider()) { entry in
-            DayBarView(entry: entry)
+            if #available(iOS 18.0, macCatalyst 18.0, *) { ProbeFace(date: entry.date) } else { DayBarView(entry: entry) }
         }
         .configurationDisplayName("Day bar")
         .description("Today's five prayers on one line, with where you are now.")
@@ -131,5 +131,33 @@ struct HijriCalendarView: View {
         .containerBackground(for: .widget) {
             WidgetMore.background(entry.snapshot, date: entry.date, style: style, prayer: nil).widgetScheme(entry.snapshot)
         }
+    }
+}
+
+// TEMPORARY PROBE
+@available(iOS 18.0, macCatalyst 18.0, *)
+struct ProbeFace: View {
+    let date: Date
+    var body: some View {
+        let u = date.addingTimeInterval(5660)
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(timerInterval: date...u, countsDown: true)
+                HStack { Text("A"); Text(.durationOffset(to: u), format: .units(allowed: [.hours, .minutes], width: .narrow)) }
+                HStack { Text("B"); Text(.durationOffset(to: u), format: .units(allowed: [.hours, .minutes], width: .narrow, fractionalPart: .hide(rounded: .awayFromZero))) }
+                HStack { Text("F"); Text(.durationOffset(to: u), format: .units(allowed: [.hours, .minutes], width: .narrow).locale(Locale(identifier: "ar"))) }
+                HStack { Text("G"); Text(.dateRange(endingAt: u), format: .components(style: .narrow, fields: [.hour, .minute])) }
+                HStack { Text("H"); Text(.dateRange(endingAt: u), format: .components(style: .condensedAbbreviated, fields: [.hour, .minute])) }
+                Text("M ") + Text(.durationOffset(to: u), format: .units(allowed: [.hours, .minutes], width: .narrow)) + Text(" left")
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                HStack { Text("C"); Text(.durationOffset(to: u), format: .units(allowed: [.hours, .minutes], width: .narrow, fractionalPart: .hide(rounded: .up))) }
+                HStack { Text("I"); Text(.currentDate, format: .offset(to: u, allowedFields: [.hour, .minute], maxFieldCount: 2, sign: .never)) }
+                HStack { Text("K"); Text(.currentDate, format: .reference(to: u, allowedFields: [.hour, .minute], maxFieldCount: 2)) }
+                HStack { Text("N"); Text(.durationOffset(to: date.addingTimeInterval(900)), format: .units(allowed: [.hours, .minutes], width: .narrow)) }
+            }
+        }
+        .font(.system(size: 13)).foregroundStyle(.black).padding(10)
+        .containerBackground(.white, for: .widget)
     }
 }

@@ -196,6 +196,24 @@ final class WidgetTimesTests: XCTestCase {
         }
     }
 
+    /// iPhone counts the minutes by itself: fewer pictures, and still one right at each change.
+    func testFewerPicturesWhenIPhoneCounts() {
+        for fasts in [false, true] {
+            let s = snapshot(fasts: fasts)
+            for now in starts {
+                for large in [false, true] {
+                    let plan = WidgetTimes.plan(s, from: now, everyMinute: large, countsItself: true)
+                    XCTAssertTrue(plan.dates.count <= 50)
+                    for (drawn, after) in zip(plan.dates, plan.dates.dropFirst()) {
+                        // The count never runs past its prayer.
+                        XCTAssertTrue(WidgetNow(s, at: drawn)!.until >= after)
+                        if drawn < plan.reload { XCTAssertTrue(after.timeIntervalSince(drawn) <= 900) }
+                    }
+                }
+            }
+        }
+    }
+
     /// Until the next list is due, no countdown on show is ever more than five minutes behind, and Large never
     /// more than one minute in the last hour. Looks just before each new picture, when the old one is oldest.
     func testTheCountdownStaysTrue() {

@@ -23,7 +23,20 @@ enum WidgetText {
         if live && left > 0 && left <= window {
             return Text(timerInterval: from...until, pauseTime: nil, countsDown: true, showsHours: false).monospacedDigit()
         }
+        if countsItself, left > 0, #available(iOS 18.0, macCatalyst 18.0, *) {
+            return Text(.durationOffset(to: until), format: .units(allowed: [.hours, .minutes], width: .narrow,
+                                                                    fractionalPart: .hide(rounded: .awayFromZero))
+                .locale(AppWords.formatLocale))
+        }
         return Text(short(from, until))
+    }
+
+    /// From iOS 18 iPhone's own clock counts "1h 15m" down, so it is right even when a redraw comes late (it was up
+    /// to five minutes behind). Before iOS 18 it can only count with running seconds. Urdu and Bengali keep our own
+    /// short words, because iPhone writes theirs out in full and they do not fit.
+    static var countsItself: Bool {
+        guard #available(iOS 18.0, macCatalyst 18.0, *) else { return false }
+        return !["ur", "bn"].contains(AppWords.formatLocale.language.languageCode?.identifier ?? "")
     }
 
     static func timeParts(_ s: WidgetSnapshot, _ date: Date) -> (time: String, suffix: String?) {

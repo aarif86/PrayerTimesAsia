@@ -36,8 +36,15 @@ jobs:
         with:
           xcode-version: latest-stable
 
-      - run: brew install xcodegen
-      - run: bash probe/run.sh
+      - run: brew install xcodegen && xcodegen generate
+      - name: Build the app
+        run: |
+          xcodebuild build -project PrayerTimesAsia.xcodeproj -scheme PrayerTimesAsia -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            -derivedDataPath build/dd CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM= COMPILER_INDEX_STORE_ENABLE=NO > /tmp/build.log 2>&1 || {
+              grep -E "error:|BUILD FAILED" /tmp/build.log | sort -u | head -n 60; exit 1; }
+          mkdir -p built; cp -R "$(find build/dd/Build/Products -maxdepth 2 -name PrayerTimesAsia.app | head -1)" built/
+      - name: Widgets on an iPhone
+        run: bash ci/widget_check.sh ../watch-shots built/PrayerTimesAsia.app
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: probe, path: watch-shots}
+        with: {name: widgets-iphone, path: watch-shots}
