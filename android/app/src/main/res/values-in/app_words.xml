@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">Bulan Hijriah dengan Ramadan dan Hari Raya ditandai. Tanggal bersifat perkiraan, jadi ikuti otoritas agama setempat.</string>
     <string name="widget_lockName" formatted="false">Salat berikutnya di Layar Kunci</string>
     <string name="widget_lockHint" formatted="false">Salat berikutnya di Layar Kunci Anda.</string>
+    <string name="widget_endsAt" formatted="false">{name} berakhir {time}</string>
+    <string name="widget_lockGridName" formatted="false">Enam waktu di Layar Kunci</string>
+    <string name="widget_lockGridHint" formatted="false">Enam waktu hari ini, dengan tanda pada waktu berikutnya.</string>
+    <string name="widget_lockBarName" formatted="false">Salat berikutnya, dengan garis di depan</string>
+    <string name="widget_lockHijriName" formatted="false">Salat berikutnya dan tanggal Hijriah</string>
     <string name="widget_then" formatted="false">LALU</string>
     <string name="widget_untilTime" formatted="false">sampai {time}</string>
     <string name="widget_range" formatted="false">{from} sampai {to}</string>

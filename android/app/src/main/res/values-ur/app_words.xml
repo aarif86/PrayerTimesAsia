@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">ہجری مہینہ، رمضان اور عید کے نشان کے ساتھ۔ تاریخیں متوقع ہیں، اس لیے اپنے مقامی دینی ادارے کی پیروی کریں۔</string>
     <string name="widget_lockName" formatted="false">لاک اسکرین پر اگلی نماز</string>
     <string name="widget_lockHint" formatted="false">آپ کی لاک اسکرین پر اگلی نماز۔</string>
+    <string name="widget_endsAt" formatted="false">{name} ختم {time}</string>
+    <string name="widget_lockGridName" formatted="false">لاک اسکرین پر چھ اوقات</string>
+    <string name="widget_lockGridHint" formatted="false">آج کے چھ اوقات، اگلے وقت پر نشان کے ساتھ۔</string>
+    <string name="widget_lockBarName" formatted="false">اگلی نماز، شروع میں لکیر کے ساتھ</string>
+    <string name="widget_lockHijriName" formatted="false">اگلی نماز اور ہجری تاریخ</string>
     <string name="widget_then" formatted="false">پھر</string>
     <string name="widget_untilTime" formatted="false">{time} تک</string>
     <string name="widget_range" formatted="false">{from} سے {to}</string>

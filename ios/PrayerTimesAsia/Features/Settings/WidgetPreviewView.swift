@@ -135,7 +135,22 @@ struct WidgetPreviewView: View {
             }
             section(W("widget.sectionLock")) {
                 item(W("widget.lockName"), W("widget.lockHint")) {
-                    lockScreen(s, date)
+                    lockScreen {
+                        label(W("widget.lockBox")); LockDayLineFace(snapshot: s, date: date).frame(width: 172, height: 76)
+                        label(W("widget.lockCircle"))
+                        LockRingFace(snapshot: s, date: date)
+                            .frame(width: 76, height: 76).background(Color.white.opacity(0.13), in: Circle())
+                        label(W("widget.lockLine")); lockLine(s, date, .dot)
+                    }
+                }
+                item(W("widget.lockGridName"), W("widget.lockGridHint")) {
+                    lockScreen { LockGridFace(snapshot: s, date: date).frame(width: 172, height: 76) }
+                }
+                item(W("widget.lockBarName"), W("widget.lockHint")) {
+                    lockScreen { lockLine(s, date, .bar) }
+                }
+                item(W("widget.lockHijriName"), W("widget.lockHint")) {
+                    lockScreen { lockLine(s, date, .hijri) }
                 }
             }
             #if !targetEnvironment(macCatalyst)
@@ -191,51 +206,19 @@ struct WidgetPreviewView: View {
 
     // MARK: Lock Screen
 
-    private func lockScreen(_ s: WidgetSnapshot, _ date: Date) -> some View {
+    private func lockScreen<C: View>(@ViewBuilder _ content: () -> C) -> some View {
         let backdrop = LinearGradient(colors: [Color(red: 0.12, green: 0.2, blue: 0.36), Color(red: 0.32, green: 0.22, blue: 0.4)],
                                       startPoint: .top, endPoint: .bottom)
-        return VStack(alignment: .leading, spacing: 14) {
-            if let p = s.next(after: date) {
-                let fast = s.fastMoment(at: date)
-                let time = fast?.time ?? p.time
-                let symbol = fast?.symbol ?? p.prayer.symbol
-                let name = fast?.label ?? s.name(p.prayer, at: p.time)
-                let short = s.format(time).replacingOccurrences(of: " AM", with: "").replacingOccurrences(of: " PM", with: "")
-                label(W("widget.lockBox"))
-                VStack(alignment: .leading, spacing: 1) {
-                    Label(name, systemImage: symbol).font(.headline)
-                    Text(s.format(time)).font(.system(.body, design: .rounded).weight(.semibold))
-                    WidgetText.countdown(date, time, window: WidgetText.tightWindow).font(.caption.monospacedDigit())
-                }
-                .frame(width: 160, alignment: .leading)
-                .padding(12)
-                .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                label(W("widget.lockCircle"))
-                ZStack {
-                    Circle().fill(Color.white.opacity(0.18))
-                    VStack(spacing: 0) {
-                        Image(systemName: symbol).font(.caption2)
-                        Text(short).font(.system(size: 13, weight: .semibold, design: .rounded)).minimumScaleFactor(0.6)
-                        WidgetText.countdown(date, time, window: WidgetText.tightWindow)
-                            .font(.system(size: 10, weight: .medium, design: .rounded)).monospacedDigit().minimumScaleFactor(0.6)
-                    }
-                    .lineLimit(1).padding(.horizontal, 6)
-                }
-                .frame(width: 72, height: 72)
-                label(W("widget.lockLine"))
-                Label {
-                    Text("\(name) \(short) · ") + WidgetText.countdown(date, time, window: WidgetText.tightWindow)
-                } icon: {
-                    Image(systemName: symbol)
-                }
-                .font(.subheadline.weight(.semibold))
-            }
-        }
-        .foregroundStyle(.white)
-        .padding(16)
-        .frame(width: 338, alignment: .leading)
-        .background(backdrop, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .environment(\.colorScheme, .dark)
+        return VStack(alignment: .leading, spacing: 14) { content() }
+            .foregroundStyle(.white)
+            .padding(16)
+            .frame(width: 338, alignment: .leading)
+            .background(backdrop, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .environment(\.colorScheme, .dark)
+    }
+
+    private func lockLine(_ s: WidgetSnapshot, _ date: Date, _ line: LockLine) -> some View {
+        LockLineFace(snapshot: s, date: date, line: line).font(.system(size: 17, weight: .semibold)).lineLimit(1)
     }
 
     // MARK: Live countdown

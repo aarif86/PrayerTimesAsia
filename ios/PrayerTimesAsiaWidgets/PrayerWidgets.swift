@@ -11,7 +11,7 @@ struct PrayerTimesAsiaWidgets: WidgetBundle {
         DayBarWidget()
         TimetableWidget()
         HijriCalendarWidget()
-        LockScreenWidget()
+        LockScreenWidgets().body
         #if !targetEnvironment(macCatalyst)
         PrayerLiveActivity()
         MoonLiveActivity()
@@ -68,72 +68,5 @@ extension WidgetSnapshot {
         preview.style = saved?.style
         preview.appearance = saved?.appearance
         return preview
-    }
-}
-
-// MARK: Lock Screen widget
-
-struct LockScreenWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LockScreenNext", provider: PrayerProvider()) { entry in
-            LockScreenView(entry: entry)
-                .containerBackground(for: .widget) { Color.clear }
-        }
-        .configurationDisplayName("Next prayer on Lock Screen")
-        .description("The next prayer on your Lock Screen.")
-        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
-    }
-}
-
-struct LockScreenView: View {
-    @Environment(\.widgetFamily) private var family
-    let entry: PrayerEntry
-
-    var body: some View {
-        if let s = entry.snapshot, let prayer = s.next(after: entry.date) {
-            // Ramadan: Berbuka by day, Imsak at night. Otherwise the next prayer.
-            let fast = s.fastMoment(at: entry.date)
-            let next = (time: fast?.time ?? prayer.time, symbol: fast?.symbol ?? prayer.prayer.symbol)
-            let name = fast?.label ?? s.name(prayer.prayer, at: prayer.time)
-            let shortTime = s.format(next.time).replacingOccurrences(of: " AM", with: "").replacingOccurrences(of: " PM", with: "")
-            switch family {
-            case .accessoryCircular:
-                ZStack {
-                    AccessoryWidgetBackground()
-                    VStack(spacing: 0) {
-                        Image(systemName: next.symbol).font(.caption2).accessibilityHidden(true)
-                        Text(shortTime)
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
-                            .minimumScaleFactor(0.6)
-                            // The circle drops AM and PM to fit; VoiceOver says the name and the full time.
-                            .accessibilityLabel("\(name), \(s.format(next.time))")
-                        WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
-                            .font(.system(size: 10, weight: .medium, design: .rounded)).monospacedDigit()
-                            .multilineTextAlignment(.center)
-                            .minimumScaleFactor(0.6)
-                    }
-                    .lineLimit(1)
-                    .padding(.horizontal, 6)
-                    .accessibilityElement(children: .combine)
-                }
-            case .accessoryInline:
-                Label {
-                    Text("\(name) \(shortTime) · ") + WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
-                } icon: {
-                    Image(systemName: next.symbol)
-                }
-            default:
-                VStack(alignment: .leading, spacing: 1) {
-                    Label(name, systemImage: next.symbol).font(.headline)
-                    Text(s.format(next.time)).font(.system(.body, design: .rounded).weight(.semibold))
-                    WidgetText.countdown(entry.date, next.time, window: WidgetText.tightWindow)
-                        .font(.caption.monospacedDigit())
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityElement(children: .combine)
-            }
-        } else {
-            Text(W("phone.widget.openApp"))
-        }
     }
 }

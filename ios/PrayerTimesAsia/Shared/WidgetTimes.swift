@@ -63,4 +63,17 @@ enum WidgetTimes {
         }
         return (dates.sorted(), reload)
     }
+
+    /// The pictures for the Lock Screen: a minute apart in a last hour, because the countdown there reads "17 min",
+    /// and one more when "Time for Asar" is over. `ticks` marks a picture that has to stand longer than a minute,
+    /// so it uses the live timer in a last hour instead of words that would fall behind.
+    static func lock(_ snapshot: WidgetSnapshot?, from now: Date = .now) -> (pictures: [(date: Date, ticks: Bool)], reload: Date) {
+        let base = Self.plan(snapshot, from: now, everyMinute: true)
+        let over = (snapshot?.timeline ?? []).filter { $0.prayer != .sunrise }.map { $0.time.addingTimeInterval(LockMoment.startedFor) }
+        let dates = Set(base.dates + over.filter { $0 > now && $0 < now.addingTimeInterval(12 * hour) }).sorted()
+        let pictures = dates.indices.map { i in
+            (date: dates[i], ticks: i + 1 == dates.count || dates[i + 1].timeIntervalSince(dates[i]) > 61)
+        }
+        return (pictures, base.reload)
+    }
 }

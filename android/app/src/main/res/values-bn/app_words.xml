@@ -801,6 +801,11 @@
     <string name="widget_hijriHint" formatted="false">রমজান ও ঈদ চিহ্নিত হিজরি মাস। তারিখগুলো প্রত্যাশিত, তাই আপনার স্থানীয় ধর্মীয় কর্তৃপক্ষ অনুসরণ করুন।</string>
     <string name="widget_lockName" formatted="false">লক স্ক্রিনে পরের নামাজ</string>
     <string name="widget_lockHint" formatted="false">আপনার লক স্ক্রিনে পরের নামাজ।</string>
+    <string name="widget_endsAt" formatted="false">{name} শেষ {time}</string>
+    <string name="widget_lockGridName" formatted="false">লক স্ক্রিনে ছয় ওয়াক্ত</string>
+    <string name="widget_lockGridHint" formatted="false">আজকের ছয় ওয়াক্ত, পরেরটিতে চিহ্নসহ।</string>
+    <string name="widget_lockBarName" formatted="false">পরের নামাজ, সামনে একটি দাগসহ</string>
+    <string name="widget_lockHijriName" formatted="false">পরের নামাজ ও হিজরি তারিখ</string>
     <string name="widget_then" formatted="false">তারপর</string>
     <string name="widget_untilTime" formatted="false">{time} পর্যন্ত</string>
     <string name="widget_range" formatted="false">{from} থেকে {to}</string>
