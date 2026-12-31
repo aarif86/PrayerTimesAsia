@@ -285,6 +285,8 @@ final class LockScreenTests: XCTestCase {
         eve.fasts = [.init(imsak: at(2, 5, 34), berbuka: at(2, 19, 10))]
         XCTAssertEqual(LockMoment.at(at(1, 14, 30), eve), .next(name: "Asar", at: at(1, 16, 34)))
         XCTAssertEqual(LockMoment.at(at(1, 22), eve), .next(name: "Imsak", at: at(2, 5, 34)))
+        // The night before that, today's Subuh comes first, not tomorrow's Imsak.
+        XCTAssertEqual(LockMoment.at(at(1, 1), eve), .next(name: "Subuh", at: at(1, 5, 44)))
     }
 
     func testTheSecondJumaat() {
