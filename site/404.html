@@ -6,17 +6,18 @@
   <title>Page not found · Prayer Times Asia</title>
   <meta name="color-scheme" content="dark light" />
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-      background: radial-gradient(60% 50% at 80% 0%, #2a2f78 0%, transparent 70%), #0b0f2a; color: #eef0fa;
-      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    a { display: inline-block; margin: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none;
-      background: linear-gradient(135deg, #f2c063, #f39a4a); color: #1b1230; }
-    a.ghost { background: rgba(255,255,255,0.06); color: #eef0fa; border: 1px solid rgba(255,255,255,0.1); }
-    p { color: #a9b2d6; }
+    @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("__BASE__fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; box-sizing: border-box; background: #000; color: #f5f5f7;
+      font: 17px/1.47 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.01em; }
+    h1 { font-size: clamp(40px, 9vw, 72px); font-weight: 700; letter-spacing: -.045em; line-height: 1.04; margin: 0 0 16px; }
+    p { color: #a1a1a6; font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; margin: 0 0 28px; }
+    a { display: inline-block; margin: 6px; padding: 13px 24px; border-radius: 999px; font-weight: 500; text-decoration: none; border: 1px solid transparent;
+      background: linear-gradient(180deg, #f2d892, #e0b964); color: #1b1505; }
+    a.ghost { background: none; color: #e8c779; border-color: #e8c779; }
     /* Light mode follows the choice made on the rest of the website, or else the device setting. */
-    [data-theme="light"] body { background: radial-gradient(60% 50% at 80% 0%, #f7bd8f55 0%, transparent 70%), #F2EEE9; color: #151A45; }
-    [data-theme="light"] a.ghost { background: #ffffff; color: #151A45; border-color: rgba(21,26,69,0.13); }
-    [data-theme="light"] p { color: #4c5380; }
+    [data-theme="light"] body { background: #fff; color: #1d1d1f; }
+    [data-theme="light"] a.ghost { color: #8a6212; border-color: #8a6212; }
+    [data-theme="light"] p { color: #66666b; }
   </style>
   <script>
     // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.

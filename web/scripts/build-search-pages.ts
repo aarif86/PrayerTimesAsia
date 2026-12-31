@@ -764,7 +764,7 @@ write('about.html', shell({
 
 <h2>How the calculation works</h2>
 <p>The app works out where the sun is for your exact spot, then finds the moment it reaches the angle each authority uses for Fajr and Isha. Asr is when the shadow of an object grows to one length (Shafi'i, Maliki, Hanbali) or two lengths (Hanafi) of the object plus its noon shadow. Maghrib is at sunset. We round up to the next minute and add the small precaution minutes each authority uses, so a time is never earlier than the official one. We checked the offline results against the full official 2026 timetables for Singapore, Malaysia and Indonesia, and they sit within about 2 minutes, never earlier.</p>
-<div class="scroll"><table><thead><tr><th>Method</th><th>Fajr angle</th><th>Isha angle</th></tr></thead><tbody>
+<div class="scroll fit"><table><thead><tr><th>Method</th><th>Fajr angle</th><th>Isha angle</th></tr></thead><tbody>
 ${methodRows}
 </tbody></table></div>
 
@@ -773,7 +773,7 @@ ${methodRows}
 
 <h2>Prayer times by city</h2>
 <p><a href="${BASE}prayer-times/">See today's times for ${cities.length} cities</a>, each with its method and source written out.</p>
-<div class="cta"><a href="${BASE}app/">Open the web app</a><a href="${PLAY}">Get it on Google Play</a></div>
+<div class="cta"><a class="btn" href="${BASE}app/">Open the web app</a><a class="btn o" href="${PLAY}">Get it on Google Play</a></div>
 <p>Questions or corrections are welcome at <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a>.</p>`,
 }))
 

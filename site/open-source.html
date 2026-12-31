@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Open source | Prayer Times Asia</title>
   <meta name="description" content="Prayer Times Asia is open source. Copies must stay open too." />
-  <meta name="theme-color" content="#0b0f2a" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
@@ -15,312 +15,72 @@
   <meta property="og:description" content="Anyone can see how it is made." />
   <meta property="og:image" content="https://prayertimes.asia/img/share.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    :root {
-      --night: #0b0f2a;
-      --card: rgba(255, 255, 255, 0.05);
-      --card-line: rgba(255, 255, 255, 0.10);
-      --text: #eef0fa;
-      --muted: #a9b2d6;
-      --gold: #f2c063;
-      --ember: #f39a4a;
-      --rose: #e7788f;
-      --green: #4fd18b;
-      --radius: 22px;
-      --wrap: 1120px;
-      --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; background: var(--night); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.6; overflow-x: clip; }
-    /* The night sky behind everything, with a crescent glow at the top. */
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1;
-      background:
-        radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
-        radial-gradient(1px 1px at 72% 9%, #fff6 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 85% 32%, #fff7 50%, transparent 51%),
-        radial-gradient(1px 1px at 33% 42%, #fff5 50%, transparent 51%),
-        radial-gradient(1px 1px at 58% 66%, #fff5 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 22% 78%, #fff6 50%, transparent 51%),
-        radial-gradient(1px 1px at 91% 84%, #fff5 50%, transparent 51%),
-        radial-gradient(60% 50% at 80% 0%, #2a2f78 0%, transparent 70%),
-        radial-gradient(50% 40% at 0% 100%, #3a1f52 0%, transparent 70%),
-        var(--night);
-    }
-    a { color: var(--gold); }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
-    section { padding: 64px 0; }
-    h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.01em; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; }
-    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; }
-    h3 { font-size: 1.3rem; font-weight: 700; }
-    p { margin: 0 0 14px; }
-    .muted { color: var(--muted); }
-    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
-    .center { text-align: center; }
-    .center .lead { margin-left: auto; margin-right: auto; }
-
-    header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 15, 42, 0.72); border-bottom: 1px solid var(--card-line); transition: background .4s, box-shadow .4s; }
-    header.top.scrolled { background: rgba(11, 15, 42, 0.9); box-shadow: 0 10px 30px -18px #000; }
-    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; white-space: nowrap; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    .back { font-weight: 600; font-size: 0.92rem; color: var(--muted); text-decoration: none; border: 1px solid var(--card-line); border-radius: 999px; padding: 7px 14px; white-space: nowrap; transition: color .2s, border-color .2s; }
-    .back:hover { color: var(--gold); border-color: var(--gold); }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 1rem;
-      text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; min-height: 50px; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--ember)); color: #1b1230; position: relative; overflow: hidden; }
-    .btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
-      background: linear-gradient(100deg, transparent, #ffffff88, transparent); transform: skewX(-20deg); animation: sheen 5s ease-in-out 2s infinite; }
-    @keyframes sheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
-    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--card-line); }
-    .btn-ghost:hover { background: rgba(255,255,255,0.09); }
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-    .center .btns { justify-content: center; }
-
-    /* Hero: a crescent that glows gently above the title. */
-    .hero { padding: 72px 0 32px; text-align: center; }
-    .moon { width: 92px; height: 92px; margin: 0 auto 22px; position: relative; }
-    .moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset -18px 10px 0 0 var(--gold); transform: rotate(-20deg);
-      filter: drop-shadow(0 0 24px #f2c06388); animation: glow 5s ease-in-out infinite; }
-    @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 16px #f2c06355); } 50% { filter: drop-shadow(0 0 34px #f2c063aa); } }
-    .hero h1 span { background: linear-gradient(90deg, var(--gold), var(--ember), var(--rose), var(--gold)); background-size: 200% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
-    @keyframes shimmer { to { background-position: 200% center; } }
-    .hero .lead { margin: 0 auto 26px; }
-    .note { font-size: 0.92rem; color: var(--muted); margin-top: 18px; }
-
-    .phone { border-radius: 38px; padding: 8px; background: #05071a;
-      box-shadow: 0 0 0 1.5px #ffffff22, 0 30px 60px -20px #000c, 0 0 80px -20px #f39a4a44; }
-    .phone img { display: block; border-radius: 31px; width: 100%; height: auto; aspect-ratio: 603 / 1311; }
-    /* Android: squarer corners, thin even bezel and a punch hole camera. */
-    .phone.android { border-radius: 28px; padding: 6px; background: #0a0b12; position: relative; }
-    .phone.android img { border-radius: 22px; aspect-ratio: 603 / 1347; }
-    .phone.android::before { content: ""; position: absolute; top: 13px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1.5px #1c1f2e; }
-    .label { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 10px; font-weight: 600; }
-
-    .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; background: #f2c06322; color: var(--gold); }
-    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 40px 0; }
-    .feature.flip .copy { order: 2; }
-    .feature .shot { display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
-    .feature .shot figure { margin: 0; width: 250px; }
-    .feature .shot figure + figure { margin-top: 50px; }
-    .feature ul { padding-left: 1.1em; color: var(--muted); margin: 0; }
-    .feature li { margin-bottom: 6px; }
-    @media (max-width: 860px) {
-      .feature { grid-template-columns: 1fr; gap: 28px; }
-      .feature.flip .copy { order: 0; }
-      .feature .shot figure { width: 46%; max-width: 230px; }
-    }
-
-    .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
-    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius); padding: 24px;
-      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
-    .card:hover { transform: translateY(-4px); border-color: #f2c06355; box-shadow: 0 20px 40px -24px #000; }
-    .card h3 { font-size: 1.1rem; }
-    .card p { color: var(--muted); margin: 0; font-size: 0.98rem; }
-    .card .icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
-
-    .band { background: linear-gradient(135deg, rgba(242,192,99,.16), rgba(231,120,143,.10)); border: 1px solid var(--card-line); border-radius: 28px; padding: 44px 28px; }
-
-    footer.site { border-top: 1px solid var(--card-line); padding: 34px 0 100px; color: var(--muted); font-size: 0.92rem; }
-    footer.site p { margin: 0 0 8px; }
-
-    .js .intro { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 100ms); }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-    .js .reveal { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
-      transition-delay: calc(var(--i, 0) * 90ms); }
-    .js .reveal.in { opacity: 1; transform: none; }
-    .js .feature.reveal .shot figure { transform: translateY(40px) rotate(var(--r, 0deg)); transition: transform 1.1s cubic-bezier(.2,.8,.2,1) .15s; }
-    .js .feature.reveal .shot figure + figure { --r: 3deg; transition-delay: .3s; }
-    .js .feature.reveal.in .shot figure { transform: rotate(0); }
-    .js .reveal.in.card:hover { transform: translateY(-4px); }
-    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 20; transform-origin: 0 50%; transform: scaleX(0);
-      background: linear-gradient(90deg, var(--gold), var(--ember), var(--rose)); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .intro, .js .reveal, .js .feature.reveal .shot figure { opacity: 1; transform: none; }
-    }
-    /* The join form sits in a glass card. The form itself carries the same night colours. */
-    .sheet { background: linear-gradient(160deg, rgba(42,47,120,.55), rgba(11,15,42,.9)); border-radius: 28px; padding: 18px 14px 10px; max-width: 760px; margin: 36px auto 0;
-      border: 1px solid #f2c06366; box-shadow: 0 30px 60px -24px #000c, 0 0 90px -30px #f2c06366; }
-    .sheet iframe { display: block; width: 100%; min-height: 900px; border: 0; border-radius: 18px; background: transparent; color-scheme: dark; }
-    .sheet .fallback { color: var(--muted); text-align: center; margin: 10px 0 8px; font-size: 0.92rem; }
-    .sheet .fallback a { color: var(--gold); font-weight: 700; }
-    .steps { counter-reset: step; }
-    .steps .card::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
-      background: #f2c06322; color: var(--gold); font-weight: 800; margin-bottom: 12px; }
-    /* Light mode. The page starts dark; the script in the head sets data-theme from the
-       visitor's own choice, or else from their device setting. */
-    :root { color-scheme: dark; }
-    :root[data-theme="light"] { --night: #F2EEE9; --card: #ffffff; --card-line: rgba(21, 26, 69, 0.13); --text: #151A45; --muted: #4c5380; --gold: #8a5a00; color-scheme: light; }
-    [data-theme="light"] body::before { background:
-        radial-gradient(60% 50% at 80% 0%, #f7bd8f55 0%, transparent 70%),
-        radial-gradient(50% 40% at 0% 100%, #e2b65a33 0%, transparent 70%),
-        var(--night); }
-    [data-theme="light"] header.top { background: rgba(242, 238, 233, 0.78); }
-    [data-theme="light"] header.top.scrolled { background: rgba(242, 238, 233, 0.94); box-shadow: 0 10px 30px -22px #151A4566; }
-    [data-theme="light"] .btn-primary { background: linear-gradient(135deg, #f2c063, #f39a4a); }
-    [data-theme="light"] .btn-ghost:hover { background: #fff; border-color: #c8922a; }
-    [data-theme="light"] .moon::before { box-shadow: inset -18px 10px 0 0 #e2a63a; }
-    [data-theme="light"] .hero h1 span { background-image: linear-gradient(90deg, #b06f00, #c2571a, #b8405c, #b06f00); }
-    [data-theme="light"] .card { box-shadow: 0 10px 30px -22px #151A4555; }
-    [data-theme="light"] .card:hover { border-color: #c8922a; box-shadow: 0 20px 40px -26px #151A4566; }
-    [data-theme="light"] .band { background: linear-gradient(135deg, rgba(226,182,90,.28), rgba(231,120,143,.14)); }
-    [data-theme="light"] .steps .card::before { background: #e2b65a44; }
-    [data-theme="light"] .sheet { background: #ffffff; border-color: #c8922a; box-shadow: 0 30px 60px -34px #151A4577, 0 0 90px -40px #e2b65a; }
-    [data-theme="light"] .sheet iframe { color-scheme: light; }
-    .back .short { display: none; }
-    @media (max-width: 520px) { .back .long { display: none; } .back .short { display: inline; } }
-    .top-right { display: flex; align-items: center; gap: 10px; }
-    .mode { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--card-line); background: var(--card); color: var(--gold); cursor: pointer;
-      align-items: center; justify-content: center; padding: 0; transition: border-color .2s, transform .2s; }
-    .js .mode { display: inline-flex; }
-    .mode:hover { border-color: var(--gold); transform: rotate(12deg); }
-    .mode svg { width: 20px; height: 20px; }
-    .mode .sun { display: none; }
-    [data-theme="light"] .mode .sun { display: block; }
-    [data-theme="light"] .mode .moon-icon { display: none; }
-    .sheet.small iframe { min-height: 1100px; }
-  </style>
+  <link rel="stylesheet" href="pages.css" />
   <script>
-    // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('pta-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  // Pick light or dark before the page paints: the visitor's saved choice first, then the device setting.
+  (function () {
+    var r = document.documentElement, t = null;
+    try { t = localStorage.getItem('pta-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    r.setAttribute('data-theme', t);
+    r.classList.add('js');
+  })();
+</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon-192.png" alt="" width="34" height="34" />Prayer Times Asia</a>
-    <div class="top-right">
-      <button class="mode" type="button" aria-label="Switch between light and dark" title="Light or dark">
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.7.7 0 0 0-.9-.8A9.9 9.9 0 1 0 21.3 15.1a.7.7 0 0 0-.8-.9z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-      </button>
-      <a class="back" href="./">&#8592; <span class="long">Back to home</span><span class="short">Home</span></a>
-    </div>
-  </div>
-</header>
+<nav aria-label="Sections">
+ <div class="navin"><a class="brand" href="./"><img src="img/icon-96.webp" alt="" width="26" height="26"><span>Prayer Times Asia</span></a>
+ <div class="links"><a href="./#story">Our story</a><a href="./#features">Features</a><a href="./#countries">Countries</a><a href="./#masjid">For Masjids</a><a href="./#faq">Questions</a></div>
+ <div class="navr"><button class="ic mode" type="button" aria-label="Switch between light and dark"><svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.7.7 0 0 0-.9-.8A9.9 9.9 0 1 0 21.3 15.1a.7.7 0 0 0-.8-.9z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><a class="btn p sm" href="app/" target="_blank" rel="noopener">Open the app</a></div></div>
+</nav>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="moon intro" aria-hidden="true"></div>
-      <span class="eyebrow intro" style="--i: 1">Open source</span>
-      <h1 class="intro" style="--i: 2">Made in the <span>open</span>.</h1>
-      <p class="lead intro" style="--i: 3">Anyone can see exactly how Prayer Times Asia is made. The code is shared under the GNU AGPL 3.0 licence, which means copies must stay open too. Only the official app may use the Prayer Times Asia name and icon.</p>
-      <div class="btns intro" style="--i: 4; justify-content: center;">
-        <a class="btn btn-primary" href="#open">Read more</a>
-        <a class="btn btn-ghost" href="./">Back to home</a>
+      <span class="eyebrow">Open source</span>
+      <h1>Made in the <span class="gold">open</span>.</h1>
+      <p class="lead">Anyone can see exactly how Prayer Times Asia is made. The code is shared under the GNU AGPL 3.0 licence, which means copies must stay open too. Only the official app may use the Prayer Times Asia name and icon.</p>
+      <div class="cta">
+        <a class="btn p" href="#open">Read more</a>
+        <a class="btn s" href="./">Back to home</a>
       </div>
     </div>
   </section>
 
   <section id="open">
     <div class="wrap">
-      <div class="band center">
+      <div class="center rv">
         <span class="eyebrow">The code</span>
         <h2>Free to read, free to check.</h2>
         <p class="lead">Developers can read the code and the licence on our public page. If you want to send us a time, a timetable or an idea, please use our forms instead. They are easier and we thank every one.</p>
-        <div class="btns">
-          <a class="btn btn-ghost" href="https://github.com/aarif86/PrayerTimesAsia" target="_blank" rel="noopener">Read the code (for developers)</a>
-          <a class="btn btn-ghost" href="verify.html">Help verify times</a>
-          <a class="btn btn-ghost" href="./">Back to home</a>
+        <div class="cta">
+          <a class="btn s" href="https://github.com/aarif86/PrayerTimesAsia" target="_blank" rel="noopener">Read the code (for developers)</a>
+          <a class="btn s" href="verify.html" target="_blank" rel="noopener">Help verify times</a>
+          <a class="btn s" href="./">Back to home</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p>Built fisabilillah in Singapore by <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a>.</p>
-    <p>Made for our family. Free for yours, for the sake of Allah. <a href="why.html">Read why</a></p>
-    <p><a href="./">Home</a> · <a href="join.html">Timekeepers</a> · <a href="data-promise.html">Our data promise</a> · <a href="privacy.html">Privacy</a> · <a href="press.html">Press</a> · <a href="credits.html">Credits</a> · <a href="note.html?note_is_about=Something%20is%20not%20working">Report a problem</a> · <a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a></p>
-  </div>
-</footer>
+<footer><div class="wrap">
+ <b style="color:var(--ink)">Prayer Times Asia</b>
+ <p>Built fisabilillah in Singapore by <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital</a>.<br>Made for our family. Free for yours, for the sake of Allah. <a href="why.html" target="_blank" rel="noopener">Read why</a></p>
+ <div class="fl"><a href="app/" target="_blank" rel="noopener">Web app</a><a href="why.html" target="_blank" rel="noopener">Why it is free</a><a href="data-promise.html" target="_blank" rel="noopener">Our data promise</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="join.html" target="_blank" rel="noopener">Timekeepers</a><a href="press.html" target="_blank" rel="noopener">Press</a><a href="credits.html" target="_blank" rel="noopener">Credits</a><a href="ramadan.html" target="_blank" rel="noopener">Ramadan</a><a href="whatsnew.html" target="_blank" rel="noopener">What's new</a><a href="new-look.html" target="_blank" rel="noopener">Design a new look</a><a href="note.html?note_is_about=Something%20is%20not%20working" target="_blank" rel="noopener">Report a problem</a></div>
+ <p><b style="color:var(--ink)">Follow us</b></p>
+ <div class="social">
+        <a href="https://www.instagram.com/prayertimesasia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61597134915436" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a href="https://www.threads.com/@prayertimesasia" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+        <a href="https://www.tiktok.com/@prayertimesasia" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="https://www.youtube.com/@PrayerTimesAsia" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://wa.me/message/TZGPNQR3MDUVF1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      </div>
+ <p><a href="mailto:salam@prayertimes.asia">salam@prayertimes.asia</a></p>
+ <p>Need an app or website? <a href="https://nasardigital.com/" target="_blank" rel="noopener">Nasar Digital builds them</a></p>
+ <p>Nasar Pte Ltd, UEN 202534841E, Singapore.<br>We use the prayer times that religious authorities publish. We are not affiliated with or endorsed by them.</p>
+</div></footer>
 
-<script>
-  // Motion, added only when the browser can run it. With no script, or with
-  // "reduce motion" turned on, the page shows everything at once and stays still.
-  (function () {
-    var root = document.documentElement;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.add('js');
-    var items = document.querySelectorAll('main section .center, .feature, .grid > .card, .band');
-    items.forEach(function (el) {
-      el.classList.add('reveal');
-      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty('--i', Math.min(sibs, 5));
-    });
-    if ('IntersectionObserver' in window && !still) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      items.forEach(function (el) { io.observe(el); });
-    } else {
-      items.forEach(function (el) { el.classList.add('in'); });
-    }
-    var header = document.querySelector('header.top');
-    var bar = document.querySelector('.progress');
-    function onScroll() {
-      var y = window.scrollY;
-      header.classList.toggle('scrolled', y > 10);
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    }
-    // Light and dark button. The join form sits in a frame and follows the same choice.
-    var modeBtn = document.querySelector('.mode');
-    var themeMeta = document.querySelector('meta[name="theme-color"]');
-    function paintTheme() {
-      var light = root.getAttribute('data-theme') === 'light';
-      if (themeMeta) themeMeta.setAttribute('content', light ? '#F2EEE9' : '#0b0f2a');
-      if (modeBtn) modeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
-    }
-    if (modeBtn) modeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('pta-theme', next); } catch (e) {}
-      paintTheme();
-    });
-    paintTheme();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
-<button class="totop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
-<style>
-  .totop { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: #1a1f45; color: #f2c063; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 6px 20px rgba(0,0,0,.35); z-index: 50; }
-  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
-  .totop:hover { border-color: #f2c063; }
-  .totop:focus-visible { outline: 3px solid #f2c063; outline-offset: 3px; }
-  [data-theme="light"] .totop { background: #ffffff; color: #8a5a00; border-color: rgba(21,26,69,.18); box-shadow: 0 6px 20px rgba(21,26,69,.18); }
-  [data-theme="light"] .totop:hover { border-color: #8a5a00; }
-  @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
-</style>
-<script>
-  // Back to top button: appears after scrolling down a screen or so.
-  (function () {
-    var tb = document.querySelector('.totop');
-    window.addEventListener('scroll', function () { tb.classList.toggle('show', window.scrollY > 500); }, { passive: true });
-    tb.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  })();
-</script>
+<script src="pages.js"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@ const mapCss = String(mapFirst.output.find((o) => o.type === 'asset' && o.fileNa
 const EXTRA = `
   .planner{margin:18px 0 8px}
   fieldset.leg{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px 18px 18px;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-  fieldset.leg legend{font-weight:800;padding:0 8px;color:var(--gold)}
+  fieldset.leg legend{font-weight:600;padding:0 8px;color:var(--gold)}
   @media(max-width:620px){fieldset.leg{grid-template-columns:1fr}}
   label,.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--muted);margin-bottom:4px}
   input[type=text],input[type=datetime-local]{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--night);color:var(--text);font:inherit;padding:8px 12px}
@@ -57,17 +57,17 @@ const EXTRA = `
   .cf li.none{color:var(--muted);cursor:default}
   .cf.fixed b{display:block;font-size:1.05rem}.cf.fixed small,.tf small{color:var(--muted);font-size:.82rem}
   .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-  button.btn{border:0;cursor:pointer;font:inherit;font-weight:800;margin:0}
+  button.btn{border:0;cursor:pointer;font:inherit;font-weight:600;margin:0}
   button.btn.o{border:1px solid var(--line)}
   .rm{grid-column:1/-1;justify-self:start}
   .go{font-size:1.05rem;padding:14px 28px}
   .err{color:#ff9b9b;font-weight:700}:root[data-theme=light] .err{color:#a30d0d}
-  .sum{font-size:1.15rem;font-weight:800;color:var(--gold);margin:22px 0 0}
+  .sum{font-size:1.15rem;font-weight:600;color:var(--gold);margin:22px 0 0}
   .pic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0 4px}
   .rowl{font-size:.82rem;font-weight:700;color:var(--muted);margin:8px 0 4px}
   .bar{display:flex;height:40px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--night)}
   .seg{display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;white-space:nowrap}
-  .seg.air{background:linear-gradient(135deg,#f2c063,#f39a4a);color:#1b1230}
+  .seg.air{background:var(--goldbtn);color:#1b1230}
   .seg.lay{background:#6a58b8}.seg.ground{background:var(--night);border:1px solid var(--line)}
   .seg.p b{font-size:.78rem;color:#1b1230;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
   .ends{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted);margin-top:8px}.ends span:last-child{text-align:right}
@@ -76,29 +76,28 @@ const EXTRA = `
   .pc{border-left:6px solid var(--pc)}.pc h3{margin:2px 0 6px;font-size:1.2rem}
   .pc ul{margin:8px 0 0;padding-left:20px}.pc li{margin:6px 0}.pc li small{display:block;color:var(--muted)}
   .when{margin:4px 0;font-size:.95rem}
-  .badge{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:2px;border:1px solid var(--line)}
-  .badge.air{background:linear-gradient(135deg,#f2c063,#f39a4a);color:#1b1230;border:0}.badge.part{border-color:var(--gold);color:var(--gold)}
-  .cta .btn{margin-top:6px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:2px;border:1px solid var(--line)}
+  .badge.air{background:var(--goldbtn);color:#1b1230;border:0}.badge.part{border-color:var(--gold);color:var(--gold)}
   .hero2{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;margin:6px 0 18px}
   @media(max-width:760px){.hero2{grid-template-columns:1fr}.hero2 .art{order:-1;max-width:420px}}
-  .hero2 h1{margin:6px 0 10px}.hero2 .lead{margin:0 0 14px}
+  .hero2 h1{margin:6px 0 10px}.hero2 .lead{margin:0 0 18px}
   .hero2 .art svg{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
   .how{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media(max-width:760px){.how{grid-template-columns:1fr}}
   .how li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 52px;position:relative}
-  .how li::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f2c063,#f39a4a);color:#1b1230;font-weight:900;display:grid;place-items:center}
+  .how li::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--goldbtn);color:#1b1230;font-weight:600;display:grid;place-items:center}
   .how b{display:block}.how span{color:var(--muted);font-size:.9rem}
   .hero{border:1px solid var(--gold);border-radius:var(--radius);background:var(--card);padding:18px 20px;margin:22px 0 4px;box-shadow:0 10px 30px #0003}
   .herotop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .lblx{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .cd{font-weight:900;font-size:1.05rem;color:#1b1230;background:linear-gradient(135deg,#f2c063,#f39a4a);border-radius:999px;padding:5px 14px}
-  .act{font-size:1.5rem;line-height:1.25;font-weight:900;margin:10px 0 6px;padding-left:14px;border-left:6px solid var(--pc,var(--gold))}
+  .lblx{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cd{font-weight:600;font-size:1.05rem;color:#1b1230;background:var(--goldbtn);border-radius:999px;padding:5px 14px}
+  .act{font-size:1.5rem;line-height:1.25;font-weight:600;margin:10px 0 6px;padding-left:14px;border-left:6px solid var(--pc,var(--gold))}
   .hero .sub{color:var(--muted);font-size:.92rem;margin:0 0 4px}
   fieldset.opts{border:1px solid var(--line);border-radius:var(--radius);padding:8px 16px 10px;margin:12px 0}
-  fieldset.opts legend{font-weight:800;padding:0 8px;color:var(--gold)}
+  fieldset.opts legend{font-weight:600;padding:0 8px;color:var(--gold)}
   label.rd{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--text);font-size:.95rem;margin:6px 0;cursor:pointer}
   label.rd input{margin-top:4px;accent-color:#f2c063;width:18px;height:18px}
-  .opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--night)}
+  .opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:8px 0;background:var(--night)}
   .opt b{color:var(--gold)}.opt span{font-size:.95rem}
   .rkl{font-size:.9rem;font-weight:700;margin:6px 0}
   .stepsh{font-size:1rem;margin:16px 0 6px}
