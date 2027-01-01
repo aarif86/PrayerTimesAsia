@@ -2204,7 +2204,7 @@
     <string name="notify_laterTitle" formatted="false">Sudah bersedia untuk {name}?</string>
     <string name="notify_laterBody" formatted="false">Waktu masih berterusan hingga {time}.</string>
     <string name="notify_jumuah30Title" formatted="false">{name} dalam 30 minit</string>
-    <string name="notify_jumuah30Body" formatted="false">Bermula pada {time}.</string>
+    <string name="notify_jumuah30Body" formatted="false">Mari kita ke masjid sekarang. Bermula pada {time}.</string>
     <string name="jumuah_askTitle" formatted="false">Jumaat sesi yang mana hari ini?</string>
     <string name="jumuah_askBody" formatted="false">Kami akan mengira detik ke sesi itu. Sesi kedua biasanya pukul 2 petang, tetapi waktunya boleh berbeza di setiap masjid.</string>
     <string name="jumuah_askFirst" formatted="false">Saya ke Jumaat sesi pertama</string>

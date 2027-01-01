@@ -2204,7 +2204,7 @@
     <string name="notify_laterTitle" formatted="false">Ready for {name}?</string>
     <string name="notify_laterBody" formatted="false">Still open until {time}.</string>
     <string name="notify_jumuah30Title" formatted="false">{name} in 30 min</string>
-    <string name="notify_jumuah30Body" formatted="false">Starts at {time}.</string>
+    <string name="notify_jumuah30Body" formatted="false">Let us head to the masjid now. It starts at {time}.</string>
     <string name="jumuah_askTitle" formatted="false">Which Jumaat today?</string>
     <string name="jumuah_askBody" formatted="false">We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.</string>
     <string name="jumuah_askFirst" formatted="false">I\'m going to the first Jumaat</string>

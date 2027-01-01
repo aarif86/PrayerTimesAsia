@@ -61,8 +61,12 @@ enum JumuahLeave {
                     "\(second ? "Sesi kedua salat" : "Salat") \(name)\(place) dimulai pukul \(at), \(span) lagi.")
         case .en:
             let place = where_.map { " at \($0)" } ?? ""
-            return ("Time to leave for \(second ? "the second " : "")\(name)",
-                    "\(second ? "The second " : "")\(name)\(place) starts \(second ? "from" : "at") \(at), \(span) from now.")
+            let which = second ? "the second \(name)" : name
+            let starts = "\(second ? "The second " : "")\(name)\(place) starts \(second ? "from" : "at") \(at)."
+            // An hour or more ahead is a time to get ready. Under an hour is a time to go.
+            let title = "\(second ? "Second " : "")\(name) in \(span)"
+            if minutes >= 60 { return (title, "Time to get ready for \(which). \(starts)") }
+            return (title, "Let us head to the masjid now. \(starts)")
         }
     }
 }

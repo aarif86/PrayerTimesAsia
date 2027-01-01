@@ -2202,7 +2202,7 @@
   "notify.laterTitle": "Ready for {name}?",
   "notify.laterBody": "Still open until {time}.",
   "notify.jumuah30Title": "{name} in 30 min",
-  "notify.jumuah30Body": "Starts at {time}.",
+  "notify.jumuah30Body": "Let us head to the masjid now. It starts at {time}.",
   "jumuah.askTitle": "Which Jumaat today?",
   "jumuah.askBody": "We will count down to it. The second session is usually 2 PM, but times can differ at each masjid.",
   "jumuah.askFirst": "I'm going to the first Jumaat",
