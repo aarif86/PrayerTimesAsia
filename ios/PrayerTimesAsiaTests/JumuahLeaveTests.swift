@@ -20,8 +20,8 @@ final class JumuahLeaveTests: XCTestCase {
 
     func testWords() {
         let en = JumuahLeave.words(.en, minutes: 120, name: "Jumu'ah", second: true, at: "2:00 PM", where: nil)
-        XCTAssertEqual(en.title, "Time to leave for the second Jumu'ah")
-        XCTAssertEqual(en.body, "The second Jumu'ah starts from 2:00 PM, 2 hours from now.")
+        XCTAssertEqual(en.title, "Second Jumu'ah in 2 hours")
+        XCTAssertEqual(en.body, "Time to get ready for the second Jumu'ah. The second Jumu'ah starts from 2:00 PM.")
         let ms = JumuahLeave.words(.ms, minutes: 15, name: "Jumaat", second: false, at: "1:05 PM", where: nil)
         XCTAssertEqual(ms.title, "Masa untuk bertolak ke solat Jumaat")
         XCTAssertEqual(ms.body, "Solat Jumaat bermula pada 1:05 PM, 15 minit lagi.")

@@ -2045,8 +2045,7 @@ final class AppModel {
             }
             // Singapore: a second heads-up 30 minutes before the first Jumaat (the 1 hour "leave" reminder stays),
             // unless the second Jumaat is chosen, for that day or as the standing choice.
-            if inSingapore && onTime && jumuah != 30 && prefs.jumuahSession == .first && isFriday(pd.time(.dhuhr))
-                && SecondJumuah.secondDay != Self.dayKey(pd.time(.dhuhr)) {
+            if jumuah30On {
                 let start = pd.jamaah[.dhuhr] ?? pd.time(.dhuhr)
                 let at = start.addingTimeInterval(-30 * 60)
                 alerts.append(.init(id: "\(pd.year)-\(pd.month)-\(pd.day)-jumuah30",
@@ -2075,6 +2074,9 @@ final class AppModel {
                     }
                 }
             }
+            // Singapore Friday: one 30 minute Jumaat reminder of its own (below), so the plain early reminder must not repeat it.
+            let jumuah30On = inSingapore && onTime && jumuah != 30 && prefs.jumuahSession == .first && isFriday(pd.time(.dhuhr))
+                && SecondJumuah.secondDay != Self.dayKey(pd.time(.dhuhr))
             for prayer in Prayer.allCases where prefs.notifyPrayers.contains(prayer) {
                 let time = pd.time(prayer)
                 let name = prayer.name(naming, isFriday: isFriday(time))
@@ -2083,7 +2085,11 @@ final class AppModel {
                 let join = joinPlan(prayer, at: time)
                 // One early reminder per prayer: the away choice when away from home, else the at-home choice.
                 let early = AwayReminder.minutes(prayer, away: away, awayOn: prefs.awayReminder, awayMinutes: prefs.awayMinutes, atHome: atHome, hasAlarm: prefs.hasAlarm(prayer))
-                if early > 0, join != .drop {
+                // Friday Jumaat: the early reminder must not repeat "Leave for Jumaat" or the 30 minute Jumaat reminder.
+                let fridayJumaat = prayer == .dhuhr && isFriday(time) && !SecondJumuah.zohorAlways
+                let repeatsJumaat = fridayJumaat && jumuah > 0 && early == jumuah
+                let repeats30 = fridayJumaat && jumuah30On && early == 30
+                if early > 0, join != .drop, !repeatsJumaat, !repeats30 {
                     // The heads-up before the prayer, on its own switch: for when a
                     // meeting or work would otherwise run past the time.
                     let title = prayer == .sunrise ? W("notify.endsIn", ["name": Prayer.fajr.name(naming), "n": early]) : (early == 60 ? W("notify.nameInHour", ["name": name]) : W("notify.nameIn", ["name": name, "n": early]))
